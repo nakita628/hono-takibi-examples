@@ -5773,6 +5773,150 @@ export async function getV2ByoipPrefixesByoipPrefixUuidIps(
   return await parseResponse(client.v2.byoip_prefixes[':byoip_prefix_uuid'].ips.$get(args, options))
 }
 
+export async function getV2Sandboxes(
+  args: InferRequestType<typeof client.v2.sandboxes.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes.$get(args, options))
+}
+
+export async function postV2Sandboxes(
+  args: InferRequestType<typeof client.v2.sandboxes.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes.$post(args, options))
+}
+
+export async function getV2SandboxesTemplates(
+  args: InferRequestType<typeof client.v2.sandboxes.templates.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes.templates.$get(args, options))
+}
+
+export async function postV2SandboxesTemplates(
+  args: InferRequestType<typeof client.v2.sandboxes.templates.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes.templates.$post(args, options))
+}
+
+export async function getV2SandboxesTemplatesTemplateId(
+  args: InferRequestType<(typeof client.v2.sandboxes.templates)[':template_id']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes.templates[':template_id'].$get(args, options))
+}
+
+export async function putV2SandboxesTemplatesTemplateId(
+  args: InferRequestType<(typeof client.v2.sandboxes.templates)[':template_id']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes.templates[':template_id'].$put(args, options))
+}
+
+export async function deleteV2SandboxesTemplatesTemplateId(
+  args: InferRequestType<(typeof client.v2.sandboxes.templates)[':template_id']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes.templates[':template_id'].$delete(args, options))
+}
+
+export async function getV2SandboxesTemplatesTemplateIdBuilds(
+  args: InferRequestType<(typeof client.v2.sandboxes.templates)[':template_id']['builds']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.sandboxes.templates[':template_id'].builds.$get(args, options),
+  )
+}
+
+export async function getV2SandboxesTemplatesTemplateIdBuildsBuildId(
+  args: InferRequestType<
+    (typeof client.v2.sandboxes.templates)[':template_id']['builds'][':build_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.sandboxes.templates[':template_id'].builds[':build_id'].$get(args, options),
+  )
+}
+
+export async function getV2SandboxesSandboxId(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes[':sandbox_id'].$get(args, options))
+}
+
+export async function deleteV2SandboxesSandboxId(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes[':sandbox_id'].$delete(args, options))
+}
+
+export async function postV2SandboxesSandboxIdPause(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['pause']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes[':sandbox_id'].pause.$post(args, options))
+}
+
+export async function postV2SandboxesSandboxIdResume(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['resume']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes[':sandbox_id'].resume.$post(args, options))
+}
+
+export async function getV2SandboxesSandboxIdCommands(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['commands']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes[':sandbox_id'].commands.$get(args, options))
+}
+
+export async function postV2SandboxesSandboxIdCommands(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['commands']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.sandboxes[':sandbox_id'].commands.$post(args, options))
+}
+
+export async function postV2SandboxesSandboxIdCommandsPidSignal(
+  args: InferRequestType<
+    (typeof client.v2.sandboxes)[':sandbox_id']['commands'][':pid']['signal']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.sandboxes[':sandbox_id'].commands[':pid'].signal.$post(args, options),
+  )
+}
+
+export async function postV2SandboxesSandboxIdCommandsPidStdin(
+  args: InferRequestType<
+    (typeof client.v2.sandboxes)[':sandbox_id']['commands'][':pid']['stdin']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.sandboxes[':sandbox_id'].commands[':pid'].stdin.$post(args, options),
+  )
+}
+
+export async function getV2SandboxesSandboxIdCommandsPidStream(
+  args: InferRequestType<
+    (typeof client.v2.sandboxes)[':sandbox_id']['commands'][':pid']['stream']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.sandboxes[':sandbox_id'].commands[':pid'].stream.$get(args, options),
+  )
+}
+
 export async function getV2SecurityScans(
   args: InferRequestType<typeof client.v2.security.scans.$get>,
   options?: ClientRequestOptions,

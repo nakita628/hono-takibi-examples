@@ -34966,6 +34966,546 @@ const ByoipPrefixResourceSchema = z
   .openapi({ required: [] })
   .openapi('ByoipPrefixResource')
 
+const SandboxStateSchema = z
+  .enum([
+    'SANDBOX_STATE_UNSPECIFIED',
+    'SANDBOX_STATE_RUNNING',
+    'SANDBOX_STATE_PAUSED',
+    'SANDBOX_STATE_CREATING',
+  ])
+  .default('SANDBOX_STATE_UNSPECIFIED')
+  .openapi({
+    description:
+      'The state of a sandbox. Destroying, destroyed, and failed sandboxes are not returned.\n- `SANDBOX_STATE_RUNNING`: The sandbox is ready to use. - `SANDBOX_STATE_PAUSED`: The sandbox is paused. - `SANDBOX_STATE_CREATING`: The sandbox is still being created and cannot be\n  used yet. CreateSandbox answers only after the sandbox is running, so only\n  a concurrent get or list sees this state.',
+    example: 'SANDBOX_STATE_RUNNING',
+  })
+  .openapi('SandboxState')
+
+const SandboxSchema = z
+  .object({
+    sandbox_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The ID of the sandbox.',
+        example: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+      }),
+    template: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The name of the template the sandbox was created from.',
+        example: 'base',
+      }),
+    state: SandboxStateSchema,
+    size_slug: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The size of the sandbox, as a size slug.',
+        example: 's-1vcpu-2gb',
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        readOnly: true,
+        description: 'The time the sandbox was created, in ISO 8601 format.',
+        example: '2026-11-20T12:00:00Z',
+      }),
+  })
+  .openapi({
+    description: 'A sandbox.',
+    required: ['sandbox_id', 'template', 'state', 'created_at'],
+  })
+  .openapi('Sandbox')
+
+const Error_2Schema = z
+  .object({
+    id: z
+      .string()
+      .openapi({
+        description: 'A short, stable ID for the error, for example `not_found`.',
+        example: 'not_found',
+      }),
+    message: z
+      .string()
+      .openapi({
+        description: 'A message that explains the error.',
+        example: 'Sandbox not found for your team.',
+      }),
+    request_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The ID of the request. Give it to support when you report a problem.',
+        example: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      }),
+  })
+  .openapi({
+    description:
+      'The DigitalOcean-standard error body (`id`, `message`, `request_id`). The gateway builds it from the gRPC status.',
+    required: ['id', 'message'],
+  })
+  .openapi('Error_2')
+
+const SandboxCreateSchema = z
+  .object({
+    template: z
+      .string()
+      .openapi({
+        description: 'The name of the template to create the sandbox from.',
+        example: 'base',
+      }),
+    size_slug: z
+      .string()
+      .openapi({
+        description: 'The size of the sandbox, as a size slug. It must be an enabled size.',
+        example: 's-1vcpu-2gb',
+      }),
+    allow_internet_access: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Let the sandbox reach the internet. When unset or true, egress is unrestricted. When false, the sandbox can reach only the platform file-transfer host. Allow-lists of hosts and IPs are not part of this contract yet.',
+        example: true,
+      }),
+    env_vars: z
+      .record(z.string(), z.string())
+      .exactOptional()
+      .openapi({
+        description: 'Environment variables for the sandbox. The values are secrets.',
+        example: { MY_KEY: 'my-value' },
+      }),
+  })
+  .openapi({
+    description: 'The body of a create-sandbox request.',
+    required: ['template', 'size_slug'],
+  })
+  .openapi('SandboxCreate')
+
+const ImageSourceSchema = z
+  .object({
+    registry: z.string().exactOptional().openapi({ example: 'registry.digitalocean.com' }),
+    repository: z.string().exactOptional().openapi({ example: 'my-team/my-image' }),
+    tag: z.string().exactOptional().openapi({ example: 'v1' }),
+    digest: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'When set, preferred over tag for pulls.',
+        example: 'sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+      }),
+  })
+  .openapi({
+    description:
+      "Identifies a customer OCI image. Auth for private DOCR images is resolved server-side from the caller's team.",
+    required: [],
+  })
+  .openapi('ImageSource')
+
+const TemplateSpecSchema = z
+  .object({
+    base_template: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Accepted base template key (for example `coding-base`).',
+        example: 'coding-base',
+      }),
+    image: ImageSourceSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'The configuration returned on template and build resources.',
+    required: [],
+  })
+  .openapi('TemplateSpec')
+
+const TemplateStatusSchema = z
+  .enum([
+    'TEMPLATE_STATUS_UNSPECIFIED',
+    'TEMPLATE_STATUS_PENDING',
+    'TEMPLATE_STATUS_BUILDING',
+    'TEMPLATE_STATUS_READY',
+    'TEMPLATE_STATUS_FAILED',
+  ])
+  .default('TEMPLATE_STATUS_UNSPECIFIED')
+  .openapi({
+    description: 'The product status of a team custom template.',
+    example: 'TEMPLATE_STATUS_READY',
+  })
+  .openapi('TemplateStatus')
+
+const TemplateSchema = z
+  .object({
+    template_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The unique ID of the template.',
+        example: '11111111-2222-4333-8444-555555555555',
+      }),
+    name: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The template name.',
+        example: 'my-custom-template',
+      }),
+    spec: TemplateSpecSchema.exactOptional().openapi({ readOnly: true }),
+    status: TemplateStatusSchema,
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the template was created, in ISO 8601 format.',
+        example: '2026-11-20T12:00:00Z',
+      }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the template was last updated, in ISO 8601 format.',
+        example: '2026-11-20T12:05:00Z',
+      }),
+  })
+  .openapi({
+    description: 'A team custom sandbox template.',
+    required: ['template_id', 'name', 'status'],
+  })
+  .openapi('Template')
+
+const TemplateCreateSchema = z
+  .object({
+    name: z
+      .string()
+      .openapi({
+        description: 'Template name. Must not collide with a global base template name.',
+        example: 'my-custom-template',
+      }),
+    base_template: z
+      .string()
+      .openapi({
+        description: 'Accepted base template key to rebase onto (for example `coding-base`).',
+        example: 'coding-base',
+      }),
+    source_oci_ref: z
+      .string()
+      .openapi({
+        description:
+          'Customer OCI image reference (`registry/repository:tag` or `@digest`). Equivalent to E2B `fromImage`; parsed into an image source server-side.',
+        example: 'registry.digitalocean.com/my-team/my-image:v1',
+      }),
+  })
+  .openapi({
+    description: 'The body of a create-template request.',
+    required: ['name', 'base_template', 'source_oci_ref'],
+  })
+  .openapi('TemplateCreate')
+
+const TemplateUpdateSchema = z
+  .object({
+    base_template: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'When set, replaces the stored base template for the next build.',
+        example: 'coding-base',
+      }),
+    source_oci_ref: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'When set, replaces the customer image for the next build.',
+        example: 'registry.digitalocean.com/my-team/my-image:v2',
+      }),
+  })
+  .openapi({
+    description:
+      'The body of an update-template request. Omitted fields keep their previous values. The template ID is taken from the path.',
+    required: [],
+  })
+  .openapi('TemplateUpdate')
+
+const TemplateBuildStatusSchema = z
+  .enum([
+    'TEMPLATE_BUILD_STATUS_UNSPECIFIED',
+    'TEMPLATE_BUILD_STATUS_PENDING',
+    'TEMPLATE_BUILD_STATUS_BUILDING',
+    'TEMPLATE_BUILD_STATUS_SUCCEEDED',
+    'TEMPLATE_BUILD_STATUS_FAILED',
+  ])
+  .default('TEMPLATE_BUILD_STATUS_UNSPECIFIED')
+  .openapi({
+    description: 'The status of a single rebase build.',
+    example: 'TEMPLATE_BUILD_STATUS_SUCCEEDED',
+  })
+  .openapi('TemplateBuildStatus')
+
+const TemplateBuildSchema = z
+  .object({
+    build_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The unique ID of the build.',
+        example: '22222222-3333-4444-8555-666666666666',
+      }),
+    template_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The unique ID of the template.',
+        example: '11111111-2222-4333-8444-555555555555',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The template name at the time of the build.',
+        example: 'my-custom-template',
+      }),
+    spec: TemplateSpecSchema.exactOptional().openapi({ readOnly: true }),
+    status: TemplateBuildStatusSchema,
+    error: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'An error message when the build failed.',
+        example: '',
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the build was created, in ISO 8601 format.',
+        example: '2026-11-20T12:00:00Z',
+      }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the build was last updated, in ISO 8601 format.',
+        example: '2026-11-20T12:05:00Z',
+      }),
+  })
+  .openapi({
+    description: 'One rebase of a customer image onto a base template.',
+    required: ['build_id', 'template_id', 'status'],
+  })
+  .openapi('TemplateBuild')
+
+const SandboxCommandSchema = z
+  .object({
+    pid: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        readOnly: true,
+        description: 'The process ID of the command.',
+        example: 42,
+      }),
+    cmd: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The executable that was started.',
+        example: 'bash',
+      }),
+    cwd: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The working directory of the command.',
+        example: '/workspace',
+      }),
+  })
+  .openapi({ description: 'A command running in a sandbox.', required: ['pid', 'cmd'] })
+  .openapi('SandboxCommand')
+
+const SandboxCommandStartSchema = z
+  .object({
+    cmd: z
+      .string()
+      .openapi({
+        description:
+          'Executable (not a shell string). Use `cmd="bash"`, `args=["-lc", "..."]` for a shell.',
+        example: 'bash',
+      }),
+    args: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description: 'Arguments passed to the executable.',
+        example: ['-lc', 'echo hello'],
+      }),
+    cwd: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Working directory for the command.', example: '/workspace' }),
+    env_vars: z
+      .record(z.string(), z.string())
+      .exactOptional()
+      .openapi({
+        description: 'Environment variables for the command.',
+        example: { MY_KEY: 'my-value' },
+      }),
+    stdin: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'When true, leave stdin open for later writes.', example: false }),
+    timeout_seconds: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Zero means no timeout. Encoded as a string per protobuf JSON.',
+        example: '0',
+      }),
+  })
+  .openapi({ description: 'The body of a start-sandbox-command request.', required: ['cmd'] })
+  .openapi('SandboxCommandStart')
+
+const SandboxCommandSignalSchema = z
+  .enum([
+    'SANDBOX_COMMAND_SIGNAL_UNSPECIFIED',
+    'SANDBOX_COMMAND_SIGNAL_SIGTERM',
+    'SANDBOX_COMMAND_SIGNAL_SIGKILL',
+  ])
+  .default('SANDBOX_COMMAND_SIGNAL_UNSPECIFIED')
+  .openapi({
+    description: 'Signal to send to a sandbox command. Defaults to SIGTERM when unset.',
+    example: 'SANDBOX_COMMAND_SIGNAL_SIGTERM',
+  })
+  .openapi('SandboxCommandSignal')
+
+const SandboxCommandSignalRequestSchema = z
+  .object({ signal: SandboxCommandSignalSchema.exactOptional() })
+  .openapi({ description: 'The body of a signal-sandbox-command request.', required: [] })
+  .openapi('SandboxCommandSignalRequest')
+
+const SandboxCommandStdinSchema = z
+  .object({
+    data: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Base64-encoded stdin bytes.', example: 'aGVsbG8K' }),
+    eof: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'When true, close stdin after writing.', example: true }),
+  })
+  .openapi({ description: 'The body of a write-sandbox-command-stdin request.', required: [] })
+  .openapi('SandboxCommandStdin')
+
+const SandboxCommandStartedSchema = z
+  .object({
+    pid: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'The process ID of the started command.',
+        example: 42,
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('SandboxCommandStarted')
+
+const SandboxCommandExitSchema = z
+  .object({
+    exit_code: z
+      .int32()
+      .exactOptional()
+      .openapi({ description: 'The process exit code.', example: 0 }),
+    status: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'A short status string for the exit.', example: 'exited' }),
+    error: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'An error message when the process failed abnormally.',
+        example: '',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('SandboxCommandExit')
+
+const SandboxCommandKeepaliveSchema = z
+  .looseObject({})
+  .openapi({ description: 'An empty keepalive event on the attach stream.' })
+  .openapi('SandboxCommandKeepalive')
+
+const SandboxCommandEventSchema = z
+  .object({
+    started: SandboxCommandStartedSchema.exactOptional(),
+    stdout: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Base64-encoded stdout chunk.', example: 'aGVsbG8K' }),
+    stderr: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Base64-encoded stderr chunk.', example: '' }),
+    exit: SandboxCommandExitSchema.exactOptional(),
+    keepalive: SandboxCommandKeepaliveSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'One event on the attach stream. Exactly one of the fields is set per event.',
+    required: [],
+  })
+  .openapi('SandboxCommandEvent')
+
+const StreamErrorSchema = z
+  .object({
+    grpc_code: z.int32().exactOptional().openapi({ example: 5 }),
+    http_code: z.int32().exactOptional().openapi({ example: 404 }),
+    message: z.string().exactOptional().openapi({ example: 'not found' }),
+    http_status: z.string().exactOptional().openapi({ example: 'Not Found' }),
+    details: z
+      .array(
+        z
+          .object({
+            type_url: z
+              .string()
+              .exactOptional()
+              .openapi({ example: 'type.googleapis.com/google.rpc.Status' }),
+            value: z.string().exactOptional().openapi({ example: '' }),
+          })
+          .openapi({ required: [] }),
+      )
+      .exactOptional(),
+  })
+  .openapi({ description: 'A streaming transport error from the gateway.', required: [] })
+  .openapi('StreamError')
+
 const ScanSchema = z
   .object({
     id: z
@@ -62155,6 +62695,539 @@ const ByoipPrefixListResourcesResponse = {
   }),
 }
 
+const AllSandboxesResponse = {
+  description:
+    'The response is a JSON object with a `sandboxes` array and an optional `next_page_token` for cursor pagination.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          sandboxes: z.array(SandboxSchema).exactOptional(),
+          next_page_token: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description: 'The token for the next page. Empty on the last page.',
+              example: '',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Sandboxes Page': {
+          value: {
+            sandboxes: [
+              {
+                sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+                template: 'base',
+                state: 'SANDBOX_STATE_RUNNING',
+                size_slug: 's-1vcpu-2gb',
+                created_at: '2026-11-20T12:00:00Z',
+              },
+            ],
+            next_page_token: '',
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const ErrorsBadRequest_2Response = {
+  description: 'The request is not valid, or the sandbox cannot be changed in its current state.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'bad_request',
+        message: 'The sandbox cannot be paused in its current state.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const ErrorsForbidden_2Response = {
+  description: 'The caller does not have the required permission.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'forbidden',
+        message: 'You do not have permission to perform this action.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxResponse = {
+  description: 'The response is a JSON object with a `sandbox` key holding the sandbox.',
+  content: {
+    'application/json': {
+      schema: z.object({ sandbox: SandboxSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'Running Sandbox': {
+          value: {
+            sandbox: {
+              sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+              template: 'base',
+              state: 'SANDBOX_STATE_RUNNING',
+              size_slug: 's-1vcpu-2gb',
+              created_at: '2026-11-20T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxCreatedResponse = {
+  description: 'The sandbox was created and is running. `Location` is set to the new sandbox.',
+  content: {
+    'application/json': {
+      schema: z.object({ sandbox: SandboxSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'Created Sandbox': {
+          value: {
+            sandbox: {
+              sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+              template: 'base',
+              state: 'SANDBOX_STATE_RUNNING',
+              size_slug: 's-1vcpu-2gb',
+              created_at: '2026-11-20T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+    Location: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The URL of the newly created sandbox.',
+        example: '/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+        param: { required: false },
+      }),
+  }),
+}
+
+const ErrorsConflict_2Response = {
+  description: 'The request is valid, and this team cannot be given a sandbox right now.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'conflict',
+        message: 'The request could not be completed due to a conflict.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const ErrorsUnprocessableEntityResponse = {
+  description: 'A field is missing or not acceptable.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'unprocessable_entity',
+        message: 'A field is missing or not acceptable.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const TooManyRequestsTeamLimitResponse = {
+  description: 'The team is at its sandbox limit.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'too_many_requests',
+        message: 'The team is at its sandbox limit.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const AllTemplatesResponse = {
+  description:
+    'The response is a JSON object with a `templates` array and an optional `next_page_token` for cursor pagination.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          templates: z.array(TemplateSchema).exactOptional(),
+          next_page_token: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description: 'The token for the next page. Empty on the last page.',
+              example: '',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Templates Page': {
+          value: {
+            templates: [
+              {
+                template_id: '11111111-2222-4333-8444-555555555555',
+                name: 'my-custom-template',
+                status: 'TEMPLATE_STATUS_READY',
+                spec: {
+                  base_template: 'coding-base',
+                  image: {
+                    registry: 'registry.digitalocean.com',
+                    repository: 'my-team/my-image',
+                    tag: 'v1',
+                  },
+                },
+                created_at: '2026-11-20T12:00:00Z',
+                updated_at: '2026-11-20T12:05:00Z',
+              },
+            ],
+            next_page_token: '',
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const TemplateResponse = {
+  description: 'A successful response with a single template.',
+  content: {
+    'application/json': {
+      schema: z.object({ template: TemplateSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        Template: {
+          value: {
+            template: {
+              template_id: '11111111-2222-4333-8444-555555555555',
+              name: 'my-custom-template',
+              status: 'TEMPLATE_STATUS_READY',
+              spec: {
+                base_template: 'coding-base',
+                image: {
+                  registry: 'registry.digitalocean.com',
+                  repository: 'my-team/my-image',
+                  tag: 'v1',
+                },
+              },
+              created_at: '2026-11-20T12:00:00Z',
+              updated_at: '2026-11-20T12:05:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const TemplateCreatedResponse = {
+  description:
+    'The template was accepted and a build was started. `Location` may be set to the new template.',
+  content: {
+    'application/json': {
+      schema: z.object({ template: TemplateSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'Created Template': {
+          value: {
+            template: {
+              template_id: '11111111-2222-4333-8444-555555555555',
+              name: 'my-custom-template',
+              status: 'TEMPLATE_STATUS_PENDING',
+              spec: {
+                base_template: 'coding-base',
+                image: {
+                  registry: 'registry.digitalocean.com',
+                  repository: 'my-team/my-image',
+                  tag: 'v1',
+                },
+              },
+              created_at: '2026-11-20T12:00:00Z',
+              updated_at: '2026-11-20T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+    Location: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The URL of the newly created template.',
+        example: '/v2/sandboxes/templates/11111111-2222-4333-8444-555555555555',
+        param: { required: false },
+      }),
+  }),
+}
+
+const ErrorsNotFound_2Response = {
+  description: 'The requested sandbox or template was not found for your team.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'not_found',
+        message: 'Sandbox not found for your team.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const DeletedResponse = {
+  description: 'The sandbox was deleted. The response body is empty.',
+  content: { 'application/json': { schema: z.looseObject({}) } },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const AllTemplateBuildsResponse = {
+  description:
+    'The response is a JSON object with a `builds` array and an optional `next_page_token` for cursor pagination.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          builds: z.array(TemplateBuildSchema).exactOptional(),
+          next_page_token: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description: 'The token for the next page. Empty on the last page.',
+              example: '',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Template Builds Page': {
+          value: {
+            builds: [
+              {
+                build_id: '22222222-3333-4444-8555-666666666666',
+                template_id: '11111111-2222-4333-8444-555555555555',
+                name: 'my-custom-template',
+                status: 'TEMPLATE_BUILD_STATUS_SUCCEEDED',
+                spec: {
+                  base_template: 'coding-base',
+                  image: {
+                    registry: 'registry.digitalocean.com',
+                    repository: 'my-team/my-image',
+                    tag: 'v1',
+                  },
+                },
+                created_at: '2026-11-20T12:00:00Z',
+                updated_at: '2026-11-20T12:05:00Z',
+              },
+            ],
+            next_page_token: '',
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const TemplateBuildResponse = {
+  description: 'A successful response with a single template build.',
+  content: {
+    'application/json': {
+      schema: z.object({ build: TemplateBuildSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'Template Build': {
+          value: {
+            build: {
+              build_id: '22222222-3333-4444-8555-666666666666',
+              template_id: '11111111-2222-4333-8444-555555555555',
+              name: 'my-custom-template',
+              status: 'TEMPLATE_BUILD_STATUS_SUCCEEDED',
+              spec: {
+                base_template: 'coding-base',
+                image: {
+                  registry: 'registry.digitalocean.com',
+                  repository: 'my-team/my-image',
+                  tag: 'v1',
+                },
+              },
+              created_at: '2026-11-20T12:00:00Z',
+              updated_at: '2026-11-20T12:05:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const AllSandboxCommandsResponse = {
+  description: 'The response is a JSON object with a `commands` array of running commands.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({ commands: z.array(SandboxCommandSchema).exactOptional() })
+        .openapi({ required: [] }),
+      examples: {
+        'Commands List': { value: { commands: [{ pid: 42, cmd: 'bash', cwd: '/workspace' }] } },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxCommandStartedResponse = {
+  description: 'The command was started. The process keeps running after this call returns.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          pid: z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64(),
+            )
+            .exactOptional()
+            .openapi({
+              type: 'integer',
+              format: 'int64',
+              description: 'The process ID of the started command.',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: { 'Started Command': { value: { pid: 42 } } },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxCommandStdinWrittenResponse = {
+  description: 'Stdin was written to the command.',
+  content: {
+    'application/json': { schema: z.looseObject({}), examples: { 'Stdin Written': { value: {} } } },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxCommandStreamResponse = {
+  description:
+    'A streaming response of command events. Each chunk is a JSON object with either `result` (a sandbox command event) or `error` (a stream transport error), matching the grpc-gateway stream envelope.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          result: SandboxCommandEventSchema.exactOptional(),
+          error: StreamErrorSchema.exactOptional(),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Started Event': { value: { result: { started: { pid: 42 } } } },
+        'Stdout Event': { value: { result: { stdout: 'aGVsbG8K' } } },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
 const ScansResponse = {
   description:
     'The response will be a JSON object with a key called `scans`. This will be set to an array of objects, each of which will contain the standard attributes associated with a scan.',
@@ -68088,6 +69161,112 @@ const ByoipPrefixParamsSchema = z
       required: true,
       schema: { type: 'string', format: 'uuid', minimum: 1 },
       example: 'f47ac10b-58cc-4372-a567-0e02b2c3d479',
+    },
+  })
+
+const ParametersPageSizeParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int32(),
+  )
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'page_size',
+      required: false,
+      description: 'The maximum number of sandboxes to return.',
+      schema: { type: 'integer', format: 'int32', example: 50 },
+      example: 50,
+    },
+    example: 50,
+  })
+
+const ParametersPageTokenParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'page_token',
+      required: false,
+      description: 'The `next_page_token` of the previous page. Empty starts from the beginning.',
+      schema: { type: 'string', example: '' },
+      example: '',
+    },
+    example: '',
+  })
+
+const StateParamsSchema = SandboxStateSchema.openapi({
+  param: {
+    in: 'query',
+    name: 'state',
+    required: false,
+    description: 'Return only sandboxes in this state. When unset, return sandboxes in any state.',
+    schema: { $ref: '#/components/schemas/sandbox_state' },
+    example: 'SANDBOX_STATE_RUNNING',
+  },
+}).exactOptional()
+
+const TemplateIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'template_id',
+      description: 'The unique ID of the template.',
+      required: true,
+      schema: { type: 'string' },
+      example: '11111111-2222-4333-8444-555555555555',
+    },
+  })
+
+const BuildIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'build_id',
+      description: 'The unique ID of the template build.',
+      required: true,
+      schema: { type: 'string' },
+      example: '22222222-3333-4444-8555-666666666666',
+    },
+  })
+
+const SandboxIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'sandbox_id',
+      description: 'The unique ID of the sandbox.',
+      required: true,
+      schema: { type: 'string' },
+      example: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+    },
+  })
+
+const PidParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'pid',
+      description: 'The process ID of the command in the sandbox.',
+      required: true,
+      schema: { type: 'integer', format: 'int64' },
+      example: 42,
     },
   })
 
@@ -75824,7 +77003,33 @@ export const deleteV2HarnessRuntimeSessionsSessionIdRoute = createRoute({
         'ratelimit-reset': RatelimitResetHeaderSchema,
       }),
     },
-    429: TooManyRequestsResponse,
+    429: {
+      description:
+        'The API rate limit has been exceeded, or the removal was refused because the session holds a persistent workspace and the team already has too many workspaces being saved. In the second case nothing changed and the session keeps running. Repeat the same request after the number of seconds in the Retry-After header. A session without a workspace is never refused for this reason.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          example: {
+            id: 'too_many_requests',
+            message:
+              "too many of this team's workspaces are being saved; wait about 30 seconds and retry the removal",
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+        'Retry-After': z
+          .int()
+          .exactOptional()
+          .openapi({
+            description: 'Seconds to wait before repeating the request.',
+            example: 30,
+            param: { required: false },
+          }),
+      }),
+    },
     500: ServerErrorResponse,
     default: UnexpectedErrorResponse,
   },
@@ -94397,6 +95602,567 @@ export const getV2ByoipPrefixesByoipPrefixUuidIpsRoute = createRoute({
     default: UnexpectedErrorResponse,
   },
   security: [{ bearer_auth: ['byoip_prefix:read'] }],
+})
+
+export const getV2SandboxesRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes',
+  tags: ['Sandboxes'],
+  summary: 'List Sandboxes',
+  description:
+    'List the sandboxes of your team. When more results exist, the response\ncarries a token for the next page.\n',
+  operationId: 'sandboxes_list',
+  request: {
+    query: z.object({
+      page_size: ParametersPageSizeParamsSchema,
+      page_token: ParametersPageTokenParamsSchema,
+      state: StateParamsSchema,
+    }),
+  },
+  responses: {
+    200: AllSandboxesResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const postV2SandboxesRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes',
+  tags: ['Sandboxes'],
+  summary: 'Create a Sandbox',
+  description:
+    'Create a sandbox from a template. A successful create responds `201 Created`,\nwith `Location` set to the new sandbox.\n',
+  operationId: 'sandboxes_create',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxCreateSchema,
+          examples: {
+            'Create Sandbox': {
+              value: { template: 'base', size_slug: 's-1vcpu-2gb', allow_internet_access: true },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: SandboxResponse,
+    201: SandboxCreatedResponse,
+    400: {
+      description: 'The body is not valid JSON, or it contains an unknown field.',
+      content: { 'application/json': { schema: Error_2Schema } },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: {
+      description: 'Template not found.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'not_found',
+            message: 'Template not found.',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    409: ErrorsConflict_2Response,
+    422: ErrorsUnprocessableEntityResponse,
+    429: TooManyRequestsTeamLimitResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:create'] }],
+})
+
+export const getV2SandboxesTemplatesRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/templates',
+  tags: ['Sandboxes'],
+  summary: 'List Templates',
+  description:
+    "List your team's custom templates. Global base templates are not included;\npass them by name on sandbox create.\n",
+  operationId: 'sandboxes_list_templates',
+  request: {
+    query: z.object({
+      page_size: ParametersPageSizeParamsSchema,
+      page_token: ParametersPageTokenParamsSchema,
+    }),
+  },
+  responses: {
+    200: AllTemplatesResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_templates:read'] }],
+})
+
+export const postV2SandboxesTemplatesRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/templates',
+  tags: ['Sandboxes'],
+  summary: 'Create a Template',
+  description:
+    'Create a team custom template by rebasing a customer OCI image onto an\naccepted base template. Kicks an asynchronous build; poll get template /\nlist template builds. CPU and memory are chosen at sandbox create via\n`size_slug`, not at build time. There is no fluent build-step DSL or\nDockerfile API.\n',
+  operationId: 'sandboxes_create_template',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: TemplateCreateSchema,
+          examples: {
+            'Create Template': {
+              value: {
+                name: 'my-custom-template',
+                base_template: 'coding-base',
+                source_oci_ref: 'registry.digitalocean.com/my-team/my-image:v1',
+              },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: TemplateResponse,
+    201: TemplateCreatedResponse,
+    400: {
+      description: 'The body is not valid JSON, or it contains an unknown field.',
+      content: { 'application/json': { schema: Error_2Schema } },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    409: ErrorsConflict_2Response,
+    422: ErrorsUnprocessableEntityResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_templates:create'] }],
+})
+
+export const getV2SandboxesTemplatesTemplateIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/templates/{template_id}',
+  tags: ['Sandboxes'],
+  summary: 'Retrieve a Template',
+  description: 'Retrieve a team custom template by ID. The template must belong to your team.\n',
+  operationId: 'sandboxes_get_template',
+  request: { params: z.object({ template_id: TemplateIdParamsSchema }) },
+  responses: {
+    200: TemplateResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_templates:read'] }],
+})
+
+export const putV2SandboxesTemplatesTemplateIdRoute = createRoute({
+  method: 'put',
+  path: '/v2/sandboxes/templates/{template_id}',
+  tags: ['Sandboxes'],
+  summary: 'Update a Template',
+  description:
+    "Update a team custom template's `base_template` and/or `source_oci_ref` and\nkick a new build. Omitted fields keep their previous values.\n",
+  operationId: 'sandboxes_update_template',
+  request: {
+    params: z.object({ template_id: TemplateIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: TemplateUpdateSchema,
+          examples: {
+            'Update Template': {
+              value: { source_oci_ref: 'registry.digitalocean.com/my-team/my-image:v2' },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: TemplateResponse,
+    400: {
+      description: 'The body is not valid JSON, or it contains an unknown field.',
+      content: { 'application/json': { schema: Error_2Schema } },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    422: ErrorsUnprocessableEntityResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_templates:update'] }],
+})
+
+export const deleteV2SandboxesTemplatesTemplateIdRoute = createRoute({
+  method: 'delete',
+  path: '/v2/sandboxes/templates/{template_id}',
+  tags: ['Sandboxes'],
+  summary: 'Delete a Template',
+  description: 'Delete a team custom template.\n',
+  operationId: 'sandboxes_delete_template',
+  request: { params: z.object({ template_id: TemplateIdParamsSchema }) },
+  responses: {
+    200: DeletedResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_templates:delete'] }],
+})
+
+export const getV2SandboxesTemplatesTemplateIdBuildsRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/templates/{template_id}/builds',
+  tags: ['Sandboxes'],
+  summary: 'List Template Builds',
+  description: 'List builds for a team custom template.\n',
+  operationId: 'sandboxes_list_template_builds',
+  request: {
+    params: z.object({ template_id: TemplateIdParamsSchema }),
+    query: z.object({
+      page_size: ParametersPageSizeParamsSchema,
+      page_token: ParametersPageTokenParamsSchema,
+    }),
+  },
+  responses: {
+    200: AllTemplateBuildsResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_templates:read'] }],
+})
+
+export const getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/templates/{template_id}/builds/{build_id}',
+  tags: ['Sandboxes'],
+  summary: 'Retrieve a Template Build',
+  description: 'Retrieve a build for a team custom template.\n',
+  operationId: 'sandboxes_get_template_build',
+  request: {
+    params: z.object({ template_id: TemplateIdParamsSchema, build_id: BuildIdParamsSchema }),
+  },
+  responses: {
+    200: TemplateBuildResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_templates:read'] }],
+})
+
+export const getV2SandboxesSandboxIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/{sandbox_id}',
+  tags: ['Sandboxes'],
+  summary: 'Retrieve an Existing Sandbox',
+  description:
+    'Retrieve details about an existing sandbox by its ID. The sandbox must belong\nto your team.\n',
+  operationId: 'sandboxes_get',
+  request: { params: z.object({ sandbox_id: SandboxIdParamsSchema }) },
+  responses: {
+    200: SandboxResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const deleteV2SandboxesSandboxIdRoute = createRoute({
+  method: 'delete',
+  path: '/v2/sandboxes/{sandbox_id}',
+  tags: ['Sandboxes'],
+  summary: 'Delete a Sandbox',
+  description: 'Delete a sandbox.\n',
+  operationId: 'sandboxes_delete',
+  request: { params: z.object({ sandbox_id: SandboxIdParamsSchema }) },
+  responses: {
+    200: DeletedResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:delete'] }],
+})
+
+export const postV2SandboxesSandboxIdPauseRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/pause',
+  tags: ['Sandboxes'],
+  summary: 'Pause a Sandbox',
+  description:
+    'Pause a running sandbox. Resume it to use it again. An ephemeral sandbox\ncannot be paused.\n',
+  operationId: 'sandboxes_post_pause',
+  request: { params: z.object({ sandbox_id: SandboxIdParamsSchema }) },
+  responses: {
+    200: SandboxResponse,
+    400: {
+      description: 'The sandbox cannot be paused in its current state.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'bad_request',
+            message: 'The sandbox cannot be paused in its current state.',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdResumeRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/resume',
+  tags: ['Sandboxes'],
+  summary: 'Resume a Sandbox',
+  description: 'Resume a paused sandbox. Resuming a running sandbox changes nothing.\n',
+  operationId: 'sandboxes_post_resume',
+  request: { params: z.object({ sandbox_id: SandboxIdParamsSchema }) },
+  responses: {
+    200: SandboxResponse,
+    400: {
+      description: 'The sandbox cannot be resumed in its current state.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'bad_request',
+            message: 'The sandbox cannot be resumed in its current state.',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const getV2SandboxesSandboxIdCommandsRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/{sandbox_id}/commands',
+  tags: ['Sandboxes'],
+  summary: 'List Sandbox Commands',
+  description: 'List running commands. Returns `pid`, `cmd`, and `cwd` only.\n',
+  operationId: 'sandboxes_list_commands',
+  request: { params: z.object({ sandbox_id: SandboxIdParamsSchema }) },
+  responses: {
+    200: AllSandboxCommandsResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const postV2SandboxesSandboxIdCommandsRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/commands',
+  tags: ['Sandboxes'],
+  summary: 'Start a Sandbox Command',
+  description:
+    'Start a command and return its `pid`. The process keeps running after this\ncall returns. Use the attach stream to read output.\n',
+  operationId: 'sandboxes_create_command',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxCommandStartSchema,
+          examples: {
+            'Start Bash': {
+              value: { cmd: 'bash', args: ['-lc', 'echo hello'], cwd: '/workspace' },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: SandboxCommandStartedResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdCommandsPidSignalRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/commands/{pid}/signal',
+  tags: ['Sandboxes'],
+  summary: 'Signal a Sandbox Command',
+  description: 'Send `SIGTERM` or `SIGKILL` by `pid`. Defaults to `SIGTERM`.\n',
+  operationId: 'sandboxes_post_commands_signal',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema, pid: PidParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxCommandSignalRequestSchema,
+          examples: { SIGTERM: { value: { signal: 'SANDBOX_COMMAND_SIGNAL_SIGTERM' } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: DeletedResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdCommandsPidStdinRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/commands/{pid}/stdin',
+  tags: ['Sandboxes'],
+  summary: 'Write Sandbox Command Stdin',
+  description: 'Write stdin to a command started with `stdin=true`. Set `eof` to close.\n',
+  operationId: 'sandboxes_post_commands_stdin',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema, pid: PidParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxCommandStdinSchema,
+          examples: { 'Write And Close': { value: { data: 'aGVsbG8K', eof: true } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: SandboxCommandStdinWrittenResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const getV2SandboxesSandboxIdCommandsPidStreamRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/{sandbox_id}/commands/{pid}/stream',
+  tags: ['Sandboxes'],
+  summary: 'Attach to a Sandbox Command',
+  description:
+    'Stream output from a running command by `pid`. Unknown or exited pids return\n`404`. Each streamed chunk is a JSON object with either `result` (a command\nevent) or `error` (a stream transport error).\n',
+  operationId: 'sandboxes_get_commands_stream',
+  request: { params: z.object({ sandbox_id: SandboxIdParamsSchema, pid: PidParamsSchema }) },
+  responses: {
+    200: SandboxCommandStreamResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
 })
 
 export const getV2SecurityScansRoute = createRoute({

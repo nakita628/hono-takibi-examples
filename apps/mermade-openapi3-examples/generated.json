@@ -44,6 +44,11 @@
         "sha256": "a6c611a8178348392b63fc488247c53e0fa6c68a7d20792ec1c99da7fe311439"
       }
     },
+    "failed": {
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
+      "error": "Cannot convert undefined or null to object"
+    },
     "typecheck": {
       "errors": 0
     }
@@ -733,8 +738,8 @@
       }
     },
     "failed": {
-      "hono-takibi": "0.35.12",
-      "date": "2026-11-25",
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
       "error": "https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.1/pass/comp_pathitems.yaml is not a valid Openapi API definition"
     }
   },
@@ -750,8 +755,8 @@
       }
     },
     "failed": {
-      "hono-takibi": "0.35.12",
-      "date": "2026-11-25",
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
       "error": "https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.1/pass/info_summary.yaml is not a valid Openapi API definition"
     }
   },
@@ -767,8 +772,8 @@
       }
     },
     "failed": {
-      "hono-takibi": "0.35.12",
-      "date": "2026-11-25",
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
       "error": "https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.1/pass/license_identifier.yaml is not a valid Openapi API definition"
     }
   },
@@ -799,8 +804,8 @@
       }
     },
     "failed": {
-      "hono-takibi": "0.35.12",
-      "date": "2026-11-25",
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
       "error": "https://raw.githubusercontent.com/Mermade/openapi3-examples/master/3.1/pass/minimal_comp.yaml is not a valid Openapi API definition"
     }
   },

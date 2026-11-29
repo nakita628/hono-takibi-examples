@@ -850,6 +850,64 @@ const DevicePairingCapabilitiesSchema = z
   })
   .openapi('DevicePairingCapabilities')
 
+const OfflineVaultPolicySchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .openapi({ description: 'The administrator allows offline vaults on this instance' }),
+    allowed: z
+      .boolean()
+      .openapi({
+        description:
+          'enabled, the caller is not an administrator, and holds an allowed role. false: the client erases its copy',
+      }),
+    reason: z
+      .union([
+        z.literal(null),
+        z.literal('disabled'),
+        z.literal('admin'),
+        z.literal('role_not_allowed'),
+      ])
+      .nullable()
+      .openapi({ description: 'Why allowed is false; null when allowed' }),
+    retention_days: z
+      .object({
+        max: z
+          .int()
+          .min(1)
+          .max(365)
+          .openapi({ description: 'Longest time a copy may live without a successful contact' }),
+        default: z.int().min(1),
+      })
+      .openapi({ required: ['max', 'default'] }),
+    totp_allowed: z
+      .boolean()
+      .openapi({
+        description:
+          'TOTP secrets may be kept in the copy. false: the client drops them before storing',
+      }),
+    personal_folders_allowed: z
+      .boolean()
+      .openapi({ description: 'Items of personal folders may be kept in the copy' }),
+    min_sync_interval_minutes: z
+      .int()
+      .min(15)
+      .max(1440)
+      .openapi({ description: 'Shortest interval between two automatic synchronizations' }),
+  })
+  .openapi({
+    required: [
+      'enabled',
+      'allowed',
+      'reason',
+      'retention_days',
+      'totp_allowed',
+      'personal_folders_allowed',
+      'min_sync_interval_minutes',
+    ],
+  })
+  .openapi('OfflineVaultPolicy')
+
 const SecureSendPolicySchema = z
   .object({
     enabled: z
@@ -2343,6 +2401,27 @@ export const deleteWebauthnDeleteRoute = createRoute({
     401: UnauthorizedResponse,
     403: ForbiddenResponse,
     404: NotFoundResponse,
+    405: MethodNotAllowedResponse,
+    429: RateLimitedResponse,
+    500: InternalErrorResponse,
+    503: ApiDisabledResponse,
+  },
+})
+
+export const getOfflineVaultPolicyRoute = createRoute({
+  method: 'get',
+  path: '/offlineVault/policy',
+  summary: 'Offline vault policy for the browser extension',
+  description:
+    'Whether the caller may keep an encrypted copy of their items on their computer, and within which limits. Always 200. A client erases its copy when allowed is false, and when retention_days.max elapses without a successful contact. The copy itself is read through item/inFolders and item/changes. Not counted as user activity.',
+  operationId: 'offlineVaultPolicy',
+  responses: {
+    200: {
+      description: 'Policy',
+      content: { 'application/json': { schema: OfflineVaultPolicySchema } },
+    },
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
     405: MethodNotAllowedResponse,
     429: RateLimitedResponse,
     500: InternalErrorResponse,

@@ -155,6 +155,10 @@ export async function deleteWebauthnDelete(
   return await parseResponse(client.webauthn.delete.$delete(args, options))
 }
 
+export async function getOfflineVaultPolicy(options?: ClientRequestOptions) {
+  return await parseResponse(client.offlineVault.policy.$get(undefined, options))
+}
+
 export async function getSecureSendPolicy(options?: ClientRequestOptions) {
   return await parseResponse(client.secureSend.policy.$get(undefined, options))
 }

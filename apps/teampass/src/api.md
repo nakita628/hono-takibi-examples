@@ -3919,6 +3919,137 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## Offline vault policy for the browser extension
+
+<a id="opIdofflineVaultPolicy"></a>
+
+> Code samples
+
+```bash
+curl http://localhost/api/v1/offlineVault/policy \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /offlineVault/policy`
+
+Whether the caller may keep an encrypted copy of their items on their computer, and within which limits. Always 200. A client erases its copy when allowed is false, and when retention_days.max elapses without a successful contact. The copy itself is read through item/inFolders and item/changes. Not counted as user activity.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "enabled": true,
+  "allowed": true,
+  "reason": null,
+  "retention_days": {
+    "max": 1,
+    "default": 1
+  },
+  "totp_allowed": true,
+  "personal_folders_allowed": true,
+  "min_sync_interval_minutes": 15
+}
+```
+
+> 401 Response
+
+```json
+{
+  "type": "about:blank",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "type": "about:blank",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "error": "string"
+}
+```
+
+> 405 Response
+
+```json
+{
+  "type": "about:blank",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "error": "string"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "type": "about:blank",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "error": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "type": "about:blank",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "type": "about:blank",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "error": "string"
+}
+```
+
+<h3 id="offline-vault-policy-for-the-browser-extension-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Policy|[OfflineVaultPolicy](#schemaofflinevaultpolicy)|
+|401|Unauthorized|Missing, invalid or expired credentials/token|[Problem](#schemaproblem)|
+|403|Forbidden|Permission denied|[Problem](#schemaproblem)|
+|405|Method Not Allowed|HTTP method not supported for this endpoint (Allow header lists supported methods)|[Problem](#schemaproblem)|
+|429|Too Many Requests|Rate limit exceeded (api_rate_limit_per_minute, per user and per IP)|[Problem](#schemaproblem)|
+|500|Internal Server Error|Internal server error|[Problem](#schemaproblem)|
+|503|Service Unavailable|API disabled in TeamPass settings|[Problem](#schemaproblem)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|405|Allow|string||none|
+|429|Retry-After|integer||Seconds to wait before retrying|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## Secure Send policy for API clients
 
 <a id="opIdsecureSendPolicy"></a>
@@ -6567,6 +6698,49 @@ Passkey metadata. Key material is never returned.
 |credential_lifetime_days|integer|false|none|none|
 |ttl|integer|true|none|none|
 |poll_interval|integer|true|none|none|
+
+<h2 id="tocS_OfflineVaultPolicy">OfflineVaultPolicy</h2>
+<!-- backwards compatibility -->
+<a id="schemaofflinevaultpolicy"></a>
+<a id="schema_OfflineVaultPolicy"></a>
+<a id="tocSofflinevaultpolicy"></a>
+<a id="tocsofflinevaultpolicy"></a>
+
+```json
+{
+  "enabled": true,
+  "allowed": true,
+  "reason": null,
+  "retention_days": {
+    "max": 1,
+    "default": 1
+  },
+  "totp_allowed": true,
+  "personal_folders_allowed": true,
+  "min_sync_interval_minutes": 15
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|true|none|The administrator allows offline vaults on this instance|
+|allowed|boolean|true|none|enabled, the caller is not an administrator, and holds an allowed role. false: the client erases its copy|
+|reason|string \| null|true|none|Why allowed is false; null when allowed|
+|retention_days|object|true|none|none|
+|totp_allowed|boolean|true|none|TOTP secrets may be kept in the copy. false: the client drops them before storing|
+|personal_folders_allowed|boolean|true|none|Items of personal folders may be kept in the copy|
+|min_sync_interval_minutes|integer|true|none|Shortest interval between two automatic synchronizations|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|reason|null|
+|reason|disabled|
+|reason|admin|
+|reason|role_not_allowed|
 
 <h2 id="tocS_SecureSendPolicy">SecureSendPolicy</h2>
 <!-- backwards compatibility -->

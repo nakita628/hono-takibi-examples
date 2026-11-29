@@ -1,3 +1,5 @@
 export * from './server'
+export * from './capabilities'
 export * from './openapi-json'
+export * from './auth'
 export * from './openapi-yaml'

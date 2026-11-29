@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFolderDeleteRoute,
   getFolderListFoldersRoute,
   getFolderWritableFoldersRoute,
   postFolderCreateRoute,
   putFolderUpdateRoute,
+  deleteFolderDeleteRoute,
 } from '../routes'
 
 export const getFolderListFoldersRouteHandler: RouteHandler<

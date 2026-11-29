@@ -1,11 +1,5 @@
-import { injectMutation, mutationOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateMutationOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectMutation, mutationOptions } from '@tanstack/angular-query'
+import type { CreateMutationOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -51,7 +45,6 @@ export function injectPostApiV1Events<TError = DefaultError, TOnMutateResult = u
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -63,7 +56,7 @@ export function injectPostApiV1Events<TError = DefaultError, TOnMutateResult = u
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV3BatchesMutationKey() {
@@ -104,7 +97,6 @@ export function injectPostApiV3Batches<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -116,7 +108,7 @@ export function injectPostApiV3Batches<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV3BatchesBatchIdItemsMutationKey() {
@@ -170,7 +162,6 @@ export function injectPostApiV3BatchesBatchIdItems<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -183,5 +174,5 @@ export function injectPostApiV3BatchesBatchIdItems<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

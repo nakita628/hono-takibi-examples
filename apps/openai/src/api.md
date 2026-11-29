@@ -59226,6 +59226,9 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
   "object": "list",
   "data": [
     {
+      "access_programs": {
+        "cyber": "standard"
+      },
       "prompt_cache_options": {
         "ttl": "30m"
       },
@@ -59513,6 +59516,9 @@ curl https://api.openai.com/v1/agents/sessions \
       "string"
     ],
     "input": "string",
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -59585,6 +59591,9 @@ Creates a managed agent session, optionally submits initial input, and returns t
     "string"
   ],
   "input": "string",
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -59613,6 +59622,7 @@ Creates a managed agent session, optionally submits initial input, and returns t
 |» input|body|[CreateSessionInputParam](#schemacreatesessioninputparam) \| null|false|Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.|
 |» » *anyOf*|body|[CreateSessionInputParam](#schemacreatesessioninputparam)|false|Initial input submitted when creating a session.|
 |» » *anyOf*|body|null|false|none|
+|» access_programs|body|[AccessProgramsParam-2](#schemaaccessprogramsparam-2)|false|Cyber access program for all turns in this session. Omit to use the model default.|
 |» prompt_cache_options|body|[PromptCacheOptionsParam-2](#schemapromptcacheoptionsparam-2) \| null|false|Default prompt cache lifetime for turns in this session. Omit to use the model default.|
 |» » *anyOf*|body|[PromptCacheOptionsParam-2](#schemapromptcacheoptionsparam-2)|false|none|
 |» » *anyOf*|body|null|false|none|
@@ -59632,6 +59642,9 @@ Creates a managed agent session, optionally submits initial input, and returns t
 
 ```json
 {
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -59875,6 +59888,9 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
 ```json
 {
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -60103,6 +60119,9 @@ curl https://api.openai.com/v1/agents/sessions/string \
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -60148,6 +60167,9 @@ Updates session tools, vaults, metadata, model, reasoning effort, service tier, 
 
 ```json
 {
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -60191,6 +60213,9 @@ Updates session tools, vaults, metadata, model, reasoning effort, service tier, 
 |---|---|---|---|---|
 |session_id|path|string|true|The ID of the session.|
 |body|body|[UpdateAgentSessionParams](#schemaupdateagentsessionparams)|false|none|
+|» access_programs|body|[AccessProgramsUpdateParam](#schemaaccessprogramsupdateparam) \| null|false|Cyber program for subsequent turns. Send null to restore the model default.|
+|» » *anyOf*|body|[AccessProgramsUpdateParam](#schemaaccessprogramsupdateparam)|false|none|
+|» » *anyOf*|body|null|false|none|
 |» prompt_cache_options|body|[PromptCacheOptionsParam-2](#schemapromptcacheoptionsparam-2) \| null|false|Default prompt cache lifetime for future turns. Send null to clear the session default.|
 |» » *anyOf*|body|[PromptCacheOptionsParam-2](#schemapromptcacheoptionsparam-2)|false|none|
 |» » *anyOf*|body|null|false|none|
@@ -60216,6 +60241,9 @@ Updates session tools, vaults, metadata, model, reasoning effort, service tier, 
 
 ```json
 {
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -125318,6 +125346,46 @@ A deleted reusable environment template.
 |---|---|
 |object|agent.environment.template.deleted|
 
+<h2 id="tocS_CyberAccessProgramResource">CyberAccessProgramResource</h2>
+<!-- backwards compatibility -->
+<a id="schemacyberaccessprogramresource"></a>
+<a id="schema_CyberAccessProgramResource"></a>
+<a id="tocScyberaccessprogramresource"></a>
+<a id="tocscyberaccessprogramresource"></a>
+
+```json
+"standard"
+```
+
+Cyber access program selected for a session.
+
+<h2 id="tocS_AccessProgramsResource">AccessProgramsResource</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccessprogramsresource"></a>
+<a id="schema_AccessProgramsResource"></a>
+<a id="tocSaccessprogramsresource"></a>
+<a id="tocsaccessprogramsresource"></a>
+
+```json
+{
+  "cyber": "standard"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cyber|[CyberAccessProgramResource](#schemacyberaccessprogramresource)|true|none|The cyber access program explicitly selected for this session.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|cyber|standard|
+|cyber|daybreak_blue|
+|cyber|daybreak_red|
+
 <h2 id="tocS_SessionReviewResource">SessionReviewResource</h2>
 <!-- backwards compatibility -->
 <a id="schemasessionreviewresource"></a>
@@ -125996,6 +126064,9 @@ The execution environment for a session.
 
 ```json
 {
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -126094,6 +126165,7 @@ A Managed Agents session.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|access_programs|[AccessProgramsResource](#schemaaccessprogramsresource)|false|none|Access programs explicitly selected for this session. Omitted when the session uses the model default.|
 |prompt_cache_options|[PromptCacheOptionsResource](#schemapromptcacheoptionsresource) \| null|false|none|Default prompt cache lifetime for turns in this session, when configured.|
 |review|[SessionReviewResource](#schemasessionreviewresource)|false|none|Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.|
 |spend_control|[SessionBudgetControlResource](#schemasessionbudgetcontrolresource)|true|none|Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session. Consumption is null when unavailable.|
@@ -126135,6 +126207,9 @@ A Managed Agents session.
   "object": "list",
   "data": [
     {
+      "access_programs": {
+        "cyber": "standard"
+      },
       "prompt_cache_options": {
         "ttl": "30m"
       },
@@ -126304,6 +126379,46 @@ Initial input submitted when creating a session.
 |*oneOf*|string|false|none|none|
 |*oneOf*|[[InputMessageParam](#schemainputmessageparam)]|false|none|none|
 
+<h2 id="tocS_CyberAccessProgramParam">CyberAccessProgramParam</h2>
+<!-- backwards compatibility -->
+<a id="schemacyberaccessprogramparam"></a>
+<a id="schema_CyberAccessProgramParam"></a>
+<a id="tocScyberaccessprogramparam"></a>
+<a id="tocscyberaccessprogramparam"></a>
+
+```json
+"standard"
+```
+
+Cyber access program selected for a session.
+
+<h2 id="tocS_AccessProgramsParam-2">AccessProgramsParam-2</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccessprogramsparam-2"></a>
+<a id="schema_AccessProgramsParam-2"></a>
+<a id="tocSaccessprogramsparam-2"></a>
+<a id="tocsaccessprogramsparam-2"></a>
+
+```json
+{
+  "cyber": "standard"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cyber|[CyberAccessProgramParam](#schemacyberaccessprogramparam)|false|none|Selects a cyber access program compatible with the model. Daybreak requires access to the selected tier. Omit to use the model default.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|cyber|standard|
+|cyber|daybreak_blue|
+|cyber|daybreak_red|
+
 <h2 id="tocS_PromptCacheTtlParam">PromptCacheTtlParam</h2>
 <!-- backwards compatibility -->
 <a id="schemapromptcachettlparam"></a>
@@ -126427,6 +126542,9 @@ Options for a Managed Agents session event stream.
     "string"
   ],
   "input": "string",
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -126451,6 +126569,7 @@ Parameters for creating a Managed Agents session.
 |agent_id|string|false|none|The ID of a saved reusable agent. Omit `agent` to use its configuration unchanged.|
 |vault_ids|[string]|false|none|The IDs of vaults made available to the session.|
 |input|[CreateSessionInputParam](#schemacreatesessioninputparam) \| null|false|none|Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.|
+|access_programs|[AccessProgramsParam-2](#schemaaccessprogramsparam-2)|false|none|Cyber access program for all turns in this session. Omit to use the model default.|
 |prompt_cache_options|[PromptCacheOptionsParam-2](#schemapromptcacheoptionsparam-2) \| null|false|none|Default prompt cache lifetime for turns in this session. Omit to use the model default.|
 |stream|boolean|false|none|Whether to stream session events as server-sent events. Defaults to `false`.|
 |stream_options|[SessionStreamOptionsParam](#schemasessionstreamoptionsparam)|false|none|Options for the event stream. Only allowed when `stream` is `true`.|
@@ -126976,6 +127095,9 @@ Emitted when command execution produces an output delta.
   "type": "agent.session.created",
   "event_id": "string",
   "session": {
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -127512,6 +127634,9 @@ Emitted when an item is added to a turn.
   "type": "agent.session.idle",
   "event_id": "string",
   "session": {
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -127635,6 +127760,9 @@ Emitted when a session becomes idle.
   "type": "agent.session.budget_reached",
   "event_id": "string",
   "session": {
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -127758,6 +127886,9 @@ Emitted when a session pauses because its spending limit was reached.
   "type": "agent.session.in_progress",
   "event_id": "string",
   "session": {
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -127881,6 +128012,9 @@ Emitted when a session starts processing a turn.
   "type": "agent.session.requires_action",
   "event_id": "string",
   "session": {
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -128004,6 +128138,9 @@ Emitted when a session is waiting for one or more required actions.
   "type": "agent.session.failed",
   "event_id": "string",
   "session": {
+    "access_programs": {
+      "cyber": "standard"
+    },
     "prompt_cache_options": {
       "ttl": "30m"
     },
@@ -128875,6 +129012,25 @@ An event emitted by a Managed Agents session.
 |*oneOf*|[SessionEventAgentSessionTurnReasoningSummaryTextDelta](#schemasessioneventagentsessionturnreasoningsummarytextdelta)|false|none|Emitted when text is appended to a reasoning summary.|
 |*oneOf*|[SessionEventAgentSessionTurnReasoningSummaryTextDone](#schemasessioneventagentsessionturnreasoningsummarytextdone)|false|none|Emitted when a reasoning summary content part is complete.|
 
+<h2 id="tocS_AccessProgramsUpdateParam">AccessProgramsUpdateParam</h2>
+<!-- backwards compatibility -->
+<a id="schemaaccessprogramsupdateparam"></a>
+<a id="schema_AccessProgramsUpdateParam"></a>
+<a id="tocSaccessprogramsupdateparam"></a>
+<a id="tocsaccessprogramsupdateparam"></a>
+
+```json
+{
+  "cyber": "standard"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cyber|[CyberAccessProgramParam](#schemacyberaccessprogramparam) \| null|false|none|Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.|
+
 <h2 id="tocS_UpdateSessionReasoningParam">UpdateSessionReasoningParam</h2>
 <!-- backwards compatibility -->
 <a id="schemaupdatesessionreasoningparam"></a>
@@ -128946,6 +129102,9 @@ Agent settings that can change after session creation.
 
 ```json
 {
+  "access_programs": {
+    "cyber": "standard"
+  },
   "prompt_cache_options": {
     "ttl": "30m"
   },
@@ -128989,6 +129148,7 @@ Fields to update on an existing session.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|access_programs|[AccessProgramsUpdateParam](#schemaaccessprogramsupdateparam) \| null|false|none|Cyber program for subsequent turns. Send null to restore the model default.|
 |prompt_cache_options|[PromptCacheOptionsParam-2](#schemapromptcacheoptionsparam-2) \| null|false|none|Default prompt cache lifetime for future turns. Send null to clear the session default.|
 |vault_ids|[string]|false|none|Replaces the session's referenced vaults. Omit to retain them; null or [] clears them.|
 |review|[SessionReviewParam](#schemasessionreviewparam)|false|none|Default action review for new root turns. Existing turns and their subagents keep their review mode.|

@@ -44,6 +44,10 @@ export function getMiscKey() {
   return ['misc'] as const
 }
 
+export function getOfflineVaultKey() {
+  return ['offlineVault'] as const
+}
+
 export function getOpenapiJsonKey() {
   return ['openapi.json'] as const
 }
@@ -1728,6 +1732,98 @@ export function useDeleteWebauthnDelete<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
     },
+    queryClient,
+  )
+}
+
+export function getOfflineVaultPolicyQueryKey() {
+  return ['offlineVault', '/offlineVault/policy'] as const
+}
+
+export function getOfflineVaultPolicyQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+  >,
+  TError = DefaultError,
+>(options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getOfflineVaultPolicyQueryKey>
+  >({
+    queryKey: getOfflineVaultPolicyQueryKey(),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.offlineVault.policy.$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function useOfflineVaultPolicy<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getOfflineVaultPolicyQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    { ...getOfflineVaultPolicyQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    queryClient,
+  )
+}
+
+export function useSuspenseOfflineVaultPolicy<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getOfflineVaultPolicyQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    { ...getOfflineVaultPolicyQueryOptions<TData, TError>(clientOptions), ...queryOptions },
     queryClient,
   )
 }

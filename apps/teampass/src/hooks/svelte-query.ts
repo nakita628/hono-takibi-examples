@@ -37,6 +37,10 @@ export function getMiscKey() {
   return ['misc'] as const
 }
 
+export function getOfflineVaultKey() {
+  return ['offlineVault'] as const
+}
+
 export function getOpenapiJsonKey() {
   return ['openapi.json'] as const
 }
@@ -1366,6 +1370,66 @@ export function createDeleteWebauthnDelete<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
+  }, queryClient)
+}
+
+export function getOfflineVaultPolicyQueryKey() {
+  return ['offlineVault', '/offlineVault/policy'] as const
+}
+
+export function getOfflineVaultPolicyQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+  >,
+  TError = DefaultError,
+>(options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getOfflineVaultPolicyQueryKey>
+  >({
+    queryKey: getOfflineVaultPolicyQueryKey(),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.offlineVault.policy.$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createOfflineVaultPolicy<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getOfflineVaultPolicyQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getOfflineVaultPolicyQueryOptions<TData, TError>(clientOptions), ...query }
   }, queryClient)
 }
 

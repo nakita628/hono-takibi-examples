@@ -6,9 +6,14 @@
     "config": "02f786b58a4b77fa844b852815af9c53c71daa6ac76d6d09ed6141fc6e58e7e6",
     "sources": {
       "https://raw.githubusercontent.com/coddingtonbear/obsidian-local-rest-api/main/docs/openapi.yaml": {
-        "etag": "W/\"558394fb6b8cd5975fe438daa6ff16a72a89188bf559a8293a904ab992859556\"",
-        "sha256": "f92ded5ed9ce5b10d66bdeefe8af906f0c2f6879c7ea0846a4536f1573b01eef"
+        "etag": "W/\"c7da84a7278243d462625d3ecf3ffb456b2d7917e8779fc7ec2823244db28ce4\"",
+        "sha256": "85c4a6589342c3cb34c989e308243beec67ad28d6c776106f5306ce3306f40f2"
       }
+    },
+    "failed": {
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
+      "error": "Unsupported OpenAPI version: 3.2.0. Swagger Parser only supports versions 3.1.0, 3.1.1, 3.1.2, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4"
     }
   }
 }

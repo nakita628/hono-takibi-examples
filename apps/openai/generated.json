@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.13",
-    "date": "2026-11-26",
+    "date": "2026-11-29",
     "generated": true,
     "config": "e675936c5c6c26ef4aa5f2fdbfea3095de1d226345d7fd711e3769a3440895c2",
     "sources": {
       "https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.yaml": {
-        "etag": "W/\"cd8b2aab9ab2b0f0b16f1050e5010181de1d0ed4b78b098327a355b2d3e13e53\"",
-        "sha256": "ae4c0ef3af8be217680eea63e6d66da71fba17a51c29b96330e7018f54166396"
+        "etag": "W/\"8f69e16be70d479cc606e6e55c6bae7349e7f1d5f77c3360303bfbe2823fa4af\"",
+        "sha256": "ef585fb8501e432359bf7af06a7c39c64e1eee530ab85bc41615f21c01fe65ca"
       }
     },
     "typecheck": {

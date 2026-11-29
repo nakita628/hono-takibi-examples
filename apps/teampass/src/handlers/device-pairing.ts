@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getDevicePairingCapabilitiesRoute,
-  postDevicePairingClaimRoute,
-  postDevicePairingConsumeRoute,
   postDevicePairingCredentialStatusRoute,
+  postDevicePairingClaimRoute,
   postDevicePairingStatusRoute,
+  postDevicePairingConsumeRoute,
 } from '../routes'
 
 export const getDevicePairingCapabilitiesRouteHandler: RouteHandler<

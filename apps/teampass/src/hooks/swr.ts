@@ -35,6 +35,10 @@ export function getMiscKey() {
   return ['misc'] as const
 }
 
+export function getOfflineVaultKey() {
+  return ['offlineVault'] as const
+}
+
 export function getOpenapiJsonKey() {
   return ['openapi.json'] as const
 }
@@ -1145,6 +1149,70 @@ export function useDeleteWebauthnDelete<TError = unknown>(options?: {
       async (_: Key, { arg }: { arg: InferRequestType<typeof client.webauthn.delete.$delete> }) =>
         parseResponse(client.webauthn.delete.$delete(arg, clientOptions)),
       restMutationOptions,
+    ),
+  }
+}
+
+export function getGetOfflineVaultPolicyKey() {
+  return ['offlineVault', '/offlineVault/policy'] as const
+}
+
+export function useGetOfflineVaultPolicy<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetOfflineVaultPolicyKey() : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.offlineVault.policy.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOfflineVaultPolicy<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>>
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetOfflineVaultPolicyKey() : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.offlineVault.policy.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.offlineVault.policy.$get(undefined, clientOptions)),
+      restSwrOptions,
     ),
   }
 }

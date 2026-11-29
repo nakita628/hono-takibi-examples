@@ -6215,6 +6215,105 @@ type ByoipPrefixResource = {
   resource?: string | undefined
   assigned_at?: string | undefined
 }
+type SandboxStateInput =
+  | 'SANDBOX_STATE_UNSPECIFIED'
+  | 'SANDBOX_STATE_RUNNING'
+  | 'SANDBOX_STATE_PAUSED'
+  | 'SANDBOX_STATE_CREATING'
+type SandboxState =
+  | 'SANDBOX_STATE_UNSPECIFIED'
+  | 'SANDBOX_STATE_RUNNING'
+  | 'SANDBOX_STATE_PAUSED'
+  | 'SANDBOX_STATE_CREATING'
+type Sandbox = {
+  sandbox_id: string
+  template: string
+  state: SandboxState
+  size_slug?: string | undefined
+  created_at: string
+}
+type Error_2 = { id: string; message: string; request_id?: string | undefined }
+type SandboxCreateInput = {
+  template: string
+  size_slug: string
+  allow_internet_access?: boolean
+  env_vars?: { [key: string]: string }
+}
+type ImageSource = {
+  registry?: string | undefined
+  repository?: string | undefined
+  tag?: string | undefined
+  digest?: string | undefined
+}
+type TemplateSpec = { base_template?: string | undefined; image?: ImageSource | undefined }
+type TemplateStatus =
+  | 'TEMPLATE_STATUS_UNSPECIFIED'
+  | 'TEMPLATE_STATUS_PENDING'
+  | 'TEMPLATE_STATUS_BUILDING'
+  | 'TEMPLATE_STATUS_READY'
+  | 'TEMPLATE_STATUS_FAILED'
+type Template = {
+  template_id: string
+  name: string
+  spec?: TemplateSpec | undefined
+  status: TemplateStatus
+  created_at?: string | undefined
+  updated_at?: string | undefined
+}
+type TemplateCreateInput = { name: string; base_template: string; source_oci_ref: string }
+type TemplateUpdateInput = { base_template?: string; source_oci_ref?: string }
+type TemplateBuildStatus =
+  | 'TEMPLATE_BUILD_STATUS_UNSPECIFIED'
+  | 'TEMPLATE_BUILD_STATUS_PENDING'
+  | 'TEMPLATE_BUILD_STATUS_BUILDING'
+  | 'TEMPLATE_BUILD_STATUS_SUCCEEDED'
+  | 'TEMPLATE_BUILD_STATUS_FAILED'
+type TemplateBuild = {
+  build_id: string
+  template_id: string
+  name?: string | undefined
+  spec?: TemplateSpec | undefined
+  status: TemplateBuildStatus
+  error?: string | undefined
+  created_at?: string | undefined
+  updated_at?: string | undefined
+}
+type SandboxCommand = { pid: bigint; cmd: string; cwd?: string | undefined }
+type SandboxCommandStartInput = {
+  cmd: string
+  args?: string[]
+  cwd?: string
+  env_vars?: { [key: string]: string }
+  stdin?: boolean
+  timeout_seconds?: string
+}
+type SandboxCommandSignalInput =
+  | 'SANDBOX_COMMAND_SIGNAL_UNSPECIFIED'
+  | 'SANDBOX_COMMAND_SIGNAL_SIGTERM'
+  | 'SANDBOX_COMMAND_SIGNAL_SIGKILL'
+type SandboxCommandSignalRequestInput = { signal?: SandboxCommandSignalInput }
+type SandboxCommandStdinInput = { data?: string; eof?: boolean }
+type SandboxCommandStarted = { pid?: bigint | undefined }
+type SandboxCommandExit = {
+  exit_code?: number | undefined
+  status?: string | undefined
+  error?: string | undefined
+}
+type SandboxCommandKeepalive = { [key: string]: unknown }
+type SandboxCommandEvent = {
+  started?: SandboxCommandStarted | undefined
+  stdout?: string | undefined
+  stderr?: string | undefined
+  exit?: SandboxCommandExit | undefined
+  keepalive?: SandboxCommandKeepalive | undefined
+}
+type StreamError = {
+  grpc_code?: number | undefined
+  http_code?: number | undefined
+  message?: string | undefined
+  http_status?: string | undefined
+  details?: { type_url?: string | undefined; value?: string | undefined }[] | undefined
+}
 type Scan = {
   id?: string | undefined
   status?: 'IN_PROGRESS' | 'COMPLETED' | 'FAILED' | 'CSPM_NOT_ENABLED' | 'SCAN_NOT_RUN' | undefined
@@ -39025,6 +39124,925 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { byoip_prefix_uuid: string } } & {
               query: { per_page?: unknown; page?: unknown }
             }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes': {
+      $get:
+        | {
+            input: {
+              query: { page_size?: unknown; page_token?: string; state?: SandboxStateInput }
+            }
+            output: { sandboxes?: Sandbox[] | undefined; next_page_token?: string | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: { page_size?: unknown; page_token?: string; state?: SandboxStateInput }
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: { page_size?: unknown; page_token?: string; state?: SandboxStateInput }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              query: { page_size?: unknown; page_token?: string; state?: SandboxStateInput }
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              query: { page_size?: unknown; page_token?: string; state?: SandboxStateInput }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: {
+              query: { page_size?: unknown; page_token?: string; state?: SandboxStateInput }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: {
+              query: { page_size?: unknown; page_token?: string; state?: SandboxStateInput }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+      $post:
+        | {
+            input: { json: SandboxCreateInput }
+            output: { sandbox?: Sandbox | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { json: SandboxCreateInput }
+            output: { sandbox?: Sandbox | undefined }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { json: SandboxCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | { input: { json: SandboxCreateInput }; output: Error; outputFormat: 'json'; status: 401 }
+        | {
+            input: { json: SandboxCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { json: SandboxCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { json: SandboxCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { json: SandboxCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { json: SandboxCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 429
+          }
+        | { input: { json: SandboxCreateInput }; output: Error; outputFormat: 'json'; status: 500 }
+        | { input: { json: SandboxCreateInput }; output: Error; outputFormat: 'json'; status: 200 }
+    }
+  } & {
+    '/v2/sandboxes/templates': {
+      $get:
+        | {
+            input: { query: { page_size?: unknown; page_token?: string } }
+            output: { templates?: Template[] | undefined; next_page_token?: string | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { page_size?: unknown; page_token?: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { query: { page_size?: unknown; page_token?: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { page_size?: unknown; page_token?: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { query: { page_size?: unknown; page_token?: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { query: { page_size?: unknown; page_token?: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+      $post:
+        | {
+            input: { json: TemplateCreateInput }
+            output: { template?: Template | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { json: TemplateCreateInput }
+            output: { template?: Template | undefined }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { json: TemplateCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | { input: { json: TemplateCreateInput }; output: Error; outputFormat: 'json'; status: 401 }
+        | {
+            input: { json: TemplateCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { json: TemplateCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { json: TemplateCreateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 422
+          }
+        | { input: { json: TemplateCreateInput }; output: Error; outputFormat: 'json'; status: 429 }
+        | { input: { json: TemplateCreateInput }; output: Error; outputFormat: 'json'; status: 500 }
+        | { input: { json: TemplateCreateInput }; output: Error; outputFormat: 'json'; status: 200 }
+    }
+  } & {
+    '/v2/sandboxes/templates/:template_id': {
+      $get:
+        | {
+            input: { param: { template_id: string } }
+            output: { template?: Template | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+      $put:
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: { template?: Template | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { template_id: string } } & { json: TemplateUpdateInput }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+      $delete:
+        | {
+            input: { param: { template_id: string } }
+            output: { [key: string]: unknown }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { template_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/templates/:template_id/builds': {
+      $get:
+        | {
+            input: { param: { template_id: string } } & {
+              query: { page_size?: unknown; page_token?: string }
+            }
+            output: { builds?: TemplateBuild[] | undefined; next_page_token?: string | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { template_id: string } } & {
+              query: { page_size?: unknown; page_token?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { template_id: string } } & {
+              query: { page_size?: unknown; page_token?: string }
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { template_id: string } } & {
+              query: { page_size?: unknown; page_token?: string }
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { template_id: string } } & {
+              query: { page_size?: unknown; page_token?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { template_id: string } } & {
+              query: { page_size?: unknown; page_token?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { template_id: string } } & {
+              query: { page_size?: unknown; page_token?: string }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/templates/:template_id/builds/:build_id': {
+      $get:
+        | {
+            input: { param: { template_id: string; build_id: string } }
+            output: { build?: TemplateBuild | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { template_id: string; build_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { template_id: string; build_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { template_id: string; build_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { template_id: string; build_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { template_id: string; build_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { template_id: string; build_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/:sandbox_id': {
+      $get:
+        | {
+            input: { param: { sandbox_id: string } }
+            output: { sandbox?: Sandbox | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+      $delete:
+        | {
+            input: { param: { sandbox_id: string } }
+            output: { [key: string]: unknown }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/:sandbox_id/pause': {
+      $post:
+        | {
+            input: { param: { sandbox_id: string } }
+            output: { sandbox?: Sandbox | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/:sandbox_id/resume': {
+      $post:
+        | {
+            input: { param: { sandbox_id: string } }
+            output: { sandbox?: Sandbox | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/:sandbox_id/commands': {
+      $get:
+        | {
+            input: { param: { sandbox_id: string } }
+            output: { commands?: SandboxCommand[] | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string } }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+      $post:
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: { pid?: bigint | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string } } & { json: SandboxCommandStartInput }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/:sandbox_id/commands/:pid/signal': {
+      $post:
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: { [key: string]: unknown }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandSignalRequestInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/:sandbox_id/commands/:pid/stdin': {
+      $post:
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: { [key: string]: unknown }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } } & {
+              json: SandboxCommandStdinInput
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/v2/sandboxes/:sandbox_id/commands/:pid/stream': {
+      $get:
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } }
+            output: { result?: SandboxCommandEvent | undefined; error?: StreamError | undefined }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } }
+            output: Error
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } }
+            output: Error_2
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } }
+            output: Error
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } }
+            output: Error
+            outputFormat: 'json'
+            status: 500
+          }
+        | {
+            input: { param: { sandbox_id: string; pid: unknown } }
             output: Error
             outputFormat: 'json'
             status: 200

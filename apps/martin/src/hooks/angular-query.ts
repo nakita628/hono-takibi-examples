@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -104,12 +96,11 @@ export function injectSourceIds<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSourceIdsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSourceIdsZXYQueryKey(
@@ -184,12 +175,11 @@ export function injectSourceIdsZXY<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSourceIdsZXYQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCacheSourceIdMutationKey() {
@@ -236,7 +226,6 @@ export function injectDeleteCacheSourceId<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -248,7 +237,7 @@ export function injectDeleteCacheSourceId<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCatalogQueryKey() {
@@ -294,12 +283,11 @@ export function injectCatalog<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCatalogQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getFontFontstackStartEndQueryKey(
@@ -374,7 +362,6 @@ export function injectFontFontstackStartEnd<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -382,7 +369,7 @@ export function injectFontFontstackStartEnd<
       ...getFontFontstackStartEndQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHealthQueryKey() {
@@ -424,12 +411,11 @@ export function injectHealth<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHealthQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcQueryKey() {
@@ -471,12 +457,11 @@ export function injectOgc<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcApiQueryKey() {
@@ -522,12 +507,11 @@ export function injectOgcApi<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcApiQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcCollectionsQueryKey() {
@@ -577,12 +561,11 @@ export function injectOgcCollections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcCollectionsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcCollectionsCollectionIdQueryKey(
@@ -657,7 +640,6 @@ export function injectOgcCollectionsCollectionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -665,7 +647,7 @@ export function injectOgcCollectionsCollectionId<
       ...getOgcCollectionsCollectionIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcCollectionsCollectionIdMapQueryKey(
@@ -740,7 +722,6 @@ export function injectOgcCollectionsCollectionIdMap<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -748,7 +729,7 @@ export function injectOgcCollectionsCollectionIdMap<
       ...getOgcCollectionsCollectionIdMapQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcCollectionsCollectionIdTilesQueryKey(
@@ -825,7 +806,6 @@ export function injectOgcCollectionsCollectionIdTiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -833,7 +813,7 @@ export function injectOgcCollectionsCollectionIdTiles<
       ...getOgcCollectionsCollectionIdTilesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcCollectionsCollectionIdTilesTileMatrixSetIdQueryKey(
@@ -930,7 +910,6 @@ export function injectOgcCollectionsCollectionIdTilesTileMatrixSetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -941,7 +920,7 @@ export function injectOgcCollectionsCollectionIdTilesTileMatrixSetId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcCollectionsCollectionIdTilesTileMatrixSetIdTileMatrixTileRowTileColQueryKey(
@@ -1046,7 +1025,6 @@ export function injectOgcCollectionsCollectionIdTilesTileMatrixSetIdTileMatrixTi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1057,7 +1035,7 @@ export function injectOgcCollectionsCollectionIdTilesTileMatrixSetIdTileMatrixTi
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcConformanceQueryKey() {
@@ -1107,12 +1085,11 @@ export function injectOgcConformance<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcConformanceQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcMapQueryKey(args: InferRequestType<typeof client.ogc.map.$get>) {
@@ -1159,12 +1136,11 @@ export function injectOgcMap<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcMapQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcMapTilesQueryKey() {
@@ -1214,12 +1190,11 @@ export function injectOgcMapTiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcMapTilesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcMapTilesTileMatrixSetIdQueryKey(
@@ -1294,7 +1269,6 @@ export function injectOgcMapTilesTileMatrixSetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1302,7 +1276,7 @@ export function injectOgcMapTilesTileMatrixSetId<
       ...getOgcMapTilesTileMatrixSetIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcMapTilesTileMatrixSetIdTileMatrixTileRowTileColQueryKey(
@@ -1403,7 +1377,6 @@ export function injectOgcMapTilesTileMatrixSetIdTileMatrixTileRowTileCol<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1414,7 +1387,7 @@ export function injectOgcMapTilesTileMatrixSetIdTileMatrixTileRowTileCol<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcStylesQueryKey() {
@@ -1462,12 +1435,11 @@ export function injectOgcStyles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcStylesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcStylesStyleIdQueryKey(
@@ -1536,12 +1508,11 @@ export function injectOgcStylesStyleId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcStylesStyleIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcStylesStyleIdMapQueryKey(
@@ -1616,12 +1587,11 @@ export function injectOgcStylesStyleIdMap<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcStylesStyleIdMapQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcStylesStyleIdMapTilesQueryKey(
@@ -1696,7 +1666,6 @@ export function injectOgcStylesStyleIdMapTiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1704,7 +1673,7 @@ export function injectOgcStylesStyleIdMapTiles<
       ...getOgcStylesStyleIdMapTilesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcStylesStyleIdMapTilesTileMatrixSetIdQueryKey(
@@ -1801,7 +1770,6 @@ export function injectOgcStylesStyleIdMapTilesTileMatrixSetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1812,7 +1780,7 @@ export function injectOgcStylesStyleIdMapTilesTileMatrixSetId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcStylesStyleIdMapTilesTileMatrixSetIdTileMatrixTileRowTileColQueryKey(
@@ -1914,7 +1882,6 @@ export function injectOgcStylesStyleIdMapTilesTileMatrixSetIdTileMatrixTileRowTi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1925,7 +1892,7 @@ export function injectOgcStylesStyleIdMapTilesTileMatrixSetIdTileMatrixTileRowTi
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOgcTileMatrixSetsQueryKey() {
@@ -1980,12 +1947,11 @@ export function injectOgcTileMatrixSets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getOgcTileMatrixSetsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getOgcTileMatrixSetsTileMatrixSetIdQueryKey(
@@ -2060,7 +2026,6 @@ export function injectOgcTileMatrixSetsTileMatrixSetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2068,7 +2033,7 @@ export function injectOgcTileMatrixSetsTileMatrixSetId<
       ...getOgcTileMatrixSetsTileMatrixSetIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSdfSpriteSourceIdsJsonQueryKey(
@@ -2143,7 +2108,6 @@ export function injectSdfSpriteSourceIdsJson<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2151,7 +2115,7 @@ export function injectSdfSpriteSourceIdsJson<
       ...getSdfSpriteSourceIdsJsonQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSdfSpriteSourceIdsPngQueryKey(
@@ -2226,7 +2190,6 @@ export function injectSdfSpriteSourceIdsPng<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2234,7 +2197,7 @@ export function injectSdfSpriteSourceIdsPng<
       ...getSdfSpriteSourceIdsPngQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSpriteSourceIdsJsonQueryKey(
@@ -2305,12 +2268,11 @@ export function injectSpriteSourceIdsJson<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSpriteSourceIdsJsonQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSpriteSourceIdsPngQueryKey(
@@ -2379,12 +2341,11 @@ export function injectSpriteSourceIdsPng<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSpriteSourceIdsPngQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getStyleStyleIdQueryKey(
@@ -2448,12 +2409,11 @@ export function injectStyleStyleId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getStyleStyleIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getStyleStyleIdZXYFormatQueryKey(
@@ -2532,7 +2492,6 @@ export function injectStyleStyleIdZXYFormat<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2540,7 +2499,7 @@ export function injectStyleStyleIdZXYFormat<
       ...getStyleStyleIdZXYFormatQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getStyleStyleIdStaticCameraSizeFormatQueryKey(
@@ -2637,7 +2596,6 @@ export function injectStyleStyleIdStaticCameraSizeFormat<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2645,7 +2603,7 @@ export function injectStyleStyleIdStaticCameraSizeFormat<
       ...getStyleStyleIdStaticCameraSizeFormatQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostStyleStyleIdStaticCameraSizeFormatMutationKey() {
@@ -2715,7 +2673,6 @@ export function injectPostStyleStyleIdStaticCameraSizeFormat<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2728,5 +2685,5 @@ export function injectPostStyleStyleIdStaticCameraSizeFormat<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

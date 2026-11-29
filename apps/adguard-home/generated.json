@@ -6,9 +6,14 @@
     "config": "5f5a9dfcaa1251a2ccb093e4bf4ba58d80d2bc185d9c19ca6900b11223eaf48f",
     "sources": {
       "https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/openapi/openapi.yaml": {
-        "etag": "W/\"767107232b55349f84626aa5347c3cdaba09c119e727c2e5bc25854f68489d2f\"",
-        "sha256": "9fa359722ddc238af521b517d7139288596feac19abb38992db369ba64154cfb"
+        "etag": "W/\"8b675e7a41b7641d676f4a37354891e605efde1c875add6323a9e5808427a49e\"",
+        "sha256": "062f317f7ff2c3abdb0fec44b1485c2d7dd8e4b5f5aa66fae0ac91374d5eb87f"
       }
+    },
+    "failed": {
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
+      "error": "Unsupported OpenAPI version: 3.2.0. Swagger Parser only supports versions 3.1.0, 3.1.1, 3.1.2, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4"
     }
   }
 }

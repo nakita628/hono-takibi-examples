@@ -7,8 +7,14 @@
     "sources": {
       "https://raw.githubusercontent.com/square/connect-api-specification/master/api.json": {
         "etag": "W/\"cfce73a3e466795d50cc7f4c31c0fb13c9013559fe8cfa7f4d14a3cc321154e6\"",
-        "sha256": "76e7cc8ba3fd94c162a3339531aafe798d5556ac34ae03e8253df815b49305f1"
+        "sha256": "76e7cc8ba3fd94c162a3339531aafe798d5556ac34ae03e8253df815b49305f1",
+        "canonical": "fe328d9fb6e5038341f78c3253a1a69f7dd629add27eab53832571fa2bfccbe4"
       }
+    },
+    "failed": {
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
+      "error": "Error downloading https://developer-production-s.squarecdn.com/schemas/v1/common.json: getaddrinfo ENOTFOUND developer-production-s.squarecdn.com"
     }
   }
 }

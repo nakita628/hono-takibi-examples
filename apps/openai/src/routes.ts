@@ -23339,6 +23339,20 @@ type AutomationInvocationResourceType = {
   error: z.infer<typeof AutomationInvocationErrorResourceSchema> | null
 }
 
+const CyberAccessProgramResourceSchema = z
+  .enum(['standard', 'daybreak_blue', 'daybreak_red'])
+  .openapi({ description: 'Cyber access program selected for a session.' })
+  .openapi('CyberAccessProgramResource')
+
+const AccessProgramsResourceSchema = z
+  .strictObject({
+    cyber: CyberAccessProgramResourceSchema.openapi({
+      description: 'The cyber access program explicitly selected for this session.',
+    }),
+  })
+  .openapi({ required: ['cyber'] })
+  .openapi('AccessProgramsResource')
+
 const PromptCacheTtlResourceSchema = z.enum(['30m', '12h']).openapi('PromptCacheTtlResource')
 
 const PromptCacheOptionsResourceSchema = z
@@ -24152,6 +24166,10 @@ const TokenUsageResourceSchema = z
 
 const SessionResourceSchema = z
   .strictObject({
+    access_programs: AccessProgramsResourceSchema.exactOptional().openapi({
+      description:
+        'Access programs explicitly selected for this session. Omitted when the session uses the model default.',
+    }),
     prompt_cache_options: z
       .union([PromptCacheOptionsResourceSchema, z.null().nullable()])
       .exactOptional()
@@ -68983,6 +69001,21 @@ const CreateSessionInputParamSchema = z
   .openapi({ description: 'Initial input submitted when creating a session.' })
   .openapi('CreateSessionInputParam')
 
+const CyberAccessProgramParamSchema = z
+  .enum(['standard', 'daybreak_blue', 'daybreak_red'])
+  .openapi({ description: 'Cyber access program selected for a session.' })
+  .openapi('CyberAccessProgramParam')
+
+const AccessProgramsParam_2Schema = z
+  .strictObject({
+    cyber: CyberAccessProgramParamSchema.exactOptional().openapi({
+      description:
+        'Selects a cyber access program compatible with the model. Daybreak requires access to the selected tier. Omit to use the model default.',
+    }),
+  })
+  .openapi({ required: [] })
+  .openapi('AccessProgramsParam_2')
+
 const PromptCacheTtlParamSchema = z
   .enum(['30m', '12h'])
   .openapi({ description: 'Minimum lifetime for prompt cache entries written during the turn.' })
@@ -69065,6 +69098,10 @@ const CreateAgentSessionParamsSchema = z
         description:
           'Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.',
       }),
+    access_programs: AccessProgramsParam_2Schema.exactOptional().openapi({
+      description:
+        'Cyber access program for all turns in this session. Omit to use the model default.',
+    }),
     prompt_cache_options: z
       .union([PromptCacheOptionsParam_2Schema, z.null().nullable()])
       .exactOptional()
@@ -69232,6 +69269,19 @@ const SessionEventSchema: z.ZodType<SessionEventType> = z
   })
   .openapi('SessionEvent')
 
+const AccessProgramsUpdateParamSchema = z
+  .strictObject({
+    cyber: z
+      .union([CyberAccessProgramParamSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('AccessProgramsUpdateParam')
+
 const UpdateSessionReasoningParamSchema = z
   .strictObject({
     effort: z
@@ -69278,6 +69328,12 @@ const UpdateSessionAgentParamSchema = z
 
 const UpdateAgentSessionParamsSchema = z
   .strictObject({
+    access_programs: z
+      .union([AccessProgramsUpdateParamSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description: 'Cyber program for subsequent turns. Send null to restore the model default.',
+      }),
     prompt_cache_options: z
       .union([PromptCacheOptionsParam_2Schema, z.null().nullable()])
       .exactOptional()

@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteWebauthnDeleteRoute,
+  postWebauthnCreateRoute,
   getWebauthnListRoute,
   postWebauthnAssertRoute,
-  postWebauthnCreateRoute,
+  deleteWebauthnDeleteRoute,
 } from '../routes'
 
 export const postWebauthnCreateRouteHandler: RouteHandler<typeof postWebauthnCreateRoute> = async (

@@ -6,13 +6,13 @@
     "config": "dadacea6f9c8bc15fe9434f0d87a19fabcd56caea609b7776e775dd0e042c314",
     "sources": {
       "https://raw.githubusercontent.com/wazuh/wazuh/main/api/api/spec/spec.yaml": {
-        "etag": "W/\"f19942392088174148d68b1e4f76921ffc14938d0c07c25dadbc2734f577a56e\"",
-        "sha256": "5d45d5e3d05b5bd54668c7670dd70441a84032a67947aa6a9284c02ca35df012"
+        "etag": "W/\"083f7d4007f79c6f93efd990ed71fdd4c0686743a9a76de37ac34630aa3a29ab\"",
+        "sha256": "098d0240dda2410650ba55202a79de2b6fa51abdd10e2451ea81a6d4d9199b41"
       }
     },
     "failed": {
-      "hono-takibi": "0.35.12",
-      "date": "2026-11-25",
+      "hono-takibi": "0.35.13",
+      "date": "2026-11-29",
       "error": "Error parsing https://raw.githubusercontent.com/wazuh/wazuh/main/api/api/spec/spec.yaml: deficient indentation (66:7)"
     }
   }

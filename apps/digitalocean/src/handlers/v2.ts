@@ -633,6 +633,24 @@ import type {
   deleteV2ByoipPrefixesByoipPrefixUuidRoute,
   patchV2ByoipPrefixesByoipPrefixUuidRoute,
   getV2ByoipPrefixesByoipPrefixUuidIpsRoute,
+  getV2SandboxesRoute,
+  postV2SandboxesRoute,
+  getV2SandboxesTemplatesRoute,
+  postV2SandboxesTemplatesRoute,
+  getV2SandboxesTemplatesTemplateIdRoute,
+  putV2SandboxesTemplatesTemplateIdRoute,
+  deleteV2SandboxesTemplatesTemplateIdRoute,
+  getV2SandboxesTemplatesTemplateIdBuildsRoute,
+  getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute,
+  getV2SandboxesSandboxIdRoute,
+  deleteV2SandboxesSandboxIdRoute,
+  postV2SandboxesSandboxIdPauseRoute,
+  postV2SandboxesSandboxIdResumeRoute,
+  getV2SandboxesSandboxIdCommandsRoute,
+  postV2SandboxesSandboxIdCommandsRoute,
+  postV2SandboxesSandboxIdCommandsPidSignalRoute,
+  postV2SandboxesSandboxIdCommandsPidStdinRoute,
+  getV2SandboxesSandboxIdCommandsPidStreamRoute,
   getV2SecurityScansRoute,
   postV2SecurityScansRoute,
   getV2SecurityScansScanIdRoute,
@@ -4611,6 +4629,110 @@ export const patchV2ByoipPrefixesByoipPrefixUuidRouteHandler: RouteHandler<
 
 export const getV2ByoipPrefixesByoipPrefixUuidIpsRouteHandler: RouteHandler<
   typeof getV2ByoipPrefixesByoipPrefixUuidIpsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesRouteHandler: RouteHandler<typeof getV2SandboxesRoute> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesRouteHandler: RouteHandler<typeof postV2SandboxesRoute> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesTemplatesRouteHandler: RouteHandler<
+  typeof getV2SandboxesTemplatesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesTemplatesRouteHandler: RouteHandler<
+  typeof postV2SandboxesTemplatesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesTemplatesTemplateIdRouteHandler: RouteHandler<
+  typeof getV2SandboxesTemplatesTemplateIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putV2SandboxesTemplatesTemplateIdRouteHandler: RouteHandler<
+  typeof putV2SandboxesTemplatesTemplateIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2SandboxesTemplatesTemplateIdRouteHandler: RouteHandler<
+  typeof deleteV2SandboxesTemplatesTemplateIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesTemplatesTemplateIdBuildsRouteHandler: RouteHandler<
+  typeof getV2SandboxesTemplatesTemplateIdBuildsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesTemplatesTemplateIdBuildsBuildIdRouteHandler: RouteHandler<
+  typeof getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSandboxIdRouteHandler: RouteHandler<
+  typeof getV2SandboxesSandboxIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2SandboxesSandboxIdRouteHandler: RouteHandler<
+  typeof deleteV2SandboxesSandboxIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdPauseRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdPauseRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdResumeRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdResumeRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSandboxIdCommandsRouteHandler: RouteHandler<
+  typeof getV2SandboxesSandboxIdCommandsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdCommandsRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdCommandsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdCommandsPidSignalRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdCommandsPidSignalRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdCommandsPidStdinRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdCommandsPidStdinRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSandboxIdCommandsPidStreamRouteHandler: RouteHandler<
+  typeof getV2SandboxesSandboxIdCommandsPidStreamRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

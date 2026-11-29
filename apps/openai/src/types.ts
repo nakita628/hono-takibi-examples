@@ -9067,6 +9067,8 @@ type DeletedEnvironmentTemplateResource = {
   object: 'agent.environment.template.deleted'
   deleted: boolean
 }
+type CyberAccessProgramResource = 'standard' | 'daybreak_blue' | 'daybreak_red'
+type AccessProgramsResource = { cyber: CyberAccessProgramResource }
 type SessionReviewResource = 'none' | 'auto_review'
 type SessionBudgetControlResource = { limit: bigint | null; consumed: number | null }
 type SessionStatusResource =
@@ -9164,6 +9166,7 @@ type EnvironmentResource =
   | EnvironmentResourceOpenaiHosted
   | EnvironmentResourceSelfHosted
 type SessionResource = {
+  access_programs?: AccessProgramsResource | undefined
   prompt_cache_options?: (PromptCacheOptionsResource | null) | undefined
   review?: SessionReviewResource | undefined
   spend_control: SessionBudgetControlResource
@@ -9190,6 +9193,8 @@ type SessionListResource = {
 type SessionReviewParamInput = 'none' | 'auto_review'
 type SessionBudgetControlParamsInput = { limit: bigint | null }
 type CreateSessionInputParamInput = string | InputMessageParamInput[]
+type CyberAccessProgramParamInput = 'standard' | 'daybreak_blue' | 'daybreak_red'
+type AccessProgramsParam_2Input = { cyber?: CyberAccessProgramParamInput }
 type PromptCacheTtlParamInput = '30m' | '12h'
 type PromptCacheOptionsParam_2Input = { ttl?: PromptCacheTtlParamInput }
 type SessionStreamOptionsParamInput = { include_obfuscation?: boolean }
@@ -9202,10 +9207,12 @@ type CreateAgentSessionParamsInput = {
   agent_id?: string
   vault_ids?: string[] | null
   input?: CreateSessionInputParamInput | null
+  access_programs?: AccessProgramsParam_2Input
   prompt_cache_options?: PromptCacheOptionsParam_2Input | null
   stream?: boolean
   stream_options?: SessionStreamOptionsParamInput
 }
+type AccessProgramsUpdateParamInput = { cyber?: CyberAccessProgramParamInput | null }
 type UpdateSessionReasoningParamInput = { effort?: ReasoningEffortParamInput | null }
 type UpdateSessionAgentParamInput = {
   tools?: AgentToolConfigParamInput[] | null
@@ -9214,6 +9221,7 @@ type UpdateSessionAgentParamInput = {
   service_tier?: ServiceTierParamInput | null
 }
 type UpdateAgentSessionParamsInput = {
+  access_programs?: AccessProgramsUpdateParamInput | null
   prompt_cache_options?: PromptCacheOptionsParam_2Input | null
   vault_ids?: string[] | null
   review?: SessionReviewParamInput

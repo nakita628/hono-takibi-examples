@@ -1,13 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.13",
+    "date": "2026-11-29",
     "generated": true,
     "config": "1f7af34dd6d6df381cb7eea3fe16fae8c9249bd4a8486d26feb26a601ee5341f",
     "sources": {
       "https://raw.githubusercontent.com/huggingface/text-embeddings-inference/main/docs/openapi.json": {
-        "etag": "W/\"b0b8d64d246e557638489bb6475d3c15682fc5caa8ea9ff64b6ea10f18127ee7\"",
-        "sha256": "26854cd14244baca56b33352d5faf3c7d4fdff73f1091bbd83b836356fc27940"
+        "etag": "W/\"ada703a071cf2ade9bcc72a3f332d1cd9b8d03f7ef8b258c74804c4c020e4ad0\"",
+        "sha256": "b54b033ba10d537adc0cb06b14320f06756df7d985eb2715fe9650ae476bdbf8",
+        "canonical": "c3edac3da260bdcb2fcfc7bfe33bfdcd9661602419a81a5c4a12d0fb97dbb8c9"
       }
     },
     "typecheck": {

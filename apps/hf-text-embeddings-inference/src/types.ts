@@ -1,35 +1,36 @@
-type InputIds = number[] | number[][]
-type DecodeRequest = { ids: InputIds; skip_special_tokens?: boolean | undefined }
+type InputIdsInput = number[] | number[][]
+type DecodeRequestInput = { ids: InputIdsInput; skip_special_tokens?: boolean }
 type DecodeResponse = string[]
 type ErrorType = 'Unhealthy' | 'Backend' | 'Overloaded' | 'Validation' | 'Tokenizer' | 'Empty'
 type ErrorResponse = { error: string; error_type: ErrorType }
-type InputType = string | number[]
-type Input = InputType | InputType[]
-type EmbedRequest = {
-  dimensions?: (number | null) | undefined
-  inputs: Input
-  normalize?: boolean | undefined
-  prompt_name?: (string | null) | undefined
-  truncate?: (boolean | null) | undefined
-  truncation_direction?: {} | undefined
+type InputTypeInput = string | number[]
+type InputInput = InputTypeInput | InputTypeInput[]
+type TruncationDirectionInput = 'Left' | 'Right'
+type EmbedRequestInput = {
+  dimensions?: number | null
+  inputs: InputInput
+  normalize?: boolean
+  prompt_name?: string | null
+  truncate?: boolean | null
+  truncation_direction?: TruncationDirectionInput
 }
 type EmbedResponse = number[][]
-type EmbedAllRequest = {
-  inputs: Input
-  prompt_name?: (string | null) | undefined
-  truncate?: (boolean | null) | undefined
-  truncation_direction?: {} | undefined
+type EmbedAllRequestInput = {
+  inputs: InputInput
+  prompt_name?: string | null
+  truncate?: boolean | null
+  truncation_direction?: TruncationDirectionInput
 }
 type EmbedAllResponse = number[][][]
-type EmbedSparseRequest = {
-  inputs: Input
-  prompt_name?: (string | null) | undefined
-  truncate?: (boolean | null) | undefined
-  truncation_direction?: {} | undefined
+type EmbedSparseRequestInput = {
+  inputs: InputInput
+  prompt_name?: string | null
+  truncate?: boolean | null
+  truncation_direction?: TruncationDirectionInput
 }
 type SparseValue = { index: number; value: number }
 type EmbedSparseResponse = SparseValue[][]
-type ClassifierModel = { id2label: { [x: string]: string }; label2id: { [x: string]: number } }
+type ClassifierModel = { id2label: { [key: string]: string }; label2id: { [key: string]: number } }
 type EmbeddingModel = { pooling: string }
 type ModelType =
   | { classifier: ClassifierModel }
@@ -52,42 +53,41 @@ type Info = {
   tokenization_workers: number
   version: string
 }
-type PredictInput = string | string[] | (string[] | string[])[]
-type PredictRequest = {
-  inputs: PredictInput
-  raw_scores?: boolean | undefined
-  truncate?: (boolean | null) | undefined
-  truncation_direction?: {} | undefined
+type PredictInputInput = string | string[] | (string[] | string[])[]
+type PredictRequestInput = {
+  inputs: PredictInputInput
+  raw_scores?: boolean
+  truncate?: boolean | null
+  truncation_direction?: TruncationDirectionInput
 }
 type Prediction = { label: string; score: number }
 type PredictResponse = Prediction[] | Prediction[][]
-type RerankRequest = {
+type RerankRequestInput = {
   query: string
-  raw_scores?: boolean | undefined
-  return_text?: boolean | undefined
+  raw_scores?: boolean
+  return_text?: boolean
   texts: string[]
-  truncate?: (boolean | null) | undefined
-  truncation_direction?: {} | undefined
+  truncate?: boolean | null
+  truncation_direction?: TruncationDirectionInput
 }
 type Rank = { index: number; score: number; text?: (string | null) | undefined }
 type RerankResponse = Rank[]
-type SimilarityInput = { sentences: string[]; source_sentence: string }
-type SimilarityRequest = {
-  inputs: SimilarityInput
-  parameters?:
-    | {
-        prompt_name?: (string | null) | undefined
-        truncate?: (boolean | null) | undefined
-        truncation_direction?: {} | undefined
-      }
-    | undefined
+type SimilarityInputInput = { sentences: string[]; source_sentence: string }
+type SimilarityParametersInput = {
+  prompt_name?: string | null
+  truncate?: boolean | null
+  truncation_direction?: TruncationDirectionInput
+}
+type SimilarityRequestInput = {
+  inputs: SimilarityInputInput
+  parameters?: SimilarityParametersInput | null
 }
 type SimilarityResponse = number[]
-type TokenizeInput = string | string[]
-type TokenizeRequest = {
-  add_special_tokens?: boolean | undefined
-  inputs: TokenizeInput
-  prompt_name?: (string | null) | undefined
+type TokenizeInputInput = string | string[]
+type TokenizeRequestInput = {
+  add_special_tokens?: boolean
+  inputs: TokenizeInputInput
+  prompt_name?: string | null
 }
 type SimpleToken = {
   id: number
@@ -97,12 +97,13 @@ type SimpleToken = {
   text: string
 }
 type TokenizeResponse = SimpleToken[][]
-type OpenAICompatRequest = {
-  dimensions?: (number | null) | undefined
-  encoding_format?: {} | undefined
-  input: Input
-  model?: (string | null) | undefined
-  user?: (string | null) | undefined
+type EncodingFormatInput = 'float' | 'base64'
+type OpenAICompatRequestInput = {
+  dimensions?: number | null
+  encoding_format?: EncodingFormatInput
+  input: InputInput
+  model?: string | null
+  user?: string | null
 }
 type Embedding = number[] | string
 type OpenAICompatEmbedding = { embedding: Embedding; index: number; object: string }
@@ -120,25 +121,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/decode': {
       $post:
         | {
-            input: { json: DecodeRequest }
+            input: { json: DecodeRequestInput }
             output: DecodeResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: DecodeRequest }
+            input: { json: DecodeRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: DecodeRequest }
+            input: { json: DecodeRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: DecodeRequest }
+            input: { json: DecodeRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
@@ -148,37 +149,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/embed': {
       $post:
         | {
-            input: { json: EmbedRequest }
+            input: { json: EmbedRequestInput }
             output: EmbedResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: EmbedRequest }
+            input: { json: EmbedRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: EmbedRequest }
+            input: { json: EmbedRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: EmbedRequest }
+            input: { json: EmbedRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: EmbedRequest }
+            input: { json: EmbedRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 424
           }
         | {
-            input: { json: EmbedRequest }
+            input: { json: EmbedRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 429
@@ -188,37 +189,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/embed_all': {
       $post:
         | {
-            input: { json: EmbedAllRequest }
+            input: { json: EmbedAllRequestInput }
             output: EmbedAllResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: EmbedAllRequest }
+            input: { json: EmbedAllRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: EmbedAllRequest }
+            input: { json: EmbedAllRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: EmbedAllRequest }
+            input: { json: EmbedAllRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: EmbedAllRequest }
+            input: { json: EmbedAllRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 424
           }
         | {
-            input: { json: EmbedAllRequest }
+            input: { json: EmbedAllRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 429
@@ -228,37 +229,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/embed_sparse': {
       $post:
         | {
-            input: { json: EmbedSparseRequest }
+            input: { json: EmbedSparseRequestInput }
             output: EmbedSparseResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: EmbedSparseRequest }
+            input: { json: EmbedSparseRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: EmbedSparseRequest }
+            input: { json: EmbedSparseRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: EmbedSparseRequest }
+            input: { json: EmbedSparseRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: EmbedSparseRequest }
+            input: { json: EmbedSparseRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 424
           }
         | {
-            input: { json: EmbedSparseRequest }
+            input: { json: EmbedSparseRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 429
@@ -276,37 +277,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/predict': {
       $post:
         | {
-            input: { json: PredictRequest }
+            input: { json: PredictRequestInput }
             output: PredictResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: PredictRequest }
+            input: { json: PredictRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: PredictRequest }
+            input: { json: PredictRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: PredictRequest }
+            input: { json: PredictRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: PredictRequest }
+            input: { json: PredictRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 424
           }
         | {
-            input: { json: PredictRequest }
+            input: { json: PredictRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 429
@@ -316,37 +317,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/rerank': {
       $post:
         | {
-            input: { json: RerankRequest }
+            input: { json: RerankRequestInput }
             output: RerankResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: RerankRequest }
+            input: { json: RerankRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: RerankRequest }
+            input: { json: RerankRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: RerankRequest }
+            input: { json: RerankRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: RerankRequest }
+            input: { json: RerankRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 424
           }
         | {
-            input: { json: RerankRequest }
+            input: { json: RerankRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 429
@@ -356,37 +357,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/similarity': {
       $post:
         | {
-            input: { json: SimilarityRequest }
+            input: { json: SimilarityRequestInput }
             output: SimilarityResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: SimilarityRequest }
+            input: { json: SimilarityRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: SimilarityRequest }
+            input: { json: SimilarityRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: SimilarityRequest }
+            input: { json: SimilarityRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: SimilarityRequest }
+            input: { json: SimilarityRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 424
           }
         | {
-            input: { json: SimilarityRequest }
+            input: { json: SimilarityRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 429
@@ -396,25 +397,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/tokenize': {
       $post:
         | {
-            input: { json: TokenizeRequest }
+            input: { json: TokenizeRequestInput }
             output: TokenizeResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: TokenizeRequest }
+            input: { json: TokenizeRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: TokenizeRequest }
+            input: { json: TokenizeRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: TokenizeRequest }
+            input: { json: TokenizeRequestInput }
             output: ErrorResponse
             outputFormat: 'json'
             status: 422
@@ -424,37 +425,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/embeddings': {
       $post:
         | {
-            input: { json: OpenAICompatRequest }
+            input: { json: OpenAICompatRequestInput }
             output: OpenAICompatResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: OpenAICompatRequest }
+            input: { json: OpenAICompatRequestInput }
             output: OpenAICompatErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: OpenAICompatRequest }
+            input: { json: OpenAICompatRequestInput }
             output: OpenAICompatErrorResponse
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { json: OpenAICompatRequest }
+            input: { json: OpenAICompatRequestInput }
             output: OpenAICompatErrorResponse
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: OpenAICompatRequest }
+            input: { json: OpenAICompatRequestInput }
             output: OpenAICompatErrorResponse
             outputFormat: 'json'
             status: 424
           }
         | {
-            input: { json: OpenAICompatRequest }
+            input: { json: OpenAICompatRequestInput }
             output: OpenAICompatErrorResponse
             outputFormat: 'json'
             status: 429

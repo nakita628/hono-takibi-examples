@@ -1,4 +1,4 @@
-<h1 id="text-embeddings-inference">Text Embeddings Inference v1.9.4</h1>
+<h1 id="text-embeddings-inference">Text Embeddings Inference v1.10.0</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 

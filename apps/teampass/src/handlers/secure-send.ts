@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSecureSendRevokeRoute,
-  getSecureSendListRoute,
   getSecureSendPolicyRoute,
   postSecureSendCreateRoute,
+  getSecureSendListRoute,
+  deleteSecureSendRevokeRoute,
 } from '../routes'
 
 export const getSecureSendPolicyRouteHandler: RouteHandler<

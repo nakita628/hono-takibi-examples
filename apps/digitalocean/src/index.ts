@@ -653,6 +653,24 @@ import {
   deleteV2ByoipPrefixesByoipPrefixUuidRoute,
   patchV2ByoipPrefixesByoipPrefixUuidRoute,
   getV2ByoipPrefixesByoipPrefixUuidIpsRoute,
+  getV2SandboxesRoute,
+  postV2SandboxesRoute,
+  getV2SandboxesTemplatesRoute,
+  postV2SandboxesTemplatesRoute,
+  getV2SandboxesTemplatesTemplateIdRoute,
+  putV2SandboxesTemplatesTemplateIdRoute,
+  deleteV2SandboxesTemplatesTemplateIdRoute,
+  getV2SandboxesTemplatesTemplateIdBuildsRoute,
+  getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute,
+  getV2SandboxesSandboxIdRoute,
+  deleteV2SandboxesSandboxIdRoute,
+  postV2SandboxesSandboxIdPauseRoute,
+  postV2SandboxesSandboxIdResumeRoute,
+  getV2SandboxesSandboxIdCommandsRoute,
+  postV2SandboxesSandboxIdCommandsRoute,
+  postV2SandboxesSandboxIdCommandsPidSignalRoute,
+  postV2SandboxesSandboxIdCommandsPidStdinRoute,
+  getV2SandboxesSandboxIdCommandsPidStreamRoute,
   getV2SecurityScansRoute,
   postV2SecurityScansRoute,
   getV2SecurityScansScanIdRoute,
@@ -1572,6 +1590,24 @@ import {
   deleteV2ByoipPrefixesByoipPrefixUuidRouteHandler,
   patchV2ByoipPrefixesByoipPrefixUuidRouteHandler,
   getV2ByoipPrefixesByoipPrefixUuidIpsRouteHandler,
+  getV2SandboxesRouteHandler,
+  postV2SandboxesRouteHandler,
+  getV2SandboxesTemplatesRouteHandler,
+  postV2SandboxesTemplatesRouteHandler,
+  getV2SandboxesTemplatesTemplateIdRouteHandler,
+  putV2SandboxesTemplatesTemplateIdRouteHandler,
+  deleteV2SandboxesTemplatesTemplateIdRouteHandler,
+  getV2SandboxesTemplatesTemplateIdBuildsRouteHandler,
+  getV2SandboxesTemplatesTemplateIdBuildsBuildIdRouteHandler,
+  getV2SandboxesSandboxIdRouteHandler,
+  deleteV2SandboxesSandboxIdRouteHandler,
+  postV2SandboxesSandboxIdPauseRouteHandler,
+  postV2SandboxesSandboxIdResumeRouteHandler,
+  getV2SandboxesSandboxIdCommandsRouteHandler,
+  postV2SandboxesSandboxIdCommandsRouteHandler,
+  postV2SandboxesSandboxIdCommandsPidSignalRouteHandler,
+  postV2SandboxesSandboxIdCommandsPidStdinRouteHandler,
+  getV2SandboxesSandboxIdCommandsPidStreamRouteHandler,
   getV2SecurityScansRouteHandler,
   postV2SecurityScansRouteHandler,
   getV2SecurityScansScanIdRouteHandler,
@@ -3567,6 +3603,42 @@ export const api = app
   .openapi(
     getV2ByoipPrefixesByoipPrefixUuidIpsRoute,
     getV2ByoipPrefixesByoipPrefixUuidIpsRouteHandler,
+  )
+  .openapi(getV2SandboxesRoute, getV2SandboxesRouteHandler)
+  .openapi(postV2SandboxesRoute, postV2SandboxesRouteHandler)
+  .openapi(getV2SandboxesTemplatesRoute, getV2SandboxesTemplatesRouteHandler)
+  .openapi(postV2SandboxesTemplatesRoute, postV2SandboxesTemplatesRouteHandler)
+  .openapi(getV2SandboxesTemplatesTemplateIdRoute, getV2SandboxesTemplatesTemplateIdRouteHandler)
+  .openapi(putV2SandboxesTemplatesTemplateIdRoute, putV2SandboxesTemplatesTemplateIdRouteHandler)
+  .openapi(
+    deleteV2SandboxesTemplatesTemplateIdRoute,
+    deleteV2SandboxesTemplatesTemplateIdRouteHandler,
+  )
+  .openapi(
+    getV2SandboxesTemplatesTemplateIdBuildsRoute,
+    getV2SandboxesTemplatesTemplateIdBuildsRouteHandler,
+  )
+  .openapi(
+    getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute,
+    getV2SandboxesTemplatesTemplateIdBuildsBuildIdRouteHandler,
+  )
+  .openapi(getV2SandboxesSandboxIdRoute, getV2SandboxesSandboxIdRouteHandler)
+  .openapi(deleteV2SandboxesSandboxIdRoute, deleteV2SandboxesSandboxIdRouteHandler)
+  .openapi(postV2SandboxesSandboxIdPauseRoute, postV2SandboxesSandboxIdPauseRouteHandler)
+  .openapi(postV2SandboxesSandboxIdResumeRoute, postV2SandboxesSandboxIdResumeRouteHandler)
+  .openapi(getV2SandboxesSandboxIdCommandsRoute, getV2SandboxesSandboxIdCommandsRouteHandler)
+  .openapi(postV2SandboxesSandboxIdCommandsRoute, postV2SandboxesSandboxIdCommandsRouteHandler)
+  .openapi(
+    postV2SandboxesSandboxIdCommandsPidSignalRoute,
+    postV2SandboxesSandboxIdCommandsPidSignalRouteHandler,
+  )
+  .openapi(
+    postV2SandboxesSandboxIdCommandsPidStdinRoute,
+    postV2SandboxesSandboxIdCommandsPidStdinRouteHandler,
+  )
+  .openapi(
+    getV2SandboxesSandboxIdCommandsPidStreamRoute,
+    getV2SandboxesSandboxIdCommandsPidStreamRouteHandler,
   )
   .openapi(getV2SecurityScansRoute, getV2SecurityScansRouteHandler)
   .openapi(postV2SecurityScansRoute, postV2SecurityScansRouteHandler)

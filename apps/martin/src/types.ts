@@ -2,10 +2,10 @@ type FontFormat = 'otf' | 'ttf' | 'ttc'
 type StyleKind = 'vector' | 'raster' | 'hybrid'
 type Catalog = {
   fonts: {
-    [x: string]: {
+    [key: string]: {
       end: number
       family: string
-      format?: FontFormat | ({ [x: string]: unknown } | null) | undefined
+      format?: (FontFormat | null) | undefined
       glyphs: number
       last_modified_at?: (string | null) | undefined
       start: number
@@ -14,24 +14,24 @@ type Catalog = {
   }
   settings: { rendering: boolean }
   sprites: {
-    [x: string]: {
+    [key: string]: {
       images: string[]
       last_modified_at?: (string | null) | undefined
       size_in_bytes?: bigint | undefined
     }
   }
   styles: {
-    [x: string]: {
+    [key: string]: {
       colors?: (string[] | null) | undefined
       last_modified_at?: (string | null) | undefined
       layer_count?: (number | null) | undefined
       path: string
-      type?: StyleKind | ({ [x: string]: unknown } | null) | undefined
+      type?: (StyleKind | null) | undefined
       version_hash?: (string | null) | undefined
     }
   }
   tiles: {
-    [x: string]: {
+    [key: string]: {
       attribution?: (string | null) | undefined
       content_encoding?: (string | null) | undefined
       content_type: string
@@ -125,30 +125,33 @@ type TileMatrixSet = {
   tileMatrices: TileMatrix[]
   uri?: (string | null) | undefined
 }
-type StaticOverlayProperties = {
-  'circle-color'?: (string | null) | undefined
-  'circle-opacity'?: (number | null) | undefined
-  'circle-radius'?: (number | null) | undefined
-  'circle-stroke-color'?: (string | null) | undefined
-  'circle-stroke-opacity'?: (number | null) | undefined
-  'circle-stroke-width'?: (number | null) | undefined
-  'fill-color'?: (string | null) | undefined
-  'fill-opacity'?: (number | null) | undefined
-  'fill-outline-color'?: (string | null) | undefined
-  'line-cap'?: (string | null) | undefined
-  'line-color'?: (string | null) | undefined
-  'line-join'?: (string | null) | undefined
-  'line-opacity'?: (number | null) | undefined
-  'line-width'?: (number | null) | undefined
+type StaticOverlayPropertiesInput = {
+  'circle-color'?: string | null
+  'circle-opacity'?: number | null
+  'circle-radius'?: number | null
+  'circle-stroke-color'?: string | null
+  'circle-stroke-opacity'?: number | null
+  'circle-stroke-width'?: number | null
+  'fill-color'?: string | null
+  'fill-opacity'?: number | null
+  'fill-outline-color'?: string | null
+  'line-cap'?: string | null
+  'line-color'?: string | null
+  'line-join'?: string | null
+  'line-opacity'?: number | null
+  'line-width'?: number | null
 }
-type FeatureTag = 'Feature'
-type StaticOverlayFeature = {
-  geometry?: { [x: string]: unknown } | undefined
-  properties?: StaticOverlayProperties | ({ [x: string]: unknown } | null) | undefined
-  type: FeatureTag
+type FeatureTagInput = 'Feature'
+type StaticOverlayFeatureInput = {
+  geometry?: any
+  properties?: StaticOverlayPropertiesInput | null
+  type: FeatureTagInput
 }
-type FeatureCollectionTag = 'FeatureCollection'
-type StaticStyleOverlay = { features: StaticOverlayFeature[]; type: FeatureCollectionTag }
+type FeatureCollectionTagInput = 'FeatureCollection'
+type StaticStyleOverlayInput = {
+  features: StaticOverlayFeatureInput[]
+  type: FeatureCollectionTagInput
+}
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -171,31 +174,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:source_ids/:z/:x/:y': {
       $get:
         | {
-            input: { param: { source_ids: string; z: number; x: number; y: number } }
+            input: { param: { source_ids: string; z: unknown; x: unknown; y: unknown } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { source_ids: string; z: number; x: number; y: number } }
+            input: { param: { source_ids: string; z: unknown; x: unknown; y: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { source_ids: string; z: number; x: number; y: number } }
+            input: { param: { source_ids: string; z: unknown; x: unknown; y: unknown } }
             output: {}
             outputFormat: string
             status: 304
           }
         | {
-            input: { param: { source_ids: string; z: number; x: number; y: number } }
+            input: { param: { source_ids: string; z: unknown; x: unknown; y: unknown } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { source_ids: string; z: number; x: number; y: number } }
+            input: { param: { source_ids: string; z: unknown; x: unknown; y: unknown } }
             output: {}
             outputFormat: string
             status: 406
@@ -218,19 +221,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/font/:fontstack/:start-{end}': {
       $get:
         | {
-            input: { param: { fontstack: string; start: number; end: number } }
+            input: { param: { fontstack: string; start: unknown; end: unknown } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { fontstack: string; start: number; end: number } }
+            input: { param: { fontstack: string; start: unknown; end: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { fontstack: string; start: number; end: number } }
+            input: { param: { fontstack: string; start: unknown; end: unknown } }
             output: {}
             outputFormat: string
             status: 404
@@ -264,13 +267,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collection_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -280,13 +283,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collection_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -296,13 +299,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collection_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -312,13 +315,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collection_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -366,9 +369,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 collection_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -380,9 +383,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 collection_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -394,9 +397,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 collection_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -408,9 +411,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 collection_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -422,9 +425,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 collection_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -442,14 +445,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
-                collections?: (string | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
+                collections?: string | null
               }
             }
             output: {}
@@ -459,14 +462,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
-                collections?: (string | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
+                collections?: string | null
               }
             }
             output: {}
@@ -499,9 +502,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -512,9 +515,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -525,9 +528,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -550,13 +553,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { style_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -566,13 +569,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { style_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -582,13 +585,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { style_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -598,13 +601,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { style_id: string } } & {
               query: {
-                width?: (number | null) | undefined
-                height?: (number | null) | undefined
-                bbox?: (string | null) | undefined
-                'bbox-crs'?: (string | null) | undefined
-                center?: (string | null) | undefined
-                'center-crs'?: (string | null) | undefined
-                'scale-denominator'?: (number | null) | undefined
+                width?: unknown
+                height?: unknown
+                bbox?: string | null
+                'bbox-crs'?: string | null
+                center?: string | null
+                'center-crs'?: string | null
+                'scale-denominator'?: unknown
               }
             }
             output: {}
@@ -647,9 +650,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 style_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -661,9 +664,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 style_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -675,9 +678,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: {
                 style_id: string
                 tile_matrix_set_id: string
-                tile_matrix: number
-                tile_row: number
-                tile_col: number
+                tile_matrix: unknown
+                tile_row: unknown
+                tile_col: unknown
               }
             }
             output: {}
@@ -783,9 +786,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 style_id: string
-                z: number
-                x: number
-                y: number
+                z: unknown
+                x: unknown
+                y: unknown
                 format: 'png' | 'jpg' | 'webp'
               }
             }
@@ -797,9 +800,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 style_id: string
-                z: number
-                x: number
-                y: number
+                z: unknown
+                x: unknown
+                y: unknown
                 format: 'png' | 'jpg' | 'webp'
               }
             }
@@ -811,9 +814,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 style_id: string
-                z: number
-                x: number
-                y: number
+                z: unknown
+                x: unknown
+                y: unknown
                 format: 'png' | 'jpg' | 'webp'
               }
             }
@@ -825,9 +828,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 style_id: string
-                z: number
-                x: number
-                y: number
+                z: unknown
+                x: unknown
+                y: unknown
                 format: 'png' | 'jpg' | 'webp'
               }
             }
@@ -839,9 +842,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 style_id: string
-                z: number
-                x: number
-                y: number
+                z: unknown
+                x: unknown
+                y: unknown
                 format: 'png' | 'jpg' | 'webp'
               }
             }
@@ -927,7 +930,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: string
                 format: 'png' | 'jpg' | 'webp'
               }
-            } & { json: StaticStyleOverlay }
+            } & { json: StaticStyleOverlayInput }
             output: {}
             outputFormat: string
             status: 200
@@ -940,7 +943,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: string
                 format: 'png' | 'jpg' | 'webp'
               }
-            } & { json: StaticStyleOverlay }
+            } & { json: StaticStyleOverlayInput }
             output: {}
             outputFormat: string
             status: 400
@@ -953,7 +956,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: string
                 format: 'png' | 'jpg' | 'webp'
               }
-            } & { json: StaticStyleOverlay }
+            } & { json: StaticStyleOverlayInput }
             output: {}
             outputFormat: string
             status: 403
@@ -966,7 +969,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: string
                 format: 'png' | 'jpg' | 'webp'
               }
-            } & { json: StaticStyleOverlay }
+            } & { json: StaticStyleOverlayInput }
             output: {}
             outputFormat: string
             status: 404
@@ -979,7 +982,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: string
                 format: 'png' | 'jpg' | 'webp'
               }
-            } & { json: StaticStyleOverlay }
+            } & { json: StaticStyleOverlayInput }
             output: {}
             outputFormat: string
             status: 500

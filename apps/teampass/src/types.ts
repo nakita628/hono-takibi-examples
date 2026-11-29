@@ -50,23 +50,23 @@ type ItemSummary = {
   has_otp?: number | undefined
   favicon_url?: string | undefined
 }
-type ItemCreateBody = {
+type ItemCreateBodyInput = {
   label: string
   folder_id: number
   password: string
-  description?: string | undefined
+  description?: string
   login: string
   email: string
   url: string
   tags: string
   anyone_can_modify: number
-  icon?: string | undefined
-  totp?: string | undefined
-  totp_algorithm?: 'sha1' | 'sha256' | 'sha512' | undefined
-  totp_digits?: 6 | 8 | undefined
-  totp_period?: number | undefined
-  fields?: { id?: number | undefined; value?: string | undefined }[] | undefined
-  renewal_period?: number | undefined
+  icon?: string
+  totp?: string
+  totp_algorithm?: 'sha1' | 'sha256' | 'sha512'
+  totp_digits?: 6 | 8
+  totp_period?: number
+  fields?: { id?: number; value?: string }[]
+  renewal_period?: number
 }
 type CreatedResult = {
   error?: boolean | undefined
@@ -75,25 +75,25 @@ type CreatedResult = {
   revision?: number | undefined
   revision_changed_at?: (number | null) | undefined
 }
-type ItemUpdateBody = {
+type ItemUpdateBodyInput = {
   id: number
-  revision?: number | undefined
-  label?: string | undefined
-  password?: string | undefined
-  description?: string | undefined
-  login?: string | undefined
-  email?: string | undefined
-  url?: string | undefined
-  tags?: string | undefined
-  anyone_can_modify?: number | undefined
-  icon?: string | undefined
-  folder_id?: number | undefined
-  totp?: string | undefined
-  totp_algorithm?: 'sha1' | 'sha256' | 'sha512' | undefined
-  totp_digits?: 6 | 8 | undefined
-  totp_period?: number | undefined
-  fields?: { id?: number | undefined; value?: string | undefined }[] | undefined
-  renewal_period?: number | undefined
+  revision?: number
+  label?: string
+  password?: string
+  description?: string
+  login?: string
+  email?: string
+  url?: string
+  tags?: string
+  anyone_can_modify?: number
+  icon?: string
+  folder_id?: number
+  totp?: string
+  totp_algorithm?: 'sha1' | 'sha256' | 'sha512'
+  totp_digits?: 6 | 8
+  totp_period?: number
+  fields?: { id?: number; value?: string }[]
+  renewal_period?: number
 }
 type FolderNode = {
   id?: number | undefined
@@ -124,18 +124,29 @@ type WritableFolder = {
   can_move_folder: 0 | 1
   can_delete_folder: 0 | 1
 }
-type FolderCreateBody = {}
-type FolderUpdateBody = {
+type FolderCreateBodyInput = {
+  title: string
+  parent_id?: number
+  complexity?: number
+  private?: boolean
+  duration?: number
+  create_auth_without?: number
+  edit_auth_without?: number
+  icon?: string
+  icon_selected?: string
+  access_rights?: 'R' | 'W' | 'NE' | 'ND' | 'NDNE'
+}
+type FolderUpdateBodyInput = {
   id: number
-  title?: string | undefined
-  parent_id?: number | undefined
-  complexity?: 0 | 20 | 38 | 48 | 60 | undefined
-  duration?: number | undefined
-  create_auth_without?: number | undefined
-  edit_auth_without?: number | undefined
-  deletion_protected?: 0 | 1 | undefined
-  icon?: string | undefined
-  icon_selected?: string | undefined
+  title?: string
+  parent_id?: number
+  complexity?: 0 | 20 | 38 | 48 | 60
+  duration?: number
+  create_auth_without?: number
+  edit_auth_without?: number
+  deletion_protected?: 0 | 1
+  icon?: string
+  icon_selected?: string
 }
 type FolderUpdateResult = {
   error?: boolean | undefined
@@ -162,19 +173,17 @@ type User = {
   personal_folder?: number | undefined
   auth_type?: string | undefined
 }
-type WebauthnCreateBody = {
+type WebauthnCreateBodyInput = {
   item_id: number
   rp_id: string
-  rp_name?: string | undefined
+  rp_name?: string
   user_handle: string
-  user_name?: string | undefined
-  user_display_name?: string | undefined
-  pub_key_cred_params?:
-    | (number | { type?: string | undefined; alg?: number | undefined })[]
-    | undefined
+  user_name?: string
+  user_display_name?: string
+  pub_key_cred_params?: (number | { type?: string; alg?: number })[]
   client_data_json: string
-  user_verified?: boolean | undefined
-  excluded_credential_ids?: string[] | undefined
+  user_verified?: boolean
+  excluded_credential_ids?: string[]
 }
 type WebauthnCreatedCredential = {
   id: number
@@ -202,17 +211,26 @@ type WebauthnCredential = {
   created_at?: number | undefined
   last_used_at?: (number | null) | undefined
 }
-type WebauthnAssertBody = {
+type WebauthnAssertBodyInput = {
   credential_id: string
   rp_id: string
   client_data_json: string
-  user_verified?: boolean | undefined
+  user_verified?: boolean
 }
 type WebauthnAssertion = {
   credential_id: string
   authenticator_data: string
   signature: string
   user_handle: string
+}
+type OfflineVaultPolicy = {
+  enabled: boolean
+  allowed: boolean
+  reason: 'disabled' | 'admin' | 'role_not_allowed' | null
+  retention_days: { max: number; default: number }
+  totp_allowed: boolean
+  personal_folders_allowed: boolean
+  min_sync_interval_minutes: number
 }
 type SecureSendPolicy = {
   enabled: boolean
@@ -228,7 +246,24 @@ type SecureSendPolicy = {
   email: { allowed: boolean; configured: boolean }
   sender_name_shown: boolean
 }
-type SecureSendCreateBody = {}
+type SecureSendNoteInput = {
+  title?: string
+  secret?: string
+  note?: string
+  login?: string
+  url?: string
+}
+type SecureSendCreateBodyInput = {
+  type?: 'item' | 'note'
+  item_id?: number
+  note?: SecureSendNoteInput
+  days?: number
+  views?: number
+  passphrase?: string
+  include_totp?: boolean
+  public_address?: boolean
+  recipient_email?: string
+}
 type SecureSendCreated = {
   id: number
   type: 'item' | 'note'
@@ -242,12 +277,7 @@ type SecureSendCreated = {
   description_truncated: boolean
   email_queued: boolean
 }
-type SecureSendProblem = {
-  type?: string | undefined
-  title?: string | undefined
-  status?: number | undefined
-  detail?: string | undefined
-  error?: string | undefined
+type SecureSendProblem = Problem & {
   reason?:
     | 'secure_send_disabled'
     | 'invalid_payload'
@@ -278,7 +308,7 @@ type SecureSendLink = {
   max_views: number
   remaining_views: number
   suspended: boolean
-  email_status: null | 'queued' | 'accepted' | 'failed' | 'not_sent' | 'unknown'
+  email_status: 'queued' | 'accepted' | 'failed' | 'not_sent' | 'unknown' | null
 }
 type SecureSendRevoked = { id: number }
 type DevicePairingCapabilities = {
@@ -292,7 +322,7 @@ type DevicePairingCapabilities = {
   ttl: 180
   poll_interval: 2
 }
-type DevicePairingClaim = {
+type DevicePairingClaimInput = {
   pairing_id: string
   pairing_secret: string
   challenge: string
@@ -330,7 +360,7 @@ type DevicePairingState = {
       }
     | undefined
 }
-type DevicePairingProof = { pairing_id: string; claim_id: string; verifier: string }
+type DevicePairingProofInput = { pairing_id: string; claim_id: string; verifier: string }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -483,12 +513,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: number | undefined
-                label?: string | undefined
-                description?: string | undefined
-                like?: 0 | 1 | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                id?: unknown
+                label?: string
+                description?: string
+                like?: unknown
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: Item[]
@@ -498,12 +528,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: number | undefined
-                label?: string | undefined
-                description?: string | undefined
-                like?: 0 | 1 | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                id?: unknown
+                label?: string
+                description?: string
+                like?: unknown
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: Problem
@@ -513,12 +543,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: number | undefined
-                label?: string | undefined
-                description?: string | undefined
-                like?: 0 | 1 | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                id?: unknown
+                label?: string
+                description?: string
+                like?: unknown
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: Problem
@@ -528,12 +558,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: number | undefined
-                label?: string | undefined
-                description?: string | undefined
-                like?: 0 | 1 | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                id?: unknown
+                label?: string
+                description?: string
+                like?: unknown
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: Problem
@@ -543,12 +573,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: number | undefined
-                label?: string | undefined
-                description?: string | undefined
-                like?: 0 | 1 | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                id?: unknown
+                label?: string
+                description?: string
+                like?: unknown
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: Problem
@@ -558,12 +588,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: number | undefined
-                label?: string | undefined
-                description?: string | undefined
-                like?: 0 | 1 | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                id?: unknown
+                label?: string
+                description?: string
+                like?: unknown
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: Problem
@@ -573,12 +603,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: number | undefined
-                label?: string | undefined
-                description?: string | undefined
-                like?: 0 | 1 | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                id?: unknown
+                label?: string
+                description?: string
+                like?: unknown
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: Problem
@@ -590,57 +620,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/item/inFolders': {
       $get:
         | {
-            input: {
-              query: { folders: string; limit?: number | undefined; offset?: number | undefined }
-            }
+            input: { query: { folders: string; limit?: unknown; offset?: unknown } }
             output: Item[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { folders: string; limit?: number | undefined; offset?: number | undefined }
-            }
+            input: { query: { folders: string; limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { folders: string; limit?: number | undefined; offset?: number | undefined }
-            }
+            input: { query: { folders: string; limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { folders: string; limit?: number | undefined; offset?: number | undefined }
-            }
+            input: { query: { folders: string; limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { folders: string; limit?: number | undefined; offset?: number | undefined }
-            }
+            input: { query: { folders: string; limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: {
-              query: { folders: string; limit?: number | undefined; offset?: number | undefined }
-            }
+            input: { query: { folders: string; limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { folders: string; limit?: number | undefined; offset?: number | undefined }
-            }
+            input: { query: { folders: string; limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 500
@@ -666,7 +682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/item/getOtp': {
       $get:
         | {
-            input: { query: { id: number } }
+            input: { query: { id: unknown } }
             output: {
               otp_code?: string | undefined
               expires_in?: number | undefined
@@ -678,18 +694,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 400 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 403 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 404 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 405 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 429 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 500 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 400 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 403 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 404 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 405 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 429 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 500 }
     }
   } & {
     '/item/changes': {
       $get:
         | {
-            input: { query: { since: number; limit?: number | undefined } }
+            input: { query: { since: unknown; limit?: unknown } }
             output: {
               cursor?: number | undefined
               has_more?: boolean | undefined
@@ -708,37 +724,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { since: number; limit?: number | undefined } }
+            input: { query: { since: unknown; limit?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { since: number; limit?: number | undefined } }
+            input: { query: { since: unknown; limit?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { since: number; limit?: number | undefined } }
+            input: { query: { since: unknown; limit?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { since: number; limit?: number | undefined } }
+            input: { query: { since: unknown; limit?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { query: { since: number; limit?: number | undefined } }
+            input: { query: { since: unknown; limit?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { since: number; limit?: number | undefined } }
+            input: { query: { since: unknown; limit?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 500
@@ -756,55 +772,55 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/item/create': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: CreatedResult
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: ItemCreateBody }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: ItemCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 500
@@ -814,7 +830,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/item/update': {
       $put:
         | {
-            input: { json: ItemUpdateBody }
+            input: { json: ItemUpdateBodyInput }
             output: {
               error?: boolean | undefined
               message?: string | undefined
@@ -825,22 +841,67 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 400 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 401 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 403 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 404 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 405 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 409 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 422 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 429 }
-        | { input: { json: ItemUpdateBody }; output: Problem; outputFormat: 'json'; status: 500 }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 405
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { json: ItemUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 500
+          }
     }
   } & {
     '/item/delete': {
       $delete:
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: {
               error?: boolean | undefined
@@ -853,56 +914,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: Problem
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: Problem
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { id: number; revision?: number | undefined } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+            input: { query: { id: unknown; revision?: unknown } } & {
+              header: { 'Idempotency-Key'?: string }
             }
             output: Problem
             outputFormat: 'json'
@@ -913,31 +974,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/folder/listFolders': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: FolderNode[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 500
@@ -956,81 +1017,146 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/folder/create': {
       $post:
         | {
-            input: { json: FolderCreateBody }
+            input: { json: FolderCreateBodyInput }
             output: CreatedResult
             outputFormat: 'json'
             status: 201
           }
-        | { input: { json: FolderCreateBody }; output: Problem; outputFormat: 'json'; status: 400 }
-        | { input: { json: FolderCreateBody }; output: Problem; outputFormat: 'json'; status: 403 }
-        | { input: { json: FolderCreateBody }; output: Problem; outputFormat: 'json'; status: 405 }
-        | { input: { json: FolderCreateBody }; output: Problem; outputFormat: 'json'; status: 422 }
-        | { input: { json: FolderCreateBody }; output: Problem; outputFormat: 'json'; status: 429 }
-        | { input: { json: FolderCreateBody }; output: Problem; outputFormat: 'json'; status: 500 }
-    }
-  } & {
-    '/folder/update': {
-      $put:
         | {
-            input: { json: FolderUpdateBody }
-            output: FolderUpdateResult
+            input: { json: FolderCreateBodyInput }
+            output: Problem
             outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: FolderUpdateBody }; output: Problem; outputFormat: 'json'; status: 400 }
-        | { input: { json: FolderUpdateBody }; output: Problem; outputFormat: 'json'; status: 403 }
-        | { input: { json: FolderUpdateBody }; output: Problem; outputFormat: 'json'; status: 404 }
-        | { input: { json: FolderUpdateBody }; output: Problem; outputFormat: 'json'; status: 405 }
-        | { input: { json: FolderUpdateBody }; output: Problem; outputFormat: 'json'; status: 422 }
-        | { input: { json: FolderUpdateBody }; output: Problem; outputFormat: 'json'; status: 429 }
-        | { input: { json: FolderUpdateBody }; output: Problem; outputFormat: 'json'; status: 500 }
-    }
-  } & {
-    '/folder/delete': {
-      $delete:
-        | {
-            input: { query: { id: number } }
-            output: FolderDeleteResult
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 400 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 403 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 404 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 405 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 409 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 429 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 500 }
-    }
-  } & {
-    '/user/list': {
-      $get:
-        | {
-            input: { query: { limit?: number | undefined } }
-            output: User[]
-            outputFormat: 'json'
-            status: 200
+            status: 400
           }
         | {
-            input: { query: { limit?: number | undefined } }
+            input: { json: FolderCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined } }
+            input: { json: FolderCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { query: { limit?: number | undefined } }
+            input: { json: FolderCreateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { json: FolderCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { limit?: number | undefined } }
+            input: { json: FolderCreateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/folder/update': {
+      $put:
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: FolderUpdateResult
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 405
+          }
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { json: FolderUpdateBodyInput }
+            output: Problem
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/folder/delete': {
+      $delete:
+        | {
+            input: { query: { id: unknown } }
+            output: FolderDeleteResult
+            outputFormat: 'json'
+            status: 200
+          }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 400 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 403 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 404 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 405 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 409 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 429 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 500 }
+    }
+  } & {
+    '/user/list': {
+      $get:
+        | {
+            input: { query: { limit?: unknown } }
+            output: User[]
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { limit?: unknown } }
+            output: Problem
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { limit?: unknown } }
+            output: Problem
+            outputFormat: 'json'
+            status: 405
+          }
+        | {
+            input: { query: { limit?: unknown } }
+            output: Problem
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { query: { limit?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 500
@@ -1077,67 +1203,67 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/webauthn/create': {
       $post:
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: WebauthnCreatedCredential
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { json: WebauthnCreateBody }
+            input: { json: WebauthnCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 503
@@ -1147,55 +1273,55 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/webauthn/list': {
       $get:
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: WebauthnCredential[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { rp_id?: string | undefined; item_id?: number | undefined } }
+            input: { query: { rp_id?: string; item_id?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 503
@@ -1205,61 +1331,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/webauthn/assert': {
       $post:
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: WebauthnAssertion
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { json: WebauthnAssertBody }
+            input: { json: WebauthnAssertBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 503
@@ -1269,7 +1395,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/webauthn/delete': {
       $delete:
         | {
-            input: { query: { id: number } }
+            input: { query: { id: unknown } }
             output: {
               error?: boolean | undefined
               id?: number | undefined
@@ -1278,14 +1404,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 400 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 401 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 403 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 404 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 405 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 429 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 500 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 503 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 400 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 401 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 403 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 404 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 405 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 429 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 500 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 503 }
+    }
+  } & {
+    '/offlineVault/policy': {
+      $get:
+        | { input: {}; output: OfflineVaultPolicy; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: Problem; outputFormat: 'json'; status: 401 }
+        | { input: {}; output: Problem; outputFormat: 'json'; status: 403 }
+        | { input: {}; output: Problem; outputFormat: 'json'; status: 405 }
+        | { input: {}; output: Problem; outputFormat: 'json'; status: 429 }
+        | { input: {}; output: Problem; outputFormat: 'json'; status: 500 }
+        | { input: {}; output: Problem; outputFormat: 'json'; status: 503 }
     }
   } & {
     '/secureSend/policy': {
@@ -1302,61 +1439,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/secureSend/create': {
       $post:
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendCreated
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { json: SecureSendCreateBody }
+            input: { json: SecureSendCreateBodyInput }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 503
@@ -1366,49 +1503,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/secureSend/list': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: SecureSendLink[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { query: { limit?: number | undefined; offset?: number | undefined } }
+            input: { query: { limit?: unknown; offset?: unknown } }
             output: Problem
             outputFormat: 'json'
             status: 503
@@ -1418,39 +1555,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/secureSend/revoke': {
       $delete:
         | {
-            input: { query: { id: number } }
+            input: { query: { id: unknown } }
             output: SecureSendRevoked
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { id: number } }
+            input: { query: { id: unknown } }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 400
           }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 401 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 403 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 401 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 403 }
         | {
-            input: { query: { id: number } }
+            input: { query: { id: unknown } }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 404
           }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 405 }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 429 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 405 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 429 }
         | {
-            input: { query: { id: number } }
+            input: { query: { id: unknown } }
             output: SecureSendProblem
             outputFormat: 'json'
             status: 500
           }
-        | { input: { query: { id: number } }; output: Problem; outputFormat: 'json'; status: 503 }
+        | { input: { query: { id: unknown } }; output: Problem; outputFormat: 'json'; status: 503 }
     }
   } & {
     '/openapi.json': {
       $get:
-        | { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: { [key: string]: unknown }; outputFormat: 'json'; status: 200 }
         | { input: {}; output: Problem; outputFormat: 'json'; status: 503 }
     }
   } & {
@@ -1475,12 +1612,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               credential_id: number
               state: 'active' | 'pending' | 'suspended' | 'invalidated'
               reason:
-                | null
                 | 'revoked'
                 | 'expired'
                 | 'access_removed'
                 | 'keys_changed'
                 | 'not_confirmed'
+                | null
               expires_at: number | null
               server_time: number
               server_url: string
@@ -1499,55 +1636,55 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/devicePairing/claim': {
       $post:
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: DevicePairingState
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { json: DevicePairingClaim }
+            input: { json: DevicePairingClaimInput }
             output: Problem
             outputFormat: 'json'
             status: 503
@@ -1557,55 +1694,55 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/devicePairing/status': {
       $post:
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: DevicePairingState
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 503
@@ -1615,55 +1752,55 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/devicePairing/consume': {
       $post:
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: DevicePairingState
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { json: DevicePairingProof }
+            input: { json: DevicePairingProofInput }
             output: Problem
             outputFormat: 'json'
             status: 503

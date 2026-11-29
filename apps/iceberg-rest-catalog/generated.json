@@ -6,13 +6,13 @@
     "config": "3351246f87d68fc9ec5d3bd7461d00f29008df3be00be11f22f7200afdf9c323",
     "sources": {
       "https://raw.githubusercontent.com/apache/iceberg/main/open-api/rest-catalog-open-api.yaml": {
-        "etag": "W/\"00d9f459492d01adff78112624f0ee86ec9c8c938cb7115e3413661da06631ec\"",
-        "sha256": "3caaaaddb481a3d7bd8a744511792c18c14c5e214850aee7e193394ed7059e66"
+        "etag": "W/\"d7d9aa99ad05719250e7892b05fc29bedeb79aea84b92e2db90f4a5d3089ce53\"",
+        "sha256": "e245e0b12f602ecfd68cdff07c04d29c32d8aaf94f41944a2413de1e554c860b"
       }
     },
     "failed": {
       "hono-takibi": "0.35.13",
-      "date": "2026-11-26",
+      "date": "2026-11-29",
       "error": "Error parsing https://raw.githubusercontent.com/apache/iceberg/main/open-api/rest-catalog-open-api.yaml: deficient indentation (210:15)"
     }
   }
