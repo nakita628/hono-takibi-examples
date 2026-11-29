@@ -1326,6 +1326,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/ceph-dashboard": {
+      "name": "@apps/ceph-dashboard",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/chargebee": {
       "name": "@apps/chargebee",
       "dependencies": {
@@ -4274,6 +4304,36 @@
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
+    "apps/lakefs": {
+      "name": "@apps/lakefs",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -8199,6 +8259,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/typebot-builder": {
+      "name": "@apps/typebot-builder",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/typesense": {
       "name": "@apps/typesense",
       "dependencies": {
@@ -8903,6 +8993,8 @@
 
     "@apps/canva": ["@apps/canva@workspace:apps/canva"],
 
+    "@apps/ceph-dashboard": ["@apps/ceph-dashboard@workspace:apps/ceph-dashboard"],
+
     "@apps/chargebee": ["@apps/chargebee@workspace:apps/chargebee"],
 
     "@apps/chatwoot": ["@apps/chatwoot@workspace:apps/chatwoot"],
@@ -9100,6 +9192,8 @@
     "@apps/kubernetes": ["@apps/kubernetes@workspace:apps/kubernetes"],
 
     "@apps/lago": ["@apps/lago@workspace:apps/lago"],
+
+    "@apps/lakefs": ["@apps/lakefs@workspace:apps/lakefs"],
 
     "@apps/lancedb": ["@apps/lancedb@workspace:apps/lancedb"],
 
@@ -9360,6 +9454,8 @@
     "@apps/twitter": ["@apps/twitter@workspace:apps/twitter"],
 
     "@apps/tyk": ["@apps/tyk@workspace:apps/tyk"],
+
+    "@apps/typebot-builder": ["@apps/typebot-builder@workspace:apps/typebot-builder"],
 
     "@apps/typesense": ["@apps/typesense@workspace:apps/typesense"],
 

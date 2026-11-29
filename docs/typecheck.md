@@ -6,7 +6,7 @@ the repository's (`strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAcc
 no CI: `scripts/typecheck.sh` records each result in the app's `generated.json`, and `scripts/typecheck.mjs write`
 writes this file from them.
 
-Generated with hono-takibi 0.35.13 (14), 0.35.12 (16), 0.35.6 (17), 0.33.7 (1985); each app's `generated.json` has the version of each document. 2032 documents: 2001 with no errors, 26 with errors, 5 not checked.
+Generated with hono-takibi 0.35.13 (17), 0.35.12 (16), 0.35.6 (17), 0.33.7 (1985); each app's `generated.json` has the version of each document. 2035 documents: 2004 with no errors, 26 with errors, 5 not checked.
 
 ## Errors
 
@@ -88,6 +88,7 @@ Generated with hono-takibi 0.35.13 (14), 0.35.12 (16), 0.35.6 (17), 0.33.7 (1985
 - [bunq](../apps/bunq)
 - [calcom](../apps/calcom)
 - [canva](../apps/canva)
+- [ceph-dashboard](../apps/ceph-dashboard)
 - [chargebee](../apps/chargebee)
 - [chatwoot](../apps/chatwoot)
 - [circleci](../apps/circleci)
@@ -173,6 +174,7 @@ Generated with hono-takibi 0.35.13 (14), 0.35.12 (16), 0.35.6 (17), 0.33.7 (1985
 - [kuberhealthy](../apps/kuberhealthy)
 - [kubernetes](../apps/kubernetes): api__v1, apis__admissionregistration.k8s.io__v1, apis__apiextensions.k8s.io__v1, apis__apiregistration.k8s.io__v1, apis__apps__v1, apis__authentication.k8s.io__v1, apis__authorization.k8s.io__v1, apis__autoscaling__v1, apis__autoscaling__v2, apis__batch__v1, apis__certificates.k8s.io__v1, apis__coordination.k8s.io__v1, apis__discovery.k8s.io__v1, apis__events.k8s.io__v1, apis__flowcontrol.apiserver.k8s.io__v1, apis__networking.k8s.io__v1, apis__node.k8s.io__v1, apis__policy__v1, apis__rbac.authorization.k8s.io__v1, apis__resource.k8s.io__v1, apis__scheduling.k8s.io__v1, apis__storage.k8s.io__v1, apis__storagemigration.k8s.io__v1
 - [lago](../apps/lago)
+- [lakefs](../apps/lakefs)
 - [lancedb](../apps/lancedb)
 - [langfuse](../apps/langfuse)
 - [launchdarkly](../apps/launchdarkly)
@@ -289,6 +291,7 @@ Generated with hono-takibi 0.35.13 (14), 0.35.12 (16), 0.35.6 (17), 0.33.7 (1985
 - [twitch](../apps/twitch)
 - [twitter](../apps/twitter)
 - [tyk](../apps/tyk)
+- [typebot-builder](../apps/typebot-builder)
 - [typesense](../apps/typesense)
 - [unity-catalog](../apps/unity-catalog)
 - [unleash](../apps/unleash)

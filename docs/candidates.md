@@ -8,9 +8,6 @@ been added. This file only holds what is still to do and what has been ruled out
 One line per document: `name | raw URL | note`. Take them from the top, at most three a day.
 Each was checked with `node scripts/probe-spec.mjs` on 2026-11-25.
 
-- lakefs | https://raw.githubusercontent.com/treeverse/lakeFS/master/api/swagger.yml | OpenAPI 3.0.0, 130 operations (the file is named swagger.yml, the document is OpenAPI 3)
-- ceph-dashboard | https://raw.githubusercontent.com/ceph/ceph/main/src/pybind/mgr/dashboard/openapi.yaml | OpenAPI 3.0.0, 450 operations, 1.1 MB
-- typebot-builder | https://raw.githubusercontent.com/baptisteArno/typebot.io/main/apps/docs/openapi/builder.json | OpenAPI 3.1.1, 68 operations, 3.4 MB
 - ga4gh-wes | https://raw.githubusercontent.com/ga4gh/workflow-execution-service-schemas/develop/openapi/workflow_execution_service.openapi.yaml | OpenAPI 3.0.0, 8 operations, 2 files
 - ga4gh-tes | https://raw.githubusercontent.com/ga4gh/task-execution-schemas/develop/openapi/task_execution_service.openapi.yaml | OpenAPI 3.0.1, 5 operations, 2 files. `WARN`: 1 deep `$ref`, look at the output
 - ga4gh-trs | https://raw.githubusercontent.com/ga4gh/tool-registry-service-schemas/develop/openapi/openapi.yaml | OpenAPI 3.0.0, 11 operations, 2 files

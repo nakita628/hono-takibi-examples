@@ -1,0 +1,18 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.13",
+    "date": "2026-11-29",
+    "generated": true,
+    "config": "573201e65b6cd29ae4e137cf0a9cf20b299905cfb7c3a0ecaf8bec8585176119",
+    "sources": {
+      "https://raw.githubusercontent.com/baptisteArno/typebot.io/main/apps/docs/openapi/builder.json": {
+        "etag": "W/\"6c535224b6248aeea3f80d3264ff309b8409e5120b9c5de4c603b0a3785e3ccf\"",
+        "sha256": "8ac70109b8b663694bd7db424043a0137391de69e2a69bb59048e146baf89a97",
+        "canonical": "55ffb2a1c80834e4c1a51429ff18f2f396d8a611b0000fe1c04f40a5780a38cc"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

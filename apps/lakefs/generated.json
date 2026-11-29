@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.13",
+    "date": "2026-11-29",
+    "generated": true,
+    "config": "09d3e17127a0b6a0eeead2b3332cb86f1d485c831d6f70b3240a40539f75736e",
+    "sources": {
+      "https://raw.githubusercontent.com/treeverse/lakeFS/master/api/swagger.yml": {
+        "etag": "W/\"dc2b5ac4c638481abec52b28fbbda893c9308dc044ffcd21b94e8f3500db1340\"",
+        "sha256": "653f5dea5c3fd0d9addd0c0c5b4d4a1d7e83f21bc28c9597b70951208fc2df61"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}
