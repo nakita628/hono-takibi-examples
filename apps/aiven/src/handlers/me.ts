@@ -1,19 +1,19 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteMeAuthenticationMethodsUserAuthenticationMethodIdRoute,
+  postMePasswordStrengthRoute,
+  putMe2faRoute,
+  putMe2faOtpRoute,
+  postMeAccountInvitesAcceptRoute,
   getMeAccountInvitesRoute,
+  postMeAccountInvitesRejectRoute,
+  deleteMeAuthenticationMethodsUserAuthenticationMethodIdRoute,
   getMeAuthenticationMethodsRoute,
-  getMeReferralValidationReferralCodeRoute,
+  postMeExpireTokensRoute,
   getMeRoute,
   patchMeRoute,
-  postMeAccountInvitesAcceptRoute,
-  postMeAccountInvitesRejectRoute,
-  postMeExpireTokensRoute,
   postMeLogoutRoute,
-  postMePasswordStrengthRoute,
-  putMe2faOtpRoute,
-  putMe2faRoute,
   putMePasswordRoute,
+  getMeReferralValidationReferralCodeRoute,
 } from '../routes'
 
 export const postMePasswordStrengthRouteHandler: RouteHandler<

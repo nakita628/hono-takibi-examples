@@ -140,6 +140,8 @@ BIN Lookup API is available through a Postman collection. Click the button below
 |» countryCode|body|string|false|The shopper country code.<br><br>Format: [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)<br>Example: NL or DE|
 |» encryptedCardNumber|body|string|false|The encrypted card number.|
 |» merchantAccount|body|string|true|The merchant account identifier, with which you want to process the transaction.|
+|» shopperReference|body|string|false|Your reference to uniquely identify the shopper that owns the `storedPaymentMethodId`. Required when `storedPaymentMethodId` is provided.|
+|» storedPaymentMethodId|body|string|false|The unique identifier of the stored payment method to look up, as returned by [`/storedPaymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/get/storedPaymentMethods). Use this to get the details of a stored card that is not present at charge time.<br><br>When provided, `shopperReference` is required and you must not include `cardNumber` or `encryptedCardNumber`.|
 |» supportedBrands|body|[string]|false|The card brands you support. This is the [`brands`](https://docs.adyen.com/api-explorer/Checkout/latest/post/paymentMethods#responses-200-paymentMethods-brands) array from your [`/paymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/post/paymentMethods) response. <br><br>If not included, our API uses the ones configured for your merchant account and, if provided, the country code.|
 
 > Example responses
@@ -5266,10 +5268,10 @@ curl https://checkout-test.adyen.com/v72/calculateTax \
   -d '{
     "merchantAccount": "string",
     "taxCalculationContext": {
-      "calculationType": "LRS_TCS",
+      "calculationType": "lrsTcs",
       "lrs": {
-        "remittancePurpose": "TOUR_PROGRAMME",
-        "sublimitStatus": "EXCEEDED"
+        "remittancePurpose": "tourProgramme",
+        "sublimitStatus": "exceeded"
       },
       "taxCountryCode": "st"
     },
@@ -5290,10 +5292,10 @@ Calculates the applicable tax, for example the India Liberalised Remittance Sche
 {
   "merchantAccount": "string",
   "taxCalculationContext": {
-    "calculationType": "LRS_TCS",
+    "calculationType": "lrsTcs",
     "lrs": {
-      "remittancePurpose": "TOUR_PROGRAMME",
-      "sublimitStatus": "EXCEEDED"
+      "remittancePurpose": "tourProgramme",
+      "sublimitStatus": "exceeded"
     },
     "taxCountryCode": "st"
   },
@@ -5322,10 +5324,10 @@ Calculates the applicable tax, for example the India Liberalised Remittance Sche
   "taxCalculation": {
     "merchantAccount": "string",
     "taxCalculationContext": {
-      "calculationType": "LRS_TCS",
+      "calculationType": "lrsTcs",
       "lrs": {
-        "remittancePurpose": "TOUR_PROGRAMME",
-        "sublimitStatus": "EXCEEDED"
+        "remittancePurpose": "tourProgramme",
+        "sublimitStatus": "exceeded"
       },
       "taxCountryCode": "st"
     },
@@ -5335,7 +5337,7 @@ Calculates the applicable tax, for example the India Liberalised Remittance Sche
           "currency": "str",
           "value": 0
         },
-        "type": "LRS_TCS"
+        "type": "lrsTcs"
       }
     ],
     "taxableAmount": {
@@ -6185,57 +6187,6 @@ This operation does not require authentication
 |industryUsage|NoShow|
 |industryUsage|DelayedCharge|
 
-<h2 id="tocS_AdditionalDataLevel23">AdditionalDataLevel23</h2>
-<!-- backwards compatibility -->
-<a id="schemaadditionaldatalevel23"></a>
-<a id="schema_AdditionalDataLevel23"></a>
-<a id="tocSadditionaldatalevel23"></a>
-<a id="tocsadditionaldatalevel23"></a>
-
-```json
-{
-  "enhancedSchemeData.customerReference": "string",
-  "enhancedSchemeData.destinationCountryCode": "string",
-  "enhancedSchemeData.destinationPostalCode": "string",
-  "enhancedSchemeData.destinationStateProvinceCode": "string",
-  "enhancedSchemeData.dutyAmount": "string",
-  "enhancedSchemeData.freightAmount": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].commodityCode": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].description": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].discountAmount": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].productCode": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].quantity": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].totalAmount": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].unitOfMeasure": "string",
-  "enhancedSchemeData.itemDetailLine[itemNr].unitPrice": "string",
-  "enhancedSchemeData.orderDate": "string",
-  "enhancedSchemeData.shipFromPostalCode": "string",
-  "enhancedSchemeData.totalTaxAmount": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|enhancedSchemeData.customerReference|string|false|none|The reference number to identify the customer and their order. <br>* Encoding: ASCII<br>* Max length: 25 characters<br>* Must not start with a space or be all spaces.<br>* Must not be all zeros.|
-|enhancedSchemeData.destinationCountryCode|string|false|none|The three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address.<br>* Encoding: ASCII<br>* Fixed length: 3 characters|
-|enhancedSchemeData.destinationPostalCode|string|false|none|The postal code of the destination address.<br>* Encoding: ASCII<br>* Max length: 10 characters<br>* Must not start with a space.<br>* For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.<br>* For Canada, it must be in 6 digits format. For example, M4B 1G5.|
-|enhancedSchemeData.destinationStateProvinceCode|string|false|none|The state or province code of the destination address.<br>* Encoding: ASCII<br>* Max length: 3 characters<br>* Must not start with a space.|
-|enhancedSchemeData.dutyAmount|string|false|none|The duty tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).<br>* For example, 2000 means USD 20.00.<br>* Encoding: Numeric<br>* Max length: 12 characters|
-|enhancedSchemeData.freightAmount|string|false|none|The shipping amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).<br>* For example, 2000 means USD 20.00.<br>* Encoding: Numeric<br>* Max length: 12 characters|
-|enhancedSchemeData.itemDetailLine[itemNr].commodityCode|string|false|none|The code that identifies the item in a standardized commodity coding scheme. There are different commodity coding schemes:<br>* [UNSPSC commodity codes](https://www.ungm.org/public/unspsc)<br>* [HS commodity codes](https://www.wcoomd.org/en/topics/nomenclature/overview.aspx)<br>* [NAICS commodity codes](https://www.census.gov/naics/)<br>* [NAPCS commodity codes](https://www.census.gov/naics/napcs/)<br><br><br>* Encoding: ASCII<br>* Max length: 12 characters<br>* Must not start with a space or be all spaces.<br>* Must not be all zeros.|
-|enhancedSchemeData.itemDetailLine[itemNr].description|string|false|none|A description of the item, that provides details about the purchase.<br><br> For Visa transactions with level 3 ESD, the description must not be the same or very similar to your merchant name, or, consist only of common words like "product", or "service".<br>* Encoding: ASCII<br>* Max length: 26 characters<br>* Must not be a single character.<br>* Must not be blank.<br>* Must not be all special characters.<br>* Must not be blank.<br>* Must not start with a space or be all spaces.<br>* Must not be all zeros.|
-|enhancedSchemeData.itemDetailLine[itemNr].discountAmount|string|false|none|The discount amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).<br>* For example, 2000 means USD 20.00.<br>* Encoding: Numeric<br>* Max length: 12 characters|
-|enhancedSchemeData.itemDetailLine[itemNr].productCode|string|false|none|The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code. <br>* Encoding: ASCII.<br>* Max length: 12 characters<br>* Must not start with a space or be all spaces.<br>* Must not be all zeros.|
-|enhancedSchemeData.itemDetailLine[itemNr].quantity|string|false|none|The number of items. Must be an integer greater than zero.<br>* Encoding: Numeric<br>* Max length: 12 characters<br>* Must not start with a space or be all spaces.|
-|enhancedSchemeData.itemDetailLine[itemNr].totalAmount|string|false|none|The total amount for the line item, in [minor units](https://docs.adyen.com/development-resources/currency-codes). See [Amount requirements for level 2/3 ESD](https://docs.adyen.com//payment-methods/cards/enhanced-scheme-data/l2-l3#amount-requirements) to learn more about how to calculate the line item total.<br>* For example, 2000 means USD 20.00.<br>* Max length: 12 characters<br>* Must not start with a space or be all spaces.<br>* Must not be all zeros.|
-|enhancedSchemeData.itemDetailLine[itemNr].unitOfMeasure|string|false|none|The unit of measurement for an item.<br>* Encoding: ASCII<br>* Max length: 3 characters<br>* Must not start with a space or be all spaces.<br>* Must not be all zeros.|
-|enhancedSchemeData.itemDetailLine[itemNr].unitPrice|string|false|none|The unit price in [minor units](https://docs.adyen.com/development-resources/currency-codes).<br>* For example, 2000 means USD 20.00.<br>* Encoding: Numeric<br>* Max length: 12 characters<br>* Must not be all zeros.|
-|enhancedSchemeData.orderDate|string|false|none|The order date.<br>* Format: `ddMMyy`<br>* Encoding: ASCII<br>* Max length: 6 characters|
-|enhancedSchemeData.shipFromPostalCode|string|false|none|The postal code of the address where the item is shipped from.<br>* Encoding: ASCII<br>* Max length: 10 characters<br>* Must not start with a space or be all spaces.<br>* Must not be all zeros.For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.<br>* For Canada, it must be in 6 digits format. For example, M4B 1G5.|
-|enhancedSchemeData.totalTaxAmount|string|false|none|The amount of state or provincial [tax included in the total transaction amount](https://docs.adyen.com/payment-methods/cards/enhanced-scheme-data/l2-l3#requirements-to-send-level-2-3-esd), in [minor units](https://docs.adyen.com/development-resources/currency-codes). <br>* For example, 2000 means USD 20.00.<br>* Encoding: Numeric <br>* Max length: 12 characters <br>* For L2 data: must not be all zeroes. <br>* For L3 data: can be zero.|
-
 <h2 id="tocS_AdditionalDataLodging">AdditionalDataLodging</h2>
 <!-- backwards compatibility -->
 <a id="schemaadditionaldatalodging"></a>
@@ -6561,41 +6512,6 @@ This operation does not require authentication
 |subMerchant.subSeller[subSellerNr].state|string|false|none|Required for transactions performed by registered payment facilitators. The state code of the sub-merchant's address, if applicable to the country.<br>* Format: Alphanumeric<br>* Maximum length: 2 characters|
 |subMerchant.subSeller[subSellerNr].street|string|false|none|Required for transactions performed by registered payment facilitators. The street name and house number of the sub-merchant's address.<br>* Format: Alphanumeric<br>* Maximum length: 60 characters|
 |subMerchant.subSeller[subSellerNr].taxId|string|false|none|Required for transactions performed by registered payment facilitators. The tax ID of the sub-merchant.<br>* Format: Numeric<br>* Fixed length: 11 digits for the CPF or 14 digits for the CNPJ|
-
-<h2 id="tocS_AdditionalDataTemporaryServices">AdditionalDataTemporaryServices</h2>
-<!-- backwards compatibility -->
-<a id="schemaadditionaldatatemporaryservices"></a>
-<a id="schema_AdditionalDataTemporaryServices"></a>
-<a id="tocSadditionaldatatemporaryservices"></a>
-<a id="tocsadditionaldatatemporaryservices"></a>
-
-```json
-{
-  "enhancedSchemeData.customerReference": "string",
-  "enhancedSchemeData.employeeName": "string",
-  "enhancedSchemeData.jobDescription": "string",
-  "enhancedSchemeData.regularHoursRate": "string",
-  "enhancedSchemeData.regularHoursWorked": "string",
-  "enhancedSchemeData.requestName": "string",
-  "enhancedSchemeData.tempStartDate": "string",
-  "enhancedSchemeData.tempWeekEnding": "string",
-  "enhancedSchemeData.totalTaxAmount": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|enhancedSchemeData.customerReference|string|false|none|The customer code, if supplied by a customer.<br>* Encoding: ASCII<br>* maxLength: 25|
-|enhancedSchemeData.employeeName|string|false|none|The name or ID of the person working in a temporary capacity.<br>* maxLength: 40.  <br>* Must not be all spaces. <br>*Must not be all zeros.|
-|enhancedSchemeData.jobDescription|string|false|none|The job description of the person working in a temporary capacity.<br>* maxLength: 40 <br>* Must not be all spaces. <br>*Must not be all zeros.|
-|enhancedSchemeData.regularHoursRate|string|false|none|The amount paid for regular hours worked, [minor units](https://docs.adyen.com/development-resources/currency-codes).<br>* maxLength: 7<br>* Must not be empty<br>* Can be all zeros|
-|enhancedSchemeData.regularHoursWorked|string|false|none|The hours worked.<br>* maxLength: 7<br>* Must not be empty<br>* Can be all zeros|
-|enhancedSchemeData.requestName|string|false|none|The name of the person requesting temporary services.<br>* maxLength: 40<br>* Must not be all zeros<br>* Must not be all spaces|
-|enhancedSchemeData.tempStartDate|string|false|none|The billing period start date.<br>* Format: ddMMyy<br>* maxLength: 6|
-|enhancedSchemeData.tempWeekEnding|string|false|none|The billing period end date.<br>* Format: ddMMyy<br>* maxLength: 6|
-|enhancedSchemeData.totalTaxAmount|string|false|none|The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). For example, 2000 means USD 20.00<br>* maxLength: 12|
 
 <h2 id="tocS_AdditionalDataWallets">AdditionalDataWallets</h2>
 <!-- backwards compatibility -->
@@ -8085,6 +8001,8 @@ This operation does not require authentication
   "countryCode": "string",
   "encryptedCardNumber": "string",
   "merchantAccount": "string",
+  "shopperReference": "string",
+  "storedPaymentMethodId": "string",
   "supportedBrands": [
     "string"
   ]
@@ -8099,6 +8017,8 @@ This operation does not require authentication
 |countryCode|string|false|none|The shopper country code.<br><br>Format: [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)<br>Example: NL or DE|
 |encryptedCardNumber|string|false|none|The encrypted card number.|
 |merchantAccount|string|true|none|The merchant account identifier, with which you want to process the transaction.|
+|shopperReference|string|false|none|Your reference to uniquely identify the shopper that owns the `storedPaymentMethodId`. Required when `storedPaymentMethodId` is provided.|
+|storedPaymentMethodId|string|false|none|The unique identifier of the stored payment method to look up, as returned by [`/storedPaymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/get/storedPaymentMethods). Use this to get the details of a stored card that is not present at charge time.<br><br>When provided, `shopperReference` is required and you must not include `cardNumber` or `encryptedCardNumber`.|
 |supportedBrands|[string]|false|none|The card brands you support. This is the [`brands`](https://docs.adyen.com/api-explorer/Checkout/latest/post/paymentMethods#responses-200-paymentMethods-brands) array from your [`/paymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/post/paymentMethods) response. <br><br>If not included, our API uses the ones configured for your merchant account and, if provided, the country code.|
 
 <h2 id="tocS_CardDetailsResponse">CardDetailsResponse</h2>
@@ -20783,10 +20703,10 @@ This operation does not require authentication
 {
   "merchantAccount": "string",
   "taxCalculationContext": {
-    "calculationType": "LRS_TCS",
+    "calculationType": "lrsTcs",
     "lrs": {
-      "remittancePurpose": "TOUR_PROGRAMME",
-      "sublimitStatus": "EXCEEDED"
+      "remittancePurpose": "tourProgramme",
+      "sublimitStatus": "exceeded"
     },
     "taxCountryCode": "st"
   },
@@ -20817,10 +20737,10 @@ This operation does not require authentication
   "taxCalculation": {
     "merchantAccount": "string",
     "taxCalculationContext": {
-      "calculationType": "LRS_TCS",
+      "calculationType": "lrsTcs",
       "lrs": {
-        "remittancePurpose": "TOUR_PROGRAMME",
-        "sublimitStatus": "EXCEEDED"
+        "remittancePurpose": "tourProgramme",
+        "sublimitStatus": "exceeded"
       },
       "taxCountryCode": "st"
     },
@@ -20830,7 +20750,7 @@ This operation does not require authentication
           "currency": "str",
           "value": 0
         },
-        "type": "LRS_TCS"
+        "type": "lrsTcs"
       }
     ],
     "taxableAmount": {
@@ -20867,7 +20787,7 @@ This operation does not require authentication
 <a id="tocscalculationtype"></a>
 
 ```json
-"LRS_TCS"
+"lrsTcs"
 ```
 
 <h2 id="tocS_CheckoutErrorResponseEntity">CheckoutErrorResponseEntity</h2>
@@ -20951,8 +20871,8 @@ This operation does not require authentication
 
 ```json
 {
-  "remittancePurpose": "TOUR_PROGRAMME",
-  "sublimitStatus": "EXCEEDED"
+  "remittancePurpose": "tourProgramme",
+  "sublimitStatus": "exceeded"
 }
 ```
 
@@ -20960,19 +20880,19 @@ This operation does not require authentication
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|remittancePurpose|[RemittancePurpose](#schemaremittancepurpose)|true|none|The purpose of the remittance under the Liberalised Remittance Scheme. Possible values:<br><br>* **TOUR_PROGRAMME**: a tour program.<br>* **TRAVEL_NON_TOUR**: travel that is not a tour program.<br>* **EDUCATION**: education.<br>* **DIGITAL**: digital services.<br>|
-|sublimitStatus|[SublimitStatus](#schemasublimitstatus)|true|none|The status of the INR 1 million Liberalised Remittance Scheme sublimit. Possible values:<br><br>* **EXCEEDED**: the sublimit is exceeded.<br>* **NOT_EXCEEDED**: the sublimit is not exceeded.<br>|
+|remittancePurpose|[RemittancePurpose](#schemaremittancepurpose)|true|none|The purpose of the remittance under the Liberalised Remittance Scheme. Possible values:<br><br>* **tourProgramme**: a tour program.<br>* **travelNonTour**: travel that is not a tour program.<br>* **education**: education.<br>* **digital**: digital services.<br>|
+|sublimitStatus|[SublimitStatus](#schemasublimitstatus)|true|none|The status of the INR 1 million Liberalised Remittance Scheme sublimit. Possible values:<br><br>* **exceeded**: the sublimit is exceeded.<br>* **notExceeded**: the sublimit is not exceeded.<br>|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
-|remittancePurpose|TOUR_PROGRAMME|
-|remittancePurpose|TRAVEL_NON_TOUR|
-|remittancePurpose|EDUCATION|
-|remittancePurpose|DIGITAL|
-|sublimitStatus|EXCEEDED|
-|sublimitStatus|NOT_EXCEEDED|
+|remittancePurpose|tourProgramme|
+|remittancePurpose|travelNonTour|
+|remittancePurpose|education|
+|remittancePurpose|digital|
+|sublimitStatus|exceeded|
+|sublimitStatus|notExceeded|
 
 <h2 id="tocS_PayToPaymentMethod">PayToPaymentMethod</h2>
 <!-- backwards compatibility -->
@@ -21003,7 +20923,7 @@ This operation does not require authentication
 <a id="tocsremittancepurpose"></a>
 
 ```json
-"TOUR_PROGRAMME"
+"tourProgramme"
 ```
 
 <h2 id="tocS_Result">Result</h2>
@@ -21094,7 +21014,7 @@ This operation does not require authentication
 <a id="tocssublimitstatus"></a>
 
 ```json
-"EXCEEDED"
+"exceeded"
 ```
 
 <h2 id="tocS_TaxAmount">TaxAmount</h2>
@@ -21129,10 +21049,10 @@ This operation does not require authentication
 {
   "merchantAccount": "string",
   "taxCalculationContext": {
-    "calculationType": "LRS_TCS",
+    "calculationType": "lrsTcs",
     "lrs": {
-      "remittancePurpose": "TOUR_PROGRAMME",
-      "sublimitStatus": "EXCEEDED"
+      "remittancePurpose": "tourProgramme",
+      "sublimitStatus": "exceeded"
     },
     "taxCountryCode": "st"
   },
@@ -21142,7 +21062,7 @@ This operation does not require authentication
         "currency": "str",
         "value": 0
       },
-      "type": "LRS_TCS"
+      "type": "lrsTcs"
     }
   ],
   "taxableAmount": {
@@ -21184,7 +21104,7 @@ This operation does not require authentication
     "currency": "str",
     "value": 0
   },
-  "type": "LRS_TCS"
+  "type": "lrsTcs"
 }
 ```
 
@@ -21193,13 +21113,13 @@ This operation does not require authentication
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |taxAmount|[TaxAmount](#schemataxamount)|false|none|The calculated tax amount of this component.|
-|type|[CalculationType](#schemacalculationtype)|false|none|The type of tax calculated. Supported value: **LRS_TCS**, the Indian Liberalised Remittance Scheme Tax Collected at Source.|
+|type|[CalculationType](#schemacalculationtype)|false|none|The type of tax calculated. Supported value: **lrsTcs**, the Indian Liberalised Remittance Scheme Tax Collected at Source.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
-|type|LRS_TCS|
+|type|lrsTcs|
 
 <h2 id="tocS_TaxCalculationContext">TaxCalculationContext</h2>
 <!-- backwards compatibility -->
@@ -21210,10 +21130,10 @@ This operation does not require authentication
 
 ```json
 {
-  "calculationType": "LRS_TCS",
+  "calculationType": "lrsTcs",
   "lrs": {
-    "remittancePurpose": "TOUR_PROGRAMME",
-    "sublimitStatus": "EXCEEDED"
+    "remittancePurpose": "tourProgramme",
+    "sublimitStatus": "exceeded"
   },
   "taxCountryCode": "st"
 }
@@ -21223,7 +21143,7 @@ This operation does not require authentication
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|calculationType|[CalculationType](#schemacalculationtype)|true|none|The type of tax calculation. Supported value: **LRS_TCS**, the Indian Liberalised Remittance Scheme Tax Collected at Source.|
+|calculationType|[CalculationType](#schemacalculationtype)|true|none|The type of tax calculation. Supported value: **lrsTcs**, the Indian Liberalised Remittance Scheme Tax Collected at Source.|
 |lrs|[LrsContext](#schemalrscontext)|true|none|The shopper's declarations for the Indian Liberalised Remittance Scheme (LRS).|
 |taxCountryCode|string|true|none|The two-letter country code governing tax processing, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. Supported value: **IN**.|
 
@@ -21231,7 +21151,7 @@ This operation does not require authentication
 
 |Property|Value|
 |---|---|
-|calculationType|LRS_TCS|
+|calculationType|lrsTcs|
 
 <h2 id="tocS_TaxIdentificationType">TaxIdentificationType</h2>
 <!-- backwards compatibility -->

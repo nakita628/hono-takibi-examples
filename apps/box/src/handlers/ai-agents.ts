@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAiAgentsAgentIdRoute,
-  getAiAgentsAgentIdRoute,
   getAiAgentsRoute,
   postAiAgentsRoute,
   putAiAgentsAgentIdRoute,
+  getAiAgentsAgentIdRoute,
+  deleteAiAgentsAgentIdRoute,
 } from '../routes'
 
 export const getAiAgentsRouteHandler: RouteHandler<typeof getAiAgentsRoute> = async (c) => {

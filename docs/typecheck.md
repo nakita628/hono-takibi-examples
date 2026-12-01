@@ -6,7 +6,7 @@ the repository's (`strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAcc
 no CI: `scripts/typecheck.sh` records each result in the app's `generated.json`, and `scripts/typecheck.mjs write`
 writes this file from them.
 
-Generated with hono-takibi 0.35.13 (22), 0.35.12 (16), 0.35.6 (17), 0.33.7 (1980); each app's `generated.json` has the version of each document. 2035 documents: 2004 with no errors, 26 with errors, 5 not checked.
+Generated with hono-takibi 0.35.24 (21), 0.35.13 (21), 0.35.12 (15), 0.35.6 (17), 0.33.7 (1964); each app's `generated.json` has the version of each document. 2038 documents: 2007 with no errors, 26 with errors, 5 not checked.
 
 ## Errors
 
@@ -131,6 +131,9 @@ Generated with hono-takibi 0.35.13 (22), 0.35.12 (16), 0.35.6 (17), 0.33.7 (1980
 - [frigate](../apps/frigate)
 - [fusionauth](../apps/fusionauth)
 - [ga4gh-drs](../apps/ga4gh-drs)
+- [ga4gh-tes](../apps/ga4gh-tes)
+- [ga4gh-trs](../apps/ga4gh-trs)
+- [ga4gh-wes](../apps/ga4gh-wes)
 - [getbible](../apps/getbible)
 - [gitea](../apps/gitea)
 - [github](../apps/github)

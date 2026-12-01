@@ -255,8 +255,11 @@ export async function getV2StocksMetaConditionsTicktype(
   return await parseResponse(client.v2.stocks.meta.conditions[':ticktype'].$get(args, options))
 }
 
-export async function getV2StocksMetaExchanges(options?: ClientRequestOptions) {
-  return await parseResponse(client.v2.stocks.meta.exchanges.$get(undefined, options))
+export async function getV2StocksMetaExchanges(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.stocks.meta.exchanges.$get(args, options))
 }
 
 export async function getV2StocksQuotes(

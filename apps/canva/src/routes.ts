@@ -6219,8 +6219,39 @@ const ImageGenerationJobSchema = z
   })
   .openapi('ImageGenerationJob')
 
+const ImageGenerationModelExpirySchema = z
+  .object({
+    model: ImageGenerationModelSchema,
+    expires_at: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          'When the model stops being available, as a Unix timestamp (in seconds since the Unix\nEpoch).',
+        example: 1798761600,
+      }),
+  })
+  .openapi({
+    description:
+      "Notice that the `model` requested is scheduled for retirement. Only present when the\nrequest pins a model that has an expiry time. From the expiry time, new jobs that pin the\nmodel fail with the `model_retired` error code and don't include this notice. Canva doesn't\nguarantee a minimum notice period, so handle this notice as soon as it appears: switch to a\ndifferent model, or omit `model` to let Canva select one.",
+    required: ['expires_at', 'model'],
+  })
+  .openapi('ImageGenerationModelExpiry')
+
 const CreateImageGenerationJobResponseSchema = z
-  .object({ job: ImageGenerationJobSchema })
+  .object({
+    job: ImageGenerationJobSchema,
+    model_expiry: ImageGenerationModelExpirySchema.exactOptional(),
+  })
   .openapi({ required: ['job'] })
   .openapi('CreateImageGenerationJobResponse')
 
@@ -6285,6 +6316,14 @@ const CreateImageTransformationJobRequestSchema = z
       .openapi({
         description:
           "The transformations to apply, in order. Must contain at least one transformation.\nEach transformation is stacked on the result of the previous one. The job's result\nis a single new image asset with all of the transformations applied; intermediate\nresults are not returned.",
+      }),
+    idempotency_key: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        description:
+          "A key that makes the request idempotent. If you retry a request with the same key,\nthe API returns the original job instead of starting a new transformation, even if\nthe other request parameters differ. Canva keeps each key for 24 hours after the job\nis created. If you don't specify a key, each request starts a new job.",
+        example: '550e8400-e29b-41d4-a716-446655440000',
       }),
   })
   .openapi({ required: ['asset_id', 'transformations'] })

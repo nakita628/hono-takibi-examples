@@ -36,6 +36,8 @@ Asana supports the Authorization Code Grant flow.
 |command_coding_agent_sessions:read|View access to Command coding agent sessions|
 |command_coding_agent_sessions:write|Start Command coding agent sessions|
 |command_coding_agents:read|View access to Command coding agents|
+|command_labels:write|Create access to Command labels|
+|command_labels:delete|Delete access to Command labels|
 |command_releases:read|View access to Command releases|
 |command_releases:write|Create and modify access to Command releases|
 |command_releases:delete|Delete access to Command releases|
@@ -4574,6 +4576,6507 @@ Status Code **200**
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 personalAccessToken, oauth2
+</aside>
+
+<h1 id="asana-command-coding-agent-sessions">Command Coding Agent Sessions</h1>
+
+A coding agent session is a run of a third-party coding agent, such as Cursor, Claude, Copilot or Codex, on a Command ticket or to-do.
+
+## Start a coding agent session
+
+<a id="opIdcreateCommandCodingAgentSession"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/coding_agent_sessions \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "target": "12345",
+      "coding_agent": "12345",
+      "repository_urls": [
+        "https://github.com/acme/frontend"
+      ]
+    }
+  }'
+```
+
+`POST /command/coding_agent_sessions`
+
+<b>Required scope: </b><code>command_coding_agent_sessions:write</code>
+
+Starts a coding agent session on a ticket or to-do, as delegating to a coding agent in Asana does. Requires permission to comment on the target and to use the coding agent. The target must be in a Command teamspace, and the user must have connected their account and set up the coding agent's settings in that teamspace; otherwise the request fails with `403` and the error `coding_agent_not_ready`. A ticket and its to-dos can have at most 10 sessions in status `launching` or `active` at once; starting another fails with `403` and the error `too_many_running_coding_agent_sessions`. The session is returned with status `launching`; problems found while launching show up later as status `failed` with a `fail_reason`.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "target": "12345",
+    "coding_agent": "12345",
+    "repository_urls": [
+      "https://github.com/acme/frontend"
+    ]
+  }
+}
+```
+
+<h3 id="start-a-coding-agent-session-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The session to start.|
+|» data|body|[CommandCodingAgentSessionCreateRequest](#schemacommandcodingagentsessioncreaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|coding_agent|
+|opt_fields|coding_agent.name|
+|opt_fields|created_at|
+|opt_fields|created_by|
+|opt_fields|created_by.name|
+|opt_fields|external_url|
+|opt_fields|fail_reason|
+|opt_fields|status|
+|opt_fields|target|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_coding_agent_session",
+    "status": "active",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "coding_agent": {
+      "gid": "12345",
+      "resource_type": "command_coding_agent",
+      "name": "Cursor"
+    },
+    "target": {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    },
+    "fail_reason": "missing_settings",
+    "external_url": "https://cursor.com/agents/bc-123",
+    "created_by": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "created_at": "2012-02-22T02:06:58.147Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="start-a-coding-agent-session-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successfully started the coding agent session.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="start-a-coding-agent-session-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandCodingAgentSessionResponse](#schemacommandcodingagentsessionresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_coding_agent_sessions:write )
+</aside>
+
+## Get a coding agent session
+
+<a id="opIdgetCommandCodingAgentSession"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/coding_agent_sessions/321654 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/coding_agent_sessions/{session_gid}`
+
+<b>Required scope: </b><code>command_coding_agent_sessions:read</code>
+
+Returns the full record for a single coding agent session. Its status moves from `launching` to `active`, then to `completed` or `failed`. The gid of anything that isn't a coding agent session on a ticket or to-do returns 404.
+
+<h3 id="get-a-coding-agent-session-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|session_gid|path|string|true|Globally unique identifier for the Command coding agent session.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|coding_agent|
+|opt_fields|coding_agent.name|
+|opt_fields|created_at|
+|opt_fields|created_by|
+|opt_fields|created_by.name|
+|opt_fields|external_url|
+|opt_fields|fail_reason|
+|opt_fields|status|
+|opt_fields|target|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_coding_agent_session",
+    "status": "active",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "coding_agent": {
+      "gid": "12345",
+      "resource_type": "command_coding_agent",
+      "name": "Cursor"
+    },
+    "target": {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    },
+    "fail_reason": "missing_settings",
+    "external_url": "https://cursor.com/agents/bc-123",
+    "created_by": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "created_at": "2012-02-22T02:06:58.147Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-a-coding-agent-session-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the coding agent session.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-a-coding-agent-session-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandCodingAgentSessionResponse](#schemacommandcodingagentsessionresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_coding_agent_sessions:read )
+</aside>
+
+## Get coding agents in a workspace
+
+<a id="opIdgetCommandCodingAgents"></a>
+
+> Code samples
+
+```bash
+curl 'https://app.asana.com/api/1.0/command/coding_agents?workspace=12345' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/coding_agents`
+
+<b>Required scope: </b><code>command_coding_agents:read</code>
+
+Returns compact records for the coding agents turned on in a workspace.
+
+<h3 id="get-coding-agents-in-a-workspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|workspace|query|string|true|The workspace to list coding agents for.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|limit|query|integer|false|Results per page.<br>The number of objects to return per page. The value must be between 1 and 100.|
+|offset|query|string|false|Offset token.<br>An offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.<br>*Note: You can only pass in an offset that was returned to you via a previously paginated request.*|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|name|
+|opt_fields|offset|
+|opt_fields|path|
+|opt_fields|uri|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": [
+    {
+      "gid": "12345",
+      "resource_type": "command_coding_agent",
+      "name": "Cursor"
+    }
+  ],
+  "next_page": {
+    "offset": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "path": "/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "uri": "https://app.asana.com/api/1.0/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-coding-agents-in-a-workspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the coding agents.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-coding-agents-in-a-workspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[[CommandCodingAgentCompact](#schemacommandcodingagentcompact)]|false|none|none|
+|next_page|[NextPage](#schemanextpage)|false|none|*Conditional*. This property is only present when a limit query parameter is provided in the request. When making a paginated request, the API will return a number of results as specified by the limit parameter. If more results exist, then the response will contain a next_page attribute, which will include an offset, a relative path attribute, and a full uri attribute. If there are no more pages available, next_page will be null and no offset will be provided. Note that an offset token will expire after some time, as data may have changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_coding_agents:read )
+</aside>
+
+<h1 id="asana-command-labels">Command Labels</h1>
+
+A label categorizes Command tickets. Each teamspace has its own labels, so label requests name the teamspace.
+
+## Create a label
+
+<a id="opIdcreateCommandLabel"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/labels \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "teamspace": "67890",
+      "name": "Bug bash",
+      "color": "blue"
+    }
+  }'
+```
+
+`POST /command/labels`
+
+<b>Required scope: </b><code>command_labels:write</code>
+
+Adds a label to a teamspace's labels, after its existing labels. The user needs edit access to the teamspace's Labels field. The gid of a project that isn't a teamspace returns 404. Returns the full record of the new label.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "teamspace": "67890",
+    "name": "Bug bash",
+    "color": "blue"
+  }
+}
+```
+
+<h3 id="create-a-label-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The label to create.|
+|» data|body|[CommandLabelCreateRequest](#schemacommandlabelcreaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|color|
+|opt_fields|name|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_label",
+    "name": "Bug bash",
+    "color": "blue"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="create-a-label-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successfully created the label.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="create-a-label-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandLabelCompact](#schemacommandlabelcompact)|false|none|A *label* categorizes Command tickets. Each teamspace has its own labels.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_labels:write )
+</aside>
+
+## Delete a label
+
+<a id="opIddeleteCommandLabel"></a>
+
+> Code samples
+
+```bash
+curl 'https://app.asana.com/api/1.0/command/labels/13579?teamspace=67890' \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /command/labels/{label_gid}`
+
+<b>Required scope: </b><code>command_labels:delete</code>
+
+Removes a label from a teamspace's labels. Tickets that have the label stop showing it. The user needs edit access to the teamspace's Labels field. A gid that isn't one of the teamspace's labels returns 404. Returns an empty data record.
+
+<h3 id="delete-a-label-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|label_gid|path|string|true|Globally unique identifier for the Command label.|
+|teamspace|query|string|true|The gid of the teamspace the label belongs to.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {}
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="delete-a-label-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully deleted the label.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="delete-a-label-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[EmptyResponse](#schemaemptyresponse)|false|none|An empty object. Some endpoints do not return an object on success. The success is conveyed through a 2-- status code and returning an empty object.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_labels:delete )
+</aside>
+
+<h1 id="asana-command-releases">Command Releases</h1>
+
+A release groups Command tickets that ship together. Behind it is an Asana project with the Command release custom type.
+
+## Get releases in a workspace
+
+<a id="opIdgetCommandReleases"></a>
+
+> Code samples
+
+```bash
+curl 'https://app.asana.com/api/1.0/command/releases?workspace=12345' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/releases`
+
+<b>Required scope: </b><code>command_releases:read</code>
+
+Returns compact records for the Command releases in a workspace that the user can see. Pass `teamspace` to only return releases linked to that teamspace, and `name` to only return releases whose name contains that text.
+
+<h3 id="get-releases-in-a-workspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace|query|string|true|The workspace to list releases for.|
+|teamspace|query|string|false|Only return releases linked to this teamspace.|
+|name|query|string|false|Only return releases whose name contains this text, ignoring case and surrounding spaces.|
+|limit|query|integer|false|Results per page.<br>The number of objects to return per page. The value must be between 1 and 100.|
+|offset|query|string|false|Offset token.<br>An offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.<br>*Note: You can only pass in an offset that was returned to you via a previously paginated request.*|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|offset|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|path|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|uri|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": [
+    {
+      "gid": "12345",
+      "resource_type": "command_release",
+      "name": "Command API v1"
+    }
+  ],
+  "next_page": {
+    "offset": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "path": "/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "uri": "https://app.asana.com/api/1.0/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-releases-in-a-workspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the releases.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-releases-in-a-workspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[[CommandReleaseCompact](#schemacommandreleasecompact)]|false|none|none|
+|next_page|[NextPage](#schemanextpage)|false|none|*Conditional*. This property is only present when a limit query parameter is provided in the request. When making a paginated request, the API will return a number of results as specified by the limit parameter. If more results exist, then the response will contain a next_page attribute, which will include an offset, a relative path attribute, and a full uri attribute. If there are no more pages available, next_page will be null and no offset will be provided. Note that an offset token will expire after some time, as data may have changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:read )
+</aside>
+
+## Create a release
+
+<a id="opIdcreateCommandRelease"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "workspace": "12345",
+      "name": "Command API v1",
+      "description": "Everything that ships with the first Command API.",
+      "html_description": "<body>Everything that ships with the first Command API.</body>",
+      "owner": "12345",
+      "start_on": "2026-11-02",
+      "due_on": "2026-12-14",
+      "teamspaces": [
+        "67890"
+      ]
+    }
+  }'
+```
+
+`POST /command/releases`
+
+<b>Required scope: </b><code>command_releases:write</code>
+
+Creates a Command release the way the web app does and links it to the teamspaces sent. New releases are visible to their members only. Returns the full record of the new release.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "workspace": "12345",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "owner": "12345",
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "teamspaces": [
+      "67890"
+    ]
+  }
+}
+```
+
+<h3 id="create-a-release-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The release to create.|
+|» data|body|[CommandReleaseCreateRequest](#schemacommandreleasecreaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_release",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "status": "on_track",
+    "forecast": "2026-12-10",
+    "teamspaces": [
+      {
+        "gid": "12345",
+        "resource_type": "command_teamspace",
+        "name": "Platform",
+        "is_archived": false
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="create-a-release-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successfully created the release.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="create-a-release-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandReleaseResponse](#schemacommandreleaseresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:write )
+</aside>
+
+## Get a release
+
+<a id="opIdgetCommandRelease"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/releases/{release_gid}`
+
+<b>Required scope: </b><code>command_releases:read</code>
+
+Returns the full record for a single Command release. The gid of a project that isn't a release returns 404.
+
+<h3 id="get-a-release-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_release",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "status": "on_track",
+    "forecast": "2026-12-10",
+    "teamspaces": [
+      {
+        "gid": "12345",
+        "resource_type": "command_teamspace",
+        "name": "Platform",
+        "is_archived": false
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-a-release-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the requested release.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-a-release-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandReleaseResponse](#schemacommandreleaseresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:read )
+</aside>
+
+## Update a release
+
+<a id="opIdupdateCommandRelease"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "name": "Command API v1",
+      "description": "Everything that ships with the first Command API.",
+      "html_description": "<body>Everything that ships with the first Command API.</body>",
+      "owner": "12345",
+      "start_on": "2026-11-02",
+      "due_on": "2026-12-14",
+      "is_completed": true
+    }
+  }'
+```
+
+`PUT /command/releases/{release_gid}`
+
+<b>Required scope: </b><code>command_releases:write</code>
+
+Updates the fields sent; fields left out keep their values. The gid of a project that isn't a release returns 404. Returns the full record of the updated release.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "owner": "12345",
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": true
+  }
+}
+```
+
+<h3 id="update-a-release-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The fields to update.|
+|» data|body|[CommandReleaseUpdateRequest](#schemacommandreleaseupdaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_release",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "status": "on_track",
+    "forecast": "2026-12-10",
+    "teamspaces": [
+      {
+        "gid": "12345",
+        "resource_type": "command_teamspace",
+        "name": "Platform",
+        "is_archived": false
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="update-a-release-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully updated the release.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="update-a-release-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandReleaseResponse](#schemacommandreleaseresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:write )
+</aside>
+
+## Delete a release
+
+<a id="opIddeleteCommandRelease"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /command/releases/{release_gid}`
+
+<b>Required scope: </b><code>command_releases:delete</code>
+
+Moves the release to the trash, where it can be restored, as deleting a project does. Allowed for release admins and organization admins. The gid of a project that isn't a release returns 404. Returns an empty data record.
+
+<h3 id="delete-a-release-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {}
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="delete-a-release-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully deleted the release.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="delete-a-release-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[EmptyResponse](#schemaemptyresponse)|false|none|An empty object. Some endpoints do not return an object on success. The success is conveyed through a 2-- status code and returning an empty object.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:delete )
+</aside>
+
+## Get tickets in a release
+
+<a id="opIdgetCommandReleaseTickets"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654/tickets \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/releases/{release_gid}/tickets`
+
+<b>Required scope: </b><code>command_tickets:read</code>
+
+Returns compact records for the Command tickets in a release, including tickets without a teamspace. The gid of a project that isn't a release returns 404.
+
+<h3 id="get-tickets-in-a-release-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|completed_since|query|string|false|Only return tickets that are either incomplete or that have been completed since this time. Accepts a date-time string or the keyword *now*.|
+|modified_since|query|string(date-time)|false|Only return tickets that have been modified since this time.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|limit|query|integer|false|Results per page.<br>The number of objects to return per page. The value must be between 1 and 100.|
+|offset|query|string|false|Offset token.<br>An offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.<br>*Note: You can only pass in an offset that was returned to you via a previously paginated request.*|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|code_changes|
+|opt_fields|code_changes.author|
+|opt_fields|code_changes.author.username|
+|opt_fields|code_changes.coding_agent_session|
+|opt_fields|code_changes.coding_agent_session.status|
+|opt_fields|code_changes.created_at|
+|opt_fields|code_changes.merged_at|
+|opt_fields|code_changes.number|
+|opt_fields|code_changes.provider|
+|opt_fields|code_changes.repository|
+|opt_fields|code_changes.repository.name|
+|opt_fields|code_changes.repository.url|
+|opt_fields|code_changes.state|
+|opt_fields|code_changes.title|
+|opt_fields|code_changes.url|
+|opt_fields|coding_agent_sessions|
+|opt_fields|coding_agent_sessions.status|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|dependencies|
+|opt_fields|dependents|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|offset|
+|opt_fields|path|
+|opt_fields|permalink_url|
+|opt_fields|predicted_completion_on|
+|opt_fields|predicted_start_on|
+|opt_fields|releases|
+|opt_fields|releases.name|
+|opt_fields|short_id|
+|opt_fields|size|
+|opt_fields|teamspace|
+|opt_fields|teamspace.is_archived|
+|opt_fields|teamspace.name|
+|opt_fields|todos|
+|opt_fields|todos.name|
+|opt_fields|type|
+|opt_fields|uri|
+|opt_fields|work_stage|
+|opt_fields|work_stage.category|
+|opt_fields|work_stage.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": [
+    {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    }
+  ],
+  "next_page": {
+    "offset": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "path": "/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "uri": "https://app.asana.com/api/1.0/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-tickets-in-a-release-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the tickets in the release.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-tickets-in-a-release-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[[CommandTicketCompact](#schemacommandticketcompact)]|false|none|none|
+|next_page|[NextPage](#schemanextpage)|false|none|*Conditional*. This property is only present when a limit query parameter is provided in the request. When making a paginated request, the API will return a number of results as specified by the limit parameter. If more results exist, then the response will contain a next_page attribute, which will include an offset, a relative path attribute, and a full uri attribute. If there are no more pages available, next_page will be null and no offset will be provided. Note that an offset token will expire after some time, as data may have changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:read )
+</aside>
+
+## Add tickets to a release
+
+<a id="opIdaddCommandReleaseTickets"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654/tickets/add \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "tickets": [
+        "12345",
+        "67890"
+      ]
+    }
+  }'
+```
+
+`POST /command/releases/{release_gid}/tickets/add`
+
+<b>Required scope: </b><code>command_releases:write</code>
+
+Adds tickets to the release. Adding a ticket links the release to the ticket's teamspace if it isn't linked yet. Tickets already in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "tickets": [
+      "12345",
+      "67890"
+    ]
+  }
+}
+```
+
+<h3 id="add-tickets-to-a-release-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The tickets to add.|
+|» data|body|[CommandReleaseTicketsRequest](#schemacommandreleaseticketsrequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_release",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "status": "on_track",
+    "forecast": "2026-12-10",
+    "teamspaces": [
+      {
+        "gid": "12345",
+        "resource_type": "command_teamspace",
+        "name": "Platform",
+        "is_archived": false
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="add-tickets-to-a-release-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully added the tickets to the release.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="add-tickets-to-a-release-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandReleaseResponse](#schemacommandreleaseresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:write )
+</aside>
+
+## Remove tickets from a release
+
+<a id="opIdremoveCommandReleaseTickets"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654/tickets/remove \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "tickets": [
+        "12345",
+        "67890"
+      ]
+    }
+  }'
+```
+
+`POST /command/releases/{release_gid}/tickets/remove`
+
+<b>Required scope: </b><code>command_releases:write</code>
+
+Removes tickets from the release. The tickets stay in their teamspaces. A ticket without a teamspace can't be removed from its last release. Tickets that aren't in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "tickets": [
+      "12345",
+      "67890"
+    ]
+  }
+}
+```
+
+<h3 id="remove-tickets-from-a-release-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The tickets to remove.|
+|» data|body|[CommandReleaseTicketsRequest](#schemacommandreleaseticketsrequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_release",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "status": "on_track",
+    "forecast": "2026-12-10",
+    "teamspaces": [
+      {
+        "gid": "12345",
+        "resource_type": "command_teamspace",
+        "name": "Platform",
+        "is_archived": false
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="remove-tickets-from-a-release-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully removed the tickets from the release.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="remove-tickets-from-a-release-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandReleaseResponse](#schemacommandreleaseresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:write )
+</aside>
+
+## Link a release to teamspaces
+
+<a id="opIdaddCommandReleaseTeamspaces"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654/teamspaces/add \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "teamspaces": [
+        "12345",
+        "67890"
+      ]
+    }
+  }'
+```
+
+`POST /command/releases/{release_gid}/teamspaces/add`
+
+<b>Required scope: </b><code>command_releases:write</code>
+
+Links the release to teamspaces. Linking needs admin access to the release and edit access to each teamspace. Members of a linked teamspace get access to the release. Teamspaces already linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "teamspaces": [
+      "12345",
+      "67890"
+    ]
+  }
+}
+```
+
+<h3 id="link-a-release-to-teamspaces-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The teamspaces to link.|
+|» data|body|[CommandReleaseTeamspacesRequest](#schemacommandreleaseteamspacesrequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_release",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "status": "on_track",
+    "forecast": "2026-12-10",
+    "teamspaces": [
+      {
+        "gid": "12345",
+        "resource_type": "command_teamspace",
+        "name": "Platform",
+        "is_archived": false
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="link-a-release-to-teamspaces-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully linked the release to the teamspaces.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="link-a-release-to-teamspaces-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandReleaseResponse](#schemacommandreleaseresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:write )
+</aside>
+
+## Unlink a release from teamspaces
+
+<a id="opIdremoveCommandReleaseTeamspaces"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/releases/987654/teamspaces/remove \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "teamspaces": [
+        "12345",
+        "67890"
+      ]
+    }
+  }'
+```
+
+`POST /command/releases/{release_gid}/teamspaces/remove`
+
+<b>Required scope: </b><code>command_releases:write</code>
+
+Unlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace's tickets from the release; the tickets stay in their teamspace. Teamspaces that aren't linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "teamspaces": [
+      "12345",
+      "67890"
+    ]
+  }
+}
+```
+
+<h3 id="unlink-a-release-from-teamspaces-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|release_gid|path|string|true|Globally unique identifier for the Command release.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The teamspaces to unlink.|
+|» data|body|[CommandReleaseTeamspacesRequest](#schemacommandreleaseteamspacesrequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|description|
+|opt_fields|due_on|
+|opt_fields|forecast|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|start_on|
+|opt_fields|status|
+|opt_fields|teamspaces|
+|opt_fields|teamspaces.is_archived|
+|opt_fields|teamspaces.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_release",
+    "name": "Command API v1",
+    "description": "Everything that ships with the first Command API.",
+    "html_description": "<body>Everything that ships with the first Command API.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "start_on": "2026-11-02",
+    "due_on": "2026-12-14",
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "status": "on_track",
+    "forecast": "2026-12-10",
+    "teamspaces": [
+      {
+        "gid": "12345",
+        "resource_type": "command_teamspace",
+        "name": "Platform",
+        "is_archived": false
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="unlink-a-release-from-teamspaces-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully unlinked the release from the teamspaces.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="unlink-a-release-from-teamspaces-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandReleaseResponse](#schemacommandreleaseresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_releases:write )
+</aside>
+
+<h1 id="asana-command-teamspaces">Command Teamspaces</h1>
+
+A teamspace is where a software team plans and tracks its work in Command. Behind it is an Asana project with the Command teamspace custom type.
+
+## Get teamspaces in a workspace
+
+<a id="opIdgetCommandTeamspaces"></a>
+
+> Code samples
+
+```bash
+curl 'https://app.asana.com/api/1.0/command/teamspaces?workspace=12345' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/teamspaces`
+
+<b>Required scope: </b><code>command_teamspaces:read</code>
+
+Returns compact records for the Command teamspaces in a workspace that you can see. Trashed teamspaces aren't included. Use `is_archived` to filter by archived state; when omitted, both archived and non-archived teamspaces are returned.
+
+<h3 id="get-teamspaces-in-a-workspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace|query|string|true|The workspace to list teamspaces for.|
+|limit|query|integer|false|Results per page.<br>The number of objects to return per page. The value must be between 1 and 100.|
+|offset|query|string|false|Offset token.<br>An offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.<br>*Note: You can only pass in an offset that was returned to you via a previously paginated request.*|
+|is_archived|query|boolean|false|Filter teamspaces by archived state. When omitted, archived and non-archived teamspaces are returned. Trashed teamspaces are never included.|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|created_at|
+|opt_fields|current_cycle|
+|opt_fields|current_cycle.end_on|
+|opt_fields|current_cycle.start_on|
+|opt_fields|cycle_length_weeks|
+|opt_fields|cycle_start_on|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_archived|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|offset|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|path|
+|opt_fields|permalink_url|
+|opt_fields|ticket_prefix|
+|opt_fields|uri|
+|opt_fields|work_stages|
+|opt_fields|work_stages.category|
+|opt_fields|work_stages.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": [
+    {
+      "gid": "12345",
+      "resource_type": "command_teamspace",
+      "name": "Platform",
+      "is_archived": false
+    }
+  ],
+  "next_page": {
+    "offset": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "path": "/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "uri": "https://app.asana.com/api/1.0/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-teamspaces-in-a-workspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the teamspaces.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-teamspaces-in-a-workspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[[CommandTeamspaceCompact](#schemacommandteamspacecompact)]|false|none|none|
+|next_page|[NextPage](#schemanextpage)|false|none|*Conditional*. This property is only present when a limit query parameter is provided in the request. When making a paginated request, the API will return a number of results as specified by the limit parameter. If more results exist, then the response will contain a next_page attribute, which will include an offset, a relative path attribute, and a full uri attribute. If there are no more pages available, next_page will be null and no offset will be provided. Note that an offset token will expire after some time, as data may have changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_teamspaces:read )
+</aside>
+
+## Create a teamspace
+
+<a id="opIdcreateCommandTeamspace"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/teamspaces \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "workspace": "12345",
+      "name": "Platform",
+      "description": "Everything the platform team is working on.",
+      "html_description": "<body>Everything the platform team is working on.</body>",
+      "ticket_prefix": "CODE",
+      "cycle_length_weeks": 2,
+      "cycle_start_on": "2026-11-02"
+    }
+  }'
+```
+
+`POST /command/teamspaces`
+
+<b>Required scope: </b><code>command_teamspaces:write</code>
+
+Creates a Command teamspace and sets it up the way the web app does: its board view, the Command fields (ticket type, work stage, releases, ticket ID and predicted dates) and the Insights dashboard. The Insights dashboard can finish setting up shortly after the response. Returns the full record of the new teamspace.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "workspace": "12345",
+    "name": "Platform",
+    "description": "Everything the platform team is working on.",
+    "html_description": "<body>Everything the platform team is working on.</body>",
+    "ticket_prefix": "CODE",
+    "cycle_length_weeks": 2,
+    "cycle_start_on": "2026-11-02"
+  }
+}
+```
+
+<h3 id="create-a-teamspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The teamspace to create.|
+|» data|body|[CommandTeamspaceCreateRequest](#schemacommandteamspacecreaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|created_at|
+|opt_fields|current_cycle|
+|opt_fields|current_cycle.end_on|
+|opt_fields|current_cycle.start_on|
+|opt_fields|cycle_length_weeks|
+|opt_fields|cycle_start_on|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_archived|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|ticket_prefix|
+|opt_fields|work_stages|
+|opt_fields|work_stages.category|
+|opt_fields|work_stages.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_teamspace",
+    "name": "Platform",
+    "is_archived": false,
+    "description": "Everything the platform team is working on.",
+    "html_description": "<body>Everything the platform team is working on.</body>",
+    "ticket_prefix": "CODE",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890",
+    "cycle_length_weeks": 2,
+    "cycle_start_on": "2026-11-02",
+    "current_cycle": {
+      "start_on": "2026-11-02",
+      "end_on": "2026-11-15"
+    },
+    "work_stages": [
+      {
+        "gid": "12345",
+        "resource_type": "command_work_stage",
+        "name": "In review",
+        "category": "in_progress"
+      }
+    ],
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ]
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="create-a-teamspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successfully created the teamspace.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="create-a-teamspace-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTeamspaceResponse](#schemacommandteamspaceresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_teamspaces:write )
+</aside>
+
+## Get a teamspace
+
+<a id="opIdgetCommandTeamspace"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/teamspaces/67890 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/teamspaces/{teamspace_gid}`
+
+<b>Required scope: </b><code>command_teamspaces:read</code>
+
+Returns the full record for a single Command teamspace. The gid of a project that isn't a teamspace returns 404.
+
+<h3 id="get-a-teamspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|teamspace_gid|path|string|true|Globally unique identifier for the Command teamspace.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|created_at|
+|opt_fields|current_cycle|
+|opt_fields|current_cycle.end_on|
+|opt_fields|current_cycle.start_on|
+|opt_fields|cycle_length_weeks|
+|opt_fields|cycle_start_on|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_archived|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|ticket_prefix|
+|opt_fields|work_stages|
+|opt_fields|work_stages.category|
+|opt_fields|work_stages.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_teamspace",
+    "name": "Platform",
+    "is_archived": false,
+    "description": "Everything the platform team is working on.",
+    "html_description": "<body>Everything the platform team is working on.</body>",
+    "ticket_prefix": "CODE",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890",
+    "cycle_length_weeks": 2,
+    "cycle_start_on": "2026-11-02",
+    "current_cycle": {
+      "start_on": "2026-11-02",
+      "end_on": "2026-11-15"
+    },
+    "work_stages": [
+      {
+        "gid": "12345",
+        "resource_type": "command_work_stage",
+        "name": "In review",
+        "category": "in_progress"
+      }
+    ],
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ]
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-a-teamspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the requested teamspace.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-a-teamspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTeamspaceResponse](#schemacommandteamspaceresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_teamspaces:read )
+</aside>
+
+## Update a teamspace
+
+<a id="opIdupdateCommandTeamspace"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/teamspaces/67890 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "name": "Platform",
+      "description": "Everything the platform team is working on.",
+      "html_description": "<body>Everything the platform team is working on.</body>",
+      "ticket_prefix": "CODE",
+      "cycle_length_weeks": 2,
+      "cycle_start_on": "2026-11-02"
+    }
+  }'
+```
+
+`PUT /command/teamspaces/{teamspace_gid}`
+
+<b>Required scope: </b><code>command_teamspaces:write</code>
+
+Updates the fields sent; fields left out keep their values. Needs edit access to the teamspace, and the cycle fields need permission to change the teamspace's settings. The gid of a project that isn't a teamspace returns 404. Returns the full record of the updated teamspace.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "name": "Platform",
+    "description": "Everything the platform team is working on.",
+    "html_description": "<body>Everything the platform team is working on.</body>",
+    "ticket_prefix": "CODE",
+    "cycle_length_weeks": 2,
+    "cycle_start_on": "2026-11-02"
+  }
+}
+```
+
+<h3 id="update-a-teamspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|teamspace_gid|path|string|true|Globally unique identifier for the Command teamspace.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The fields to update.|
+|» data|body|[CommandTeamspaceUpdateRequest](#schemacommandteamspaceupdaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|created_at|
+|opt_fields|current_cycle|
+|opt_fields|current_cycle.end_on|
+|opt_fields|current_cycle.start_on|
+|opt_fields|cycle_length_weeks|
+|opt_fields|cycle_start_on|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_archived|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|owner|
+|opt_fields|owner.name|
+|opt_fields|permalink_url|
+|opt_fields|ticket_prefix|
+|opt_fields|work_stages|
+|opt_fields|work_stages.category|
+|opt_fields|work_stages.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_teamspace",
+    "name": "Platform",
+    "is_archived": false,
+    "description": "Everything the platform team is working on.",
+    "html_description": "<body>Everything the platform team is working on.</body>",
+    "ticket_prefix": "CODE",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "owner": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890",
+    "cycle_length_weeks": 2,
+    "cycle_start_on": "2026-11-02",
+    "current_cycle": {
+      "start_on": "2026-11-02",
+      "end_on": "2026-11-15"
+    },
+    "work_stages": [
+      {
+        "gid": "12345",
+        "resource_type": "command_work_stage",
+        "name": "In review",
+        "category": "in_progress"
+      }
+    ],
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ]
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="update-a-teamspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully updated the teamspace.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="update-a-teamspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTeamspaceResponse](#schemacommandteamspaceresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_teamspaces:write )
+</aside>
+
+## Delete a teamspace
+
+<a id="opIddeleteCommandTeamspace"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/teamspaces/67890 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /command/teamspaces/{teamspace_gid}`
+
+<b>Required scope: </b><code>command_teamspaces:delete</code>
+
+Moves the teamspace to the trash, where it can be restored, as deleting a project does. Allowed for teamspace admins with full Command access and for organization admins. The gid of a project that isn't a teamspace returns 404. Returns an empty data record.
+
+<h3 id="delete-a-teamspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|teamspace_gid|path|string|true|Globally unique identifier for the Command teamspace.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {}
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="delete-a-teamspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully deleted the teamspace.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="delete-a-teamspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[EmptyResponse](#schemaemptyresponse)|false|none|An empty object. Some endpoints do not return an object on success. The success is conveyed through a 2-- status code and returning an empty object.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_teamspaces:delete )
+</aside>
+
+## Get tickets in a teamspace
+
+<a id="opIdgetCommandTeamspaceTickets"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/teamspaces/67890/tickets \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/teamspaces/{teamspace_gid}/tickets`
+
+<b>Required scope: </b><code>command_tickets:read</code>
+
+Returns compact records for the Command tickets in a teamspace. Filters combine with AND. With filters, a page can hold fewer than `limit` tickets, or none, while `next_page` is still set, so keep following `next_page` until it's `null`. The gid of a project that isn't a teamspace returns 404.
+
+<h3 id="get-tickets-in-a-teamspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|teamspace_gid|path|string|true|Globally unique identifier for the Command teamspace.|
+|completed_since|query|string|false|Only return tickets that are either incomplete or that have been completed since this time. Accepts a date-time string or the keyword *now*.|
+|modified_since|query|string(date-time)|false|Only return tickets that have been modified since this time.|
+|type|query|string|false|Only return tickets of this type.|
+|work_stage|query|string|false|Only return tickets in this work stage, the gid of one of the teamspace's work stages.|
+|labels|query|string|false|Comma-separated gids of the teamspace's labels, up to 10. Only return tickets with at least one of these labels. An empty value returns tickets without labels.|
+|assignee|query|string|false|Only return tickets assigned to this user. This can either be the string "me", an email, or the gid of a user.|
+|releases|query|string|false|Comma-separated release gids, up to 10. Only return tickets in at least one of these releases. An empty value returns tickets in no release.|
+|is_completed|query|boolean|false|`true` returns only completed tickets, `false` only tickets that aren't completed.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|limit|query|integer|false|Results per page.<br>The number of objects to return per page. The value must be between 1 and 100.|
+|offset|query|string|false|Offset token.<br>An offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.<br>*Note: You can only pass in an offset that was returned to you via a previously paginated request.*|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|code_changes|
+|opt_fields|code_changes.author|
+|opt_fields|code_changes.author.username|
+|opt_fields|code_changes.coding_agent_session|
+|opt_fields|code_changes.coding_agent_session.status|
+|opt_fields|code_changes.created_at|
+|opt_fields|code_changes.merged_at|
+|opt_fields|code_changes.number|
+|opt_fields|code_changes.provider|
+|opt_fields|code_changes.repository|
+|opt_fields|code_changes.repository.name|
+|opt_fields|code_changes.repository.url|
+|opt_fields|code_changes.state|
+|opt_fields|code_changes.title|
+|opt_fields|code_changes.url|
+|opt_fields|coding_agent_sessions|
+|opt_fields|coding_agent_sessions.status|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|dependencies|
+|opt_fields|dependents|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|offset|
+|opt_fields|path|
+|opt_fields|permalink_url|
+|opt_fields|predicted_completion_on|
+|opt_fields|predicted_start_on|
+|opt_fields|releases|
+|opt_fields|releases.name|
+|opt_fields|short_id|
+|opt_fields|size|
+|opt_fields|teamspace|
+|opt_fields|teamspace.is_archived|
+|opt_fields|teamspace.name|
+|opt_fields|todos|
+|opt_fields|todos.name|
+|opt_fields|type|
+|opt_fields|uri|
+|opt_fields|work_stage|
+|opt_fields|work_stage.category|
+|opt_fields|work_stage.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+|type|feature|
+|type|bug|
+|type|chore|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": [
+    {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    }
+  ],
+  "next_page": {
+    "offset": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "path": "/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+    "uri": "https://app.asana.com/api/1.0/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-tickets-in-a-teamspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the tickets in the teamspace.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-tickets-in-a-teamspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[[CommandTicketCompact](#schemacommandticketcompact)]|false|none|none|
+|next_page|[NextPage](#schemanextpage)|false|none|*Conditional*. This property is only present when a limit query parameter is provided in the request. When making a paginated request, the API will return a number of results as specified by the limit parameter. If more results exist, then the response will contain a next_page attribute, which will include an offset, a relative path attribute, and a full uri attribute. If there are no more pages available, next_page will be null and no offset will be provided. Note that an offset token will expire after some time, as data may have changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:read )
+</aside>
+
+<h1 id="asana-command-tickets">Command Tickets</h1>
+
+A ticket is a piece of work in a Command teamspace, a release, or both. Behind it is an Asana task with the Command ticket custom type.
+
+## Create a ticket
+
+<a id="opIdcreateCommandTicket"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/tickets \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "silent": false,
+      "name": "Add the to-do endpoints",
+      "teamspace": "12345",
+      "releases": [
+        "12345"
+      ],
+      "description": "Return the full ticket object.",
+      "html_description": "<body>Return the full ticket object.</body>",
+      "type": "bug",
+      "size": "m",
+      "work_stage": "12345",
+      "assignee": "12345",
+      "labels": [
+        "12345"
+      ]
+    }
+  }'
+```
+
+`POST /command/tickets`
+
+<b>Required scope: </b><code>command_tickets:write</code>
+
+Creates a ticket that is fully set up when the response returns. Send `teamspace`, `releases` or both. Returns the full record of the new ticket.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "silent": false,
+    "name": "Add the to-do endpoints",
+    "teamspace": "12345",
+    "releases": [
+      "12345"
+    ],
+    "description": "Return the full ticket object.",
+    "html_description": "<body>Return the full ticket object.</body>",
+    "type": "bug",
+    "size": "m",
+    "work_stage": "12345",
+    "assignee": "12345",
+    "labels": [
+      "12345"
+    ]
+  }
+}
+```
+
+<h3 id="create-a-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The ticket to create.|
+|» data|body|[CommandTicketCreateRequest](#schemacommandticketcreaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|code_changes|
+|opt_fields|code_changes.author|
+|opt_fields|code_changes.author.username|
+|opt_fields|code_changes.coding_agent_session|
+|opt_fields|code_changes.coding_agent_session.status|
+|opt_fields|code_changes.created_at|
+|opt_fields|code_changes.merged_at|
+|opt_fields|code_changes.number|
+|opt_fields|code_changes.provider|
+|opt_fields|code_changes.repository|
+|opt_fields|code_changes.repository.name|
+|opt_fields|code_changes.repository.url|
+|opt_fields|code_changes.state|
+|opt_fields|code_changes.title|
+|opt_fields|code_changes.url|
+|opt_fields|coding_agent_sessions|
+|opt_fields|coding_agent_sessions.status|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|dependencies|
+|opt_fields|dependents|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|permalink_url|
+|opt_fields|predicted_completion_on|
+|opt_fields|predicted_start_on|
+|opt_fields|releases|
+|opt_fields|releases.name|
+|opt_fields|short_id|
+|opt_fields|size|
+|opt_fields|teamspace|
+|opt_fields|teamspace.is_archived|
+|opt_fields|teamspace.name|
+|opt_fields|todos|
+|opt_fields|todos.name|
+|opt_fields|type|
+|opt_fields|work_stage|
+|opt_fields|work_stage.category|
+|opt_fields|work_stage.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_ticket",
+    "name": "Add the to-do endpoints",
+    "short_id": "CODE-42",
+    "description": "Return the full ticket object.",
+    "html_description": "<body>Return the full ticket object.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "teamspace": {
+      "gid": "12345",
+      "resource_type": "command_teamspace",
+      "name": "Platform",
+      "is_archived": false
+    },
+    "type": "feature",
+    "size": "m",
+    "work_stage": {
+      "gid": "12345",
+      "resource_type": "command_work_stage",
+      "name": "In review",
+      "category": "in_progress"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ],
+    "releases": [
+      {
+        "gid": "12345",
+        "resource_type": "command_release",
+        "name": "Command API v1"
+      }
+    ],
+    "dependencies": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "dependents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "todos": [
+      {
+        "gid": "12345",
+        "resource_type": "command_todo",
+        "name": "Write the tests"
+      }
+    ],
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "coding_agent_sessions": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent_session",
+        "status": "active"
+      }
+    ],
+    "code_changes": [
+      {
+        "gid": "12345",
+        "resource_type": "command_code_change",
+        "provider": "github",
+        "number": 42,
+        "title": "Add code_changes to the ticket object",
+        "url": "https://github.com/octo-org/octo-repo/pull/42",
+        "state": "open",
+        "repository": {
+          "name": "octo-repo",
+          "url": "https://github.com/octo-org/octo-repo"
+        },
+        "author": {
+          "username": "octocat"
+        },
+        "coding_agent_session": {
+          "gid": "12345",
+          "resource_type": "command_coding_agent_session",
+          "status": "active"
+        },
+        "created_at": "2012-02-22T02:06:58.147Z",
+        "merged_at": "2012-02-22T02:06:58.147Z"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890/ticket/321654",
+    "predicted_start_on": "2026-11-02",
+    "predicted_completion_on": "2026-11-13"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="create-a-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successfully created the ticket.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="create-a-ticket-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTicketResponse](#schemacommandticketresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:write )
+</aside>
+
+## Get a ticket
+
+<a id="opIdgetCommandTicket"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/tickets/321654 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/tickets/{ticket_gid}`
+
+<b>Required scope: </b><code>command_tickets:read</code>
+
+Returns the full record for a single Command ticket. The gid of a task that isn't a ticket returns 404.
+
+<h3 id="get-a-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|ticket_gid|path|string|true|Globally unique identifier for the Command ticket.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|code_changes|
+|opt_fields|code_changes.author|
+|opt_fields|code_changes.author.username|
+|opt_fields|code_changes.coding_agent_session|
+|opt_fields|code_changes.coding_agent_session.status|
+|opt_fields|code_changes.created_at|
+|opt_fields|code_changes.merged_at|
+|opt_fields|code_changes.number|
+|opt_fields|code_changes.provider|
+|opt_fields|code_changes.repository|
+|opt_fields|code_changes.repository.name|
+|opt_fields|code_changes.repository.url|
+|opt_fields|code_changes.state|
+|opt_fields|code_changes.title|
+|opt_fields|code_changes.url|
+|opt_fields|coding_agent_sessions|
+|opt_fields|coding_agent_sessions.status|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|dependencies|
+|opt_fields|dependents|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|permalink_url|
+|opt_fields|predicted_completion_on|
+|opt_fields|predicted_start_on|
+|opt_fields|releases|
+|opt_fields|releases.name|
+|opt_fields|short_id|
+|opt_fields|size|
+|opt_fields|teamspace|
+|opt_fields|teamspace.is_archived|
+|opt_fields|teamspace.name|
+|opt_fields|todos|
+|opt_fields|todos.name|
+|opt_fields|type|
+|opt_fields|work_stage|
+|opt_fields|work_stage.category|
+|opt_fields|work_stage.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_ticket",
+    "name": "Add the to-do endpoints",
+    "short_id": "CODE-42",
+    "description": "Return the full ticket object.",
+    "html_description": "<body>Return the full ticket object.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "teamspace": {
+      "gid": "12345",
+      "resource_type": "command_teamspace",
+      "name": "Platform",
+      "is_archived": false
+    },
+    "type": "feature",
+    "size": "m",
+    "work_stage": {
+      "gid": "12345",
+      "resource_type": "command_work_stage",
+      "name": "In review",
+      "category": "in_progress"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ],
+    "releases": [
+      {
+        "gid": "12345",
+        "resource_type": "command_release",
+        "name": "Command API v1"
+      }
+    ],
+    "dependencies": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "dependents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "todos": [
+      {
+        "gid": "12345",
+        "resource_type": "command_todo",
+        "name": "Write the tests"
+      }
+    ],
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "coding_agent_sessions": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent_session",
+        "status": "active"
+      }
+    ],
+    "code_changes": [
+      {
+        "gid": "12345",
+        "resource_type": "command_code_change",
+        "provider": "github",
+        "number": 42,
+        "title": "Add code_changes to the ticket object",
+        "url": "https://github.com/octo-org/octo-repo/pull/42",
+        "state": "open",
+        "repository": {
+          "name": "octo-repo",
+          "url": "https://github.com/octo-org/octo-repo"
+        },
+        "author": {
+          "username": "octocat"
+        },
+        "coding_agent_session": {
+          "gid": "12345",
+          "resource_type": "command_coding_agent_session",
+          "status": "active"
+        },
+        "created_at": "2012-02-22T02:06:58.147Z",
+        "merged_at": "2012-02-22T02:06:58.147Z"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890/ticket/321654",
+    "predicted_start_on": "2026-11-02",
+    "predicted_completion_on": "2026-11-13"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-a-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the requested ticket.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-a-ticket-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTicketResponse](#schemacommandticketresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:read )
+</aside>
+
+## Update a ticket
+
+<a id="opIdupdateCommandTicket"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/tickets/321654 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "silent": false,
+      "name": "Add the to-do endpoints",
+      "description": "Return the full ticket object.",
+      "html_description": "<body>Return the full ticket object.</body>",
+      "type": "bug",
+      "size": "m",
+      "work_stage": "12345",
+      "assignee": "12345",
+      "teamspace": "12345"
+    }
+  }'
+```
+
+`PUT /command/tickets/{ticket_gid}`
+
+<b>Required scope: </b><code>command_tickets:write</code>
+
+Updates the fields sent; fields left out keep their values. The gid of a task that isn't a ticket returns 404. Returns the full record of the updated ticket.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "silent": false,
+    "name": "Add the to-do endpoints",
+    "description": "Return the full ticket object.",
+    "html_description": "<body>Return the full ticket object.</body>",
+    "type": "bug",
+    "size": "m",
+    "work_stage": "12345",
+    "assignee": "12345",
+    "teamspace": "12345"
+  }
+}
+```
+
+<h3 id="update-a-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|ticket_gid|path|string|true|Globally unique identifier for the Command ticket.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The fields to update.|
+|» data|body|[CommandTicketUpdateRequest](#schemacommandticketupdaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|code_changes|
+|opt_fields|code_changes.author|
+|opt_fields|code_changes.author.username|
+|opt_fields|code_changes.coding_agent_session|
+|opt_fields|code_changes.coding_agent_session.status|
+|opt_fields|code_changes.created_at|
+|opt_fields|code_changes.merged_at|
+|opt_fields|code_changes.number|
+|opt_fields|code_changes.provider|
+|opt_fields|code_changes.repository|
+|opt_fields|code_changes.repository.name|
+|opt_fields|code_changes.repository.url|
+|opt_fields|code_changes.state|
+|opt_fields|code_changes.title|
+|opt_fields|code_changes.url|
+|opt_fields|coding_agent_sessions|
+|opt_fields|coding_agent_sessions.status|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|dependencies|
+|opt_fields|dependents|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|permalink_url|
+|opt_fields|predicted_completion_on|
+|opt_fields|predicted_start_on|
+|opt_fields|releases|
+|opt_fields|releases.name|
+|opt_fields|short_id|
+|opt_fields|size|
+|opt_fields|teamspace|
+|opt_fields|teamspace.is_archived|
+|opt_fields|teamspace.name|
+|opt_fields|todos|
+|opt_fields|todos.name|
+|opt_fields|type|
+|opt_fields|work_stage|
+|opt_fields|work_stage.category|
+|opt_fields|work_stage.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_ticket",
+    "name": "Add the to-do endpoints",
+    "short_id": "CODE-42",
+    "description": "Return the full ticket object.",
+    "html_description": "<body>Return the full ticket object.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "teamspace": {
+      "gid": "12345",
+      "resource_type": "command_teamspace",
+      "name": "Platform",
+      "is_archived": false
+    },
+    "type": "feature",
+    "size": "m",
+    "work_stage": {
+      "gid": "12345",
+      "resource_type": "command_work_stage",
+      "name": "In review",
+      "category": "in_progress"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ],
+    "releases": [
+      {
+        "gid": "12345",
+        "resource_type": "command_release",
+        "name": "Command API v1"
+      }
+    ],
+    "dependencies": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "dependents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "todos": [
+      {
+        "gid": "12345",
+        "resource_type": "command_todo",
+        "name": "Write the tests"
+      }
+    ],
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "coding_agent_sessions": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent_session",
+        "status": "active"
+      }
+    ],
+    "code_changes": [
+      {
+        "gid": "12345",
+        "resource_type": "command_code_change",
+        "provider": "github",
+        "number": 42,
+        "title": "Add code_changes to the ticket object",
+        "url": "https://github.com/octo-org/octo-repo/pull/42",
+        "state": "open",
+        "repository": {
+          "name": "octo-repo",
+          "url": "https://github.com/octo-org/octo-repo"
+        },
+        "author": {
+          "username": "octocat"
+        },
+        "coding_agent_session": {
+          "gid": "12345",
+          "resource_type": "command_coding_agent_session",
+          "status": "active"
+        },
+        "created_at": "2012-02-22T02:06:58.147Z",
+        "merged_at": "2012-02-22T02:06:58.147Z"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890/ticket/321654",
+    "predicted_start_on": "2026-11-02",
+    "predicted_completion_on": "2026-11-13"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="update-a-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully updated the ticket.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="update-a-ticket-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTicketResponse](#schemacommandticketresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:write )
+</aside>
+
+## Delete a ticket
+
+<a id="opIddeleteCommandTicket"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/tickets/321654 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /command/tickets/{ticket_gid}`
+
+<b>Required scope: </b><code>command_tickets:delete</code>
+
+Moves the ticket to the trash, where it can be restored, as deleting a task does. The gid of a task that isn't a ticket returns 404. Returns an empty data record.
+
+<h3 id="delete-a-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ticket_gid|path|string|true|Globally unique identifier for the Command ticket.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {}
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="delete-a-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully deleted the ticket.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="delete-a-ticket-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[EmptyResponse](#schemaemptyresponse)|false|none|An empty object. Some endpoints do not return an object on success. The success is conveyed through a 2-- status code and returning an empty object.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:delete )
+</aside>
+
+## Add labels to a ticket
+
+<a id="opIdaddCommandTicketLabels"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/tickets/321654/labels/add \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "labels": [
+        "12345",
+        "67890"
+      ]
+    }
+  }'
+```
+
+`POST /command/tickets/{ticket_gid}/labels/add`
+
+<b>Required scope: </b><code>command_tickets:write</code>
+
+Adds labels from the ticket's teamspace to the ticket. Labels already on the ticket are ignored. The gid of a task that isn't a ticket returns 404. Returns the full record of the ticket.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "labels": [
+      "12345",
+      "67890"
+    ]
+  }
+}
+```
+
+<h3 id="add-labels-to-a-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|ticket_gid|path|string|true|Globally unique identifier for the Command ticket.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The labels to add.|
+|» data|body|[CommandTicketLabelsRequest](#schemacommandticketlabelsrequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|code_changes|
+|opt_fields|code_changes.author|
+|opt_fields|code_changes.author.username|
+|opt_fields|code_changes.coding_agent_session|
+|opt_fields|code_changes.coding_agent_session.status|
+|opt_fields|code_changes.created_at|
+|opt_fields|code_changes.merged_at|
+|opt_fields|code_changes.number|
+|opt_fields|code_changes.provider|
+|opt_fields|code_changes.repository|
+|opt_fields|code_changes.repository.name|
+|opt_fields|code_changes.repository.url|
+|opt_fields|code_changes.state|
+|opt_fields|code_changes.title|
+|opt_fields|code_changes.url|
+|opt_fields|coding_agent_sessions|
+|opt_fields|coding_agent_sessions.status|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|dependencies|
+|opt_fields|dependents|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|permalink_url|
+|opt_fields|predicted_completion_on|
+|opt_fields|predicted_start_on|
+|opt_fields|releases|
+|opt_fields|releases.name|
+|opt_fields|short_id|
+|opt_fields|size|
+|opt_fields|teamspace|
+|opt_fields|teamspace.is_archived|
+|opt_fields|teamspace.name|
+|opt_fields|todos|
+|opt_fields|todos.name|
+|opt_fields|type|
+|opt_fields|work_stage|
+|opt_fields|work_stage.category|
+|opt_fields|work_stage.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_ticket",
+    "name": "Add the to-do endpoints",
+    "short_id": "CODE-42",
+    "description": "Return the full ticket object.",
+    "html_description": "<body>Return the full ticket object.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "teamspace": {
+      "gid": "12345",
+      "resource_type": "command_teamspace",
+      "name": "Platform",
+      "is_archived": false
+    },
+    "type": "feature",
+    "size": "m",
+    "work_stage": {
+      "gid": "12345",
+      "resource_type": "command_work_stage",
+      "name": "In review",
+      "category": "in_progress"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ],
+    "releases": [
+      {
+        "gid": "12345",
+        "resource_type": "command_release",
+        "name": "Command API v1"
+      }
+    ],
+    "dependencies": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "dependents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "todos": [
+      {
+        "gid": "12345",
+        "resource_type": "command_todo",
+        "name": "Write the tests"
+      }
+    ],
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "coding_agent_sessions": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent_session",
+        "status": "active"
+      }
+    ],
+    "code_changes": [
+      {
+        "gid": "12345",
+        "resource_type": "command_code_change",
+        "provider": "github",
+        "number": 42,
+        "title": "Add code_changes to the ticket object",
+        "url": "https://github.com/octo-org/octo-repo/pull/42",
+        "state": "open",
+        "repository": {
+          "name": "octo-repo",
+          "url": "https://github.com/octo-org/octo-repo"
+        },
+        "author": {
+          "username": "octocat"
+        },
+        "coding_agent_session": {
+          "gid": "12345",
+          "resource_type": "command_coding_agent_session",
+          "status": "active"
+        },
+        "created_at": "2012-02-22T02:06:58.147Z",
+        "merged_at": "2012-02-22T02:06:58.147Z"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890/ticket/321654",
+    "predicted_start_on": "2026-11-02",
+    "predicted_completion_on": "2026-11-13"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="add-labels-to-a-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully added the labels to the ticket.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="add-labels-to-a-ticket-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTicketResponse](#schemacommandticketresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:write )
+</aside>
+
+## Remove labels from a ticket
+
+<a id="opIdremoveCommandTicketLabels"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/tickets/321654/labels/remove \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "labels": [
+        "12345",
+        "67890"
+      ]
+    }
+  }'
+```
+
+`POST /command/tickets/{ticket_gid}/labels/remove`
+
+<b>Required scope: </b><code>command_tickets:write</code>
+
+Removes labels from the ticket. Labels that aren't on the ticket are ignored. The gid of a task that isn't a ticket returns 404. Returns the full record of the ticket.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "labels": [
+      "12345",
+      "67890"
+    ]
+  }
+}
+```
+
+<h3 id="remove-labels-from-a-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|ticket_gid|path|string|true|Globally unique identifier for the Command ticket.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The labels to remove.|
+|» data|body|[CommandTicketLabelsRequest](#schemacommandticketlabelsrequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|code_changes|
+|opt_fields|code_changes.author|
+|opt_fields|code_changes.author.username|
+|opt_fields|code_changes.coding_agent_session|
+|opt_fields|code_changes.coding_agent_session.status|
+|opt_fields|code_changes.created_at|
+|opt_fields|code_changes.merged_at|
+|opt_fields|code_changes.number|
+|opt_fields|code_changes.provider|
+|opt_fields|code_changes.repository|
+|opt_fields|code_changes.repository.name|
+|opt_fields|code_changes.repository.url|
+|opt_fields|code_changes.state|
+|opt_fields|code_changes.title|
+|opt_fields|code_changes.url|
+|opt_fields|coding_agent_sessions|
+|opt_fields|coding_agent_sessions.status|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|dependencies|
+|opt_fields|dependents|
+|opt_fields|description|
+|opt_fields|html_description|
+|opt_fields|is_completed|
+|opt_fields|labels|
+|opt_fields|labels.color|
+|opt_fields|labels.name|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|permalink_url|
+|opt_fields|predicted_completion_on|
+|opt_fields|predicted_start_on|
+|opt_fields|releases|
+|opt_fields|releases.name|
+|opt_fields|short_id|
+|opt_fields|size|
+|opt_fields|teamspace|
+|opt_fields|teamspace.is_archived|
+|opt_fields|teamspace.name|
+|opt_fields|todos|
+|opt_fields|todos.name|
+|opt_fields|type|
+|opt_fields|work_stage|
+|opt_fields|work_stage.category|
+|opt_fields|work_stage.name|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_ticket",
+    "name": "Add the to-do endpoints",
+    "short_id": "CODE-42",
+    "description": "Return the full ticket object.",
+    "html_description": "<body>Return the full ticket object.</body>",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "teamspace": {
+      "gid": "12345",
+      "resource_type": "command_teamspace",
+      "name": "Platform",
+      "is_archived": false
+    },
+    "type": "feature",
+    "size": "m",
+    "work_stage": {
+      "gid": "12345",
+      "resource_type": "command_work_stage",
+      "name": "In review",
+      "category": "in_progress"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "labels": [
+      {
+        "gid": "12345",
+        "resource_type": "command_label",
+        "name": "Bug bash",
+        "color": "blue"
+      }
+    ],
+    "releases": [
+      {
+        "gid": "12345",
+        "resource_type": "command_release",
+        "name": "Command API v1"
+      }
+    ],
+    "dependencies": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "dependents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_ticket",
+        "name": "Add the to-do endpoints",
+        "short_id": "CODE-42"
+      }
+    ],
+    "todos": [
+      {
+        "gid": "12345",
+        "resource_type": "command_todo",
+        "name": "Write the tests"
+      }
+    ],
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "coding_agent_sessions": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent_session",
+        "status": "active"
+      }
+    ],
+    "code_changes": [
+      {
+        "gid": "12345",
+        "resource_type": "command_code_change",
+        "provider": "github",
+        "number": 42,
+        "title": "Add code_changes to the ticket object",
+        "url": "https://github.com/octo-org/octo-repo/pull/42",
+        "state": "open",
+        "repository": {
+          "name": "octo-repo",
+          "url": "https://github.com/octo-org/octo-repo"
+        },
+        "author": {
+          "username": "octocat"
+        },
+        "coding_agent_session": {
+          "gid": "12345",
+          "resource_type": "command_coding_agent_session",
+          "status": "active"
+        },
+        "created_at": "2012-02-22T02:06:58.147Z",
+        "merged_at": "2012-02-22T02:06:58.147Z"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z",
+    "permalink_url": "https://app.asana.com/1/12345/dev/space/67890/ticket/321654",
+    "predicted_start_on": "2026-11-02",
+    "predicted_completion_on": "2026-11-13"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="remove-labels-from-a-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully removed the labels from the ticket.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="remove-labels-from-a-ticket-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTicketResponse](#schemacommandticketresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:write )
+</aside>
+
+<h1 id="asana-command-to-dos">Command To-dos</h1>
+
+A to-do is a checklist item on a Command ticket. Behind it is an Asana subtask of the ticket with the Command to-do custom type.
+
+## Get a to-do
+
+<a id="opIdgetCommandTodo"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/todos/321654 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /command/todos/{todo_gid}`
+
+<b>Required scope: </b><code>command_tickets:read</code>
+
+Returns the full record for a single Command to-do. The gid of a task that isn't a to-do returns 404.
+
+<h3 id="get-a-to-do-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|todo_gid|path|string|true|Globally unique identifier for the Command to-do.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|ticket|
+|opt_fields|ticket.name|
+|opt_fields|ticket.short_id|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_todo",
+    "name": "Write the tests",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "ticket": {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    },
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="get-a-to-do-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully retrieved the requested to-do.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="get-a-to-do-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTodoResponse](#schemacommandtodoresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:read )
+</aside>
+
+## Update a to-do
+
+<a id="opIdupdateCommandTodo"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/todos/321654 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "name": "Write the tests",
+      "assignee": "12345",
+      "is_completed": true
+    }
+  }'
+```
+
+`PUT /command/todos/{todo_gid}`
+
+<b>Required scope: </b><code>command_tickets:write</code>
+
+Updates the fields sent; fields left out keep their values. The gid of a task that isn't a to-do returns 404. Returns the full record of the updated to-do.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "name": "Write the tests",
+    "assignee": "12345",
+    "is_completed": true
+  }
+}
+```
+
+<h3 id="update-a-to-do-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|todo_gid|path|string|true|Globally unique identifier for the Command to-do.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The fields to update.|
+|» data|body|[CommandTodoUpdateRequest](#schemacommandtodoupdaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|ticket|
+|opt_fields|ticket.name|
+|opt_fields|ticket.short_id|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_todo",
+    "name": "Write the tests",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "ticket": {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    },
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="update-a-to-do-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully updated the to-do.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="update-a-to-do-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTodoResponse](#schemacommandtodoresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:write )
+</aside>
+
+## Delete a to-do
+
+<a id="opIddeleteCommandTodo"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/todos/321654 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /command/todos/{todo_gid}`
+
+<b>Required scope: </b><code>command_tickets:delete</code>
+
+Moves the to-do to the trash, where it can be restored, as deleting a task does. The gid of a task that isn't a to-do returns 404. Returns an empty data record.
+
+<h3 id="delete-a-to-do-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|todo_gid|path|string|true|Globally unique identifier for the Command to-do.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {}
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="delete-a-to-do-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully deleted the to-do.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="delete-a-to-do-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[EmptyResponse](#schemaemptyresponse)|false|none|An empty object. Some endpoints do not return an object on success. The success is conveyed through a 2-- status code and returning an empty object.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:delete )
+</aside>
+
+## Create a to-do
+
+<a id="opIdcreateCommandTodo"></a>
+
+> Code samples
+
+```bash
+curl https://app.asana.com/api/1.0/command/tickets/321654/todos \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": {
+      "name": "Write the tests",
+      "assignee": "12345",
+      "insert_before": "124816",
+      "insert_after": "987654"
+    }
+  }'
+```
+
+`POST /command/tickets/{ticket_gid}/todos`
+
+<b>Required scope: </b><code>command_tickets:write</code>
+
+Creates a to-do on the ticket. Without `insert_before` or `insert_after`, the to-do goes at the end of the ticket's to-dos. A ticket can have at most 45 to-dos. Returns the full record of the new to-do.
+
+> Body parameter
+
+```json
+{
+  "data": {
+    "name": "Write the tests",
+    "assignee": "12345",
+    "insert_before": "124816",
+    "insert_after": "987654"
+  }
+}
+```
+
+<h3 id="create-a-to-do-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|opt_fields|query|[string]|false|This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).|
+|ticket_gid|path|string|true|Globally unique identifier for the Command ticket.|
+|opt_pretty|query|boolean|false|Provides “pretty” output.<br>Provides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.|
+|body|body|object|true|The to-do to create.|
+|» data|body|[CommandTodoCreateRequest](#schemacommandtodocreaterequest)|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|opt_fields|assignee|
+|opt_fields|assignee.name|
+|opt_fields|completed_at|
+|opt_fields|created_at|
+|opt_fields|delegated_coding_agents|
+|opt_fields|delegated_coding_agents.name|
+|opt_fields|is_completed|
+|opt_fields|modified_at|
+|opt_fields|name|
+|opt_fields|ticket|
+|opt_fields|ticket.name|
+|opt_fields|ticket.short_id|
+|opt_fields|workspace|
+|opt_fields|workspace.name|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "data": {
+    "gid": "12345",
+    "resource_type": "command_todo",
+    "name": "Write the tests",
+    "workspace": {
+      "gid": "12345",
+      "resource_type": "workspace",
+      "name": "My Company Workspace"
+    },
+    "ticket": {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    },
+    "assignee": {
+      "gid": "12345",
+      "resource_type": "user",
+      "name": "Greg Sanchez"
+    },
+    "is_completed": false,
+    "completed_at": "2012-02-22T02:06:58.147Z",
+    "delegated_coding_agents": [
+      {
+        "gid": "12345",
+        "resource_type": "command_coding_agent",
+        "name": "Cursor"
+      }
+    ],
+    "created_at": "2012-02-22T02:06:58.147Z",
+    "modified_at": "2012-02-22T02:06:58.147Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "project: Missing input",
+      "help": "For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'",
+      "phrase": "6 sad squid snuggle softly"
+    }
+  ]
+}
+```
+
+<h3 id="create-a-to-do-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successfully created the to-do.|Inline|
+|400|Bad Request|This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.|[ErrorResponse](#schemaerrorresponse)|
+|401|Unauthorized|A valid authentication token was not provided with the request, so the API could not associate a user with the request.|[ErrorResponse](#schemaerrorresponse)|
+|403|Forbidden|The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.|[ErrorResponse](#schemaerrorresponse)|
+|404|Not Found|Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.|[ErrorResponse](#schemaerrorresponse)|
+|500|Internal Server Error|There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.|[ErrorResponse](#schemaerrorresponse)|
+
+<h3 id="create-a-to-do-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CommandTodoResponse](#schemacommandtodoresponse)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+personalAccessToken, oauth2 ( Scopes: command_tickets:write )
 </aside>
 
 <h1 id="asana-custom-field-settings">Custom field settings</h1>
@@ -82861,3 +89364,1183 @@ A single AI Studio seat allocation, representing one user's access to AI Studio 
 |state|active|
 |state|revoked|
 |state|expired|
+
+<h2 id="tocS_CommandCodeChange">CommandCodeChange</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandcodechange"></a>
+<a id="schema_CommandCodeChange"></a>
+<a id="tocScommandcodechange"></a>
+<a id="tocscommandcodechange"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_code_change",
+  "provider": "github",
+  "number": 42,
+  "title": "Add code_changes to the ticket object",
+  "url": "https://github.com/octo-org/octo-repo/pull/42",
+  "state": "open",
+  "repository": {
+    "name": "octo-repo",
+    "url": "https://github.com/octo-org/octo-repo"
+  },
+  "author": {
+    "username": "octocat"
+  },
+  "coding_agent_session": {
+    "gid": "12345",
+    "resource_type": "command_coding_agent_session",
+    "status": "active"
+  },
+  "created_at": "2012-02-22T02:06:58.147Z",
+  "merged_at": "2012-02-22T02:06:58.147Z"
+}
+```
+
+A *code change* is a pull request or merge request linked to a Command ticket by a code hosting integration.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|provider|string|false|read-only|The code hosting integration the code change comes from. New integrations add values, so accept unknown ones.|
+|number|integer|false|read-only|The number of the code change in its repository.|
+|title|string|false|read-only|The title of the code change.|
+|url|string|false|read-only|A link to the code change on the code hosting site.|
+|state|string \| null|false|read-only|The state of the code change.|
+|repository|object|false|read-only|The repository the code change belongs to.|
+|author|object \| null|false|read-only|The account that opened the code change, or `null` when it isn't known.|
+|coding_agent_session|object|false|none|none|
+|created_at|string(date-time) \| null|false|read-only|The time at which the code change was opened on the code hosting site.|
+|merged_at|string(date-time) \| null|false|read-only|The time at which the code change was merged, or `null` if it isn't merged.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|provider|github|
+|provider|gitlab|
+|state|draft|
+|state|open|
+|state|queued|
+|state|merged|
+|state|closed|
+
+<h2 id="tocS_CommandCodingAgentCompact">CommandCodingAgentCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandcodingagentcompact"></a>
+<a id="schema_CommandCodingAgentCompact"></a>
+<a id="tocScommandcodingagentcompact"></a>
+<a id="tocscommandcodingagentcompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_coding_agent",
+  "name": "Cursor"
+}
+```
+
+A *coding agent* is a third-party agent, such as Cursor, that can work on Command tickets and to-dos.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The display name of the coding agent.|
+
+<h2 id="tocS_CommandCodingAgentResponse">CommandCodingAgentResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandcodingagentresponse"></a>
+<a id="schema_CommandCodingAgentResponse"></a>
+<a id="tocScommandcodingagentresponse"></a>
+<a id="tocscommandcodingagentresponse"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_coding_agent",
+  "name": "Cursor",
+  "workspace": {
+    "gid": "12345",
+    "resource_type": "workspace",
+    "name": "My Company Workspace"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The display name of the coding agent.|
+|workspace|object|false|none|none|
+
+<h2 id="tocS_CommandCodingAgentSessionCompact">CommandCodingAgentSessionCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandcodingagentsessioncompact"></a>
+<a id="schema_CommandCodingAgentSessionCompact"></a>
+<a id="tocScommandcodingagentsessioncompact"></a>
+<a id="tocscommandcodingagentsessioncompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_coding_agent_session",
+  "status": "active"
+}
+```
+
+A *coding agent session* is a run of a coding agent on a Command ticket or to-do.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|status|string|false|none|The status of the session.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|launching|
+|status|active|
+|status|completed|
+|status|failed|
+
+<h2 id="tocS_CommandCodingAgentSessionResponse">CommandCodingAgentSessionResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandcodingagentsessionresponse"></a>
+<a id="schema_CommandCodingAgentSessionResponse"></a>
+<a id="tocScommandcodingagentsessionresponse"></a>
+<a id="tocscommandcodingagentsessionresponse"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_coding_agent_session",
+  "status": "active",
+  "workspace": {
+    "gid": "12345",
+    "resource_type": "workspace",
+    "name": "My Company Workspace"
+  },
+  "coding_agent": {
+    "gid": "12345",
+    "resource_type": "command_coding_agent",
+    "name": "Cursor"
+  },
+  "target": {
+    "gid": "12345",
+    "resource_type": "command_ticket",
+    "name": "Add the to-do endpoints",
+    "short_id": "CODE-42"
+  },
+  "fail_reason": "missing_settings",
+  "external_url": "https://cursor.com/agents/bc-123",
+  "created_by": {
+    "gid": "12345",
+    "resource_type": "user",
+    "name": "Greg Sanchez"
+  },
+  "created_at": "2012-02-22T02:06:58.147Z"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|status|string|false|none|The status of the session.|
+|workspace|object|false|none|none|
+|coding_agent|object|false|none|none|
+|target|[CommandTicketCompact](#schemacommandticketcompact) \| [CommandTodoCompact](#schemacommandtodocompact)|false|read-only|The ticket or to-do the session works on.|
+|fail_reason|string \| null|false|read-only|Why the session failed. `null` unless `status` is `failed`.|
+|external_url|string \| null|false|read-only|A link to the session in the coding agent's own app, once the agent has started it.|
+|created_by|object|false|none|none|
+|created_at|string(date-time)|false|read-only|The time at which the session was started.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|launching|
+|status|active|
+|status|completed|
+|status|failed|
+|fail_reason|missing_api_key|
+|fail_reason|missing_teamspace|
+|fail_reason|missing_settings|
+|fail_reason|provider_error|
+
+<h2 id="tocS_CommandCodingAgentSessionCreateRequest">CommandCodingAgentSessionCreateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandcodingagentsessioncreaterequest"></a>
+<a id="schema_CommandCodingAgentSessionCreateRequest"></a>
+<a id="tocScommandcodingagentsessioncreaterequest"></a>
+<a id="tocscommandcodingagentsessioncreaterequest"></a>
+
+```json
+{
+  "target": "12345",
+  "coding_agent": "12345",
+  "repository_urls": [
+    "https://github.com/acme/frontend"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|target|string|true|none|The gid of the ticket or to-do to start the session on.|
+|coding_agent|string|true|none|The gid of the coding agent to run the session. It must be set up in the target's workspace.|
+|repository_urls|[string(uri)]|false|none|The URLs of the repositories the coding agent works in. Each must be a repository the user's coding agent connection can access. Coding agents that work in a single repository accept at most one URL. Defaults to the repositories set for the target's teamspace and the user.|
+
+<h2 id="tocS_CommandLabelCompact">CommandLabelCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandlabelcompact"></a>
+<a id="schema_CommandLabelCompact"></a>
+<a id="tocScommandlabelcompact"></a>
+<a id="tocscommandlabelcompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_label",
+  "name": "Bug bash",
+  "color": "blue"
+}
+```
+
+A *label* categorizes Command tickets. Each teamspace has its own labels.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the label.|
+|color|string|false|none|The color of the label. Defaults to `none`.|
+
+<h2 id="tocS_CommandLabelCreateRequest">CommandLabelCreateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandlabelcreaterequest"></a>
+<a id="schema_CommandLabelCreateRequest"></a>
+<a id="tocScommandlabelcreaterequest"></a>
+<a id="tocscommandlabelcreaterequest"></a>
+
+```json
+{
+  "teamspace": "67890",
+  "name": "Bug bash",
+  "color": "blue"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|teamspace|string|true|none|The gid of the teamspace to add the label to.|
+|name|string|true|none|The name of the label. Leading and trailing spaces are removed.|
+|color|string|false|none|The color of the label. Defaults to `none`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|color|none|
+|color|red|
+|color|orange|
+|color|yellow-orange|
+|color|yellow|
+|color|yellow-green|
+|color|green|
+|color|blue-green|
+|color|aqua|
+|color|blue|
+|color|indigo|
+|color|purple|
+|color|magenta|
+|color|hot-pink|
+|color|pink|
+|color|cool-gray|
+
+<h2 id="tocS_CommandReleaseCompact">CommandReleaseCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandreleasecompact"></a>
+<a id="schema_CommandReleaseCompact"></a>
+<a id="tocScommandreleasecompact"></a>
+<a id="tocscommandreleasecompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_release",
+  "name": "Command API v1"
+}
+```
+
+A *release* groups Command tickets that ship together.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the release.|
+
+<h2 id="tocS_CommandReleaseResponse">CommandReleaseResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandreleaseresponse"></a>
+<a id="schema_CommandReleaseResponse"></a>
+<a id="tocScommandreleaseresponse"></a>
+<a id="tocscommandreleaseresponse"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_release",
+  "name": "Command API v1",
+  "description": "Everything that ships with the first Command API.",
+  "html_description": "<body>Everything that ships with the first Command API.</body>",
+  "workspace": {
+    "gid": "12345",
+    "resource_type": "workspace",
+    "name": "My Company Workspace"
+  },
+  "owner": {
+    "gid": "12345",
+    "resource_type": "user",
+    "name": "Greg Sanchez"
+  },
+  "start_on": "2026-11-02",
+  "due_on": "2026-12-14",
+  "is_completed": false,
+  "completed_at": "2012-02-22T02:06:58.147Z",
+  "status": "on_track",
+  "forecast": "2026-12-10",
+  "teamspaces": [
+    {
+      "gid": "12345",
+      "resource_type": "command_teamspace",
+      "name": "Platform",
+      "is_archived": false
+    }
+  ],
+  "created_at": "2012-02-22T02:06:58.147Z",
+  "modified_at": "2012-02-22T02:06:58.147Z",
+  "permalink_url": "https://app.asana.com/1/12345/dev/release/987654"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the release.|
+|description|string|false|none|The release's description as plain text.|
+|html_description|string|false|none|The release's description with formatting as HTML. See [rich text](/docs/rich-text).|
+|workspace|object|false|none|none|
+|owner|object|false|none|none|
+|start_on|string(date) \| null|false|none|The day work on the release starts.|
+|due_on|string(date) \| null|false|none|The day the release is due.|
+|is_completed|boolean|false|none|Whether the release is complete.|
+|completed_at|string(date-time) \| null|false|read-only|The time at which the release was completed, or `null` if it isn't completed.|
+|status|string \| null|false|read-only|The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast.|
+|forecast|string(date) \| null|false|read-only|The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet.|
+|teamspaces|[[CommandTeamspaceCompact](#schemacommandteamspacecompact)]|false|read-only|The teamspaces the release is linked to.|
+|created_at|string(date-time)|false|read-only|The time at which the release was created.|
+|modified_at|string(date-time)|false|read-only|The time at which the release was last changed.|
+|permalink_url|string|false|read-only|A url that points directly to the release in Command.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|on_track|
+|status|at_risk|
+|status|off_track|
+|status|on_hold|
+|status|not_started|
+|status|complete|
+|status|dropped|
+
+<h2 id="tocS_CommandReleaseCreateRequest">CommandReleaseCreateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandreleasecreaterequest"></a>
+<a id="schema_CommandReleaseCreateRequest"></a>
+<a id="tocScommandreleasecreaterequest"></a>
+<a id="tocscommandreleasecreaterequest"></a>
+
+```json
+{
+  "workspace": "12345",
+  "name": "Command API v1",
+  "description": "Everything that ships with the first Command API.",
+  "html_description": "<body>Everything that ships with the first Command API.</body>",
+  "owner": "12345",
+  "start_on": "2026-11-02",
+  "due_on": "2026-12-14",
+  "teamspaces": [
+    "67890"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workspace|string|true|none|The gid of the workspace to create the release in.|
+|name|string|true|none|The name of the release.|
+|description|string|false|none|The release's description as plain text. Send `description` or `html_description`, not both.|
+|html_description|string|false|none|The release's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.|
+|owner|string \| null|false|none|The release owner. This can either be the string "me", an email, or the gid of a user. Defaults to the user who creates the release. `null` creates the release without an owner.|
+|start_on|string(date) \| null|false|none|The day work on the release starts. Needs a `due_on` and can't be after it.|
+|due_on|string(date) \| null|false|none|The day the release is due.|
+|teamspaces|[string]|false|none|The gids of the teamspaces to link the release to. The user needs admin access to each one.|
+
+<h2 id="tocS_CommandReleaseUpdateRequest">CommandReleaseUpdateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandreleaseupdaterequest"></a>
+<a id="schema_CommandReleaseUpdateRequest"></a>
+<a id="tocScommandreleaseupdaterequest"></a>
+<a id="tocscommandreleaseupdaterequest"></a>
+
+```json
+{
+  "name": "Command API v1",
+  "description": "Everything that ships with the first Command API.",
+  "html_description": "<body>Everything that ships with the first Command API.</body>",
+  "owner": "12345",
+  "start_on": "2026-11-02",
+  "due_on": "2026-12-14",
+  "is_completed": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|The name of the release.|
+|description|string|false|none|The release's description as plain text. Send `description` or `html_description`, not both.|
+|html_description|string|false|none|The release's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.|
+|owner|string \| null|false|none|The release owner. This can either be the string "me", an email, or the gid of a user. `null` clears the owner.|
+|start_on|string(date) \| null|false|none|The day work on the release starts. Needs a `due_on` and can't be after it. `null` clears it.|
+|due_on|string(date) \| null|false|none|The day the release is due. `null` clears it.|
+|is_completed|boolean|false|none|`true` completes the release, `false` reopens it.|
+
+<h2 id="tocS_CommandReleaseTicketsRequest">CommandReleaseTicketsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandreleaseticketsrequest"></a>
+<a id="schema_CommandReleaseTicketsRequest"></a>
+<a id="tocScommandreleaseticketsrequest"></a>
+<a id="tocscommandreleaseticketsrequest"></a>
+
+```json
+{
+  "tickets": [
+    "12345",
+    "67890"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|tickets|[string]|true|none|The gids of the tickets.|
+
+<h2 id="tocS_CommandReleaseTeamspacesRequest">CommandReleaseTeamspacesRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandreleaseteamspacesrequest"></a>
+<a id="schema_CommandReleaseTeamspacesRequest"></a>
+<a id="tocScommandreleaseteamspacesrequest"></a>
+<a id="tocscommandreleaseteamspacesrequest"></a>
+
+```json
+{
+  "teamspaces": [
+    "12345",
+    "67890"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|teamspaces|[string]|true|none|The gids of the teamspaces. The user needs edit access to each one.|
+
+<h2 id="tocS_CommandTeamspaceCompact">CommandTeamspaceCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandteamspacecompact"></a>
+<a id="schema_CommandTeamspaceCompact"></a>
+<a id="tocScommandteamspacecompact"></a>
+<a id="tocscommandteamspacecompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_teamspace",
+  "name": "Platform",
+  "is_archived": false
+}
+```
+
+A *teamspace* is where a software team plans and tracks its work in Command.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the teamspace.|
+|is_archived|boolean|false|read-only|*Read-only*. True if the teamspace is archived, false if not.|
+
+<h2 id="tocS_CommandTeamspaceResponse">CommandTeamspaceResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandteamspaceresponse"></a>
+<a id="schema_CommandTeamspaceResponse"></a>
+<a id="tocScommandteamspaceresponse"></a>
+<a id="tocscommandteamspaceresponse"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_teamspace",
+  "name": "Platform",
+  "is_archived": false,
+  "description": "Everything the platform team is working on.",
+  "html_description": "<body>Everything the platform team is working on.</body>",
+  "ticket_prefix": "CODE",
+  "workspace": {
+    "gid": "12345",
+    "resource_type": "workspace",
+    "name": "My Company Workspace"
+  },
+  "owner": {
+    "gid": "12345",
+    "resource_type": "user",
+    "name": "Greg Sanchez"
+  },
+  "created_at": "2012-02-22T02:06:58.147Z",
+  "modified_at": "2012-02-22T02:06:58.147Z",
+  "permalink_url": "https://app.asana.com/1/12345/dev/space/67890",
+  "cycle_length_weeks": 2,
+  "cycle_start_on": "2026-11-02",
+  "current_cycle": {
+    "start_on": "2026-11-02",
+    "end_on": "2026-11-15"
+  },
+  "work_stages": [
+    {
+      "gid": "12345",
+      "resource_type": "command_work_stage",
+      "name": "In review",
+      "category": "in_progress"
+    }
+  ],
+  "labels": [
+    {
+      "gid": "12345",
+      "resource_type": "command_label",
+      "name": "Bug bash",
+      "color": "blue"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the teamspace.|
+|is_archived|boolean|false|read-only|*Read-only*. True if the teamspace is archived, false if not.|
+|description|string|false|read-only|The teamspace's description as plain text.|
+|html_description|string|false|read-only|The teamspace's description with formatting as HTML. See [rich text](/docs/rich-text).|
+|ticket_prefix|string \| null|false|read-only|The prefix of the ticket IDs in this teamspace: `CODE` gives `CODE-42`.|
+|workspace|object|false|none|none|
+|owner|object|false|none|none|
+|created_at|string(date-time)|false|read-only|The time at which the teamspace was created.|
+|modified_at|string(date-time)|false|read-only|The time at which the teamspace was last changed.|
+|permalink_url|string|false|read-only|A url that points directly to the teamspace in Command.|
+|cycle_length_weeks|integer|false|read-only|The length of each cycle in weeks.|
+|cycle_start_on|string(date)|false|read-only|The start date of one cycle. All other cycles line up with it.|
+|current_cycle|object|false|read-only|The cycle that includes today (UTC).|
+|work_stages|[[CommandWorkStageCompact](#schemacommandworkstagecompact)]|false|read-only|[Opt In](/docs/inputoutput-options). The teamspace's work stages. Use their gids to set a ticket's work stage.|
+|labels|[[CommandLabelCompact](#schemacommandlabelcompact)]|false|read-only|[Opt In](/docs/inputoutput-options). The teamspace's labels that aren't archived. Use their gids to label the teamspace's tickets.|
+
+<h2 id="tocS_CommandTeamspaceCreateRequest">CommandTeamspaceCreateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandteamspacecreaterequest"></a>
+<a id="schema_CommandTeamspaceCreateRequest"></a>
+<a id="tocScommandteamspacecreaterequest"></a>
+<a id="tocscommandteamspacecreaterequest"></a>
+
+```json
+{
+  "workspace": "12345",
+  "name": "Platform",
+  "description": "Everything the platform team is working on.",
+  "html_description": "<body>Everything the platform team is working on.</body>",
+  "ticket_prefix": "CODE",
+  "cycle_length_weeks": 2,
+  "cycle_start_on": "2026-11-02"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workspace|string|true|none|The gid of the workspace to create the teamspace in.|
+|name|string|true|none|The name of the teamspace, 1 to 200 characters.|
+|description|string|false|none|The teamspace's description as plain text. Send `description` or `html_description`, not both.|
+|html_description|string|false|none|The teamspace's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.|
+|ticket_prefix|string|false|none|The prefix of the ticket IDs in this teamspace, 1 to 20 letters or digits, unused in the workspace. It's stored in upper case. Defaults to a prefix derived from `name`.|
+|cycle_length_weeks|integer|false|none|The length of each cycle in weeks, 1 to 12. Defaults to 1.|
+|cycle_start_on|string(date)|false|none|The start date of one cycle; all other cycles line up with it. Defaults to the Monday of the current week (UTC). No earlier than today minus (7 x `cycle_length_weeks` - 1) days.|
+
+<h2 id="tocS_CommandTeamspaceUpdateRequest">CommandTeamspaceUpdateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandteamspaceupdaterequest"></a>
+<a id="schema_CommandTeamspaceUpdateRequest"></a>
+<a id="tocScommandteamspaceupdaterequest"></a>
+<a id="tocscommandteamspaceupdaterequest"></a>
+
+```json
+{
+  "name": "Platform",
+  "description": "Everything the platform team is working on.",
+  "html_description": "<body>Everything the platform team is working on.</body>",
+  "ticket_prefix": "CODE",
+  "cycle_length_weeks": 2,
+  "cycle_start_on": "2026-11-02"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|The name of the teamspace, 1 to 200 characters.|
+|description|string|false|none|The teamspace's description as plain text. Send `description` or `html_description`, not both.|
+|html_description|string|false|none|The teamspace's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.|
+|ticket_prefix|string|false|none|The prefix of the ticket IDs in this teamspace, 1 to 20 letters or digits, unused in the workspace. It's stored in upper case. Changing it changes the prefix of every existing ticket ID in the teamspace; the numbers stay the same.|
+|cycle_length_weeks|integer|false|none|The length of each cycle in weeks, 1 to 12. When only `cycle_length_weeks` changes, the current start date is kept and, if the cycle it starts no longer includes today, moved forward by whole cycles.|
+|cycle_start_on|string(date)|false|none|The start date of one cycle; all other cycles line up with it. No earlier than today minus (7 x `cycle_length_weeks` - 1) days, so the cycle it starts includes today or begins later.|
+
+<h2 id="tocS_CommandTicketCompact">CommandTicketCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandticketcompact"></a>
+<a id="schema_CommandTicketCompact"></a>
+<a id="tocScommandticketcompact"></a>
+<a id="tocscommandticketcompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_ticket",
+  "name": "Add the to-do endpoints",
+  "short_id": "CODE-42"
+}
+```
+
+A *ticket* is a piece of work in a Command teamspace, a release, or both.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the ticket.|
+|short_id|string \| null|false|read-only|Human-readable ID made of the teamspace's ticket prefix and a number. `null` when the ticket has no teamspace.|
+
+<h2 id="tocS_CommandTicketResponse">CommandTicketResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandticketresponse"></a>
+<a id="schema_CommandTicketResponse"></a>
+<a id="tocScommandticketresponse"></a>
+<a id="tocscommandticketresponse"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_ticket",
+  "name": "Add the to-do endpoints",
+  "short_id": "CODE-42",
+  "description": "Return the full ticket object.",
+  "html_description": "<body>Return the full ticket object.</body>",
+  "workspace": {
+    "gid": "12345",
+    "resource_type": "workspace",
+    "name": "My Company Workspace"
+  },
+  "teamspace": {
+    "gid": "12345",
+    "resource_type": "command_teamspace",
+    "name": "Platform",
+    "is_archived": false
+  },
+  "type": "feature",
+  "size": "m",
+  "work_stage": {
+    "gid": "12345",
+    "resource_type": "command_work_stage",
+    "name": "In review",
+    "category": "in_progress"
+  },
+  "is_completed": false,
+  "completed_at": "2012-02-22T02:06:58.147Z",
+  "assignee": {
+    "gid": "12345",
+    "resource_type": "user",
+    "name": "Greg Sanchez"
+  },
+  "labels": [
+    {
+      "gid": "12345",
+      "resource_type": "command_label",
+      "name": "Bug bash",
+      "color": "blue"
+    }
+  ],
+  "releases": [
+    {
+      "gid": "12345",
+      "resource_type": "command_release",
+      "name": "Command API v1"
+    }
+  ],
+  "dependencies": [
+    {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    }
+  ],
+  "dependents": [
+    {
+      "gid": "12345",
+      "resource_type": "command_ticket",
+      "name": "Add the to-do endpoints",
+      "short_id": "CODE-42"
+    }
+  ],
+  "todos": [
+    {
+      "gid": "12345",
+      "resource_type": "command_todo",
+      "name": "Write the tests"
+    }
+  ],
+  "delegated_coding_agents": [
+    {
+      "gid": "12345",
+      "resource_type": "command_coding_agent",
+      "name": "Cursor"
+    }
+  ],
+  "coding_agent_sessions": [
+    {
+      "gid": "12345",
+      "resource_type": "command_coding_agent_session",
+      "status": "active"
+    }
+  ],
+  "code_changes": [
+    {
+      "gid": "12345",
+      "resource_type": "command_code_change",
+      "provider": "github",
+      "number": 42,
+      "title": "Add code_changes to the ticket object",
+      "url": "https://github.com/octo-org/octo-repo/pull/42",
+      "state": "open",
+      "repository": {
+        "name": "octo-repo",
+        "url": "https://github.com/octo-org/octo-repo"
+      },
+      "author": {
+        "username": "octocat"
+      },
+      "coding_agent_session": {
+        "gid": "12345",
+        "resource_type": "command_coding_agent_session",
+        "status": "active"
+      },
+      "created_at": "2012-02-22T02:06:58.147Z",
+      "merged_at": "2012-02-22T02:06:58.147Z"
+    }
+  ],
+  "created_at": "2012-02-22T02:06:58.147Z",
+  "modified_at": "2012-02-22T02:06:58.147Z",
+  "permalink_url": "https://app.asana.com/1/12345/dev/space/67890/ticket/321654",
+  "predicted_start_on": "2026-11-02",
+  "predicted_completion_on": "2026-11-13"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the ticket.|
+|short_id|string \| null|false|read-only|Human-readable ID made of the teamspace's ticket prefix and a number. `null` when the ticket has no teamspace.|
+|description|string|false|read-only|The ticket's description as plain text.|
+|html_description|string|false|read-only|The ticket's description with formatting as HTML. See [rich text](/docs/rich-text).|
+|workspace|object|false|none|none|
+|teamspace|object|false|none|none|
+|type|string \| null|false|read-only|The ticket's type.|
+|size|string \| null|false|read-only|[Opt In](/docs/inputoutput-options). The ticket's size, or `null` when the ticket has no size.|
+|work_stage|object|false|none|none|
+|is_completed|boolean|false|read-only|`true` when the ticket's work stage is in the completed or canceled category.|
+|completed_at|string(date-time) \| null|false|read-only|The time at which the ticket was completed, or `null` if it isn't completed.|
+|assignee|object|false|none|none|
+|labels|[[CommandLabelCompact](#schemacommandlabelcompact)]|false|read-only|[Opt In](/docs/inputoutput-options). The ticket's labels, from its teamspace's labels. Empty for a ticket without a teamspace. Set them on create with `labels` in the request body, and change them later with `/labels/add` and `/labels/remove`.|
+|releases|[[CommandReleaseCompact](#schemacommandreleasecompact)]|false|read-only|The releases the ticket belongs to.|
+|dependencies|[[CommandTicketCompact](#schemacommandticketcompact) \| [CommandTodoCompact](#schemacommandtodocompact) \| [TaskCompact](#schemataskcompact)]|false|read-only|[Opt In](/docs/inputoutput-options). What this ticket waits on: Command tickets from any teamspace, Command to-dos and regular tasks, told apart by `resource_type`. Only items the user has access to are included. Change them with `/tasks/{task_gid}/addDependencies` and `/tasks/{task_gid}/removeDependencies`.|
+|dependents|[[CommandTicketCompact](#schemacommandticketcompact) \| [CommandTodoCompact](#schemacommandtodocompact) \| [TaskCompact](#schemataskcompact)]|false|read-only|[Opt In](/docs/inputoutput-options). What waits on this ticket: Command tickets from any teamspace, Command to-dos and regular tasks, told apart by `resource_type`. Only items the user has access to are included. Change them with `/tasks/{task_gid}/addDependents` and `/tasks/{task_gid}/removeDependents`.|
+|todos|[[CommandTodoCompact](#schemacommandtodocompact)]|false|read-only|The ticket's to-dos, in the order the ticket shows them.|
+|delegated_coding_agents|[[CommandCodingAgentCompact](#schemacommandcodingagentcompact)]|false|read-only|[Opt In](/docs/inputoutput-options). Coding agents the ticket or one of its to-dos was delegated to, through a coding agent session that isn't archived. Each agent appears once.|
+|coding_agent_sessions|[[CommandCodingAgentSessionCompact](#schemacommandcodingagentsessioncompact)]|false|read-only|[Opt In](/docs/inputoutput-options). Coding agent sessions started on the ticket or one of its to-dos that aren't archived, newest first.|
+|code_changes|[[CommandCodeChange](#schemacommandcodechange)]|false|read-only|[Opt In](/docs/inputoutput-options). Pull requests and merge requests linked to the ticket by a code hosting integration. A pull request linked to several tickets appears on each of them.|
+|created_at|string(date-time)|false|read-only|The time at which the ticket was created.|
+|modified_at|string(date-time)|false|read-only|The time at which the ticket was last changed.|
+|permalink_url|string \| null|false|read-only|A url that points directly to the ticket in Command. `null` when the ticket has no teamspace.|
+|predicted_start_on|string(date) \| null|false|read-only|[Opt In](/docs/inputoutput-options). The day Command's forecast expects work on the ticket to start, or `null` when there's no forecast.|
+|predicted_completion_on|string(date) \| null|false|read-only|[Opt In](/docs/inputoutput-options). The day Command's forecast expects the ticket to be completed, or `null` when there's no forecast.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|feature|
+|type|bug|
+|type|chore|
+|size|s|
+|size|m|
+|size|l|
+|size|xl|
+
+<h2 id="tocS_CommandTicketCreateRequest">CommandTicketCreateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandticketcreaterequest"></a>
+<a id="schema_CommandTicketCreateRequest"></a>
+<a id="tocScommandticketcreaterequest"></a>
+<a id="tocscommandticketcreaterequest"></a>
+
+```json
+{
+  "silent": false,
+  "name": "Add the to-do endpoints",
+  "teamspace": "12345",
+  "releases": [
+    "12345"
+  ],
+  "description": "Return the full ticket object.",
+  "html_description": "<body>Return the full ticket object.</body>",
+  "type": "bug",
+  "size": "m",
+  "work_stage": "12345",
+  "assignee": "12345",
+  "labels": [
+    "12345"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|silent|boolean|false|none|Suppresses ticket assignment and reassignment system stories and resulting notifications.|
+|name|string|true|none|The name of the ticket.|
+|teamspace|string|false|none|The gid of the teamspace to create the ticket in. Send `teamspace`, `releases` or both.|
+|releases|[string]|false|none|The gids of the releases to add the ticket to. Required when `teamspace` isn't sent. A release that isn't linked to the ticket's teamspace yet gets linked.|
+|description|string|false|none|The ticket's description as plain text. Send `description` or `html_description`, not both.|
+|html_description|string|false|none|The ticket's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.|
+|type|string|false|none|The ticket's type. Defaults to `feature`.|
+|size|string|false|none|The ticket's size. Needs the workspace's Size field.|
+|work_stage|string|false|none|The gid of one of the teamspace's work stages. If omitted, defaults to the teamspace's unplanned stage when available and the ticket is unplanned, or to its not started stage otherwise.|
+|assignee|string|false|none|The user to assign the ticket to. This can either be the string "me", an email, or the gid of a user.|
+|labels|[string]|false|none|Gids of the teamspace's labels to put on the ticket. Needs a teamspace.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|feature|
+|type|bug|
+|type|chore|
+|size|s|
+|size|m|
+|size|l|
+|size|xl|
+
+<h2 id="tocS_CommandTicketLabelsRequest">CommandTicketLabelsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandticketlabelsrequest"></a>
+<a id="schema_CommandTicketLabelsRequest"></a>
+<a id="tocScommandticketlabelsrequest"></a>
+<a id="tocscommandticketlabelsrequest"></a>
+
+```json
+{
+  "labels": [
+    "12345",
+    "67890"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|labels|[string]|true|none|The gids of the labels.|
+
+<h2 id="tocS_CommandTicketUpdateRequest">CommandTicketUpdateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandticketupdaterequest"></a>
+<a id="schema_CommandTicketUpdateRequest"></a>
+<a id="tocScommandticketupdaterequest"></a>
+<a id="tocscommandticketupdaterequest"></a>
+
+```json
+{
+  "silent": false,
+  "name": "Add the to-do endpoints",
+  "description": "Return the full ticket object.",
+  "html_description": "<body>Return the full ticket object.</body>",
+  "type": "bug",
+  "size": "m",
+  "work_stage": "12345",
+  "assignee": "12345",
+  "teamspace": "12345"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|silent|boolean|false|none|Suppresses ticket assignment and reassignment system stories and resulting notifications.|
+|name|string|false|none|The name of the ticket.|
+|description|string|false|none|The ticket's description as plain text. Send `description` or `html_description`, not both.|
+|html_description|string|false|none|The ticket's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.|
+|type|string|false|none|The ticket's type.|
+|size|string \| null|false|none|The ticket's size. `null` clears it. Needs the workspace's Size field.|
+|work_stage|string|false|none|The gid of one of the ticket's teamspace work stages.|
+|assignee|string \| null|false|none|The user to assign the ticket to. This can either be the string "me", an email, or the gid of a user. `null` unassigns the ticket.|
+|teamspace|string \| null|false|none|The gid of the teamspace to put the ticket in, or `null` to take the ticket out of its teamspace. Moving a ticket to another teamspace sets its work stage to the new teamspace's unplanned stage when available and the ticket is unplanned, or to its not started stage otherwise. An explicit `work_stage` in the same request takes precedence. `null` needs the ticket to be in at least one release.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|feature|
+|type|bug|
+|type|chore|
+|size|s|
+|size|m|
+|size|l|
+|size|xl|
+
+<h2 id="tocS_CommandTodoCompact">CommandTodoCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandtodocompact"></a>
+<a id="schema_CommandTodoCompact"></a>
+<a id="tocScommandtodocompact"></a>
+<a id="tocscommandtodocompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_todo",
+  "name": "Write the tests"
+}
+```
+
+A *to-do* is a checklist item on a Command ticket.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the to-do.|
+
+<h2 id="tocS_CommandTodoCreateRequest">CommandTodoCreateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandtodocreaterequest"></a>
+<a id="schema_CommandTodoCreateRequest"></a>
+<a id="tocScommandtodocreaterequest"></a>
+<a id="tocscommandtodocreaterequest"></a>
+
+```json
+{
+  "name": "Write the tests",
+  "assignee": "12345",
+  "insert_before": "124816",
+  "insert_after": "987654"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|The name of the to-do.|
+|assignee|string|false|none|The user to assign the to-do to. This can either be the string "me", an email, or the gid of a user.|
+|insert_before|string|false|none|A to-do of the ticket to insert the new to-do before. Send `insert_before` or `insert_after`, not both. Without either, the to-do goes at the end of the ticket's to-dos.|
+|insert_after|string|false|none|A to-do of the ticket to insert the new to-do after. Send `insert_before` or `insert_after`, not both.|
+
+<h2 id="tocS_CommandTodoUpdateRequest">CommandTodoUpdateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandtodoupdaterequest"></a>
+<a id="schema_CommandTodoUpdateRequest"></a>
+<a id="tocScommandtodoupdaterequest"></a>
+<a id="tocscommandtodoupdaterequest"></a>
+
+```json
+{
+  "name": "Write the tests",
+  "assignee": "12345",
+  "is_completed": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|The name of the to-do.|
+|assignee|string \| null|false|none|The user to assign the to-do to. This can either be the string "me", an email, or the gid of a user. `null` unassigns the to-do.|
+|is_completed|boolean|false|none|`true` completes the to-do, `false` reopens it.|
+
+<h2 id="tocS_CommandTodoResponse">CommandTodoResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandtodoresponse"></a>
+<a id="schema_CommandTodoResponse"></a>
+<a id="tocScommandtodoresponse"></a>
+<a id="tocscommandtodoresponse"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_todo",
+  "name": "Write the tests",
+  "workspace": {
+    "gid": "12345",
+    "resource_type": "workspace",
+    "name": "My Company Workspace"
+  },
+  "ticket": {
+    "gid": "12345",
+    "resource_type": "command_ticket",
+    "name": "Add the to-do endpoints",
+    "short_id": "CODE-42"
+  },
+  "assignee": {
+    "gid": "12345",
+    "resource_type": "user",
+    "name": "Greg Sanchez"
+  },
+  "is_completed": false,
+  "completed_at": "2012-02-22T02:06:58.147Z",
+  "delegated_coding_agents": [
+    {
+      "gid": "12345",
+      "resource_type": "command_coding_agent",
+      "name": "Cursor"
+    }
+  ],
+  "created_at": "2012-02-22T02:06:58.147Z",
+  "modified_at": "2012-02-22T02:06:58.147Z"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the to-do.|
+|workspace|object|false|none|none|
+|ticket|object|false|none|none|
+|assignee|object|false|none|none|
+|is_completed|boolean|false|none|Whether the to-do is done.|
+|completed_at|string(date-time) \| null|false|read-only|The time at which the to-do was completed, or `null` if it isn't completed.|
+|delegated_coding_agents|[[CommandCodingAgentCompact](#schemacommandcodingagentcompact)]|false|read-only|[Opt In](/docs/inputoutput-options). Coding agents the to-do was delegated to, through a coding agent session that isn't archived. Each agent appears once.|
+|created_at|string(date-time)|false|read-only|The time at which the to-do was created.|
+|modified_at|string(date-time)|false|read-only|The time at which the to-do was last changed.|
+
+<h2 id="tocS_CommandWorkStageCompact">CommandWorkStageCompact</h2>
+<!-- backwards compatibility -->
+<a id="schemacommandworkstagecompact"></a>
+<a id="schema_CommandWorkStageCompact"></a>
+<a id="tocScommandworkstagecompact"></a>
+<a id="tocscommandworkstagecompact"></a>
+
+```json
+{
+  "gid": "12345",
+  "resource_type": "command_work_stage",
+  "name": "In review",
+  "category": "in_progress"
+}
+```
+
+A *work stage* is a step of a Command teamspace's workflow, such as In progress or In review.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|gid|string|false|read-only|Globally unique identifier of the resource, as a string.|
+|resource_type|string|false|read-only|The base type of this resource.|
+|name|string|false|none|The name of the work stage.|
+|category|string|false|none|The category of the work stage.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|category|unplanned|
+|category|not_started|
+|category|in_progress|
+|category|completed|
+|category|canceled|

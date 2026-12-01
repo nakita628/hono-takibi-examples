@@ -11,8 +11,8 @@ import type {
   getV1beta1OptionsQuotesLatestRoute,
   getV1beta1OptionsSnapshotsRoute,
   getV1beta1OptionsSnapshotsUnderlyingSymbolRoute,
-  getV1beta1OptionsTradesLatestRoute,
   getV1beta1OptionsTradesRoute,
+  getV1beta1OptionsTradesLatestRoute,
   getV1beta1ScreenerMarketTypeMoversRoute,
   getV1beta1ScreenerStocksMostActivesRoute,
 } from '../routes'

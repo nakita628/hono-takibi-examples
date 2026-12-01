@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteShuttleSystemsShuttleSystemIdRoute,
   getShuttleSystemsRoute,
-  getShuttleSystemsShuttleSystemIdRoute,
   postShuttleSystemsRoute,
-  postShuttleSystemsShuttleSystemIdIssueRegistrationTokenRoute,
+  getShuttleSystemsShuttleSystemIdRoute,
   putShuttleSystemsShuttleSystemIdRoute,
+  deleteShuttleSystemsShuttleSystemIdRoute,
+  postShuttleSystemsShuttleSystemIdIssueRegistrationTokenRoute,
 } from '../routes'
 
 export const getShuttleSystemsRouteHandler: RouteHandler<typeof getShuttleSystemsRoute> = async (

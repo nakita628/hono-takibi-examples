@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -78,12 +70,11 @@ export function injectV1Locates<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1LocatesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostV1LocatesMutationKey() {
@@ -121,7 +112,6 @@ export function injectPostV1Locates<TError = DefaultError, TOnMutateResult = unk
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -131,7 +121,7 @@ export function injectPostV1Locates<TError = DefaultError, TOnMutateResult = unk
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1LocatesLocateIdQueryKey(
@@ -200,12 +190,11 @@ export function injectV1LocatesLocateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1LocatesLocateIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV1LocatesQuotesQueryKey(
@@ -260,12 +249,11 @@ export function injectV1LocatesQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1LocatesQuotesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2beta1EventsActivitiesQueryKey(
@@ -332,7 +320,6 @@ export function injectV2beta1EventsActivities<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -340,7 +327,7 @@ export function injectV2beta1EventsActivities<
       ...getV2beta1EventsActivitiesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2AccountQueryKey() {
@@ -388,12 +375,11 @@ export function injectV2Account<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2AccountQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2AccountActivitiesQueryKey(
@@ -453,12 +439,11 @@ export function injectV2AccountActivities<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2AccountActivitiesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2AccountActivitiesActivityTypeQueryKey(
@@ -533,7 +518,6 @@ export function injectV2AccountActivitiesActivityType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -541,7 +525,7 @@ export function injectV2AccountActivitiesActivityType<
       ...getV2AccountActivitiesActivityTypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2AccountConfigurationsQueryKey() {
@@ -602,12 +586,11 @@ export function injectV2AccountConfigurations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2AccountConfigurationsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPatchV2AccountConfigurationsMutationKey() {
@@ -657,7 +640,6 @@ export function injectPatchV2AccountConfigurations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -670,7 +652,7 @@ export function injectPatchV2AccountConfigurations<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2AccountPortfolioHistoryQueryKey(
@@ -739,7 +721,6 @@ export function injectV2AccountPortfolioHistory<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -747,7 +728,7 @@ export function injectV2AccountPortfolioHistory<
       ...getV2AccountPortfolioHistoryQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2AssetsQueryKey(args: InferRequestType<typeof client.v2.assets.$get>) {
@@ -796,12 +777,11 @@ export function injectV2Assets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2AssetsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2AssetsSymbolOrAssetIdQueryKey(
@@ -876,7 +856,6 @@ export function injectV2AssetsSymbolOrAssetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -884,7 +863,7 @@ export function injectV2AssetsSymbolOrAssetId<
       ...getV2AssetsSymbolOrAssetIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2CalendarQueryKey(args: InferRequestType<typeof client.v2.calendar.$get>) {
@@ -933,12 +912,11 @@ export function injectV2Calendar<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2CalendarQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2ClockQueryKey() {
@@ -984,12 +962,11 @@ export function injectV2Clock<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2ClockQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2CorporateActionsAnnouncementsQueryKey(
@@ -1064,7 +1041,6 @@ export function injectV2CorporateActionsAnnouncements<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1072,7 +1048,7 @@ export function injectV2CorporateActionsAnnouncements<
       ...getV2CorporateActionsAnnouncementsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2CorporateActionsAnnouncementsIdQueryKey(
@@ -1147,7 +1123,6 @@ export function injectV2CorporateActionsAnnouncementsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1155,7 +1130,7 @@ export function injectV2CorporateActionsAnnouncementsId<
       ...getV2CorporateActionsAnnouncementsIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2OptionsContractsQueryKey(
@@ -1210,12 +1185,11 @@ export function injectV2OptionsContracts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2OptionsContractsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2OptionsContractsSymbolOrIdQueryKey(
@@ -1290,7 +1264,6 @@ export function injectV2OptionsContractsSymbolOrId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1298,7 +1271,7 @@ export function injectV2OptionsContractsSymbolOrId<
       ...getV2OptionsContractsSymbolOrIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2OrdersQueryKey(args: InferRequestType<typeof client.v2.orders.$get>) {
@@ -1347,12 +1320,11 @@ export function injectV2Orders<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2OrdersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2OrdersMutationKey() {
@@ -1390,7 +1362,6 @@ export function injectPostV2Orders<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1400,7 +1371,7 @@ export function injectPostV2Orders<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2OrdersMutationKey() {
@@ -1438,7 +1409,6 @@ export function injectDeleteV2Orders<TError = DefaultError, TOnMutateResult = un
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1450,7 +1420,7 @@ export function injectDeleteV2Orders<TError = DefaultError, TOnMutateResult = un
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2OrdersOrderIdQueryKey(
@@ -1519,12 +1489,11 @@ export function injectV2OrdersOrderId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2OrdersOrderIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2OrdersOrderIdMutationKey() {
@@ -1575,7 +1544,6 @@ export function injectDeleteV2OrdersOrderId<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1587,7 +1555,7 @@ export function injectDeleteV2OrdersOrderId<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchV2OrdersOrderIdMutationKey() {
@@ -1634,7 +1602,6 @@ export function injectPatchV2OrdersOrderId<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1646,7 +1613,7 @@ export function injectPatchV2OrdersOrderId<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2OrdersByClientOrderIdQueryKey(
@@ -1721,7 +1688,6 @@ export function injectV2OrdersByClientOrderId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1729,7 +1695,7 @@ export function injectV2OrdersByClientOrderId<
       ...getV2OrdersByClientOrderIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2PositionsQueryKey() {
@@ -1777,12 +1743,11 @@ export function injectV2Positions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2PositionsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2PositionsMutationKey() {
@@ -1823,7 +1788,6 @@ export function injectDeleteV2Positions<TError = DefaultError, TOnMutateResult =
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1835,7 +1799,7 @@ export function injectDeleteV2Positions<TError = DefaultError, TOnMutateResult =
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2PositionsSymbolOrAssetIdQueryKey(
@@ -1910,7 +1874,6 @@ export function injectV2PositionsSymbolOrAssetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1918,7 +1881,7 @@ export function injectV2PositionsSymbolOrAssetId<
       ...getV2PositionsSymbolOrAssetIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2PositionsSymbolOrAssetIdMutationKey() {
@@ -1972,7 +1935,6 @@ export function injectDeleteV2PositionsSymbolOrAssetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1985,7 +1947,7 @@ export function injectDeleteV2PositionsSymbolOrAssetId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2PositionsSymbolOrContractIdDoNotExerciseMutationKey() {
@@ -2055,7 +2017,6 @@ export function injectPostV2PositionsSymbolOrContractIdDoNotExercise<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2068,7 +2029,7 @@ export function injectPostV2PositionsSymbolOrContractIdDoNotExercise<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2PositionsSymbolOrContractIdExerciseMutationKey() {
@@ -2134,7 +2095,6 @@ export function injectPostV2PositionsSymbolOrContractIdExercise<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2147,7 +2107,7 @@ export function injectPostV2PositionsSymbolOrContractIdExercise<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2TokenizationMintMutationKey() {
@@ -2192,7 +2152,6 @@ export function injectPostV2TokenizationMint<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2204,7 +2163,7 @@ export function injectPostV2TokenizationMint<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2TokenizationRequestsQueryKey(
@@ -2271,7 +2230,6 @@ export function injectV2TokenizationRequests<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2279,7 +2237,7 @@ export function injectV2TokenizationRequests<
       ...getV2TokenizationRequestsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2TokenizationRequestsTokenizationRequestIdQueryKey(
@@ -2370,7 +2328,6 @@ export function injectV2TokenizationRequestsTokenizationRequestId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2381,7 +2338,7 @@ export function injectV2TokenizationRequestsTokenizationRequestId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2TokenizationRequestsByClientRequestIdQueryKey(
@@ -2466,7 +2423,6 @@ export function injectV2TokenizationRequestsByClientRequestId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2477,7 +2433,7 @@ export function injectV2TokenizationRequestsByClientRequestId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2WalletsQueryKey(args: InferRequestType<typeof client.v2.wallets.$get>) {
@@ -2526,12 +2482,11 @@ export function injectV2Wallets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2WalletsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2WalletsFeesEstimateQueryKey(
@@ -2598,7 +2553,6 @@ export function injectV2WalletsFeesEstimate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2606,7 +2560,7 @@ export function injectV2WalletsFeesEstimate<
       ...getV2WalletsFeesEstimateQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2WalletsTransfersQueryKey() {
@@ -2661,12 +2615,11 @@ export function injectV2WalletsTransfers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2WalletsTransfersQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2WalletsTransfersTransferIdQueryKey(
@@ -2741,7 +2694,6 @@ export function injectV2WalletsTransfersTransferId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2749,7 +2701,7 @@ export function injectV2WalletsTransfersTransferId<
       ...getV2WalletsTransfersTransferIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2WalletsTravelRuleVaspsQueryKey(
@@ -2824,7 +2776,6 @@ export function injectV2WalletsTravelRuleVasps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2832,7 +2783,7 @@ export function injectV2WalletsTravelRuleVasps<
       ...getV2WalletsTravelRuleVaspsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2WalletsWhitelistsQueryKey() {
@@ -2889,12 +2840,11 @@ export function injectV2WalletsWhitelists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2WalletsWhitelistsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2WalletsWhitelistsMutationKey() {
@@ -2939,7 +2889,6 @@ export function injectPostV2WalletsWhitelists<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2951,7 +2900,7 @@ export function injectPostV2WalletsWhitelists<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2WalletsWhitelistsWhitelistedAddressIdMutationKey() {
@@ -3017,7 +2966,6 @@ export function injectDeleteV2WalletsWhitelistsWhitelistedAddressId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3030,7 +2978,7 @@ export function injectDeleteV2WalletsWhitelistsWhitelistedAddressId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchV2WalletsWhitelistsWhitelistedAddressIdTravelRuleInfoMutationKey() {
@@ -3103,7 +3051,6 @@ export function injectPatchV2WalletsWhitelistsWhitelistedAddressIdTravelRuleInfo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3117,7 +3064,7 @@ export function injectPatchV2WalletsWhitelistsWhitelistedAddressIdTravelRuleInfo
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2WatchlistsQueryKey() {
@@ -3167,12 +3114,11 @@ export function injectV2Watchlists<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2WatchlistsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2WatchlistsMutationKey() {
@@ -3213,7 +3159,6 @@ export function injectPostV2Watchlists<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3225,7 +3170,7 @@ export function injectPostV2Watchlists<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2WatchlistsWatchlistIdQueryKey(
@@ -3300,7 +3245,6 @@ export function injectV2WatchlistsWatchlistId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3308,7 +3252,7 @@ export function injectV2WatchlistsWatchlistId<
       ...getV2WatchlistsWatchlistIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutV2WatchlistsWatchlistIdMutationKey() {
@@ -3359,7 +3303,6 @@ export function injectPutV2WatchlistsWatchlistId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3371,7 +3314,7 @@ export function injectPutV2WatchlistsWatchlistId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2WatchlistsWatchlistIdMutationKey() {
@@ -3422,7 +3365,6 @@ export function injectPostV2WatchlistsWatchlistId<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3434,7 +3376,7 @@ export function injectPostV2WatchlistsWatchlistId<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2WatchlistsWatchlistIdMutationKey() {
@@ -3490,7 +3432,6 @@ export function injectDeleteV2WatchlistsWatchlistId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3503,7 +3444,7 @@ export function injectDeleteV2WatchlistsWatchlistId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2WatchlistsWatchlistIdSymbolMutationKey() {
@@ -3559,7 +3500,6 @@ export function injectDeleteV2WatchlistsWatchlistIdSymbol<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3572,7 +3512,7 @@ export function injectDeleteV2WatchlistsWatchlistIdSymbol<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2WatchlistsByNameQueryKey(
@@ -3641,12 +3581,11 @@ export function injectV2WatchlistsByName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2WatchlistsByNameQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPutV2WatchlistsByNameMutationKey() {
@@ -3693,7 +3632,6 @@ export function injectPutV2WatchlistsByName<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3705,7 +3643,7 @@ export function injectPutV2WatchlistsByName<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2WatchlistsByNameMutationKey() {
@@ -3752,7 +3690,6 @@ export function injectPostV2WatchlistsByName<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3764,7 +3701,7 @@ export function injectPostV2WatchlistsByName<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2WatchlistsByNameMutationKey() {
@@ -3815,7 +3752,6 @@ export function injectDeleteV2WatchlistsByName<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3827,7 +3763,7 @@ export function injectDeleteV2WatchlistsByName<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV3CalendarMarketQueryKey(
@@ -3896,12 +3832,11 @@ export function injectV3CalendarMarket<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV3CalendarMarketQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV3ClockQueryKey(args: InferRequestType<typeof client.v3.clock.$get>) {
@@ -3948,10 +3883,9 @@ export function injectV3Clock<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV3ClockQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }

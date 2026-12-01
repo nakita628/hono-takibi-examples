@@ -148,7 +148,6 @@ The assets API serves as the master list of assets available for trade and data 
   {
     "borrow_status": "easy_to_borrow",
     "class": "us_equity",
-    "easy_to_borrow": true,
     "exchange": "NASDAQ",
     "fractionable": true,
     "id": "b0b6dd9d-8b9b-48a9-ba46-b9d54906e415",
@@ -216,7 +215,6 @@ Get the asset model for a given symbol or asset_id. The symbol or asset_id shoul
 {
   "borrow_status": "easy_to_borrow",
   "class": "us_equity",
-  "easy_to_borrow": true,
   "exchange": "NASDAQ",
   "fractionable": true,
   "id": "b0b6dd9d-8b9b-48a9-ba46-b9d54906e415",
@@ -2132,8 +2130,8 @@ Create a new watchlist with initial set of assets.
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2195,8 +2193,8 @@ Returns a watchlist identified by the ID.
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2282,8 +2280,8 @@ Update the name and/or content of watchlist
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2360,8 +2358,8 @@ Append an asset for the symbol to the end of watchlist asset list
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2460,8 +2458,8 @@ Delete one entry for an asset by symbol name
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2525,8 +2523,8 @@ Returns a watchlist by name
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2612,8 +2610,8 @@ Update the name and/or content of watchlist
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2690,8 +2688,8 @@ Append an asset for the symbol to the end of watchlist asset list
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",
@@ -2847,7 +2845,7 @@ Updates and returns the current account configuration values
 |body|body|[AccountConfigurations](#schemaaccountconfigurations)|false|none|
 |» disable_overnight_trading|body|boolean|false|If true, overnight trading is disabled.|
 |» fractional_trading|body|boolean|false|If true, account is able to participate in fractional trading|
-|» max_margin_multiplier|body|string|false|Can be "1", "2", or "4"|
+|» max_margin_multiplier|body|string|false|Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.|
 |» max_options_trading_level|body|integer|false|The desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.|
 |» no_shorting|body|boolean|false|If true, account becomes long-only mode.|
 |» ptp_no_exception_entry|body|boolean|false|If set to true then Alpaca will accept orders for PTP symbols with no exception. Default is false.|
@@ -2862,6 +2860,8 @@ Updates and returns the current account configuration values
 |» max_options_trading_level|1|
 |» max_options_trading_level|2|
 |» max_options_trading_level|3|
+|» trade_confirm_email|all|
+|» trade_confirm_email|none|
 
 > Example responses
 
@@ -4418,12 +4418,14 @@ An Authorized Participant can use this endpoint to list the tokenization request
 ```json
 [
   {
+    "account": "06b9d76e-1733-460c-844e-48d1ae0f10c3",
     "client_account_id": "06b9d76e-1733-460c-844e-48d1ae0f10c3",
     "client_external_account_id": "AP-EXT-001",
     "client_request_id": "ap-mint-2026-01-05-001",
     "created_at": "2026-01-02T15:04:05Z",
     "fees": null,
     "issuer": "xstocks",
+    "issuer_account": "AP-EXT-001",
     "issuer_request_id": null,
     "network": "solana",
     "qty": "10",
@@ -5327,7 +5329,7 @@ The account API serves important information related to an account, including ac
 |last_maintenance_margin|string|false|none|Your maintenance margin requirement on the previous trading day|
 |long_market_value|string|false|none|Real-time MtM value of all long positions held in the account<br>|
 |maintenance_margin|string|false|none|Maintenance margin requirement (continuously updated value)|
-|multiplier|string|false|none|Buying power multiplier that represents account margin classification; valid values 1 (standard limited margin account with 1x buying power), 2 (reg T margin account with 2x intraday and overnight buying power; this is the default for all non-PDT accounts with $2,000 or more equity), 4 (PDT account with 4x intraday buying power and 2x reg T overnight buying power)|
+|multiplier|string|false|none|Buying power multiplier that represents account margin classification; valid values 1 (standard limited margin account with 1x buying power), 2 (reg T margin account with 2x intraday and overnight buying power; this is the default for all non-PDT accounts with $2,000 or more equity), 4 (PDT account with 4x intraday buying power and 2x reg T overnight buying power). Returned as a decimal string; other decimal values set by Alpaca may also be returned.|
 |non_marginable_buying_power|string|false|none|Current available non-margin dollar buying power|
 |options_approved_level|integer|false|none|The options trading level that was approved for this account.<br>0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.<br>|
 |options_buying_power|string|false|none|Your buying power for options trading<br>|
@@ -5412,7 +5414,7 @@ The account configuration API provides custom configurations about your trading 
 |---|---|---|---|---|
 |disable_overnight_trading|boolean|false|none|If true, overnight trading is disabled.|
 |fractional_trading|boolean|false|none|If true, account is able to participate in fractional trading|
-|max_margin_multiplier|string|false|none|Can be "1", "2", or "4"|
+|max_margin_multiplier|string|false|none|Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.|
 |max_options_trading_level|integer|false|none|The desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.|
 |no_shorting|boolean|false|none|If true, account becomes long-only mode.|
 |ptp_no_exception_entry|boolean|false|none|If set to true then Alpaca will accept orders for PTP symbols with no exception. Default is false.|
@@ -5427,6 +5429,8 @@ The account configuration API provides custom configurations about your trading 
 |max_options_trading_level|1|
 |max_options_trading_level|2|
 |max_options_trading_level|3|
+|trade_confirm_email|all|
+|trade_confirm_email|none|
 
 <h2 id="tocS_AccountStatus">AccountStatus</h2>
 <!-- backwards compatibility -->
@@ -6174,7 +6178,6 @@ This represents the category to which the asset belongs to. It serves to identif
 {
   "borrow_status": "easy_to_borrow",
   "class": "us_equity",
-  "easy_to_borrow": true,
   "exchange": "NASDAQ",
   "fractionable": true,
   "id": "b0b6dd9d-8b9b-48a9-ba46-b9d54906e415",
@@ -9467,7 +9470,7 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 |limit_price|string \| null|false|none|Limit price|
 |notional|string \| null|true|none|Ordered notional amount. If entered, qty will be null. Can take up to 9 decimal points.|
 |order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").|
-|order_type|string|false|none|**Deprecated.** Deprecated in favour of the field "type" |
+|order_type|string|false|none|**Deprecated.** Deprecated in favour of the field "type".|
 |position_intent|[PositionIntent](#schemapositionintent)|false|none|Represents the desired position strategy.|
 |qty|string \| null|false|none|Ordered quantity. If entered, notional will be null. Can take up to 9 decimal points. Required if order class is `mleg`.|
 |ratio_qty|string \| null(decimal)|false|none|The proportional quantity of this leg in relation to the overall multi-leg order quantity.|
@@ -9475,7 +9478,7 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 |replaced_by|string \| null(uuid)|false|none|The order ID that this order was replaced by|
 |replaces|string \| null(uuid)|false|none|The order ID that this order replaces|
 |side|[OrderSide](#schemaorderside)|false|none|Represents which side this order was on:<br>- buy<br>- sell<br>Required for all order classes except for mleg.|
-|status|[OrderStatus](#schemaorderstatus)|false|none|An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:<br><br>- new<br>  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.<br><br>- partially_filled<br>  The order has been partially filled.<br><br>- filled<br>  The order has been filled, and no further updates will occur for the order.<br><br>- done_for_day<br>  The order is done executing for the day, and will not receive further updates until the next trading day.<br><br>- canceled<br>  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.<br><br>- expired<br>  The order has expired, and no further updates will occur for the order.<br><br>- replaced<br>  The order was replaced by another order, or was updated due to a market event such as corporate action.<br><br>- pending_cancel<br>  The order is waiting to be canceled.<br><br>- pending_replace<br>  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.<br><br>Less common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:<br><br>- accepted<br>  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.<br><br>- pending_new<br>  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.<br><br>- accepted_for_bidding<br>  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.<br><br>- stopped<br>  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.<br><br>- rejected<br>  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.<br><br>- suspended<br>  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.<br><br>- calculated<br>  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.<br><br><br>An order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.|
+|status|[OrderStatus](#schemaorderstatus)|false|none|An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:<br><br>- new<br>  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.<br><br>- partially_filled<br>  The order has been partially filled.<br><br>- filled<br>  The order has been filled, and no further updates will occur for the order.<br><br>- done_for_day<br>  The order is done executing for the day, and will not receive further updates until the next trading day.<br><br>- canceled<br>  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.<br><br>- expired<br>  The order has expired, and no further updates will occur for the order.<br><br>- replaced<br>  The order was replaced by another order, or was updated due to a market event such as corporate action.<br><br>- pending_cancel<br>  The order is waiting to be canceled.<br><br>- pending_replace<br>  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.<br><br>Less common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:<br><br>- accepted<br>  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.<br><br>- pending_new<br>  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.<br><br>- accepted_for_bidding<br>  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.<br><br>- pending_review<br>  The order is waiting for review. Once approved, it can move to accepted, new, or a fill state. This state only occurs on rare occasions.<br><br>- stopped<br>  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.<br><br>- rejected<br>  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.<br><br>- suspended<br>  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.<br><br>- calculated<br>  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.<br><br><br>An order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.|
 |stop_price|string \| null|false|none|Stop price|
 |submitted_at|string(date-time)|false|none|none|
 |symbol|string|false|none|Asset symbol, required for all order classes except for `mleg`|
@@ -9526,6 +9529,7 @@ Updates on open orders at Alpaca will also be sent over the streaming interface,
 |status|accepted|
 |status|pending_new|
 |status|accepted_for_bidding|
+|status|pending_review|
 |status|stopped|
 |status|rejected|
 |status|suspended|
@@ -9651,14 +9655,14 @@ This is copy of Order response schemas as a workaround of displaying issue of ne
 |limit_price|string \| null|false|none|Limit price|
 |notional|string \| null|true|none|Ordered notional amount. If entered, qty will be null. Can take up to 9 decimal points.|
 |order_class|[OrderClass](#schemaorderclass)|false|none|The order classes supported by Alpaca vary based on the order's security type. The following provides a comprehensive breakdown of the supported order classes for each category:<br>  - Equity trading: simple (or ""), oco, oto, bracket.<br>  - Options trading:<br>    - simple (or "")<br>    - mleg (required for multi-leg complex option strategies)<br>  - Crypto trading: simple (or "").|
-|order_type|string|false|none|**Deprecated.** Deprecated in favour of the field "type" |
+|order_type|string|false|none|**Deprecated.** Deprecated in favour of the field "type".|
 |position_intent|[PositionIntent](#schemapositionintent)|false|none|Represents the desired position strategy.|
 |qty|string \| null|true|none|Ordered quantity. If entered, notional will be null. Can take up to 9 decimal points.|
 |replaced_at|string \| null(date-time)|false|none|none|
 |replaced_by|string \| null(uuid)|false|none|The order ID that this order was replaced by|
 |replaces|string \| null(uuid)|false|none|The order ID that this order replaces|
 |side|[OrderSide](#schemaorderside)|true|none|Represents which side this order was on:<br>- buy<br>- sell<br>Required for all order classes except for mleg.|
-|status|[OrderStatus](#schemaorderstatus)|false|none|An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:<br><br>- new<br>  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.<br><br>- partially_filled<br>  The order has been partially filled.<br><br>- filled<br>  The order has been filled, and no further updates will occur for the order.<br><br>- done_for_day<br>  The order is done executing for the day, and will not receive further updates until the next trading day.<br><br>- canceled<br>  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.<br><br>- expired<br>  The order has expired, and no further updates will occur for the order.<br><br>- replaced<br>  The order was replaced by another order, or was updated due to a market event such as corporate action.<br><br>- pending_cancel<br>  The order is waiting to be canceled.<br><br>- pending_replace<br>  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.<br><br>Less common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:<br><br>- accepted<br>  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.<br><br>- pending_new<br>  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.<br><br>- accepted_for_bidding<br>  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.<br><br>- stopped<br>  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.<br><br>- rejected<br>  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.<br><br>- suspended<br>  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.<br><br>- calculated<br>  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.<br><br><br>An order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.|
+|status|[OrderStatus](#schemaorderstatus)|false|none|An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:<br><br>- new<br>  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.<br><br>- partially_filled<br>  The order has been partially filled.<br><br>- filled<br>  The order has been filled, and no further updates will occur for the order.<br><br>- done_for_day<br>  The order is done executing for the day, and will not receive further updates until the next trading day.<br><br>- canceled<br>  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.<br><br>- expired<br>  The order has expired, and no further updates will occur for the order.<br><br>- replaced<br>  The order was replaced by another order, or was updated due to a market event such as corporate action.<br><br>- pending_cancel<br>  The order is waiting to be canceled.<br><br>- pending_replace<br>  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.<br><br>Less common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:<br><br>- accepted<br>  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.<br><br>- pending_new<br>  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.<br><br>- accepted_for_bidding<br>  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.<br><br>- pending_review<br>  The order is waiting for review. Once approved, it can move to accepted, new, or a fill state. This state only occurs on rare occasions.<br><br>- stopped<br>  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.<br><br>- rejected<br>  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.<br><br>- suspended<br>  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.<br><br>- calculated<br>  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.<br><br><br>An order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.|
 |stop_price|string \| null|false|none|Stop price|
 |submitted_at|string(date-time)|false|none|none|
 |symbol|string|true|none|Asset symbol|
@@ -9709,6 +9713,7 @@ This is copy of Order response schemas as a workaround of displaying issue of ne
 |status|accepted|
 |status|pending_new|
 |status|accepted_for_bidding|
+|status|pending_review|
 |status|stopped|
 |status|rejected|
 |status|suspended|
@@ -9792,6 +9797,9 @@ Less common states are described below. Note that these states only occur on ver
 
 - accepted_for_bidding
   The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.
+
+- pending_review
+  The order is waiting for review. Once approved, it can move to accepted, new, or a fill state. This state only occurs on rare occasions.
 
 - stopped
   The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.
@@ -10686,12 +10694,14 @@ The token's blockchain network
 
 ```json
 {
+  "account": "06b9d76e-1733-460c-844e-48d1ae0f10c3",
   "client_account_id": "06b9d76e-1733-460c-844e-48d1ae0f10c3",
   "client_external_account_id": "AP-EXT-001",
   "client_request_id": "ap-mint-2026-01-05-001",
   "created_at": "2026-01-02T15:04:05Z",
   "fees": null,
   "issuer": "xstocks",
+  "issuer_account": "AP-EXT-001",
   "issuer_request_id": null,
   "network": "solana",
   "qty": "10",
@@ -10711,12 +10721,14 @@ The token's blockchain network
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|account|string|false|none|**Deprecated.** **Deprecation notice:**<br>Use `client_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Alpaca account ID associated with this tokenization request.|
 |client_account_id|string(uuid)|false|none|Alpaca account UUID of the Authorized Participant associated with this tokenization request|
 |client_external_account_id|string|false|none|Issuer-side account identifier of the Authorized Participant associated with this tokenization request|
 |client_request_id|string|false|none|Authorized Participant-supplied label associated with this tokenization request|
 |created_at|string(date-time)|true|none|none|
 |fees|string \| null|false|none|Fees charged for this tokenization request|
 |issuer|[TokenizationIssuer](#schematokenizationissuer)|true|none|The tokenized asset's issuer|
+|issuer_account|string|false|none|**Deprecated.** **Deprecation notice:**<br>Use `client_external_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Issuer's account ID associated with this tokenization request.|
 |issuer_request_id|string \| null|false|none|Unique identifier of the tokenization request set by the issuer|
 |network|[TokenizationNetwork](#schematokenizationnetwork)|true|none|The token's blockchain network|
 |qty|string|true|none|The quantity to convert for this tokenization request. It can be fractional.|
@@ -10840,10 +10852,10 @@ Returned by the list and get tokenization request endpoints. Omitted when Alpaca
 |id|string|false|none|An id for the activity. Always in "::" format. Can be sent as page_token in requests to facilitate the paging of results.|
 |leaves_qty|string|false|none|For partially_filled orders, the quantity of shares that are left to be filled.<br>|
 |order_id|string(uuid)|false|none|The id for the order that filled.|
-|order_status|[OrderStatus](#schemaorderstatus)|false|none|An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:<br><br>- new<br>  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.<br><br>- partially_filled<br>  The order has been partially filled.<br><br>- filled<br>  The order has been filled, and no further updates will occur for the order.<br><br>- done_for_day<br>  The order is done executing for the day, and will not receive further updates until the next trading day.<br><br>- canceled<br>  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.<br><br>- expired<br>  The order has expired, and no further updates will occur for the order.<br><br>- replaced<br>  The order was replaced by another order, or was updated due to a market event such as corporate action.<br><br>- pending_cancel<br>  The order is waiting to be canceled.<br><br>- pending_replace<br>  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.<br><br>Less common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:<br><br>- accepted<br>  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.<br><br>- pending_new<br>  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.<br><br>- accepted_for_bidding<br>  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.<br><br>- stopped<br>  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.<br><br>- rejected<br>  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.<br><br>- suspended<br>  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.<br><br>- calculated<br>  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.<br><br><br>An order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.|
+|order_status|[OrderStatus](#schemaorderstatus)|false|none|An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:<br><br>- new<br>  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.<br><br>- partially_filled<br>  The order has been partially filled.<br><br>- filled<br>  The order has been filled, and no further updates will occur for the order.<br><br>- done_for_day<br>  The order is done executing for the day, and will not receive further updates until the next trading day.<br><br>- canceled<br>  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.<br><br>- expired<br>  The order has expired, and no further updates will occur for the order.<br><br>- replaced<br>  The order was replaced by another order, or was updated due to a market event such as corporate action.<br><br>- pending_cancel<br>  The order is waiting to be canceled.<br><br>- pending_replace<br>  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.<br><br>Less common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:<br><br>- accepted<br>  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.<br><br>- pending_new<br>  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.<br><br>- accepted_for_bidding<br>  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.<br><br>- pending_review<br>  The order is waiting for review. Once approved, it can move to accepted, new, or a fill state. This state only occurs on rare occasions.<br><br>- stopped<br>  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.<br><br>- rejected<br>  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.<br><br>- suspended<br>  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.<br><br>- calculated<br>  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.<br><br><br>An order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.|
 |price|string|false|none|The per-share price that the trade was executed at.|
 |qty|string|false|none|The number of shares involved in the trade execution.|
-|side|string|false|none|buy or sell|
+|side|string|false|none|Side of the fill. Includes `sell_short` when the fill short-sells.|
 |symbol|string|false|none|The symbol of the security being traded.|
 |transaction_time|string(date-time)|false|none|The time at which the execution occurred.|
 |type|string|false|none|fill or partial_fill|
@@ -10924,11 +10936,15 @@ Returned by the list and get tokenization request endpoints. Omitted when Alpaca
 |order_status|accepted|
 |order_status|pending_new|
 |order_status|accepted_for_bidding|
+|order_status|pending_review|
 |order_status|stopped|
 |order_status|rejected|
 |order_status|suspended|
 |order_status|calculated|
 |order_status|held|
+|side|buy|
+|side|sell|
+|side|sell_short|
 |type|fill|
 |type|partial_fill|
 
@@ -11579,8 +11595,8 @@ Estimated on-chain fee breakdown for a proposed crypto withdrawal, including the
   "account_id": "abe25343-a7ba-4255-bdeb-f7e013e9ee5d",
   "assets": [
     {
+      "borrow_status": "easy_to_borrow",
       "class": "us_equity",
-      "easy_to_borrow": true,
       "exchange": "NASDAQ",
       "fractionable": true,
       "id": "8ccae427-5dd0-45b3-b5fe-7ba5e422c766",

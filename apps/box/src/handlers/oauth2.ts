@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  postOauth2RevokeRoute,
-  postOauth2TokenRefreshRoute,
   postOauth2TokenRoute,
+  postOauth2TokenRefreshRoute,
+  postOauth2RevokeRoute,
 } from '../routes'
 
 export const postOauth2TokenRouteHandler: RouteHandler<typeof postOauth2TokenRoute> = async (c) => {

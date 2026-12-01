@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteArchivesArchiveIdRoute,
   getArchivesRoute,
   postArchivesRoute,
+  deleteArchivesArchiveIdRoute,
   putArchivesArchiveIdRoute,
 } from '../routes'
 

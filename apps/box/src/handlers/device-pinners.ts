@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteDevicePinnersDevicePinnerIdRoute,
   getDevicePinnersDevicePinnerIdRoute,
+  deleteDevicePinnersDevicePinnerIdRoute,
 } from '../routes'
 
 export const getDevicePinnersDevicePinnerIdRouteHandler: RouteHandler<

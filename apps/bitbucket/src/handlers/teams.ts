@@ -1,11 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTeamsUsernamePipelinesConfigVariablesVariableUuidRoute,
   getTeamsUsernamePipelinesConfigVariablesRoute,
-  getTeamsUsernamePipelinesConfigVariablesVariableUuidRoute,
-  getTeamsUsernameSearchCodeRoute,
   postTeamsUsernamePipelinesConfigVariablesRoute,
+  getTeamsUsernamePipelinesConfigVariablesVariableUuidRoute,
   putTeamsUsernamePipelinesConfigVariablesVariableUuidRoute,
+  deleteTeamsUsernamePipelinesConfigVariablesVariableUuidRoute,
 } from '../routes'
 
 export const getTeamsUsernamePipelinesConfigVariablesRouteHandler: RouteHandler<
@@ -34,12 +33,6 @@ export const putTeamsUsernamePipelinesConfigVariablesVariableUuidRouteHandler: R
 
 export const deleteTeamsUsernamePipelinesConfigVariablesVariableUuidRouteHandler: RouteHandler<
   typeof deleteTeamsUsernamePipelinesConfigVariablesVariableUuidRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const getTeamsUsernameSearchCodeRouteHandler: RouteHandler<
-  typeof getTeamsUsernameSearchCodeRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

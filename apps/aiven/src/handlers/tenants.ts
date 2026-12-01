@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getTenantsTenantOsAvailablePluginsRoute,
-  getTenantsTenantPgAvailableExtensionsRoute,
   getTenantsTenantPrivatelinkAvailabilityRoute,
   getTenantsTenantStaticIpAvailabilityRoute,
+  getTenantsTenantOsAvailablePluginsRoute,
+  getTenantsTenantPgAvailableExtensionsRoute,
 } from '../routes'
 
 export const getTenantsTenantPrivatelinkAvailabilityRouteHandler: RouteHandler<

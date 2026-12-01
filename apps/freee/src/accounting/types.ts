@@ -6,151 +6,123 @@ type PartnersResponse = {
     name: string
     update_date: string
     available: boolean
-    shortcut1?: (string | null) | undefined
-    shortcut2?: (string | null) | undefined
-    org_code?: (bigint | null) | undefined
-    country_code?: string | undefined
-    long_name?: (string | null) | undefined
-    name_kana?: (string | null) | undefined
-    default_title?: (string | null) | undefined
-    phone?: (string | null) | undefined
-    contact_name?: (string | null) | undefined
-    email?: (string | null) | undefined
-    payer_walletable_id?: (bigint | null) | undefined
-    transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-    qualified_invoice_issuer?: boolean | undefined
-    invoice_registration_number?: (string | null) | undefined
-    address_attributes?:
-      | {
-          zipcode?: (string | null) | undefined
-          prefecture_code?: (bigint | null) | undefined
-          street_name1?: (string | null) | undefined
-          street_name2?: (string | null) | undefined
-        }
-      | undefined
-    partner_doc_setting_attributes?:
-      | {
-          sending_method?:
-            | 'email'
-            | 'posting'
-            | 'email_and_posting'
-            | 'pdf_delivery'
-            | 'pdf_delivery_and_posting'
-            | undefined
-        }
-      | undefined
-    partner_bank_account_attributes?:
-      | {
-          bank_name?: (string | null) | undefined
-          bank_name_kana?: (string | null) | undefined
-          bank_code?: (string | null) | undefined
-          branch_name?: (string | null) | undefined
-          branch_kana?: (string | null) | undefined
-          branch_code?: (string | null) | undefined
-          account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other' | undefined
-          account_number?: (string | null) | undefined
-          account_name?: (string | null) | undefined
-          long_account_name?: (string | null) | undefined
-        }
-      | undefined
+    shortcut1?: string | null
+    shortcut2?: string | null
+    org_code?: bigint | null
+    country_code?: string
+    long_name?: string | null
+    name_kana?: string | null
+    default_title?: string | null
+    phone?: string | null
+    contact_name?: string | null
+    email?: string | null
+    payer_walletable_id?: bigint | null
+    transfer_fee_handling_side?: 'payer' | 'payee'
+    qualified_invoice_issuer?: boolean
+    invoice_registration_number?: string | null
+    address_attributes?: {
+      zipcode?: string | null
+      prefecture_code?: bigint | null
+      street_name1?: string | null
+      street_name2?: string | null
+    }
+    partner_doc_setting_attributes?: {
+      sending_method?:
+        | 'email'
+        | 'posting'
+        | 'email_and_posting'
+        | 'pdf_delivery'
+        | 'pdf_delivery_and_posting'
+        | null
+    }
+    partner_bank_account_attributes?: {
+      bank_name?: string | null
+      bank_name_kana?: string | null
+      bank_code?: string | null
+      branch_name?: string | null
+      branch_kana?: string | null
+      branch_code?: string | null
+      account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other' | null
+      account_number?: string | null
+      account_name?: string | null
+      long_account_name?: string | null
+    }
   }[]
 }
 type BadRequestError = {
-  status_code?: number | undefined
-  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[] | undefined
+  status_code?: number
+  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[]
 }
 type UnauthorizedError =
-  | { message?: string | undefined; messages?: string | undefined; code?: string | undefined }
+  | { message?: string; messages?: string; code?: string }
   | {
       status_code: number
-      errors: {
-        messages: string[]
-        type: 'status' | 'validation' | 'error'
-        codes?: string[] | undefined
-      }[]
+      errors: { messages: string[]; type: 'status' | 'validation' | 'error'; codes?: string[] }[]
     }
 type ForbiddenError =
-  | { message?: string | undefined; messages?: string | undefined }
+  | { message?: string; messages?: string }
   | {
       status_code: number
-      errors: {
-        messages: string[]
-        type: 'status' | 'validation' | 'error'
-        codes?: string[] | undefined
-      }[]
+      errors: { messages: string[]; type: 'status' | 'validation' | 'error'; codes?: string[] }[]
     }
   | { error: string; message: string }
   | { message: string; error_code: string }
   | { result: string; message: string; info: { result: string; message: string } }
 type InternalServerError = {
-  status_code?: number | undefined
-  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[] | undefined
+  status_code?: number
+  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[]
 }
 type PartnerCreateParams = {
   company_id: bigint
   name: string
-  code?: string | undefined
-  shortcut1?: string | undefined
-  shortcut2?: string | undefined
-  org_code?: 1n | 2n | undefined
-  country_code?: 'JP' | 'ZZ' | undefined
-  long_name?: string | undefined
-  name_kana?: string | undefined
-  default_title?: string | undefined
-  phone?: string | undefined
-  contact_name?: string | undefined
-  email?: string | undefined
-  payer_walletable_id?: (bigint | null) | undefined
-  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-  qualified_invoice_issuer?: boolean | undefined
-  invoice_registration_number?: (string | null) | undefined
-  address_attributes?:
-    | {
-        zipcode?: string | undefined
-        prefecture_code?: bigint | undefined
-        street_name1?: string | undefined
-        street_name2?: string | undefined
-      }
-    | undefined
-  partner_doc_setting_attributes?:
-    | {
-        sending_method?:
-          | 'email'
-          | 'posting'
-          | 'email_and_posting'
-          | 'pdf_delivery'
-          | 'pdf_delivery_and_posting'
-          | undefined
-      }
-    | undefined
-  partner_bank_account_attributes?:
-    | {
-        bank_name?: string | undefined
-        bank_name_kana?: string | undefined
-        bank_code?: string | undefined
-        branch_name?: string | undefined
-        branch_kana?: string | undefined
-        branch_code?: string | undefined
-        account_type?: string | undefined
-        account_number?: string | undefined
-        long_account_name?: string | undefined
-        account_name?: string | undefined
-      }
-    | undefined
-  payment_term_attributes?:
-    | {
-        cutoff_day?: bigint | undefined
-        additional_months?: bigint | undefined
-        fixed_day?: bigint | undefined
-      }
-    | undefined
-  invoice_payment_term_attributes?:
-    | {
-        cutoff_day?: bigint | undefined
-        additional_months?: number | undefined
-        fixed_day?: bigint | undefined
-      }
-    | undefined
+  code?: string
+  shortcut1?: string
+  shortcut2?: string
+  org_code?: 1n | 2n | null
+  country_code?: 'JP' | 'ZZ'
+  long_name?: string
+  name_kana?: string
+  default_title?: string
+  phone?: string
+  contact_name?: string
+  email?: string
+  payer_walletable_id?: bigint | null
+  transfer_fee_handling_side?: 'payer' | 'payee'
+  qualified_invoice_issuer?: boolean
+  invoice_registration_number?: string | null
+  address_attributes?: {
+    zipcode?: string
+    prefecture_code?: bigint
+    street_name1?: string
+    street_name2?: string
+  }
+  partner_doc_setting_attributes?: {
+    sending_method?:
+      | 'email'
+      | 'posting'
+      | 'email_and_posting'
+      | 'pdf_delivery'
+      | 'pdf_delivery_and_posting'
+      | null
+  }
+  partner_bank_account_attributes?: {
+    bank_name?: string
+    bank_name_kana?: string
+    bank_code?: string
+    branch_name?: string
+    branch_kana?: string
+    branch_code?: string
+    account_type?: string
+    account_number?: string
+    long_account_name?: string
+    account_name?: string
+  }
+  payment_term_attributes?: { cutoff_day?: bigint; additional_months?: bigint; fixed_day?: bigint }
+  invoice_payment_term_attributes?: {
+    cutoff_day?: bigint
+    additional_months?: number
+    fixed_day?: bigint
+  }
 }
 type PartnerResponse = {
   partner: {
@@ -160,228 +132,202 @@ type PartnerResponse = {
     name: string
     update_date: string
     available: boolean
-    shortcut1?: (string | null) | undefined
-    shortcut2?: (string | null) | undefined
-    org_code?: (bigint | null) | undefined
-    country_code?: string | undefined
-    long_name?: (string | null) | undefined
-    name_kana?: (string | null) | undefined
-    default_title?: (string | null) | undefined
-    phone?: (string | null) | undefined
-    contact_name?: (string | null) | undefined
-    email?: (string | null) | undefined
-    payer_walletable_id?: (bigint | null) | undefined
-    transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-    qualified_invoice_issuer?: boolean | undefined
-    invoice_registration_number?: (string | null) | undefined
-    address_attributes?:
-      | {
-          zipcode?: (string | null) | undefined
-          prefecture_code?: (bigint | null) | undefined
-          street_name1?: (string | null) | undefined
-          street_name2?: (string | null) | undefined
-        }
-      | undefined
-    partner_doc_setting_attributes?:
-      | {
-          sending_method?:
-            | 'email'
-            | 'posting'
-            | 'email_and_posting'
-            | 'pdf_delivery'
-            | 'pdf_delivery_and_posting'
-            | undefined
-        }
-      | undefined
-    partner_bank_account_attributes?:
-      | {
-          bank_name?: (string | null) | undefined
-          bank_name_kana?: (string | null) | undefined
-          bank_code?: (string | null) | undefined
-          branch_name?: (string | null) | undefined
-          branch_kana?: (string | null) | undefined
-          branch_code?: (string | null) | undefined
-          account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other' | undefined
-          account_number?: (string | null) | undefined
-          account_name?: (string | null) | undefined
-          long_account_name?: (string | null) | undefined
-        }
-      | undefined
-    payment_term_attributes?:
-      | {
-          cutoff_day?: (bigint | null) | undefined
-          additional_months?: (bigint | null) | undefined
-          fixed_day?: (bigint | null) | undefined
-        }
-      | undefined
-    invoice_payment_term_attributes?:
-      | {
-          cutoff_day?: (bigint | null) | undefined
-          additional_months?: (bigint | null) | undefined
-          fixed_day?: (bigint | null) | undefined
-        }
-      | undefined
+    shortcut1?: string | null
+    shortcut2?: string | null
+    org_code?: bigint | null
+    country_code?: string
+    long_name?: string | null
+    name_kana?: string | null
+    default_title?: string | null
+    phone?: string | null
+    contact_name?: string | null
+    email?: string | null
+    payer_walletable_id?: bigint | null
+    transfer_fee_handling_side?: 'payer' | 'payee'
+    qualified_invoice_issuer?: boolean
+    invoice_registration_number?: string | null
+    address_attributes?: {
+      zipcode?: string | null
+      prefecture_code?: bigint | null
+      street_name1?: string | null
+      street_name2?: string | null
+    }
+    partner_doc_setting_attributes?: {
+      sending_method?:
+        | 'email'
+        | 'posting'
+        | 'email_and_posting'
+        | 'pdf_delivery'
+        | 'pdf_delivery_and_posting'
+        | null
+    }
+    partner_bank_account_attributes?: {
+      bank_name?: string | null
+      bank_name_kana?: string | null
+      bank_code?: string | null
+      branch_name?: string | null
+      branch_kana?: string | null
+      branch_code?: string | null
+      account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other' | null
+      account_number?: string | null
+      account_name?: string | null
+      long_account_name?: string | null
+    }
+    payment_term_attributes?: {
+      cutoff_day?: bigint | null
+      additional_months?: bigint | null
+      fixed_day?: bigint | null
+    }
+    invoice_payment_term_attributes?: {
+      cutoff_day?: bigint | null
+      additional_months?: bigint | null
+      fixed_day?: bigint | null
+    }
   }
 }
 type BadRequestNotFoundError = {
-  status_code?: number | undefined
-  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[] | undefined
+  status_code?: number
+  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[]
 }
 type PartnerUpdateParams = {
   company_id: bigint
   name: string
-  available?: boolean | undefined
-  shortcut1?: string | undefined
-  shortcut2?: string | undefined
-  org_code?: 1n | 2n | undefined
-  country_code?: 'JP' | 'ZZ' | undefined
-  long_name?: string | undefined
-  name_kana?: string | undefined
-  default_title?: string | undefined
-  phone?: string | undefined
-  contact_name?: string | undefined
-  email?: string | undefined
-  payer_walletable_id?: (bigint | null) | undefined
-  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-  qualified_invoice_issuer?: boolean | undefined
-  invoice_registration_number?: (string | null) | undefined
-  address_attributes?:
-    | {
-        zipcode?: string | undefined
-        prefecture_code?: bigint | undefined
-        street_name1?: string | undefined
-        street_name2?: string | undefined
-      }
-    | undefined
-  partner_doc_setting_attributes?:
-    | {
-        sending_method?:
-          | 'email'
-          | 'posting'
-          | 'email_and_posting'
-          | 'pdf_delivery'
-          | 'pdf_delivery_and_posting'
-          | undefined
-      }
-    | undefined
-  partner_bank_account_attributes?:
-    | {
-        bank_name?: string | undefined
-        bank_name_kana?: string | undefined
-        bank_code?: string | undefined
-        branch_name?: string | undefined
-        branch_kana?: string | undefined
-        branch_code?: string | undefined
-        account_type?: string | undefined
-        account_number?: string | undefined
-        long_account_name?: string | undefined
-        account_name?: string | undefined
-      }
-    | undefined
-  payment_term_attributes?:
-    | ({
-        cutoff_day?: bigint | undefined
-        additional_months?: bigint | undefined
-        fixed_day?: bigint | undefined
-      } | null)
-    | undefined
-  invoice_payment_term_attributes?:
-    | ({
-        cutoff_day?: bigint | undefined
-        additional_months?: bigint | undefined
-        fixed_day?: bigint | undefined
-      } | null)
-    | undefined
+  available?: boolean
+  shortcut1?: string
+  shortcut2?: string
+  org_code?: 1n | 2n | null
+  country_code?: 'JP' | 'ZZ'
+  long_name?: string
+  name_kana?: string
+  default_title?: string
+  phone?: string
+  contact_name?: string
+  email?: string
+  payer_walletable_id?: bigint | null
+  transfer_fee_handling_side?: 'payer' | 'payee'
+  qualified_invoice_issuer?: boolean
+  invoice_registration_number?: string | null
+  address_attributes?: {
+    zipcode?: string
+    prefecture_code?: bigint
+    street_name1?: string
+    street_name2?: string
+  }
+  partner_doc_setting_attributes?: {
+    sending_method?:
+      | 'email'
+      | 'posting'
+      | 'email_and_posting'
+      | 'pdf_delivery'
+      | 'pdf_delivery_and_posting'
+      | null
+  }
+  partner_bank_account_attributes?: {
+    bank_name?: string
+    bank_name_kana?: string
+    bank_code?: string
+    branch_name?: string
+    branch_kana?: string
+    branch_code?: string
+    account_type?: string
+    account_number?: string
+    long_account_name?: string
+    account_name?: string
+  }
+  payment_term_attributes?: {
+    cutoff_day?: bigint
+    additional_months?: bigint
+    fixed_day?: bigint
+  } | null
+  invoice_payment_term_attributes?: {
+    cutoff_day?: bigint
+    additional_months?: bigint
+    fixed_day?: bigint
+  } | null
 }
 type SelectablesIndexResponse = {
-  account_categories?:
-    | {
-        balance: 'expense' | 'income'
-        org_code: 'personal' | 'corporate'
-        role: string
-        title: string
-        desc: string
-        account_items: {
-          id: bigint
-          name: string
-          desc: string
-          help: string
-          shortcut: string | null
-          default_tax: {
-            tax_rate_5?: { code: bigint | null; name: string | null } | undefined
-            tax_rate_8?: { code: bigint | null; name: string | null } | undefined
-            tax_rate_10?: { code: bigint | null; name: string | null } | undefined
-            tax_rate_r8?: { code: bigint | null; name: string | null } | undefined
-            tax_rate_5_exempt_80?: { code: bigint; name: string } | undefined
-            tax_rate_5_exempt_50?: { code: bigint; name: string } | undefined
-            tax_rate_8_exempt_80?: { code: bigint; name: string } | undefined
-            tax_rate_8_exempt_50?: { code: bigint; name: string } | undefined
-            tax_rate_10_exempt_80?: { code: bigint; name: string } | undefined
-            tax_rate_10_exempt_50?: { code: bigint; name: string } | undefined
-            tax_rate_r8_exempt_80?: { code: bigint; name: string } | undefined
-            tax_rate_r8_exempt_50?: { code: bigint; name: string } | undefined
-            tax_rate_5_exempt_70?: { code: bigint; name: string } | undefined
-            tax_rate_5_exempt_30?: { code: bigint; name: string } | undefined
-            tax_rate_8_exempt_70?: { code: bigint; name: string } | undefined
-            tax_rate_8_exempt_30?: { code: bigint; name: string } | undefined
-            tax_rate_10_exempt_70?: { code: bigint; name: string } | undefined
-            tax_rate_10_exempt_30?: { code: bigint; name: string } | undefined
-            tax_rate_r8_exempt_70?: { code: bigint; name: string } | undefined
-            tax_rate_r8_exempt_30?: { code: bigint; name: string } | undefined
-          }
-          account_item?:
-            | {
-                a_chart_template_id: bigint | null
-                cf_category_id: bigint | null
-                company_id: bigint
-                corresponding_type_expense: bigint | null
-                corresponding_type_income: bigint | null
-                created_at: string
-                entry_side: bigint | null
-                id: bigint
-                master_code: string | null
-                name: string
-                origin_code: bigint
-                report_order: bigint | null
-                searchable: bigint
-                shortcut: string | null
-                shortcut_num: string | null
-                status: bigint | null
-                sys_locked: boolean
-                tax_business_code: bigint | null
-                tax_calc_type_code: bigint | null
-                tax_code: bigint | null
-                tax_truncate_code: bigint | null
-                template_code: bigint | null
-                updated_at: string
-                walletable_id: bigint | null
-                walletable_type: string | null
-                group_id: bigint
-                group_name: string
-                group_index: bigint
-                account_category_id: bigint
-                account_item_index: bigint
-                a_report_code: bigint | null
-                a_order: bigint | null
-                category_entry_side: bigint | null
-              }
-            | undefined
-        }[]
-      }[]
-    | undefined
-  account_groups?:
-    | {
-        id: bigint
-        name: string
-        account_structure_id: bigint
-        account_category_id: bigint
+  account_categories?: {
+    balance: 'expense' | 'income'
+    org_code: 'personal' | 'corporate'
+    role: string
+    title: string
+    desc: string
+    account_items: {
+      id: bigint
+      name: string
+      desc: string
+      help: string
+      shortcut: string | null
+      default_tax: {
+        tax_rate_5?: { code: bigint | null; name: string | null }
+        tax_rate_8?: { code: bigint | null; name: string | null }
+        tax_rate_10?: { code: bigint | null; name: string | null }
+        tax_rate_r8?: { code: bigint | null; name: string | null }
+        tax_rate_5_exempt_80?: { code: bigint; name: string }
+        tax_rate_5_exempt_50?: { code: bigint; name: string }
+        tax_rate_8_exempt_80?: { code: bigint; name: string }
+        tax_rate_8_exempt_50?: { code: bigint; name: string }
+        tax_rate_10_exempt_80?: { code: bigint; name: string }
+        tax_rate_10_exempt_50?: { code: bigint; name: string }
+        tax_rate_r8_exempt_80?: { code: bigint; name: string }
+        tax_rate_r8_exempt_50?: { code: bigint; name: string }
+        tax_rate_5_exempt_70?: { code: bigint; name: string }
+        tax_rate_5_exempt_30?: { code: bigint; name: string }
+        tax_rate_8_exempt_70?: { code: bigint; name: string }
+        tax_rate_8_exempt_30?: { code: bigint; name: string }
+        tax_rate_10_exempt_70?: { code: bigint; name: string }
+        tax_rate_10_exempt_30?: { code: bigint; name: string }
+        tax_rate_r8_exempt_70?: { code: bigint; name: string }
+        tax_rate_r8_exempt_30?: { code: bigint; name: string }
+      }
+      account_item?: {
+        a_chart_template_id: bigint | null
+        cf_category_id: bigint | null
         company_id: bigint
-        detail_type: 0n | 1n | 2n | 3n | 4n
-        index: bigint
-        created_at: string | null
-        updated_at: string | null
-      }[]
-    | undefined
+        corresponding_type_expense: bigint | null
+        corresponding_type_income: bigint | null
+        created_at: string
+        entry_side: bigint | null
+        id: bigint
+        master_code: string | null
+        name: string
+        origin_code: bigint
+        report_order: bigint | null
+        searchable: bigint
+        shortcut: string | null
+        shortcut_num: string | null
+        status: bigint | null
+        sys_locked: boolean
+        tax_business_code: bigint | null
+        tax_calc_type_code: bigint | null
+        tax_code: bigint | null
+        tax_truncate_code: bigint | null
+        template_code: bigint | null
+        updated_at: string
+        walletable_id: bigint | null
+        walletable_type: string | null
+        group_id: bigint
+        group_name: string
+        group_index: bigint
+        account_category_id: bigint
+        account_item_index: bigint
+        a_report_code: bigint | null
+        a_order: bigint | null
+        category_entry_side: bigint | null
+      }
+    }[]
+  }[]
+  account_groups?: {
+    id: bigint
+    name: string
+    account_structure_id: bigint
+    account_category_id: bigint
+    company_id: bigint
+    detail_type: 0n | 1n | 2n | 3n | 4n
+    index: bigint
+    created_at: string | null
+    updated_at: string | null
+  }[]
 }
 type AccountItemResponse = {
   account_item: {
@@ -393,7 +339,7 @@ type AccountItemResponse = {
     account_category_id: bigint
     shortcut: string | null
     shortcut_num: string | null
-    code?: (string | null) | undefined
+    code?: string | null
     searchable: bigint
     accumulated_dep_account_item_name: string
     accumulated_dep_account_item_id: bigint | null
@@ -403,35 +349,35 @@ type AccountItemResponse = {
     walletable_id: bigint | null
     group_name: string | null
     group_id: bigint | null
-    corresponding_income_name?: (string | null) | undefined
+    corresponding_income_name?: string | null
     corresponding_income_id: bigint | null
-    corresponding_expense_name?: (string | null) | undefined
+    corresponding_expense_name?: string | null
     corresponding_expense_id: bigint | null
-    default_tax_code?: bigint | undefined
-    categories?: string[] | undefined
+    default_tax_code?: bigint
+    categories?: string[]
   }
 }
 type AccountItemUpdateParams = {
   company_id: bigint
   account_item: {
-    name?: string | undefined
-    shortcut?: string | undefined
-    shortcut_num?: string | undefined
-    code?: string | undefined
+    name?: string
+    shortcut?: string
+    shortcut_num?: string
+    code?: string
     tax_code: bigint
     group_name: string
     account_category_id: bigint
     corresponding_income_id: bigint
     corresponding_expense_id: bigint
-    accumulated_dep_account_item_id?: bigint | undefined
-    searchable?: bigint | undefined
-    items?: { id?: bigint | undefined }[] | undefined
-    partners?: { id?: bigint | undefined }[] | undefined
+    accumulated_dep_account_item_id?: bigint
+    searchable?: bigint
+    items?: { id?: bigint }[]
+    partners?: { id?: bigint }[]
   }
 }
 type ServiceUnavailableError =
   | { status_code: number; errors: { messages: string[]; type: 'status' | 'error' }[] }
-  | { message: string; code?: string | undefined }
+  | { message: string; code?: string }
 type AccountItemsResponse = {
   account_items: {
     id: bigint
@@ -439,7 +385,7 @@ type AccountItemsResponse = {
     tax_code: bigint
     shortcut: string | null
     shortcut_num: string | null
-    code?: (string | null) | undefined
+    code?: string | null
     default_tax_code: bigint
     account_category: string
     account_category_id: bigint
@@ -459,18 +405,18 @@ type AccountItemCreateParams = {
   company_id: bigint
   account_item: {
     name: string
-    shortcut?: string | undefined
-    shortcut_num?: string | undefined
-    code?: string | undefined
+    shortcut?: string
+    shortcut_num?: string
+    code?: string
     tax_code: bigint
     group_name: string
     account_category_id: bigint
     corresponding_income_id: bigint
     corresponding_expense_id: bigint
-    accumulated_dep_account_item_id?: bigint | undefined
-    searchable?: bigint | undefined
-    items?: { id?: bigint | undefined }[] | undefined
-    partners?: { id?: bigint | undefined }[] | undefined
+    accumulated_dep_account_item_id?: bigint
+    searchable?: bigint
+    items?: { id?: bigint }[]
+    partners?: { id?: bigint }[]
   }
 }
 type Tag = {
@@ -481,12 +427,7 @@ type Tag = {
   shortcut1: string | null
   shortcut2: string | null
 }
-type TagParams = {
-  company_id: bigint
-  name: string
-  shortcut1?: string | undefined
-  shortcut2?: string | undefined
-}
+type TagParams = { company_id: bigint; name: string; shortcut1?: string; shortcut2?: string }
 type TagResponse = { tag: Tag }
 type Section = {
   id: bigint
@@ -496,19 +437,19 @@ type Section = {
   company_id: bigint
   shortcut1: string | null
   shortcut2: string | null
-  code?: (string | null) | undefined
-  indent_count?: bigint | undefined
-  parent_id?: (bigint | null) | undefined
-  update_date?: string | undefined
+  code?: string | null
+  indent_count?: bigint
+  parent_id?: bigint | null
+  update_date?: string
 }
 type SectionParams = {
   company_id: bigint
   name: string
-  long_name?: (string | null) | undefined
-  shortcut1?: (string | null) | undefined
-  shortcut2?: (string | null) | undefined
-  code?: (string | null) | undefined
-  parent_id?: (bigint | null) | undefined
+  long_name?: string | null
+  shortcut1?: string | null
+  shortcut2?: string | null
+  code?: string | null
+  parent_id?: bigint | null
 }
 type SectionResponse = { section: Section }
 type MessagesError = { messages: string[] }
@@ -605,12 +546,12 @@ type InvoiceIndexResponse = {
       section_name: string | null
       tag_ids: bigint[]
       tag_names: string[]
-      segment_1_tag_id?: (bigint | null) | undefined
-      segment_1_tag_name?: (string | null) | undefined
-      segment_2_tag_id?: (bigint | null) | undefined
-      segment_2_tag_name?: (string | null) | undefined
-      segment_3_tag_id?: (bigint | null) | undefined
-      segment_3_tag_name?: (string | null) | undefined
+      segment_1_tag_id?: bigint | null
+      segment_1_tag_name?: string | null
+      segment_2_tag_id?: bigint | null
+      segment_2_tag_name?: string | null
+      segment_3_tag_id?: bigint | null
+      segment_3_tag_name?: string | null
     }[]
     total_amount_per_vat_rate: {
       vat_5: bigint
@@ -713,12 +654,12 @@ type InvoiceResponse = {
       section_name: string | null
       tag_ids: bigint[]
       tag_names: string[]
-      segment_1_tag_id?: (bigint | null) | undefined
-      segment_1_tag_name?: (string | null) | undefined
-      segment_2_tag_id?: (bigint | null) | undefined
-      segment_2_tag_name?: (string | null) | undefined
-      segment_3_tag_id?: (bigint | null) | undefined
-      segment_3_tag_name?: (string | null) | undefined
+      segment_1_tag_id?: bigint | null
+      segment_1_tag_name?: string | null
+      segment_2_tag_id?: bigint | null
+      segment_2_tag_name?: string | null
+      segment_3_tag_id?: bigint | null
+      segment_3_tag_name?: string | null
     }[]
     total_amount_per_vat_rate: {
       vat_5: bigint
@@ -793,12 +734,12 @@ type QuotationIndexResponse = {
       section_name: string | null
       tag_ids: bigint[]
       tag_names: string[]
-      segment_1_tag_id?: (bigint | null) | undefined
-      segment_1_tag_name?: (string | null) | undefined
-      segment_2_tag_id?: (bigint | null) | undefined
-      segment_2_tag_name?: (string | null) | undefined
-      segment_3_tag_id?: (bigint | null) | undefined
-      segment_3_tag_name?: (string | null) | undefined
+      segment_1_tag_id?: bigint | null
+      segment_1_tag_name?: string | null
+      segment_2_tag_id?: bigint | null
+      segment_2_tag_name?: string | null
+      segment_3_tag_id?: bigint | null
+      segment_3_tag_name?: string | null
     }[]
     total_amount_per_vat_rate: {
       vat_5: bigint
@@ -872,12 +813,12 @@ type QuotationResponse = {
       section_name: string | null
       tag_ids: bigint[]
       tag_names: string[]
-      segment_1_tag_id?: (bigint | null) | undefined
-      segment_1_tag_name?: (string | null) | undefined
-      segment_2_tag_id?: (bigint | null) | undefined
-      segment_2_tag_name?: (string | null) | undefined
-      segment_3_tag_id?: (bigint | null) | undefined
-      segment_3_tag_name?: (string | null) | undefined
+      segment_1_tag_id?: bigint | null
+      segment_1_tag_name?: string | null
+      segment_2_tag_id?: bigint | null
+      segment_2_tag_name?: string | null
+      segment_3_tag_id?: bigint | null
+      segment_3_tag_name?: string | null
     }[]
     total_amount_per_vat_rate: {
       vat_5: bigint
@@ -893,296 +834,252 @@ type Deal = {
   id: bigint
   company_id: bigint
   issue_date: string
-  due_date?: (string | null) | undefined
+  due_date?: string | null
   amount: bigint
-  due_amount?: bigint | undefined
-  type?: 'income' | 'expense' | undefined
+  due_amount?: bigint
+  type?: 'income' | 'expense'
   partner_id: bigint | null
-  partner_code?: (string | null) | undefined
-  ref_number?: (string | null) | undefined
+  partner_code?: string | null
+  ref_number?: string | null
   status: 'unsettled' | 'settled'
-  deal_origin_name?: string | undefined
-  details?:
-    | {
-        id: bigint
-        account_item_id: bigint
-        account_item_code?: (string | null) | undefined
-        tax_code: bigint
-        partner_id?: (bigint | null) | undefined
-        partner_code?: (string | null) | undefined
-        item_id?: (bigint | null) | undefined
-        item_code?: (string | null) | undefined
-        section_id?: (bigint | null) | undefined
-        section_code?: (string | null) | undefined
-        tag_ids?: bigint[] | undefined
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_1_tag_code?: (string | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_2_tag_code?: (string | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-        segment_3_tag_code?: (string | null) | undefined
-        amount: bigint
-        vat: bigint
-        description?: (string | null) | undefined
-        entry_side: 'credit' | 'debit'
-      }[]
-    | undefined
-  accruals?:
-    | {
-        id: bigint
-        account_item_id: bigint
-        tax_code: bigint
-        partner_id?: (bigint | null) | undefined
-        partner_code?: (string | null) | undefined
-        item_id?: (bigint | null) | undefined
-        section_id?: (bigint | null) | undefined
-        tag_ids?: bigint[] | undefined
-        amount: bigint
-        vat: bigint
-        description?: string | undefined
-        entry_side: 'credit' | 'debit'
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-      }[]
-    | undefined
-  renews?:
-    | {
-        id: bigint
-        update_date: string
-        renew_target_id: bigint
-        renew_target_type: 'detail' | 'accrual' | 'renew'
-        details: {
-          id: bigint
-          entry_side: 'credit' | 'debit'
-          account_item_id: bigint
-          tax_code: bigint
-          partner_id?: (bigint | null) | undefined
-          partner_code?: (string | null) | undefined
-          item_id?: (bigint | null) | undefined
-          section_id?: (bigint | null) | undefined
-          tag_ids: bigint[]
-          segment_1_tag_id?: (bigint | null) | undefined
-          segment_2_tag_id?: (bigint | null) | undefined
-          segment_3_tag_id?: (bigint | null) | undefined
-          amount: bigint
-          vat: bigint
-          description?: (string | null) | undefined
-        }[]
-      }[]
-    | undefined
-  payments?:
-    | {
-        id: bigint
-        date: string
-        from_walletable_type?:
-          | 'bank_account'
-          | 'credit_card'
-          | 'wallet'
-          | 'private_account_item'
-          | undefined
-        from_walletable_id?: bigint | undefined
-        amount: bigint
-        partner_id: bigint
-        partner_code: string | null
-        item_id: bigint | null
-        item_code: string | null
-        section_id: bigint | null
-        section_code: string | null
-        tag_ids: bigint[]
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_1_tag_code?: (string | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_2_tag_code?: (string | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-        segment_3_tag_code?: (string | null) | undefined
-      }[]
-    | undefined
-  receipts?:
-    | {
-        id: bigint
-        status: 'confirmed' | 'deleted' | 'ignored'
-        description?: (string | null) | undefined
-        mime_type: string
-        issue_date?: (string | null) | undefined
-        origin:
-          | 'unknown'
-          | 'web'
-          | 'mobile_camera'
-          | 'mobile_album'
-          | 'scansnap'
-          | 'scannable'
-          | 'dropbox'
-          | 'mail'
-          | 'safety_contact_file'
-          | 'public_api'
-        qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | undefined
-        invoice_registration_number?: (string | null) | undefined
-        document_type?:
-          | 'receipt'
-          | 'invoice'
-          | 'other'
-          | 'receipt_and_invoice'
-          | 'contract'
-          | undefined
-        created_at: string
-        file_src: string
-        user: { id: bigint; email: string; display_name?: (string | null) | undefined } | null
-        receipt_metadatum?:
-          | {
-              partner_name?: (string | null) | undefined
-              issue_date?: (string | null) | undefined
-              amount?: (bigint | null) | undefined
-            }
-          | undefined
-      }[]
-    | undefined
+  deal_origin_name?: string
+  details?: {
+    id: bigint
+    account_item_id: bigint
+    account_item_code?: string | null
+    tax_code: bigint
+    partner_id?: bigint | null
+    partner_code?: string | null
+    item_id?: bigint | null
+    item_code?: string | null
+    section_id?: bigint | null
+    section_code?: string | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint | null
+    segment_1_tag_code?: string | null
+    segment_2_tag_id?: bigint | null
+    segment_2_tag_code?: string | null
+    segment_3_tag_id?: bigint | null
+    segment_3_tag_code?: string | null
+    amount: bigint
+    vat: bigint
+    description?: string | null
+    entry_side: 'credit' | 'debit'
+  }[]
+  accruals?: {
+    id: bigint
+    account_item_id: bigint
+    tax_code: bigint
+    partner_id?: bigint | null
+    partner_code?: string | null
+    item_id?: bigint | null
+    section_id?: bigint | null
+    tag_ids?: bigint[]
+    amount: bigint
+    vat: bigint
+    description?: string
+    entry_side: 'credit' | 'debit'
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
+  }[]
+  renews?: {
+    id: bigint
+    update_date: string
+    renew_target_id: bigint
+    renew_target_type: 'detail' | 'accrual' | 'renew'
+    details: {
+      id: bigint
+      entry_side: 'credit' | 'debit'
+      account_item_id: bigint
+      tax_code: bigint
+      partner_id?: bigint | null
+      partner_code?: string | null
+      item_id?: bigint | null
+      section_id?: bigint | null
+      tag_ids: bigint[]
+      segment_1_tag_id?: bigint | null
+      segment_2_tag_id?: bigint | null
+      segment_3_tag_id?: bigint | null
+      amount: bigint
+      vat: bigint
+      description?: string | null
+    }[]
+  }[]
+  payments?: {
+    id: bigint
+    date: string
+    from_walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | 'private_account_item'
+    from_walletable_id?: bigint
+    amount: bigint
+    partner_id: bigint
+    partner_code: string | null
+    item_id: bigint | null
+    item_code: string | null
+    section_id: bigint | null
+    section_code: string | null
+    tag_ids: bigint[]
+    segment_1_tag_id?: bigint | null
+    segment_1_tag_code?: string | null
+    segment_2_tag_id?: bigint | null
+    segment_2_tag_code?: string | null
+    segment_3_tag_id?: bigint | null
+    segment_3_tag_code?: string | null
+  }[]
+  receipts?: {
+    id: bigint
+    status: 'confirmed' | 'deleted' | 'ignored'
+    description?: string | null
+    mime_type: string
+    issue_date?: string | null
+    origin:
+      | 'unknown'
+      | 'web'
+      | 'mobile_camera'
+      | 'mobile_album'
+      | 'scansnap'
+      | 'scannable'
+      | 'dropbox'
+      | 'mail'
+      | 'safety_contact_file'
+      | 'public_api'
+    qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | null
+    invoice_registration_number?: string | null
+    document_type?: 'receipt' | 'invoice' | 'other' | 'receipt_and_invoice' | 'contract' | null
+    created_at: string
+    file_src: string
+    user: { id: bigint; email: string; display_name?: string | null } | null
+    receipt_metadatum?: {
+      partner_name?: string | null
+      issue_date?: string | null
+      amount?: bigint | null
+    }
+  }[]
 }
 type DealCreateParams = {
   issue_date: string
   type: 'income' | 'expense'
   company_id: bigint
-  due_date?: string | undefined
-  partner_id?: bigint | undefined
-  partner_code?: string | undefined
-  ref_number?: string | undefined
+  due_date?: string
+  partner_id?: bigint
+  partner_code?: string
+  ref_number?: string
   details: {
     tax_code: bigint
-    account_item_id?: bigint | undefined
-    account_item_code?: string | undefined
+    account_item_id?: bigint
+    account_item_code?: string
     amount: bigint
-    item_id?: bigint | undefined
-    item_code?: string | undefined
-    section_id?: bigint | undefined
-    section_code?: string | undefined
-    partner_id?: (bigint | null) | undefined
-    partner_code?: (string | null) | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_1_tag_code?: string | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_2_tag_code?: string | undefined
-    segment_3_tag_id?: bigint | undefined
-    segment_3_tag_code?: string | undefined
-    description?: string | undefined
-    vat?: bigint | undefined
+    item_id?: bigint
+    item_code?: string
+    section_id?: bigint
+    section_code?: string
+    partner_id?: bigint | null
+    partner_code?: string | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_1_tag_code?: string
+    segment_2_tag_id?: bigint
+    segment_2_tag_code?: string
+    segment_3_tag_id?: bigint
+    segment_3_tag_code?: string
+    description?: string
+    vat?: bigint
   }[]
-  payments?:
-    | {
-        amount: bigint
-        from_walletable_id: bigint
-        from_walletable_type: 'bank_account' | 'credit_card' | 'wallet' | 'private_account_item'
-        date: string
-      }[]
-    | undefined
-  receipt_ids?: bigint[] | undefined
-  parent_id?: bigint | undefined
+  payments?: {
+    amount: bigint
+    from_walletable_id: bigint
+    from_walletable_type: 'bank_account' | 'credit_card' | 'wallet' | 'private_account_item'
+    date: string
+  }[]
+  receipt_ids?: bigint[]
+  parent_id?: bigint
 }
 type DealCreateResponse = {
   deal: {
     id: bigint
     company_id: bigint
     issue_date: string
-    due_date?: (string | null) | undefined
+    due_date?: string | null
     amount: bigint
-    due_amount?: bigint | undefined
-    type?: 'income' | 'expense' | undefined
+    due_amount?: bigint
+    type?: 'income' | 'expense'
     partner_id: bigint | null
-    partner_code?: (string | null) | undefined
-    ref_number?: (string | null) | undefined
+    partner_code?: string | null
+    ref_number?: string | null
     status: 'unsettled' | 'settled'
-    deal_origin_name?: string | undefined
-    details?:
-      | {
-          id: bigint
-          account_item_id: bigint
-          account_item_code?: (string | null) | undefined
-          tax_code: bigint
-          partner_id?: (bigint | null) | undefined
-          partner_code?: (string | null) | undefined
-          item_id?: (bigint | null) | undefined
-          item_code?: (string | null) | undefined
-          section_id?: (bigint | null) | undefined
-          section_code?: (string | null) | undefined
-          tag_ids?: bigint[] | undefined
-          segment_1_tag_id?: (bigint | null) | undefined
-          segment_1_tag_code?: (string | null) | undefined
-          segment_2_tag_id?: (bigint | null) | undefined
-          segment_2_tag_code?: (string | null) | undefined
-          segment_3_tag_id?: (bigint | null) | undefined
-          segment_3_tag_code?: (string | null) | undefined
-          amount: bigint
-          vat: bigint
-          description?: (string | null) | undefined
-          entry_side: 'credit' | 'debit'
-        }[]
-      | undefined
-    payments?:
-      | {
-          id: bigint
-          date: string
-          from_walletable_type?:
-            | 'bank_account'
-            | 'credit_card'
-            | 'wallet'
-            | 'private_account_item'
-            | undefined
-          from_walletable_id?: bigint | undefined
-          amount: bigint
-          partner_id: bigint
-          partner_code: string | null
-          item_id: bigint | null
-          item_code: string | null
-          section_id: bigint | null
-          section_code: string | null
-          tag_ids: bigint[]
-          segment_1_tag_id?: (bigint | null) | undefined
-          segment_1_tag_code?: (string | null) | undefined
-          segment_2_tag_id?: (bigint | null) | undefined
-          segment_2_tag_code?: (string | null) | undefined
-          segment_3_tag_id?: (bigint | null) | undefined
-          segment_3_tag_code?: (string | null) | undefined
-        }[]
-      | undefined
-    receipts?:
-      | {
-          id: bigint
-          status: 'confirmed' | 'deleted' | 'ignored'
-          description?: (string | null) | undefined
-          mime_type: string
-          issue_date?: (string | null) | undefined
-          origin:
-            | 'unknown'
-            | 'web'
-            | 'mobile_camera'
-            | 'mobile_album'
-            | 'scansnap'
-            | 'scannable'
-            | 'dropbox'
-            | 'mail'
-            | 'safety_contact_file'
-            | 'public_api'
-          qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | undefined
-          invoice_registration_number?: (string | null) | undefined
-          document_type?:
-            | 'receipt'
-            | 'invoice'
-            | 'other'
-            | 'receipt_and_invoice'
-            | 'contract'
-            | undefined
-          created_at: string
-          file_src: string
-          user: { id: bigint; email: string; display_name?: (string | null) | undefined } | null
-          receipt_metadatum?:
-            | {
-                partner_name?: (string | null) | undefined
-                issue_date?: (string | null) | undefined
-                amount?: (bigint | null) | undefined
-              }
-            | undefined
-        }[]
-      | undefined
+    deal_origin_name?: string
+    details?: {
+      id: bigint
+      account_item_id: bigint
+      account_item_code?: string | null
+      tax_code: bigint
+      partner_id?: bigint | null
+      partner_code?: string | null
+      item_id?: bigint | null
+      item_code?: string | null
+      section_id?: bigint | null
+      section_code?: string | null
+      tag_ids?: bigint[]
+      segment_1_tag_id?: bigint | null
+      segment_1_tag_code?: string | null
+      segment_2_tag_id?: bigint | null
+      segment_2_tag_code?: string | null
+      segment_3_tag_id?: bigint | null
+      segment_3_tag_code?: string | null
+      amount: bigint
+      vat: bigint
+      description?: string | null
+      entry_side: 'credit' | 'debit'
+    }[]
+    payments?: {
+      id: bigint
+      date: string
+      from_walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | 'private_account_item'
+      from_walletable_id?: bigint
+      amount: bigint
+      partner_id: bigint
+      partner_code: string | null
+      item_id: bigint | null
+      item_code: string | null
+      section_id: bigint | null
+      section_code: string | null
+      tag_ids: bigint[]
+      segment_1_tag_id?: bigint | null
+      segment_1_tag_code?: string | null
+      segment_2_tag_id?: bigint | null
+      segment_2_tag_code?: string | null
+      segment_3_tag_id?: bigint | null
+      segment_3_tag_code?: string | null
+    }[]
+    receipts?: {
+      id: bigint
+      status: 'confirmed' | 'deleted' | 'ignored'
+      description?: string | null
+      mime_type: string
+      issue_date?: string | null
+      origin:
+        | 'unknown'
+        | 'web'
+        | 'mobile_camera'
+        | 'mobile_album'
+        | 'scansnap'
+        | 'scannable'
+        | 'dropbox'
+        | 'mail'
+        | 'safety_contact_file'
+        | 'public_api'
+      qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | null
+      invoice_registration_number?: string | null
+      document_type?: 'receipt' | 'invoice' | 'other' | 'receipt_and_invoice' | 'contract' | null
+      created_at: string
+      file_src: string
+      user: { id: bigint; email: string; display_name?: string | null } | null
+      receipt_metadatum?: {
+        partner_name?: string | null
+        issue_date?: string | null
+        amount?: bigint | null
+      }
+    }[]
   }
 }
 type DealResponse = { deal: Deal }
@@ -1190,26 +1087,26 @@ type DealUpdateParams = {
   issue_date: string
   type: 'income' | 'expense'
   company_id: bigint
-  due_date?: string | undefined
-  partner_id?: bigint | undefined
-  partner_code?: string | undefined
-  ref_number?: string | undefined
+  due_date?: string
+  partner_id?: bigint
+  partner_code?: string
+  ref_number?: string
   details: {
-    id?: bigint | undefined
+    id?: bigint
     tax_code: bigint
     account_item_id: bigint
     amount: bigint
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    partner_id?: (bigint | null) | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
-    description?: string | undefined
-    vat?: bigint | undefined
+    item_id?: bigint
+    section_id?: bigint
+    partner_id?: bigint | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
+    description?: string
+    vat?: bigint
   }[]
-  receipt_ids?: (bigint[] | null) | undefined
+  receipt_ids?: bigint[] | null
 }
 type RenewCreateParams = {
   company_id: bigint
@@ -1219,15 +1116,15 @@ type RenewCreateParams = {
     account_item_id: bigint
     tax_code: bigint
     amount: bigint
-    vat?: bigint | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    partner_id?: (bigint | null) | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
-    description?: string | undefined
+    vat?: bigint
+    item_id?: bigint
+    section_id?: bigint
+    partner_id?: bigint | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
+    description?: string
   }[]
 }
 type RenewUpdateParams = {
@@ -1237,15 +1134,15 @@ type RenewUpdateParams = {
     account_item_id: bigint
     tax_code: bigint
     amount: bigint
-    vat?: bigint | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    partner_id?: (bigint | null) | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
-    description?: string | undefined
+    vat?: bigint
+    item_id?: bigint
+    section_id?: bigint
+    partner_id?: bigint | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
+    description?: string
   }[]
 }
 type PaymentParams = {
@@ -1260,7 +1157,7 @@ type ManualJournal = {
   company_id: bigint
   issue_date: string
   adjustment: boolean
-  txn_number?: (string | null) | undefined
+  txn_number?: string | null
   ref_number: string | null
   details: {
     id: bigint
@@ -1277,18 +1174,18 @@ type ManualJournal = {
     section_name: string | null
     tag_ids: bigint[]
     tag_names: string[]
-    segment_1_tag_id?: (bigint | null) | undefined
-    segment_1_tag_name?: (string | null) | undefined
-    segment_2_tag_id?: (bigint | null) | undefined
-    segment_2_tag_name?: (string | null) | undefined
-    segment_3_tag_id?: (bigint | null) | undefined
-    segment_3_tag_name?: (string | null) | undefined
-    account_item_code?: (string | null) | undefined
-    item_code?: (string | null) | undefined
-    section_code?: (string | null) | undefined
-    segment_1_tag_code?: (string | null) | undefined
-    segment_2_tag_code?: (string | null) | undefined
-    segment_3_tag_code?: (string | null) | undefined
+    segment_1_tag_id?: bigint | null
+    segment_1_tag_name?: string | null
+    segment_2_tag_id?: bigint | null
+    segment_2_tag_name?: string | null
+    segment_3_tag_id?: bigint | null
+    segment_3_tag_name?: string | null
+    account_item_code?: string | null
+    item_code?: string | null
+    section_code?: string | null
+    segment_1_tag_code?: string | null
+    segment_2_tag_code?: string | null
+    segment_3_tag_code?: string | null
     amount: bigint
     vat: bigint
     description: string | null
@@ -1298,63 +1195,63 @@ type ManualJournal = {
 type ManualJournalCreateParams = {
   company_id: bigint
   issue_date: string
-  adjustment?: boolean | undefined
-  ref_number?: string | undefined
+  adjustment?: boolean
+  ref_number?: string
   details: {
     entry_side: 'debit' | 'credit'
     tax_code: bigint
-    account_item_id?: bigint | undefined
-    account_item_code?: string | undefined
+    account_item_id?: bigint
+    account_item_code?: string
     amount: bigint
-    vat?: bigint | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    item_code?: string | undefined
-    section_id?: bigint | undefined
-    section_code?: string | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
-    segment_1_tag_code?: string | undefined
-    segment_2_tag_code?: string | undefined
-    segment_3_tag_code?: string | undefined
-    description?: string | undefined
+    vat?: bigint
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    item_code?: string
+    section_id?: bigint
+    section_code?: string
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
+    segment_1_tag_code?: string
+    segment_2_tag_code?: string
+    segment_3_tag_code?: string
+    description?: string
   }[]
-  receipt_ids?: bigint[] | undefined
-  parent_id?: bigint | undefined
+  receipt_ids?: bigint[]
+  parent_id?: bigint
 }
 type ManualJournalResponse = { manual_journal: ManualJournal }
 type ManualJournalUpdateParams = {
   company_id: bigint
   issue_date: string
-  adjustment?: boolean | undefined
-  ref_number?: string | undefined
+  adjustment?: boolean
+  ref_number?: string
   details: {
-    id?: bigint | undefined
+    id?: bigint
     entry_side: 'debit' | 'credit'
     tax_code: bigint
-    account_item_id?: bigint | undefined
-    account_item_code?: string | undefined
+    account_item_id?: bigint
+    account_item_code?: string
     amount: bigint
-    vat?: bigint | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    item_code?: string | undefined
-    section_id?: bigint | undefined
-    section_code?: string | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
-    segment_1_tag_code?: string | undefined
-    segment_2_tag_code?: string | undefined
-    segment_3_tag_code?: string | undefined
-    description?: string | undefined
+    vat?: bigint
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    item_code?: string
+    section_id?: bigint
+    section_code?: string
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
+    segment_1_tag_code?: string
+    segment_2_tag_code?: string
+    segment_3_tag_code?: string
+    description?: string
   }[]
-  receipt_ids?: bigint[] | undefined
+  receipt_ids?: bigint[]
 }
 type User = {
   id: bigint
@@ -1374,88 +1271,77 @@ type MeResponse = {
     last_name: string | null
     first_name_kana: string | null
     last_name_kana: string | null
-    companies?:
-      | {
-          id: bigint
-          display_name: string
-          role:
-            | 'admin'
-            | 'simple_accounting'
-            | 'self_only'
-            | 'read_only'
-            | 'workflow'
-            | 'product_linkage'
-            | 'bookkeeping'
-            | 'bookkeeping_report'
-            | 'bookkeeping_simple'
-            | 'bookkeeping_simple_report'
-            | 'bookkeeping_prime'
-            | 'bookkeeping_prime_report'
-            | 'voucher_mgt'
-            | 'voucher_mgt_report'
-            | 'bank_accountant'
-            | 'bank_accountant_report'
-          use_custom_role: boolean
-          advisor_id?: (bigint | null) | undefined
-        }[]
-      | undefined
+    companies?: {
+      id: bigint
+      display_name: string
+      role:
+        | 'admin'
+        | 'simple_accounting'
+        | 'self_only'
+        | 'read_only'
+        | 'workflow'
+        | 'product_linkage'
+        | 'bookkeeping'
+        | 'bookkeeping_report'
+        | 'bookkeeping_simple'
+        | 'bookkeeping_simple_report'
+        | 'bookkeeping_prime'
+        | 'bookkeeping_prime_report'
+        | 'voucher_mgt'
+        | 'voucher_mgt_report'
+        | 'bank_accountant'
+        | 'bank_accountant_report'
+      use_custom_role: boolean
+      advisor_id?: bigint | null
+    }[]
   }
 }
 type UserParams = {
-  display_name?: string | undefined
-  first_name?: string | undefined
-  last_name?: string | undefined
-  first_name_kana?: string | undefined
-  last_name_kana?: string | undefined
+  display_name?: string
+  first_name?: string
+  last_name?: string
+  first_name_kana?: string
+  last_name_kana?: string
 }
 type UserResponse = { user: User }
 type UserCapabilityWithConfirm = {
-  confirm?: boolean | undefined
-  read?: boolean | undefined
-  create?: boolean | undefined
-  update?: boolean | undefined
-  destroy?: boolean | undefined
+  confirm?: boolean
+  read?: boolean
+  create?: boolean
+  update?: boolean
+  destroy?: boolean
 }
 type UserCapabilityWithSelfOnly = {
-  read?: boolean | undefined
-  create?: boolean | undefined
-  update?: boolean | undefined
-  destroy?: boolean | undefined
-  allowed_target?: 'self_only' | 'all' | undefined
+  read?: boolean
+  create?: boolean
+  update?: boolean
+  destroy?: boolean
+  allowed_target?: 'self_only' | 'all'
 }
-type UserCapability = {
-  read?: boolean | undefined
-  create?: boolean | undefined
-  update?: boolean | undefined
-  destroy?: boolean | undefined
-}
-type UserCapabilityJustReadWrite = { read?: boolean | undefined; write?: boolean | undefined }
-type UserCapabilityJustRead = { read?: boolean | undefined }
-type UserCapabilityJustCreateRead = { create?: boolean | undefined; read?: boolean | undefined }
-type UserCapabilityJustCreate = { create?: boolean | undefined }
-type UserCapabilityJustWrite = { write?: boolean | undefined }
-type UserCapabilityJustReadUpdate = { read?: boolean | undefined; update?: boolean | undefined }
+type UserCapability = { read?: boolean; create?: boolean; update?: boolean; destroy?: boolean }
+type UserCapabilityJustReadWrite = { read?: boolean; write?: boolean }
+type UserCapabilityJustRead = { read?: boolean }
+type UserCapabilityJustCreateRead = { create?: boolean; read?: boolean }
+type UserCapabilityJustCreate = { create?: boolean }
+type UserCapabilityJustWrite = { write?: boolean }
+type UserCapabilityJustReadUpdate = { read?: boolean; update?: boolean }
 type UserCapabilityWithSync = {
-  read?: boolean | undefined
-  create?: boolean | undefined
-  update?: boolean | undefined
-  destroy?: boolean | undefined
-  sync?: boolean | undefined
+  read?: boolean
+  create?: boolean
+  update?: boolean
+  destroy?: boolean
+  sync?: boolean
 }
 type UserCapabilityWithWrite = {
-  read?: boolean | undefined
-  create?: boolean | undefined
-  update?: boolean | undefined
-  destroy?: boolean | undefined
-  write?: boolean | undefined
+  read?: boolean
+  create?: boolean
+  update?: boolean
+  destroy?: boolean
+  write?: boolean
 }
-type UserCapabilityJustUpdate = { update?: boolean | undefined }
-type UserCapabilityJustReadUpdateDestroy = {
-  read?: boolean | undefined
-  update?: boolean | undefined
-  destroy?: boolean | undefined
-}
-type UserCapabilityJustConfirm = { confirm?: boolean | undefined }
+type UserCapabilityJustUpdate = { update?: boolean }
+type UserCapabilityJustReadUpdateDestroy = { read?: boolean; update?: boolean; destroy?: boolean }
+type UserCapabilityJustConfirm = { confirm?: boolean }
 type CompanyIndexResponse = {
   companies: {
     id: bigint
@@ -1569,6 +1455,7 @@ type CompanyResponse = {
       | 'other_association'
       | 'other'
       | ''
+      | null
     industry_code:
       | ''
       | 'agriculture'
@@ -1699,50 +1586,29 @@ type CompanyResponse = {
       | 'others_side_business'
       | 'others_deduction'
       | 'default'
+      | null
     workflow_setting: 'enable' | 'disable'
     fiscal_years: FiscalYears[]
-    account_items?:
-      | { id: bigint; name: string; shortcut?: (string | null) | undefined; categories: string[] }[]
-      | undefined
-    tax_codes?: { code: bigint; name: string; name_ja: string }[] | undefined
-    items?:
-      | {
-          id: bigint
-          name: string
-          shortcut1?: (string | null) | undefined
-          shortcut2?: (string | null) | undefined
-        }[]
-      | undefined
-    partners?:
-      | {
-          id: bigint
-          code?: (string | null) | undefined
-          name: string
-          shortcut1?: (string | null) | undefined
-          shortcut2?: (string | null) | undefined
-        }[]
-      | undefined
-    sections?:
-      | {
-          id: bigint
-          name: string
-          shortcut1?: (string | null) | undefined
-          shortcut2?: (string | null) | undefined
-          indent_count?: bigint | undefined
-          parent_id?: (bigint | null) | undefined
-        }[]
-      | undefined
-    tags?:
-      | {
-          id: bigint
-          name: string
-          shortcut1?: (string | null) | undefined
-          shortcut2?: (string | null) | undefined
-        }[]
-      | undefined
-    walletables?:
-      | { id: bigint; name: string; type: 'bank_account' | 'credit_card' | 'wallet' }[]
-      | undefined
+    account_items?: { id: bigint; name: string; shortcut?: string | null; categories: string[] }[]
+    tax_codes?: { code: bigint; name: string; name_ja: string }[]
+    items?: { id: bigint; name: string; shortcut1?: string | null; shortcut2?: string | null }[]
+    partners?: {
+      id: bigint
+      code?: string | null
+      name: string
+      shortcut1?: string | null
+      shortcut2?: string | null
+    }[]
+    sections?: {
+      id: bigint
+      name: string
+      shortcut1?: string | null
+      shortcut2?: string | null
+      indent_count?: bigint
+      parent_id?: bigint | null
+    }[]
+    tags?: { id: bigint; name: string; shortcut1?: string | null; shortcut2?: string | null }[]
+    walletables?: { id: bigint; name: string; type: 'bank_account' | 'credit_card' | 'wallet' }[]
   }
 }
 type Item = {
@@ -1753,14 +1619,14 @@ type Item = {
   available: boolean
   shortcut1: string | null
   shortcut2: string | null
-  code?: (string | null) | undefined
+  code?: string | null
 }
 type ItemParams = {
   company_id: bigint
   name: string
-  shortcut1?: string | undefined
-  shortcut2?: string | undefined
-  code?: string | undefined
+  shortcut1?: string
+  shortcut2?: string
+  code?: string
 }
 type ItemResponse = { item: Item }
 type Tax = { code: bigint; name: string; name_ja: string }
@@ -1770,7 +1636,7 @@ type Walletable = {
   name: string
   bank_id: bigint | null
   type: 'bank_account' | 'credit_card' | 'wallet'
-  last_synced_at?: (string | null) | undefined
+  last_synced_at?: string | null
   sync_status?:
     | 'success'
     | 'disabled'
@@ -1778,17 +1644,16 @@ type Walletable = {
     | 'token_refresh_error'
     | 'unsupported'
     | 'other_error'
-    | undefined
-  last_balance?: bigint | undefined
-  walletable_balance?: bigint | undefined
+  last_balance?: bigint
+  walletable_balance?: bigint
   update_date: string
 }
 type WalletableCreateParams = {
   name: string
   type: 'bank_account' | 'credit_card' | 'wallet'
   company_id: bigint
-  bank_id?: (bigint | null) | undefined
-  is_asset?: boolean | undefined
+  bank_id?: bigint | null
+  is_asset?: boolean
 }
 type WalletableCreateResponse = {
   walletable: {
@@ -1819,7 +1684,7 @@ type Transfer = {
   company_id: bigint
   amount: bigint
   date: string
-  from_walletable_type: 'bank_account' | 'wallet' | 'credit_card'
+  from_walletable_type: 'bank_account' | 'wallet' | 'credit_card' | null
   from_walletable_id: bigint
   from_partner_id: bigint
   from_partner_code: string | null
@@ -1828,13 +1693,13 @@ type Transfer = {
   from_item_id: bigint | null
   from_item_code: string | null
   from_tag_ids: bigint[]
-  from_segment_1_tag_id?: (bigint | null) | undefined
-  from_segment_1_tag_code?: (string | null) | undefined
-  from_segment_2_tag_id?: (bigint | null) | undefined
-  from_segment_2_tag_code?: (string | null) | undefined
-  from_segment_3_tag_id?: (bigint | null) | undefined
-  from_segment_3_tag_code?: (string | null) | undefined
-  to_walletable_type: 'bank_account' | 'wallet' | 'credit_card'
+  from_segment_1_tag_id?: bigint | null
+  from_segment_1_tag_code?: string | null
+  from_segment_2_tag_id?: bigint | null
+  from_segment_2_tag_code?: string | null
+  from_segment_3_tag_id?: bigint | null
+  from_segment_3_tag_code?: string | null
+  to_walletable_type: 'bank_account' | 'wallet' | 'credit_card' | null
   to_walletable_id: bigint
   description: string | null
   to_walletables: {
@@ -1849,45 +1714,43 @@ type Transfer = {
     item_id: bigint | null
     item_code: string | null
     tag_ids: bigint[]
-    segment_1_tag_id?: (bigint | null) | undefined
-    segment_1_tag_code?: (string | null) | undefined
-    segment_2_tag_id?: (bigint | null) | undefined
-    segment_2_tag_code?: (string | null) | undefined
-    segment_3_tag_id?: (bigint | null) | undefined
-    segment_3_tag_code?: (string | null) | undefined
+    segment_1_tag_id?: bigint | null
+    segment_1_tag_code?: string | null
+    segment_2_tag_id?: bigint | null
+    segment_2_tag_code?: string | null
+    segment_3_tag_id?: bigint | null
+    segment_3_tag_code?: string | null
   }[]
 }
 type TransferParams = {
-  to_walletable_id?: bigint | undefined
-  to_walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
+  to_walletable_id?: bigint
+  to_walletable_type?: 'bank_account' | 'credit_card' | 'wallet'
   from_walletable_id: bigint
   from_walletable_type: 'bank_account' | 'credit_card' | 'wallet'
-  amount?: bigint | undefined
-  from_partner_id?: (bigint | null) | undefined
-  from_section_id?: (bigint | null) | undefined
-  from_item_id?: (bigint | null) | undefined
-  from_tag_ids?: (bigint[] | null) | undefined
-  from_segment_1_tag_id?: (bigint | null) | undefined
-  from_segment_2_tag_id?: (bigint | null) | undefined
-  from_segment_3_tag_id?: (bigint | null) | undefined
+  amount?: bigint
+  from_partner_id?: bigint | null
+  from_section_id?: bigint | null
+  from_item_id?: bigint | null
+  from_tag_ids?: bigint[] | null
+  from_segment_1_tag_id?: bigint | null
+  from_segment_2_tag_id?: bigint | null
+  from_segment_3_tag_id?: bigint | null
   date: string
   company_id: bigint
-  description?: string | undefined
-  to_walletables?:
-    | {
-        type: 'bank_account' | 'credit_card' | 'wallet'
-        id: bigint
-        amount: bigint
-        description?: string | undefined
-        partner_id?: (bigint | null) | undefined
-        section_id?: (bigint | null) | undefined
-        item_id?: (bigint | null) | undefined
-        tag_ids?: (bigint[] | null) | undefined
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-      }[]
-    | undefined
+  description?: string
+  to_walletables?: {
+    type: 'bank_account' | 'credit_card' | 'wallet'
+    id: bigint
+    amount: bigint
+    description?: string
+    partner_id?: bigint | null
+    section_id?: bigint | null
+    item_id?: bigint | null
+    tag_ids?: bigint[] | null
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
+  }[]
 }
 type TransferResponse = { transfer: Transfer }
 type WalletTxn = {
@@ -1906,101 +1769,97 @@ type WalletTxn = {
 }
 type WalletTxnParams = {
   entry_side: 'income' | 'expense'
-  description?: string | undefined
+  description?: string
   amount: bigint
   walletable_id: bigint
   walletable_type: 'bank_account' | 'credit_card' | 'wallet'
   date: string
   company_id: bigint
-  balance?: bigint | undefined
+  balance?: bigint
 }
 type WalletTxnResponse = { wallet_txn: WalletTxn }
 type WalletTxnReconcileDeal = { deal_id: bigint; amount: bigint }
 type WalletTxnReconcileAdjustmentDeal = {
-  issue_date?: string | undefined
-  ref?: string | undefined
-  partner_id?: bigint | undefined
+  issue_date?: string
+  ref?: string
+  partner_id?: bigint
   deal_lines: {
     amount: bigint
-    vat?: bigint | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
-    item_id?: bigint | undefined
-    description?: string | undefined
-    tax_code?: number | undefined
-    tax_entry_method?: {} | undefined
-    section_id?: bigint | undefined
+    vat?: bigint
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
+    item_id?: bigint
+    description?: string
+    tax_code?: number
+    tax_entry_method?: 'in' | 'out'
+    section_id?: bigint
     account_item_id: bigint
-    partner_id?: bigint | undefined
+    partner_id?: bigint
   }[]
 }
 type ConflictError = {
-  status_code?: number | undefined
-  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[] | undefined
+  status_code?: number
+  errors?: { messages: string[]; type: 'status' | 'validation' | 'error' }[]
 }
 type WalletTxnDealLine = {
   amount: bigint
-  vat?: bigint | undefined
-  tag_ids?: bigint[] | undefined
-  segment_1_tag_id?: bigint | undefined
-  segment_2_tag_id?: bigint | undefined
-  segment_3_tag_id?: bigint | undefined
-  item_id?: bigint | undefined
-  description?: string | undefined
-  tax_code?: number | undefined
-  tax_entry_method?: {} | undefined
-  section_id?: bigint | undefined
+  vat?: bigint
+  tag_ids?: bigint[]
+  segment_1_tag_id?: bigint
+  segment_2_tag_id?: bigint
+  segment_3_tag_id?: bigint
+  item_id?: bigint
+  description?: string
+  tax_code?: number
+  tax_entry_method?: 'in' | 'out'
+  section_id?: bigint
   account_item_id: bigint
-  partner_id?: bigint | undefined
+  partner_id?: bigint
 }
 type WalletTxnTransferFromLine = {
-  walletable_type: {}
+  walletable_type: 'bank_account' | 'credit_card' | 'wallet'
   walletable_id: bigint
-  walletable_tags?:
-    | {
-        item_id?: (bigint | null) | undefined
-        section_id?: (bigint | null) | undefined
-        partner_id?: (bigint | null) | undefined
-        tag_ids?: bigint[] | undefined
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-      }
-    | undefined
+  walletable_tags?: {
+    item_id?: bigint | null
+    section_id?: bigint | null
+    partner_id?: bigint | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
+  }
 }
 type WalletTxnTransferToLine = {
-  walletable_type: {}
+  walletable_type: 'bank_account' | 'credit_card' | 'wallet'
   walletable_id: bigint
   amount: bigint
-  description?: (string | null) | undefined
-  walletable_tags?:
-    | {
-        item_id?: (bigint | null) | undefined
-        section_id?: (bigint | null) | undefined
-        partner_id?: (bigint | null) | undefined
-        tag_ids?: bigint[] | undefined
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-      }
-    | undefined
+  description?: string | null
+  walletable_tags?: {
+    item_id?: bigint | null
+    section_id?: bigint | null
+    partner_id?: bigint | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
+  }
 }
 type WalletTxnTransferChargeLine = {
   account_item_id: bigint
   amount: bigint
-  line_type: {}
-  tax_code?: (number | null) | undefined
-  vat?: (bigint | null) | undefined
-  description?: (string | null) | undefined
-  item_id?: (bigint | null) | undefined
-  section_id?: (bigint | null) | undefined
-  partner_id?: (bigint | null) | undefined
-  tag_ids?: bigint[] | undefined
-  segment_1_tag_id?: (bigint | null) | undefined
-  segment_2_tag_id?: (bigint | null) | undefined
-  segment_3_tag_id?: (bigint | null) | undefined
+  line_type: 'paid' | 'received'
+  tax_code?: number | null
+  vat?: bigint | null
+  description?: string | null
+  item_id?: bigint | null
+  section_id?: bigint | null
+  partner_id?: bigint | null
+  tag_ids?: bigint[]
+  segment_1_tag_id?: bigint | null
+  segment_2_tag_id?: bigint | null
+  segment_3_tag_id?: bigint | null
 }
 type JournalsResponse = {
   journals: {
@@ -2008,24 +1867,22 @@ type JournalsResponse = {
     messages: string[]
     company_id: bigint
     download_type: 'generic' | 'generic_v2' | 'csv' | 'pdf'
-    encoding: 'sjis' | 'utf-8'
+    encoding: 'sjis' | 'utf-8' | null
     start_date: string
     end_date: string
-    visible_tags?:
-      | (
-          | 'partner'
-          | 'item'
-          | 'tag'
-          | 'section'
-          | 'description'
-          | 'wallet_txn_description'
-          | 'all'
-          | 'segment_1_tag'
-          | 'segment_2_tag'
-          | 'segment_3_tag'
-        )[]
-      | undefined
-    visible_ids?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[] | undefined
+    visible_tags?: (
+      | 'partner'
+      | 'item'
+      | 'tag'
+      | 'section'
+      | 'description'
+      | 'wallet_txn_description'
+      | 'all'
+      | 'segment_1_tag'
+      | 'segment_2_tag'
+      | 'segment_3_tag'
+    )[]
+    visible_ids?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[]
     status_url: string
     up_to_date: boolean
     up_to_date_reasons: {
@@ -2039,52 +1896,48 @@ type JournalStatusResponse = {
     id: bigint
     company_id: bigint
     download_type: 'generic' | 'generic_v2' | 'csv' | 'pdf'
-    encoding: 'sjis' | 'utf-8'
+    encoding: 'sjis' | 'utf-8' | null
     status: 'enqueued' | 'working' | 'uploaded' | 'failed'
     start_date: string
     end_date: string
-    visible_tags?:
-      | (
-          | 'partner'
-          | 'item'
-          | 'tag'
-          | 'section'
-          | 'description'
-          | 'wallet_txn_description'
-          | 'all'
-          | 'segment_1_tag'
-          | 'segment_2_tag'
-          | 'segment_3_tag'
-        )[]
-      | undefined
-    visible_ids?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[] | undefined
-    download_url?: string | undefined
+    visible_tags?: (
+      | 'partner'
+      | 'item'
+      | 'tag'
+      | 'section'
+      | 'description'
+      | 'wallet_txn_description'
+      | 'all'
+      | 'segment_1_tag'
+      | 'segment_2_tag'
+      | 'segment_3_tag'
+    )[]
+    visible_ids?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[]
+    download_url?: string
   }
 }
-type ReportJournalsJournalDebitItems = {
-  id: bigint | null
-  line_type: {}
-  account_item_id: bigint
-  amount: bigint
-  net_amount: bigint | null
-  vat: bigint | null
-  tax_code: number | null
-  partner_id: bigint | null
-  item_id: bigint | null
-  section_id: bigint | null
-  segment_tag_1_id: bigint | null
-  segment_tag_2_id: bigint | null
-  segment_tag_3_id: bigint | null
-  memo_tag_ids: bigint[]
-  description: string | null
-}
+type ReportJournalsDetailAmountBasis = 'auto' | 'tax_included'
+type ReportJournalsAdjustmentOption = 'only' | 'without'
+type ReportJournalsApprovalStatus = 'none' | 'in_progress' | 'approved'
+type ReportJournalsReceiptsOption = 'only' | 'without'
+type ReportJournalsCostAllocationOption = 'only' | 'without'
+type ReportJournalsReverseJournalOption =
+  | 'reverse'
+  | 'not_reverse'
+  | 'base'
+  | 'not_base'
+  | 'both'
+  | 'neither'
+type ReportJournalsCommentStatusOption = 'posted' | 'raised' | 'resolved'
+type ReportJournalsOrderByOption = 'txn_date' | 'created_at'
+type ReportJournalsDirectionOption = 'asc' | 'desc'
 type ReportJournalsJournal = {
   id: bigint
   deal_id: bigint | null
   txn_date: string
   txn_number: string | null
   adjustment: boolean
-  approval_status: {}
+  approval_status: 'none' | 'in_progress' | 'approved'
   create_user_id: bigint
   last_approver_user_id: bigint | null
   current_approver_user_ids: bigint[]
@@ -2093,18 +1946,34 @@ type ReportJournalsJournal = {
   created_at: string
   updated_at: string
   receipt_ids: bigint[]
-  debit: ReportJournalsJournalDebitItems[]
-  credit: ReportJournalsJournalDebitItems[]
+  debit: {
+    id: bigint | null
+    line_type: 'detail' | 'tax'
+    account_item_id: bigint
+    amount: bigint
+    net_amount: bigint | null
+    vat: bigint | null
+    tax_code: number | null
+    partner_id: bigint | null
+    item_id: bigint | null
+    section_id: bigint | null
+    segment_tag_1_id: bigint | null
+    segment_tag_2_id: bigint | null
+    segment_tag_3_id: bigint | null
+    memo_tag_ids: bigint[]
+    description: string | null
+  }[]
+  credit: unknown[]
 }
 type TrialBsResponse = {
   trial_bs: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2113,113 +1982,101 @@ type TrialBsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      opening_balance?: bigint | undefined
-      debit_amount?: bigint | undefined
-      credit_amount?: bigint | undefined
-      closing_balance?: bigint | undefined
-      composition_ratio?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      opening_balance?: bigint
+      debit_amount?: bigint
+      credit_amount?: bigint
+      closing_balance?: bigint
+      composition_ratio?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TooManyRequestsError = {
   status_code: number
-  meta: { limit: number; period?: number | undefined; remaining: number; reset: string }
+  meta: { limit: number; period?: number; remaining: number; reset: string }
 }
 type TrialBsTwoYearsResponse = {
   trial_bs_two_years: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2228,95 +2085,83 @@ type TrialBsTwoYearsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      last_year_closing_balance?: bigint | undefined
-      closing_balance?: bigint | undefined
-      year_on_year?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      last_year_closing_balance?: bigint
+      closing_balance?: bigint
+      year_on_year?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialBsThreeYearsResponse = {
   trial_bs_three_years: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2325,102 +2170,90 @@ type TrialBsThreeYearsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      two_years_before_closing_balance?: bigint | undefined
-      last_year_closing_balance?: bigint | undefined
-      closing_balance?: bigint | undefined
-      year_on_year?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      two_years_before_closing_balance?: bigint
+      last_year_closing_balance?: bigint
+      closing_balance?: bigint
+      year_on_year?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialPlResponse = {
   trial_pl: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2429,110 +2262,98 @@ type TrialPlResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      opening_balance?: bigint | undefined
-      debit_amount?: bigint | undefined
-      credit_amount?: bigint | undefined
-      closing_balance?: bigint | undefined
-      composition_ratio?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      opening_balance?: bigint
+      debit_amount?: bigint
+      credit_amount?: bigint
+      closing_balance?: bigint
+      composition_ratio?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialPlTwoYearsResponse = {
   trial_pl_two_years: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2541,96 +2362,84 @@ type TrialPlTwoYearsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      last_year_closing_balance?: bigint | undefined
-      closing_balance?: bigint | undefined
-      year_on_year?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      last_year_closing_balance?: bigint
+      closing_balance?: bigint
+      year_on_year?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialPlThreeYearsResponse = {
   trial_pl_three_years: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2639,104 +2448,92 @@ type TrialPlThreeYearsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      two_years_before_closing_balance?: bigint | undefined
-      last_year_closing_balance?: bigint | undefined
-      closing_balance?: bigint | undefined
-      year_on_year?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      two_years_before_closing_balance?: bigint
+      last_year_closing_balance?: bigint
+      closing_balance?: bigint
+      year_on_year?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialPlSectionsResponse = {
   trial_pl_sections: {
     company_id: bigint
     section_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2744,214 +2541,181 @@ type TrialPlSectionsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            segment_1_tags?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            segment_2_tags?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            segment_3_tags?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      sections?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        segment_1_tags?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        segment_2_tags?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        segment_3_tags?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialPlSegment_1TagsResponse = {
   trial_pl_segment_1_tags: {
     company_id: bigint
     segment_1_tag_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
-    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
+    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            sections?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        sections?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialPlSegment_2TagsResponse = {
   trial_pl_segment_2_tags: {
     company_id: bigint
     segment_2_tag_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
-    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
+    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            sections?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        sections?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialPlSegment_3TagsResponse = {
   trial_pl_segment_3_tags: {
     company_id: bigint
     segment_3_tag_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
-    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
+    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            sections?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        sections?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialCrResponse = {
   trial_cr: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -2960,110 +2724,98 @@ type TrialCrResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            opening_balance?: bigint | undefined
-            debit_amount?: bigint | undefined
-            credit_amount?: bigint | undefined
-            closing_balance?: bigint | undefined
-            composition_ratio?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      opening_balance?: bigint | undefined
-      debit_amount?: bigint | undefined
-      credit_amount?: bigint | undefined
-      closing_balance?: bigint | undefined
-      composition_ratio?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        opening_balance?: bigint
+        debit_amount?: bigint
+        credit_amount?: bigint
+        closing_balance?: bigint
+        composition_ratio?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      opening_balance?: bigint
+      debit_amount?: bigint
+      credit_amount?: bigint
+      closing_balance?: bigint
+      composition_ratio?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialCrTwoYearsResponse = {
   trial_cr_two_years: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -3072,96 +2824,84 @@ type TrialCrTwoYearsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      last_year_closing_balance?: bigint | undefined
-      closing_balance?: bigint | undefined
-      year_on_year?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      last_year_closing_balance?: bigint
+      closing_balance?: bigint
+      year_on_year?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialCrThreeYearsResponse = {
   trial_cr_three_years: {
     company_id: bigint
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -3170,104 +2910,92 @@ type TrialCrThreeYearsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      partners?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      items?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            two_years_before_closing_balance?: bigint | undefined
-            last_year_closing_balance?: bigint | undefined
-            closing_balance?: bigint | undefined
-            year_on_year?: number | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      two_years_before_closing_balance?: bigint | undefined
-      last_year_closing_balance?: bigint | undefined
-      closing_balance?: bigint | undefined
-      year_on_year?: number | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      partners?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      items?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      sections?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        two_years_before_closing_balance?: bigint
+        last_year_closing_balance?: bigint
+        closing_balance?: bigint
+        year_on_year?: number
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      two_years_before_closing_balance?: bigint
+      last_year_closing_balance?: bigint
+      closing_balance?: bigint
+      year_on_year?: number
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialCrSectionsResponse = {
   trial_cr_sections: {
     company_id: bigint
     section_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
     breakdown_display_type?:
       | 'partner'
       | 'item'
@@ -3275,219 +3003,186 @@ type TrialCrSectionsResponse = {
       | 'segment_1_tag'
       | 'segment_2_tag'
       | 'segment_3_tag'
-      | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      sections?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            segment_1_tags?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            segment_2_tags?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            segment_3_tags?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      sections?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        segment_1_tags?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        segment_2_tags?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        segment_3_tags?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialCrSegment_1TagsResponse = {
   trial_cr_segment_1_tags: {
     company_id: bigint
     segment_1_tag_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
-    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
+    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      segment_1_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            sections?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      segment_1_tags?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        sections?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialCrSegment_2TagsResponse = {
   trial_cr_segment_2_tags: {
     company_id: bigint
     segment_2_tag_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
-    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
+    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      segment_2_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            sections?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      segment_2_tags?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        sections?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type TrialCrSegment_3TagsResponse = {
   trial_cr_segment_3_tags: {
     company_id: bigint
     segment_3_tag_ids: string
-    fiscal_year?: bigint | undefined
-    start_month?: bigint | undefined
-    end_month?: bigint | undefined
-    start_date?: string | undefined
-    end_date?: string | undefined
-    account_item_display_type?: 'account_item' | 'group' | undefined
-    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-    partner_id?: bigint | undefined
-    partner_code?: string | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    adjustment?: 'only' | 'without' | undefined
-    cost_allocation?: 'only' | 'without' | undefined
-    approval_flow_status?: 'without_in_progress' | 'all' | undefined
-    created_at?: string | undefined
+    fiscal_year?: bigint
+    start_month?: bigint
+    end_month?: bigint
+    start_date?: string
+    end_date?: string
+    account_item_display_type?: 'account_item' | 'group'
+    breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+    partner_id?: bigint
+    partner_code?: string
+    item_id?: bigint
+    section_id?: bigint
+    adjustment?: 'only' | 'without'
+    cost_allocation?: 'only' | 'without'
+    approval_flow_status?: 'without_in_progress' | 'all'
+    created_at?: string
     balances: {
-      account_item_id?: bigint | undefined
-      account_item_name?: string | undefined
-      account_group_name?: string | undefined
-      segment_3_tags?:
-        | {
-            id: bigint
-            name?: string | undefined
-            closing_balance?: bigint | undefined
-            partners?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            items?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-            sections?:
-              | { id: bigint; name?: string | undefined; closing_balance?: bigint | undefined }[]
-              | undefined
-          }[]
-        | undefined
-      account_category_name?: string | undefined
-      total_line?: boolean | undefined
-      hierarchy_level?: bigint | undefined
-      parent_account_category_name?: string | undefined
-      closing_balance?: bigint | undefined
+      account_item_id?: bigint
+      account_item_name?: string
+      account_group_name?: string
+      segment_3_tags?: {
+        id: bigint
+        name?: string
+        closing_balance?: bigint
+        partners?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        items?: { id: bigint; name?: string; closing_balance?: bigint }[]
+        sections?: { id: bigint; name?: string; closing_balance?: bigint }[]
+      }[]
+      account_category_name?: string
+      total_line?: boolean
+      hierarchy_level?: bigint
+      parent_account_category_name?: string
+      closing_balance?: bigint
     }[]
   }
   up_to_date: boolean
-  up_to_date_reasons?:
-    | { code: 'depreciation_creating' | 'depreciation_create_error'; message: string }[]
-    | undefined
+  up_to_date_reasons?: {
+    code: 'depreciation_creating' | 'depreciation_create_error'
+    message: string
+  }[]
 }
 type GeneralLedgersResponse = {
   general_ledgers: {
-    account_item_id?: bigint | undefined
-    account_item_name?: string | undefined
-    total_amount?: bigint | undefined
-    final_balance?: bigint | undefined
-    debit_amount?: bigint | undefined
-    credit_amount?: bigint | undefined
+    account_item_id?: bigint
+    account_item_name?: string
+    total_amount?: bigint
+    final_balance?: bigint
+    debit_amount?: bigint
+    credit_amount?: bigint
   }[]
 }
 type Receipt = {
   id: bigint
   status: 'confirmed' | 'deleted' | 'ignored'
-  description?: string | undefined
+  description?: string
   mime_type: string
   origin:
     | 'unknown'
@@ -3501,166 +3196,144 @@ type Receipt = {
     | 'safety_contact_file'
     | 'public_api'
   created_at: string
-  user: { id: bigint; email: string; display_name?: (string | null) | undefined } | null
-  receipt_metadatum?:
-    | ({
-        partner_name?: (string | null) | undefined
-        issue_date?: (string | null) | undefined
-        amount?: (bigint | null) | undefined
-      } | null)
-    | undefined
-  qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | undefined
-  invoice_registration_number?: (string | null) | undefined
-  document_type?: 'receipt' | 'invoice' | 'other' | undefined
+  user: { id: bigint; email: string; display_name?: string | null } | null
+  receipt_metadatum?: {
+    partner_name?: string | null
+    issue_date?: string | null
+    amount?: bigint | null
+  } | null
+  qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | null
+  invoice_registration_number?: string | null
+  document_type?: 'receipt' | 'invoice' | 'other' | null
 }
 type ReceiptCreateParams = {
   company_id: bigint
-  description?: string | undefined
+  description?: string
   receipt: File
-  receipt_metadatum_partner_name?: (string | null) | undefined
-  receipt_metadatum_issue_date?: (string | null) | undefined
-  receipt_metadatum_amount?: (bigint | null) | undefined
-  qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | undefined
-  document_type?: 'receipt' | 'invoice' | 'other' | undefined
+  receipt_metadatum_partner_name?: string | null
+  receipt_metadatum_issue_date?: string | null
+  receipt_metadatum_amount?: bigint | null
+  qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected'
+  document_type?: 'receipt' | 'invoice' | 'other'
 }
 type ReceiptResponse = { receipt: Receipt }
 type ReceiptUpdateParams = {
   company_id: bigint
-  description?: string | undefined
-  receipt_metadatum?:
-    | {
-        partner_name?: (string | null) | undefined
-        issue_date?: (string | null) | undefined
-        amount?: (bigint | null) | undefined
-      }
-    | undefined
-  qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected' | undefined
-  invoice_registration_number?: string | undefined
-  document_type?: 'receipt' | 'invoice' | 'other' | undefined
+  description?: string
+  receipt_metadatum?: {
+    partner_name?: string | null
+    issue_date?: string | null
+    amount?: bigint | null
+  }
+  qualified_invoice?: 'qualified' | 'not_qualified' | 'unselected'
+  invoice_registration_number?: string
+  document_type?: 'receipt' | 'invoice' | 'other'
 }
 type ExpenseApplicationsIndexResponse = {
   expense_applications: {
     id: bigint
     company_id: bigint
     title: string
-    issue_date: string
-    description?: string | undefined
-    total_amount?: bigint | undefined
+    issue_date: string | null
+    description?: string
+    total_amount?: bigint
     status: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
-    section_id?: (bigint | null) | undefined
-    tag_ids?: bigint[] | undefined
-    purchase_lines?:
-      | {
-          id: bigint
-          transaction_date?: (string | null) | undefined
-          receipt_id?: (bigint | null) | undefined
-          sub_receipt_ids?: bigint[] | undefined
-          use_currency?: boolean | undefined
-          expense_application_purchase_line_currency?:
-            | ({
-                currency_id?: bigint | undefined
-                currency_code?: string | undefined
-                exchange_rate?: (string | null) | undefined
-              } | null)
-            | undefined
-          expense_application_lines?:
-            | {
-                id: bigint
-                description?: (string | null) | undefined
-                amount?: bigint | undefined
-                expense_application_line_template_id?: (bigint | null) | undefined
-                expense_application_line_currency_amount?:
-                  | ({
-                      currency_amount?: (string | null) | undefined
-                      system_calc_amount?: bigint | undefined
-                    } | null)
-                  | undefined
-                tag_assignment?: 'application' | 'line' | undefined
-                section_id?: (bigint | null) | undefined
-                tag_ids?: bigint[] | undefined
-                segment_1_tag_id?: (bigint | null) | undefined
-                segment_2_tag_id?: (bigint | null) | undefined
-                segment_3_tag_id?: (bigint | null) | undefined
-              }[]
-            | undefined
-        }[]
-      | undefined
+    section_id?: bigint | null
+    tag_ids?: bigint[]
+    purchase_lines?: {
+      id: bigint
+      transaction_date?: string | null
+      receipt_id?: bigint | null
+      sub_receipt_ids?: bigint[]
+      use_currency?: boolean
+      expense_application_purchase_line_currency?: {
+        currency_id?: bigint
+        currency_code?: string
+        exchange_rate?: string | null
+      } | null
+      expense_application_lines?: {
+        id: bigint
+        description?: string | null
+        amount?: bigint
+        expense_application_line_template_id?: bigint | null
+        expense_application_line_currency_amount?: {
+          currency_amount?: string | null
+          system_calc_amount?: bigint
+        } | null
+        tag_assignment?: 'application' | 'line'
+        section_id?: bigint | null
+        tag_ids?: bigint[]
+        segment_1_tag_id?: bigint | null
+        segment_2_tag_id?: bigint | null
+        segment_3_tag_id?: bigint | null
+      }[]
+    }[]
     deal_id: bigint | null
-    deal_status: 'settled' | 'unsettled'
+    deal_status: 'settled' | 'unsettled' | null
     applicant_id: bigint
-    proxy_applicant_id?: (bigint | null) | undefined
+    proxy_applicant_id?: bigint | null
     application_number: string
-    current_step_id?: (bigint | null) | undefined
-    current_round?: bigint | undefined
-    segment_1_tag_id?: (bigint | null) | undefined
-    segment_2_tag_id?: (bigint | null) | undefined
-    segment_3_tag_id?: (bigint | null) | undefined
+    current_step_id?: bigint | null
+    current_round?: bigint
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
   }[]
 }
 type ExpenseApplicationCreateParams = {
   company_id: bigint
   title: string
-  issue_date?: string | undefined
-  description?: string | undefined
-  section_id?: bigint | undefined
-  tag_ids?: bigint[] | undefined
-  purchase_lines?:
-    | {
-        receipt_id?: bigint | undefined
-        transaction_date: string
-        sub_receipt_ids?: bigint[] | undefined
-        use_currency?: boolean | undefined
-        expense_application_purchase_line_currency?:
-          | {
-              currency_id?: bigint | undefined
-              currency_code?: string | undefined
-              exchange_rate?: number | undefined
-            }
-          | undefined
-        expense_application_lines?:
-          | {
-              description?: string | undefined
-              amount?: bigint | undefined
-              expense_application_line_template_id?: bigint | undefined
-              expense_application_line_currency_amount?:
-                | { currency_amount?: number | undefined }
-                | undefined
-              custom_values?:
-                | {
-                    key: string
-                    type:
-                      | 'single_line_string'
-                      | 'multi_line_string'
-                      | 'date'
-                      | 'date_range'
-                      | 'datetime'
-                      | 'pulldown'
-                      | 'radio_button'
-                      | 'checkbox'
-                      | 'number'
-                    value?: ({ [x: string]: unknown } | null) | undefined
-                  }[]
-                | undefined
-              tag_assignment?: (string | null) | undefined
-              section_id?: (bigint | null) | undefined
-              tag_ids?: bigint[] | undefined
-              segment_1_tag_id?: (bigint | null) | undefined
-              segment_2_tag_id?: (bigint | null) | undefined
-              segment_3_tag_id?: (bigint | null) | undefined
-            }[]
-          | undefined
+  issue_date?: string
+  description?: string
+  section_id?: bigint
+  tag_ids?: bigint[]
+  purchase_lines?: {
+    receipt_id?: bigint
+    transaction_date: string
+    sub_receipt_ids?: bigint[]
+    use_currency?: boolean
+    expense_application_purchase_line_currency?: {
+      currency_id?: bigint
+      currency_code?: string
+      exchange_rate?: number
+    }
+    expense_application_lines?: {
+      description?: string
+      amount?: bigint
+      expense_application_line_template_id?: bigint
+      expense_application_line_currency_amount?: { currency_amount?: number }
+      custom_values?: {
+        key: string
+        type:
+          | 'single_line_string'
+          | 'multi_line_string'
+          | 'date'
+          | 'date_range'
+          | 'datetime'
+          | 'pulldown'
+          | 'radio_button'
+          | 'checkbox'
+          | 'number'
+        value?: any | null
       }[]
-    | undefined
-  approval_flow_route_id?: bigint | undefined
-  approver_id?: bigint | undefined
-  applicant_group_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
-  draft?: boolean | undefined
-  parent_id?: bigint | undefined
-  parent_type?: string | undefined
-  segment_1_tag_id?: bigint | undefined
-  segment_2_tag_id?: bigint | undefined
-  segment_3_tag_id?: bigint | undefined
+      tag_assignment?: string | null
+      section_id?: bigint | null
+      tag_ids?: bigint[]
+      segment_1_tag_id?: bigint | null
+      segment_2_tag_id?: bigint | null
+      segment_3_tag_id?: bigint | null
+    }[]
+  }[]
+  approval_flow_route_id?: bigint
+  approver_id?: bigint
+  applicant_group_id?: bigint | null
+  approval_flow_group_id?: bigint | null
+  draft?: boolean
+  parent_id?: bigint
+  parent_type?: string
+  segment_1_tag_id?: bigint
+  segment_2_tag_id?: bigint
+  segment_3_tag_id?: bigint
 }
 type ExpenseApplicationLineTemplateAmountCalculationCondition =
   | { type: 'applicant_position'; match: 'any_of' | 'none_of'; position_ids: bigint[] }
@@ -3670,78 +3343,66 @@ type ExpenseApplicationResponse = {
     id: bigint
     company_id: bigint
     title: string
-    issue_date: string
-    description?: (string | null) | undefined
-    total_amount?: bigint | undefined
+    issue_date: string | null
+    description?: string | null
+    total_amount?: bigint
     status: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
-    section_id?: (bigint | null) | undefined
-    tag_ids?: bigint[] | undefined
-    purchase_lines?:
-      | {
-          id: bigint
-          transaction_date?: (string | null) | undefined
-          receipt_id?: (bigint | null) | undefined
-          sub_receipt_ids?: bigint[] | undefined
-          use_currency?: boolean | undefined
-          expense_application_purchase_line_currency?:
-            | ({
-                currency_id?: bigint | undefined
-                currency_code?: string | undefined
-                exchange_rate?: (string | null) | undefined
-              } | null)
-            | undefined
-          expense_application_lines?:
-            | {
-                id: bigint
-                description?: (string | null) | undefined
-                amount?: bigint | undefined
-                expense_application_line_template_id?: (bigint | null) | undefined
-                expense_application_line_currency_amount?:
-                  | ({
-                      currency_amount?: (string | null) | undefined
-                      system_calc_amount?: bigint | undefined
-                    } | null)
-                  | undefined
-                custom_values?:
-                  | {
-                      key: string
-                      type:
-                        | 'single_line_string'
-                        | 'multi_line_string'
-                        | 'date'
-                        | 'date_range'
-                        | 'datetime'
-                        | 'pulldown'
-                        | 'radio_button'
-                        | 'checkbox'
-                        | 'number'
-                      value: { [x: string]: unknown } | null
-                    }[]
-                  | undefined
-                amount_calculate_result?:
-                  | ({
-                      calculated_amount: bigint
-                      applied_rule: {
-                        condition: ExpenseApplicationLineTemplateAmountCalculationCondition
-                        formula: string
-                      }
-                      evaluated_as: { group_id: bigint | null; position_id: bigint | null }
-                    } | null)
-                  | undefined
-                tag_assignment?: 'application' | 'line' | undefined
-                section_id?: (bigint | null) | undefined
-                tag_ids?: bigint[] | undefined
-                segment_1_tag_id?: (bigint | null) | undefined
-                segment_2_tag_id?: (bigint | null) | undefined
-                segment_3_tag_id?: (bigint | null) | undefined
-              }[]
-            | undefined
+    section_id?: bigint | null
+    tag_ids?: bigint[]
+    purchase_lines?: {
+      id: bigint
+      transaction_date?: string | null
+      receipt_id?: bigint | null
+      sub_receipt_ids?: bigint[]
+      use_currency?: boolean
+      expense_application_purchase_line_currency?: {
+        currency_id?: bigint
+        currency_code?: string
+        exchange_rate?: string | null
+      } | null
+      expense_application_lines?: {
+        id: bigint
+        description?: string | null
+        amount?: bigint
+        expense_application_line_template_id?: bigint | null
+        expense_application_line_currency_amount?: {
+          currency_amount?: string | null
+          system_calc_amount?: bigint
+        } | null
+        custom_values?: {
+          key: string
+          type:
+            | 'single_line_string'
+            | 'multi_line_string'
+            | 'date'
+            | 'date_range'
+            | 'datetime'
+            | 'pulldown'
+            | 'radio_button'
+            | 'checkbox'
+            | 'number'
+          value: any | null
         }[]
-      | undefined
+        amount_calculate_result?: {
+          calculated_amount: bigint
+          applied_rule: {
+            condition: ExpenseApplicationLineTemplateAmountCalculationCondition
+            formula: string
+          }
+          evaluated_as: { group_id: bigint | null; position_id: bigint | null }
+        } | null
+        tag_assignment?: 'application' | 'line'
+        section_id?: bigint | null
+        tag_ids?: bigint[]
+        segment_1_tag_id?: bigint | null
+        segment_2_tag_id?: bigint | null
+        segment_3_tag_id?: bigint | null
+      }[]
+    }[]
     deal_id: bigint | null
-    deal_status: 'settled' | 'unsettled'
+    deal_status: 'settled' | 'unsettled' | null
     applicant_id: bigint
-    proxy_applicant_id?: (bigint | null) | undefined
+    proxy_applicant_id?: bigint | null
     approvers: {
       step_id: bigint
       user_id: bigint | null
@@ -3767,87 +3428,77 @@ type ExpenseApplicationResponse = {
     }[]
     current_step_id: bigint | null
     current_round: bigint
-    parent_id?: (bigint | null) | undefined
-    parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | undefined
-    segment_1_tag_id?: (bigint | null) | undefined
-    segment_2_tag_id?: (bigint | null) | undefined
-    segment_3_tag_id?: (bigint | null) | undefined
+    parent_id?: bigint | null
+    parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | null
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
   }
 }
 type ExpenseApplicationUpdateParams = {
   company_id: bigint
   title: string
-  issue_date?: string | undefined
-  description?: string | undefined
-  section_id?: bigint | undefined
-  tag_ids?: bigint[] | undefined
-  purchase_lines?:
-    | {
-        id?: bigint | undefined
-        transaction_date: string
-        receipt_id?: bigint | undefined
-        sub_receipt_ids?: bigint[] | undefined
-        use_currency?: boolean | undefined
-        expense_application_purchase_line_currency?:
-          | {
-              currency_id?: bigint | undefined
-              currency_code?: string | undefined
-              exchange_rate?: number | undefined
-            }
-          | undefined
-        expense_application_lines?:
-          | {
-              id?: bigint | undefined
-              description?: string | undefined
-              amount?: bigint | undefined
-              expense_application_line_template_id?: bigint | undefined
-              expense_application_line_currency_amount?:
-                | { currency_amount?: number | undefined }
-                | undefined
-              custom_values?:
-                | {
-                    key: string
-                    type:
-                      | 'single_line_string'
-                      | 'multi_line_string'
-                      | 'date'
-                      | 'date_range'
-                      | 'datetime'
-                      | 'pulldown'
-                      | 'radio_button'
-                      | 'checkbox'
-                      | 'number'
-                    value?: ({ [x: string]: unknown } | null) | undefined
-                  }[]
-                | undefined
-              tag_assignment?: (string | null) | undefined
-              section_id?: (bigint | null) | undefined
-              tag_ids?: bigint[] | undefined
-              segment_1_tag_id?: (bigint | null) | undefined
-              segment_2_tag_id?: (bigint | null) | undefined
-              segment_3_tag_id?: (bigint | null) | undefined
-            }[]
-          | undefined
+  issue_date?: string
+  description?: string
+  section_id?: bigint
+  tag_ids?: bigint[]
+  purchase_lines?: {
+    id?: bigint
+    transaction_date: string
+    receipt_id?: bigint
+    sub_receipt_ids?: bigint[]
+    use_currency?: boolean
+    expense_application_purchase_line_currency?: {
+      currency_id?: bigint
+      currency_code?: string
+      exchange_rate?: number
+    }
+    expense_application_lines?: {
+      id?: bigint
+      description?: string
+      amount?: bigint
+      expense_application_line_template_id?: bigint
+      expense_application_line_currency_amount?: { currency_amount?: number }
+      custom_values?: {
+        key: string
+        type:
+          | 'single_line_string'
+          | 'multi_line_string'
+          | 'date'
+          | 'date_range'
+          | 'datetime'
+          | 'pulldown'
+          | 'radio_button'
+          | 'checkbox'
+          | 'number'
+        value?: any | null
       }[]
-    | undefined
-  approval_flow_route_id?: bigint | undefined
-  approver_id?: bigint | undefined
-  applicant_group_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
-  draft?: boolean | undefined
-  parent_id?: (bigint | null) | undefined
-  parent_type?: string | undefined
-  segment_1_tag_id?: bigint | undefined
-  segment_2_tag_id?: bigint | undefined
-  segment_3_tag_id?: bigint | undefined
+      tag_assignment?: string | null
+      section_id?: bigint | null
+      tag_ids?: bigint[]
+      segment_1_tag_id?: bigint | null
+      segment_2_tag_id?: bigint | null
+      segment_3_tag_id?: bigint | null
+    }[]
+  }[]
+  approval_flow_route_id?: bigint
+  approver_id?: bigint
+  applicant_group_id?: bigint | null
+  approval_flow_group_id?: bigint | null
+  draft?: boolean
+  parent_id?: bigint | null
+  parent_type?: string
+  segment_1_tag_id?: bigint
+  segment_2_tag_id?: bigint
+  segment_3_tag_id?: bigint
 }
 type ExpenseApplicationActionCreateParams = {
   company_id: bigint
   approval_action: 'approve' | 'force_approve' | 'cancel' | 'reject' | 'feedback' | 'force_feedback'
   target_step_id: bigint
   target_round: bigint
-  next_approver_id?: (bigint | null) | undefined
-  next_group_id?: (bigint | null) | undefined
+  next_approver_id?: bigint | null
+  next_group_id?: bigint | null
 }
 type ExpenseApplicationParentApprovableRequestUpdateParams = {
   company_id: bigint
@@ -3867,7 +3518,7 @@ type ExpenseApplicationCurrencyParams = {
   name: string
   code: string
   search_status: 'usable' | 'unusable'
-  description?: (string | null) | undefined
+  description?: string | null
 }
 type ExpenseApplicationForm = {
   section_setting: 'optional' | 'required'
@@ -3879,7 +3530,7 @@ type ExpenseApplicationForm = {
   description_setting: 'optional' | 'required'
   commuter_pass_deduction: 'disable' | 'enable'
   default_flow_route_src_id: bigint | null
-  traffic_line_template_src_id?: (bigint | null) | undefined
+  traffic_line_template_src_id?: bigint | null
   observer_addition: 'disable' | 'enable'
   receipt_partner_name_setting: 'optional' | 'required' | 'disable'
   default_title: string
@@ -3902,7 +3553,7 @@ type ExpenseApplicationFormParams = {
   description_setting: 'optional' | 'required'
   commuter_pass_deduction: 'disable' | 'enable'
   default_flow_route_src_id: bigint | null
-  traffic_line_template_src_id?: (bigint | null) | undefined
+  traffic_line_template_src_id?: bigint | null
   observer_addition: 'disable' | 'enable'
   receipt_partner_name_setting: 'optional' | 'required' | 'disable'
   default_title: string
@@ -3924,7 +3575,7 @@ type ExpenseApplicationAmountCalculationCreateParams = {
     | {
         key: string
         type: 'date_range'
-        value: { start_date: string | null; end_date: string | null }
+        value: { start_date: string | null; end_date: string | null } | null
       }
     | { key: string; type: 'datetime'; value: string | null }
     | { key: string; type: 'number'; value: number | null }
@@ -3943,7 +3594,7 @@ type ExpenseApplicationAmountCalculationResponse = {
   evaluated_as: { group_id: bigint | null; position_id: bigint | null }
 }
 type ExpenseApplicationLineTemplateCustomFormPart = {
-  id?: bigint | undefined
+  id?: bigint
   key: string
   name: string
   type:
@@ -3958,10 +3609,24 @@ type ExpenseApplicationLineTemplateCustomFormPart = {
     | 'radio_button'
   required: boolean
   annotation: string | null
-  default_value: (string | null) | number
+  default_value: ((string | null) | number) | null
   unit: string | null
   options: { value: string; calculation_value: number | null }[]
 }
+type ExpenseApplicationLineTemplateAmountCalculationSetting =
+  | { method: 'none' }
+  | { method: 'fixed'; fixed_amount: bigint }
+  | {
+      method: 'formula'
+      rounding: 'omit' | 'round_up' | 'round'
+      rules: {
+        condition:
+          | { type: 'applicant_position'; match: 'any_of' | 'none_of'; position_ids: bigint[] }
+          | { type: 'unsupported' }
+        formula: string
+      }[]
+      default_formula: string | null
+    }
 type ExpenseApplicationLineTemplate = {
   id: bigint
   source_line_template_id: bigint
@@ -3973,24 +3638,24 @@ type ExpenseApplicationLineTemplate = {
   description: string | null
   line_description: string | null
   required_receipt: boolean
-  line_content_setting?: 'optional' | 'required' | 'disable' | undefined
-  custom_form_parts?: ExpenseApplicationLineTemplateCustomFormPart[] | undefined
-  amount_calculation_setting?: {} | undefined
+  line_content_setting?: 'optional' | 'required' | 'disable'
+  custom_form_parts?: ExpenseApplicationLineTemplateCustomFormPart[]
+  amount_calculation_setting?: ExpenseApplicationLineTemplateAmountCalculationSetting
 }
 type ExpenseApplicationLineTemplateParams = {
   company_id: bigint
   name: string
   account_item_id: bigint
-  item_id?: bigint | undefined
+  item_id?: bigint
   tax_code: bigint
-  description?: string | undefined
-  line_description?: string | undefined
-  required_receipt?: boolean | undefined
-  line_content_setting?: 'optional' | 'required' | 'disable' | undefined
-  available_section_ids?: bigint[] | undefined
-  available_user_ids?: bigint[] | undefined
-  custom_form_parts?: ExpenseApplicationLineTemplateCustomFormPart[] | undefined
-  amount_calculation_setting?: {} | undefined
+  description?: string
+  line_description?: string
+  required_receipt?: boolean
+  line_content_setting?: 'optional' | 'required' | 'disable'
+  available_section_ids?: bigint[]
+  available_user_ids?: bigint[]
+  custom_form_parts?: ExpenseApplicationLineTemplateCustomFormPart[]
+  amount_calculation_setting?: ExpenseApplicationLineTemplateAmountCalculationSetting
 }
 type ExpenseApplicationLineTemplateResponse = {
   expense_application_line_template: ExpenseApplicationLineTemplate
@@ -4003,8 +3668,8 @@ type PaymentRequestsIndexResponse = {
     application_date: string
     total_amount: bigint
     status: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
-    deal_id?: (bigint | null) | undefined
-    deal_status?: 'settled' | 'unsettled' | undefined
+    deal_id?: bigint | null
+    deal_status?: 'settled' | 'unsettled' | null
     applicant_id: bigint
     approvers: {
       step_id: bigint
@@ -4035,58 +3700,57 @@ type PaymentRequestsIndexResponse = {
     partner_id: bigint | null
     partner_code: string | null
     partner_name: string | null
-    qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified' | undefined
-    input_mode?: 'inclusive' | 'exclusive' | undefined
+    qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified'
+    input_mode?: 'inclusive' | 'exclusive'
   }[]
 }
 type PaymentRequestCreateParams = {
   company_id: bigint
   title: string
-  application_date?: string | undefined
-  description?: string | undefined
+  application_date?: string
+  description?: string
   payment_request_lines: {
-    line_type?: 'deal_line' | 'negative_line' | 'withholding_tax' | undefined
-    description?: string | undefined
+    line_type?: 'deal_line' | 'negative_line' | 'withholding_tax'
+    description?: string
     amount: bigint
-    account_item_id?: (bigint | null) | undefined
-    tax_code?: bigint | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
+    account_item_id?: bigint | null
+    tax_code?: bigint
+    item_id?: bigint
+    section_id?: bigint
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
   }[]
-  approver_id?: bigint | undefined
+  approver_id?: bigint
   approval_flow_route_id: bigint
-  applicant_group_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
-  parent_id?: (bigint | null) | undefined
-  parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | undefined
+  applicant_group_id?: bigint | null
+  approval_flow_group_id?: bigint | null
+  parent_id?: bigint | null
+  parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | null
   draft: boolean
-  document_code?: string | undefined
-  receipt_ids?: bigint[] | undefined
+  document_code?: string
+  receipt_ids?: bigint[]
   issue_date: string
-  payment_date?: (string | null) | undefined
+  payment_date?: string | null
   payment_method?:
     | 'none'
     | 'domestic_bank_transfer'
     | 'abroad_bank_transfer'
     | 'account_transfer'
     | 'credit_card'
-    | undefined
-  partner_id?: (bigint | null) | undefined
-  partner_code?: (string | null) | undefined
-  bank_code?: string | undefined
-  bank_name?: string | undefined
-  bank_name_kana?: string | undefined
-  branch_code?: string | undefined
-  branch_name?: string | undefined
-  branch_kana?: string | undefined
-  account_name?: string | undefined
-  account_number?: string | undefined
-  account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other' | undefined
-  qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified' | undefined
+  partner_id?: bigint | null
+  partner_code?: string | null
+  bank_code?: string
+  bank_name?: string
+  bank_name_kana?: string
+  branch_code?: string
+  branch_name?: string
+  branch_kana?: string
+  account_name?: string
+  account_number?: string
+  account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+  qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified'
 }
 type PaymentRequestResponse = {
   payment_request: {
@@ -4107,12 +3771,12 @@ type PaymentRequestResponse = {
       item_id: bigint | null
       section_id: bigint | null
       tag_ids: bigint[]
-      segment_1_tag_id?: (bigint | null) | undefined
-      segment_2_tag_id?: (bigint | null) | undefined
-      segment_3_tag_id?: (bigint | null) | undefined
+      segment_1_tag_id?: bigint | null
+      segment_2_tag_id?: bigint | null
+      segment_3_tag_id?: bigint | null
     }[]
     deal_id: bigint | null
-    deal_status: 'settled' | 'unsettled'
+    deal_status: 'settled' | 'unsettled' | null
     applicant_id: bigint
     approvers: {
       step_id: bigint
@@ -4138,8 +3802,8 @@ type PaymentRequestResponse = {
     }[]
     current_step_id: bigint | null
     current_round: bigint
-    parent_id?: (bigint | null) | undefined
-    parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | undefined
+    parent_id?: bigint | null
+    parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | null
     document_code: string
     receipt_ids: bigint[]
     issue_date: string
@@ -4151,7 +3815,7 @@ type PaymentRequestResponse = {
       | 'account_transfer'
       | 'credit_card'
     partner_id: bigint | null
-    partner_code?: (string | null) | undefined
+    partner_code?: string | null
     partner_name: string | null
     bank_name: string
     bank_name_kana: string
@@ -4159,69 +3823,68 @@ type PaymentRequestResponse = {
     branch_name: string
     branch_kana: string
     branch_code: string
-    account_type: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+    account_type: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other' | null
     account_number: string
     account_name: string
-    qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified' | undefined
+    qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified'
   }
 }
 type PaymentRequestUpdateParams = {
   company_id: bigint
   title: string
-  application_date?: string | undefined
-  description?: string | undefined
+  application_date?: string
+  description?: string
   payment_request_lines: {
-    id?: bigint | undefined
-    line_type?: 'deal_line' | 'negative_line' | 'withholding_tax' | undefined
-    description?: string | undefined
+    id?: bigint
+    line_type?: 'deal_line' | 'negative_line' | 'withholding_tax'
+    description?: string
     amount: bigint
-    account_item_id?: (bigint | null) | undefined
-    tax_code?: bigint | undefined
-    item_id?: bigint | undefined
-    section_id?: bigint | undefined
-    tag_ids?: bigint[] | undefined
-    segment_1_tag_id?: bigint | undefined
-    segment_2_tag_id?: bigint | undefined
-    segment_3_tag_id?: bigint | undefined
+    account_item_id?: bigint | null
+    tax_code?: bigint
+    item_id?: bigint
+    section_id?: bigint
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint
+    segment_2_tag_id?: bigint
+    segment_3_tag_id?: bigint
   }[]
-  approver_id?: bigint | undefined
+  approver_id?: bigint
   approval_flow_route_id: bigint
-  applicant_group_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
-  parent_id?: (bigint | null) | undefined
-  parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | undefined
+  applicant_group_id?: bigint | null
+  approval_flow_group_id?: bigint | null
+  parent_id?: bigint | null
+  parent_type?: 'ApprovalRequest' | 'PurchaseRequest' | null
   draft: boolean
-  document_code?: string | undefined
-  receipt_ids?: bigint[] | undefined
+  document_code?: string
+  receipt_ids?: bigint[]
   issue_date: string
-  payment_date?: (string | null) | undefined
+  payment_date?: string | null
   payment_method?:
     | 'none'
     | 'domestic_bank_transfer'
     | 'abroad_bank_transfer'
     | 'account_transfer'
     | 'credit_card'
-    | undefined
-  partner_id?: (bigint | null) | undefined
-  partner_code?: (string | null) | undefined
-  bank_code?: string | undefined
-  bank_name?: string | undefined
-  bank_name_kana?: string | undefined
-  branch_code?: string | undefined
-  branch_name?: string | undefined
-  branch_kana?: string | undefined
-  account_name?: string | undefined
-  account_number?: string | undefined
-  account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other' | undefined
-  qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified' | undefined
+  partner_id?: bigint | null
+  partner_code?: string | null
+  bank_code?: string
+  bank_name?: string
+  bank_name_kana?: string
+  branch_code?: string
+  branch_name?: string
+  branch_kana?: string
+  account_name?: string
+  account_number?: string
+  account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+  qualified_invoice_status?: 'qualified' | 'not_qualified' | 'unspecified'
 }
 type PaymentRequestActionCreateParams = {
   company_id: bigint
   approval_action: 'approve' | 'force_approve' | 'cancel' | 'reject' | 'feedback' | 'force_feedback'
   target_step_id: bigint
   target_round: bigint
-  next_approver_id?: (bigint | null) | undefined
-  next_group_id?: (bigint | null) | undefined
+  next_approver_id?: bigint | null
+  next_group_id?: bigint | null
 }
 type ApprovalRequestsIndexResponse = {
   approval_requests: {
@@ -4254,21 +3917,21 @@ type ApprovalRequestsIndexResponse = {
     current_round: bigint
     deal_id: bigint | null
     manual_journal_id: bigint | null
-    deal_status: 'settled' | 'unsettled'
+    deal_status: 'settled' | 'unsettled' | null
   }[]
 }
 type ApprovalRequestCreateParams = {
   company_id: bigint
-  application_date?: string | undefined
+  application_date?: string
   approval_flow_route_id: bigint
   form_id: bigint
-  approver_id?: bigint | undefined
-  applicant_group_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
+  approver_id?: bigint
+  applicant_group_id?: bigint | null
+  approval_flow_group_id?: bigint | null
   draft: boolean
-  parent_id?: bigint | undefined
+  parent_id?: bigint
   request_items: {
-    id?: bigint | undefined
+    id?: bigint
     type?:
       | 'title'
       | 'single_line'
@@ -4280,8 +3943,7 @@ type ApprovalRequestCreateParams = {
       | 'receipt'
       | 'section'
       | 'partner'
-      | undefined
-    value?: string | undefined
+    value?: string
   }[]
 }
 type ApprovalRequestResponse = {
@@ -4337,7 +3999,7 @@ type ApprovalRequestResponse = {
     approval_request_form: {
       parts: {
         id: bigint
-        order?: bigint | undefined
+        order?: bigint
         type?:
           | 'title'
           | 'single_line'
@@ -4351,30 +4013,29 @@ type ApprovalRequestResponse = {
           | 'partner'
           | 'ninja_sign_document'
           | 'freee_sign_document'
-          | undefined
-        label?: string | undefined
-        annotation?: (string | null) | undefined
-        required?: (boolean | null) | undefined
-        values?: ({ name: string; order: bigint }[] | null) | undefined
-        max_amount?: (bigint | null) | undefined
-        min_amount?: (bigint | null) | undefined
+        label?: string
+        annotation?: string | null
+        required?: boolean | null
+        values?: { name: string; order: bigint }[] | null
+        max_amount?: bigint | null
+        min_amount?: bigint | null
       }[]
     }
     deal_id: bigint | null
     manual_journal_id: bigint | null
-    deal_status: 'settled' | 'unsettled'
+    deal_status: 'settled' | 'unsettled' | null
   }
 }
 type ApprovalRequestUpdateParams = {
   company_id: bigint
-  application_date?: string | undefined
+  application_date?: string
   approval_flow_route_id: bigint
-  approver_id?: bigint | undefined
-  applicant_group_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
+  approver_id?: bigint
+  applicant_group_id?: bigint | null
+  approval_flow_group_id?: bigint | null
   draft: boolean
   request_items: {
-    id?: bigint | undefined
+    id?: bigint
     type?:
       | 'title'
       | 'single_line'
@@ -4386,8 +4047,7 @@ type ApprovalRequestUpdateParams = {
       | 'receipt'
       | 'section'
       | 'partner'
-      | undefined
-    value?: string | undefined
+    value?: string
   }[]
 }
 type ApprovalRequestActionCreateParams = {
@@ -4395,8 +4055,8 @@ type ApprovalRequestActionCreateParams = {
   approval_action: 'approve' | 'force_approve' | 'cancel' | 'reject' | 'feedback' | 'force_feedback'
   target_step_id: bigint
   target_round: number
-  next_approver_id?: (bigint | null) | undefined
-  next_group_id?: (bigint | null) | undefined
+  next_approver_id?: bigint | null
+  next_group_id?: bigint | null
 }
 type ApprovalRequestFormIndexResponse = {
   approval_request_forms: {
@@ -4419,32 +4079,29 @@ type ApprovalRequestFormResponse = {
     status: 'draft' | 'active'
     created_date: string
     form_order: bigint | null
-    parts?:
-      | {
-          id: bigint
-          order?: bigint | undefined
-          type?:
-            | 'title'
-            | 'single_line'
-            | 'multi_line'
-            | 'select'
-            | 'checkbox'
-            | 'date'
-            | 'amount'
-            | 'receipt'
-            | 'section'
-            | 'partner'
-            | 'ninja_sign_document'
-            | 'freee_sign_document'
-            | undefined
-          label?: string | undefined
-          annotation?: (string | null) | undefined
-          required?: (boolean | null) | undefined
-          values?: ({ name: string; order: bigint }[] | null) | undefined
-          max_amount?: (bigint | null) | undefined
-          min_amount?: (bigint | null) | undefined
-        }[]
-      | undefined
+    parts?: {
+      id: bigint
+      order?: bigint
+      type?:
+        | 'title'
+        | 'single_line'
+        | 'multi_line'
+        | 'select'
+        | 'checkbox'
+        | 'date'
+        | 'amount'
+        | 'receipt'
+        | 'section'
+        | 'partner'
+        | 'ninja_sign_document'
+        | 'freee_sign_document'
+      label?: string
+      annotation?: string | null
+      required?: boolean | null
+      values?: { name: string; order: bigint }[] | null
+      max_amount?: bigint | null
+      min_amount?: bigint | null
+    }[]
     route_setting_count: bigint
   }
 }
@@ -4460,70 +4117,57 @@ type PurchaseRequestsIndexResponse = {
     form_id: bigint
     amount: bigint
     budget_amount: bigint
-    applicant?: ({ id: bigint; user_name?: string | undefined } | null) | undefined
+    applicant?: { id: bigint; user_name?: string } | null
   }[]
-  total_count?: bigint | undefined
+  total_count?: bigint
 }
 type PurchaseRequestCreateParams = {
   company_id: bigint
   purchase_request_form_id: bigint
   status: 'draft' | 'in_progress'
-  applicant_group_id?: (bigint | null) | undefined
-  title?: (string | null) | undefined
-  description?: (string | null) | undefined
-  occurrence_start_date?: (string | null) | undefined
-  occurrence_end_date?: (string | null) | undefined
-  approval_flow_route_id?: (bigint | null) | undefined
-  approval_flow_approver_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
-  observer_user_ids?: bigint[] | undefined
-  parent_id?: (bigint | null) | undefined
-  parent_type?: (string | null) | undefined
-  resubmission_from_purchase_request_id?: (bigint | null) | undefined
-  purchase_request_lines?:
-    | {
-        line_order?: bigint | undefined
-        amount: bigint
-        content?: string | undefined
-        selected_payment_methods?: string[] | undefined
-        receipt_ids?: bigint[] | undefined
-        receipt_field_values?:
-          | { field_id: bigint; receipt_ids?: bigint[] | undefined }[]
-          | undefined
-        section_id?: (bigint | null) | undefined
-        partner_id?: (bigint | null) | undefined
-        item_id?: (bigint | null) | undefined
-        tag_ids?: bigint[] | undefined
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-        scheduled_purchase_date?: (string | null) | undefined
-        scheduled_purchase_end_date?: (string | null) | undefined
-      }[]
-    | undefined
-  purchase_request_custom_values?:
-    | {
-        id?: bigint | undefined
-        custom_form_part_id: bigint
-        json_value?:
-          | {
-              single_line_string?: (string | null) | undefined
-              multi_line_string?: (string | null) | undefined
-              single_date?: (string | null) | undefined
-              date_range?:
-                | ({
-                    start_date?: (string | null) | undefined
-                    end_date?: (string | null) | undefined
-                  } | null)
-                | undefined
-              number?: (number | null) | undefined
-              pulldown?: (string | null) | undefined
-              checkbox?: string[] | undefined
-              radio_button?: (string | null) | undefined
-            }
-          | undefined
-      }[]
-    | undefined
+  applicant_group_id?: bigint | null
+  title?: string | null
+  description?: string | null
+  occurrence_start_date?: string | null
+  occurrence_end_date?: string | null
+  approval_flow_route_id?: bigint | null
+  approval_flow_approver_id?: bigint | null
+  approval_flow_group_id?: bigint | null
+  observer_user_ids?: bigint[]
+  parent_id?: bigint | null
+  parent_type?: string | null
+  resubmission_from_purchase_request_id?: bigint | null
+  purchase_request_lines?: {
+    line_order?: bigint
+    amount: bigint
+    content?: string
+    selected_payment_methods?: string[]
+    receipt_ids?: bigint[]
+    receipt_field_values?: { field_id: bigint; receipt_ids?: bigint[] }[]
+    section_id?: bigint | null
+    partner_id?: bigint | null
+    item_id?: bigint | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
+    scheduled_purchase_date?: string | null
+    scheduled_purchase_end_date?: string | null
+  }[]
+  purchase_request_custom_values?: {
+    id?: bigint
+    custom_form_part_id: bigint
+    json_value?: {
+      single_line_string?: string | null
+      multi_line_string?: string | null
+      single_date?: string | null
+      date_range?: { start_date?: string | null; end_date?: string | null } | null
+      number?: number | null
+      pulldown?: string | null
+      checkbox?: string[]
+      radio_button?: string | null
+    }
+  }[]
 }
 type PurchaseRequestDetailResponse = {
   purchase_request: {
@@ -4531,88 +4175,46 @@ type PurchaseRequestDetailResponse = {
     user_id: bigint
     title: string
     application_date: string
-    occurrence_start_date?: (string | null) | undefined
-    occurrence_end_date?: (string | null) | undefined
+    occurrence_start_date?: string | null
+    occurrence_end_date?: string | null
     purchase_request_code: string
-    description?: (string | null) | undefined
-    budget_amount?: (bigint | null) | undefined
-    current_step_id?: (bigint | null) | undefined
+    description?: string | null
+    budget_amount?: bigint | null
+    current_step_id?: bigint | null
     status: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
     approvable: boolean
-    default_route_src_id?: (bigint | null) | undefined
-    from_resubmission_purchase_request_id?: (bigint | null) | undefined
-    to_resubmission_purchase_request_id?: (bigint | null) | undefined
+    default_route_src_id?: bigint | null
+    from_resubmission_purchase_request_id?: bigint | null
+    to_resubmission_purchase_request_id?: bigint | null
     purchase_request_lines: {
       id: bigint
       purchase_request_id: bigint
       line_order: bigint
-      amount?: (bigint | null) | undefined
-      selected_payment_methods?: (string[] | null) | undefined
-      content?: (string | null) | undefined
-      scheduled_purchase_date?: (string | null) | undefined
-      scheduled_purchase_end_date?: (string | null) | undefined
-      section?:
-        | ({
-            id?: bigint | undefined
-            name?: string | undefined
-            category_name?: string | undefined
-          } | null)
-        | undefined
-      partner?:
-        | ({
-            id?: bigint | undefined
-            name?: string | undefined
-            category_name?: string | undefined
-          } | null)
-        | undefined
-      item?:
-        | ({
-            id?: bigint | undefined
-            name?: string | undefined
-            category_name?: string | undefined
-          } | null)
-        | undefined
-      segment_1_tag?:
-        | ({
-            id?: bigint | undefined
-            name?: string | undefined
-            category_name?: string | undefined
-          } | null)
-        | undefined
-      segment_2_tag?:
-        | ({
-            id?: bigint | undefined
-            name?: string | undefined
-            category_name?: string | undefined
-          } | null)
-        | undefined
-      segment_3_tag?:
-        | ({
-            id?: bigint | undefined
-            name?: string | undefined
-            category_name?: string | undefined
-          } | null)
-        | undefined
-      tags?:
-        | {
-            id?: bigint | undefined
-            name?: string | undefined
-            category_name?: string | undefined
-          }[]
-        | undefined
+      amount?: bigint | null
+      selected_payment_methods?: string[] | null
+      content?: string | null
+      scheduled_purchase_date?: string | null
+      scheduled_purchase_end_date?: string | null
+      section?: { id?: bigint; name?: string; category_name?: string } | null
+      partner?: { id?: bigint; name?: string; category_name?: string } | null
+      item?: { id?: bigint; name?: string; category_name?: string } | null
+      segment_1_tag?: { id?: bigint; name?: string; category_name?: string } | null
+      segment_2_tag?: { id?: bigint; name?: string; category_name?: string } | null
+      segment_3_tag?: { id?: bigint; name?: string; category_name?: string } | null
+      tags?: { id?: bigint; name?: string; category_name?: string }[]
     }[]
     purchase_request_custom_values: {
       id: bigint
       purchase_request_id: bigint
       custom_form_id: bigint
       custom_form_part_id: bigint
-      json_value?: ({ [x: string]: unknown } | null) | undefined
+      json_value?: any | null
     }[]
     approval_flow_approvers: {
-      step_id?: (bigint | null) | undefined
-      user_id?: bigint | undefined
-      is_force_action?: boolean | undefined
-      status?: string | undefined
+      step_id?: bigint | null
+      user_id?: bigint
+      is_force_action?: boolean
+      status?: string
     }[]
   }
 }
@@ -4620,59 +4222,46 @@ type PurchaseRequestUpdateParams = {
   company_id: bigint
   purchase_request_form_id: bigint
   status: 'draft' | 'in_progress'
-  applicant_group_id?: (bigint | null) | undefined
-  title?: string | undefined
-  description?: (string | null) | undefined
-  occurrence_start_date?: (string | null) | undefined
-  occurrence_end_date?: (string | null) | undefined
-  approval_flow_route_id?: (bigint | null) | undefined
-  approval_flow_approver_id?: (bigint | null) | undefined
-  approval_flow_group_id?: (bigint | null) | undefined
-  purchase_request_lines?:
-    | {
-        id?: bigint | undefined
-        line_order?: bigint | undefined
-        amount: bigint
-        content?: string | undefined
-        selected_payment_methods?: string[] | undefined
-        receipt_ids?: bigint[] | undefined
-        receipt_field_values?:
-          | { field_id: bigint; receipt_ids?: bigint[] | undefined }[]
-          | undefined
-        section_id?: (bigint | null) | undefined
-        partner_id?: (bigint | null) | undefined
-        item_id?: (bigint | null) | undefined
-        tag_ids?: bigint[] | undefined
-        segment_1_tag_id?: (bigint | null) | undefined
-        segment_2_tag_id?: (bigint | null) | undefined
-        segment_3_tag_id?: (bigint | null) | undefined
-        scheduled_purchase_date?: (string | null) | undefined
-        scheduled_purchase_end_date?: (string | null) | undefined
-      }[]
-    | undefined
-  purchase_request_custom_values?:
-    | {
-        id?: bigint | undefined
-        custom_form_part_id: bigint
-        json_value?:
-          | {
-              single_line_string?: (string | null) | undefined
-              multi_line_string?: (string | null) | undefined
-              single_date?: (string | null) | undefined
-              date_range?:
-                | ({
-                    start_date?: (string | null) | undefined
-                    end_date?: (string | null) | undefined
-                  } | null)
-                | undefined
-              number?: (number | null) | undefined
-              pulldown?: (string | null) | undefined
-              checkbox?: string[] | undefined
-              radio_button?: (string | null) | undefined
-            }
-          | undefined
-      }[]
-    | undefined
+  applicant_group_id?: bigint | null
+  title?: string
+  description?: string | null
+  occurrence_start_date?: string | null
+  occurrence_end_date?: string | null
+  approval_flow_route_id?: bigint | null
+  approval_flow_approver_id?: bigint | null
+  approval_flow_group_id?: bigint | null
+  purchase_request_lines?: {
+    id?: bigint
+    line_order?: bigint
+    amount: bigint
+    content?: string
+    selected_payment_methods?: string[]
+    receipt_ids?: bigint[]
+    receipt_field_values?: { field_id: bigint; receipt_ids?: bigint[] }[]
+    section_id?: bigint | null
+    partner_id?: bigint | null
+    item_id?: bigint | null
+    tag_ids?: bigint[]
+    segment_1_tag_id?: bigint | null
+    segment_2_tag_id?: bigint | null
+    segment_3_tag_id?: bigint | null
+    scheduled_purchase_date?: string | null
+    scheduled_purchase_end_date?: string | null
+  }[]
+  purchase_request_custom_values?: {
+    id?: bigint
+    custom_form_part_id: bigint
+    json_value?: {
+      single_line_string?: string | null
+      multi_line_string?: string | null
+      single_date?: string | null
+      date_range?: { start_date?: string | null; end_date?: string | null } | null
+      number?: number | null
+      pulldown?: string | null
+      checkbox?: string[]
+      radio_button?: string | null
+    }
+  }[]
 }
 type PurchaseRequestFormIndexResponse = {
   total_count: bigint
@@ -4682,119 +4271,107 @@ type PurchaseRequestFormIndexResponse = {
     description: string | null
     status: 'draft' | 'active' | 'deleted'
     form_order: bigint | null
+    route_setting_count: bigint
   }[]
 }
 type PurchaseRequestFormDetailResponse = {
   type: string
   purchase_request_setting: {
-    id?: (bigint | null) | undefined
-    status?: string | undefined
-    form_order?: (bigint | null) | undefined
-    default_flow_route_src_id?: (bigint | null) | undefined
-    default_title?: (string | null) | undefined
-    default_content?: (string | null) | undefined
-    name?: string | undefined
-    title_annotation?: (string | null) | undefined
-    description?: (string | null) | undefined
-    description_setting?: string | undefined
-    content_setting?: string | undefined
-    payment_method_setting?: string | undefined
-    receipt_setting?: string | undefined
-    section_setting?: string | undefined
-    section_annotation?: (string | null) | undefined
-    partner_setting?: string | undefined
-    partner_annotation?: (string | null) | undefined
-    item_setting?: string | undefined
-    item_annotation?: (string | null) | undefined
-    tag_setting?: string | undefined
-    tag_annotation?: (string | null) | undefined
-    segment_1_tag_setting?: string | undefined
-    segment_1_tag_annotation?: (string | null) | undefined
-    segment_2_tag_setting?: string | undefined
-    segment_2_tag_annotation?: (string | null) | undefined
-    segment_3_tag_setting?: string | undefined
-    segment_3_tag_annotation?: (string | null) | undefined
-    scheduled_purchase_date_setting?: string | undefined
-    observer_addition?: string | undefined
-    content_display_name?: string | undefined
-    content_annotation?: (string | null) | undefined
-    scheduled_purchase_date_display_name?: string | undefined
-    scheduled_purchase_date_annotation?: (string | null) | undefined
-    enable_scheduled_purchase_date_range?: boolean | undefined
-    specified_payment_methods?: (string[] | null) | undefined
-    payment_method_display_name?: string | undefined
-    payment_method_annotation?: (string | null) | undefined
-    receipt_display_name?: string | undefined
-    receipt_annotation?: (string | null) | undefined
-    description_annotation?: (string | null) | undefined
-    amount_display_name?: string | undefined
-    amount_annotation?: (string | null) | undefined
-    occurrence_date_setting?: string | undefined
-    occurrence_date_display_name?: string | undefined
-    occurrence_date_annotation?: (string | null) | undefined
-    enable_occurrence_date_range?: boolean | undefined
+    id?: bigint | null
+    status?: string
+    form_order?: bigint | null
+    default_flow_route_src_id?: bigint | null
+    default_title?: string | null
+    default_content?: string | null
+    name?: string
+    title_annotation?: string | null
+    description?: string | null
+    description_setting?: string
+    content_setting?: string
+    payment_method_setting?: string
+    receipt_setting?: string
+    section_setting?: string
+    section_annotation?: string | null
+    partner_setting?: string
+    partner_annotation?: string | null
+    item_setting?: string
+    item_annotation?: string | null
+    tag_setting?: string
+    tag_annotation?: string | null
+    segment_1_tag_setting?: string
+    segment_1_tag_annotation?: string | null
+    segment_2_tag_setting?: string
+    segment_2_tag_annotation?: string | null
+    segment_3_tag_setting?: string
+    segment_3_tag_annotation?: string | null
+    scheduled_purchase_date_setting?: string
+    observer_addition?: string
+    content_display_name?: string
+    content_annotation?: string | null
+    scheduled_purchase_date_display_name?: string
+    scheduled_purchase_date_annotation?: string | null
+    enable_scheduled_purchase_date_range?: boolean
+    specified_payment_methods?: string[] | null
+    payment_method_display_name?: string
+    payment_method_annotation?: string | null
+    receipt_display_name?: string
+    receipt_annotation?: string | null
+    description_annotation?: string | null
+    amount_display_name?: string
+    amount_annotation?: string | null
+    occurrence_date_setting?: string
+    occurrence_date_display_name?: string
+    occurrence_date_annotation?: string | null
+    enable_occurrence_date_range?: boolean
     receipt_fields?:
-      | (
-          | {
-              id?: (bigint | null) | undefined
-              display_name?: string | undefined
-              annotation?: (string | null) | undefined
-              line_order?: number | undefined
-              setting?: string | undefined
-            }[]
-          | null
-        )
-      | undefined
-    tax_exclusive_setting?: string | undefined
-    freee_card_issue_setting?: string | undefined
-    default_observers?:
       | {
-          user_id?: (bigint | null) | undefined
-          user_name?: string | undefined
-          user_deleted?: boolean | undefined
+          id?: bigint | null
+          display_name?: string
+          annotation?: string | null
+          line_order?: number
+          setting?: string
         }[]
-      | undefined
-    virtual_card_issuance_setting?:
-      | ({
-          card_name_annotation?: (string | null) | undefined
-          amount_limit_setting?: string | undefined
-          amount_limit_type_options?: (string | null) | undefined
-          monthly_amount_limit?: (bigint | null) | undefined
-          total_amount_limit?: (bigint | null) | undefined
-          total_amount_limit_annotation?: (string | null) | undefined
-          ends_at_setting?: string | undefined
-          ends_at_annotation?: (string | null) | undefined
-          memo_setting?: string | undefined
-          memo_annotation?: (string | null) | undefined
-          notification_setting?: string | undefined
-          notification_threshold_amount?: (bigint | null) | undefined
-          use_usage_report?: boolean | undefined
-        } | null)
-      | undefined
+      | null
+    tax_exclusive_setting?: string
+    freee_card_issue_setting?: string
+    default_observers?: { user_id?: bigint | null; user_name?: string; user_deleted?: boolean }[]
+    virtual_card_issuance_setting?: {
+      card_name_annotation?: string | null
+      amount_limit_setting?: string
+      amount_limit_type_options?: string | null
+      monthly_amount_limit?: bigint | null
+      total_amount_limit?: bigint | null
+      total_amount_limit_annotation?: string | null
+      ends_at_setting?: string
+      ends_at_annotation?: string | null
+      memo_setting?: string
+      memo_annotation?: string | null
+      notification_setting?: string
+      notification_threshold_amount?: bigint | null
+      use_usage_report?: boolean
+    } | null
   }
   custom_form: {
-    id?: (bigint | null) | undefined
-    parts?:
-      | {
-          id?: (bigint | null) | undefined
-          display_name?: string | undefined
-          setting?: string | undefined
-          type_name?: string | undefined
-          default_value?: ({ [x: string]: unknown } | null) | undefined
-          unit?: (string | null) | undefined
-          annotation?: (string | null) | undefined
-          line_order?: number | undefined
-          selectable_value?: (string[] | null) | undefined
-        }[]
-      | undefined
+    id?: bigint | null
+    parts?: {
+      id?: bigint | null
+      display_name?: string
+      setting?: string
+      type_name?: string
+      default_value?: { [key: string]: unknown } | null
+      unit?: string | null
+      annotation?: string | null
+      line_order?: number
+      selectable_value?: string[] | null
+    }[]
   } | null
-  flow_routes: { id?: bigint | undefined; src_id?: bigint | undefined; name?: string | undefined }[]
+  flow_routes: { id?: bigint; src_id?: bigint; name?: string }[]
 }
 type PurchaseRequestActionCreateParams = {
   company_id: bigint
   do_action: 'apply' | 'approve' | 'reject' | 'feedback'
-  next_approver_id?: (bigint | null) | undefined
-  next_group_id?: (bigint | null) | undefined
+  next_approver_id?: bigint | null
+  next_group_id?: bigint | null
 }
 type PurchaseRequestPurchaseBudgetResponse = {
   tracking_status: 'in_progress' | 'approved' | 'not_tracked'
@@ -4816,7 +4393,7 @@ type PurchaseRequestPurchaseBudgetResponse = {
         | 'deal'
       id: string | null
       display_name: string | null
-      workflow_status: 'in_progress' | 'approved' | 'feedback'
+      workflow_status: 'in_progress' | 'approved' | 'feedback' | null
     }
   }[]
 }
@@ -4870,28 +4447,26 @@ type ApprovalFlowRouteResponse = {
         | 'or_position'
         | 'switchable'
       users_ids: bigint[]
-      approver_determination_type?: 'applicant_group' | undefined
-      group?: ({ id: bigint; name: string } | null) | undefined
-      position_types?: { id: bigint; name: string }[] | undefined
-      switching_rules?:
-        | {
-            next_step_id: bigint
-            conditions: {
-              switch_evaluation_key?:
-                | 'total_amount_jpy'
-                | 'applicant_position_type'
-                | 'no_approver_present'
-                | undefined
-              operator:
-                | 'greater_than_or_equal'
-                | 'less_than_or_equal'
-                | 'contains'
-                | 'not_contains'
-                | 'of'
-              values: string[]
-            }[]
-          }[]
-        | undefined
+      approver_determination_type?: 'applicant_group' | null
+      group?: { id: bigint; name: string } | null
+      position_types?: { id: bigint; name: string }[]
+      switching_rules?: {
+        next_step_id: bigint
+        conditions: {
+          switch_evaluation_key?:
+            | 'total_amount_jpy'
+            | 'applicant_position_type'
+            | 'no_approver_present'
+            | null
+          operator:
+            | 'greater_than_or_equal'
+            | 'less_than_or_equal'
+            | 'contains'
+            | 'not_contains'
+            | 'of'
+          values: string[]
+        }[]
+      }[]
     }[]
   }
 }
@@ -4901,16 +4476,16 @@ type SegmentTag = {
   description: string | null
   shortcut1: string | null
   shortcut2: string | null
-  code?: (string | null) | undefined
+  code?: string | null
   update_date: string
 }
 type SegmentTagParams = {
   company_id: bigint
   name: string
-  description?: (string | null) | undefined
-  shortcut1?: (string | null) | undefined
-  shortcut2?: (string | null) | undefined
-  code?: (string | null) | undefined
+  description?: string | null
+  shortcut1?: string | null
+  shortcut2?: string | null
+  code?: string | null
 }
 type SegmentTagResponse = { segment_tag: SegmentTag }
 type FixedAssetResponse = {
@@ -4959,7 +4534,7 @@ type AccountGroupCreateParams = {
   company_id: bigint
   name: string
   account_category_id: bigint
-  index?: bigint | undefined
+  index?: bigint
 }
 type AccountGroupCreateResponse = {
   account_group: {
@@ -4979,12 +4554,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
+                keyword?: string
               }
             }
             output: PartnersResponse
@@ -4994,12 +4569,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
+                keyword?: string
               }
             }
             output: BadRequestError
@@ -5009,12 +4584,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
+                keyword?: string
               }
             }
             output: UnauthorizedError
@@ -5024,12 +4599,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
+                keyword?: string
               }
             }
             output: ForbiddenError
@@ -5039,12 +4614,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
+                keyword?: string
               }
             }
             output: InternalServerError
@@ -5087,44 +4662,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/partners/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: PartnerResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: PartnerUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PartnerUpdateParams } & {
               form: PartnerUpdateParams
             }
             output: PartnerResponse
@@ -5132,7 +4707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: PartnerUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PartnerUpdateParams } & {
               form: PartnerUpdateParams
             }
             output: BadRequestError
@@ -5140,7 +4715,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: PartnerUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PartnerUpdateParams } & {
               form: PartnerUpdateParams
             }
             output: UnauthorizedError
@@ -5148,7 +4723,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: PartnerUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PartnerUpdateParams } & {
               form: PartnerUpdateParams
             }
             output: ForbiddenError
@@ -5156,7 +4731,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: PartnerUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PartnerUpdateParams } & {
               form: PartnerUpdateParams
             }
             output: BadRequestNotFoundError
@@ -5164,7 +4739,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: PartnerUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PartnerUpdateParams } & {
               form: PartnerUpdateParams
             }
             output: InternalServerError
@@ -5173,37 +4748,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -5271,153 +4846,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 company_id: bigint
                 partner: {
                   name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
+                  available?: boolean
+                  shortcut1?: string
+                  shortcut2?: string
+                  org_code?: 1n | 2n | null
+                  country_code?: 'JP' | 'ZZ'
+                  long_name?: string
+                  name_kana?: string
+                  default_title?: string
+                  phone?: string
+                  contact_name?: string
+                  email?: string
+                  payer_walletable_id?: bigint | null
+                  transfer_fee_handling_side?: 'payer' | 'payee'
+                  qualified_invoice_issuer?: boolean
+                  invoice_registration_number?: string | null
+                  address_attributes?: {
+                    zipcode?: string
+                    prefecture_code?: bigint
+                    street_name1?: string
+                    street_name2?: string
+                  }
+                  partner_doc_setting_attributes?: {
+                    sending_method?:
+                      | 'email'
+                      | 'posting'
+                      | 'email_and_posting'
+                      | 'pdf_delivery'
+                      | 'pdf_delivery_and_posting'
+                      | null
+                  }
+                  partner_bank_account_attributes?: {
+                    bank_name?: string
+                    bank_name_kana?: string
+                    bank_code?: string
+                    branch_name?: string
+                    branch_kana?: string
+                    branch_code?: string
+                    account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+                    account_number?: string
+                    long_account_name?: string
+                    account_name?: string
+                  }
+                  payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
+                  invoice_payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                partner: {
-                  name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: PartnerResponse
             outputFormat: 'json'
             status: 200
@@ -5429,153 +4912,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 company_id: bigint
                 partner: {
                   name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
+                  available?: boolean
+                  shortcut1?: string
+                  shortcut2?: string
+                  org_code?: 1n | 2n | null
+                  country_code?: 'JP' | 'ZZ'
+                  long_name?: string
+                  name_kana?: string
+                  default_title?: string
+                  phone?: string
+                  contact_name?: string
+                  email?: string
+                  payer_walletable_id?: bigint | null
+                  transfer_fee_handling_side?: 'payer' | 'payee'
+                  qualified_invoice_issuer?: boolean
+                  invoice_registration_number?: string | null
+                  address_attributes?: {
+                    zipcode?: string
+                    prefecture_code?: bigint
+                    street_name1?: string
+                    street_name2?: string
+                  }
+                  partner_doc_setting_attributes?: {
+                    sending_method?:
+                      | 'email'
+                      | 'posting'
+                      | 'email_and_posting'
+                      | 'pdf_delivery'
+                      | 'pdf_delivery_and_posting'
+                      | null
+                  }
+                  partner_bank_account_attributes?: {
+                    bank_name?: string
+                    bank_name_kana?: string
+                    bank_code?: string
+                    branch_name?: string
+                    branch_kana?: string
+                    branch_code?: string
+                    account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+                    account_number?: string
+                    long_account_name?: string
+                    account_name?: string
+                  }
+                  payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
+                  invoice_payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                partner: {
-                  name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: PartnerResponse
             outputFormat: 'json'
             status: 201
@@ -5587,153 +4978,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 company_id: bigint
                 partner: {
                   name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
+                  available?: boolean
+                  shortcut1?: string
+                  shortcut2?: string
+                  org_code?: 1n | 2n | null
+                  country_code?: 'JP' | 'ZZ'
+                  long_name?: string
+                  name_kana?: string
+                  default_title?: string
+                  phone?: string
+                  contact_name?: string
+                  email?: string
+                  payer_walletable_id?: bigint | null
+                  transfer_fee_handling_side?: 'payer' | 'payee'
+                  qualified_invoice_issuer?: boolean
+                  invoice_registration_number?: string | null
+                  address_attributes?: {
+                    zipcode?: string
+                    prefecture_code?: bigint
+                    street_name1?: string
+                    street_name2?: string
+                  }
+                  partner_doc_setting_attributes?: {
+                    sending_method?:
+                      | 'email'
+                      | 'posting'
+                      | 'email_and_posting'
+                      | 'pdf_delivery'
+                      | 'pdf_delivery_and_posting'
+                      | null
+                  }
+                  partner_bank_account_attributes?: {
+                    bank_name?: string
+                    bank_name_kana?: string
+                    bank_code?: string
+                    branch_name?: string
+                    branch_kana?: string
+                    branch_code?: string
+                    account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+                    account_number?: string
+                    long_account_name?: string
+                    account_name?: string
+                  }
+                  payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
+                  invoice_payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                partner: {
-                  name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
@@ -5745,153 +5044,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 company_id: bigint
                 partner: {
                   name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
+                  available?: boolean
+                  shortcut1?: string
+                  shortcut2?: string
+                  org_code?: 1n | 2n | null
+                  country_code?: 'JP' | 'ZZ'
+                  long_name?: string
+                  name_kana?: string
+                  default_title?: string
+                  phone?: string
+                  contact_name?: string
+                  email?: string
+                  payer_walletable_id?: bigint | null
+                  transfer_fee_handling_side?: 'payer' | 'payee'
+                  qualified_invoice_issuer?: boolean
+                  invoice_registration_number?: string | null
+                  address_attributes?: {
+                    zipcode?: string
+                    prefecture_code?: bigint
+                    street_name1?: string
+                    street_name2?: string
+                  }
+                  partner_doc_setting_attributes?: {
+                    sending_method?:
+                      | 'email'
+                      | 'posting'
+                      | 'email_and_posting'
+                      | 'pdf_delivery'
+                      | 'pdf_delivery_and_posting'
+                      | null
+                  }
+                  partner_bank_account_attributes?: {
+                    bank_name?: string
+                    bank_name_kana?: string
+                    bank_code?: string
+                    branch_name?: string
+                    branch_kana?: string
+                    branch_code?: string
+                    account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+                    account_number?: string
+                    long_account_name?: string
+                    account_name?: string
+                  }
+                  payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
+                  invoice_payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                partner: {
-                  name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
@@ -5903,153 +5110,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 company_id: bigint
                 partner: {
                   name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
+                  available?: boolean
+                  shortcut1?: string
+                  shortcut2?: string
+                  org_code?: 1n | 2n | null
+                  country_code?: 'JP' | 'ZZ'
+                  long_name?: string
+                  name_kana?: string
+                  default_title?: string
+                  phone?: string
+                  contact_name?: string
+                  email?: string
+                  payer_walletable_id?: bigint | null
+                  transfer_fee_handling_side?: 'payer' | 'payee'
+                  qualified_invoice_issuer?: boolean
+                  invoice_registration_number?: string | null
+                  address_attributes?: {
+                    zipcode?: string
+                    prefecture_code?: bigint
+                    street_name1?: string
+                    street_name2?: string
+                  }
+                  partner_doc_setting_attributes?: {
+                    sending_method?:
+                      | 'email'
+                      | 'posting'
+                      | 'email_and_posting'
+                      | 'pdf_delivery'
+                      | 'pdf_delivery_and_posting'
+                      | null
+                  }
+                  partner_bank_account_attributes?: {
+                    bank_name?: string
+                    bank_name_kana?: string
+                    bank_code?: string
+                    branch_name?: string
+                    branch_kana?: string
+                    branch_code?: string
+                    account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+                    account_number?: string
+                    long_account_name?: string
+                    account_name?: string
+                  }
+                  payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
+                  invoice_payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                partner: {
-                  name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -6061,153 +5176,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 company_id: bigint
                 partner: {
                   name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
+                  available?: boolean
+                  shortcut1?: string
+                  shortcut2?: string
+                  org_code?: 1n | 2n | null
+                  country_code?: 'JP' | 'ZZ'
+                  long_name?: string
+                  name_kana?: string
+                  default_title?: string
+                  phone?: string
+                  contact_name?: string
+                  email?: string
+                  payer_walletable_id?: bigint | null
+                  transfer_fee_handling_side?: 'payer' | 'payee'
+                  qualified_invoice_issuer?: boolean
+                  invoice_registration_number?: string | null
+                  address_attributes?: {
+                    zipcode?: string
+                    prefecture_code?: bigint
+                    street_name1?: string
+                    street_name2?: string
+                  }
+                  partner_doc_setting_attributes?: {
+                    sending_method?:
+                      | 'email'
+                      | 'posting'
+                      | 'email_and_posting'
+                      | 'pdf_delivery'
+                      | 'pdf_delivery_and_posting'
+                      | null
+                  }
+                  partner_bank_account_attributes?: {
+                    bank_name?: string
+                    bank_name_kana?: string
+                    bank_code?: string
+                    branch_name?: string
+                    branch_kana?: string
+                    branch_code?: string
+                    account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+                    account_number?: string
+                    long_account_name?: string
+                    account_name?: string
+                  }
+                  payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
+                  invoice_payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                partner: {
-                  name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
@@ -6219,153 +5242,61 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 company_id: bigint
                 partner: {
                   name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
+                  available?: boolean
+                  shortcut1?: string
+                  shortcut2?: string
+                  org_code?: 1n | 2n | null
+                  country_code?: 'JP' | 'ZZ'
+                  long_name?: string
+                  name_kana?: string
+                  default_title?: string
+                  phone?: string
+                  contact_name?: string
+                  email?: string
+                  payer_walletable_id?: bigint | null
+                  transfer_fee_handling_side?: 'payer' | 'payee'
+                  qualified_invoice_issuer?: boolean
+                  invoice_registration_number?: string | null
+                  address_attributes?: {
+                    zipcode?: string
+                    prefecture_code?: bigint
+                    street_name1?: string
+                    street_name2?: string
+                  }
+                  partner_doc_setting_attributes?: {
+                    sending_method?:
+                      | 'email'
+                      | 'posting'
+                      | 'email_and_posting'
+                      | 'pdf_delivery'
+                      | 'pdf_delivery_and_posting'
+                      | null
+                  }
+                  partner_bank_account_attributes?: {
+                    bank_name?: string
+                    bank_name_kana?: string
+                    bank_code?: string
+                    branch_name?: string
+                    branch_kana?: string
+                    branch_code?: string
+                    account_type?: 'ordinary' | 'checking' | 'earmarked' | 'savings' | 'other'
+                    account_number?: string
+                    long_account_name?: string
+                    account_name?: string
+                  }
+                  payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
+                  invoice_payment_term_attributes?: {
+                    cutoff_day?: bigint
+                    additional_months?: bigint
+                    fixed_day?: bigint
+                  } | null
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                partner: {
-                  name: string
-                  available?: boolean | undefined
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                  org_code?: 1n | 2n | undefined
-                  country_code?: 'JP' | 'ZZ' | undefined
-                  long_name?: string | undefined
-                  name_kana?: string | undefined
-                  default_title?: string | undefined
-                  phone?: string | undefined
-                  contact_name?: string | undefined
-                  email?: string | undefined
-                  payer_walletable_id?: (bigint | null) | undefined
-                  transfer_fee_handling_side?: 'payer' | 'payee' | undefined
-                  qualified_invoice_issuer?: boolean | undefined
-                  invoice_registration_number?: (string | null) | undefined
-                  address_attributes?:
-                    | {
-                        zipcode?: string | undefined
-                        prefecture_code?: bigint | undefined
-                        street_name1?: string | undefined
-                        street_name2?: string | undefined
-                      }
-                    | undefined
-                  partner_doc_setting_attributes?:
-                    | {
-                        sending_method?:
-                          | 'email'
-                          | 'posting'
-                          | 'email_and_posting'
-                          | 'pdf_delivery'
-                          | 'pdf_delivery_and_posting'
-                          | undefined
-                      }
-                    | undefined
-                  partner_bank_account_attributes?:
-                    | {
-                        bank_name?: string | undefined
-                        bank_name_kana?: string | undefined
-                        bank_code?: string | undefined
-                        branch_name?: string | undefined
-                        branch_kana?: string | undefined
-                        branch_code?: string | undefined
-                        account_type?:
-                          | 'ordinary'
-                          | 'checking'
-                          | 'earmarked'
-                          | 'savings'
-                          | 'other'
-                          | undefined
-                        account_number?: string | undefined
-                        long_account_name?: string | undefined
-                        account_name?: string | undefined
-                      }
-                    | undefined
-                  payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                  invoice_payment_term_attributes?:
-                    | ({
-                        cutoff_day?: bigint | undefined
-                        additional_months?: bigint | undefined
-                        fixed_day?: bigint | undefined
-                      } | null)
-                    | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -6375,31 +5306,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/forms/selectables': {
       $get:
         | {
-            input: { query: { company_id: bigint; includes?: 'account_item' | undefined } }
+            input: { query: { company_id: unknown; includes?: 'account_item' } }
             output: SelectablesIndexResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { company_id: bigint; includes?: 'account_item' | undefined } }
+            input: { query: { company_id: unknown; includes?: 'account_item' } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { company_id: bigint; includes?: 'account_item' | undefined } }
+            input: { query: { company_id: unknown; includes?: 'account_item' } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { company_id: bigint; includes?: 'account_item' | undefined } }
+            input: { query: { company_id: unknown; includes?: 'account_item' } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { company_id: bigint; includes?: 'account_item' | undefined } }
+            input: { query: { company_id: unknown; includes?: 'account_item' } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -6409,44 +5340,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/account_items/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: AccountItemResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: AccountItemUpdateParams } & {
+            input: { param: { id: unknown } } & { json: AccountItemUpdateParams } & {
               form: AccountItemUpdateParams
             }
             output: AccountItemResponse
@@ -6454,7 +5385,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: AccountItemUpdateParams } & {
+            input: { param: { id: unknown } } & { json: AccountItemUpdateParams } & {
               form: AccountItemUpdateParams
             }
             output: BadRequestError
@@ -6462,7 +5393,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: AccountItemUpdateParams } & {
+            input: { param: { id: unknown } } & { json: AccountItemUpdateParams } & {
               form: AccountItemUpdateParams
             }
             output: UnauthorizedError
@@ -6470,7 +5401,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: AccountItemUpdateParams } & {
+            input: { param: { id: unknown } } & { json: AccountItemUpdateParams } & {
               form: AccountItemUpdateParams
             }
             output: ForbiddenError
@@ -6478,7 +5409,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: AccountItemUpdateParams } & {
+            input: { param: { id: unknown } } & { json: AccountItemUpdateParams } & {
               form: AccountItemUpdateParams
             }
             output: InternalServerError
@@ -6486,7 +5417,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { id: bigint } } & { json: AccountItemUpdateParams } & {
+            input: { param: { id: unknown } } & { json: AccountItemUpdateParams } & {
               form: AccountItemUpdateParams
             }
             output: ServiceUnavailableError
@@ -6495,31 +5426,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -6531,11 +5462,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                base_date?: string | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                base_date?: string
+                start_update_date?: string
+                end_update_date?: string
+                keyword?: string
               }
             }
             output: AccountItemsResponse
@@ -6545,11 +5476,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                base_date?: string | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                base_date?: string
+                start_update_date?: string
+                end_update_date?: string
+                keyword?: string
               }
             }
             output: BadRequestError
@@ -6559,11 +5490,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                base_date?: string | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                base_date?: string
+                start_update_date?: string
+                end_update_date?: string
+                keyword?: string
               }
             }
             output: UnauthorizedError
@@ -6573,11 +5504,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                base_date?: string | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                base_date?: string
+                start_update_date?: string
+                end_update_date?: string
+                keyword?: string
               }
             }
             output: ForbiddenError
@@ -6587,11 +5518,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                base_date?: string | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                keyword?: string | undefined
+                company_id: unknown
+                base_date?: string
+                start_update_date?: string
+                end_update_date?: string
+                keyword?: string
               }
             }
             output: InternalServerError
@@ -6639,40 +5570,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 company_id: bigint
                 account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
+                  name?: string
+                  shortcut?: string
+                  shortcut_num?: string
                   tax_code: bigint
                   group_name: string
                   account_category_id: bigint
                   corresponding_income_id: bigint
                   corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
+                  accumulated_dep_account_item_id?: bigint
+                  searchable?: bigint
+                  items?: { id?: bigint }[]
+                  partners?: { id?: bigint }[]
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
-                  tax_code: bigint
-                  group_name: string
-                  account_category_id: bigint
-                  corresponding_income_id: bigint
-                  corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: AccountItemResponse
             outputFormat: 'json'
             status: 200
@@ -6683,40 +5595,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 company_id: bigint
                 account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
+                  name?: string
+                  shortcut?: string
+                  shortcut_num?: string
                   tax_code: bigint
                   group_name: string
                   account_category_id: bigint
                   corresponding_income_id: bigint
                   corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
+                  accumulated_dep_account_item_id?: bigint
+                  searchable?: bigint
+                  items?: { id?: bigint }[]
+                  partners?: { id?: bigint }[]
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
-                  tax_code: bigint
-                  group_name: string
-                  account_category_id: bigint
-                  corresponding_income_id: bigint
-                  corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: AccountItemResponse
             outputFormat: 'json'
             status: 201
@@ -6727,40 +5620,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 company_id: bigint
                 account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
+                  name?: string
+                  shortcut?: string
+                  shortcut_num?: string
                   tax_code: bigint
                   group_name: string
                   account_category_id: bigint
                   corresponding_income_id: bigint
                   corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
+                  accumulated_dep_account_item_id?: bigint
+                  searchable?: bigint
+                  items?: { id?: bigint }[]
+                  partners?: { id?: bigint }[]
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
-                  tax_code: bigint
-                  group_name: string
-                  account_category_id: bigint
-                  corresponding_income_id: bigint
-                  corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
@@ -6771,40 +5645,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 company_id: bigint
                 account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
+                  name?: string
+                  shortcut?: string
+                  shortcut_num?: string
                   tax_code: bigint
                   group_name: string
                   account_category_id: bigint
                   corresponding_income_id: bigint
                   corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
+                  accumulated_dep_account_item_id?: bigint
+                  searchable?: bigint
+                  items?: { id?: bigint }[]
+                  partners?: { id?: bigint }[]
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
-                  tax_code: bigint
-                  group_name: string
-                  account_category_id: bigint
-                  corresponding_income_id: bigint
-                  corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
@@ -6815,40 +5670,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 company_id: bigint
                 account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
+                  name?: string
+                  shortcut?: string
+                  shortcut_num?: string
                   tax_code: bigint
                   group_name: string
                   account_category_id: bigint
                   corresponding_income_id: bigint
                   corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
+                  accumulated_dep_account_item_id?: bigint
+                  searchable?: bigint
+                  items?: { id?: bigint }[]
+                  partners?: { id?: bigint }[]
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
-                  tax_code: bigint
-                  group_name: string
-                  account_category_id: bigint
-                  corresponding_income_id: bigint
-                  corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -6859,40 +5695,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 company_id: bigint
                 account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
+                  name?: string
+                  shortcut?: string
+                  shortcut_num?: string
                   tax_code: bigint
                   group_name: string
                   account_category_id: bigint
                   corresponding_income_id: bigint
                   corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
+                  accumulated_dep_account_item_id?: bigint
+                  searchable?: bigint
+                  items?: { id?: bigint }[]
+                  partners?: { id?: bigint }[]
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
-                  tax_code: bigint
-                  group_name: string
-                  account_category_id: bigint
-                  corresponding_income_id: bigint
-                  corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -6903,40 +5720,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 company_id: bigint
                 account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
+                  name?: string
+                  shortcut?: string
+                  shortcut_num?: string
                   tax_code: bigint
                   group_name: string
                   account_category_id: bigint
                   corresponding_income_id: bigint
                   corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
+                  accumulated_dep_account_item_id?: bigint
+                  searchable?: bigint
+                  items?: { id?: bigint }[]
+                  partners?: { id?: bigint }[]
                 }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                account_item: {
-                  name?: string | undefined
-                  shortcut?: string | undefined
-                  shortcut_num?: string | undefined
-                  tax_code: bigint
-                  group_name: string
-                  account_category_id: bigint
-                  corresponding_income_id: bigint
-                  corresponding_expense_id: bigint
-                  accumulated_dep_account_item_id?: bigint | undefined
-                  searchable?: bigint | undefined
-                  items?: { id?: bigint | undefined }[] | undefined
-                  partners?: { id?: bigint | undefined }[] | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ServiceUnavailableError
             outputFormat: 'json'
             status: 503
@@ -6948,11 +5746,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: { tags: Tag[] }
@@ -6962,11 +5760,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -6976,11 +5774,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -6990,11 +5788,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -7004,11 +5802,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -7051,111 +5849,111 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/tags/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: TagResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: TagParams } & { form: TagParams }
+            input: { param: { id: unknown } } & { json: TagParams } & { form: TagParams }
             output: TagResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: TagParams } & { form: TagParams }
+            input: { param: { id: unknown } } & { json: TagParams } & { form: TagParams }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: TagParams } & { form: TagParams }
+            input: { param: { id: unknown } } & { json: TagParams } & { form: TagParams }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: TagParams } & { form: TagParams }
+            input: { param: { id: unknown } } & { json: TagParams } & { form: TagParams }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: TagParams } & { form: TagParams }
+            input: { param: { id: unknown } } & { json: TagParams } & { form: TagParams }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: TagParams } & { form: TagParams }
+            input: { param: { id: unknown } } & { json: TagParams } & { form: TagParams }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -7166,11 +5964,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-              }
+              query: { company_id: unknown; start_update_date?: string; end_update_date?: string }
             }
             output: { sections: Section[] }
             outputFormat: 'json'
@@ -7178,11 +5972,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-              }
+              query: { company_id: unknown; start_update_date?: string; end_update_date?: string }
             }
             output: BadRequestError
             outputFormat: 'json'
@@ -7190,11 +5980,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-              }
+              query: { company_id: unknown; start_update_date?: string; end_update_date?: string }
             }
             output: UnauthorizedError
             outputFormat: 'json'
@@ -7202,11 +5988,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-              }
+              query: { company_id: unknown; start_update_date?: string; end_update_date?: string }
             }
             output: ForbiddenError
             outputFormat: 'json'
@@ -7214,11 +5996,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-              }
+              query: { company_id: unknown; start_update_date?: string; end_update_date?: string }
             }
             output: InternalServerError
             outputFormat: 'json'
@@ -7266,111 +6044,111 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/sections/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: SectionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: SectionParams } & { form: SectionParams }
+            input: { param: { id: unknown } } & { json: SectionParams } & { form: SectionParams }
             output: SectionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: SectionParams } & { form: SectionParams }
+            input: { param: { id: unknown } } & { json: SectionParams } & { form: SectionParams }
             output: BadRequestError | MessagesError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: SectionParams } & { form: SectionParams }
+            input: { param: { id: unknown } } & { json: SectionParams } & { form: SectionParams }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: SectionParams } & { form: SectionParams }
+            input: { param: { id: unknown } } & { json: SectionParams } & { form: SectionParams }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: SectionParams } & { form: SectionParams }
+            input: { param: { id: unknown } } & { json: SectionParams } & { form: SectionParams }
             output: BadRequestNotFoundError | MessagesError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: SectionParams } & { form: SectionParams }
+            input: { param: { id: unknown } } & { json: SectionParams } & { form: SectionParams }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError | MessagesError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError | MessagesError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -7386,25 +6164,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 section: {
                   name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
+                  long_name?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
+                  parent_code?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                section: {
-                  name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: SectionResponse
             outputFormat: 'json'
             status: 200
@@ -7416,25 +6182,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 section: {
                   name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
+                  long_name?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
+                  parent_code?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                section: {
-                  name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: SectionResponse
             outputFormat: 'json'
             status: 201
@@ -7446,25 +6200,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 section: {
                   name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
+                  long_name?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
+                  parent_code?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                section: {
-                  name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: BadRequestError | MessagesError
             outputFormat: 'json'
             status: 400
@@ -7476,25 +6218,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 section: {
                   name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
+                  long_name?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
+                  parent_code?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                section: {
-                  name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
@@ -7506,25 +6236,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 section: {
                   name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
+                  long_name?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
+                  parent_code?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                section: {
-                  name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -7536,25 +6254,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 code: string
                 section: {
                   name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
+                  long_name?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
+                  parent_code?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                section: {
-                  name: string
-                  long_name?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                  parent_code?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -7566,15 +6272,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                invoice_number?: string | undefined
-                description?: string | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                invoice_number?: string
+                description?: string
                 invoice_status?:
                   | 'draft'
                   | 'applying'
@@ -7583,10 +6289,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'approved'
                   | 'unsubmitted'
                   | 'submitted'
-                  | undefined
-                payment_status?: 'unsettled' | 'settled' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payment_status?: 'unsettled' | 'settled'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InvoiceIndexResponse
@@ -7596,15 +6301,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                invoice_number?: string | undefined
-                description?: string | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                invoice_number?: string
+                description?: string
                 invoice_status?:
                   | 'draft'
                   | 'applying'
@@ -7613,10 +6318,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'approved'
                   | 'unsubmitted'
                   | 'submitted'
-                  | undefined
-                payment_status?: 'unsettled' | 'settled' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payment_status?: 'unsettled' | 'settled'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -7626,15 +6330,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                invoice_number?: string | undefined
-                description?: string | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                invoice_number?: string
+                description?: string
                 invoice_status?:
                   | 'draft'
                   | 'applying'
@@ -7643,10 +6347,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'approved'
                   | 'unsubmitted'
                   | 'submitted'
-                  | undefined
-                payment_status?: 'unsettled' | 'settled' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payment_status?: 'unsettled' | 'settled'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -7656,15 +6359,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                invoice_number?: string | undefined
-                description?: string | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                invoice_number?: string
+                description?: string
                 invoice_status?:
                   | 'draft'
                   | 'applying'
@@ -7673,10 +6376,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'approved'
                   | 'unsubmitted'
                   | 'submitted'
-                  | undefined
-                payment_status?: 'unsettled' | 'settled' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payment_status?: 'unsettled' | 'settled'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -7686,15 +6388,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                invoice_number?: string | undefined
-                description?: string | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                invoice_number?: string
+                description?: string
                 invoice_status?:
                   | 'draft'
                   | 'applying'
@@ -7703,10 +6405,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'approved'
                   | 'unsubmitted'
                   | 'submitted'
-                  | undefined
-                payment_status?: 'unsettled' | 'settled' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payment_status?: 'unsettled' | 'settled'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestNotFoundError
@@ -7716,15 +6417,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                invoice_number?: string | undefined
-                description?: string | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                invoice_number?: string
+                description?: string
                 invoice_status?:
                   | 'draft'
                   | 'applying'
@@ -7733,10 +6434,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'approved'
                   | 'unsubmitted'
                   | 'submitted'
-                  | undefined
-                payment_status?: 'unsettled' | 'settled' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payment_status?: 'unsettled' | 'settled'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -7748,37 +6448,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/invoices/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InvoiceResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -7790,16 +6490,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                quotation_number?: string | undefined
-                description?: string | undefined
-                quotation_status?: 'all' | 'unsubmitted' | 'submitted' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                quotation_number?: string
+                description?: string
+                quotation_status?: 'all' | 'unsubmitted' | 'submitted'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: QuotationIndexResponse
@@ -7809,16 +6509,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                quotation_number?: string | undefined
-                description?: string | undefined
-                quotation_status?: 'all' | 'unsubmitted' | 'submitted' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                quotation_number?: string
+                description?: string
+                quotation_status?: 'all' | 'unsubmitted' | 'submitted'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -7828,16 +6528,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                quotation_number?: string | undefined
-                description?: string | undefined
-                quotation_status?: 'all' | 'unsubmitted' | 'submitted' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                quotation_number?: string
+                description?: string
+                quotation_status?: 'all' | 'unsubmitted' | 'submitted'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -7847,16 +6547,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                quotation_number?: string | undefined
-                description?: string | undefined
-                quotation_status?: 'all' | 'unsubmitted' | 'submitted' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                quotation_number?: string
+                description?: string
+                quotation_status?: 'all' | 'unsubmitted' | 'submitted'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -7866,16 +6566,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                quotation_number?: string | undefined
-                description?: string | undefined
-                quotation_status?: 'all' | 'unsubmitted' | 'submitted' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                quotation_number?: string
+                description?: string
+                quotation_status?: 'all' | 'unsubmitted' | 'submitted'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestNotFoundError
@@ -7885,16 +6585,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                quotation_number?: string | undefined
-                description?: string | undefined
-                quotation_status?: 'all' | 'unsubmitted' | 'submitted' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                partner_id?: unknown
+                partner_code?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                quotation_number?: string
+                description?: string
+                quotation_status?: 'all' | 'unsubmitted' | 'submitted'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -7906,37 +6606,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/quotations/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: QuotationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -7948,22 +6648,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                account_item_id?: bigint | undefined
-                partner_code?: string | undefined
-                status?: 'unsettled' | 'settled' | undefined
-                type?: 'income' | 'expense' | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                start_renew_date?: string | undefined
-                end_renew_date?: string | undefined
-                min_due_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                accruals?: 'without' | 'with' | undefined
+                company_id: unknown
+                partner_id?: unknown
+                account_item_id?: unknown
+                partner_code?: string
+                status?: 'unsettled' | 'settled'
+                type?: 'income' | 'expense'
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                start_renew_date?: string
+                end_renew_date?: string
+                min_due_amount?: unknown
+                offset?: unknown
+                limit?: unknown
+                accruals?: 'without' | 'with'
               }
             }
             output: { deals: Deal[]; meta: { total_count: bigint } }
@@ -7973,22 +6673,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                account_item_id?: bigint | undefined
-                partner_code?: string | undefined
-                status?: 'unsettled' | 'settled' | undefined
-                type?: 'income' | 'expense' | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                start_renew_date?: string | undefined
-                end_renew_date?: string | undefined
-                min_due_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                accruals?: 'without' | 'with' | undefined
+                company_id: unknown
+                partner_id?: unknown
+                account_item_id?: unknown
+                partner_code?: string
+                status?: 'unsettled' | 'settled'
+                type?: 'income' | 'expense'
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                start_renew_date?: string
+                end_renew_date?: string
+                min_due_amount?: unknown
+                offset?: unknown
+                limit?: unknown
+                accruals?: 'without' | 'with'
               }
             }
             output: BadRequestError
@@ -7998,22 +6698,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                account_item_id?: bigint | undefined
-                partner_code?: string | undefined
-                status?: 'unsettled' | 'settled' | undefined
-                type?: 'income' | 'expense' | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                start_renew_date?: string | undefined
-                end_renew_date?: string | undefined
-                min_due_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                accruals?: 'without' | 'with' | undefined
+                company_id: unknown
+                partner_id?: unknown
+                account_item_id?: unknown
+                partner_code?: string
+                status?: 'unsettled' | 'settled'
+                type?: 'income' | 'expense'
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                start_renew_date?: string
+                end_renew_date?: string
+                min_due_amount?: unknown
+                offset?: unknown
+                limit?: unknown
+                accruals?: 'without' | 'with'
               }
             }
             output: UnauthorizedError
@@ -8023,22 +6723,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                account_item_id?: bigint | undefined
-                partner_code?: string | undefined
-                status?: 'unsettled' | 'settled' | undefined
-                type?: 'income' | 'expense' | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                start_renew_date?: string | undefined
-                end_renew_date?: string | undefined
-                min_due_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                accruals?: 'without' | 'with' | undefined
+                company_id: unknown
+                partner_id?: unknown
+                account_item_id?: unknown
+                partner_code?: string
+                status?: 'unsettled' | 'settled'
+                type?: 'income' | 'expense'
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                start_renew_date?: string
+                end_renew_date?: string
+                min_due_amount?: unknown
+                offset?: unknown
+                limit?: unknown
+                accruals?: 'without' | 'with'
               }
             }
             output: ForbiddenError
@@ -8048,22 +6748,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                account_item_id?: bigint | undefined
-                partner_code?: string | undefined
-                status?: 'unsettled' | 'settled' | undefined
-                type?: 'income' | 'expense' | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                start_renew_date?: string | undefined
-                end_renew_date?: string | undefined
-                min_due_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                accruals?: 'without' | 'with' | undefined
+                company_id: unknown
+                partner_id?: unknown
+                account_item_id?: unknown
+                partner_code?: string
+                status?: 'unsettled' | 'settled'
+                type?: 'income' | 'expense'
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                start_renew_date?: string
+                end_renew_date?: string
+                min_due_amount?: unknown
+                offset?: unknown
+                limit?: unknown
+                accruals?: 'without' | 'with'
               }
             }
             output: BadRequestNotFoundError
@@ -8073,22 +6773,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                partner_id?: bigint | undefined
-                account_item_id?: bigint | undefined
-                partner_code?: string | undefined
-                status?: 'unsettled' | 'settled' | undefined
-                type?: 'income' | 'expense' | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                start_due_date?: string | undefined
-                end_due_date?: string | undefined
-                start_renew_date?: string | undefined
-                end_renew_date?: string | undefined
-                min_due_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                accruals?: 'without' | 'with' | undefined
+                company_id: unknown
+                partner_id?: unknown
+                account_item_id?: unknown
+                partner_code?: string
+                status?: 'unsettled' | 'settled'
+                type?: 'income' | 'expense'
+                start_issue_date?: string
+                end_issue_date?: string
+                start_due_date?: string
+                end_due_date?: string
+                start_renew_date?: string
+                end_renew_date?: string
+                min_due_amount?: unknown
+                offset?: unknown
+                limit?: unknown
+                accruals?: 'without' | 'with'
               }
             }
             output: InternalServerError
@@ -8137,48 +6837,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/deals/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: { company_id: bigint; accruals?: 'without' | 'with' | undefined }
+            input: { param: { id: unknown } } & {
+              query: { company_id: unknown; accruals?: 'without' | 'with' }
             }
             output: DealResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: { company_id: bigint; accruals?: 'without' | 'with' | undefined }
+            input: { param: { id: unknown } } & {
+              query: { company_id: unknown; accruals?: 'without' | 'with' }
             }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: { company_id: bigint; accruals?: 'without' | 'with' | undefined }
+            input: { param: { id: unknown } } & {
+              query: { company_id: unknown; accruals?: 'without' | 'with' }
             }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: { company_id: bigint; accruals?: 'without' | 'with' | undefined }
+            input: { param: { id: unknown } } & {
+              query: { company_id: unknown; accruals?: 'without' | 'with' }
             }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: { company_id: bigint; accruals?: 'without' | 'with' | undefined }
+            input: { param: { id: unknown } } & {
+              query: { company_id: unknown; accruals?: 'without' | 'with' }
             }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: { company_id: bigint; accruals?: 'without' | 'with' | undefined }
+            input: { param: { id: unknown } } & {
+              query: { company_id: unknown; accruals?: 'without' | 'with' }
             }
             output: InternalServerError
             outputFormat: 'json'
@@ -8186,7 +6886,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: DealUpdateParams } & {
+            input: { param: { id: unknown } } & { json: DealUpdateParams } & {
               form: DealUpdateParams
             }
             output: DealResponse
@@ -8194,7 +6894,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: DealUpdateParams } & {
+            input: { param: { id: unknown } } & { json: DealUpdateParams } & {
               form: DealUpdateParams
             }
             output: BadRequestError
@@ -8202,7 +6902,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: DealUpdateParams } & {
+            input: { param: { id: unknown } } & { json: DealUpdateParams } & {
               form: DealUpdateParams
             }
             output: UnauthorizedError
@@ -8210,7 +6910,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: DealUpdateParams } & {
+            input: { param: { id: unknown } } & { json: DealUpdateParams } & {
               form: DealUpdateParams
             }
             output: ForbiddenError
@@ -8218,7 +6918,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: DealUpdateParams } & {
+            input: { param: { id: unknown } } & { json: DealUpdateParams } & {
               form: DealUpdateParams
             }
             output: BadRequestNotFoundError
@@ -8226,7 +6926,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: DealUpdateParams } & {
+            input: { param: { id: unknown } } & { json: DealUpdateParams } & {
               form: DealUpdateParams
             }
             output: InternalServerError
@@ -8235,37 +6935,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -8275,7 +6975,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/deals/:id/renews': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: RenewCreateParams } & {
+            input: { param: { id: unknown } } & { json: RenewCreateParams } & {
               form: RenewCreateParams
             }
             output: DealResponse
@@ -8283,7 +6983,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: RenewCreateParams } & {
+            input: { param: { id: unknown } } & { json: RenewCreateParams } & {
               form: RenewCreateParams
             }
             output: BadRequestError
@@ -8291,7 +6991,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: RenewCreateParams } & {
+            input: { param: { id: unknown } } & { json: RenewCreateParams } & {
               form: RenewCreateParams
             }
             output: UnauthorizedError
@@ -8299,7 +6999,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: RenewCreateParams } & {
+            input: { param: { id: unknown } } & { json: RenewCreateParams } & {
               form: RenewCreateParams
             }
             output: ForbiddenError
@@ -8307,7 +7007,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: RenewCreateParams } & {
+            input: { param: { id: unknown } } & { json: RenewCreateParams } & {
               form: RenewCreateParams
             }
             output: BadRequestNotFoundError
@@ -8315,7 +7015,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: RenewCreateParams } & {
+            input: { param: { id: unknown } } & { json: RenewCreateParams } & {
               form: RenewCreateParams
             }
             output: InternalServerError
@@ -8327,7 +7027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/deals/:id/renews/:renew_id': {
       $put:
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { json: RenewUpdateParams } & {
+            input: { param: { id: unknown; renew_id: unknown } } & { json: RenewUpdateParams } & {
               form: RenewUpdateParams
             }
             output: DealResponse
@@ -8335,7 +7035,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { json: RenewUpdateParams } & {
+            input: { param: { id: unknown; renew_id: unknown } } & { json: RenewUpdateParams } & {
               form: RenewUpdateParams
             }
             output: BadRequestError
@@ -8343,7 +7043,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { json: RenewUpdateParams } & {
+            input: { param: { id: unknown; renew_id: unknown } } & { json: RenewUpdateParams } & {
               form: RenewUpdateParams
             }
             output: UnauthorizedError
@@ -8351,7 +7051,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { json: RenewUpdateParams } & {
+            input: { param: { id: unknown; renew_id: unknown } } & { json: RenewUpdateParams } & {
               form: RenewUpdateParams
             }
             output: ForbiddenError
@@ -8359,7 +7059,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { json: RenewUpdateParams } & {
+            input: { param: { id: unknown; renew_id: unknown } } & { json: RenewUpdateParams } & {
               form: RenewUpdateParams
             }
             output: BadRequestNotFoundError
@@ -8367,7 +7067,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { json: RenewUpdateParams } & {
+            input: { param: { id: unknown; renew_id: unknown } } & { json: RenewUpdateParams } & {
               form: RenewUpdateParams
             }
             output: InternalServerError
@@ -8376,37 +7076,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; renew_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: DealResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; renew_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; renew_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; renew_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; renew_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint; renew_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; renew_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -8416,37 +7128,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/deals/:id/payments': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: PaymentParams } & { form: PaymentParams }
+            input: { param: { id: unknown } } & { json: PaymentParams } & { form: PaymentParams }
             output: DealResponse
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentParams } & { form: PaymentParams }
+            input: { param: { id: unknown } } & { json: PaymentParams } & { form: PaymentParams }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentParams } & { form: PaymentParams }
+            input: { param: { id: unknown } } & { json: PaymentParams } & { form: PaymentParams }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentParams } & { form: PaymentParams }
+            input: { param: { id: unknown } } & { json: PaymentParams } & { form: PaymentParams }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentParams } & { form: PaymentParams }
+            input: { param: { id: unknown } } & { json: PaymentParams } & { form: PaymentParams }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentParams } & { form: PaymentParams }
+            input: { param: { id: unknown } } & { json: PaymentParams } & { form: PaymentParams }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -8456,7 +7168,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/deals/:id/payments/:payment_id': {
       $put:
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { json: PaymentParams } & {
+            input: { param: { id: unknown; payment_id: unknown } } & { json: PaymentParams } & {
               form: PaymentParams
             }
             output: DealResponse
@@ -8464,7 +7176,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { json: PaymentParams } & {
+            input: { param: { id: unknown; payment_id: unknown } } & { json: PaymentParams } & {
               form: PaymentParams
             }
             output: BadRequestError
@@ -8472,7 +7184,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { json: PaymentParams } & {
+            input: { param: { id: unknown; payment_id: unknown } } & { json: PaymentParams } & {
               form: PaymentParams
             }
             output: UnauthorizedError
@@ -8480,7 +7192,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { json: PaymentParams } & {
+            input: { param: { id: unknown; payment_id: unknown } } & { json: PaymentParams } & {
               form: PaymentParams
             }
             output: ForbiddenError
@@ -8488,7 +7200,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { json: PaymentParams } & {
+            input: { param: { id: unknown; payment_id: unknown } } & { json: PaymentParams } & {
               form: PaymentParams
             }
             output: BadRequestNotFoundError
@@ -8496,7 +7208,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { json: PaymentParams } & {
+            input: { param: { id: unknown; payment_id: unknown } } & { json: PaymentParams } & {
               form: PaymentParams
             }
             output: InternalServerError
@@ -8505,37 +7217,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; payment_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; payment_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; payment_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; payment_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; payment_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint; payment_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown; payment_id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -8547,20 +7271,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                entry_side?: 'credit' | 'debit' | undefined
-                account_item_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                segment_1_tag_id?: bigint | undefined
-                segment_2_tag_id?: bigint | undefined
-                segment_3_tag_id?: bigint | undefined
+                company_id: unknown
+                start_issue_date?: string
+                end_issue_date?: string
+                entry_side?: 'credit' | 'debit'
+                account_item_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                segment_1_tag_id?: unknown
+                segment_2_tag_id?: unknown
+                segment_3_tag_id?: unknown
                 comment_status?:
                   | 'posted_with_mention'
                   | 'raised_with_mention'
@@ -8569,13 +7293,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'raised'
                   | 'resolved'
                   | 'none'
-                  | undefined
-                comment_important?: boolean | undefined
-                adjustment?: 'only' | 'without' | undefined
-                txn_number?: string | undefined
-                ref_number?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                comment_important?: string
+                adjustment?: 'only' | 'without'
+                txn_number?: string
+                ref_number?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: { manual_journals: ManualJournal[] }
@@ -8585,20 +7308,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                entry_side?: 'credit' | 'debit' | undefined
-                account_item_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                segment_1_tag_id?: bigint | undefined
-                segment_2_tag_id?: bigint | undefined
-                segment_3_tag_id?: bigint | undefined
+                company_id: unknown
+                start_issue_date?: string
+                end_issue_date?: string
+                entry_side?: 'credit' | 'debit'
+                account_item_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                segment_1_tag_id?: unknown
+                segment_2_tag_id?: unknown
+                segment_3_tag_id?: unknown
                 comment_status?:
                   | 'posted_with_mention'
                   | 'raised_with_mention'
@@ -8607,13 +7330,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'raised'
                   | 'resolved'
                   | 'none'
-                  | undefined
-                comment_important?: boolean | undefined
-                adjustment?: 'only' | 'without' | undefined
-                txn_number?: string | undefined
-                ref_number?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                comment_important?: string
+                adjustment?: 'only' | 'without'
+                txn_number?: string
+                ref_number?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -8623,20 +7345,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                entry_side?: 'credit' | 'debit' | undefined
-                account_item_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                segment_1_tag_id?: bigint | undefined
-                segment_2_tag_id?: bigint | undefined
-                segment_3_tag_id?: bigint | undefined
+                company_id: unknown
+                start_issue_date?: string
+                end_issue_date?: string
+                entry_side?: 'credit' | 'debit'
+                account_item_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                segment_1_tag_id?: unknown
+                segment_2_tag_id?: unknown
+                segment_3_tag_id?: unknown
                 comment_status?:
                   | 'posted_with_mention'
                   | 'raised_with_mention'
@@ -8645,13 +7367,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'raised'
                   | 'resolved'
                   | 'none'
-                  | undefined
-                comment_important?: boolean | undefined
-                adjustment?: 'only' | 'without' | undefined
-                txn_number?: string | undefined
-                ref_number?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                comment_important?: string
+                adjustment?: 'only' | 'without'
+                txn_number?: string
+                ref_number?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -8661,20 +7382,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                entry_side?: 'credit' | 'debit' | undefined
-                account_item_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                segment_1_tag_id?: bigint | undefined
-                segment_2_tag_id?: bigint | undefined
-                segment_3_tag_id?: bigint | undefined
+                company_id: unknown
+                start_issue_date?: string
+                end_issue_date?: string
+                entry_side?: 'credit' | 'debit'
+                account_item_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                segment_1_tag_id?: unknown
+                segment_2_tag_id?: unknown
+                segment_3_tag_id?: unknown
                 comment_status?:
                   | 'posted_with_mention'
                   | 'raised_with_mention'
@@ -8683,13 +7404,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'raised'
                   | 'resolved'
                   | 'none'
-                  | undefined
-                comment_important?: boolean | undefined
-                adjustment?: 'only' | 'without' | undefined
-                txn_number?: string | undefined
-                ref_number?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                comment_important?: string
+                adjustment?: 'only' | 'without'
+                txn_number?: string
+                ref_number?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -8699,20 +7419,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                entry_side?: 'credit' | 'debit' | undefined
-                account_item_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                segment_1_tag_id?: bigint | undefined
-                segment_2_tag_id?: bigint | undefined
-                segment_3_tag_id?: bigint | undefined
+                company_id: unknown
+                start_issue_date?: string
+                end_issue_date?: string
+                entry_side?: 'credit' | 'debit'
+                account_item_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                segment_1_tag_id?: unknown
+                segment_2_tag_id?: unknown
+                segment_3_tag_id?: unknown
                 comment_status?:
                   | 'posted_with_mention'
                   | 'raised_with_mention'
@@ -8721,13 +7441,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'raised'
                   | 'resolved'
                   | 'none'
-                  | undefined
-                comment_important?: boolean | undefined
-                adjustment?: 'only' | 'without' | undefined
-                txn_number?: string | undefined
-                ref_number?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                comment_important?: string
+                adjustment?: 'only' | 'without'
+                txn_number?: string
+                ref_number?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -8776,44 +7495,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/manual_journals/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ManualJournalResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: ManualJournalUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ManualJournalUpdateParams } & {
               form: ManualJournalUpdateParams
             }
             output: ManualJournalResponse
@@ -8821,7 +7540,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ManualJournalUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ManualJournalUpdateParams } & {
               form: ManualJournalUpdateParams
             }
             output: BadRequestError
@@ -8829,7 +7548,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ManualJournalUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ManualJournalUpdateParams } & {
               form: ManualJournalUpdateParams
             }
             output: UnauthorizedError
@@ -8837,7 +7556,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ManualJournalUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ManualJournalUpdateParams } & {
               form: ManualJournalUpdateParams
             }
             output: ForbiddenError
@@ -8845,7 +7564,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ManualJournalUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ManualJournalUpdateParams } & {
               form: ManualJournalUpdateParams
             }
             output: BadRequestNotFoundError
@@ -8853,7 +7572,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ManualJournalUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ManualJournalUpdateParams } & {
               form: ManualJournalUpdateParams
             }
             output: InternalServerError
@@ -8862,37 +7581,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -8902,37 +7621,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/users': {
       $get:
         | {
-            input: { query: { company_id: bigint; limit?: bigint | undefined } }
+            input: { query: { company_id: unknown; limit?: unknown } }
             output: { users: User[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { company_id: bigint; limit?: bigint | undefined } }
+            input: { query: { company_id: unknown; limit?: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { company_id: bigint; limit?: bigint | undefined } }
+            input: { query: { company_id: unknown; limit?: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { company_id: bigint; limit?: bigint | undefined } }
+            input: { query: { company_id: unknown; limit?: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { company_id: bigint; limit?: bigint | undefined } }
+            input: { query: { company_id: unknown; limit?: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { company_id: bigint; limit?: bigint | undefined } }
+            input: { query: { company_id: unknown; limit?: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -8942,49 +7661,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/users/me': {
       $get:
         | {
-            input: {
-              query: { companies?: true | false | undefined; advisor?: true | false | undefined }
-            }
+            input: { query: { companies?: string; advisor?: string } }
             output: MeResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { companies?: true | false | undefined; advisor?: true | false | undefined }
-            }
+            input: { query: { companies?: string; advisor?: string } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { companies?: true | false | undefined; advisor?: true | false | undefined }
-            }
+            input: { query: { companies?: string; advisor?: string } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { companies?: true | false | undefined; advisor?: true | false | undefined }
-            }
+            input: { query: { companies?: string; advisor?: string } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { companies?: true | false | undefined; advisor?: true | false | undefined }
-            }
+            input: { query: { companies?: string; advisor?: string } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { companies?: true | false | undefined; advisor?: true | false | undefined }
-            }
+            input: { query: { companies?: string; advisor?: string } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -9031,7 +7738,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/users/capabilities': {
       $get:
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: {
               wallet_txns: UserCapabilityWithConfirm
               deals: UserCapabilityWithSelfOnly
@@ -9122,31 +7829,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -9165,16 +7872,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/companies/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                details?: true | undefined
-                account_items?: true | undefined
-                taxes?: true | undefined
-                items?: true | undefined
-                partners?: true | undefined
-                sections?: true | undefined
-                tags?: true | undefined
-                walletables?: true | undefined
+                details?: string
+                account_items?: string
+                taxes?: string
+                items?: string
+                partners?: string
+                sections?: string
+                tags?: string
+                walletables?: string
               }
             }
             output: CompanyResponse
@@ -9182,16 +7889,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                details?: true | undefined
-                account_items?: true | undefined
-                taxes?: true | undefined
-                items?: true | undefined
-                partners?: true | undefined
-                sections?: true | undefined
-                tags?: true | undefined
-                walletables?: true | undefined
+                details?: string
+                account_items?: string
+                taxes?: string
+                items?: string
+                partners?: string
+                sections?: string
+                tags?: string
+                walletables?: string
               }
             }
             output: BadRequestError
@@ -9199,16 +7906,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                details?: true | undefined
-                account_items?: true | undefined
-                taxes?: true | undefined
-                items?: true | undefined
-                partners?: true | undefined
-                sections?: true | undefined
-                tags?: true | undefined
-                walletables?: true | undefined
+                details?: string
+                account_items?: string
+                taxes?: string
+                items?: string
+                partners?: string
+                sections?: string
+                tags?: string
+                walletables?: string
               }
             }
             output: UnauthorizedError
@@ -9216,16 +7923,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                details?: true | undefined
-                account_items?: true | undefined
-                taxes?: true | undefined
-                items?: true | undefined
-                partners?: true | undefined
-                sections?: true | undefined
-                tags?: true | undefined
-                walletables?: true | undefined
+                details?: string
+                account_items?: string
+                taxes?: string
+                items?: string
+                partners?: string
+                sections?: string
+                tags?: string
+                walletables?: string
               }
             }
             output: ForbiddenError
@@ -9233,16 +7940,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                details?: true | undefined
-                account_items?: true | undefined
-                taxes?: true | undefined
-                items?: true | undefined
-                partners?: true | undefined
-                sections?: true | undefined
-                tags?: true | undefined
-                walletables?: true | undefined
+                details?: string
+                account_items?: string
+                taxes?: string
+                items?: string
+                partners?: string
+                sections?: string
+                tags?: string
+                walletables?: string
               }
             }
             output: InternalServerError
@@ -9256,11 +7963,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: { items: Item[] }
@@ -9270,11 +7977,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -9284,11 +7991,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -9298,11 +8005,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -9312,11 +8019,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_update_date?: string
+                end_update_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -9359,105 +8066,105 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/items/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ItemResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: ItemParams } & { form: ItemParams }
+            input: { param: { id: unknown } } & { json: ItemParams } & { form: ItemParams }
             output: ItemResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ItemParams } & { form: ItemParams }
+            input: { param: { id: unknown } } & { json: ItemParams } & { form: ItemParams }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ItemParams } & { form: ItemParams }
+            input: { param: { id: unknown } } & { json: ItemParams } & { form: ItemParams }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ItemParams } & { form: ItemParams }
+            input: { param: { id: unknown } } & { json: ItemParams } & { form: ItemParams }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ItemParams } & { form: ItemParams }
+            input: { param: { id: unknown } } & { json: ItemParams } & { form: ItemParams }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -9471,23 +8178,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 code: string
                 company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
+                item: { name: string; shortcut1?: string; shortcut2?: string }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ItemResponse
             outputFormat: 'json'
             status: 200
@@ -9497,23 +8190,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 code: string
                 company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
+                item: { name: string; shortcut1?: string; shortcut2?: string }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ItemResponse
             outputFormat: 'json'
             status: 201
@@ -9523,23 +8202,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 code: string
                 company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
+                item: { name: string; shortcut1?: string; shortcut2?: string }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
@@ -9549,23 +8214,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 code: string
                 company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
+                item: { name: string; shortcut1?: string; shortcut2?: string }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
@@ -9575,23 +8226,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 code: string
                 company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
+                item: { name: string; shortcut1?: string; shortcut2?: string }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -9601,23 +8238,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 code: string
                 company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
+                item: { name: string; shortcut1?: string; shortcut2?: string }
               }
-            } & {
-              form: {
-                code: string
-                company_id: bigint
-                item: {
-                  name: string
-                  shortcut1?: string | undefined
-                  shortcut2?: string | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -9636,37 +8259,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/taxes/codes/:code': {
       $get:
         | {
-            input: { param: { code: bigint } }
+            input: { param: { code: unknown } }
             output: TaxResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { code: bigint } }
+            input: { param: { code: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { code: bigint } }
+            input: { param: { code: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { code: bigint } }
+            input: { param: { code: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { code: bigint } }
+            input: { param: { code: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { code: bigint } }
+            input: { param: { code: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -9676,7 +8299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/taxes/companies/:company_id': {
       $get:
         | {
-            input: { param: { company_id: bigint } } & {
+            input: { param: { company_id: unknown } } & {
               query: {
                 display_category?:
                   | 'tax_5'
@@ -9699,8 +8322,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_10_e70'
                   | 'tax_10_e50'
                   | 'tax_10_e30'
-                  | undefined
-                available?: boolean | undefined
+                available?: string
               }
             }
             output: {
@@ -9729,6 +8351,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_10_e70'
                   | 'tax_10_e50'
                   | 'tax_10_e30'
+                  | null
                 available: boolean
               }[]
             }
@@ -9736,7 +8359,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { company_id: bigint } } & {
+            input: { param: { company_id: unknown } } & {
               query: {
                 display_category?:
                   | 'tax_5'
@@ -9759,8 +8382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_10_e70'
                   | 'tax_10_e50'
                   | 'tax_10_e30'
-                  | undefined
-                available?: boolean | undefined
+                available?: string
               }
             }
             output: BadRequestError
@@ -9768,7 +8390,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { company_id: bigint } } & {
+            input: { param: { company_id: unknown } } & {
               query: {
                 display_category?:
                   | 'tax_5'
@@ -9791,8 +8413,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_10_e70'
                   | 'tax_10_e50'
                   | 'tax_10_e30'
-                  | undefined
-                available?: boolean | undefined
+                available?: string
               }
             }
             output: UnauthorizedError
@@ -9800,7 +8421,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { company_id: bigint } } & {
+            input: { param: { company_id: unknown } } & {
               query: {
                 display_category?:
                   | 'tax_5'
@@ -9823,8 +8444,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_10_e70'
                   | 'tax_10_e50'
                   | 'tax_10_e30'
-                  | undefined
-                available?: boolean | undefined
+                available?: string
               }
             }
             output: ForbiddenError
@@ -9832,7 +8452,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { company_id: bigint } } & {
+            input: { param: { company_id: unknown } } & {
               query: {
                 display_category?:
                   | 'tax_5'
@@ -9855,8 +8475,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_10_e70'
                   | 'tax_10_e50'
                   | 'tax_10_e30'
-                  | undefined
-                available?: boolean | undefined
+                available?: string
               }
             }
             output: InternalServerError
@@ -9870,32 +8489,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                with_balance?: boolean | undefined
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
+                with_balance?: string
+                with_last_synced_at?: string
+                with_sync_status?: string
+                start_update_date?: string
+                end_update_date?: string
               }
             }
-            output: {
-              walletables: Walletable[]
-              meta?: { up_to_date?: boolean | undefined } | undefined
-            }
+            output: { walletables: Walletable[]; meta?: { up_to_date?: boolean } }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                company_id: bigint
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                with_balance?: boolean | undefined
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
+                with_balance?: string
+                with_last_synced_at?: string
+                with_sync_status?: string
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: BadRequestError
@@ -9905,13 +8521,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                with_balance?: boolean | undefined
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
+                with_balance?: string
+                with_last_synced_at?: string
+                with_sync_status?: string
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: UnauthorizedError
@@ -9921,13 +8537,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                with_balance?: boolean | undefined
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
+                with_balance?: string
+                with_last_synced_at?: string
+                with_sync_status?: string
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: ForbiddenError
@@ -9937,13 +8553,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                with_balance?: boolean | undefined
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
+                with_balance?: string
+                with_last_synced_at?: string
+                with_sync_status?: string
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: InternalServerError
@@ -9986,26 +8602,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/walletables/:type/:id': {
       $get:
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               query: {
-                company_id: bigint
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
+                company_id: unknown
+                with_last_synced_at?: string
+                with_sync_status?: string
               }
             }
-            output: {
-              walletable: Walletable
-              meta?: { up_to_date?: boolean | undefined } | undefined
-            }
+            output: { walletable: Walletable; meta?: { up_to_date?: boolean } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               query: {
-                company_id: bigint
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
+                company_id: unknown
+                with_last_synced_at?: string
+                with_sync_status?: string
               }
             }
             output: BadRequestError
@@ -10013,11 +8626,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               query: {
-                company_id: bigint
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
+                company_id: unknown
+                with_last_synced_at?: string
+                with_sync_status?: string
               }
             }
             output: UnauthorizedError
@@ -10025,11 +8638,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               query: {
-                company_id: bigint
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
+                company_id: unknown
+                with_last_synced_at?: string
+                with_sync_status?: string
               }
             }
             output: ForbiddenError
@@ -10037,11 +8650,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               query: {
-                company_id: bigint
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
+                company_id: unknown
+                with_last_synced_at?: string
+                with_sync_status?: string
               }
             }
             output: BadRequestNotFoundError
@@ -10049,11 +8662,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               query: {
-                company_id: bigint
-                with_last_synced_at?: boolean | undefined
-                with_sync_status?: boolean | undefined
+                company_id: unknown
+                with_last_synced_at?: string
+                with_sync_status?: string
               }
             }
             output: InternalServerError
@@ -10062,18 +8675,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               json: WalletableUpdateParams
             } & { form: WalletableUpdateParams }
-            output: {
-              walletable: WalletableUpdateResponse
-              meta?: { up_to_date?: boolean | undefined } | undefined
-            }
+            output: { walletable: WalletableUpdateResponse; meta?: { up_to_date?: boolean } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               json: WalletableUpdateParams
             } & { form: WalletableUpdateParams }
             output: BadRequestError
@@ -10081,7 +8691,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               json: WalletableUpdateParams
             } & { form: WalletableUpdateParams }
             output: UnauthorizedError
@@ -10089,7 +8699,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               json: WalletableUpdateParams
             } & { form: WalletableUpdateParams }
             output: ForbiddenError
@@ -10097,7 +8707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               json: WalletableUpdateParams
             } & { form: WalletableUpdateParams }
             output: BadRequestNotFoundError
@@ -10105,7 +8715,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
               json: WalletableUpdateParams
             } & { form: WalletableUpdateParams }
             output: InternalServerError
@@ -10114,48 +8724,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
-              query: { company_id: bigint }
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+              query: { company_id: unknown }
             }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
-              query: { company_id: bigint }
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+              query: { company_id: unknown }
             }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
-              query: { company_id: bigint }
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+              query: { company_id: unknown }
             }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
-              query: { company_id: bigint }
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+              query: { company_id: unknown }
             }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
-              query: { company_id: bigint }
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+              query: { company_id: unknown }
             }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
-              query: { company_id: bigint }
+            input: { param: { id: unknown; type: 'bank_account' | 'credit_card' | 'wallet' } } & {
+              query: { company_id: unknown }
             }
             output: InternalServerError
             outputFormat: 'json'
@@ -10168,9 +8778,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
+                offset?: unknown
+                limit?: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
               }
             }
             output: { banks: Bank[] }
@@ -10180,9 +8790,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
+                offset?: unknown
+                limit?: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
               }
             }
             output: BadRequestError
@@ -10192,9 +8802,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
+                offset?: unknown
+                limit?: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
               }
             }
             output: UnauthorizedError
@@ -10204,9 +8814,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
+                offset?: unknown
+                limit?: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
               }
             }
             output: ForbiddenError
@@ -10216,9 +8826,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
+                offset?: unknown
+                limit?: unknown
+                type?: 'bank_account' | 'credit_card' | 'wallet'
               }
             }
             output: InternalServerError
@@ -10230,37 +8840,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/banks/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: BankResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -10272,11 +8882,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_date?: string | undefined
-                end_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_date?: string
+                end_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: { transfers: Transfer[] }
@@ -10286,11 +8896,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_date?: string | undefined
-                end_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_date?: string
+                end_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -10300,11 +8910,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_date?: string | undefined
-                end_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_date?: string
+                end_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -10314,11 +8924,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_date?: string | undefined
-                end_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_date?: string
+                end_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -10328,11 +8938,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                start_date?: string | undefined
-                end_date?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                start_date?: string
+                end_date?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -10375,111 +8985,111 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/transfers/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: TransferResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: TransferParams } & { form: TransferParams }
+            input: { param: { id: unknown } } & { json: TransferParams } & { form: TransferParams }
             output: TransferResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: TransferParams } & { form: TransferParams }
+            input: { param: { id: unknown } } & { json: TransferParams } & { form: TransferParams }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: TransferParams } & { form: TransferParams }
+            input: { param: { id: unknown } } & { json: TransferParams } & { form: TransferParams }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: TransferParams } & { form: TransferParams }
+            input: { param: { id: unknown } } & { json: TransferParams } & { form: TransferParams }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: TransferParams } & { form: TransferParams }
+            input: { param: { id: unknown } } & { json: TransferParams } & { form: TransferParams }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: TransferParams } & { form: TransferParams }
+            input: { param: { id: unknown } } & { json: TransferParams } & { form: TransferParams }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -10491,15 +9101,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                walletable_id?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                entry_side?: 'income' | 'expense' | undefined
-                sort_type?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                walletable_type?: 'bank_account' | 'credit_card' | 'wallet'
+                walletable_id?: unknown
+                start_date?: string
+                end_date?: string
+                entry_side?: 'income' | 'expense'
+                sort_type?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: { wallet_txns: WalletTxn[] }
@@ -10509,15 +9119,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                walletable_id?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                entry_side?: 'income' | 'expense' | undefined
-                sort_type?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                walletable_type?: 'bank_account' | 'credit_card' | 'wallet'
+                walletable_id?: unknown
+                start_date?: string
+                end_date?: string
+                entry_side?: 'income' | 'expense'
+                sort_type?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -10527,15 +9137,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                walletable_id?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                entry_side?: 'income' | 'expense' | undefined
-                sort_type?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                walletable_type?: 'bank_account' | 'credit_card' | 'wallet'
+                walletable_id?: unknown
+                start_date?: string
+                end_date?: string
+                entry_side?: 'income' | 'expense'
+                sort_type?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -10545,15 +9155,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                walletable_id?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                entry_side?: 'income' | 'expense' | undefined
-                sort_type?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                walletable_type?: 'bank_account' | 'credit_card' | 'wallet'
+                walletable_id?: unknown
+                start_date?: string
+                end_date?: string
+                entry_side?: 'income' | 'expense'
+                sort_type?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -10563,15 +9173,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                walletable_type?: 'bank_account' | 'credit_card' | 'wallet' | undefined
-                walletable_id?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                entry_side?: 'income' | 'expense' | undefined
-                sort_type?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                walletable_type?: 'bank_account' | 'credit_card' | 'wallet'
+                walletable_id?: unknown
+                start_date?: string
+                end_date?: string
+                entry_side?: 'income' | 'expense'
+                sort_type?: string
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -10614,74 +9224,74 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/wallet_txns/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: WalletTxnResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -10691,11 +9301,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/wallet_txns/:id/reconcile': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 deals: WalletTxnReconcileDeal[]
-                adjustment_deal?: WalletTxnReconcileAdjustmentDeal | undefined
+                adjustment_deal?: WalletTxnReconcileAdjustmentDeal
               }
             }
             output: { wallet_txn_id: bigint; deal_ids: bigint[]; new_deal_id: bigint | null }
@@ -10703,11 +9313,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 deals: WalletTxnReconcileDeal[]
-                adjustment_deal?: WalletTxnReconcileAdjustmentDeal | undefined
+                adjustment_deal?: WalletTxnReconcileAdjustmentDeal
               }
             }
             output: BadRequestError
@@ -10715,11 +9325,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 deals: WalletTxnReconcileDeal[]
-                adjustment_deal?: WalletTxnReconcileAdjustmentDeal | undefined
+                adjustment_deal?: WalletTxnReconcileAdjustmentDeal
               }
             }
             output: UnauthorizedError
@@ -10727,11 +9337,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 deals: WalletTxnReconcileDeal[]
-                adjustment_deal?: WalletTxnReconcileAdjustmentDeal | undefined
+                adjustment_deal?: WalletTxnReconcileAdjustmentDeal
               }
             }
             output: ForbiddenError
@@ -10739,11 +9349,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 deals: WalletTxnReconcileDeal[]
-                adjustment_deal?: WalletTxnReconcileAdjustmentDeal | undefined
+                adjustment_deal?: WalletTxnReconcileAdjustmentDeal
               }
             }
             output: BadRequestNotFoundError
@@ -10751,11 +9361,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 deals: WalletTxnReconcileDeal[]
-                adjustment_deal?: WalletTxnReconcileAdjustmentDeal | undefined
+                adjustment_deal?: WalletTxnReconcileAdjustmentDeal
               }
             }
             output: ConflictError
@@ -10763,11 +9373,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 deals: WalletTxnReconcileDeal[]
-                adjustment_deal?: WalletTxnReconcileAdjustmentDeal | undefined
+                adjustment_deal?: WalletTxnReconcileAdjustmentDeal
               }
             }
             output: InternalServerError
@@ -10779,12 +9389,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/wallet_txns/:id/create_deal': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
-                issue_date?: string | undefined
-                ref?: string | undefined
-                partner_id?: bigint | undefined
+                issue_date?: string
+                ref?: string
+                partner_id?: bigint
                 deal_lines: WalletTxnDealLine[]
               }
             }
@@ -10793,12 +9403,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
-                issue_date?: string | undefined
-                ref?: string | undefined
-                partner_id?: bigint | undefined
+                issue_date?: string
+                ref?: string
+                partner_id?: bigint
                 deal_lines: WalletTxnDealLine[]
               }
             }
@@ -10807,12 +9417,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
-                issue_date?: string | undefined
-                ref?: string | undefined
-                partner_id?: bigint | undefined
+                issue_date?: string
+                ref?: string
+                partner_id?: bigint
                 deal_lines: WalletTxnDealLine[]
               }
             }
@@ -10821,12 +9431,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
-                issue_date?: string | undefined
-                ref?: string | undefined
-                partner_id?: bigint | undefined
+                issue_date?: string
+                ref?: string
+                partner_id?: bigint
                 deal_lines: WalletTxnDealLine[]
               }
             }
@@ -10835,12 +9445,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
-                issue_date?: string | undefined
-                ref?: string | undefined
-                partner_id?: bigint | undefined
+                issue_date?: string
+                ref?: string
+                partner_id?: bigint
                 deal_lines: WalletTxnDealLine[]
               }
             }
@@ -10849,12 +9459,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
-                issue_date?: string | undefined
-                ref?: string | undefined
-                partner_id?: bigint | undefined
+                issue_date?: string
+                ref?: string
+                partner_id?: bigint
                 deal_lines: WalletTxnDealLine[]
               }
             }
@@ -10867,12 +9477,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/wallet_txns/:id/create_transfer': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 transfer_from_line: WalletTxnTransferFromLine
                 transfer_to_lines: WalletTxnTransferToLine[]
-                charge_lines?: WalletTxnTransferChargeLine[] | undefined
+                charge_lines?: WalletTxnTransferChargeLine[]
               }
             }
             output: { wallet_txn_id: bigint; transfer_ids: bigint[] }
@@ -10880,12 +9490,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 transfer_from_line: WalletTxnTransferFromLine
                 transfer_to_lines: WalletTxnTransferToLine[]
-                charge_lines?: WalletTxnTransferChargeLine[] | undefined
+                charge_lines?: WalletTxnTransferChargeLine[]
               }
             }
             output: BadRequestError
@@ -10893,12 +9503,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 transfer_from_line: WalletTxnTransferFromLine
                 transfer_to_lines: WalletTxnTransferToLine[]
-                charge_lines?: WalletTxnTransferChargeLine[] | undefined
+                charge_lines?: WalletTxnTransferChargeLine[]
               }
             }
             output: UnauthorizedError
@@ -10906,12 +9516,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 transfer_from_line: WalletTxnTransferFromLine
                 transfer_to_lines: WalletTxnTransferToLine[]
-                charge_lines?: WalletTxnTransferChargeLine[] | undefined
+                charge_lines?: WalletTxnTransferChargeLine[]
               }
             }
             output: ForbiddenError
@@ -10919,12 +9529,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 transfer_from_line: WalletTxnTransferFromLine
                 transfer_to_lines: WalletTxnTransferToLine[]
-                charge_lines?: WalletTxnTransferChargeLine[] | undefined
+                charge_lines?: WalletTxnTransferChargeLine[]
               }
             }
             output: BadRequestNotFoundError
@@ -10932,12 +9542,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 transfer_from_line: WalletTxnTransferFromLine
                 transfer_to_lines: WalletTxnTransferToLine[]
-                charge_lines?: WalletTxnTransferChargeLine[] | undefined
+                charge_lines?: WalletTxnTransferChargeLine[]
               }
             }
             output: ConflictError
@@ -10945,12 +9555,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 company_id: bigint
                 transfer_from_line: WalletTxnTransferFromLine
                 transfer_to_lines: WalletTxnTransferToLine[]
-                charge_lines?: WalletTxnTransferChargeLine[] | undefined
+                charge_lines?: WalletTxnTransferChargeLine[]
               }
             }
             output: InternalServerError
@@ -10962,37 +9572,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/wallet_txns/:id/create_private_deal': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: { deal_id: bigint }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -11002,37 +9612,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/wallet_txns/:id/ignore': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -11042,37 +9652,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/wallet_txns/:id/reset': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: { company_id: bigint } }
+            input: { param: { id: unknown } } & { json: { company_id: bigint } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -11085,25 +9695,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 download_type: 'generic' | 'generic_v2' | 'csv' | 'pdf'
-                encoding?: 'sjis' | 'utf-8' | undefined
-                company_id: bigint
-                'visible_tags[]'?:
-                  | (
-                      | 'partner'
-                      | 'item'
-                      | 'tag'
-                      | 'section'
-                      | 'description'
-                      | 'wallet_txn_description'
-                      | 'segment_1_tag'
-                      | 'segment_2_tag'
-                      | 'segment_3_tag'
-                      | 'all'
-                    )[]
-                  | undefined
-                'visible_ids[]'?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[] | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
+                encoding?: 'sjis' | 'utf-8'
+                company_id: unknown
+                'visible_tags[]'?: unknown
+                'visible_ids[]'?: unknown
+                start_date?: string
+                end_date?: string
               }
             }
             output: JournalsResponse
@@ -11114,25 +9711,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 download_type: 'generic' | 'generic_v2' | 'csv' | 'pdf'
-                encoding?: 'sjis' | 'utf-8' | undefined
-                company_id: bigint
-                'visible_tags[]'?:
-                  | (
-                      | 'partner'
-                      | 'item'
-                      | 'tag'
-                      | 'section'
-                      | 'description'
-                      | 'wallet_txn_description'
-                      | 'segment_1_tag'
-                      | 'segment_2_tag'
-                      | 'segment_3_tag'
-                      | 'all'
-                    )[]
-                  | undefined
-                'visible_ids[]'?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[] | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
+                encoding?: 'sjis' | 'utf-8'
+                company_id: unknown
+                'visible_tags[]'?: unknown
+                'visible_ids[]'?: unknown
+                start_date?: string
+                end_date?: string
               }
             }
             output: BadRequestError
@@ -11143,25 +9727,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 download_type: 'generic' | 'generic_v2' | 'csv' | 'pdf'
-                encoding?: 'sjis' | 'utf-8' | undefined
-                company_id: bigint
-                'visible_tags[]'?:
-                  | (
-                      | 'partner'
-                      | 'item'
-                      | 'tag'
-                      | 'section'
-                      | 'description'
-                      | 'wallet_txn_description'
-                      | 'segment_1_tag'
-                      | 'segment_2_tag'
-                      | 'segment_3_tag'
-                      | 'all'
-                    )[]
-                  | undefined
-                'visible_ids[]'?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[] | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
+                encoding?: 'sjis' | 'utf-8'
+                company_id: unknown
+                'visible_tags[]'?: unknown
+                'visible_ids[]'?: unknown
+                start_date?: string
+                end_date?: string
               }
             }
             output: UnauthorizedError
@@ -11172,25 +9743,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 download_type: 'generic' | 'generic_v2' | 'csv' | 'pdf'
-                encoding?: 'sjis' | 'utf-8' | undefined
-                company_id: bigint
-                'visible_tags[]'?:
-                  | (
-                      | 'partner'
-                      | 'item'
-                      | 'tag'
-                      | 'section'
-                      | 'description'
-                      | 'wallet_txn_description'
-                      | 'segment_1_tag'
-                      | 'segment_2_tag'
-                      | 'segment_3_tag'
-                      | 'all'
-                    )[]
-                  | undefined
-                'visible_ids[]'?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[] | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
+                encoding?: 'sjis' | 'utf-8'
+                company_id: unknown
+                'visible_tags[]'?: unknown
+                'visible_ids[]'?: unknown
+                start_date?: string
+                end_date?: string
               }
             }
             output: ForbiddenError
@@ -11201,25 +9759,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 download_type: 'generic' | 'generic_v2' | 'csv' | 'pdf'
-                encoding?: 'sjis' | 'utf-8' | undefined
-                company_id: bigint
-                'visible_tags[]'?:
-                  | (
-                      | 'partner'
-                      | 'item'
-                      | 'tag'
-                      | 'section'
-                      | 'description'
-                      | 'wallet_txn_description'
-                      | 'segment_1_tag'
-                      | 'segment_2_tag'
-                      | 'segment_3_tag'
-                      | 'all'
-                    )[]
-                  | undefined
-                'visible_ids[]'?: ('deal_id' | 'transfer_id' | 'manual_journal_id')[] | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
+                encoding?: 'sjis' | 'utf-8'
+                company_id: unknown
+                'visible_tags[]'?: unknown
+                'visible_ids[]'?: unknown
+                start_date?: string
+                end_date?: string
               }
             }
             output: InternalServerError
@@ -11231,37 +9776,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/journals/reports/:id/status': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: JournalStatusResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -11271,43 +9816,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/journals/reports/:id/download': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
-            output: string
-            outputFormat: 'text'
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -11320,45 +9859,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                deal_ids?: bigint[] | undefined
-                start_created_date?: string | undefined
-                end_created_date?: string | undefined
-                account_item_id?: bigint | undefined
-                partner_id?: bigint | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                memo_tag_id?: bigint | undefined
-                segment_tag_1_id?: bigint | undefined
-                segment_tag_2_id?: bigint | undefined
-                segment_tag_3_id?: bigint | undefined
-                tax_code?: number | undefined
-                detail_amount_min?: bigint | undefined
-                detail_amount_max?: bigint | undefined
-                detail_amount_basis?: {} | undefined
-                adjustment?: {} | undefined
-                approval_status?: {} | undefined
-                receipts?: {} | undefined
-                cost_allocation?: {} | undefined
-                reverse_journal?: {} | undefined
-                create_user_id?: bigint | undefined
-                current_approver_user_id?: bigint | undefined
-                last_approver_user_id?: bigint | undefined
-                comment_status?: {} | undefined
-                comment_important?: boolean | undefined
-                comment_details?: string | undefined
-                comment_poster_user_id?: bigint | undefined
-                comment_recipient_user_id?: bigint | undefined
-                receipt_partner_name?: string | undefined
-                ref_number?: string | undefined
-                txn_number?: string | undefined
-                description?: string | undefined
-                wallet_txn_description?: string | undefined
-                order_by?: {} | undefined
-                direction?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                start_issue_date?: string
+                end_issue_date?: string
+                deal_ids?: bigint[]
+                start_created_date?: string
+                end_created_date?: string
+                account_item_id?: bigint
+                partner_id?: bigint
+                item_id?: bigint
+                section_id?: bigint
+                memo_tag_id?: bigint
+                segment_tag_1_id?: bigint
+                segment_tag_2_id?: bigint
+                segment_tag_3_id?: bigint
+                tax_code?: number
+                detail_amount_min?: bigint
+                detail_amount_max?: bigint
+                detail_amount_basis?: ReportJournalsDetailAmountBasis
+                adjustment?: ReportJournalsAdjustmentOption
+                approval_status?: ReportJournalsApprovalStatus
+                receipts?: ReportJournalsReceiptsOption
+                cost_allocation?: ReportJournalsCostAllocationOption
+                reverse_journal?: ReportJournalsReverseJournalOption
+                create_user_id?: bigint
+                current_approver_user_id?: bigint
+                last_approver_user_id?: bigint
+                comment_status?: ReportJournalsCommentStatusOption
+                comment_important?: boolean
+                comment_details?: string
+                comment_poster_user_id?: bigint
+                comment_recipient_user_id?: bigint
+                receipt_partner_name?: string
+                ref_number?: string
+                txn_number?: string
+                description?: string
+                wallet_txn_description?: string
+                order_by?: ReportJournalsOrderByOption
+                direction?: ReportJournalsDirectionOption
+                page_size?: number
+                page_token?: string
               }
             }
             output: { data: ReportJournalsJournal[]; next_page_token: string | null }
@@ -11369,45 +9908,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                deal_ids?: bigint[] | undefined
-                start_created_date?: string | undefined
-                end_created_date?: string | undefined
-                account_item_id?: bigint | undefined
-                partner_id?: bigint | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                memo_tag_id?: bigint | undefined
-                segment_tag_1_id?: bigint | undefined
-                segment_tag_2_id?: bigint | undefined
-                segment_tag_3_id?: bigint | undefined
-                tax_code?: number | undefined
-                detail_amount_min?: bigint | undefined
-                detail_amount_max?: bigint | undefined
-                detail_amount_basis?: {} | undefined
-                adjustment?: {} | undefined
-                approval_status?: {} | undefined
-                receipts?: {} | undefined
-                cost_allocation?: {} | undefined
-                reverse_journal?: {} | undefined
-                create_user_id?: bigint | undefined
-                current_approver_user_id?: bigint | undefined
-                last_approver_user_id?: bigint | undefined
-                comment_status?: {} | undefined
-                comment_important?: boolean | undefined
-                comment_details?: string | undefined
-                comment_poster_user_id?: bigint | undefined
-                comment_recipient_user_id?: bigint | undefined
-                receipt_partner_name?: string | undefined
-                ref_number?: string | undefined
-                txn_number?: string | undefined
-                description?: string | undefined
-                wallet_txn_description?: string | undefined
-                order_by?: {} | undefined
-                direction?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                start_issue_date?: string
+                end_issue_date?: string
+                deal_ids?: bigint[]
+                start_created_date?: string
+                end_created_date?: string
+                account_item_id?: bigint
+                partner_id?: bigint
+                item_id?: bigint
+                section_id?: bigint
+                memo_tag_id?: bigint
+                segment_tag_1_id?: bigint
+                segment_tag_2_id?: bigint
+                segment_tag_3_id?: bigint
+                tax_code?: number
+                detail_amount_min?: bigint
+                detail_amount_max?: bigint
+                detail_amount_basis?: ReportJournalsDetailAmountBasis
+                adjustment?: ReportJournalsAdjustmentOption
+                approval_status?: ReportJournalsApprovalStatus
+                receipts?: ReportJournalsReceiptsOption
+                cost_allocation?: ReportJournalsCostAllocationOption
+                reverse_journal?: ReportJournalsReverseJournalOption
+                create_user_id?: bigint
+                current_approver_user_id?: bigint
+                last_approver_user_id?: bigint
+                comment_status?: ReportJournalsCommentStatusOption
+                comment_important?: boolean
+                comment_details?: string
+                comment_poster_user_id?: bigint
+                comment_recipient_user_id?: bigint
+                receipt_partner_name?: string
+                ref_number?: string
+                txn_number?: string
+                description?: string
+                wallet_txn_description?: string
+                order_by?: ReportJournalsOrderByOption
+                direction?: ReportJournalsDirectionOption
+                page_size?: number
+                page_token?: string
               }
             }
             output: BadRequestError
@@ -11418,45 +9957,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                deal_ids?: bigint[] | undefined
-                start_created_date?: string | undefined
-                end_created_date?: string | undefined
-                account_item_id?: bigint | undefined
-                partner_id?: bigint | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                memo_tag_id?: bigint | undefined
-                segment_tag_1_id?: bigint | undefined
-                segment_tag_2_id?: bigint | undefined
-                segment_tag_3_id?: bigint | undefined
-                tax_code?: number | undefined
-                detail_amount_min?: bigint | undefined
-                detail_amount_max?: bigint | undefined
-                detail_amount_basis?: {} | undefined
-                adjustment?: {} | undefined
-                approval_status?: {} | undefined
-                receipts?: {} | undefined
-                cost_allocation?: {} | undefined
-                reverse_journal?: {} | undefined
-                create_user_id?: bigint | undefined
-                current_approver_user_id?: bigint | undefined
-                last_approver_user_id?: bigint | undefined
-                comment_status?: {} | undefined
-                comment_important?: boolean | undefined
-                comment_details?: string | undefined
-                comment_poster_user_id?: bigint | undefined
-                comment_recipient_user_id?: bigint | undefined
-                receipt_partner_name?: string | undefined
-                ref_number?: string | undefined
-                txn_number?: string | undefined
-                description?: string | undefined
-                wallet_txn_description?: string | undefined
-                order_by?: {} | undefined
-                direction?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                start_issue_date?: string
+                end_issue_date?: string
+                deal_ids?: bigint[]
+                start_created_date?: string
+                end_created_date?: string
+                account_item_id?: bigint
+                partner_id?: bigint
+                item_id?: bigint
+                section_id?: bigint
+                memo_tag_id?: bigint
+                segment_tag_1_id?: bigint
+                segment_tag_2_id?: bigint
+                segment_tag_3_id?: bigint
+                tax_code?: number
+                detail_amount_min?: bigint
+                detail_amount_max?: bigint
+                detail_amount_basis?: ReportJournalsDetailAmountBasis
+                adjustment?: ReportJournalsAdjustmentOption
+                approval_status?: ReportJournalsApprovalStatus
+                receipts?: ReportJournalsReceiptsOption
+                cost_allocation?: ReportJournalsCostAllocationOption
+                reverse_journal?: ReportJournalsReverseJournalOption
+                create_user_id?: bigint
+                current_approver_user_id?: bigint
+                last_approver_user_id?: bigint
+                comment_status?: ReportJournalsCommentStatusOption
+                comment_important?: boolean
+                comment_details?: string
+                comment_poster_user_id?: bigint
+                comment_recipient_user_id?: bigint
+                receipt_partner_name?: string
+                ref_number?: string
+                txn_number?: string
+                description?: string
+                wallet_txn_description?: string
+                order_by?: ReportJournalsOrderByOption
+                direction?: ReportJournalsDirectionOption
+                page_size?: number
+                page_token?: string
               }
             }
             output: UnauthorizedError
@@ -11467,45 +10006,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                deal_ids?: bigint[] | undefined
-                start_created_date?: string | undefined
-                end_created_date?: string | undefined
-                account_item_id?: bigint | undefined
-                partner_id?: bigint | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                memo_tag_id?: bigint | undefined
-                segment_tag_1_id?: bigint | undefined
-                segment_tag_2_id?: bigint | undefined
-                segment_tag_3_id?: bigint | undefined
-                tax_code?: number | undefined
-                detail_amount_min?: bigint | undefined
-                detail_amount_max?: bigint | undefined
-                detail_amount_basis?: {} | undefined
-                adjustment?: {} | undefined
-                approval_status?: {} | undefined
-                receipts?: {} | undefined
-                cost_allocation?: {} | undefined
-                reverse_journal?: {} | undefined
-                create_user_id?: bigint | undefined
-                current_approver_user_id?: bigint | undefined
-                last_approver_user_id?: bigint | undefined
-                comment_status?: {} | undefined
-                comment_important?: boolean | undefined
-                comment_details?: string | undefined
-                comment_poster_user_id?: bigint | undefined
-                comment_recipient_user_id?: bigint | undefined
-                receipt_partner_name?: string | undefined
-                ref_number?: string | undefined
-                txn_number?: string | undefined
-                description?: string | undefined
-                wallet_txn_description?: string | undefined
-                order_by?: {} | undefined
-                direction?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                start_issue_date?: string
+                end_issue_date?: string
+                deal_ids?: bigint[]
+                start_created_date?: string
+                end_created_date?: string
+                account_item_id?: bigint
+                partner_id?: bigint
+                item_id?: bigint
+                section_id?: bigint
+                memo_tag_id?: bigint
+                segment_tag_1_id?: bigint
+                segment_tag_2_id?: bigint
+                segment_tag_3_id?: bigint
+                tax_code?: number
+                detail_amount_min?: bigint
+                detail_amount_max?: bigint
+                detail_amount_basis?: ReportJournalsDetailAmountBasis
+                adjustment?: ReportJournalsAdjustmentOption
+                approval_status?: ReportJournalsApprovalStatus
+                receipts?: ReportJournalsReceiptsOption
+                cost_allocation?: ReportJournalsCostAllocationOption
+                reverse_journal?: ReportJournalsReverseJournalOption
+                create_user_id?: bigint
+                current_approver_user_id?: bigint
+                last_approver_user_id?: bigint
+                comment_status?: ReportJournalsCommentStatusOption
+                comment_important?: boolean
+                comment_details?: string
+                comment_poster_user_id?: bigint
+                comment_recipient_user_id?: bigint
+                receipt_partner_name?: string
+                ref_number?: string
+                txn_number?: string
+                description?: string
+                wallet_txn_description?: string
+                order_by?: ReportJournalsOrderByOption
+                direction?: ReportJournalsDirectionOption
+                page_size?: number
+                page_token?: string
               }
             }
             output: ForbiddenError
@@ -11516,45 +10055,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                deal_ids?: bigint[] | undefined
-                start_created_date?: string | undefined
-                end_created_date?: string | undefined
-                account_item_id?: bigint | undefined
-                partner_id?: bigint | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                memo_tag_id?: bigint | undefined
-                segment_tag_1_id?: bigint | undefined
-                segment_tag_2_id?: bigint | undefined
-                segment_tag_3_id?: bigint | undefined
-                tax_code?: number | undefined
-                detail_amount_min?: bigint | undefined
-                detail_amount_max?: bigint | undefined
-                detail_amount_basis?: {} | undefined
-                adjustment?: {} | undefined
-                approval_status?: {} | undefined
-                receipts?: {} | undefined
-                cost_allocation?: {} | undefined
-                reverse_journal?: {} | undefined
-                create_user_id?: bigint | undefined
-                current_approver_user_id?: bigint | undefined
-                last_approver_user_id?: bigint | undefined
-                comment_status?: {} | undefined
-                comment_important?: boolean | undefined
-                comment_details?: string | undefined
-                comment_poster_user_id?: bigint | undefined
-                comment_recipient_user_id?: bigint | undefined
-                receipt_partner_name?: string | undefined
-                ref_number?: string | undefined
-                txn_number?: string | undefined
-                description?: string | undefined
-                wallet_txn_description?: string | undefined
-                order_by?: {} | undefined
-                direction?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                start_issue_date?: string
+                end_issue_date?: string
+                deal_ids?: bigint[]
+                start_created_date?: string
+                end_created_date?: string
+                account_item_id?: bigint
+                partner_id?: bigint
+                item_id?: bigint
+                section_id?: bigint
+                memo_tag_id?: bigint
+                segment_tag_1_id?: bigint
+                segment_tag_2_id?: bigint
+                segment_tag_3_id?: bigint
+                tax_code?: number
+                detail_amount_min?: bigint
+                detail_amount_max?: bigint
+                detail_amount_basis?: ReportJournalsDetailAmountBasis
+                adjustment?: ReportJournalsAdjustmentOption
+                approval_status?: ReportJournalsApprovalStatus
+                receipts?: ReportJournalsReceiptsOption
+                cost_allocation?: ReportJournalsCostAllocationOption
+                reverse_journal?: ReportJournalsReverseJournalOption
+                create_user_id?: bigint
+                current_approver_user_id?: bigint
+                last_approver_user_id?: bigint
+                comment_status?: ReportJournalsCommentStatusOption
+                comment_important?: boolean
+                comment_details?: string
+                comment_poster_user_id?: bigint
+                comment_recipient_user_id?: bigint
+                receipt_partner_name?: string
+                ref_number?: string
+                txn_number?: string
+                description?: string
+                wallet_txn_description?: string
+                order_by?: ReportJournalsOrderByOption
+                direction?: ReportJournalsDirectionOption
+                page_size?: number
+                page_token?: string
               }
             }
             output: BadRequestNotFoundError
@@ -11565,45 +10104,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 company_id: bigint
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                deal_ids?: bigint[] | undefined
-                start_created_date?: string | undefined
-                end_created_date?: string | undefined
-                account_item_id?: bigint | undefined
-                partner_id?: bigint | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                memo_tag_id?: bigint | undefined
-                segment_tag_1_id?: bigint | undefined
-                segment_tag_2_id?: bigint | undefined
-                segment_tag_3_id?: bigint | undefined
-                tax_code?: number | undefined
-                detail_amount_min?: bigint | undefined
-                detail_amount_max?: bigint | undefined
-                detail_amount_basis?: {} | undefined
-                adjustment?: {} | undefined
-                approval_status?: {} | undefined
-                receipts?: {} | undefined
-                cost_allocation?: {} | undefined
-                reverse_journal?: {} | undefined
-                create_user_id?: bigint | undefined
-                current_approver_user_id?: bigint | undefined
-                last_approver_user_id?: bigint | undefined
-                comment_status?: {} | undefined
-                comment_important?: boolean | undefined
-                comment_details?: string | undefined
-                comment_poster_user_id?: bigint | undefined
-                comment_recipient_user_id?: bigint | undefined
-                receipt_partner_name?: string | undefined
-                ref_number?: string | undefined
-                txn_number?: string | undefined
-                description?: string | undefined
-                wallet_txn_description?: string | undefined
-                order_by?: {} | undefined
-                direction?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                start_issue_date?: string
+                end_issue_date?: string
+                deal_ids?: bigint[]
+                start_created_date?: string
+                end_created_date?: string
+                account_item_id?: bigint
+                partner_id?: bigint
+                item_id?: bigint
+                section_id?: bigint
+                memo_tag_id?: bigint
+                segment_tag_1_id?: bigint
+                segment_tag_2_id?: bigint
+                segment_tag_3_id?: bigint
+                tax_code?: number
+                detail_amount_min?: bigint
+                detail_amount_max?: bigint
+                detail_amount_basis?: ReportJournalsDetailAmountBasis
+                adjustment?: ReportJournalsAdjustmentOption
+                approval_status?: ReportJournalsApprovalStatus
+                receipts?: ReportJournalsReceiptsOption
+                cost_allocation?: ReportJournalsCostAllocationOption
+                reverse_journal?: ReportJournalsReverseJournalOption
+                create_user_id?: bigint
+                current_approver_user_id?: bigint
+                last_approver_user_id?: bigint
+                comment_status?: ReportJournalsCommentStatusOption
+                comment_important?: boolean
+                comment_details?: string
+                comment_poster_user_id?: bigint
+                comment_recipient_user_id?: bigint
+                receipt_partner_name?: string
+                ref_number?: string
+                txn_number?: string
+                description?: string
+                wallet_txn_description?: string
+                order_by?: ReportJournalsOrderByOption
+                direction?: ReportJournalsDirectionOption
+                page_size?: number
+                page_token?: string
               }
             }
             output: InternalServerError
@@ -11617,13 +10156,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11632,13 +10171,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialBsResponse
@@ -11648,13 +10186,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11663,13 +10201,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -11679,13 +10216,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11694,13 +10231,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -11710,13 +10246,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11725,13 +10261,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -11741,13 +10276,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11756,13 +10291,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -11772,13 +10306,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11787,13 +10321,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -11807,13 +10340,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11822,13 +10355,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialBsTwoYearsResponse
@@ -11838,13 +10370,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11853,13 +10385,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -11869,13 +10400,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11884,13 +10415,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -11900,13 +10430,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11915,13 +10445,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -11931,13 +10460,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11946,13 +10475,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -11962,13 +10490,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -11977,13 +10505,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -11997,13 +10524,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12012,13 +10539,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialBsThreeYearsResponse
@@ -12028,13 +10554,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12043,13 +10569,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -12059,13 +10584,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12074,13 +10599,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -12090,13 +10614,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12105,13 +10629,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -12121,13 +10644,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12136,13 +10659,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -12152,13 +10674,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12167,13 +10689,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -12187,13 +10708,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12202,14 +10723,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialPlResponse
@@ -12219,13 +10739,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12234,14 +10754,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -12251,13 +10770,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12266,14 +10785,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -12283,13 +10801,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12298,14 +10816,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -12315,13 +10832,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12330,14 +10847,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -12347,13 +10863,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12362,14 +10878,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -12383,13 +10898,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12398,14 +10913,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialPlTwoYearsResponse
@@ -12415,13 +10929,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12430,14 +10944,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -12447,13 +10960,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12462,14 +10975,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -12479,13 +10991,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12494,14 +11006,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -12511,13 +11022,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12526,14 +11037,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -12543,13 +11053,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12558,14 +11068,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -12579,13 +11088,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12594,14 +11103,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialPlThreeYearsResponse
@@ -12611,13 +11119,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12626,14 +11134,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -12643,13 +11150,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12658,14 +11165,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -12675,13 +11181,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12690,14 +11196,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -12707,13 +11212,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12722,14 +11227,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -12739,13 +11243,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12754,14 +11258,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -12775,14 +11278,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12790,13 +11293,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialPlSectionsResponse
@@ -12806,14 +11308,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12821,13 +11323,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -12837,14 +11338,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12852,13 +11353,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -12868,14 +11368,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12883,13 +11383,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -12899,14 +11398,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12914,13 +11413,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -12930,14 +11428,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -12945,13 +11443,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -12965,22 +11462,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialPlSegment_1TagsResponse
@@ -12990,22 +11487,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -13015,22 +11512,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -13040,22 +11537,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -13065,22 +11562,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -13090,22 +11587,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -13119,22 +11616,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialPlSegment_2TagsResponse
@@ -13144,22 +11641,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -13169,22 +11666,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -13194,22 +11691,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -13219,22 +11716,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -13244,22 +11741,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -13273,22 +11770,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialPlSegment_3TagsResponse
@@ -13298,22 +11795,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -13323,22 +11820,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -13348,22 +11845,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -13373,22 +11870,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -13398,22 +11895,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -13427,13 +11924,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13442,14 +11939,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialCrResponse
@@ -13459,13 +11955,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13474,14 +11970,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -13491,13 +11986,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13506,14 +12001,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -13523,13 +12017,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13538,14 +12032,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -13555,13 +12048,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13570,14 +12063,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -13587,13 +12079,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13602,14 +12094,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -13623,13 +12114,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13638,14 +12129,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialCrTwoYearsResponse
@@ -13655,13 +12145,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13670,14 +12160,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -13687,13 +12176,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13702,14 +12191,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -13719,13 +12207,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13734,14 +12222,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -13751,13 +12238,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13766,14 +12253,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -13783,13 +12269,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13798,14 +12284,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -13819,13 +12304,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13834,14 +12319,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialCrThreeYearsResponse
@@ -13851,13 +12335,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13866,14 +12350,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -13883,13 +12366,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13898,14 +12381,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -13915,13 +12397,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13930,14 +12412,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -13947,13 +12428,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13962,14 +12443,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -13979,13 +12459,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                company_id: unknown
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -13994,14 +12474,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -14015,14 +12494,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -14030,13 +12509,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialCrSectionsResponse
@@ -14046,14 +12524,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -14061,13 +12539,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -14077,14 +12554,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -14092,13 +12569,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -14108,14 +12584,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -14123,13 +12599,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -14139,14 +12614,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -14154,13 +12629,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -14170,14 +12644,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 section_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
                 breakdown_display_type?:
                   | 'partner'
                   | 'item'
@@ -14185,13 +12659,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'segment_1_tag'
                   | 'segment_2_tag'
                   | 'segment_3_tag'
-                  | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -14205,22 +12678,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialCrSegment_1TagsResponse
@@ -14230,22 +12703,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -14255,22 +12728,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -14280,22 +12753,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -14305,22 +12778,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -14330,22 +12803,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_1_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -14359,22 +12832,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialCrSegment_2TagsResponse
@@ -14384,22 +12857,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -14409,22 +12882,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -14434,22 +12907,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -14459,22 +12932,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -14484,22 +12957,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_2_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -14513,22 +12986,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TrialCrSegment_3TagsResponse
@@ -14538,22 +13011,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: BadRequestError
@@ -14563,22 +13036,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: UnauthorizedError
@@ -14588,22 +13061,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: ForbiddenError
@@ -14613,22 +13086,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: TooManyRequestsError
@@ -14638,22 +13111,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 segment_3_tag_ids: string
-                fiscal_year?: bigint | undefined
-                start_month?: bigint | undefined
-                end_month?: bigint | undefined
-                start_date?: string | undefined
-                end_date?: string | undefined
-                account_item_display_type?: 'account_item' | 'group' | undefined
-                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item' | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
-                item_id?: bigint | undefined
-                section_id?: bigint | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                approval_flow_status?: 'without_in_progress' | 'all' | undefined
+                fiscal_year?: unknown
+                start_month?: unknown
+                end_month?: unknown
+                start_date?: string
+                end_date?: string
+                account_item_display_type?: 'account_item' | 'group'
+                breakdown_display_type?: 'partner' | 'item' | 'section' | 'account_item'
+                partner_id?: unknown
+                partner_code?: string
+                item_id?: unknown
+                section_id?: unknown
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                approval_flow_status?: 'without_in_progress' | 'all'
               }
             }
             output: InternalServerError
@@ -14667,10 +13140,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                account_item_name?: string | undefined
+                account_item_name?: string
                 tax_name?:
                   | '課税'
                   | '対象外'
@@ -14724,7 +13197,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '課売返四'
                   | '課売返五'
                   | '課売返六'
-                  | undefined
                 tax_rate?:
                   | 'tax_rate_5'
                   | 'tax_rate_8'
@@ -14746,17 +13218,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_rate_r8_exempt_70'
                   | 'tax_rate_r8_exempt_50'
                   | 'tax_rate_r8_exempt_30'
-                  | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                partner_name?: string | undefined
-                item_name?: string | undefined
-                section_name?: string | undefined
-                tag_name?: string | undefined
-                segment_tag_1_name?: string | undefined
-                segment_tag_2_name?: string | undefined
-                segment_tag_3_name?: string | undefined
-                approval_flow_status?: 'all' | 'without_in_progress' | undefined
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                partner_name?: string
+                item_name?: string
+                section_name?: string
+                tag_name?: string
+                segment_tag_1_name?: string
+                segment_tag_2_name?: string
+                segment_tag_3_name?: string
+                approval_flow_status?: 'all' | 'without_in_progress'
               }
             }
             output: GeneralLedgersResponse
@@ -14766,10 +13237,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                account_item_name?: string | undefined
+                account_item_name?: string
                 tax_name?:
                   | '課税'
                   | '対象外'
@@ -14823,7 +13294,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '課売返四'
                   | '課売返五'
                   | '課売返六'
-                  | undefined
                 tax_rate?:
                   | 'tax_rate_5'
                   | 'tax_rate_8'
@@ -14845,17 +13315,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_rate_r8_exempt_70'
                   | 'tax_rate_r8_exempt_50'
                   | 'tax_rate_r8_exempt_30'
-                  | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                partner_name?: string | undefined
-                item_name?: string | undefined
-                section_name?: string | undefined
-                tag_name?: string | undefined
-                segment_tag_1_name?: string | undefined
-                segment_tag_2_name?: string | undefined
-                segment_tag_3_name?: string | undefined
-                approval_flow_status?: 'all' | 'without_in_progress' | undefined
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                partner_name?: string
+                item_name?: string
+                section_name?: string
+                tag_name?: string
+                segment_tag_1_name?: string
+                segment_tag_2_name?: string
+                segment_tag_3_name?: string
+                approval_flow_status?: 'all' | 'without_in_progress'
               }
             }
             output: BadRequestError
@@ -14865,10 +13334,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                account_item_name?: string | undefined
+                account_item_name?: string
                 tax_name?:
                   | '課税'
                   | '対象外'
@@ -14922,7 +13391,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '課売返四'
                   | '課売返五'
                   | '課売返六'
-                  | undefined
                 tax_rate?:
                   | 'tax_rate_5'
                   | 'tax_rate_8'
@@ -14944,17 +13412,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_rate_r8_exempt_70'
                   | 'tax_rate_r8_exempt_50'
                   | 'tax_rate_r8_exempt_30'
-                  | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                partner_name?: string | undefined
-                item_name?: string | undefined
-                section_name?: string | undefined
-                tag_name?: string | undefined
-                segment_tag_1_name?: string | undefined
-                segment_tag_2_name?: string | undefined
-                segment_tag_3_name?: string | undefined
-                approval_flow_status?: 'all' | 'without_in_progress' | undefined
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                partner_name?: string
+                item_name?: string
+                section_name?: string
+                tag_name?: string
+                segment_tag_1_name?: string
+                segment_tag_2_name?: string
+                segment_tag_3_name?: string
+                approval_flow_status?: 'all' | 'without_in_progress'
               }
             }
             output: UnauthorizedError
@@ -14964,10 +13431,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                account_item_name?: string | undefined
+                account_item_name?: string
                 tax_name?:
                   | '課税'
                   | '対象外'
@@ -15021,7 +13488,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '課売返四'
                   | '課売返五'
                   | '課売返六'
-                  | undefined
                 tax_rate?:
                   | 'tax_rate_5'
                   | 'tax_rate_8'
@@ -15043,17 +13509,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_rate_r8_exempt_70'
                   | 'tax_rate_r8_exempt_50'
                   | 'tax_rate_r8_exempt_30'
-                  | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                partner_name?: string | undefined
-                item_name?: string | undefined
-                section_name?: string | undefined
-                tag_name?: string | undefined
-                segment_tag_1_name?: string | undefined
-                segment_tag_2_name?: string | undefined
-                segment_tag_3_name?: string | undefined
-                approval_flow_status?: 'all' | 'without_in_progress' | undefined
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                partner_name?: string
+                item_name?: string
+                section_name?: string
+                tag_name?: string
+                segment_tag_1_name?: string
+                segment_tag_2_name?: string
+                segment_tag_3_name?: string
+                approval_flow_status?: 'all' | 'without_in_progress'
               }
             }
             output: ForbiddenError
@@ -15063,10 +13528,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                account_item_name?: string | undefined
+                account_item_name?: string
                 tax_name?:
                   | '課税'
                   | '対象外'
@@ -15120,7 +13585,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '課売返四'
                   | '課売返五'
                   | '課売返六'
-                  | undefined
                 tax_rate?:
                   | 'tax_rate_5'
                   | 'tax_rate_8'
@@ -15142,17 +13606,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_rate_r8_exempt_70'
                   | 'tax_rate_r8_exempt_50'
                   | 'tax_rate_r8_exempt_30'
-                  | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                partner_name?: string | undefined
-                item_name?: string | undefined
-                section_name?: string | undefined
-                tag_name?: string | undefined
-                segment_tag_1_name?: string | undefined
-                segment_tag_2_name?: string | undefined
-                segment_tag_3_name?: string | undefined
-                approval_flow_status?: 'all' | 'without_in_progress' | undefined
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                partner_name?: string
+                item_name?: string
+                section_name?: string
+                tag_name?: string
+                segment_tag_1_name?: string
+                segment_tag_2_name?: string
+                segment_tag_3_name?: string
+                approval_flow_status?: 'all' | 'without_in_progress'
               }
             }
             output: InternalServerError
@@ -15162,10 +13625,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                account_item_name?: string | undefined
+                account_item_name?: string
                 tax_name?:
                   | '課税'
                   | '対象外'
@@ -15219,7 +13682,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '課売返四'
                   | '課売返五'
                   | '課売返六'
-                  | undefined
                 tax_rate?:
                   | 'tax_rate_5'
                   | 'tax_rate_8'
@@ -15241,17 +13703,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_rate_r8_exempt_70'
                   | 'tax_rate_r8_exempt_50'
                   | 'tax_rate_r8_exempt_30'
-                  | undefined
-                adjustment?: 'only' | 'without' | undefined
-                cost_allocation?: 'only' | 'without' | undefined
-                partner_name?: string | undefined
-                item_name?: string | undefined
-                section_name?: string | undefined
-                tag_name?: string | undefined
-                segment_tag_1_name?: string | undefined
-                segment_tag_2_name?: string | undefined
-                segment_tag_3_name?: string | undefined
-                approval_flow_status?: 'all' | 'without_in_progress' | undefined
+                adjustment?: 'only' | 'without'
+                cost_allocation?: 'only' | 'without'
+                partner_name?: string
+                item_name?: string
+                section_name?: string
+                tag_name?: string
+                segment_tag_1_name?: string
+                segment_tag_2_name?: string
+                segment_tag_3_name?: string
+                approval_flow_status?: 'all' | 'without_in_progress'
               }
             }
             output: ServiceUnavailableError
@@ -15265,22 +13726,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                user_name?: string | undefined
-                number?: bigint | undefined
-                comment_type?: 'posted' | 'raised' | 'resolved' | undefined
-                comment_important?: boolean | undefined
+                user_name?: string
+                number?: unknown
+                comment_type?: 'posted' | 'raised' | 'resolved'
+                comment_important?: string
                 category?:
                   | 'all'
                   | 'without_deal'
                   | 'with_expense_application_line'
                   | 'with_deal'
                   | 'ignored'
-                  | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: { receipts: Receipt[] }
@@ -15290,22 +13750,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                user_name?: string | undefined
-                number?: bigint | undefined
-                comment_type?: 'posted' | 'raised' | 'resolved' | undefined
-                comment_important?: boolean | undefined
+                user_name?: string
+                number?: unknown
+                comment_type?: 'posted' | 'raised' | 'resolved'
+                comment_important?: string
                 category?:
                   | 'all'
                   | 'without_deal'
                   | 'with_expense_application_line'
                   | 'with_deal'
                   | 'ignored'
-                  | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -15315,22 +13774,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                user_name?: string | undefined
-                number?: bigint | undefined
-                comment_type?: 'posted' | 'raised' | 'resolved' | undefined
-                comment_important?: boolean | undefined
+                user_name?: string
+                number?: unknown
+                comment_type?: 'posted' | 'raised' | 'resolved'
+                comment_important?: string
                 category?:
                   | 'all'
                   | 'without_deal'
                   | 'with_expense_application_line'
                   | 'with_deal'
                   | 'ignored'
-                  | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -15340,22 +13798,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                user_name?: string | undefined
-                number?: bigint | undefined
-                comment_type?: 'posted' | 'raised' | 'resolved' | undefined
-                comment_important?: boolean | undefined
+                user_name?: string
+                number?: unknown
+                comment_type?: 'posted' | 'raised' | 'resolved'
+                comment_important?: string
                 category?:
                   | 'all'
                   | 'without_deal'
                   | 'with_expense_application_line'
                   | 'with_deal'
                   | 'ignored'
-                  | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -15365,22 +13822,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 start_date: string
                 end_date: string
-                user_name?: string | undefined
-                number?: bigint | undefined
-                comment_type?: 'posted' | 'raised' | 'resolved' | undefined
-                comment_important?: boolean | undefined
+                user_name?: string
+                number?: unknown
+                comment_type?: 'posted' | 'raised' | 'resolved'
+                comment_important?: string
                 category?:
                   | 'all'
                   | 'without_deal'
                   | 'with_expense_application_line'
                   | 'with_deal'
                   | 'ignored'
-                  | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -15423,44 +13879,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/receipts/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ReceiptResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: ReceiptUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ReceiptUpdateParams } & {
               form: ReceiptUpdateParams
             }
             output: ReceiptResponse
@@ -15468,7 +13924,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ReceiptUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ReceiptUpdateParams } & {
               form: ReceiptUpdateParams
             }
             output: BadRequestError
@@ -15476,7 +13932,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ReceiptUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ReceiptUpdateParams } & {
               form: ReceiptUpdateParams
             }
             output: UnauthorizedError
@@ -15484,7 +13940,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ReceiptUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ReceiptUpdateParams } & {
               form: ReceiptUpdateParams
             }
             output: ForbiddenError
@@ -15492,7 +13948,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ReceiptUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ReceiptUpdateParams } & {
               form: ReceiptUpdateParams
             }
             output: BadRequestNotFoundError
@@ -15500,7 +13956,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ReceiptUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ReceiptUpdateParams } & {
               form: ReceiptUpdateParams
             }
             output: InternalServerError
@@ -15509,37 +13965,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -15549,49 +14005,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/receipts/:id/download': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
-            output: string
-            outputFormat: 'text'
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -15603,7 +14047,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -15612,20 +14056,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                payroll_attached?: boolean | undefined
-                start_transaction_date?: string | undefined
-                end_transaction_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payroll_attached?: string
+                start_transaction_date?: string
+                end_transaction_date?: string
+                application_number?: unknown
+                title?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ExpenseApplicationsIndexResponse
@@ -15635,7 +14078,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -15644,20 +14087,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                payroll_attached?: boolean | undefined
-                start_transaction_date?: string | undefined
-                end_transaction_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payroll_attached?: string
+                start_transaction_date?: string
+                end_transaction_date?: string
+                application_number?: unknown
+                title?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -15667,7 +14109,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -15676,20 +14118,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                payroll_attached?: boolean | undefined
-                start_transaction_date?: string | undefined
-                end_transaction_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payroll_attached?: string
+                start_transaction_date?: string
+                end_transaction_date?: string
+                application_number?: unknown
+                title?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -15699,7 +14140,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -15708,20 +14149,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                payroll_attached?: boolean | undefined
-                start_transaction_date?: string | undefined
-                end_transaction_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payroll_attached?: string
+                start_transaction_date?: string
+                end_transaction_date?: string
+                application_number?: unknown
+                title?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -15731,7 +14171,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -15740,20 +14180,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                payroll_attached?: boolean | undefined
-                start_transaction_date?: string | undefined
-                end_transaction_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                payroll_attached?: string
+                start_transaction_date?: string
+                end_transaction_date?: string
+                application_number?: unknown
+                title?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -15806,44 +14245,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/expense_applications/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ExpenseApplicationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationUpdateParams } & {
               form: ExpenseApplicationUpdateParams
             }
             output: ExpenseApplicationResponse
@@ -15851,7 +14290,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationUpdateParams } & {
               form: ExpenseApplicationUpdateParams
             }
             output: BadRequestError
@@ -15859,7 +14298,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationUpdateParams } & {
               form: ExpenseApplicationUpdateParams
             }
             output: UnauthorizedError
@@ -15867,7 +14306,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationUpdateParams } & {
               form: ExpenseApplicationUpdateParams
             }
             output: ForbiddenError
@@ -15875,7 +14314,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationUpdateParams } & {
               form: ExpenseApplicationUpdateParams
             }
             output: BadRequestNotFoundError
@@ -15883,7 +14322,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationUpdateParams } & {
               form: ExpenseApplicationUpdateParams
             }
             output: InternalServerError
@@ -15892,37 +14331,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -15932,7 +14371,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/expense_applications/:id/actions': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationActionCreateParams } & {
               form: ExpenseApplicationActionCreateParams
             }
             output: ExpenseApplicationResponse
@@ -15940,7 +14379,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationActionCreateParams } & {
               form: ExpenseApplicationActionCreateParams
             }
             output: BadRequestError
@@ -15948,7 +14387,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationActionCreateParams } & {
               form: ExpenseApplicationActionCreateParams
             }
             output: UnauthorizedError
@@ -15956,7 +14395,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationActionCreateParams } & {
               form: ExpenseApplicationActionCreateParams
             }
             output: ForbiddenError
@@ -15964,7 +14403,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationActionCreateParams } & {
               form: ExpenseApplicationActionCreateParams
             }
             output: BadRequestNotFoundError
@@ -15972,7 +14411,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationActionCreateParams } & {
               form: ExpenseApplicationActionCreateParams
             }
             output: InternalServerError
@@ -15984,7 +14423,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/expense_applications/:id/parent_approvable_requests': {
       $put:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: ExpenseApplicationParentApprovableRequestUpdateParams
             } & { form: ExpenseApplicationParentApprovableRequestUpdateParams }
             output: ExpenseApplicationResponse
@@ -15992,7 +14431,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: ExpenseApplicationParentApprovableRequestUpdateParams
             } & { form: ExpenseApplicationParentApprovableRequestUpdateParams }
             output: BadRequestError
@@ -16000,7 +14439,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: ExpenseApplicationParentApprovableRequestUpdateParams
             } & { form: ExpenseApplicationParentApprovableRequestUpdateParams }
             output: UnauthorizedError
@@ -16008,7 +14447,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: ExpenseApplicationParentApprovableRequestUpdateParams
             } & { form: ExpenseApplicationParentApprovableRequestUpdateParams }
             output: ForbiddenError
@@ -16016,7 +14455,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: ExpenseApplicationParentApprovableRequestUpdateParams
             } & { form: ExpenseApplicationParentApprovableRequestUpdateParams }
             output: BadRequestNotFoundError
@@ -16024,7 +14463,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: ExpenseApplicationParentApprovableRequestUpdateParams
             } & { form: ExpenseApplicationParentApprovableRequestUpdateParams }
             output: InternalServerError
@@ -16036,41 +14475,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/expense_applications/currencies': {
       $get:
         | {
-            input: {
-              query: { company_id: bigint; search_status?: 'usable' | 'unusable' | undefined }
-            }
+            input: { query: { company_id: unknown; search_status?: 'usable' | 'unusable' } }
             output: ExpenseApplicationCurrenciesIndexResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { company_id: bigint; search_status?: 'usable' | 'unusable' | undefined }
-            }
+            input: { query: { company_id: unknown; search_status?: 'usable' | 'unusable' } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { company_id: bigint; search_status?: 'usable' | 'unusable' | undefined }
-            }
+            input: { query: { company_id: unknown; search_status?: 'usable' | 'unusable' } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { company_id: bigint; search_status?: 'usable' | 'unusable' | undefined }
-            }
+            input: { query: { company_id: unknown; search_status?: 'usable' | 'unusable' } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { company_id: bigint; search_status?: 'usable' | 'unusable' | undefined }
-            }
+            input: { query: { company_id: unknown; search_status?: 'usable' | 'unusable' } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -16111,111 +14540,111 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/expense_applications/currencies/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ExpenseApplicationCurrency
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationCurrencyParams }
+            input: { param: { id: unknown } } & { json: ExpenseApplicationCurrencyParams }
             output: ExpenseApplicationCurrency
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationCurrencyParams }
+            input: { param: { id: unknown } } & { json: ExpenseApplicationCurrencyParams }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationCurrencyParams }
+            input: { param: { id: unknown } } & { json: ExpenseApplicationCurrencyParams }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationCurrencyParams }
+            input: { param: { id: unknown } } & { json: ExpenseApplicationCurrencyParams }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationCurrencyParams }
+            input: { param: { id: unknown } } & { json: ExpenseApplicationCurrencyParams }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationCurrencyParams }
+            input: { param: { id: unknown } } & { json: ExpenseApplicationCurrencyParams }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -16225,31 +14654,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/expense_applications/form': {
       $get:
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: ExpenseApplicationForm
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -16338,10 +14767,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                'section_ids[]'?: bigint[] | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                'section_ids[]'?: unknown
               }
             }
             output: { expense_application_line_templates: ExpenseApplicationLineTemplate[] }
@@ -16351,10 +14780,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                'section_ids[]'?: bigint[] | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                'section_ids[]'?: unknown
               }
             }
             output: BadRequestError
@@ -16364,10 +14793,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                'section_ids[]'?: bigint[] | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                'section_ids[]'?: unknown
               }
             }
             output: UnauthorizedError
@@ -16377,10 +14806,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                'section_ids[]'?: bigint[] | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                'section_ids[]'?: unknown
               }
             }
             output: ForbiddenError
@@ -16390,10 +14819,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                'section_ids[]'?: bigint[] | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                'section_ids[]'?: unknown
               }
             }
             output: InternalServerError
@@ -16446,44 +14875,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/expense_application_line_templates/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ExpenseApplicationLineTemplateResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationLineTemplateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationLineTemplateParams } & {
               form: ExpenseApplicationLineTemplateParams
             }
             output: ExpenseApplicationLineTemplateResponse
@@ -16491,7 +14920,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationLineTemplateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationLineTemplateParams } & {
               form: ExpenseApplicationLineTemplateParams
             }
             output: BadRequestError
@@ -16499,7 +14928,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationLineTemplateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationLineTemplateParams } & {
               form: ExpenseApplicationLineTemplateParams
             }
             output: UnauthorizedError
@@ -16507,7 +14936,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationLineTemplateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationLineTemplateParams } & {
               form: ExpenseApplicationLineTemplateParams
             }
             output: ForbiddenError
@@ -16515,7 +14944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationLineTemplateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationLineTemplateParams } & {
               form: ExpenseApplicationLineTemplateParams
             }
             output: BadRequestNotFoundError
@@ -16523,7 +14952,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ExpenseApplicationLineTemplateParams } & {
+            input: { param: { id: unknown } } & { json: ExpenseApplicationLineTemplateParams } & {
               form: ExpenseApplicationLineTemplateParams
             }
             output: InternalServerError
@@ -16532,37 +14961,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -16574,7 +15003,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -16583,37 +15012,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                start_last_approval_date?: string | undefined
-                end_last_approval_date?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
+                start_application_date?: string
+                end_application_date?: string
+                start_last_approval_date?: string
+                end_last_approval_date?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                application_number?: unknown
+                title?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
                 payment_method?:
                   | 'none'
                   | 'domestic_bank_transfer'
                   | 'abroad_bank_transfer'
                   | 'account_transfer'
                   | 'credit_card'
-                  | undefined
-                start_payment_date?: string | undefined
-                end_payment_date?: string | undefined
-                document_code?: string | undefined
-                section_id?: bigint | undefined
-                partner_name?: string | undefined
-                approval_flow_route_id?: bigint | undefined
-                observing?: 'ignore_observing' | 'only_observing' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                start_payment_date?: string
+                end_payment_date?: string
+                document_code?: string
+                section_id?: unknown
+                partner_name?: string
+                approval_flow_route_id?: unknown
+                observing?: 'ignore_observing' | 'only_observing'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: PaymentRequestsIndexResponse
@@ -16623,7 +15050,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -16632,37 +15059,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                start_last_approval_date?: string | undefined
-                end_last_approval_date?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
+                start_application_date?: string
+                end_application_date?: string
+                start_last_approval_date?: string
+                end_last_approval_date?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                application_number?: unknown
+                title?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
                 payment_method?:
                   | 'none'
                   | 'domestic_bank_transfer'
                   | 'abroad_bank_transfer'
                   | 'account_transfer'
                   | 'credit_card'
-                  | undefined
-                start_payment_date?: string | undefined
-                end_payment_date?: string | undefined
-                document_code?: string | undefined
-                section_id?: bigint | undefined
-                partner_name?: string | undefined
-                approval_flow_route_id?: bigint | undefined
-                observing?: 'ignore_observing' | 'only_observing' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                start_payment_date?: string
+                end_payment_date?: string
+                document_code?: string
+                section_id?: unknown
+                partner_name?: string
+                approval_flow_route_id?: unknown
+                observing?: 'ignore_observing' | 'only_observing'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -16672,7 +15097,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -16681,37 +15106,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                start_last_approval_date?: string | undefined
-                end_last_approval_date?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
+                start_application_date?: string
+                end_application_date?: string
+                start_last_approval_date?: string
+                end_last_approval_date?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                application_number?: unknown
+                title?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
                 payment_method?:
                   | 'none'
                   | 'domestic_bank_transfer'
                   | 'abroad_bank_transfer'
                   | 'account_transfer'
                   | 'credit_card'
-                  | undefined
-                start_payment_date?: string | undefined
-                end_payment_date?: string | undefined
-                document_code?: string | undefined
-                section_id?: bigint | undefined
-                partner_name?: string | undefined
-                approval_flow_route_id?: bigint | undefined
-                observing?: 'ignore_observing' | 'only_observing' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                start_payment_date?: string
+                end_payment_date?: string
+                document_code?: string
+                section_id?: unknown
+                partner_name?: string
+                approval_flow_route_id?: unknown
+                observing?: 'ignore_observing' | 'only_observing'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -16721,7 +15144,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -16730,37 +15153,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                start_last_approval_date?: string | undefined
-                end_last_approval_date?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
+                start_application_date?: string
+                end_application_date?: string
+                start_last_approval_date?: string
+                end_last_approval_date?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                application_number?: unknown
+                title?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
                 payment_method?:
                   | 'none'
                   | 'domestic_bank_transfer'
                   | 'abroad_bank_transfer'
                   | 'account_transfer'
                   | 'credit_card'
-                  | undefined
-                start_payment_date?: string | undefined
-                end_payment_date?: string | undefined
-                document_code?: string | undefined
-                section_id?: bigint | undefined
-                partner_name?: string | undefined
-                approval_flow_route_id?: bigint | undefined
-                observing?: 'ignore_observing' | 'only_observing' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                start_payment_date?: string
+                end_payment_date?: string
+                document_code?: string
+                section_id?: unknown
+                partner_name?: string
+                approval_flow_route_id?: unknown
+                observing?: 'ignore_observing' | 'only_observing'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -16770,7 +15191,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
+                company_id: unknown
                 status?:
                   | 'draft'
                   | 'in_progress'
@@ -16779,37 +15200,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'feedback'
                   | 'unsettled'
                   | 'settled'
-                  | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                start_last_approval_date?: string | undefined
-                end_last_approval_date?: string | undefined
-                start_issue_date?: string | undefined
-                end_issue_date?: string | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                applicant_id?: bigint | undefined
-                approver_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                partner_id?: bigint | undefined
-                partner_code?: string | undefined
+                start_application_date?: string
+                end_application_date?: string
+                start_last_approval_date?: string
+                end_last_approval_date?: string
+                start_issue_date?: string
+                end_issue_date?: string
+                application_number?: unknown
+                title?: string
+                applicant_id?: unknown
+                approver_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                partner_id?: unknown
+                partner_code?: string
                 payment_method?:
                   | 'none'
                   | 'domestic_bank_transfer'
                   | 'abroad_bank_transfer'
                   | 'account_transfer'
                   | 'credit_card'
-                  | undefined
-                start_payment_date?: string | undefined
-                end_payment_date?: string | undefined
-                document_code?: string | undefined
-                section_id?: bigint | undefined
-                partner_name?: string | undefined
-                approval_flow_route_id?: bigint | undefined
-                observing?: 'ignore_observing' | 'only_observing' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                start_payment_date?: string
+                end_payment_date?: string
+                document_code?: string
+                section_id?: unknown
+                partner_name?: string
+                approval_flow_route_id?: unknown
+                observing?: 'ignore_observing' | 'only_observing'
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -16852,44 +15271,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/payment_requests/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: PaymentRequestResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestUpdateParams } & {
               form: PaymentRequestUpdateParams
             }
             output: PaymentRequestResponse
@@ -16897,7 +15316,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestUpdateParams } & {
               form: PaymentRequestUpdateParams
             }
             output: BadRequestError
@@ -16905,7 +15324,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestUpdateParams } & {
               form: PaymentRequestUpdateParams
             }
             output: UnauthorizedError
@@ -16913,7 +15332,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestUpdateParams } & {
               form: PaymentRequestUpdateParams
             }
             output: ForbiddenError
@@ -16921,7 +15340,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestUpdateParams } & {
               form: PaymentRequestUpdateParams
             }
             output: BadRequestNotFoundError
@@ -16929,7 +15348,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestUpdateParams } & {
               form: PaymentRequestUpdateParams
             }
             output: InternalServerError
@@ -16938,37 +15357,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -16978,7 +15397,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/payment_requests/:id/actions': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestActionCreateParams } & {
               form: PaymentRequestActionCreateParams
             }
             output: PaymentRequestResponse
@@ -16986,7 +15405,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestActionCreateParams } & {
               form: PaymentRequestActionCreateParams
             }
             output: BadRequestError
@@ -16994,7 +15413,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestActionCreateParams } & {
               form: PaymentRequestActionCreateParams
             }
             output: UnauthorizedError
@@ -17002,7 +15421,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestActionCreateParams } & {
               form: PaymentRequestActionCreateParams
             }
             output: ForbiddenError
@@ -17010,7 +15429,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestActionCreateParams } & {
               form: PaymentRequestActionCreateParams
             }
             output: BadRequestNotFoundError
@@ -17018,7 +15437,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: PaymentRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PaymentRequestActionCreateParams } & {
               form: PaymentRequestActionCreateParams
             }
             output: InternalServerError
@@ -17032,19 +15451,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback' | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                form_id?: bigint | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                applicant_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                approver_id?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
+                application_number?: unknown
+                title?: string
+                form_id?: unknown
+                start_application_date?: string
+                end_application_date?: string
+                applicant_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                approver_id?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ApprovalRequestsIndexResponse
@@ -17054,19 +15473,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback' | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                form_id?: bigint | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                applicant_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                approver_id?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
+                application_number?: unknown
+                title?: string
+                form_id?: unknown
+                start_application_date?: string
+                end_application_date?: string
+                applicant_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                approver_id?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestError
@@ -17076,19 +15495,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback' | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                form_id?: bigint | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                applicant_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                approver_id?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
+                application_number?: unknown
+                title?: string
+                form_id?: unknown
+                start_application_date?: string
+                end_application_date?: string
+                applicant_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                approver_id?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: UnauthorizedError
@@ -17098,19 +15517,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback' | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                form_id?: bigint | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                applicant_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                approver_id?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
+                application_number?: unknown
+                title?: string
+                form_id?: unknown
+                start_application_date?: string
+                end_application_date?: string
+                applicant_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                approver_id?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: ForbiddenError
@@ -17120,19 +15539,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback' | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                form_id?: bigint | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                applicant_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                approver_id?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
+                application_number?: unknown
+                title?: string
+                form_id?: unknown
+                start_application_date?: string
+                end_application_date?: string
+                applicant_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                approver_id?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: BadRequestNotFoundError
@@ -17142,19 +15561,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback' | undefined
-                application_number?: bigint | undefined
-                title?: string | undefined
-                form_id?: bigint | undefined
-                start_application_date?: string | undefined
-                end_application_date?: string | undefined
-                applicant_id?: bigint | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                approver_id?: bigint | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
+                application_number?: unknown
+                title?: string
+                form_id?: unknown
+                start_application_date?: string
+                end_application_date?: string
+                applicant_id?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                approver_id?: unknown
+                offset?: unknown
+                limit?: unknown
               }
             }
             output: InternalServerError
@@ -17203,44 +15622,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/approval_requests/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ApprovalRequestResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestUpdateParams } & {
               form: ApprovalRequestUpdateParams
             }
             output: ApprovalRequestResponse
@@ -17248,7 +15667,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestUpdateParams } & {
               form: ApprovalRequestUpdateParams
             }
             output: BadRequestError
@@ -17256,7 +15675,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestUpdateParams } & {
               form: ApprovalRequestUpdateParams
             }
             output: UnauthorizedError
@@ -17264,7 +15683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestUpdateParams } & {
               form: ApprovalRequestUpdateParams
             }
             output: ForbiddenError
@@ -17272,7 +15691,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestUpdateParams } & {
               form: ApprovalRequestUpdateParams
             }
             output: BadRequestNotFoundError
@@ -17280,7 +15699,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestUpdateParams } & {
               form: ApprovalRequestUpdateParams
             }
             output: InternalServerError
@@ -17289,37 +15708,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -17329,7 +15748,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/approval_requests/:id/actions': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestActionCreateParams } & {
               form: ApprovalRequestActionCreateParams
             }
             output: ApprovalRequestResponse
@@ -17337,7 +15756,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestActionCreateParams } & {
               form: ApprovalRequestActionCreateParams
             }
             output: BadRequestError
@@ -17345,7 +15764,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestActionCreateParams } & {
               form: ApprovalRequestActionCreateParams
             }
             output: UnauthorizedError
@@ -17353,7 +15772,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestActionCreateParams } & {
               form: ApprovalRequestActionCreateParams
             }
             output: ForbiddenError
@@ -17361,7 +15780,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestActionCreateParams } & {
               form: ApprovalRequestActionCreateParams
             }
             output: BadRequestNotFoundError
@@ -17369,7 +15788,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: ApprovalRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: ApprovalRequestActionCreateParams } & {
               form: ApprovalRequestActionCreateParams
             }
             output: InternalServerError
@@ -17381,37 +15800,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/approval_requests/forms': {
       $get:
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: ApprovalRequestFormIndexResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { company_id: bigint } }
+            input: { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -17421,37 +15840,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/approval_requests/forms/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ApprovalRequestFormResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -17461,49 +15880,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/purchase_requests': {
       $get:
         | {
-            input: {
-              query: { company_id: bigint; limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { query: { company_id: unknown; limit?: unknown; offset?: unknown } }
             output: PurchaseRequestsIndexResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { company_id: bigint; limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { query: { company_id: unknown; limit?: unknown; offset?: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { company_id: bigint; limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { query: { company_id: unknown; limit?: unknown; offset?: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { company_id: bigint; limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { query: { company_id: unknown; limit?: unknown; offset?: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { company_id: bigint; limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { query: { company_id: unknown; limit?: unknown; offset?: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { company_id: bigint; limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { query: { company_id: unknown; limit?: unknown; offset?: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -17550,44 +15957,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/purchase_requests/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: PurchaseRequestDetailResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestUpdateParams } & {
               form: PurchaseRequestUpdateParams
             }
             output: PurchaseRequestDetailResponse
@@ -17595,7 +16002,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestUpdateParams } & {
               form: PurchaseRequestUpdateParams
             }
             output: BadRequestError
@@ -17603,7 +16010,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestUpdateParams } & {
               form: PurchaseRequestUpdateParams
             }
             output: UnauthorizedError
@@ -17611,7 +16018,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestUpdateParams } & {
               form: PurchaseRequestUpdateParams
             }
             output: ForbiddenError
@@ -17619,7 +16026,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestUpdateParams } & {
               form: PurchaseRequestUpdateParams
             }
             output: BadRequestNotFoundError
@@ -17627,7 +16034,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestUpdateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestUpdateParams } & {
               form: PurchaseRequestUpdateParams
             }
             output: InternalServerError
@@ -17636,37 +16043,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -17678,10 +16085,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'active' | 'deleted' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'active' | 'deleted'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: PurchaseRequestFormIndexResponse
@@ -17691,10 +16098,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'active' | 'deleted' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'active' | 'deleted'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: BadRequestError
@@ -17704,10 +16111,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'active' | 'deleted' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'active' | 'deleted'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: UnauthorizedError
@@ -17717,10 +16124,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'active' | 'deleted' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'active' | 'deleted'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: ForbiddenError
@@ -17730,10 +16137,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                status?: 'draft' | 'active' | 'deleted' | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
+                company_id: unknown
+                status?: 'draft' | 'active' | 'deleted'
+                limit?: unknown
+                offset?: unknown
               }
             }
             output: InternalServerError
@@ -17745,37 +16152,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/purchase_requests/forms/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: PurchaseRequestFormDetailResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -17785,7 +16192,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/purchase_requests/:id/actions': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestActionCreateParams } & {
               form: PurchaseRequestActionCreateParams
             }
             output: PurchaseRequestDetailResponse
@@ -17793,7 +16200,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestActionCreateParams } & {
               form: PurchaseRequestActionCreateParams
             }
             output: BadRequestError
@@ -17801,7 +16208,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestActionCreateParams } & {
               form: PurchaseRequestActionCreateParams
             }
             output: UnauthorizedError
@@ -17809,7 +16216,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestActionCreateParams } & {
               form: PurchaseRequestActionCreateParams
             }
             output: ForbiddenError
@@ -17817,7 +16224,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestActionCreateParams } & {
               form: PurchaseRequestActionCreateParams
             }
             output: BadRequestNotFoundError
@@ -17825,7 +16232,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: PurchaseRequestActionCreateParams } & {
+            input: { param: { id: unknown } } & { json: PurchaseRequestActionCreateParams } & {
               form: PurchaseRequestActionCreateParams
             }
             output: InternalServerError
@@ -17837,43 +16244,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/purchase_requests/:purchase_request_id/purchase_budget': {
       $get:
         | {
-            input: { param: { purchase_request_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { purchase_request_id: unknown } } & { query: { company_id: unknown } }
             output: PurchaseRequestPurchaseBudgetResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { purchase_request_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { purchase_request_id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { purchase_request_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { purchase_request_id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { purchase_request_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { purchase_request_id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { purchase_request_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { purchase_request_id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { purchase_request_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { purchase_request_id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { purchase_request_id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { purchase_request_id: unknown } } & { query: { company_id: unknown } }
             output: ServiceUnavailableError
             outputFormat: 'json'
             status: 503
@@ -17885,16 +16292,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                included_user_id?: bigint | undefined
+                company_id: unknown
+                included_user_id?: unknown
                 usage?:
                   | 'TxnApproval'
                   | 'ExpenseApplication'
                   | 'PaymentRequest'
                   | 'ApprovalRequest'
                   | 'DocApproval'
-                  | undefined
-                request_form_id?: bigint | undefined
+                request_form_id?: unknown
               }
             }
             output: ApprovalFlowRoutesIndexResponse
@@ -17904,16 +16310,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                included_user_id?: bigint | undefined
+                company_id: unknown
+                included_user_id?: unknown
                 usage?:
                   | 'TxnApproval'
                   | 'ExpenseApplication'
                   | 'PaymentRequest'
                   | 'ApprovalRequest'
                   | 'DocApproval'
-                  | undefined
-                request_form_id?: bigint | undefined
+                request_form_id?: unknown
               }
             }
             output: BadRequestError
@@ -17923,16 +16328,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                included_user_id?: bigint | undefined
+                company_id: unknown
+                included_user_id?: unknown
                 usage?:
                   | 'TxnApproval'
                   | 'ExpenseApplication'
                   | 'PaymentRequest'
                   | 'ApprovalRequest'
                   | 'DocApproval'
-                  | undefined
-                request_form_id?: bigint | undefined
+                request_form_id?: unknown
               }
             }
             output: UnauthorizedError
@@ -17942,16 +16346,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                included_user_id?: bigint | undefined
+                company_id: unknown
+                included_user_id?: unknown
                 usage?:
                   | 'TxnApproval'
                   | 'ExpenseApplication'
                   | 'PaymentRequest'
                   | 'ApprovalRequest'
                   | 'DocApproval'
-                  | undefined
-                request_form_id?: bigint | undefined
+                request_form_id?: unknown
               }
             }
             output: ForbiddenError
@@ -17961,16 +16364,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                included_user_id?: bigint | undefined
+                company_id: unknown
+                included_user_id?: unknown
                 usage?:
                   | 'TxnApproval'
                   | 'ExpenseApplication'
                   | 'PaymentRequest'
                   | 'ApprovalRequest'
                   | 'DocApproval'
-                  | undefined
-                request_form_id?: bigint | undefined
+                request_form_id?: unknown
               }
             }
             output: BadRequestNotFoundError
@@ -17980,16 +16382,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                included_user_id?: bigint | undefined
+                company_id: unknown
+                included_user_id?: unknown
                 usage?:
                   | 'TxnApproval'
                   | 'ExpenseApplication'
                   | 'PaymentRequest'
                   | 'ApprovalRequest'
                   | 'DocApproval'
-                  | undefined
-                request_form_id?: bigint | undefined
+                request_form_id?: unknown
               }
             }
             output: InternalServerError
@@ -18001,37 +16402,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/approval_flow_routes/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ApprovalFlowRouteResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -18041,13 +16442,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/segments/:segment_id/tags': {
       $get:
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: { segment_tags: SegmentTag[] }
@@ -18055,13 +16456,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: BadRequestError
@@ -18069,13 +16470,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: UnauthorizedError
@@ -18083,13 +16484,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: ForbiddenError
@@ -18097,13 +16498,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               query: {
-                company_id: bigint
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                start_update_date?: string | undefined
-                end_update_date?: string | undefined
+                company_id: unknown
+                offset?: unknown
+                limit?: unknown
+                start_update_date?: string
+                end_update_date?: string
               }
             }
             output: InternalServerError
@@ -18112,7 +16513,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { segment_id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: SegmentTagResponse
@@ -18120,7 +16521,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { segment_id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: BadRequestError
@@ -18128,7 +16529,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { segment_id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: UnauthorizedError
@@ -18136,7 +16537,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { segment_id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: ForbiddenError
@@ -18144,7 +16545,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { segment_id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: InternalServerError
@@ -18156,7 +16557,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/segments/:segment_id/tags/:id': {
       $put:
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown; id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: SegmentTagResponse
@@ -18164,7 +16565,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown; id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: BadRequestError
@@ -18172,7 +16573,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown; id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: UnauthorizedError
@@ -18180,7 +16581,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown; id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: ForbiddenError
@@ -18188,7 +16589,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown; id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: BadRequestNotFoundError
@@ -18196,7 +16597,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { json: SegmentTagParams } & {
+            input: { param: { segment_id: unknown; id: unknown } } & { json: SegmentTagParams } & {
               form: SegmentTagParams
             }
             output: InternalServerError
@@ -18205,37 +16606,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { segment_id: unknown; id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { segment_id: unknown; id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { segment_id: unknown; id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { segment_id: unknown; id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { segment_id: unknown; id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { segment_id: bigint; id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { segment_id: unknown; id: unknown } } & {
+              query: { company_id: unknown }
+            }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -18245,169 +16658,103 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/segments/:segment_id/tags/code/upsert': {
       $put:
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               json: {
                 company_id: bigint
                 code: string
                 segment_tag: {
                   name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
+                  description?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                segment_tag: {
-                  name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: SegmentTagResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               json: {
                 company_id: bigint
                 code: string
                 segment_tag: {
                   name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
+                  description?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                segment_tag: {
-                  name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: SegmentTagResponse
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               json: {
                 company_id: bigint
                 code: string
                 segment_tag: {
                   name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
+                  description?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                segment_tag: {
-                  name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               json: {
                 company_id: bigint
                 code: string
                 segment_tag: {
                   name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
+                  description?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                segment_tag: {
-                  name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               json: {
                 company_id: bigint
                 code: string
                 segment_tag: {
                   name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
+                  description?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                segment_tag: {
-                  name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { segment_id: bigint } } & {
+            input: { param: { segment_id: unknown } } & {
               json: {
                 company_id: bigint
                 code: string
                 segment_tag: {
                   name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
+                  description?: string | null
+                  shortcut1?: string | null
+                  shortcut2?: string | null
                 }
               }
-            } & {
-              form: {
-                company_id: bigint
-                code: string
-                segment_tag: {
-                  name: string
-                  description?: (string | null) | undefined
-                  shortcut1?: (string | null) | undefined
-                  shortcut2?: (string | null) | undefined
-                }
-              }
-            }
+            } & { form: unknown }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
@@ -18418,12 +16765,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                company_id: bigint
-                target_date: string
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { company_id: unknown; target_date: string; offset?: unknown; limit?: unknown }
             }
             output: FixedAssetResponse
             outputFormat: 'json'
@@ -18431,12 +16773,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                target_date: string
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { company_id: unknown; target_date: string; offset?: unknown; limit?: unknown }
             }
             output: BadRequestError
             outputFormat: 'json'
@@ -18444,12 +16781,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                target_date: string
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { company_id: unknown; target_date: string; offset?: unknown; limit?: unknown }
             }
             output: UnauthorizedError
             outputFormat: 'json'
@@ -18457,12 +16789,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                target_date: string
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { company_id: unknown; target_date: string; offset?: unknown; limit?: unknown }
             }
             output: ForbiddenError
             outputFormat: 'json'
@@ -18470,12 +16797,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                company_id: bigint
-                target_date: string
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { company_id: unknown; target_date: string; offset?: unknown; limit?: unknown }
             }
             output: InternalServerError
             outputFormat: 'json'
@@ -18528,24 +16850,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                walletable?: string | undefined
-                description?: string | undefined
-                active?: 'active' | 'inactive' | 'all' | undefined
-                act?: 0n | 1n | 2n | 3n | 4n | 5n | 6n | 7n | 8n | 9n | 10n | 11n | 12n | undefined
-                created_by?: 0n | 1n | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                min_priority?: bigint | undefined
-                max_priority?: bigint | undefined
-                min_corrected_wallet_txn_count?: bigint | undefined
-                max_corrected_wallet_txn_count?: bigint | undefined
-                min_corrected_wallet_txn_count_percentage?: bigint | undefined
-                max_corrected_wallet_txn_count_percentage?: bigint | undefined
-                card_label_id?: bigint | undefined
-                entry_side_str?: 'income' | 'expense' | undefined
+                company_id: unknown
+                limit?: unknown
+                offset?: unknown
+                walletable?: string
+                description?: string
+                active?: 'active' | 'inactive' | 'all'
+                act?: unknown
+                created_by?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                min_priority?: unknown
+                max_priority?: unknown
+                min_corrected_wallet_txn_count?: unknown
+                max_corrected_wallet_txn_count?: unknown
+                min_corrected_wallet_txn_count_percentage?: unknown
+                max_corrected_wallet_txn_count_percentage?: unknown
+                card_label_id?: unknown
+                entry_side_str?: 'income' | 'expense'
               }
             }
             output: {
@@ -18556,33 +16878,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 condition: 0 | 1 | 2 | 3 | 4
                 priority: number
                 act: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
-                tax_name?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
-                last_updated_user_id?: (number | null) | undefined
-                user_name?: (string | null) | undefined
-                updated_at?: (string | null) | undefined
-                corrected_wallet_txn_count?: (number | null) | undefined
-                corrected_wallet_txn_count_percentage?: (number | null) | undefined
+                tax_name?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
+                walletable?: string | null
+                transfer_walletable?: string | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
+                last_updated_user_id?: number | null
+                user_name?: string | null
+                updated_at?: string | null
+                corrected_wallet_txn_count?: number | null
+                corrected_wallet_txn_count_percentage?: number | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (bigint | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                card_label?: string | null
+                card_label_id?: bigint | null
                 active: boolean
               }[]
             }
@@ -18592,24 +16914,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                walletable?: string | undefined
-                description?: string | undefined
-                active?: 'active' | 'inactive' | 'all' | undefined
-                act?: 0n | 1n | 2n | 3n | 4n | 5n | 6n | 7n | 8n | 9n | 10n | 11n | 12n | undefined
-                created_by?: 0n | 1n | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                min_priority?: bigint | undefined
-                max_priority?: bigint | undefined
-                min_corrected_wallet_txn_count?: bigint | undefined
-                max_corrected_wallet_txn_count?: bigint | undefined
-                min_corrected_wallet_txn_count_percentage?: bigint | undefined
-                max_corrected_wallet_txn_count_percentage?: bigint | undefined
-                card_label_id?: bigint | undefined
-                entry_side_str?: 'income' | 'expense' | undefined
+                company_id: unknown
+                limit?: unknown
+                offset?: unknown
+                walletable?: string
+                description?: string
+                active?: 'active' | 'inactive' | 'all'
+                act?: unknown
+                created_by?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                min_priority?: unknown
+                max_priority?: unknown
+                min_corrected_wallet_txn_count?: unknown
+                max_corrected_wallet_txn_count?: unknown
+                min_corrected_wallet_txn_count_percentage?: unknown
+                max_corrected_wallet_txn_count_percentage?: unknown
+                card_label_id?: unknown
+                entry_side_str?: 'income' | 'expense'
               }
             }
             output: BadRequestError
@@ -18619,24 +16941,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                walletable?: string | undefined
-                description?: string | undefined
-                active?: 'active' | 'inactive' | 'all' | undefined
-                act?: 0n | 1n | 2n | 3n | 4n | 5n | 6n | 7n | 8n | 9n | 10n | 11n | 12n | undefined
-                created_by?: 0n | 1n | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                min_priority?: bigint | undefined
-                max_priority?: bigint | undefined
-                min_corrected_wallet_txn_count?: bigint | undefined
-                max_corrected_wallet_txn_count?: bigint | undefined
-                min_corrected_wallet_txn_count_percentage?: bigint | undefined
-                max_corrected_wallet_txn_count_percentage?: bigint | undefined
-                card_label_id?: bigint | undefined
-                entry_side_str?: 'income' | 'expense' | undefined
+                company_id: unknown
+                limit?: unknown
+                offset?: unknown
+                walletable?: string
+                description?: string
+                active?: 'active' | 'inactive' | 'all'
+                act?: unknown
+                created_by?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                min_priority?: unknown
+                max_priority?: unknown
+                min_corrected_wallet_txn_count?: unknown
+                max_corrected_wallet_txn_count?: unknown
+                min_corrected_wallet_txn_count_percentage?: unknown
+                max_corrected_wallet_txn_count_percentage?: unknown
+                card_label_id?: unknown
+                entry_side_str?: 'income' | 'expense'
               }
             }
             output: UnauthorizedError
@@ -18646,24 +16968,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                walletable?: string | undefined
-                description?: string | undefined
-                active?: 'active' | 'inactive' | 'all' | undefined
-                act?: 0n | 1n | 2n | 3n | 4n | 5n | 6n | 7n | 8n | 9n | 10n | 11n | 12n | undefined
-                created_by?: 0n | 1n | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                min_priority?: bigint | undefined
-                max_priority?: bigint | undefined
-                min_corrected_wallet_txn_count?: bigint | undefined
-                max_corrected_wallet_txn_count?: bigint | undefined
-                min_corrected_wallet_txn_count_percentage?: bigint | undefined
-                max_corrected_wallet_txn_count_percentage?: bigint | undefined
-                card_label_id?: bigint | undefined
-                entry_side_str?: 'income' | 'expense' | undefined
+                company_id: unknown
+                limit?: unknown
+                offset?: unknown
+                walletable?: string
+                description?: string
+                active?: 'active' | 'inactive' | 'all'
+                act?: unknown
+                created_by?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                min_priority?: unknown
+                max_priority?: unknown
+                min_corrected_wallet_txn_count?: unknown
+                max_corrected_wallet_txn_count?: unknown
+                min_corrected_wallet_txn_count_percentage?: unknown
+                max_corrected_wallet_txn_count_percentage?: unknown
+                card_label_id?: unknown
+                entry_side_str?: 'income' | 'expense'
               }
             }
             output: ForbiddenError
@@ -18673,24 +16995,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                walletable?: string | undefined
-                description?: string | undefined
-                active?: 'active' | 'inactive' | 'all' | undefined
-                act?: 0n | 1n | 2n | 3n | 4n | 5n | 6n | 7n | 8n | 9n | 10n | 11n | 12n | undefined
-                created_by?: 0n | 1n | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                min_priority?: bigint | undefined
-                max_priority?: bigint | undefined
-                min_corrected_wallet_txn_count?: bigint | undefined
-                max_corrected_wallet_txn_count?: bigint | undefined
-                min_corrected_wallet_txn_count_percentage?: bigint | undefined
-                max_corrected_wallet_txn_count_percentage?: bigint | undefined
-                card_label_id?: bigint | undefined
-                entry_side_str?: 'income' | 'expense' | undefined
+                company_id: unknown
+                limit?: unknown
+                offset?: unknown
+                walletable?: string
+                description?: string
+                active?: 'active' | 'inactive' | 'all'
+                act?: unknown
+                created_by?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                min_priority?: unknown
+                max_priority?: unknown
+                min_corrected_wallet_txn_count?: unknown
+                max_corrected_wallet_txn_count?: unknown
+                min_corrected_wallet_txn_count_percentage?: unknown
+                max_corrected_wallet_txn_count_percentage?: unknown
+                card_label_id?: unknown
+                entry_side_str?: 'income' | 'expense'
               }
             }
             output: InternalServerError
@@ -18700,24 +17022,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                company_id: bigint
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                walletable?: string | undefined
-                description?: string | undefined
-                active?: 'active' | 'inactive' | 'all' | undefined
-                act?: 0n | 1n | 2n | 3n | 4n | 5n | 6n | 7n | 8n | 9n | 10n | 11n | 12n | undefined
-                created_by?: 0n | 1n | undefined
-                min_amount?: bigint | undefined
-                max_amount?: bigint | undefined
-                min_priority?: bigint | undefined
-                max_priority?: bigint | undefined
-                min_corrected_wallet_txn_count?: bigint | undefined
-                max_corrected_wallet_txn_count?: bigint | undefined
-                min_corrected_wallet_txn_count_percentage?: bigint | undefined
-                max_corrected_wallet_txn_count_percentage?: bigint | undefined
-                card_label_id?: bigint | undefined
-                entry_side_str?: 'income' | 'expense' | undefined
+                company_id: unknown
+                limit?: unknown
+                offset?: unknown
+                walletable?: string
+                description?: string
+                active?: 'active' | 'inactive' | 'all'
+                act?: unknown
+                created_by?: unknown
+                min_amount?: unknown
+                max_amount?: unknown
+                min_priority?: unknown
+                max_priority?: unknown
+                min_corrected_wallet_txn_count?: unknown
+                max_corrected_wallet_txn_count?: unknown
+                min_corrected_wallet_txn_count_percentage?: unknown
+                max_corrected_wallet_txn_count_percentage?: unknown
+                card_label_id?: unknown
+                entry_side_str?: 'income' | 'expense'
               }
             }
             output: ServiceUnavailableError
@@ -18726,7 +17048,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { company_id: bigint } } & {
+            input: { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -18734,28 +17056,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: {
@@ -18765,41 +17087,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               condition: 0 | 1 | 2 | 3 | 4
               priority: number
               act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
-              tax_name?: (string | null) | undefined
-              tax_code?: (number | null) | undefined
-              suggested_tax_name?: (string | null) | undefined
-              min_amount?: (number | null) | undefined
-              max_amount?: (number | null) | undefined
-              deal_description?: (string | null) | undefined
-              walletable?: (string | null) | undefined
-              transfer_walletable?: (string | null) | undefined
-              origin_deal_id?: (bigint | null) | undefined
-              origin_deal_code?: (number | null) | undefined
+              tax_name?: string | null
+              tax_code?: number | null
+              suggested_tax_name?: string | null
+              min_amount?: bigint | null
+              max_amount?: bigint | null
+              deal_description?: string | null
+              walletable?: string | null
+              transfer_walletable?: string | null
+              origin_deal_id?: bigint | null
+              origin_deal_code?: number | null
               last_updated_user_id: number | null
               user_name: string
-              updated_at?: (string | null) | undefined
-              corrected_wallet_txn_count?: (number | null) | undefined
-              corrected_wallet_txn_count_percentage?: (number | null) | undefined
-              qualified_invoice_setting: 'non_qualified' | 'qualified' | 'depends_on_partner'
+              updated_at?: string | null
+              corrected_wallet_txn_count?: number | null
+              corrected_wallet_txn_count_percentage?: number | null
+              qualified_invoice_setting: 'non_qualified' | 'qualified' | 'depends_on_partner' | null
               suggest_tax_from_walletable_invoice: boolean | null
-              walletable_bank_name?: (string | null) | undefined
-              card_label?: (string | null) | undefined
-              card_label_id?: (bigint | null) | undefined
-              account_item_name?: (string | null) | undefined
-              partner_name?: (string | null) | undefined
-              item_name?: (string | null) | undefined
-              section_name?: (string | null) | undefined
-              division_tag_1_name?: (string | null) | undefined
-              division_tag_2_name?: (string | null) | undefined
-              division_tag_3_name?: (string | null) | undefined
-              default_tag_names?: (string[] | null) | undefined
+              walletable_bank_name?: string | null
+              card_label?: string | null
+              card_label_id?: bigint | null
+              account_item_name?: string | null
+              partner_name?: string | null
+              item_name?: string | null
+              section_name?: string | null
+              division_tag_1_name?: string | null
+              division_tag_2_name?: string | null
+              division_tag_3_name?: string | null
+              default_tag_names?: string[] | null
               active: boolean
             }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { company_id: bigint } } & {
+            input: { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -18807,28 +17129,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: BadRequestError
@@ -18836,7 +17158,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { query: { company_id: bigint } } & {
+            input: { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -18844,28 +17166,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: UnauthorizedError
@@ -18873,7 +17195,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { query: { company_id: bigint } } & {
+            input: { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -18881,28 +17203,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: ForbiddenError
@@ -18910,7 +17232,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { query: { company_id: bigint } } & {
+            input: { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -18918,28 +17240,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: InternalServerError
@@ -18947,7 +17269,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { query: { company_id: bigint } } & {
+            input: { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -18955,28 +17277,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: ServiceUnavailableError
@@ -18988,7 +17310,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/1/user_matchers/:id': {
       $get:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {
               id: bigint
               entry_side_str: 'income' | 'expense'
@@ -18996,78 +17318,78 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               condition: 0 | 1 | 2 | 3 | 4
               priority: number
               act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
-              tax_name?: (string | null) | undefined
-              tax_code?: (number | null) | undefined
-              suggested_tax_name?: (string | null) | undefined
-              min_amount?: (number | null) | undefined
-              max_amount?: (number | null) | undefined
-              deal_description?: (string | null) | undefined
-              walletable?: (string | null) | undefined
-              transfer_walletable?: (string | null) | undefined
-              origin_deal_id?: (bigint | null) | undefined
-              origin_deal_code?: (number | null) | undefined
+              tax_name?: string | null
+              tax_code?: number | null
+              suggested_tax_name?: string | null
+              min_amount?: bigint | null
+              max_amount?: bigint | null
+              deal_description?: string | null
+              walletable?: string | null
+              transfer_walletable?: string | null
+              origin_deal_id?: bigint | null
+              origin_deal_code?: number | null
               last_updated_user_id: number | null
               user_name: string
-              updated_at?: (string | null) | undefined
-              corrected_wallet_txn_count?: (number | null) | undefined
-              corrected_wallet_txn_count_percentage?: (number | null) | undefined
-              qualified_invoice_setting: 'non_qualified' | 'qualified' | 'depends_on_partner'
+              updated_at?: string | null
+              corrected_wallet_txn_count?: number | null
+              corrected_wallet_txn_count_percentage?: number | null
+              qualified_invoice_setting: 'non_qualified' | 'qualified' | 'depends_on_partner' | null
               suggest_tax_from_walletable_invoice: boolean | null
-              walletable_bank_name?: (string | null) | undefined
-              card_label?: (string | null) | undefined
-              card_label_id?: (bigint | null) | undefined
-              account_item_name?: (string | null) | undefined
-              partner_name?: (string | null) | undefined
-              item_name?: (string | null) | undefined
-              section_name?: (string | null) | undefined
-              division_tag_1_name?: (string | null) | undefined
-              division_tag_2_name?: (string | null) | undefined
-              division_tag_3_name?: (string | null) | undefined
-              default_tag_names?: (string[] | null) | undefined
+              walletable_bank_name?: string | null
+              card_label?: string | null
+              card_label_id?: bigint | null
+              account_item_name?: string | null
+              partner_name?: string | null
+              item_name?: string | null
+              section_name?: string | null
+              division_tag_1_name?: string | null
+              division_tag_2_name?: string | null
+              division_tag_3_name?: string | null
+              default_tag_names?: string[] | null
               active: boolean
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ServiceUnavailableError
             outputFormat: 'json'
             status: 503
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } } & {
+            input: { param: { id: unknown } } & { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -19075,28 +17397,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: {
@@ -19106,41 +17428,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               condition: 0 | 1 | 2 | 3 | 4
               priority: number
               act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
-              tax_name?: (string | null) | undefined
-              tax_code?: (number | null) | undefined
-              suggested_tax_name?: (string | null) | undefined
-              min_amount?: (number | null) | undefined
-              max_amount?: (number | null) | undefined
-              deal_description?: (string | null) | undefined
-              walletable?: (string | null) | undefined
-              transfer_walletable?: (string | null) | undefined
-              origin_deal_id?: (bigint | null) | undefined
-              origin_deal_code?: (number | null) | undefined
+              tax_name?: string | null
+              tax_code?: number | null
+              suggested_tax_name?: string | null
+              min_amount?: bigint | null
+              max_amount?: bigint | null
+              deal_description?: string | null
+              walletable?: string | null
+              transfer_walletable?: string | null
+              origin_deal_id?: bigint | null
+              origin_deal_code?: number | null
               last_updated_user_id: number | null
               user_name: string
-              updated_at?: (string | null) | undefined
-              corrected_wallet_txn_count?: (number | null) | undefined
-              corrected_wallet_txn_count_percentage?: (number | null) | undefined
-              qualified_invoice_setting: 'non_qualified' | 'qualified' | 'depends_on_partner'
+              updated_at?: string | null
+              corrected_wallet_txn_count?: number | null
+              corrected_wallet_txn_count_percentage?: number | null
+              qualified_invoice_setting: 'non_qualified' | 'qualified' | 'depends_on_partner' | null
               suggest_tax_from_walletable_invoice: boolean | null
-              walletable_bank_name?: (string | null) | undefined
-              card_label?: (string | null) | undefined
-              card_label_id?: (bigint | null) | undefined
-              account_item_name?: (string | null) | undefined
-              partner_name?: (string | null) | undefined
-              item_name?: (string | null) | undefined
-              section_name?: (string | null) | undefined
-              division_tag_1_name?: (string | null) | undefined
-              division_tag_2_name?: (string | null) | undefined
-              division_tag_3_name?: (string | null) | undefined
-              default_tag_names?: (string[] | null) | undefined
+              walletable_bank_name?: string | null
+              card_label?: string | null
+              card_label_id?: bigint | null
+              account_item_name?: string | null
+              partner_name?: string | null
+              item_name?: string | null
+              section_name?: string | null
+              division_tag_1_name?: string | null
+              division_tag_2_name?: string | null
+              division_tag_3_name?: string | null
+              default_tag_names?: string[] | null
               active: boolean
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } } & {
+            input: { param: { id: unknown } } & { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -19148,28 +17470,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: BadRequestError
@@ -19177,7 +17499,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } } & {
+            input: { param: { id: unknown } } & { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -19185,28 +17507,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: UnauthorizedError
@@ -19214,7 +17536,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } } & {
+            input: { param: { id: unknown } } & { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -19222,28 +17544,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: ForbiddenError
@@ -19251,7 +17573,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } } & {
+            input: { param: { id: unknown } } & { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -19259,28 +17581,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: BadRequestNotFoundError
@@ -19288,7 +17610,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } } & {
+            input: { param: { id: unknown } } & { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -19296,28 +17618,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: InternalServerError
@@ -19325,7 +17647,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } } & {
+            input: { param: { id: unknown } } & { query: { company_id: unknown } } & {
               json: {
                 act: 0 | 1 | 2 | 3 | 4 | 10 | 11 | 12
                 active: boolean
@@ -19333,28 +17655,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 description: string
                 entry_side_str: 'income' | 'expense'
                 priority: number
-                tax_name?: (string | null) | undefined
-                walletable?: (string | null) | undefined
-                card_label?: (string | null) | undefined
-                card_label_id?: (number | null) | undefined
-                transfer_walletable?: (string | null) | undefined
-                min_amount?: (number | null) | undefined
-                max_amount?: (number | null) | undefined
-                deal_description?: (string | null) | undefined
+                tax_name?: string | null
+                walletable?: string | null
+                card_label?: string | null
+                card_label_id?: number | null
+                transfer_walletable?: string | null
+                min_amount?: bigint | null
+                max_amount?: bigint | null
+                deal_description?: string | null
                 qualified_invoice_setting?:
                   | 'non_qualified'
                   | 'qualified'
                   | 'depends_on_partner'
-                  | undefined
-                suggest_tax_from_walletable_invoice?: (boolean | null) | undefined
-                account_item_name?: (string | null) | undefined
-                partner_name?: (string | null) | undefined
-                item_name?: (string | null) | undefined
-                section_name?: (string | null) | undefined
-                division_tag_1_name?: (string | null) | undefined
-                division_tag_2_name?: (string | null) | undefined
-                division_tag_3_name?: (string | null) | undefined
-                default_tag_names?: (string[] | null) | undefined
+                  | null
+                suggest_tax_from_walletable_invoice?: boolean | null
+                account_item_name?: string | null
+                partner_name?: string | null
+                item_name?: string | null
+                section_name?: string | null
+                division_tag_1_name?: string | null
+                division_tag_2_name?: string | null
+                division_tag_3_name?: string | null
+                default_tag_names?: string[] | null
               }
             }
             output: ServiceUnavailableError
@@ -19363,43 +17685,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: UnauthorizedError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: BadRequestNotFoundError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: InternalServerError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { id: bigint } } & { query: { company_id: bigint } }
+            input: { param: { id: unknown } } & { query: { company_id: unknown } }
             output: ServiceUnavailableError
             outputFormat: 'json'
             status: 503

@@ -31600,6 +31600,215 @@ export function usePostV1ConvaiOutboundCampaignsCampaignsSubmit<
   )
 }
 
+export function getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+    >
+  >,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/convai/outbound-campaigns/campaigns/:campaign_id/leads', keyArgs] as const
+}
+
+export function getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsMutationKey() {
+  return ['v1', '/v1/convai/outbound-campaigns/campaigns/:campaign_id/leads', 'POST'] as const
+}
+
+export function getPostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV1ConvaiOutboundCampaignsCampaignsCampaignIdQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -31836,128 +32045,6 @@ export function useV1ConvaiOutboundCampaignsCampaignsCampaignIdProgress<
       queryFn({ signal }) {
         return parseResponse(
           client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].progress.$get(
-            toValue(args),
-            { ...clientOptions, init: { ...clientOptions?.init, signal } },
-          ),
-        )
-      },
-    },
-    queryClient,
-  )
-}
-
-export function getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey(
-  args: MaybeRefOrGetter<
-    InferRequestType<
-      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-    >
-  >,
-) {
-  const { header: _, ...keyArgs } = toValue(args)
-  return ['v1', '/v1/convai/outbound-campaigns/campaigns/:campaign_id/leads', keyArgs] as const
-}
-
-export function getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryOptions(
-  args: MaybeRefOrGetter<
-    InferRequestType<
-      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-    >
-  >,
-  options?: ClientRequestOptions,
-) {
-  return {
-    queryKey: computed(() => getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey(args)),
-    queryFn({ signal }: QueryFunctionContext) {
-      return parseResponse(
-        client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(toValue(args), {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
-      )
-    },
-  }
-}
-
-export function useV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<
-  TData = Awaited<
-    ReturnType<
-      typeof parseResponse<
-        Awaited<
-          ReturnType<
-            (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-          >
-        >
-      >
-    >
-  >,
-  TError = DefaultError,
->(
-  args: MaybeRefOrGetter<
-    InferRequestType<
-      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-    >
-  >,
-  options?: {
-    query?: Omit<
-      Extract<
-        UseQueryOptions<
-          Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<
-                  ReturnType<
-                    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-                  >
-                >
-              >
-            >
-          >,
-          TError,
-          TData,
-          Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<
-                  ReturnType<
-                    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-                  >
-                >
-              >
-            >
-          >,
-          ReturnType<typeof getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey>
-        >,
-        { queryKey: unknown }
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useQuery<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<
-            ReturnType<
-              (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-            >
-          >
-        >
-      >
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey>
-  >(
-    {
-      ...queryOptions,
-      queryKey: computed(() => getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsQueryKey(args)),
-      queryFn({ signal }) {
-        return parseResponse(
-          client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(
             toValue(args),
             { ...clientOptions, init: { ...clientOptions?.init, signal } },
           ),
@@ -33899,6 +33986,89 @@ export function useV1ConvaiConversationsConversationIdTurnsTurnId<
   )
 }
 
+export function getPostV1ConvaiConversationsConversationIdStopMutationKey() {
+  return ['v1', '/v1/convai/conversations/:conversation_id/stop', 'POST'] as const
+}
+
+export function getPostV1ConvaiConversationsConversationIdStopMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1ConvaiConversationsConversationIdStopMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.convai.conversations[':conversation_id'].stop.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV1ConvaiConversationsConversationIdStop<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1ConvaiConversationsConversationIdStopMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV1ConvaiConversationsConversationIdTurnsTurnIdEventsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -34872,6 +35042,101 @@ export function usePatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedure
   )
 }
 
+export function getPatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibilityMutationKey() {
+  return [
+    'v1',
+    '/v1/convai/agents/:agent_id/branches/:branch_id/procedures/:procedure_id/visibility',
+    'PATCH',
+  ] as const
+}
+
+export function getPatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibilityMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibilityMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.convai.agents[':agent_id'].branches[':branch_id'].procedures[
+          ':procedure_id'
+        ].visibility.$patch(args, options),
+      )
+    },
+  })
+}
+
+export function usePatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibility<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibilityMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getPostV1ConvaiConversationsConversationIdAnalysisRunMutationKey() {
   return ['v1', '/v1/convai/conversations/:conversation_id/analysis/run', 'POST'] as const
 }
@@ -35044,6 +35309,435 @@ export function usePostV1ConvaiConversationsConversationIdAnalysisEvaluationsRun
       TError,
       TOnMutateResult
     >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1ConvaiAgentsAgentIdUserMemoryEraseMutationKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/erase', 'POST'] as const
+}
+
+export function getPostV1ConvaiAgentsAgentIdUserMemoryEraseMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1ConvaiAgentsAgentIdUserMemoryEraseMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.convai.agents[':agent_id']['user-memory'].erase.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV1ConvaiAgentsAgentIdUserMemoryErase<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1ConvaiAgentsAgentIdUserMemoryEraseMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactIdMutationKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/facts/:fact_id', 'DELETE'] as const
+}
+
+export function getDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.convai.agents[':agent_id']['user-memory'].facts[':fact_id'].$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function useDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityIdMutationKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/entities/:entity_id', 'DELETE'] as const
+}
+
+export function getDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.convai.agents[':agent_id']['user-memory'].entities[':entity_id'].$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function useDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1ConvaiAgentsAgentIdUserMemoryExportMutationKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/export', 'POST'] as const
+}
+
+export function getPostV1ConvaiAgentsAgentIdUserMemoryExportMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1ConvaiAgentsAgentIdUserMemoryExportMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.convai.agents[':agent_id']['user-memory'].export.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV1ConvaiAgentsAgentIdUserMemoryExport<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1ConvaiAgentsAgentIdUserMemoryExportMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1ConvaiUsersFindByIdentityMutationKey() {
+  return ['v1', '/v1/convai/users/find-by-identity', 'POST'] as const
+}
+
+export function getPostV1ConvaiUsersFindByIdentityMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.convai.users)['find-by-identity']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.convai.users)['find-by-identity']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1ConvaiUsersFindByIdentityMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.convai.users)['find-by-identity']['$post']>,
+    ) {
+      return parseResponse(client.v1.convai.users['find-by-identity'].$post(args, options))
+    },
+  })
+}
+
+export function usePostV1ConvaiUsersFindByIdentity<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.convai.users)['find-by-identity']['$post']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.convai.users)['find-by-identity']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1ConvaiUsersFindByIdentityMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,
@@ -35717,6 +36411,1150 @@ export function useDeleteV1ConvaiEnvironmentsEnvironment<
     TError,
     TOnMutateResult
   >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1SupportRequestersQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.requesters.$get>>,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/support/requesters', keyArgs] as const
+}
+
+export function getV1SupportRequestersQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.requesters.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1SupportRequestersQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.support.requesters.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1SupportRequesters<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.requesters.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>
+            >
+          >,
+          ReturnType<typeof getV1SupportRequestersQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1SupportRequestersQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1SupportRequestersQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.support.requesters.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1SupportRequestersSyncSlackMutationKey() {
+  return ['v1', '/v1/support/requesters/sync/slack', 'POST'] as const
+}
+
+export function getPostV1SupportRequestersSyncSlackMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.v1.support.requesters.sync.slack.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.v1.support.requesters.sync.slack.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1SupportRequestersSyncSlackMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v1.support.requesters.sync.slack.$post>) {
+      return parseResponse(client.v1.support.requesters.sync.slack.$post(args, options))
+    },
+  })
+}
+
+export function usePostV1SupportRequestersSyncSlack<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client.v1.support.requesters.sync.slack.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.v1.support.requesters.sync.slack.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1SupportRequestersSyncSlackMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1SupportTagsQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.tags.$get>>,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/support/tags', keyArgs] as const
+}
+
+export function getV1SupportTagsQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.tags.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1SupportTagsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.support.tags.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1SupportTags<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.tags.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>
+            >
+          >,
+          ReturnType<typeof getV1SupportTagsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1SupportTagsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1SupportTagsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.support.tags.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1SupportTagsMutationKey() {
+  return ['v1', '/v1/support/tags', 'POST'] as const
+}
+
+export function getPostV1SupportTagsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v1.support.tags.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1SupportTagsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v1.support.tags.$post>) {
+      return parseResponse(client.v1.support.tags.$post(args, options))
+    },
+  })
+}
+
+export function usePostV1SupportTags<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.v1.support.tags.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1SupportTagsMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchV1SupportTagsTagIdMutationKey() {
+  return ['v1', '/v1/support/tags/:tag_id', 'PATCH'] as const
+}
+
+export function getPatchV1SupportTagsTagIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support.tags)[':tag_id']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.support.tags)[':tag_id']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchV1SupportTagsTagIdMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.v1.support.tags)[':tag_id']['$patch']>) {
+      return parseResponse(client.v1.support.tags[':tag_id'].$patch(args, options))
+    },
+  })
+}
+
+export function usePatchV1SupportTagsTagId<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.support.tags)[':tag_id']['$patch']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.support.tags)[':tag_id']['$patch']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchV1SupportTagsTagIdMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1SupportSlaPoliciesQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.v1.support)['sla-policies']['$get']>>,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/support/sla-policies', keyArgs] as const
+}
+
+export function getV1SupportSlaPoliciesQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.v1.support)['sla-policies']['$get']>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1SupportSlaPoliciesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.support['sla-policies'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1SupportSlaPolicies<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.v1.support)['sla-policies']['$get']>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getV1SupportSlaPoliciesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1SupportSlaPoliciesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1SupportSlaPoliciesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.support['sla-policies'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1SupportSlaPoliciesMutationKey() {
+  return ['v1', '/v1/support/sla-policies', 'POST'] as const
+}
+
+export function getPostV1SupportSlaPoliciesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.support)['sla-policies']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1SupportSlaPoliciesMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.v1.support)['sla-policies']['$post']>) {
+      return parseResponse(client.v1.support['sla-policies'].$post(args, options))
+    },
+  })
+}
+
+export function usePostV1SupportSlaPolicies<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$post']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.support)['sla-policies']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1SupportSlaPoliciesMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1SupportSlaPoliciesPolicyIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>
+  >,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/support/sla-policies/:policy_id', keyArgs] as const
+}
+
+export function getV1SupportSlaPoliciesPolicyIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1SupportSlaPoliciesPolicyIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.support['sla-policies'][':policy_id'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1SupportSlaPoliciesPolicyId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV1SupportSlaPoliciesPolicyIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1SupportSlaPoliciesPolicyIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1SupportSlaPoliciesPolicyIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.support['sla-policies'][':policy_id'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPatchV1SupportSlaPoliciesPolicyIdMutationKey() {
+  return ['v1', '/v1/support/sla-policies/:policy_id', 'PATCH'] as const
+}
+
+export function getPatchV1SupportSlaPoliciesPolicyIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchV1SupportSlaPoliciesPolicyIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>,
+    ) {
+      return parseResponse(client.v1.support['sla-policies'][':policy_id'].$patch(args, options))
+    },
+  })
+}
+
+export function usePatchV1SupportSlaPoliciesPolicyId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchV1SupportSlaPoliciesPolicyIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1SupportTicketsQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.tickets.$get>>,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/support/tickets', keyArgs] as const
+}
+
+export function getV1SupportTicketsQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.tickets.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1SupportTicketsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.support.tickets.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1SupportTickets<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.support.tickets.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>
+            >
+          >,
+          ReturnType<typeof getV1SupportTicketsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1SupportTicketsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1SupportTicketsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.support.tickets.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1SupportTicketsMutationKey() {
+  return ['v1', '/v1/support/tickets', 'POST'] as const
+}
+
+export function getPostV1SupportTicketsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v1.support.tickets.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1SupportTicketsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v1.support.tickets.$post>) {
+      return parseResponse(client.v1.support.tickets.$post(args, options))
+    },
+  })
+}
+
+export function usePostV1SupportTickets<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.v1.support.tickets.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1SupportTicketsMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV1SupportTicketsTicketIdMessagesMutationKey() {
+  return ['v1', '/v1/support/tickets/:ticket_id/messages', 'POST'] as const
+}
+
+export function getPostV1SupportTicketsTicketIdMessagesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV1SupportTicketsTicketIdMessagesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>,
+    ) {
+      return parseResponse(client.v1.support.tickets[':ticket_id'].messages.$post(args, options))
+    },
+  })
+}
+
+export function usePostV1SupportTicketsTicketIdMessages<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV1SupportTicketsTicketIdMessagesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV1SupportTicketsTicketIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>
+  >,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/support/tickets/:ticket_id', keyArgs] as const
+}
+
+export function getV1SupportTicketsTicketIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1SupportTicketsTicketIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.support.tickets[':ticket_id'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1SupportTicketsTicketId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getV1SupportTicketsTicketIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1SupportTicketsTicketIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1SupportTicketsTicketIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.support.tickets[':ticket_id'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV1SupportTicketsTicketIdMutationKey() {
+  return ['v1', '/v1/support/tickets/:ticket_id', 'DELETE'] as const
+}
+
+export function getDeleteV1SupportTicketsTicketIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV1SupportTicketsTicketIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>,
+    ) {
+      return parseResponse(client.v1.support.tickets[':ticket_id'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteV1SupportTicketsTicketId<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>>
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV1SupportTicketsTicketIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchV1SupportTicketsTicketIdMutationKey() {
+  return ['v1', '/v1/support/tickets/:ticket_id', 'PATCH'] as const
+}
+
+export function getPatchV1SupportTicketsTicketIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchV1SupportTicketsTicketIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>,
+    ) {
+      return parseResponse(client.v1.support.tickets[':ticket_id'].$patch(args, options))
+    },
+  })
+}
+
+export function usePatchV1SupportTicketsTicketId<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchV1SupportTicketsTicketIdMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
   return useMutation(
     {
       ...mutationOptions,
@@ -44352,6 +46190,177 @@ export function useDeleteV1ReceptionCustomerFacingAgentsAgentIdTransferRulesRule
   )
 }
 
+export function getV1ReceptionPronunciationRulesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$get']>
+  >,
+) {
+  const { header: _, ...keyArgs } = toValue(args)
+  return ['v1', '/v1/reception/pronunciation-rules', keyArgs] as const
+}
+
+export function getV1ReceptionPronunciationRulesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1ReceptionPronunciationRulesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.reception['pronunciation-rules'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1ReceptionPronunciationRules<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getV1ReceptionPronunciationRulesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1ReceptionPronunciationRulesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1ReceptionPronunciationRulesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.reception['pronunciation-rules'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutV1ReceptionPronunciationRulesMutationKey() {
+  return ['v1', '/v1/reception/pronunciation-rules', 'PUT'] as const
+}
+
+export function getPutV1ReceptionPronunciationRulesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutV1ReceptionPronunciationRulesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$put']>,
+    ) {
+      return parseResponse(client.v1.reception['pronunciation-rules'].$put(args, options))
+    },
+  })
+}
+
+export function usePutV1ReceptionPronunciationRules<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$put']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutV1ReceptionPronunciationRulesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV1ReceptionPhoneNumbersAssignmentsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<(typeof client.v1.reception)['phone-numbers']['assignments']['$get']>
@@ -46231,6 +48240,89 @@ export function usePostV1ReceptionResellerWorkspaces<
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getPostV1ReceptionResellerWorkspacesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPatchV1ReceptionResellerWorkspacesWorkspaceIdMutationKey() {
+  return ['v1', '/v1/reception/reseller/workspaces/:workspace_id', 'PATCH'] as const
+}
+
+export function getPatchV1ReceptionResellerWorkspacesWorkspaceIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchV1ReceptionResellerWorkspacesWorkspaceIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']
+      >,
+    ) {
+      return parseResponse(
+        client.v1.reception.reseller.workspaces[':workspace_id'].$patch(args, options),
+      )
+    },
+  })
+}
+
+export function usePatchV1ReceptionResellerWorkspacesWorkspaceId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchV1ReceptionResellerWorkspacesWorkspaceIdMutationOptions<
     TError,
     TOnMutateResult
   >(clientOptions)

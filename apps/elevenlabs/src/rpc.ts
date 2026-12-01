@@ -3246,6 +3246,28 @@ export async function postV1ConvaiOutboundCampaignsCampaignsSubmit(
   )
 }
 
+export async function getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads(
+  args: InferRequestType<
+    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(args, options),
+  )
+}
+
+export async function postV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads(
+  args: InferRequestType<
+    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$post(args, options),
+  )
+}
+
 export async function getV1ConvaiOutboundCampaignsCampaignsCampaignId(
   args: InferRequestType<
     (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['$get']
@@ -3265,17 +3287,6 @@ export async function getV1ConvaiOutboundCampaignsCampaignsCampaignIdProgress(
 ) {
   return await parseResponse(
     client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].progress.$get(args, options),
-  )
-}
-
-export async function getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads(
-  args: InferRequestType<
-    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-  >,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(
-    client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(args, options),
   )
 }
 
@@ -3484,6 +3495,17 @@ export async function getV1ConvaiConversationsConversationIdTurnsTurnId(
   )
 }
 
+export async function postV1ConvaiConversationsConversationIdStop(
+  args: InferRequestType<
+    (typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.conversations[':conversation_id'].stop.$post(args, options),
+  )
+}
+
 export async function getV1ConvaiConversationsConversationIdTurnsTurnIdEvents(
   args: InferRequestType<
     (typeof client.v1.convai.conversations)[':conversation_id']['turns'][':turn_id']['events']['$get']
@@ -3598,6 +3620,19 @@ export async function patchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProced
   )
 }
 
+export async function patchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibility(
+  args: InferRequestType<
+    (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.agents[':agent_id'].branches[':branch_id'].procedures[
+      ':procedure_id'
+    ].visibility.$patch(args, options),
+  )
+}
+
 export async function postV1ConvaiConversationsConversationIdAnalysisRun(
   args: InferRequestType<
     (typeof client.v1.convai.conversations)[':conversation_id']['analysis']['run']['$post']
@@ -3621,6 +3656,60 @@ export async function postV1ConvaiConversationsConversationIdAnalysisEvaluations
       options,
     ),
   )
+}
+
+export async function postV1ConvaiAgentsAgentIdUserMemoryErase(
+  args: InferRequestType<
+    (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.agents[':agent_id']['user-memory'].erase.$post(args, options),
+  )
+}
+
+export async function deleteV1ConvaiAgentsAgentIdUserMemoryFactsFactId(
+  args: InferRequestType<
+    (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.agents[':agent_id']['user-memory'].facts[':fact_id'].$delete(args, options),
+  )
+}
+
+export async function deleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityId(
+  args: InferRequestType<
+    (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.agents[':agent_id']['user-memory'].entities[':entity_id'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postV1ConvaiAgentsAgentIdUserMemoryExport(
+  args: InferRequestType<
+    (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.agents[':agent_id']['user-memory'].export.$post(args, options),
+  )
+}
+
+export async function postV1ConvaiUsersFindByIdentity(
+  args: InferRequestType<(typeof client.v1.convai.users)['find-by-identity']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.users['find-by-identity'].$post(args, options))
 }
 
 export async function getV1ConvaiEnvironmentVariables(
@@ -3687,6 +3776,111 @@ export async function deleteV1ConvaiEnvironmentsEnvironment(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v1.convai.environments[':environment'].$delete(args, options))
+}
+
+export async function getV1SupportRequesters(
+  args: InferRequestType<typeof client.v1.support.requesters.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.requesters.$get(args, options))
+}
+
+export async function postV1SupportRequestersSyncSlack(
+  args: InferRequestType<typeof client.v1.support.requesters.sync.slack.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.requesters.sync.slack.$post(args, options))
+}
+
+export async function getV1SupportTags(
+  args: InferRequestType<typeof client.v1.support.tags.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tags.$get(args, options))
+}
+
+export async function postV1SupportTags(
+  args: InferRequestType<typeof client.v1.support.tags.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tags.$post(args, options))
+}
+
+export async function patchV1SupportTagsTagId(
+  args: InferRequestType<(typeof client.v1.support.tags)[':tag_id']['$patch']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tags[':tag_id'].$patch(args, options))
+}
+
+export async function getV1SupportSlaPolicies(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support['sla-policies'].$get(args, options))
+}
+
+export async function postV1SupportSlaPolicies(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support['sla-policies'].$post(args, options))
+}
+
+export async function getV1SupportSlaPoliciesPolicyId(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support['sla-policies'][':policy_id'].$get(args, options))
+}
+
+export async function patchV1SupportSlaPoliciesPolicyId(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support['sla-policies'][':policy_id'].$patch(args, options))
+}
+
+export async function getV1SupportTickets(
+  args: InferRequestType<typeof client.v1.support.tickets.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tickets.$get(args, options))
+}
+
+export async function postV1SupportTickets(
+  args: InferRequestType<typeof client.v1.support.tickets.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tickets.$post(args, options))
+}
+
+export async function postV1SupportTicketsTicketIdMessages(
+  args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tickets[':ticket_id'].messages.$post(args, options))
+}
+
+export async function getV1SupportTicketsTicketId(
+  args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tickets[':ticket_id'].$get(args, options))
+}
+
+export async function deleteV1SupportTicketsTicketId(
+  args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tickets[':ticket_id'].$delete(args, options))
+}
+
+export async function patchV1SupportTicketsTicketId(
+  args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.support.tickets[':ticket_id'].$patch(args, options))
 }
 
 export async function getV1ConvaiRealtimeConversationGroups(
@@ -4594,6 +4788,20 @@ export async function deleteV1ReceptionCustomerFacingAgentsAgentIdTransferRulesR
   )
 }
 
+export async function getV1ReceptionPronunciationRules(
+  args: InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.reception['pronunciation-rules'].$get(args, options))
+}
+
+export async function putV1ReceptionPronunciationRules(
+  args: InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.reception['pronunciation-rules'].$put(args, options))
+}
+
 export async function getV1ReceptionPhoneNumbersAssignments(
   args: InferRequestType<(typeof client.v1.reception)['phone-numbers']['assignments']['$get']>,
   options?: ClientRequestOptions,
@@ -4767,6 +4975,17 @@ export async function postV1ReceptionResellerWorkspaces(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v1.reception.reseller.workspaces.$post(args, options))
+}
+
+export async function patchV1ReceptionResellerWorkspacesWorkspaceId(
+  args: InferRequestType<
+    (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.reception.reseller.workspaces[':workspace_id'].$patch(args, options),
+  )
 }
 
 export async function postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboarding(

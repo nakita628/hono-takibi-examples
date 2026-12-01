@@ -4041,7 +4041,7 @@ curl https://api.freee.co.jp/api/1/tags/101 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer(int64)|true|メモタグID。メモタグ一覧の取得 API のレスポンスに含まれる id を指定します。|
-|body|body|[tagParams](#schematagparams)|false|none|
+|body|body|[tagParams](#schematagparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID。メモタグを作成・更新する対象の事業所を指定します。|
 |» name|body|string|true|メモタグ名 (30文字以内)。事業所内で重複できません。既に同名のメモタグが存在する場合は 400 エラーになります。|
 |» shortcut1|body|string|false|ショートカット１ (20文字以内)。Web画面などでメモタグを検索する際のキーワードとして使用します。更新時に省略した場合は未設定（null）に更新されます。|
@@ -4456,7 +4456,7 @@ curl https://api.freee.co.jp/api/1/sections \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[sectionParams](#schemasectionparams)|false|none|
+|body|body|[sectionParams](#schemasectionparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID。部門を作成・更新する対象の事業所を指定します。|
 |» name|body|string|true|部門名 (30文字以内)。事業所内で重複できません。既に同名の部門が存在する場合は 400 エラーになります。|
 |» long_name|body|string \| null|false|部門の正式名称 (255文字以内)。作成時に省略した場合は未設定（null）になります。更新時に省略した場合は現在の値を維持し、null を指定した場合は未設定に更新します。|
@@ -4782,7 +4782,7 @@ curl https://api.freee.co.jp/api/1/sections/101 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer(int64)|true|部門ID。部門一覧の取得APIのレスポンスに含まれる id を指定します。|
-|body|body|[sectionParams](#schemasectionparams)|false|none|
+|body|body|[sectionParams](#schemasectionparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID。部門を作成・更新する対象の事業所を指定します。|
 |» name|body|string|true|部門名 (30文字以内)。事業所内で重複できません。既に同名の部門が存在する場合は 400 エラーになります。|
 |» long_name|body|string \| null|false|部門の正式名称 (255文字以内)。作成時に省略した場合は未設定（null）になります。更新時に省略した場合は現在の値を維持し、null を指定した場合は未設定に更新します。|
@@ -6231,7 +6231,7 @@ curl https://api.freee.co.jp/api/1/deals \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[dealCreateParams](#schemadealcreateparams)|false|none|
+|body|body|[dealCreateParams](#schemadealcreateparams)|true|none|
 |» issue_date|body|string|true|発生日 (yyyy-mm-dd)|
 |» type|body|string|true|収支区分 (収入: income, 支出: expense)|
 |» company_id|body|integer(int64)|true|事業所ID|
@@ -6930,7 +6930,7 @@ curl https://api.freee.co.jp/api/1/deals/1 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer(int64)|true|取引ID|
-|body|body|[dealUpdateParams](#schemadealupdateparams)|false|none|
+|body|body|[dealUpdateParams](#schemadealupdateparams)|true|none|
 |» issue_date|body|string|true|発生日 (yyyy-mm-dd)|
 |» type|body|string|true|収支区分 (収入: income, 支出: expense)|
 |» company_id|body|integer(int64)|true|事業所ID|
@@ -9435,7 +9435,7 @@ curl https://api.freee.co.jp/api/1/manual_journals \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[manualJournalCreateParams](#schemamanualjournalcreateparams)|false|none|
+|body|body|[manualJournalCreateParams](#schemamanualjournalcreateparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID|
 |» issue_date|body|string|true|振替伝票の発生日（yyyy-mm-dd）|
 |» adjustment|body|boolean|false|決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）|
@@ -9900,7 +9900,7 @@ curl https://api.freee.co.jp/api/1/manual_journals/1 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer(int64)|true|振替伝票ID|
-|body|body|[manualJournalUpdateParams](#schemamanualjournalupdateparams)|false|none|
+|body|body|[manualJournalUpdateParams](#schemamanualjournalupdateparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID|
 |» issue_date|body|string|true|振替伝票の発生日（yyyy-mm-dd）|
 |» adjustment|body|boolean|false|決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）|
@@ -11804,7 +11804,7 @@ curl https://api.freee.co.jp/api/1/items \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[itemParams](#schemaitemparams)|false|none|
+|body|body|[itemParams](#schemaitemparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID。品目を作成・更新する対象の事業所を指定します。|
 |» name|body|string|true|品目名 (30文字以内)。事業所内で重複できません。既に同名の品目が存在する場合は 400 エラーになります。|
 |» shortcut1|body|string|false|ショートカット１ (20文字以内)。Web画面などで品目を検索する際のキーワードとして使用します。更新時に省略した場合は未設定（null）に更新されます。|
@@ -12083,7 +12083,7 @@ curl https://api.freee.co.jp/api/1/items/101 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer(int64)|true|品目ID。品目一覧の取得 API のレスポンスに含まれる id を指定します。|
-|body|body|[itemParams](#schemaitemparams)|false|none|
+|body|body|[itemParams](#schemaitemparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID。品目を作成・更新する対象の事業所を指定します。|
 |» name|body|string|true|品目名 (30文字以内)。事業所内で重複できません。既に同名の品目が存在する場合は 400 エラーになります。|
 |» shortcut1|body|string|false|ショートカット１ (20文字以内)。Web画面などで品目を検索する際のキーワードとして使用します。更新時に省略した場合は未設定（null）に更新されます。|
@@ -12350,7 +12350,7 @@ curl https://api.freee.co.jp/api/1/items/code/upsert \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|object|false|none|
+|body|body|object|true|none|
 |» code|body|string|true|品目コード (20文字以内、半角英数字・ハイフン・アンダースコアのみ)。更新・作成対象の品目を特定するキーです。このコードを持つ品目が存在する場合は更新し、存在しない場合は新規作成します。|
 |» company_id|body|integer(int64)|true|事業所ID。品目を更新・作成する対象の事業所を指定します。|
 |» item|body|object|true|品目に設定する内容。code（品目コード）はこのオブジェクト内には指定できません（品目コードは変更不可のため、指定すると 400 エラーになります）。|
@@ -13102,7 +13102,7 @@ curl https://api.freee.co.jp/api/1/walletables \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[walletableCreateParams](#schemawalletablecreateparams)|false|none|
+|body|body|[walletableCreateParams](#schemawalletablecreateparams)|true|none|
 |» name|body|string|true|口座名（255文字以内）。事業所内で既存の口座名と重複する場合は 400 エラーになります。|
 |» type|body|string|true|口座種別。<br>* `bank_account` - 銀行口座<br>* `credit_card` - クレジットカード<br>* `wallet` - その他の決済口座（現金・電子マネー・売掛/買掛など）|
 |» company_id|body|integer(int64)|true|事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。|
@@ -13404,7 +13404,7 @@ curl https://api.freee.co.jp/api/1/walletables/bank_account/1 \
 |---|---|---|---|---|
 |id|path|integer(int64)|true|口座ID。/api/1/walletables（口座一覧の取得）で取得できます。|
 |type|path|string|true|口座種別。<br>* `bank_account` - 銀行口座<br>* `credit_card` - クレジットカード<br>* `wallet` - その他の決済口座（現金・電子マネー・売掛/買掛など）|
-|body|body|[walletableUpdateParams](#schemawalletableupdateparams)|false|none|
+|body|body|[walletableUpdateParams](#schemawalletableupdateparams)|true|none|
 |» name|body|string|true|口座名（255文字以内）。事業所内で既存の口座名と重複する場合は 400 エラーになります。type や bank_id、資産/負債区分は更新できません（変更したい場合は口座を作り直してください）。|
 |» company_id|body|integer(int64)|true|事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。|
 
@@ -14220,7 +14220,7 @@ curl https://api.freee.co.jp/api/1/transfers \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[transferParams](#schematransferparams)|false|none|
+|body|body|[transferParams](#schematransferparams)|true|none|
 |» to_walletable_id|body|integer(int64)|false|**Deprecated.** 振替先口座ID（単一振替先の場合に指定）。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。|
 |» to_walletable_type|body|string|false|**Deprecated.** 振替先口座の口座区分（単一振替先の場合に指定）。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。<br>* `bank_account` - 銀行口座<br>* `credit_card` - クレジットカード<br>* `wallet` - その他の決済口座（現金・電子マネー・売掛/買掛など）|
 |» from_walletable_id|body|integer(int64)|true|振替元口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。|
@@ -15274,7 +15274,7 @@ curl https://api.freee.co.jp/api/1/wallet_txns \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[walletTxnParams](#schemawallettxnparams)|false|none|
+|body|body|[walletTxnParams](#schemawallettxnparams)|true|none|
 |» entry_side|body|string|true|入金・出金の区分<br>* `income` - 入金<br>* `expense` - 出金|
 |» description|body|string|false|取引内容（摘要）。未指定の場合は空文字列で登録されます。|
 |» amount|body|integer(int64)|true|取引金額（単位: 円）。入金・出金の区別は entry_side で指定します。|
@@ -24004,7 +24004,7 @@ curl https://api.freee.co.jp/api/1/expense_applications \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[expenseApplicationCreateParams](#schemaexpenseapplicationcreateparams)|false|none|
+|body|body|[expenseApplicationCreateParams](#schemaexpenseapplicationcreateparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID|
 |» title|body|string|true|申請タイトル (250文字以内)|
 |» issue_date|body|string|false|申請日 (yyyy-mm-dd)<br><br>指定しない場合は当日の日付が登録されます。<br>|
@@ -24683,7 +24683,7 @@ curl https://api.freee.co.jp/api/1/expense_applications/1 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer(int64)|true|経費申請ID|
-|body|body|[expenseApplicationUpdateParams](#schemaexpenseapplicationupdateparams)|false|none|
+|body|body|[expenseApplicationUpdateParams](#schemaexpenseapplicationupdateparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID|
 |» title|body|string|true|申請タイトル (250文字以内)|
 |» issue_date|body|string|false|申請日 (yyyy-mm-dd)<br><br>指定しない場合は当日の日付が登録されます。<br>|
@@ -25121,6 +25121,7 @@ curl https://api.freee.co.jp/api/1/expense_applications/1/actions \
 <h2 id="_2">注意点</h2>
 <ul>
   <li>本APIでは、経費申請の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>
+  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>
   <li>
     申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。
     <ul>
@@ -27915,7 +27916,7 @@ curl https://api.freee.co.jp/api/1/payment_requests \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[paymentRequestCreateParams](#schemapaymentrequestcreateparams)|false|none|
+|body|body|[paymentRequestCreateParams](#schemapaymentrequestcreateparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID|
 |» title|body|string|true|申請タイトル（250文字以内）|
 |» application_date|body|string|false|申請日 (yyyy-mm-dd)<br>指定しない場合は当日の日付が登録されます。|
@@ -28520,7 +28521,7 @@ curl https://api.freee.co.jp/api/1/payment_requests/1 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer(int64)|true|支払依頼ID|
-|body|body|[paymentRequestUpdateParams](#schemapaymentrequestupdateparams)|false|none|
+|body|body|[paymentRequestUpdateParams](#schemapaymentrequestupdateparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID|
 |» title|body|string|true|申請タイトル（250文字以内）<br>申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。|
 |» application_date|body|string|false|申請日 (yyyy-mm-dd)<br>指定しない場合は当日の日付が登録されます。<br>申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。|
@@ -28937,6 +28938,7 @@ curl https://api.freee.co.jp/api/1/payment_requests/1/actions \
 <h2 id="_2">注意点</h2>
 <ul>
   <li>本APIでは、支払依頼の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>
+  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>
   <li>
     申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。
     <ul>
@@ -29506,7 +29508,7 @@ curl https://api.freee.co.jp/api/1/approval_requests \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[approvalRequestCreateParams](#schemaapprovalrequestcreateparams)|false|none|
+|body|body|[approvalRequestCreateParams](#schemaapprovalrequestcreateparams)|true|none|
 |» company_id|body|integer(int64)|true|事業所ID|
 |» application_date|body|string|false|申請日 (yyyy-mm-dd)<br><br>指定しない場合は当日の日付が登録されます。<br>|
 |» approval_flow_route_id|body|integer(int64)|true|申請経路ID|
@@ -30392,6 +30394,7 @@ curl https://api.freee.co.jp/api/1/approval_requests/1/actions \
 <h2 id="_2">注意点</h2>
 <ul>
   <li>本APIでは、各種申請の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>
+  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>
   <li>
     申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。
     <ul>
@@ -32218,7 +32221,8 @@ curl 'https://api.freee.co.jp/api/1/purchase_requests/forms?company_id=1' \
       "name": "申請フォームの名前",
       "description": "申請フォームの説明",
       "status": "active",
-      "form_order": 1
+      "form_order": 1,
+      "route_setting_count": 1
     }
   ]
 }
@@ -32547,6 +32551,11 @@ curl https://api.freee.co.jp/api/1/purchase_requests/1/actions \
 <h2 id="_1">概要</h2>
 
 <p>指定した事業所の購買申請の承認操作を行う</p>
+
+<h2 id="_2">注意点</h2>
+<ul>
+  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>
+</ul>
 
 > Body parameter
 
@@ -35195,8 +35204,8 @@ Status Code **200**
 |» priority|integer|true|none|優先度|
 |» act|integer|true|none|登録タイプ<br>* 0: 取引を推測する(manual_standard)<br>* 1: 取引を登録する(auto_standard)<br>* 2: 振替を推測する(manual_transfer)<br>* 3: 振替を登録する(auto_transfer)<br>* 4: 無視する取引を登録する(auto_ignore)<br>* 5: 取引テンプレートを推測する(manual_template)<br>* 6: 未決済取引の消込を推測する(manual_scrub)<br>* 7: 未決済取引の消込を登録する(auto_scrub)<br>* 8: 一括振込ファイル消込を推測する(manual_output_zengin_scrub)<br>* 9: 一括振込ファイル消込を登録する(auto_output_zengin_scrub)<br>* 10: 無視する取引を推測する(manual_ignore)<br>* 11: プライベート取引を推測する(manual_private)<br>* 12: プライベート取引を登録する(auto_private)<br><br>actの種類により、返されるフィールド（tax_name、account_item_name、deal_description等）が異なります。<br>|
 |» tax_name|string \| null|false|none|税区分名<br>act=0,1(取引を推測/登録)の場合のみ値が返ります。<br>|
-|» min_amount|integer \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
-|» max_amount|integer \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|» min_amount|integer(int64) \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|» max_amount|integer(int64) \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
 |» deal_description|string \| null|false|none|取引の備考<br>act=0,1,2,3の場合のみ値が返ります。act=4,10,11,12では常にnullです。<br>|
 |» walletable|string \| null|false|none|口座名|
 |» transfer_walletable|string \| null|false|none|振替先口座名<br>act=2,3(振替を推測/登録)の場合のみ値が返ります。<br>|
@@ -35361,8 +35370,8 @@ curl 'https://api.freee.co.jp/api/1/user_matchers?company_id=1' \
 |» card_label|body|string \| null|false|カードラベル|
 |» card_label_id|body|integer \| null|false|カードラベルID|
 |» transfer_walletable|body|string \| null|false|振替先口座名<br>act=2,3(振替を推測/登録)の場合に使用。他のactでは指定しても無視されます。<br>|
-|» min_amount|body|integer \| null|false|最小金額 (単位: 円)|
-|» max_amount|body|integer \| null|false|最大金額 (単位: 円)|
+|» min_amount|body|integer(int64) \| null|false|最小金額 (単位: 円)|
+|» max_amount|body|integer(int64) \| null|false|最大金額 (単位: 円)|
 |» deal_description|body|string \| null|false|取引の備考<br>act=4,10,11,12(無視/プライベート)では指定しても無視されます。<br>|
 |» qualified_invoice_setting|body|string \| null|false|適格請求書等<br>* non_qualified: 該当しない<br>* qualified: 該当する<br>* depends_on_partner: 取引先情報に準拠<br>act=0,1(取引を推測/登録)の場合のみ使用可能。他のactでは指定しても無視されます。<br>depends_on_partnerを指定する場合は、partner_nameの指定が必要です。<br>|
 |» suggest_tax_from_walletable_invoice|body|boolean \| null|false|購入データ原本に準拠<br>* true: 準拠する<br>* false: 準拠しない<br>act=0,1(取引を推測/登録)かつ購入データ原本に対応した口座を指定した場合のみ使用可能。それ以外では指定しても無視されます。<br>|
@@ -35538,8 +35547,8 @@ Status Code **201**
 |tax_name|string \| null|false|none|税区分名<br>act=0,1(取引を推測/登録)の場合のみ値が返ります。<br>|
 |tax_code|integer \| null|false|none|税区分コード。税区分名(tax_name)に対応するコードです。|
 |suggested_tax_name|string \| null|false|none|勘定科目の設定に基づいてシステムが推測した税区分名。画面には表示されません。|
-|min_amount|integer \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
-|max_amount|integer \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|min_amount|integer(int64) \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|max_amount|integer(int64) \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
 |deal_description|string \| null|false|none|取引の備考<br>act=0,1,2,3の場合のみ値が返ります。act=4,10,11,12では常にnullです。<br>|
 |walletable|string \| null|false|none|口座名|
 |transfer_walletable|string \| null|false|none|振替先口座名<br>act=2,3(振替を推測/登録)の場合のみ値が返ります。<br>|
@@ -35781,8 +35790,8 @@ Status Code **200**
 |tax_name|string \| null|false|none|税区分名<br>act=0,1(取引を推測/登録)の場合のみ値が返ります。<br>|
 |tax_code|integer \| null|false|none|税区分コード。税区分名(tax_name)に対応するコードです。|
 |suggested_tax_name|string \| null|false|none|勘定科目の設定に基づいてシステムが推測した税区分名。画面には表示されません。|
-|min_amount|integer \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
-|max_amount|integer \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|min_amount|integer(int64) \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|max_amount|integer(int64) \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
 |deal_description|string \| null|false|none|取引の備考<br>act=0,1,2,3の場合のみ値が返ります。act=4,10,11,12では常にnullです。<br>|
 |walletable|string \| null|false|none|口座名|
 |transfer_walletable|string \| null|false|none|振替先口座名<br>act=2,3(振替を推測/登録)の場合のみ値が返ります。<br>|
@@ -35946,8 +35955,8 @@ curl 'https://api.freee.co.jp/api/1/user_matchers/101?company_id=1' \
 |» card_label|body|string \| null|false|カードラベル|
 |» card_label_id|body|integer \| null|false|カードラベルID|
 |» transfer_walletable|body|string \| null|false|振替先口座名<br>act=2,3(振替を推測/登録)の場合に使用。他のactでは指定しても無視されます。<br>|
-|» min_amount|body|integer \| null|false|最小金額 (単位: 円)|
-|» max_amount|body|integer \| null|false|最大金額 (単位: 円)|
+|» min_amount|body|integer(int64) \| null|false|最小金額 (単位: 円)|
+|» max_amount|body|integer(int64) \| null|false|最大金額 (単位: 円)|
 |» deal_description|body|string \| null|false|取引の備考<br>act=4,10,11,12(無視/プライベート)では指定しても無視されます。<br>|
 |» qualified_invoice_setting|body|string \| null|false|適格請求書等<br>* non_qualified: 該当しない<br>* qualified: 該当する<br>* depends_on_partner: 取引先情報に準拠<br>act=0,1(取引を推測/登録)の場合のみ使用可能。他のactでは指定しても無視されます。<br>depends_on_partnerを指定する場合は、partner_nameの指定が必要です。<br>|
 |» suggest_tax_from_walletable_invoice|body|boolean \| null|false|購入データ原本に準拠<br>* true: 準拠する<br>* false: 準拠しない<br>act=0,1(取引を推測/登録)かつ購入データ原本に対応した口座を指定した場合のみ使用可能。それ以外では指定しても無視されます。<br>|
@@ -36140,8 +36149,8 @@ Status Code **200**
 |tax_name|string \| null|false|none|税区分名<br>act=0,1(取引を推測/登録)の場合のみ値が返ります。<br>|
 |tax_code|integer \| null|false|none|税区分コード。税区分名(tax_name)に対応するコードです。|
 |suggested_tax_name|string \| null|false|none|勘定科目の設定に基づいてシステムが推測した税区分名。画面には表示されません。|
-|min_amount|integer \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
-|max_amount|integer \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|min_amount|integer(int64) \| null|false|none|最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
+|max_amount|integer(int64) \| null|false|none|最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。|
 |deal_description|string \| null|false|none|取引の備考<br>act=0,1,2,3の場合のみ値が返ります。act=4,10,11,12では常にnullです。<br>|
 |walletable|string \| null|false|none|口座名|
 |transfer_walletable|string \| null|false|none|振替先口座名<br>act=2,3(振替を推測/登録)の場合のみ値が返ります。<br>|
@@ -38813,8 +38822,8 @@ oauth2 ( Scopes: write read )
 |created_at|string(date-time)|true|none|仕訳の作成日時。|
 |updated_at|string(date-time)|true|none|仕訳の最終更新日時。|
 |receipt_ids|[integer(int64)]|true|none|紐づく証憑IDのリスト。閲覧権限がない場合は空配列。|
-|debit|[[reportJournalsJournalDebitItems](#schemareportjournalsjournaldebititems)]|true|none|借方行のリスト。配列順が表示順。税抜経理事業所では消費税行 (line_type: tax) が末尾に付与されることがある。|
-|credit|[[reportJournalsJournalDebitItems](#schemareportjournalsjournaldebititems)]|true|none|貸方行のリスト。配列順が表示順。税抜経理事業所では消費税行 (line_type: tax) が末尾に付与されることがある。|
+|debit|[object]|true|none|借方行のリスト。配列順が表示順。税抜経理事業所では消費税行 (line_type: tax) が末尾に付与されることがある。|
+|credit|[object]|true|none|貸方行のリスト。配列順が表示順。税抜経理事業所では消費税行 (line_type: tax) が末尾に付与されることがある。|
 
 <h2 id="tocS_reportJournalsJournalLine">reportJournalsJournalLine</h2>
 <!-- backwards compatibility -->
@@ -45596,7 +45605,8 @@ oauth2 ( Scopes: write read )
       "name": "申請フォームの名前",
       "description": "申請フォームの説明",
       "status": "active",
-      "form_order": 1
+      "form_order": 1,
+      "route_setting_count": 1
     }
   ]
 }
@@ -47225,54 +47235,3 @@ oauth2 ( Scopes: write read )
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |account_group|object|true|none|作成された決算書表示名（小カテゴリー）|
-
-<h2 id="tocS_reportJournalsJournalDebitItems">reportJournalsJournalDebitItems</h2>
-<!-- backwards compatibility -->
-<a id="schemareportjournalsjournaldebititems"></a>
-<a id="schema_reportJournalsJournalDebitItems"></a>
-<a id="tocSreportjournalsjournaldebititems"></a>
-<a id="tocsreportjournalsjournaldebititems"></a>
-
-```json
-{
-  "id": 0,
-  "line_type": {},
-  "account_item_id": 0,
-  "amount": 0,
-  "net_amount": 0,
-  "vat": 0,
-  "tax_code": 0,
-  "partner_id": 0,
-  "item_id": 0,
-  "section_id": 0,
-  "segment_tag_1_id": 0,
-  "segment_tag_2_id": 0,
-  "segment_tag_3_id": 0,
-  "memo_tag_ids": [
-    0
-  ],
-  "description": "string"
-}
-```
-
-仕訳の借方または貸方の 1 行。通常明細 (detail) と消費税行 (tax) が同じスキーマで返る。
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|integer(int64) \| null|true|none|明細行ID。消費税行では null。|
-|line_type|object|true|none|行種別。detail は通常明細、tax は税抜経理事業所の消費税行。|
-|account_item_id|integer(int64)|true|none|勘定科目ID。消費税行では仮払/仮受消費税勘定を指す。|
-|amount|integer(int64)|true|none|表示金額。税込経理では税込金額、税抜経理では税抜金額。消費税行では集約された税額そのものが入る。|
-|net_amount|integer(int64) \| null|true|none|税抜金額。経理方式によらず、その明細の税込金額から消費税額を引いた値。消費税行では null。|
-|vat|integer(int64) \| null|true|none|消費税額。通常明細ではその明細の税額、消費税行では null。|
-|tax_code|integer(int32) \| null|true|none|税区分コード。|
-|partner_id|integer(int64) \| null|true|none|取引先ID。|
-|item_id|integer(int64) \| null|true|none|品目ID。消費税行では null。|
-|section_id|integer(int64) \| null|true|none|部門ID。消費税行では、部門必須設定が「全科目」の事業所のときのみ集約キーとして設定される。|
-|segment_tag_1_id|integer(int64) \| null|true|none|セグメント1タグID。消費税行では null。|
-|segment_tag_2_id|integer(int64) \| null|true|none|セグメント2タグID。消費税行では null。|
-|segment_tag_3_id|integer(int64) \| null|true|none|セグメント3タグID。消費税行では null。|
-|memo_tag_ids|[integer(int64)]|true|none|メモタグIDのリスト。常に配列を返し、null は返さない。消費税行では空配列。|
-|description|string \| null|true|none|行の備考。逆仕訳の確認等で利用可能。消費税行では null。|

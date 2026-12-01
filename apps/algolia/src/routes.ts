@@ -3876,7 +3876,18 @@ const TaskStatusSchema = z
   .openapi('TaskStatus')
 
 const GetTaskResponseSchema = z
-  .strictObject({ status: TaskStatusSchema })
+  .strictObject({
+    status: TaskStatusSchema,
+    pendingTask: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          "Indicates whether the index has pending tasks. This value is deprecated and always `false`. Don't use it.",
+      }),
+  })
   .openapi({ title: 'getTaskResponse', required: ['status'] })
   .openapi('GetTaskResponse')
 
@@ -10006,7 +10017,7 @@ export const getReplaceAllObjectsWithTransformationRoute = createRoute({
   tags: ['search'],
   summary: 'Replace all records in an index',
   description:
-    "Replace all records in your index with a new set of records by using the Transformation pipeline in the Push connector (https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/connectors/push).\n\nThis method replaces all records without downtime. It performs these operations:\n  1. Copy settings, synonyms, and rules from your original index to a temporary index.\n  2. Add your new records to the temporary index.\n  3. Replace your original index with the temporary index.\n\nNotes:\n- Use the `safe` parameter to run these (asynchronous) operations in sequence.\n- If there's an error during one of these steps, the temporary index isn't deleted.\n- This operation is rate-limited.\n- This method creates a temporary index, which temporarily doubles your record count.\n- Algolia doesn't count the three days with the highest number of records toward your monthly usage.\n- If you're on a legacy plan (before July 2020), this method counts two operations toward your usage (in addition to the number of records): `copySettings` and `moveIndex`.\n- The API key you use for this operation must have access to the index `YourIndex` and the temporary index `YourIndex_tmp`.\n",
+    "Replace all records in your index with a new set of records by using the Transformation pipeline in the Push connector (https://www.algolia.com/doc/guides/sending-and-managing-data/send-and-update-your-data/connectors/push).\n\nThis method replaces all records without downtime. It performs these operations:\n  1. Copy settings, synonyms, and rules from your original index to a temporary index.\n  2. Add your new records to the temporary index.\n  3. Replace your original index with the temporary index.\n\nNotes:\n- Use the `safe` parameter to run these (asynchronous) operations in sequence.\n- The method waits for every ingestion event of the pushed records to succeed before replacing your original index. If ingestion of any record batch fails (for example, the event status is `failed` or `critical`), the method throws an error, leaves your original index untouched, and tries to delete the temporary index.\n- This operation is rate-limited.\n- This method creates a temporary index, which temporarily doubles your record count.\n- Algolia doesn't count the three days with the highest number of records toward your monthly usage.\n- If you're on a legacy plan (before July 2020), this method counts two operations toward your usage (in addition to the number of records): `copySettings` and `moveIndex`.\n- The API key you use for this operation must have access to the index `YourIndex` and the temporary index `YourIndex_tmp`.\n",
   operationId: 'replaceAllObjectsWithTransformation',
   request: {
     query: z.object({
@@ -10315,7 +10326,7 @@ export const getSaveObjectsWithTransformationRoute = createRoute({
             in: 'query',
             name: 'waitForTasks',
             description:
-              'Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.',
+              "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. When `true`, the method throws an error if the ingestion event of any batch doesn't succeed (for example, its status is `failed` or `critical`).",
             required: false,
             schema: { type: 'boolean', default: false },
           },
@@ -10625,7 +10636,7 @@ export const postPartialUpdateObjectsWithTransformationRoute = createRoute({
             in: 'query',
             name: 'waitForTasks',
             description:
-              'Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.',
+              "Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. When `true`, the method throws an error if the ingestion event of any batch doesn't succeed (for example, its status is `failed` or `critical`).",
             required: false,
             schema: { type: 'boolean', default: false },
           },

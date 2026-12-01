@@ -182,6 +182,247 @@ export async function deleteBudgetsBudgetGid(
   return await parseResponse(client.budgets[':budget_gid'].$delete(args, options))
 }
 
+export async function postCommandCodingAgentSessions(
+  args: InferRequestType<typeof client.command.coding_agent_sessions.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.coding_agent_sessions.$post(args, options))
+}
+
+export async function getCommandCodingAgentSessionsSessionGid(
+  args: InferRequestType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.command.coding_agent_sessions[':session_gid'].$get(args, options),
+  )
+}
+
+export async function getCommandCodingAgents(
+  args: InferRequestType<typeof client.command.coding_agents.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.coding_agents.$get(args, options))
+}
+
+export async function postCommandLabels(
+  args: InferRequestType<typeof client.command.labels.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.labels.$post(args, options))
+}
+
+export async function deleteCommandLabelsLabelGid(
+  args: InferRequestType<(typeof client.command.labels)[':label_gid']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.labels[':label_gid'].$delete(args, options))
+}
+
+export async function getCommandReleases(
+  args: InferRequestType<typeof client.command.releases.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.releases.$get(args, options))
+}
+
+export async function postCommandReleases(
+  args: InferRequestType<typeof client.command.releases.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.releases.$post(args, options))
+}
+
+export async function getCommandReleasesReleaseGid(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.releases[':release_gid'].$get(args, options))
+}
+
+export async function putCommandReleasesReleaseGid(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.releases[':release_gid'].$put(args, options))
+}
+
+export async function deleteCommandReleasesReleaseGid(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.releases[':release_gid'].$delete(args, options))
+}
+
+export async function getCommandReleasesReleaseGidTickets(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.releases[':release_gid'].tickets.$get(args, options))
+}
+
+export async function postCommandReleasesReleaseGidTicketsAdd(
+  args: InferRequestType<
+    (typeof client.command.releases)[':release_gid']['tickets']['add']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.command.releases[':release_gid'].tickets.add.$post(args, options),
+  )
+}
+
+export async function postCommandReleasesReleaseGidTicketsRemove(
+  args: InferRequestType<
+    (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.command.releases[':release_gid'].tickets.remove.$post(args, options),
+  )
+}
+
+export async function postCommandReleasesReleaseGidTeamspacesAdd(
+  args: InferRequestType<
+    (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.command.releases[':release_gid'].teamspaces.add.$post(args, options),
+  )
+}
+
+export async function postCommandReleasesReleaseGidTeamspacesRemove(
+  args: InferRequestType<
+    (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.command.releases[':release_gid'].teamspaces.remove.$post(args, options),
+  )
+}
+
+export async function getCommandTeamspaces(
+  args: InferRequestType<typeof client.command.teamspaces.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.teamspaces.$get(args, options))
+}
+
+export async function postCommandTeamspaces(
+  args: InferRequestType<typeof client.command.teamspaces.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.teamspaces.$post(args, options))
+}
+
+export async function getCommandTeamspacesTeamspaceGid(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.teamspaces[':teamspace_gid'].$get(args, options))
+}
+
+export async function putCommandTeamspacesTeamspaceGid(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.teamspaces[':teamspace_gid'].$put(args, options))
+}
+
+export async function deleteCommandTeamspacesTeamspaceGid(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.teamspaces[':teamspace_gid'].$delete(args, options))
+}
+
+export async function getCommandTeamspacesTeamspaceGidTickets(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.command.teamspaces[':teamspace_gid'].tickets.$get(args, options),
+  )
+}
+
+export async function postCommandTickets(
+  args: InferRequestType<typeof client.command.tickets.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.tickets.$post(args, options))
+}
+
+export async function getCommandTicketsTicketGid(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.tickets[':ticket_gid'].$get(args, options))
+}
+
+export async function putCommandTicketsTicketGid(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.tickets[':ticket_gid'].$put(args, options))
+}
+
+export async function deleteCommandTicketsTicketGid(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.tickets[':ticket_gid'].$delete(args, options))
+}
+
+export async function postCommandTicketsTicketGidLabelsAdd(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.tickets[':ticket_gid'].labels.add.$post(args, options))
+}
+
+export async function postCommandTicketsTicketGidLabelsRemove(
+  args: InferRequestType<
+    (typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.command.tickets[':ticket_gid'].labels.remove.$post(args, options),
+  )
+}
+
+export async function getCommandTodosTodoGid(
+  args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.todos[':todo_gid'].$get(args, options))
+}
+
+export async function putCommandTodosTodoGid(
+  args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.todos[':todo_gid'].$put(args, options))
+}
+
+export async function deleteCommandTodosTodoGid(
+  args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.todos[':todo_gid'].$delete(args, options))
+}
+
+export async function postCommandTicketsTicketGidTodos(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.command.tickets[':ticket_gid'].todos.$post(args, options))
+}
+
 export async function getProjectsProjectGidCustomFieldSettings(
   args: InferRequestType<(typeof client.projects)[':project_gid']['custom_field_settings']['$get']>,
   options?: ClientRequestOptions,

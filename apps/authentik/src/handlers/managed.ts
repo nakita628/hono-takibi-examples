@@ -1,16 +1,16 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteManagedBlueprintsInstanceUuidIndexRoute,
-  getManagedBlueprintsAvailableIndexRoute,
   getManagedBlueprintsIndexRoute,
-  getManagedBlueprintsInstanceUuidIndexRoute,
-  getManagedBlueprintsInstanceUuidUsedByIndexRoute,
-  patchManagedBlueprintsInstanceUuidIndexRoute,
-  postManagedBlueprintsImportIndexRoute,
   postManagedBlueprintsIndexRoute,
-  postManagedBlueprintsInstanceUuidApplyIndexRoute,
-  postManagedBlueprintsValidateIndexRoute,
+  getManagedBlueprintsInstanceUuidIndexRoute,
   putManagedBlueprintsInstanceUuidIndexRoute,
+  patchManagedBlueprintsInstanceUuidIndexRoute,
+  deleteManagedBlueprintsInstanceUuidIndexRoute,
+  postManagedBlueprintsInstanceUuidApplyIndexRoute,
+  getManagedBlueprintsInstanceUuidUsedByIndexRoute,
+  getManagedBlueprintsAvailableIndexRoute,
+  postManagedBlueprintsImportIndexRoute,
+  postManagedBlueprintsValidateIndexRoute,
 } from '../routes'
 
 export const getManagedBlueprintsIndexRouteHandler: RouteHandler<

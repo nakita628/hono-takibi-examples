@@ -1,48 +1,25 @@
 type StorageConfigInfo = {
   storageType: 'S3' | 'GCS' | 'AZURE' | 'FILE'
-  allowedLocations?: string[] | undefined
-  storageName?: string | undefined
-}
-type Catalog = {
-  type: 'INTERNAL' | 'EXTERNAL'
-  name: string
-  properties: { 'default-base-location': string }
-  createTimestamp?: bigint | undefined
-  lastUpdateTimestamp?: bigint | undefined
-  entityVersion?: number | undefined
-  storageConfigInfo: StorageConfigInfo
-}
-type Catalogs = { catalogs: Catalog[] }
-type StorageConfigInfoInput = {
-  storageType: 'S3' | 'GCS' | 'AZURE' | 'FILE'
   allowedLocations?: string[]
   storageName?: string
 }
-type CatalogInput = {
+type Catalog = {
   type: 'INTERNAL' | 'EXTERNAL'
   name: string
   properties: { 'default-base-location': string }
   createTimestamp?: bigint
   lastUpdateTimestamp?: bigint
   entityVersion?: number
-  storageConfigInfo: StorageConfigInfoInput
+  storageConfigInfo: StorageConfigInfo
 }
-type CreateCatalogRequestInput = { catalog: CatalogInput }
-type UpdateCatalogRequestInput = {
+type Catalogs = { catalogs: Catalog[] }
+type CreateCatalogRequest = { catalog: Catalog }
+type UpdateCatalogRequest = {
   currentEntityVersion?: number
   properties?: { [key: string]: string }
-  storageConfigInfo?: StorageConfigInfoInput
+  storageConfigInfo?: StorageConfigInfo
 }
 type Principal = {
-  name: string
-  clientId?: string | undefined
-  properties?: { [key: string]: string } | undefined
-  createTimestamp?: bigint | undefined
-  lastUpdateTimestamp?: bigint | undefined
-  entityVersion?: number | undefined
-}
-type Principals = { principals: Principal[] }
-type PrincipalInput = {
   name: string
   clientId?: string
   properties?: { [key: string]: string }
@@ -50,29 +27,18 @@ type PrincipalInput = {
   lastUpdateTimestamp?: bigint
   entityVersion?: number
 }
-type CreatePrincipalRequestInput = {
-  principal?: PrincipalInput
-  credentialRotationRequired?: boolean
-}
+type Principals = { principals: Principal[] }
+type CreatePrincipalRequest = { principal?: Principal; credentialRotationRequired?: boolean }
 type PrincipalWithCredentials = {
   principal: Principal
-  credentials: { clientId?: string | undefined; clientSecret?: string | undefined }
+  credentials: { clientId?: string; clientSecret?: string }
 }
-type UpdatePrincipalRequestInput = {
+type UpdatePrincipalRequest = {
   currentEntityVersion: number
   properties: { [key: string]: string }
 }
-type ResetPrincipalRequestInput = { clientId?: string; clientSecret?: string }
+type ResetPrincipalRequest = { clientId?: string; clientSecret?: string }
 type PrincipalRole = {
-  name: string
-  federated?: boolean | undefined
-  properties?: { [key: string]: string } | undefined
-  createTimestamp?: bigint | undefined
-  lastUpdateTimestamp?: bigint | undefined
-  entityVersion?: number | undefined
-}
-type PrincipalRoles = { roles: PrincipalRole[] }
-type PrincipalRoleInput = {
   name: string
   federated?: boolean
   properties?: { [key: string]: string }
@@ -80,30 +46,24 @@ type PrincipalRoleInput = {
   lastUpdateTimestamp?: bigint
   entityVersion?: number
 }
-type GrantPrincipalRoleRequestInput = { principalRole?: PrincipalRoleInput }
-type CreatePrincipalRoleRequestInput = { principalRole?: PrincipalRoleInput }
-type UpdatePrincipalRoleRequestInput = {
+type PrincipalRoles = { roles: PrincipalRole[] }
+type GrantPrincipalRoleRequest = { principalRole?: PrincipalRole }
+type CreatePrincipalRoleRequest = { principalRole?: PrincipalRole }
+type UpdatePrincipalRoleRequest = {
   currentEntityVersion: number
   properties: { [key: string]: string }
 }
 type CatalogRole = {
-  name: string
-  properties?: { [key: string]: string } | undefined
-  createTimestamp?: bigint | undefined
-  lastUpdateTimestamp?: bigint | undefined
-  entityVersion?: number | undefined
-}
-type CatalogRoles = { roles: CatalogRole[] }
-type CatalogRoleInput = {
   name: string
   properties?: { [key: string]: string }
   createTimestamp?: bigint
   lastUpdateTimestamp?: bigint
   entityVersion?: number
 }
-type GrantCatalogRoleRequestInput = { catalogRole?: CatalogRoleInput }
-type CreateCatalogRoleRequestInput = { catalogRole?: CatalogRoleInput }
-type UpdateCatalogRoleRequestInput = {
+type CatalogRoles = { roles: CatalogRole[] }
+type GrantCatalogRoleRequest = { catalogRole?: CatalogRole }
+type CreateCatalogRoleRequest = { catalogRole?: CatalogRole }
+type UpdateCatalogRoleRequest = {
   currentEntityVersion: number
   properties: { [key: string]: string }
 }
@@ -111,11 +71,8 @@ type GrantResource = {
   type: 'catalog' | 'namespace' | 'table' | 'view' | 'policy' | 'semantic-model'
 }
 type GrantResources = { grants: GrantResource[] }
-type GrantResourceInput = {
-  type: 'catalog' | 'namespace' | 'table' | 'view' | 'policy' | 'semantic-model'
-}
-type AddGrantRequestInput = { grant?: GrantResourceInput }
-type RevokeGrantRequestInput = { grant?: GrantResourceInput }
+type AddGrantRequest = { grant?: GrantResource }
+type RevokeGrantRequest = { grant?: GrantResource }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -125,35 +82,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: {}; outputFormat: string; status: 403 }
       $post:
         | {
-            input: { json: CreateCatalogRequestInput }
+            input: { json: CreateCatalogRequest }
             output: Catalog
             outputFormat: 'json'
             status: 201
           }
-        | {
-            input: { json: CreateCatalogRequestInput }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { json: CreateCatalogRequestInput }
-            output: {}
-            outputFormat: string
-            status: 403
-          }
-        | {
-            input: { json: CreateCatalogRequestInput }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { json: CreateCatalogRequestInput }
-            output: {}
-            outputFormat: string
-            status: 409
-          }
+        | { input: { json: CreateCatalogRequest }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: CreateCatalogRequest }; output: {}; outputFormat: string; status: 403 }
+        | { input: { json: CreateCatalogRequest }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: CreateCatalogRequest }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/catalogs/:catalogName': {
@@ -178,25 +115,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { catalogName: string } } & { json: UpdateCatalogRequestInput }
+            input: { param: { catalogName: string } } & { json: UpdateCatalogRequest }
             output: Catalog
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { catalogName: string } } & { json: UpdateCatalogRequestInput }
+            input: { param: { catalogName: string } } & { json: UpdateCatalogRequest }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { catalogName: string } } & { json: UpdateCatalogRequestInput }
+            input: { param: { catalogName: string } } & { json: UpdateCatalogRequest }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { catalogName: string } } & { json: UpdateCatalogRequestInput }
+            input: { param: { catalogName: string } } & { json: UpdateCatalogRequest }
             output: {}
             outputFormat: string
             status: 409
@@ -229,17 +166,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: {}; outputFormat: string; status: 404 }
       $post:
         | {
-            input: { json: CreatePrincipalRequestInput }
+            input: { json: CreatePrincipalRequest }
             output: PrincipalWithCredentials
             outputFormat: 'json'
             status: 201
           }
-        | {
-            input: { json: CreatePrincipalRequestInput }
-            output: {}
-            outputFormat: string
-            status: 403
-          }
+        | { input: { json: CreatePrincipalRequest }; output: {}; outputFormat: string; status: 403 }
     }
   } & {
     '/principals/:principalName': {
@@ -264,25 +196,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { principalName: string } } & { json: UpdatePrincipalRequestInput }
+            input: { param: { principalName: string } } & { json: UpdatePrincipalRequest }
             output: Principal
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { principalName: string } } & { json: UpdatePrincipalRequestInput }
+            input: { param: { principalName: string } } & { json: UpdatePrincipalRequest }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { principalName: string } } & { json: UpdatePrincipalRequestInput }
+            input: { param: { principalName: string } } & { json: UpdatePrincipalRequest }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { principalName: string } } & { json: UpdatePrincipalRequestInput }
+            input: { param: { principalName: string } } & { json: UpdatePrincipalRequest }
             output: {}
             outputFormat: string
             status: 409
@@ -333,19 +265,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/principals/:principalName/reset': {
       $post:
         | {
-            input: { param: { principalName: string } } & { json: ResetPrincipalRequestInput }
+            input: { param: { principalName: string } } & { json: ResetPrincipalRequest }
             output: PrincipalWithCredentials
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { principalName: string } } & { json: ResetPrincipalRequestInput }
+            input: { param: { principalName: string } } & { json: ResetPrincipalRequest }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { principalName: string } } & { json: ResetPrincipalRequestInput }
+            input: { param: { principalName: string } } & { json: ResetPrincipalRequest }
             output: {}
             outputFormat: string
             status: 404
@@ -374,19 +306,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { principalName: string } } & { json: GrantPrincipalRoleRequestInput }
+            input: { param: { principalName: string } } & { json: GrantPrincipalRoleRequest }
             output: {}
             outputFormat: string
             status: 201
           }
         | {
-            input: { param: { principalName: string } } & { json: GrantPrincipalRoleRequestInput }
+            input: { param: { principalName: string } } & { json: GrantPrincipalRoleRequest }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { principalName: string } } & { json: GrantPrincipalRoleRequestInput }
+            input: { param: { principalName: string } } & { json: GrantPrincipalRoleRequest }
             output: {}
             outputFormat: string
             status: 404
@@ -422,13 +354,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: {}; outputFormat: string; status: 404 }
       $post:
         | {
-            input: { json: CreatePrincipalRoleRequestInput }
+            input: { json: CreatePrincipalRoleRequest }
             output: PrincipalRole
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: CreatePrincipalRoleRequestInput }
+            input: { json: CreatePrincipalRoleRequest }
             output: {}
             outputFormat: string
             status: 403
@@ -457,33 +389,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { principalRoleName: string } } & {
-              json: UpdatePrincipalRoleRequestInput
-            }
+            input: { param: { principalRoleName: string } } & { json: UpdatePrincipalRoleRequest }
             output: PrincipalRole
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { principalRoleName: string } } & {
-              json: UpdatePrincipalRoleRequestInput
-            }
+            input: { param: { principalRoleName: string } } & { json: UpdatePrincipalRoleRequest }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { principalRoleName: string } } & {
-              json: UpdatePrincipalRoleRequestInput
-            }
+            input: { param: { principalRoleName: string } } & { json: UpdatePrincipalRoleRequest }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { principalRoleName: string } } & {
-              json: UpdatePrincipalRoleRequestInput
-            }
+            input: { param: { principalRoleName: string } } & { json: UpdatePrincipalRoleRequest }
             output: {}
             outputFormat: string
             status: 409
@@ -554,7 +478,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { principalRoleName: string; catalogName: string } } & {
-              json: GrantCatalogRoleRequestInput
+              json: GrantCatalogRoleRequest
             }
             output: {}
             outputFormat: string
@@ -562,7 +486,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { principalRoleName: string; catalogName: string } } & {
-              json: GrantCatalogRoleRequestInput
+              json: GrantCatalogRoleRequest
             }
             output: {}
             outputFormat: string
@@ -607,19 +531,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $post:
         | {
-            input: { param: { catalogName: string } } & { json: CreateCatalogRoleRequestInput }
+            input: { param: { catalogName: string } } & { json: CreateCatalogRoleRequest }
             output: CatalogRole
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { catalogName: string } } & { json: CreateCatalogRoleRequestInput }
+            input: { param: { catalogName: string } } & { json: CreateCatalogRoleRequest }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { catalogName: string } } & { json: CreateCatalogRoleRequestInput }
+            input: { param: { catalogName: string } } & { json: CreateCatalogRoleRequest }
             output: {}
             outputFormat: string
             status: 404
@@ -649,7 +573,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
-              json: UpdateCatalogRoleRequestInput
+              json: UpdateCatalogRoleRequest
             }
             output: CatalogRole
             outputFormat: 'json'
@@ -657,7 +581,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
-              json: UpdateCatalogRoleRequestInput
+              json: UpdateCatalogRoleRequest
             }
             output: {}
             outputFormat: string
@@ -665,7 +589,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
-              json: UpdateCatalogRoleRequestInput
+              json: UpdateCatalogRoleRequest
             }
             output: {}
             outputFormat: string
@@ -673,7 +597,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
-              json: UpdateCatalogRoleRequestInput
+              json: UpdateCatalogRoleRequest
             }
             output: {}
             outputFormat: string
@@ -732,7 +656,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
-              json: AddGrantRequestInput
+              json: AddGrantRequest
             }
             output: {}
             outputFormat: string
@@ -740,7 +664,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
-              json: AddGrantRequestInput
+              json: AddGrantRequest
             }
             output: {}
             outputFormat: string
@@ -748,7 +672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
-              json: AddGrantRequestInput
+              json: AddGrantRequest
             }
             output: {}
             outputFormat: string
@@ -758,7 +682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
               query: { cascade?: string }
-            } & { json: RevokeGrantRequestInput }
+            } & { json: RevokeGrantRequest }
             output: {}
             outputFormat: string
             status: 201
@@ -766,7 +690,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
               query: { cascade?: string }
-            } & { json: RevokeGrantRequestInput }
+            } & { json: RevokeGrantRequest }
             output: {}
             outputFormat: string
             status: 403
@@ -774,7 +698,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { catalogName: string; catalogRoleName: string } } & {
               query: { cascade?: string }
-            } & { json: RevokeGrantRequestInput }
+            } & { json: RevokeGrantRequest }
             output: {}
             outputFormat: string
             status: 404

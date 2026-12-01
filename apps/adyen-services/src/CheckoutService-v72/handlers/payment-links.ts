@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postPaymentLinksRoute,
   getPaymentLinksLinkIdRoute,
   patchPaymentLinksLinkIdRoute,
-  postPaymentLinksRoute,
 } from '../routes'
 
 export const postPaymentLinksRouteHandler: RouteHandler<typeof postPaymentLinksRoute> = async (

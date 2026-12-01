@@ -1,153 +1,106 @@
-type UserCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
-type AccessRequestTargetIdCompact = { gid?: string | undefined; resource_type?: string | undefined }
+type UserCompact = { gid?: string; resource_type?: string; name?: string }
+type AccessRequestTargetIdCompact = { gid?: string; resource_type?: string }
 type AccessRequestResponse = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  message?: string | undefined
-  approval_status?: 'pending' | 'approved' | 'denied' | undefined
-  requester?: UserCompact | undefined
-  target?: AccessRequestTargetIdCompact | undefined
+  gid?: string
+  resource_type?: string
+  message?: string
+  approval_status?: 'pending' | 'approved' | 'denied'
+  requester?: UserCompact
+  target?: AccessRequestTargetIdCompact
 }
-type Error = {
-  message?: string | undefined
-  help?: string | undefined
-  phrase?: string | undefined
-}
-type ErrorResponse = { errors?: Error[] | undefined }
-type AccessRequestCreateRequestInput = { target: string; message?: string | null }
+type Error = { message?: string; help?: string; phrase?: string }
+type ErrorResponse = { errors?: Error[] }
+type AccessRequestCreateRequest = { target: string; message?: string | null }
 type EmptyResponse = { [key: string]: unknown }
 type AgentCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: 'asana_teammate' | undefined
-  name?: string | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: 'asana_teammate'
+  name?: string
 }
-type NextPage = {
-  offset?: string | undefined
-  path?: string | undefined
-  uri?: string | undefined
-} | null
-type WorkspaceCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type NextPage = { offset?: string; path?: string; uri?: string } | null
+type WorkspaceCompact = { gid?: string; resource_type?: string; name?: string }
 type AgentResponse = AgentCompact & {
-  description?: (string | null) | undefined
-  behavior_guidance?: (string | null) | undefined
+  description?: string | null
+  behavior_guidance?: string | null
   workspace: WorkspaceCompact & { [key: string]: unknown }
-  photo?:
-    | ({
-        image_21x21?: string | undefined
-        image_27x27?: string | undefined
-        image_36x36?: string | undefined
-        image_60x60?: string | undefined
-        image_128x128?: string | undefined
-        image_1024x1024?: string | undefined
-      } | null)
-    | undefined
+  photo?: {
+    image_21x21?: string
+    image_27x27?: string
+    image_36x36?: string
+    image_60x60?: string
+    image_128x128?: string
+    image_1024x1024?: string
+  } | null
 }
-type AiStudioRunCompact = { gid?: string | undefined; resource_type?: string | undefined }
+type AiStudioRunCompact = { gid?: string; resource_type?: string }
 type AiStudioRunResponse = AiStudioRunCompact & {
-  rule?:
-    | ({
-        gid?: string | undefined
-        resource_type?: string | undefined
-        name?: string | undefined
-      } | null)
-    | undefined
-  automation?:
-    | ({
-        gid?: string | undefined
-        resource_type?: string | undefined
-        name?: string | undefined
-      } | null)
-    | undefined
-  rule_owner?: (UserCompact & { email?: string | undefined }) | undefined
-  triggered_by?: (UserCompact & { email?: string | undefined }) | undefined
-  triggering_container?:
-    | ({ gid?: string | undefined; resource_type?: 'project' | 'portfolio' | undefined } | null)
-    | undefined
-  division?:
-    | ({
-        gid?: string | undefined
-        resource_type?: string | undefined
-        name?: string | undefined
-      } | null)
-    | undefined
-  run_started_at?: (string | null) | undefined
-  run_completed_at?: (string | null) | undefined
-  status?: 'success' | 'failed' | 'cancelled' | undefined
-  model?: string | undefined
-  credits_used?: number | undefined
-  credit_source?: 'paid' | 'free' | undefined
+  rule?: { gid?: string; resource_type?: string; name?: string } | null
+  automation?: { gid?: string; resource_type?: string; name?: string } | null
+  rule_owner?: UserCompact & { email?: string }
+  triggered_by?: UserCompact & { email?: string }
+  triggering_container?: { gid?: string; resource_type?: 'project' | 'portfolio' } | null
+  division?: { gid?: string; resource_type?: string; name?: string } | null
+  run_started_at?: string | null
+  run_completed_at?: string | null
+  status?: 'success' | 'failed' | 'cancelled'
+  model?: string
+  credits_used?: number
+  credit_source?: 'paid' | 'free'
 }
-type AiStudioSeatCompact = { gid?: string | undefined; resource_type?: string | undefined }
+type AiStudioSeatCompact = { gid?: string; resource_type?: string }
 type AiStudioSeatResponse = AiStudioSeatCompact & {
-  user?: (UserCompact & { email?: string | undefined }) | undefined
-  license?: 'ai_studio_plus' | 'ai_studio_pro' | 'ai_studio_max' | undefined
-  state?: 'active' | 'revoked' | 'expired' | undefined
-  assigned_at?: string | undefined
-  revoked_at?: (string | null) | undefined
-  assigned_by?: (UserCompact & ({ [key: string]: unknown } | null)) | undefined
+  user?: UserCompact & { email?: string }
+  license?: 'ai_studio_plus' | 'ai_studio_pro' | 'ai_studio_max'
+  state?: 'active' | 'revoked' | 'expired'
+  assigned_at?: string
+  revoked_at?: string | null
+  assigned_by?: UserCompact & ({ [key: string]: unknown } | null)
 }
 type AllocationBase = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  start_date?: string | undefined
-  end_date?: string | undefined
-  effort?:
-    | ({ type?: 'hours' | 'percent' | undefined; value?: number | undefined } | null)
-    | undefined
-}
-type ProjectCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  resource_subtype?: 'default_project' | 'custom' | undefined
-}
-type AllocationResponse = AllocationBase & {
-  assignee?: (UserCompact & { name?: string | undefined }) | undefined
-  created_by?: UserCompact | undefined
-  parent?: ProjectCompact | undefined
-  resource_subtype?: string | undefined
-}
-type AllocationBaseInput = {
   gid?: string
   resource_type?: string
   start_date?: string
   end_date?: string
   effort?: { type?: 'hours' | 'percent'; value?: number } | null
 }
-type AllocationRequestInput = AllocationBaseInput & { assignee?: string; parent?: string }
+type ProjectCompact = {
+  gid?: string
+  resource_type?: string
+  name?: string
+  resource_subtype?: 'default_project' | 'custom'
+}
+type AllocationResponse = AllocationBase & {
+  assignee?: UserCompact & { name?: string }
+  created_by?: UserCompact
+  parent?: ProjectCompact
+  resource_subtype?: string
+}
+type AllocationRequest = AllocationBase & { assignee?: string; parent?: string }
 type AttachmentCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  resource_subtype?: string | undefined
+  gid?: string
+  resource_type?: string
+  name?: string
+  resource_subtype?: string
 }
 type TaskCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  resource_subtype?: 'default_task' | 'milestone' | 'approval' | 'custom' | undefined
-  created_by?: { gid?: string | undefined; resource_type?: string | undefined } | undefined
+  gid?: string
+  resource_type?: string
+  name?: string
+  resource_subtype?: 'default_task' | 'milestone' | 'approval' | 'custom'
+  created_by?: { gid?: string; resource_type?: string }
 }
 type AttachmentResponse = AttachmentCompact & {
-  created_at?: string | undefined
-  download_url?: (string | null) | undefined
-  permanent_url?: (string | null) | undefined
-  host?: string | undefined
-  parent?: (TaskCompact & ({ resource_subtype?: (string | null) | undefined } | null)) | undefined
-  size?: number | undefined
-  view_url?: (string | null) | undefined
-  connected_to_app?: boolean | undefined
+  created_at?: string
+  download_url?: string | null
+  permanent_url?: string | null
+  host?: string
+  parent?: TaskCompact & ({ resource_subtype?: string | null } | null)
+  size?: number
+  view_url?: string | null
+  connected_to_app?: boolean
 }
-type AttachmentRequestInput = {
+type AttachmentRequest = {
   resource_subtype?: 'asana' | 'external'
   file?: File
   parent: string
@@ -163,357 +116,316 @@ type AuditLogEventActor = {
     | 'anonymous'
     | 'external_administrator'
     | 'data_retention_policy'
-    | undefined
-  gid?: string | undefined
-  name?: string | undefined
-  email?: string | undefined
+  gid?: string
+  name?: string
+  email?: string
 }
 type AuditLogEventResource = {
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  gid?: string | undefined
-  name?: (string | null) | undefined
-  email?: string | undefined
+  resource_type?: string
+  resource_subtype?: string
+  gid?: string
+  name?: string | null
+  email?: string
 }
 type AuditLogEventDetails = {
-  old_value?: (string | null) | undefined
-  new_value?: (string | null) | undefined
-  group?: { [key: string]: unknown } | undefined
-  saml_response?: (string | null) | undefined
+  old_value?: string | null
+  new_value?: string | null
+  group?: { [key: string]: unknown }
+  saml_response?: string | null
 }
 type AuditLogEventContext = {
-  context_type?:
-    | 'web'
-    | 'desktop'
-    | 'mobile'
-    | 'asana_support'
-    | 'asana'
-    | 'email'
-    | 'api'
-    | undefined
-  api_authentication_method?:
-    | 'cookie'
-    | 'oauth'
-    | 'personal_access_token'
-    | 'service_account'
-    | undefined
-  client_ip_address?: string | undefined
-  user_agent?: string | undefined
-  oauth_app_name?: string | undefined
-  rule_name?: string | undefined
-  on_behalf_of_user_id?: number | undefined
+  context_type?: 'web' | 'desktop' | 'mobile' | 'asana_support' | 'asana' | 'email' | 'api'
+  api_authentication_method?: 'cookie' | 'oauth' | 'personal_access_token' | 'service_account'
+  client_ip_address?: string
+  user_agent?: string
+  oauth_app_name?: string
+  rule_name?: string
+  on_behalf_of_user_id?: number
 }
 type AuditLogEvent = {
-  gid?: string | undefined
-  created_at?: string | undefined
-  event_type?: string | undefined
-  event_category?: string | undefined
-  actor?: AuditLogEventActor | undefined
-  resource?: AuditLogEventResource | undefined
-  details?: AuditLogEventDetails | undefined
-  context?: AuditLogEventContext | undefined
+  gid?: string
+  created_at?: string
+  event_type?: string
+  event_category?: string
+  actor?: AuditLogEventActor
+  resource?: AuditLogEventResource
+  details?: AuditLogEventDetails
+  context?: AuditLogEventContext
 }
-type BatchRequestActionInput = {
+type BatchRequestAction = {
   relative_path: string
   method: 'get' | 'post' | 'put' | 'delete' | 'patch' | 'head'
   data?: { [key: string]: unknown }
   options?: { limit?: number; offset?: number; fields?: string[] }
 }
-type BatchRequestInput = { actions?: BatchRequestActionInput[] }
+type BatchRequest = { actions?: BatchRequestAction[] }
 type BatchResponse = {
-  status_code?: number | undefined
-  headers?: { [key: string]: unknown } | undefined
-  body?: { [key: string]: unknown } | undefined
+  status_code?: number
+  headers?: { [key: string]: unknown }
+  body?: { [key: string]: unknown }
 }
-type BudgetCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  budget_type?: 'cost' | 'time' | undefined
-}
+type BudgetCompact = { gid?: string; resource_type?: string; budget_type?: 'cost' | 'time' }
 type BudgetEstimateRequest = {
-  billable_status_filter?: 'billable' | 'non_billable' | 'any' | undefined
-  source?: 'none' | 'tasks' | 'capacity_plans' | undefined
-  enabled?: boolean | undefined
-}
-type BudgetEstimateResponse = BudgetEstimateRequest & {
-  units?: string | undefined
-  value?: number | undefined
-}
-type BudgetActualRequest = {
-  billable_status_filter?: 'billable' | 'non_billable' | 'any' | undefined
-}
-type BudgetActualResponse = BudgetActualRequest & {
-  value?: number | undefined
-  units?: string | undefined
-}
-type BudgetTotalRequest = { enabled?: boolean | undefined; value?: number | undefined }
-type BudgetTotalResponse = BudgetTotalRequest & { units?: string | undefined }
-type BudgetResponse = BudgetCompact & {
-  estimate?: BudgetEstimateResponse | undefined
-  actual?: BudgetActualResponse | undefined
-  total?: BudgetTotalResponse | undefined
-  parent?: (ProjectCompact & { [key: string]: unknown }) | undefined
-}
-type BudgetCompactInput = { gid?: string; resource_type?: string; budget_type?: 'cost' | 'time' }
-type BudgetEstimateRequestInput = {
   billable_status_filter?: 'billable' | 'non_billable' | 'any'
   source?: 'none' | 'tasks' | 'capacity_plans'
   enabled?: boolean
 }
-type BudgetActualRequestInput = { billable_status_filter?: 'billable' | 'non_billable' | 'any' }
-type BudgetTotalRequestInput = { enabled?: boolean; value?: number }
-type BudgetRequestInput = BudgetCompactInput & {
-  estimate?: BudgetEstimateRequestInput
-  actual?: BudgetActualRequestInput
-  total?: BudgetTotalRequestInput
+type BudgetEstimateResponse = BudgetEstimateRequest & { units?: string; value?: number }
+type BudgetActualRequest = { billable_status_filter?: 'billable' | 'non_billable' | 'any' }
+type BudgetActualResponse = BudgetActualRequest & { value?: number; units?: string }
+type BudgetTotalRequest = { enabled?: boolean; value?: number }
+type BudgetTotalResponse = BudgetTotalRequest & { units?: string }
+type BudgetResponse = BudgetCompact & {
+  estimate?: BudgetEstimateResponse
+  actual?: BudgetActualResponse
+  total?: BudgetTotalResponse
+  parent?: ProjectCompact & { [key: string]: unknown }
+}
+type BudgetRequest = BudgetCompact & {
+  estimate?: BudgetEstimateRequest
+  actual?: BudgetActualRequest
+  total?: BudgetTotalRequest
   parent?: string
 }
-type CustomFieldSettingCompact = { gid?: string | undefined; resource_type?: string | undefined }
+type CommandCodingAgentSessionCreateRequest = {
+  target: string
+  coding_agent: string
+  repository_urls?: string[]
+}
+type CommandCodingAgentSessionCompact = {
+  gid?: string
+  resource_type?: string
+  status?: 'launching' | 'active' | 'completed' | 'failed'
+}
+type CommandCodingAgentCompact = { gid?: string; resource_type?: string; name?: string }
+type CommandTicketCompact = {
+  gid?: string
+  resource_type?: string
+  name?: string
+  short_id?: string | null
+}
+type CommandTodoCompact = { gid?: string; resource_type?: string; name?: string }
+type CommandCodingAgentSessionResponse = CommandCodingAgentSessionCompact & {
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  coding_agent?: CommandCodingAgentCompact & { [key: string]: unknown }
+  target?: CommandTicketCompact | CommandTodoCompact
+  fail_reason?:
+    | 'missing_api_key'
+    | 'missing_teamspace'
+    | 'missing_settings'
+    | 'provider_error'
+    | null
+  external_url?: string | null
+  created_by?: UserCompact & ({ [key: string]: unknown } | null)
+  created_at?: string
+}
+type CommandLabelCreateRequest = {
+  teamspace: string
+  name: string
+  color?:
+    | 'none'
+    | 'red'
+    | 'orange'
+    | 'yellow-orange'
+    | 'yellow'
+    | 'yellow-green'
+    | 'green'
+    | 'blue-green'
+    | 'aqua'
+    | 'blue'
+    | 'indigo'
+    | 'purple'
+    | 'magenta'
+    | 'hot-pink'
+    | 'pink'
+    | 'cool-gray'
+}
+type CommandLabelCompact = { gid?: string; resource_type?: string; name?: string; color?: string }
+type CommandReleaseCompact = { gid?: string; resource_type?: string; name?: string }
+type CommandReleaseCreateRequest = {
+  workspace: string
+  name: string
+  description?: string
+  html_description?: string
+  owner?: string | null
+  start_on?: string | null
+  due_on?: string | null
+  teamspaces?: string[]
+}
+type CommandTeamspaceCompact = {
+  gid?: string
+  resource_type?: string
+  name?: string
+  is_archived?: boolean
+}
+type CommandReleaseResponse = CommandReleaseCompact & {
+  description?: string
+  html_description?: string
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  owner?: UserCompact & ({ [key: string]: unknown } | null)
+  start_on?: string | null
+  due_on?: string | null
+  is_completed?: boolean
+  completed_at?: string | null
+  status?:
+    | 'on_track'
+    | 'at_risk'
+    | 'off_track'
+    | 'on_hold'
+    | 'not_started'
+    | 'complete'
+    | 'dropped'
+    | null
+  forecast?: string | null
+  teamspaces?: CommandTeamspaceCompact[]
+  created_at?: string
+  modified_at?: string
+  permalink_url?: string
+}
+type CommandReleaseUpdateRequest = {
+  name?: string
+  description?: string
+  html_description?: string
+  owner?: string | null
+  start_on?: string | null
+  due_on?: string | null
+  is_completed?: boolean
+}
+type CommandReleaseTicketsRequest = { tickets: string[] }
+type CommandReleaseTeamspacesRequest = { teamspaces: string[] }
+type CommandTeamspaceCreateRequest = {
+  workspace: string
+  name: string
+  description?: string
+  html_description?: string
+  ticket_prefix?: string
+  cycle_length_weeks?: number
+  cycle_start_on?: string
+}
+type CommandWorkStageCompact = {
+  gid?: string
+  resource_type?: string
+  name?: string
+  category?: 'unplanned' | 'not_started' | 'in_progress' | 'completed' | 'canceled'
+}
+type CommandTeamspaceResponse = CommandTeamspaceCompact & {
+  description?: string
+  html_description?: string
+  ticket_prefix?: string | null
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  owner?: UserCompact & ({ [key: string]: unknown } | null)
+  created_at?: string
+  modified_at?: string
+  permalink_url?: string
+  cycle_length_weeks?: number
+  cycle_start_on?: string
+  current_cycle?: { start_on?: string; end_on?: string }
+  work_stages?: CommandWorkStageCompact[]
+  labels?: CommandLabelCompact[]
+}
+type CommandTeamspaceUpdateRequest = {
+  name?: string
+  description?: string
+  html_description?: string
+  ticket_prefix?: string
+  cycle_length_weeks?: number
+  cycle_start_on?: string
+}
+type CommandTicketCreateRequest = {
+  silent?: boolean
+  name: string
+  teamspace?: string
+  releases?: string[]
+  description?: string
+  html_description?: string
+  type?: 'feature' | 'bug' | 'chore'
+  size?: 's' | 'm' | 'l' | 'xl'
+  work_stage?: string
+  assignee?: string
+  labels?: string[]
+}
+type CommandCodeChange = {
+  gid?: string
+  resource_type?: string
+  provider?: 'github' | 'gitlab'
+  number?: number
+  title?: string
+  url?: string
+  state?: 'draft' | 'open' | 'queued' | 'merged' | 'closed' | null
+  repository?: { name?: string; url?: string }
+  author?: { username?: string } | null
+  coding_agent_session?: CommandCodingAgentSessionCompact & ({ [key: string]: unknown } | null)
+  created_at?: string | null
+  merged_at?: string | null
+}
+type CommandTicketResponse = CommandTicketCompact & {
+  description?: string
+  html_description?: string
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  teamspace?: CommandTeamspaceCompact & ({ [key: string]: unknown } | null)
+  type?: 'feature' | 'bug' | 'chore' | null
+  size?: 's' | 'm' | 'l' | 'xl' | null
+  work_stage?: CommandWorkStageCompact & ({ [key: string]: unknown } | null)
+  is_completed?: boolean
+  completed_at?: string | null
+  assignee?: UserCompact & ({ [key: string]: unknown } | null)
+  labels?: CommandLabelCompact[]
+  releases?: CommandReleaseCompact[]
+  dependencies?: (CommandTicketCompact | CommandTodoCompact | TaskCompact)[]
+  dependents?: (CommandTicketCompact | CommandTodoCompact | TaskCompact)[]
+  todos?: CommandTodoCompact[]
+  delegated_coding_agents?: CommandCodingAgentCompact[]
+  coding_agent_sessions?: CommandCodingAgentSessionCompact[]
+  code_changes?: CommandCodeChange[]
+  created_at?: string
+  modified_at?: string
+  permalink_url?: string | null
+  predicted_start_on?: string | null
+  predicted_completion_on?: string | null
+}
+type CommandTicketUpdateRequest = {
+  silent?: boolean
+  name?: string
+  description?: string
+  html_description?: string
+  type?: 'feature' | 'bug' | 'chore'
+  size?: 's' | 'm' | 'l' | 'xl' | null
+  work_stage?: string
+  assignee?: string | null
+  teamspace?: string | null
+}
+type CommandTicketLabelsRequest = { labels: string[] }
+type CommandTodoResponse = CommandTodoCompact & {
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  ticket?: CommandTicketCompact & ({ [key: string]: unknown } | null)
+  assignee?: UserCompact & ({ [key: string]: unknown } | null)
+  is_completed?: boolean
+  completed_at?: string | null
+  delegated_coding_agents?: CommandCodingAgentCompact[]
+  created_at?: string
+  modified_at?: string
+}
+type CommandTodoUpdateRequest = { name?: string; assignee?: string | null; is_completed?: boolean }
+type CommandTodoCreateRequest = {
+  name: string
+  assignee?: string
+  insert_before?: string
+  insert_after?: string
+}
+type CustomFieldSettingCompact = { gid?: string; resource_type?: string }
 type EnumOption = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  enabled?: boolean | undefined
-  color?: string | undefined
-}
-type CustomFieldCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  type?: 'text' | 'enum' | 'multi_enum' | 'number' | 'date' | 'people' | 'reference' | undefined
-  enum_options?: EnumOption[] | undefined
-  enabled?: boolean | undefined
-  representation_type?:
-    | 'text'
-    | 'enum'
-    | 'multi_enum'
-    | 'number'
-    | 'date'
-    | 'people'
-    | 'formula'
-    | 'custom_id'
-    | 'reference'
-    | undefined
-  id_prefix?: (string | null) | undefined
-  input_restrictions?: ('task' | 'project' | 'portfolio' | 'goal' | 'team' | 'record')[] | undefined
-  is_formula_field?: boolean | undefined
-  is_lookup_field?: boolean | undefined
-  date_value?: ({ date?: string | undefined; date_time?: string | undefined } | null) | undefined
-  enum_value?: (EnumOption & ({ [key: string]: unknown } | null)) | undefined
-  multi_enum_values?: EnumOption[] | undefined
-  number_value?: (number | null) | undefined
-  text_value?: (string | null) | undefined
-  display_value?: (string | null) | undefined
-}
-type CustomFieldBase = CustomFieldCompact & {
-  description?: string | undefined
-  enum_options?: EnumOption[] | undefined
-  precision?: number | undefined
-  format?: 'currency' | 'identifier' | 'percentage' | 'custom' | 'duration' | 'none' | undefined
-  currency_code?: (string | null) | undefined
-  custom_label?: (string | null) | undefined
-  custom_label_position?: ('prefix' | 'suffix' | null) | undefined
-  is_global_to_workspace?: boolean | undefined
-  has_notifications_enabled?: boolean | undefined
-  asana_created_field?:
-    | (
-        | 'a_v_requirements'
-        | 'account_name'
-        | 'actionable'
-        | 'align_shipping_link'
-        | 'align_status'
-        | 'allotted_time'
-        | 'appointment'
-        | 'approval_stage'
-        | 'approved'
-        | 'article_series'
-        | 'board_committee'
-        | 'browser'
-        | 'campaign_audience'
-        | 'campaign_project_status'
-        | 'campaign_regions'
-        | 'channel_primary'
-        | 'client_topic_type'
-        | 'complete_by'
-        | 'contact'
-        | 'contact_email_address'
-        | 'content_channels'
-        | 'content_channels_needed'
-        | 'content_stage'
-        | 'content_type'
-        | 'contract'
-        | 'contract_status'
-        | 'cost'
-        | 'creation_stage'
-        | 'creative_channel'
-        | 'creative_needed'
-        | 'creative_needs'
-        | 'data_sensitivity'
-        | 'deal_size'
-        | 'delivery_appt'
-        | 'delivery_appt_date'
-        | 'department'
-        | 'department_responsible'
-        | 'design_request_needed'
-        | 'design_request_type'
-        | 'discussion_category'
-        | 'do_this_task'
-        | 'editorial_content_status'
-        | 'editorial_content_tag'
-        | 'editorial_content_type'
-        | 'effort'
-        | 'effort_level'
-        | 'est_completion_date'
-        | 'estimated_time'
-        | 'estimated_value'
-        | 'expected_cost'
-        | 'external_steps_needed'
-        | 'favorite_idea'
-        | 'feedback_type'
-        | 'financial'
-        | 'funding_amount'
-        | 'grant_application_process'
-        | 'hiring_candidate_status'
-        | 'idea_status'
-        | 'ids_link'
-        | 'ids_patient_link'
-        | 'implementation_stage'
-        | 'insurance'
-        | 'interview_area'
-        | 'interview_question_score'
-        | 'itero_scan_link'
-        | 'job_s_applied_to'
-        | 'lab'
-        | 'launch_status'
-        | 'lead_status'
-        | 'localization_language'
-        | 'localization_market_team'
-        | 'localization_status'
-        | 'meeting_minutes'
-        | 'meeting_needed'
-        | 'minutes'
-        | 'mrr'
-        | 'must_localize'
-        | 'name_of_foundation'
-        | 'need_to_follow_up'
-        | 'next_appointment'
-        | 'next_steps_sales'
-        | 'num_people'
-        | 'number_of_user_reports'
-        | 'office_location'
-        | 'onboarding_activity'
-        | 'owner'
-        | 'participants_needed'
-        | 'patient_date_of_birth'
-        | 'patient_email'
-        | 'patient_phone'
-        | 'patient_status'
-        | 'phone_number'
-        | 'planning_category'
-        | 'point_of_contact'
-        | 'position'
-        | 'post_format'
-        | 'prescription'
-        | 'priority'
-        | 'priority_level'
-        | 'product'
-        | 'product_stage'
-        | 'progress'
-        | 'project_size'
-        | 'project_status'
-        | 'proposed_budget'
-        | 'publish_status'
-        | 'reason_for_scan'
-        | 'referral'
-        | 'request_type'
-        | 'research_status'
-        | 'responsible_department'
-        | 'responsible_team'
-        | 'risk_assessment_status'
-        | 'room_name'
-        | 'sales_counterpart'
-        | 'sentiment'
-        | 'shipping_link'
-        | 'social_channels'
-        | 'stage'
-        | 'status'
-        | 'status_design'
-        | 'status_of_initiative'
-        | 'system_setup'
-        | 'task_progress'
-        | 'team'
-        | 'team_marketing'
-        | 'team_responsible'
-        | 'time_it_takes_to_complete_tasks'
-        | 'timeframe'
-        | 'treatment_type'
-        | 'type_work_requests_it'
-        | 'use_agency'
-        | 'user_name'
-        | 'vendor_category'
-        | 'vendor_type'
-        | 'word_count'
-        | null
-      )
-    | undefined
-}
-type AsanaNamedResource = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
-type CustomFieldResponse = CustomFieldBase & {
-  representation_type?:
-    | 'text'
-    | 'enum'
-    | 'multi_enum'
-    | 'number'
-    | 'date'
-    | 'people'
-    | 'formula'
-    | 'custom_id'
-    | 'reference'
-    | undefined
-  id_prefix?: (string | null) | undefined
-  input_restrictions?: ('task' | 'project' | 'portfolio' | 'goal' | 'team' | 'record')[] | undefined
-  is_formula_field?: boolean | undefined
-  is_lookup_field?: boolean | undefined
-  is_value_read_only?: boolean | undefined
-  created_by?: (UserCompact | null) | undefined
-  people_value?: UserCompact[] | undefined
-  reference_value?: AsanaNamedResource[] | undefined
-  html_text_value?: (string | null) | undefined
-  privacy_setting?: 'public_with_guests' | 'public' | 'private' | undefined
-  default_access_level?: 'admin' | 'editor' | 'user' | undefined
-  resource_subtype?:
-    | 'text'
-    | 'enum'
-    | 'multi_enum'
-    | 'number'
-    | 'date'
-    | 'people'
-    | 'reference'
-    | undefined
-}
-type CustomFieldSettingResponse = CustomFieldSettingCompact & {
-  project?: (ProjectCompact & { [key: string]: unknown }) | undefined
-  is_important?: boolean | undefined
-  parent?: (ProjectCompact & { [key: string]: unknown }) | undefined
-  custom_field?: (CustomFieldResponse & { [key: string]: unknown }) | undefined
-}
-type EnumOptionInput = {
   gid?: string
   resource_type?: string
   name?: string
   enabled?: boolean
   color?: string
 }
-type CustomFieldCompactInput = {
+type CustomFieldCompact = {
   gid?: string
   resource_type?: string
   name?: string
   type?: 'text' | 'enum' | 'multi_enum' | 'number' | 'date' | 'people' | 'reference'
-  enum_options?: EnumOptionInput[]
+  enum_options?: EnumOption[]
   enabled?: boolean
   representation_type?:
     | 'text'
@@ -530,15 +442,15 @@ type CustomFieldCompactInput = {
   is_formula_field?: boolean
   is_lookup_field?: boolean
   date_value?: { date?: string; date_time?: string } | null
-  enum_value?: EnumOptionInput & ({ [key: string]: unknown } | null)
-  multi_enum_values?: EnumOptionInput[]
+  enum_value?: EnumOption & ({ [key: string]: unknown } | null)
+  multi_enum_values?: EnumOption[]
   number_value?: number | null
   text_value?: string | null
   display_value?: string | null
 }
-type CustomFieldBaseInput = CustomFieldCompactInput & {
+type CustomFieldBase = CustomFieldCompact & {
   description?: string
-  enum_options?: EnumOptionInput[]
+  enum_options?: EnumOption[]
   precision?: number
   format?: 'currency' | 'identifier' | 'percentage' | 'custom' | 'duration' | 'none'
   currency_code?: string | null
@@ -685,83 +597,105 @@ type CustomFieldBaseInput = CustomFieldCompactInput & {
     | 'word_count'
     | null
 }
-type CustomFieldRequestInput = CustomFieldBaseInput & {
+type AsanaNamedResource = { gid?: string; resource_type?: string; name?: string }
+type CustomFieldResponse = CustomFieldBase & {
+  representation_type?:
+    | 'text'
+    | 'enum'
+    | 'multi_enum'
+    | 'number'
+    | 'date'
+    | 'people'
+    | 'formula'
+    | 'custom_id'
+    | 'reference'
+  id_prefix?: string | null
+  input_restrictions?: ('task' | 'project' | 'portfolio' | 'goal' | 'team' | 'record')[]
+  is_formula_field?: boolean
+  is_lookup_field?: boolean
+  is_value_read_only?: boolean
+  created_by?: UserCompact | null
+  people_value?: UserCompact[]
+  reference_value?: AsanaNamedResource[]
+  html_text_value?: string | null
+  privacy_setting?: 'public_with_guests' | 'public' | 'private'
+  default_access_level?: 'admin' | 'editor' | 'user'
+  resource_subtype?: 'text' | 'enum' | 'multi_enum' | 'number' | 'date' | 'people' | 'reference'
+}
+type CustomFieldSettingResponse = CustomFieldSettingCompact & {
+  project?: ProjectCompact & { [key: string]: unknown }
+  is_important?: boolean
+  parent?: ProjectCompact & { [key: string]: unknown }
+  custom_field?: CustomFieldResponse & { [key: string]: unknown }
+}
+type CustomFieldRequest = CustomFieldBase & {
   workspace: string
   owned_by_app?: boolean
   people_value?: string[]
   reference_value?: string[]
 }
-type CustomFieldCreateRequestInput = CustomFieldRequestInput & {
+type CustomFieldCreateRequest = CustomFieldRequest & {
   resource_subtype: 'text' | 'enum' | 'multi_enum' | 'number' | 'date' | 'people' | 'reference'
 }
-type EnumOptionRequestInput = EnumOptionInput & { insert_before?: string; insert_after?: string }
-type EnumOptionInsertRequestInput = {
+type EnumOptionRequest = EnumOption & { insert_before?: string; insert_after?: string }
+type EnumOptionInsertRequest = {
   enum_option: string
   before_enum_option?: string
   after_enum_option?: string
 }
 type CustomTypeCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
+  gid?: string
+  resource_type?: string
+  name?: string
   asana_created_type_identifier?:
-    | (
-        | 'COMMAND_TICKET'
-        | 'COMMAND_RELEASE'
-        | 'COMMAND_TEAMSPACE'
-        | 'SERVICE_TICKET'
-        | 'SERVICE_CONVERSATION'
-        | 'SERVICE_QUEUE'
-        | null
-      )
-    | undefined
+    | 'COMMAND_TICKET'
+    | 'COMMAND_RELEASE'
+    | 'COMMAND_TEAMSPACE'
+    | 'SERVICE_TICKET'
+    | 'SERVICE_CONVERSATION'
+    | 'SERVICE_QUEUE'
+    | null
 }
-type CustomTypeStatusOptionCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type CustomTypeStatusOptionCompact = { gid?: string; resource_type?: string; name?: string }
 type CustomTypeStatusOptionResponse = CustomTypeStatusOptionCompact & {
-  completion_state?: (string | null) | undefined
-  enabled?: (boolean | null) | undefined
-  color?: (string | null) | undefined
+  completion_state?: string | null
+  enabled?: boolean | null
+  color?: string | null
 }
 type CustomTypeResponse = CustomTypeCompact & {
-  status_options?: (CustomTypeStatusOptionResponse[] | null) | undefined
+  status_options?: CustomTypeStatusOptionResponse[] | null
 }
 type EventResponse = {
-  user?: UserCompact | undefined
-  resource?: AsanaNamedResource | undefined
-  type?: string | undefined
-  action?: string | undefined
-  parent?: AsanaNamedResource | undefined
-  created_at?: string | undefined
-  change?:
-    | {
-        field?: string | undefined
-        action?: string | undefined
-        new_value?: any | undefined
-        added_value?: any | undefined
-        removed_value?: any | undefined
-      }
-    | undefined
+  user?: UserCompact
+  resource?: AsanaNamedResource
+  type?: string
+  action?: string
+  parent?: AsanaNamedResource
+  created_at?: string
+  change?: {
+    field?: string
+    action?: string
+    new_value?: any
+    added_value?: any
+    removed_value?: any
+  }
 }
-type GraphExportRequestInput = { parent?: string }
+type GraphExportRequest = { parent?: string }
 type GraphExportCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  created_at?: string | undefined
-  download_url?: (string | null) | undefined
-  completed_at?: string | undefined
+  gid?: string
+  resource_type?: string
+  created_at?: string
+  download_url?: string | null
+  completed_at?: string
 }
 type GraphExportResponse = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  status?: 'not_started' | 'in_progress' | 'succeeded' | 'failed' | undefined
-  new_graph_export?: GraphExportCompact | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  status?: 'not_started' | 'in_progress' | 'succeeded' | 'failed'
+  new_graph_export?: GraphExportCompact
 }
-type ResourceExportFiltersInput = {
+type ResourceExportFilters = {
   'assigned_by.any'?: string[]
   'assignee.any'?: string[]
   'commented_on_by.any'?: string[]
@@ -773,150 +707,55 @@ type ResourceExportFiltersInput = {
   'modified_at.after'?: string
   'modified_at.before'?: string
 }
-type ResourceExportRequestParameterInput = {
+type ResourceExportRequestParameter = {
   resource_type?: string
-  filters?: ResourceExportFiltersInput
+  filters?: ResourceExportFilters
   fields?: string[]
 }
-type ResourceExportRequestInput = {
+type ResourceExportRequest = {
   workspace?: string
-  export_request_parameters?: ResourceExportRequestParameterInput[]
+  export_request_parameters?: ResourceExportRequestParameter[]
 }
 type ResourceExportCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  created_at?: string | undefined
-  download_url?: (string | null) | undefined
-  completed_at?: string | undefined
-}
-type ResourceExportResponse = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  status?: 'not_started' | 'in_progress' | 'succeeded' | 'failed' | undefined
-  new_resource_export?: ResourceExportCompact | undefined
-}
-type GoalRelationshipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: 'subgoal' | 'supporting_work' | undefined
-  supporting_resource?: (ProjectCompact & { [key: string]: unknown }) | undefined
-  contribution_weight?: number | undefined
-}
-type GoalCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  owner?: (UserCompact & ({ [key: string]: unknown } | null)) | undefined
-}
-type GoalRelationshipBase = GoalRelationshipCompact & {
-  supported_goal?: (GoalCompact & { [key: string]: unknown }) | undefined
-}
-type GoalRelationshipResponse = GoalRelationshipBase & { [key: string]: unknown }
-type ProjectCompactInput = {
   gid?: string
   resource_type?: string
-  name?: string
-  resource_subtype?: 'default_project' | 'custom'
+  created_at?: string
+  download_url?: string | null
+  completed_at?: string
 }
-type GoalRelationshipCompactInput = {
+type ResourceExportResponse = {
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  status?: 'not_started' | 'in_progress' | 'succeeded' | 'failed'
+  new_resource_export?: ResourceExportCompact
+}
+type GoalRelationshipCompact = {
   gid?: string
   resource_type?: string
   resource_subtype?: 'subgoal' | 'supporting_work'
-  supporting_resource?: ProjectCompactInput & { [key: string]: unknown }
+  supporting_resource?: ProjectCompact & { [key: string]: unknown }
   contribution_weight?: number
 }
-type UserCompactInput = { gid?: string; resource_type?: string; name?: string }
-type GoalCompactInput = {
+type GoalCompact = {
   gid?: string
   resource_type?: string
   name?: string
-  owner?: UserCompactInput & ({ [key: string]: unknown } | null)
+  owner?: UserCompact & ({ [key: string]: unknown } | null)
 }
-type GoalRelationshipBaseInput = GoalRelationshipCompactInput & {
-  supported_goal?: GoalCompactInput & { [key: string]: unknown }
+type GoalRelationshipBase = GoalRelationshipCompact & {
+  supported_goal?: GoalCompact & { [key: string]: unknown }
 }
-type GoalRelationshipRequestInput = GoalRelationshipBaseInput & { [key: string]: unknown }
-type GoalAddSupportingRelationshipRequestInput = {
+type GoalRelationshipResponse = GoalRelationshipBase & { [key: string]: unknown }
+type GoalRelationshipRequest = GoalRelationshipBase & { [key: string]: unknown }
+type GoalAddSupportingRelationshipRequest = {
   supporting_resource: string
   insert_before?: string
   insert_after?: string
   contribution_weight?: number
 }
-type GoalRemoveSupportingRelationshipRequestInput = { supporting_resource: string }
+type GoalRemoveSupportingRelationshipRequest = { supporting_resource: string }
 type GoalBase = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  html_notes?: string | undefined
-  notes?: string | undefined
-  due_on?: (string | null) | undefined
-  start_on?: (string | null) | undefined
-  is_workspace_level?: boolean | undefined
-  liked?: boolean | undefined
-}
-type Like = { gid?: string | undefined; user?: UserCompact | undefined }
-type TeamCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
-type TimePeriodCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  end_on?: string | undefined
-  start_on?: string | undefined
-  period?: 'FY' | 'H1' | 'H2' | 'Q1' | 'Q2' | 'Q3' | 'Q4' | undefined
-  display_name?: string | undefined
-}
-type GoalMetricBase = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: 'number' | undefined
-  precision?: number | undefined
-  unit?: 'none' | 'currency' | 'percentage' | undefined
-  currency_code?: (string | null) | undefined
-  initial_number_value?: number | undefined
-  target_number_value?: number | undefined
-  current_number_value?: number | undefined
-  current_display_value?: string | undefined
-  progress_source?:
-    | 'manual'
-    | 'subgoal_progress'
-    | 'project_task_completion'
-    | 'project_milestone_completion'
-    | 'task_completion'
-    | 'external'
-    | undefined
-  is_custom_weight?: boolean | undefined
-}
-type StatusUpdateCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  title?: string | undefined
-  resource_subtype?:
-    | 'project_status_update'
-    | 'portfolio_status_update'
-    | 'goal_status_update'
-    | undefined
-}
-type GoalResponse = GoalBase & {
-  likes?: Like[] | undefined
-  num_likes?: number | undefined
-  team?: (TeamCompact & ({ [key: string]: unknown } | null)) | undefined
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-  followers?: UserCompact[] | undefined
-  time_period?: (TimePeriodCompact & ({ [key: string]: unknown } | null)) | undefined
-  metric?: (GoalMetricBase & ({ can_manage?: boolean | undefined } | null)) | undefined
-  owner?: (UserCompact & ({ [key: string]: unknown } | null)) | undefined
-  current_status_update?: (StatusUpdateCompact | null) | undefined
-  status?: (string | null) | undefined
-  privacy_setting?: 'public_to_workspace' | 'members_only' | undefined
-  default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer' | undefined
-  custom_fields?: CustomFieldCompact[] | undefined
-  custom_field_settings?: CustomFieldSettingResponse[] | undefined
-}
-type GoalBaseInput = {
   gid?: string
   resource_type?: string
   name?: string
@@ -927,19 +766,17 @@ type GoalBaseInput = {
   is_workspace_level?: boolean
   liked?: boolean
 }
-type GoalRequestBaseInput = GoalBaseInput & {
-  team?: string | null
-  workspace?: string
-  time_period?: string | null
-  owner?: string | null
+type Like = { gid?: string; user?: UserCompact }
+type TeamCompact = { gid?: string; resource_type?: string; name?: string }
+type TimePeriodCompact = {
+  gid?: string
+  resource_type?: string
+  end_on?: string
+  start_on?: string
+  period?: 'FY' | 'H1' | 'H2' | 'Q1' | 'Q2' | 'Q3' | 'Q4'
+  display_name?: string
 }
-type GoalUpdateRequestInput = GoalRequestBaseInput & {
-  status?: string | null
-  custom_fields?: { [key: string]: string }
-  html_custom_fields?: { [key: string]: string }
-}
-type GoalRequestInput = GoalRequestBaseInput & { followers?: string[] }
-type GoalMetricBaseInput = {
+type GoalMetricBase = {
   gid?: string
   resource_type?: string
   resource_subtype?: 'number'
@@ -959,127 +796,140 @@ type GoalMetricBaseInput = {
     | 'external'
   is_custom_weight?: boolean
 }
-type GoalMetricCurrentValueRequestInput = {
+type StatusUpdateCompact = {
+  gid?: string
+  resource_type?: string
+  title?: string
+  resource_subtype?: 'project_status_update' | 'portfolio_status_update' | 'goal_status_update'
+}
+type GoalResponse = GoalBase & {
+  likes?: Like[]
+  num_likes?: number
+  team?: TeamCompact & ({ [key: string]: unknown } | null)
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  followers?: UserCompact[]
+  time_period?: TimePeriodCompact & ({ [key: string]: unknown } | null)
+  metric?: GoalMetricBase & ({ can_manage?: boolean } | null)
+  owner?: UserCompact & ({ [key: string]: unknown } | null)
+  current_status_update?: StatusUpdateCompact | null
+  status?: string | null
+  privacy_setting?: 'public_to_workspace' | 'members_only'
+  default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
+  custom_fields?: CustomFieldCompact[]
+  custom_field_settings?: CustomFieldSettingResponse[]
+}
+type GoalRequestBase = GoalBase & {
+  team?: string | null
+  workspace?: string
+  time_period?: string | null
+  owner?: string | null
+}
+type GoalUpdateRequest = GoalRequestBase & {
+  status?: string | null
+  custom_fields?: { [key: string]: string }
+  html_custom_fields?: { [key: string]: string }
+}
+type GoalRequest = GoalRequestBase & { followers?: string[] }
+type GoalMetricCurrentValueRequest = {
   gid?: string
   resource_type?: string
   current_number_value?: number
 }
-type TaskAddFollowersRequestInput = { followers: string[] }
-type AddCustomFieldSettingRequestInput = {
-  custom_field: string | CustomFieldCreateRequestInput
+type TaskAddFollowersRequest = { followers: string[] }
+type AddCustomFieldSettingRequest = {
+  custom_field: string | CustomFieldCreateRequest
   is_important?: boolean
   insert_before?: string
   insert_after?: string
 }
-type RemoveCustomFieldSettingRequestInput = { custom_field: string }
+type RemoveCustomFieldSettingRequest = { custom_field: string }
 type PortfolioCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  resource_subtype?: 'default_portfolio' | 'custom' | undefined
+  gid?: string
+  resource_type?: string
+  name?: string
+  resource_subtype?: 'default_portfolio' | 'custom'
 }
-type ProjectTemplateCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type ProjectTemplateCompact = { gid?: string; resource_type?: string; name?: string }
 type JobCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  status?: 'not_started' | 'in_progress' | 'succeeded' | 'failed' | undefined
-  dates_rollup_progress?:
-    | { updated_tasks?: number | undefined; total_tasks?: number | undefined }
-    | undefined
-  new_portfolio?: PortfolioCompact | undefined
-  new_project?: ProjectCompact | undefined
-  new_task?: (TaskCompact & ({ [key: string]: unknown } | null)) | undefined
-  new_project_template?: ProjectTemplateCompact | undefined
-  new_graph_export?: GraphExportCompact | undefined
-  new_resource_export?: ResourceExportCompact | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  status?: 'not_started' | 'in_progress' | 'succeeded' | 'failed'
+  dates_rollup_progress?: { updated_tasks?: number; total_tasks?: number }
+  new_portfolio?: PortfolioCompact
+  new_project?: ProjectCompact
+  new_task?: TaskCompact & ({ [key: string]: unknown } | null)
+  new_project_template?: ProjectTemplateCompact
+  new_graph_export?: GraphExportCompact
+  new_resource_export?: ResourceExportCompact
 }
-type MemberCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type MemberCompact = { gid?: string; resource_type?: string; name?: string }
 type GoalMembershipBase = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  member?: MemberCompact | undefined
-  parent?: (GoalCompact & { [key: string]: unknown }) | undefined
-  role?: 'commenter' | 'editor' | undefined
-  access_level?: 'viewer' | 'commenter' | 'editor' | 'admin' | undefined
-  goal?: (GoalCompact & { [key: string]: unknown }) | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  member?: MemberCompact
+  parent?: GoalCompact & { [key: string]: unknown }
+  role?: 'commenter' | 'editor'
+  access_level?: 'viewer' | 'commenter' | 'editor' | 'admin'
+  goal?: GoalCompact & { [key: string]: unknown }
 }
-type GoalMembershipCompact = GoalMembershipBase & {
-  is_commenter?: boolean | undefined
-  is_editor?: boolean | undefined
-}
+type GoalMembershipCompact = GoalMembershipBase & { is_commenter?: boolean; is_editor?: boolean }
 type ProjectMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  parent?: ProjectCompact | undefined
-  member?: MemberCompact | undefined
-  access_level?: 'admin' | 'editor' | 'commenter' | 'viewer' | undefined
+  gid?: string
+  resource_type?: string
+  parent?: ProjectCompact
+  member?: MemberCompact
+  access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
 }
 type ProjectMembershipCompactResponse = ProjectMembershipCompact & {
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
+  resource_type?: string
+  resource_subtype?: string
 }
 type PortfolioMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  parent?: PortfolioCompact | undefined
-  member?: MemberCompact | undefined
-  access_level?: 'admin' | 'editor' | 'viewer' | undefined
+  gid?: string
+  resource_type?: string
+  parent?: PortfolioCompact
+  member?: MemberCompact
+  access_level?: 'admin' | 'editor' | 'viewer'
 }
 type PortfolioMembershipCompactResponse = PortfolioMembershipCompact & {
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
+  resource_type?: string
+  resource_subtype?: string
 }
 type CustomFieldMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  parent?: CustomFieldCompact | undefined
-  member?: MemberCompact | undefined
-  access_level?: 'admin' | 'editor' | 'user' | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  parent?: CustomFieldCompact
+  member?: MemberCompact
+  access_level?: 'admin' | 'editor' | 'user'
 }
 type CustomTypeMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  parent?: CustomTypeCompact | undefined
-  member?: MemberCompact | undefined
-  access_level?: 'admin' | 'editor' | 'user' | 'viewer' | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  parent?: CustomTypeCompact
+  member?: MemberCompact
+  access_level?: 'admin' | 'editor' | 'user' | 'viewer'
 }
-type TableCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type TableCompact = { gid?: string; resource_type?: string; name?: string }
 type TableMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  parent?: TableCompact | undefined
-  member?: MemberCompact | undefined
-  access_level?: 'admin' | 'editor' | 'commenter' | 'viewer' | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  parent?: TableCompact
+  member?: MemberCompact
+  access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
 }
-type RecordItemCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type RecordItemCompact = { gid?: string; resource_type?: string; name?: string }
 type RecordMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  parent?: RecordItemCompact | undefined
-  member?: MemberCompact | undefined
-  access_level?: 'admin' | 'editor' | 'commenter' | 'viewer' | undefined
+  gid?: string
+  resource_type?: string
+  resource_subtype?: string
+  parent?: RecordItemCompact
+  member?: MemberCompact
+  access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
 }
 type MembershipCompact =
   | GoalMembershipCompact
@@ -1089,15 +939,15 @@ type MembershipCompact =
   | CustomTypeMembershipCompact
   | TableMembershipCompact
   | RecordMembershipCompact
-type MembershipRequestInput = { access_level?: string }
-type CreateMembershipRequestInput = MembershipRequestInput & {
+type MembershipRequest = { access_level?: string }
+type CreateMembershipRequest = MembershipRequest & {
   member?: string
   parent?: string
   role?: string
 }
 type GoalMembershipResponse = GoalMembershipBase & {
-  user?: (UserCompact & { [key: string]: unknown }) | undefined
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
+  user?: UserCompact & { [key: string]: unknown }
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
 }
 type MembershipResponse =
   | GoalMembershipResponse
@@ -1110,14 +960,14 @@ type MembershipResponse =
 type NotificationCompact = { gid: string; resource_type: string }
 type NotificationBase = NotificationCompact
 type StoryCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  comment_gid?: (string | null) | undefined
-  anchor_gid?: (string | null) | undefined
-  created_at?: string | undefined
-  created_by?: UserCompact | undefined
-  resource_subtype?: string | undefined
-  text?: string | undefined
+  gid?: string
+  resource_type?: string
+  comment_gid?: string | null
+  anchor_gid?: string | null
+  created_at?: string
+  created_by?: UserCompact
+  resource_subtype?: string
+  text?: string
 }
 type NotificationResponse = NotificationBase & {
   priority_classification: 'unclassified'
@@ -1128,48 +978,28 @@ type NotificationResponse = NotificationBase & {
   created_at: string
   is_read: boolean
 }
-type MarkNotificationsRequestInput = { workspace: string; notification_gids: string[] }
-type MarkNotificationsResponse = { failed_gids?: string[] | undefined }
-type OooEntryBase = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  start_date?: string | undefined
-  end_date?: string | undefined
-}
-type OooEntryResponse = OooEntryBase & {
-  user?: UserCompact | undefined
-  created_by?: UserCompact | undefined
-}
-type OooEntryBaseInput = {
+type MarkNotificationsRequest = { workspace: string; notification_gids: string[] }
+type MarkNotificationsResponse = { failed_gids?: string[] }
+type OooEntryBase = { gid?: string; resource_type?: string; start_date?: string; end_date?: string }
+type OooEntryResponse = OooEntryBase & { user?: UserCompact; created_by?: UserCompact }
+type OooEntryCreateRequest = OooEntryBase & { user?: string; workspace?: string }
+type OrganizationExportRequest = { organization?: string }
+type OrganizationExportCompact = {
   gid?: string
   resource_type?: string
-  start_date?: string
-  end_date?: string
-}
-type OooEntryCreateRequestInput = OooEntryBaseInput & { user?: string; workspace?: string }
-type OrganizationExportRequestInput = { organization?: string }
-type OrganizationExportCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  created_at?: string | undefined
-  download_url?: (string | null) | undefined
-  state?: 'pending' | 'started' | 'finished' | 'error' | undefined
-  organization?: WorkspaceCompact | undefined
+  created_at?: string
+  download_url?: string | null
+  state?: 'pending' | 'started' | 'finished' | 'error'
+  organization?: WorkspaceCompact
 }
 type DeprecatedPortfolioMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  portfolio?: PortfolioCompact | undefined
-  user?: UserCompact | undefined
-  access_level?: 'admin' | 'editor' | 'viewer' | undefined
-}
-type PortfolioCompactInput = {
   gid?: string
   resource_type?: string
-  name?: string
-  resource_subtype?: 'default_portfolio' | 'custom'
+  portfolio?: PortfolioCompact
+  user?: UserCompact
+  access_level?: 'admin' | 'editor' | 'viewer'
 }
-type PortfolioBaseInput = PortfolioCompactInput & {
+type PortfolioBase = PortfolioCompact & {
   archived?: boolean
   color?:
     | 'dark-pink'
@@ -1195,12 +1025,77 @@ type PortfolioBaseInput = PortfolioCompactInput & {
   default_access_level?: 'admin' | 'editor' | 'viewer'
   public?: boolean
 }
-type PortfolioRequestInput = PortfolioBaseInput & {
-  workspace?: string
+type PortfolioRequest = PortfolioBase & { workspace?: string; custom_type?: string | null }
+type PortfolioResponse = PortfolioBase & {
+  created_at?: string
+  created_by?: UserCompact
+  custom_field_settings?: CustomFieldSettingResponse[]
+  current_status_update?: StatusUpdateCompact | null
+  custom_fields?: CustomFieldCompact[]
+  members?: UserCompact[]
+  owner?: UserCompact
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  permalink_url?: string
+  privacy_setting?: 'public_to_domain' | 'members_only'
+  project_templates?: ProjectTemplateCompact[]
+  custom_type?: CustomTypeCompact | null
+}
+type PortfolioUpdateRequest = PortfolioBase & {
+  custom_fields?: { [key: string]: string }
+  html_custom_fields?: { [key: string]: string }
   custom_type?: string | null
 }
-type PortfolioBase = PortfolioCompact & {
-  archived?: boolean | undefined
+type PortfolioItemCompact = ProjectCompact | PortfolioCompact
+type PortfolioAddItemRequest = { item: string; insert_before?: string; insert_after?: string }
+type PortfolioRemoveItemRequest = { item: string }
+type AddMembersRequest = { members: string }
+type RemoveMembersRequest = { members: string }
+type PortfolioDuplicateRequest = { name: string; include?: string }
+type ProjectBriefCompact = { gid?: string; resource_type?: string }
+type ProjectBriefBase = ProjectBriefCompact & { title?: string; html_text?: string }
+type ProjectBriefResponse = ProjectBriefBase & {
+  text?: string
+  permalink_url?: string
+  project?: ProjectCompact & { [key: string]: unknown }
+}
+type ProjectBriefRequest = ProjectBriefBase & { text?: string }
+type ProjectMembershipNormalResponse = ProjectMembershipCompact & {
+  user?: UserCompact
+  project?: ProjectCompact
+  resource_type?: string
+  write_access?: 'full_write' | 'comment_only'
+}
+type ProjectPortfolioSettingCompact = {
+  gid?: string
+  resource_type?: string
+  project?: ProjectCompact & { [key: string]: unknown }
+  portfolio?: PortfolioCompact & { [key: string]: unknown }
+  is_access_control_inherited?: boolean
+}
+type ProjectPortfolioSettingResponse = ProjectPortfolioSettingCompact & { created_at?: string }
+type ProjectPortfolioSettingUpdateRequest = { is_access_control_inherited?: boolean }
+type ProjectStatusCompact = { gid?: string; resource_type?: string; title?: string }
+type ProjectStatusBase = ProjectStatusCompact & {
+  text?: string
+  html_text?: string
+  color?: 'green' | 'yellow' | 'red' | 'blue' | 'complete'
+}
+type ProjectStatusResponse = ProjectStatusBase & {
+  author?: UserCompact
+  created_at?: string
+  created_by?: UserCompact
+  modified_at?: string
+}
+type ProjectStatusRequest = ProjectStatusBase & { [key: string]: unknown }
+type DateVariableCompact = { gid?: string; name?: string; description?: string }
+type TemplateRole = { gid?: string; resource_type?: string; name?: string }
+type ProjectTemplateBase = ProjectTemplateCompact & {
+  description?: string
+  html_description?: string
+  public?: boolean
+  owner?: UserCompact & ({ [key: string]: unknown } | null)
+  team?: TeamCompact
+  requested_dates?: DateVariableCompact[]
   color?:
     | 'dark-pink'
     | 'dark-green'
@@ -1220,189 +1115,22 @@ type PortfolioBase = PortfolioCompact & {
     | 'light-orange'
     | 'light-purple'
     | 'light-warm-gray'
-    | undefined
-  start_on?: (string | null) | undefined
-  due_on?: (string | null) | undefined
-  default_access_level?: 'admin' | 'editor' | 'viewer' | undefined
-  public?: boolean | undefined
-}
-type PortfolioResponse = PortfolioBase & {
-  created_at?: string | undefined
-  created_by?: UserCompact | undefined
-  custom_field_settings?: CustomFieldSettingResponse[] | undefined
-  current_status_update?: (StatusUpdateCompact | null) | undefined
-  custom_fields?: CustomFieldCompact[] | undefined
-  members?: UserCompact[] | undefined
-  owner?: UserCompact | undefined
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-  permalink_url?: string | undefined
-  privacy_setting?: 'public_to_domain' | 'members_only' | undefined
-  project_templates?: ProjectTemplateCompact[] | undefined
-  custom_type?: (CustomTypeCompact | null) | undefined
-}
-type PortfolioUpdateRequestInput = PortfolioBaseInput & {
-  custom_fields?: { [key: string]: string }
-  html_custom_fields?: { [key: string]: string }
-  custom_type?: string | null
-}
-type PortfolioItemCompact = ProjectCompact | PortfolioCompact
-type PortfolioAddItemRequestInput = { item: string; insert_before?: string; insert_after?: string }
-type PortfolioRemoveItemRequestInput = { item: string }
-type AddMembersRequestInput = { members: string }
-type RemoveMembersRequestInput = { members: string }
-type PortfolioDuplicateRequestInput = { name: string; include?: string }
-type ProjectBriefCompact = { gid?: string | undefined; resource_type?: string | undefined }
-type ProjectBriefBase = ProjectBriefCompact & {
-  title?: string | undefined
-  html_text?: string | undefined
-}
-type ProjectBriefResponse = ProjectBriefBase & {
-  text?: string | undefined
-  permalink_url?: string | undefined
-  project?: (ProjectCompact & { [key: string]: unknown }) | undefined
-}
-type ProjectBriefCompactInput = { gid?: string; resource_type?: string }
-type ProjectBriefBaseInput = ProjectBriefCompactInput & { title?: string; html_text?: string }
-type ProjectBriefRequestInput = ProjectBriefBaseInput & { text?: string }
-type ProjectMembershipNormalResponse = ProjectMembershipCompact & {
-  user?: UserCompact | undefined
-  project?: ProjectCompact | undefined
-  resource_type?: string | undefined
-  write_access?: 'full_write' | 'comment_only' | undefined
-}
-type ProjectPortfolioSettingCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  project?: (ProjectCompact & { [key: string]: unknown }) | undefined
-  portfolio?: (PortfolioCompact & { [key: string]: unknown }) | undefined
-  is_access_control_inherited?: boolean | undefined
-}
-type ProjectPortfolioSettingResponse = ProjectPortfolioSettingCompact & {
-  created_at?: string | undefined
-}
-type ProjectPortfolioSettingUpdateRequestInput = { is_access_control_inherited?: boolean }
-type ProjectStatusCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  title?: string | undefined
-}
-type ProjectStatusBase = ProjectStatusCompact & {
-  text?: string | undefined
-  html_text?: string | undefined
-  color?: 'green' | 'yellow' | 'red' | 'blue' | 'complete' | undefined
-}
-type ProjectStatusResponse = ProjectStatusBase & {
-  author?: UserCompact | undefined
-  created_at?: string | undefined
-  created_by?: UserCompact | undefined
-  modified_at?: string | undefined
-}
-type ProjectStatusCompactInput = { gid?: string; resource_type?: string; title?: string }
-type ProjectStatusBaseInput = ProjectStatusCompactInput & {
-  text?: string
-  html_text?: string
-  color?: 'green' | 'yellow' | 'red' | 'blue' | 'complete'
-}
-type ProjectStatusRequestInput = ProjectStatusBaseInput & { [key: string]: unknown }
-type DateVariableCompact = {
-  gid?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-}
-type TemplateRole = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
-type ProjectTemplateBase = ProjectTemplateCompact & {
-  description?: string | undefined
-  html_description?: string | undefined
-  public?: boolean | undefined
-  owner?: (UserCompact & ({ [key: string]: unknown } | null)) | undefined
-  team?: TeamCompact | undefined
-  requested_dates?: DateVariableCompact[] | undefined
-  color?:
-    | (
-        | 'dark-pink'
-        | 'dark-green'
-        | 'dark-blue'
-        | 'dark-red'
-        | 'dark-teal'
-        | 'dark-brown'
-        | 'dark-orange'
-        | 'dark-purple'
-        | 'dark-warm-gray'
-        | 'light-pink'
-        | 'light-green'
-        | 'light-blue'
-        | 'light-red'
-        | 'light-teal'
-        | 'light-brown'
-        | 'light-orange'
-        | 'light-purple'
-        | 'light-warm-gray'
-        | null
-      )
-    | undefined
-  requested_roles?: TemplateRole[] | undefined
+    | null
+  requested_roles?: TemplateRole[]
 }
 type ProjectTemplateResponse = ProjectTemplateBase
-type DateVariableRequestInput = { gid?: string; value?: string | null }
-type RequestedRoleRequestInput = { gid?: string; value?: string }
-type ProjectTemplateInstantiateProjectRequestInput = {
+type DateVariableRequest = { gid?: string; value?: string | null }
+type RequestedRoleRequest = { gid?: string; value?: string }
+type ProjectTemplateInstantiateProjectRequest = {
   name: string
   team?: string
   public?: boolean
   privacy_setting?: 'public_to_workspace' | 'private_to_team' | 'private'
   is_strict?: boolean
-  requested_dates?: DateVariableRequestInput[]
-  requested_roles?: RequestedRoleRequestInput[]
+  requested_dates?: DateVariableRequest[]
+  requested_roles?: RequestedRoleRequest[]
 }
-type ProjectStatusResponseInput = ProjectStatusBaseInput & {
-  author?: UserCompactInput
-  created_at?: string
-  created_by?: UserCompactInput
-  modified_at?: string
-}
-type StatusUpdateCompactInput = {
-  gid?: string
-  resource_type?: string
-  title?: string
-  resource_subtype?: 'project_status_update' | 'portfolio_status_update' | 'goal_status_update'
-}
-type CustomFieldSettingCompactInput = { gid?: string; resource_type?: string }
-type AsanaNamedResourceInput = { gid?: string; resource_type?: string; name?: string }
-type CustomFieldResponseInput = CustomFieldBaseInput & {
-  representation_type?:
-    | 'text'
-    | 'enum'
-    | 'multi_enum'
-    | 'number'
-    | 'date'
-    | 'people'
-    | 'formula'
-    | 'custom_id'
-    | 'reference'
-  id_prefix?: string | null
-  input_restrictions?: ('task' | 'project' | 'portfolio' | 'goal' | 'team' | 'record')[]
-  is_formula_field?: boolean
-  is_lookup_field?: boolean
-  is_value_read_only?: boolean
-  created_by?: UserCompactInput | null
-  people_value?: UserCompactInput[]
-  reference_value?: AsanaNamedResourceInput[]
-  html_text_value?: string | null
-  privacy_setting?: 'public_with_guests' | 'public' | 'private'
-  default_access_level?: 'admin' | 'editor' | 'user'
-  resource_subtype?: 'text' | 'enum' | 'multi_enum' | 'number' | 'date' | 'people' | 'reference'
-}
-type CustomFieldSettingResponseInput = CustomFieldSettingCompactInput & {
-  project?: ProjectCompactInput & { [key: string]: unknown }
-  is_important?: boolean
-  parent?: ProjectCompactInput & { [key: string]: unknown }
-  custom_field?: CustomFieldResponseInput & { [key: string]: unknown }
-}
-type ProjectBaseInput = ProjectCompactInput & {
+type ProjectBase = ProjectCompact & {
   archived?: boolean
   color?:
     | 'dark-pink'
@@ -1460,14 +1188,14 @@ type ProjectBaseInput = ProjectCompactInput & {
     | 'coins'
     | null
   created_at?: string
-  current_status?: ProjectStatusResponseInput & ({ [key: string]: unknown } | null)
-  current_status_update?: StatusUpdateCompactInput & ({ [key: string]: unknown } | null)
-  custom_field_settings?: CustomFieldSettingResponseInput[]
+  current_status?: ProjectStatusResponse & ({ [key: string]: unknown } | null)
+  current_status_update?: StatusUpdateCompact & ({ [key: string]: unknown } | null)
+  custom_field_settings?: CustomFieldSettingResponse[]
   default_view?: 'list' | 'board' | 'calendar' | 'timeline'
   due_date?: string | null
   due_on?: string | null
   html_notes?: string
-  members?: UserCompactInput[]
+  members?: UserCompact[]
   modified_at?: string
   notes?: string
   public?: boolean
@@ -1477,7 +1205,7 @@ type ProjectBaseInput = ProjectCompactInput & {
   minimum_access_level_for_customization?: 'admin' | 'editor'
   minimum_access_level_for_sharing?: 'admin' | 'editor'
 }
-type ProjectRequestInput = ProjectBaseInput & {
+type ProjectRequest = ProjectBase & {
   custom_fields?: { [key: string]: string }
   html_custom_fields?: { [key: string]: string }
   followers?: string
@@ -1486,102 +1214,21 @@ type ProjectRequestInput = ProjectBaseInput & {
   workspace?: string
   custom_type?: string | null
 }
-type ProjectBase = ProjectCompact & {
-  archived?: boolean | undefined
-  color?:
-    | (
-        | 'dark-pink'
-        | 'dark-green'
-        | 'dark-blue'
-        | 'dark-red'
-        | 'dark-teal'
-        | 'dark-brown'
-        | 'dark-orange'
-        | 'dark-purple'
-        | 'dark-warm-gray'
-        | 'light-pink'
-        | 'light-green'
-        | 'light-blue'
-        | 'light-red'
-        | 'light-teal'
-        | 'light-brown'
-        | 'light-orange'
-        | 'light-purple'
-        | 'light-warm-gray'
-        | 'none'
-        | null
-      )
-    | undefined
-  icon?:
-    | (
-        | 'list'
-        | 'board'
-        | 'timeline'
-        | 'calendar'
-        | 'rocket'
-        | 'people'
-        | 'graph'
-        | 'star'
-        | 'bug'
-        | 'light_bulb'
-        | 'globe'
-        | 'gear'
-        | 'notebook'
-        | 'computer'
-        | 'check'
-        | 'target'
-        | 'html'
-        | 'megaphone'
-        | 'chat_bubbles'
-        | 'briefcase'
-        | 'page_layout'
-        | 'mountain_flag'
-        | 'puzzle'
-        | 'presentation'
-        | 'line_and_symbols'
-        | 'speed_dial'
-        | 'ribbon'
-        | 'shoe'
-        | 'shopping_basket'
-        | 'map'
-        | 'ticket'
-        | 'coins'
-        | null
-      )
-    | undefined
-  created_at?: string | undefined
-  current_status?: (ProjectStatusResponse & ({ [key: string]: unknown } | null)) | undefined
-  current_status_update?: (StatusUpdateCompact & ({ [key: string]: unknown } | null)) | undefined
-  custom_field_settings?: CustomFieldSettingResponse[] | undefined
-  default_view?: 'list' | 'board' | 'calendar' | 'timeline' | undefined
-  due_date?: (string | null) | undefined
-  due_on?: (string | null) | undefined
-  html_notes?: string | undefined
-  members?: UserCompact[] | undefined
-  modified_at?: string | undefined
-  notes?: string | undefined
-  public?: boolean | undefined
-  privacy_setting?: 'public_to_workspace' | 'private_to_team' | 'private' | undefined
-  start_on?: (string | null) | undefined
-  default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer' | undefined
-  minimum_access_level_for_customization?: 'admin' | 'editor' | undefined
-  minimum_access_level_for_sharing?: 'admin' | 'editor' | undefined
-}
 type ProjectResponse = ProjectBase & {
-  custom_fields?: CustomFieldCompact[] | undefined
-  completed?: boolean | undefined
-  completed_at?: (string | null) | undefined
-  completed_by?: (UserCompact | null) | undefined
-  followers?: UserCompact[] | undefined
-  owner?: (UserCompact & ({ [key: string]: unknown } | null)) | undefined
-  team?: (TeamCompact & { [key: string]: unknown }) | undefined
-  permalink_url?: string | undefined
-  project_brief?: (ProjectBriefCompact & ({ [key: string]: unknown } | null)) | undefined
-  created_from_template?: (ProjectTemplateCompact & ({ [key: string]: unknown } | null)) | undefined
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-  custom_type?: (CustomTypeCompact | null) | undefined
+  custom_fields?: CustomFieldCompact[]
+  completed?: boolean
+  completed_at?: string | null
+  completed_by?: UserCompact | null
+  followers?: UserCompact[]
+  owner?: UserCompact & ({ [key: string]: unknown } | null)
+  team?: TeamCompact & { [key: string]: unknown }
+  permalink_url?: string
+  project_brief?: ProjectBriefCompact & ({ [key: string]: unknown } | null)
+  created_from_template?: ProjectTemplateCompact & ({ [key: string]: unknown } | null)
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  custom_type?: CustomTypeCompact | null
 }
-type ProjectUpdateRequestInput = ProjectBaseInput & {
+type ProjectUpdateRequest = ProjectBase & {
   custom_fields?: { [key: string]: string }
   html_custom_fields?: { [key: string]: string }
   followers?: string
@@ -1589,44 +1236,40 @@ type ProjectUpdateRequestInput = ProjectBaseInput & {
   team?: string
   custom_type?: string | null
 }
-type ProjectDuplicateRequestInput = {
+type ProjectDuplicateRequest = {
   name: string
   include?: string
   schedule_dates?: { should_skip_weekends?: boolean; due_on?: string; start_on?: string }
 }
 type TaskCountResponse = {
-  num_tasks?: number | undefined
-  num_incomplete_tasks?: number | undefined
-  num_completed_tasks?: number | undefined
-  num_milestones?: number | undefined
-  num_incomplete_milestones?: number | undefined
-  num_completed_milestones?: number | undefined
+  num_tasks?: number
+  num_incomplete_tasks?: number
+  num_completed_tasks?: number
+  num_milestones?: number
+  num_incomplete_milestones?: number
+  num_completed_milestones?: number
 }
-type AddFollowersRequestInput = { followers: string }
-type RemoveFollowersRequestInput = { followers: string }
-type ProjectSaveAsTemplateRequestInput = {
+type AddFollowersRequest = { followers: string }
+type RemoveFollowersRequest = { followers: string }
+type ProjectSaveAsTemplateRequest = {
   name: string
   team?: string
   workspace?: string
   public: boolean
 }
 type RateCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  parent?: ProjectCompact | undefined
-  resource?: UserCompact | undefined
-  rate?: number | undefined
-  currency_code?: string | undefined
-  created_by?: UserCompact | undefined
+  gid?: string
+  resource_type?: string
+  parent?: ProjectCompact
+  resource?: UserCompact
+  rate?: number
+  currency_code?: string
+  created_by?: UserCompact
 }
-type PlaceholderCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
-type PlaceholderRateCompact = RateCompact & { resource?: PlaceholderCompact | undefined }
+type PlaceholderCompact = { gid?: string; resource_type?: string; name?: string }
+type PlaceholderRateCompact = RateCompact & { resource?: PlaceholderCompact }
 type RateOrPlaceholderCompact = RateCompact | PlaceholderRateCompact
-type RateRequestInput = {
+type RateRequest = {
   gid?: string
   resource_type?: string
   parent: string
@@ -1634,52 +1277,40 @@ type RateRequestInput = {
   rate: number
 }
 type RateResponse = RateCompact & { [key: string]: unknown }
-type RateUpdateRequestInput = { gid?: string; resource_type?: string; rate?: number }
-type ReactionCompact = {
-  gid?: string | undefined
-  emoji?: string | undefined
-  user?: UserCompact | undefined
-}
-type RecordItemCompactInput = { gid?: string; resource_type?: string; name?: string }
-type RecordItemRequestInput = RecordItemCompactInput & {
+type RateUpdateRequest = { gid?: string; resource_type?: string; rate?: number }
+type ReactionCompact = { gid?: string; emoji?: string; user?: UserCompact }
+type RecordItemRequest = RecordItemCompact & {
   table: string
   custom_fields?: { [key: string]: string }
   unique_fingerprint?: string
   default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
 }
 type RecordItemResponse = RecordItemCompact & {
-  table?: (TableCompact | null) | undefined
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-  custom_fields?: CustomFieldResponse[] | undefined
-  modified_at?: string | undefined
-  created_at?: string | undefined
-  deleted_at?: (string | null) | undefined
-  created_by?: UserCompact | undefined
-  permalink_url?: string | undefined
-  comment_count?: number | undefined
-  is_in_archived_table?: boolean | undefined
-  default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer' | undefined
+  table?: TableCompact | null
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  custom_fields?: CustomFieldResponse[]
+  modified_at?: string
+  created_at?: string
+  deleted_at?: string | null
+  created_by?: UserCompact
+  permalink_url?: string
+  comment_count?: number
+  is_in_archived_table?: boolean
+  default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
 }
-type RecordItemUpdateRequestInput = {
+type RecordItemUpdateRequest = {
   name?: string
   default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
   custom_fields?: { [key: string]: string }
 }
 type RbacRoleCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  is_standard_role?: boolean | undefined
-}
-type RbacRoleCompactInput = {
   gid?: string
   resource_type?: string
   name?: string
   description?: string
   is_standard_role?: boolean
 }
-type RbacRoleBaseInput = RbacRoleCompactInput & {
+type RbacRoleBase = RbacRoleCompact & {
   creation_time?: string
   modified_at?: string
   base_role_type?: 'guest' | 'member' | 'admin' | 'super_admin' | 'csm'
@@ -1713,104 +1344,28 @@ type RbacRoleBaseInput = RbacRoleCompactInput & {
     view_shared_with_org_portfolios?: boolean
   }
 }
-type RbacRoleRequestInput = RbacRoleBaseInput & {
+type RbacRoleRequest = RbacRoleBase & {
   base_role_type: 'guest' | 'member' | 'admin'
   workspace: string
 }
-type RbacRoleBase = RbacRoleCompact & {
-  creation_time?: string | undefined
-  modified_at?: string | undefined
-  base_role_type?: 'guest' | 'member' | 'admin' | 'super_admin' | 'csm' | undefined
-  permissions?:
-    | {
-        create_app_authorization?: boolean | undefined
-        create_pat_authorization?: boolean | undefined
-        share_goal_with_domain?: boolean | undefined
-        share_portfolios_with_org?: boolean | undefined
-        assign_roles?: boolean | undefined
-        manage_roles?: boolean | undefined
-        export_project_data?: boolean | undefined
-        task_deletion_policy?: 'all' | 'owned' | 'none' | undefined
-        download_mobile_attachments?: boolean | undefined
-        import_data?: boolean | undefined
-        create_global_custom_fields?: boolean | undefined
-        upload_attachments?: boolean | undefined
-        create_team?: boolean | undefined
-        allowed_guest_invites?: 'all' | 'none' | undefined
-        create_and_edit_ai_automations?: boolean | undefined
-        proactive_ai?: boolean | undefined
-        standard_ai?: boolean | undefined
-        create_and_edit_ai_teammates?: boolean | undefined
-        share_teams_with_org?: boolean | undefined
-        create_goal?: boolean | undefined
-        create_project?: boolean | undefined
-        create_read_only_link?: boolean | undefined
-        create_portfolio?: boolean | undefined
-        view_public_teams?: boolean | undefined
-        view_shared_with_org_projects?: boolean | undefined
-        view_shared_with_org_tasks?: boolean | undefined
-        view_shared_with_org_portfolios?: boolean | undefined
-      }
-    | undefined
-}
-type RbacRoleResponse = RbacRoleBase & {
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-}
-type RbacRoleUpdateRequestInput = RbacRoleBaseInput
-type RuleTriggerRequestInput = { resource: string; action_data: { [key: string]: unknown } }
-type RuleTriggerResponse = { message?: string | undefined }
-type SectionCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type RbacRoleResponse = RbacRoleBase & { workspace?: WorkspaceCompact & { [key: string]: unknown } }
+type RbacRoleUpdateRequest = RbacRoleBase
+type RuleTriggerRequest = { resource: string; action_data: { [key: string]: unknown } }
+type RuleTriggerResponse = { message?: string }
+type SectionCompact = { gid?: string; resource_type?: string; name?: string }
 type SectionResponse = SectionCompact & {
-  created_at?: string | undefined
-  project?: ProjectCompact | undefined
-  projects?: ProjectCompact[] | undefined
+  created_at?: string
+  project?: ProjectCompact
+  projects?: ProjectCompact[]
 }
-type SectionRequestInput = { name: string; insert_before?: string; insert_after?: string }
-type SectionTaskInsertRequestInput = { task: string; insert_before?: string; insert_after?: string }
-type ProjectSectionInsertRequestInput = {
+type SectionRequest = { name: string; insert_before?: string; insert_after?: string }
+type SectionTaskInsertRequest = { task: string; insert_before?: string; insert_after?: string }
+type ProjectSectionInsertRequest = {
   section: string
   before_section?: string
   after_section?: string
 }
 type StatusUpdateBase = StatusUpdateCompact & {
-  text: string
-  html_text?: string | undefined
-  status_type:
-    | 'on_track'
-    | 'at_risk'
-    | 'off_track'
-    | 'on_hold'
-    | 'complete'
-    | 'achieved'
-    | 'partial'
-    | 'missed'
-    | 'dropped'
-}
-type ReactionSummaryItemCompact = {
-  emoji_base?: string | undefined
-  variant?: string | undefined
-  count?: number | undefined
-  reacted?: boolean | undefined
-}
-type StatusUpdateResponse = StatusUpdateBase & {
-  author?: UserCompact | undefined
-  created_at?: string | undefined
-  created_by?: UserCompact | undefined
-  hearted?: boolean | undefined
-  hearts?: Like[] | undefined
-  liked?: boolean | undefined
-  likes?: Like[] | undefined
-  reaction_summary?: ReactionSummaryItemCompact[] | undefined
-  modified_at?: string | undefined
-  num_hearts?: number | undefined
-  num_likes?: number | undefined
-  parent?: (ProjectCompact & { [key: string]: unknown }) | undefined
-}
-type StatusUpdateBaseInput = StatusUpdateCompactInput & {
   text: string
   html_text?: string
   status_type:
@@ -1824,101 +1379,28 @@ type StatusUpdateBaseInput = StatusUpdateCompactInput & {
     | 'missed'
     | 'dropped'
 }
-type StatusUpdateRequestInput = StatusUpdateBaseInput & { parent: string }
+type ReactionSummaryItemCompact = {
+  emoji_base?: string
+  variant?: string
+  count?: number
+  reacted?: boolean
+}
+type StatusUpdateResponse = StatusUpdateBase & {
+  author?: UserCompact
+  created_at?: string
+  created_by?: UserCompact
+  hearted?: boolean
+  hearts?: Like[]
+  liked?: boolean
+  likes?: Like[]
+  reaction_summary?: ReactionSummaryItemCompact[]
+  modified_at?: string
+  num_hearts?: number
+  num_likes?: number
+  parent?: ProjectCompact & { [key: string]: unknown }
+}
+type StatusUpdateRequest = StatusUpdateBase & { parent: string }
 type StoryBase = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  created_at?: string | undefined
-  resource_subtype?: string | undefined
-  text?: string | undefined
-  html_text?: string | undefined
-  is_pinned?: boolean | undefined
-  sticker_name?:
-    | 'green_checkmark'
-    | 'people_dancing'
-    | 'dancing_unicorn'
-    | 'heart'
-    | 'party_popper'
-    | 'people_waving_flags'
-    | 'splashing_narwhal'
-    | 'trophy'
-    | 'yeti_riding_unicorn'
-    | 'celebrating_people'
-    | 'determined_climbers'
-    | 'phoenix_spreading_love'
-    | undefined
-}
-type Preview = {
-  fallback?: string | undefined
-  footer?: string | undefined
-  header?: string | undefined
-  header_link?: string | undefined
-  html_text?: string | undefined
-  text?: string | undefined
-  title?: string | undefined
-  title_link?: string | undefined
-}
-type StoryResponseDates = {
-  start_on?: (string | null) | undefined
-  due_at?: (string | null) | undefined
-  due_on?: string | undefined
-}
-type TagCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
-type StoryResponse = StoryBase & {
-  comment_gid?: (string | null) | undefined
-  anchor_gid?: (string | null) | undefined
-  created_by?: UserCompact | undefined
-  type?: 'comment' | 'system' | undefined
-  is_editable?: boolean | undefined
-  is_edited?: boolean | undefined
-  hearted?: boolean | undefined
-  hearts?: Like[] | undefined
-  num_hearts?: number | undefined
-  liked?: boolean | undefined
-  likes?: Like[] | undefined
-  num_likes?: number | undefined
-  reaction_summary?: ReactionSummaryItemCompact[] | undefined
-  previews?: Preview[] | undefined
-  old_name?: string | undefined
-  new_name?: (string | null) | undefined
-  old_dates?: StoryResponseDates | undefined
-  new_dates?: StoryResponseDates | undefined
-  old_resource_subtype?: string | undefined
-  new_resource_subtype?: string | undefined
-  story?: StoryCompact | undefined
-  assignee?: UserCompact | undefined
-  follower?: UserCompact | undefined
-  old_section?: SectionCompact | undefined
-  new_section?: SectionCompact | undefined
-  task?: TaskCompact | undefined
-  project?: ProjectCompact | undefined
-  tag?: TagCompact | undefined
-  custom_field?: CustomFieldCompact | undefined
-  old_text_value?: string | undefined
-  new_text_value?: string | undefined
-  old_number_value?: (number | null) | undefined
-  new_number_value?: number | undefined
-  old_enum_value?: EnumOption | undefined
-  new_enum_value?: EnumOption | undefined
-  old_date_value?: StoryResponseDates | undefined
-  new_date_value?: StoryResponseDates | undefined
-  old_people_value?: UserCompact[] | undefined
-  new_people_value?: UserCompact[] | undefined
-  old_multi_enum_values?: EnumOption[] | undefined
-  new_multi_enum_values?: EnumOption[] | undefined
-  new_approval_status?: string | undefined
-  old_approval_status?: string | undefined
-  duplicate_of?: TaskCompact | undefined
-  duplicated_from?: TaskCompact | undefined
-  dependency?: TaskCompact | undefined
-  source?: 'web' | 'email' | 'mobile' | 'api' | 'unknown' | undefined
-  target?: (TaskCompact & { [key: string]: unknown }) | undefined
-}
-type StoryBaseInput = {
   gid?: string
   resource_type?: string
   created_at?: string
@@ -1940,30 +1422,87 @@ type StoryBaseInput = {
     | 'determined_climbers'
     | 'phoenix_spreading_love'
 }
-type TaskStoryCreateRequestInput = StoryBaseInput & { parent_comment?: string }
-type TableCompactInput = { gid?: string; resource_type?: string; name?: string }
-type TableRequestInput = TableCompactInput & { workspace: string }
-type CustomFieldTableSettingCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
+type Preview = {
+  fallback?: string
+  footer?: string
+  header?: string
+  header_link?: string
+  html_text?: string
+  text?: string
+  title?: string
+  title_link?: string
 }
+type StoryResponseDates = { start_on?: string | null; due_at?: string | null; due_on?: string }
+type TagCompact = { gid?: string; resource_type?: string; name?: string }
+type StoryResponse = StoryBase & {
+  comment_gid?: string | null
+  anchor_gid?: string | null
+  created_by?: UserCompact
+  type?: 'comment' | 'system'
+  is_editable?: boolean
+  is_edited?: boolean
+  hearted?: boolean
+  hearts?: Like[]
+  num_hearts?: number
+  liked?: boolean
+  likes?: Like[]
+  num_likes?: number
+  reaction_summary?: ReactionSummaryItemCompact[]
+  previews?: Preview[]
+  old_name?: string
+  new_name?: string | null
+  old_dates?: StoryResponseDates
+  new_dates?: StoryResponseDates
+  old_resource_subtype?: string
+  new_resource_subtype?: string
+  story?: StoryCompact
+  assignee?: UserCompact
+  follower?: UserCompact
+  old_section?: SectionCompact
+  new_section?: SectionCompact
+  task?: TaskCompact
+  project?: ProjectCompact
+  tag?: TagCompact
+  custom_field?: CustomFieldCompact
+  old_text_value?: string
+  new_text_value?: string
+  old_number_value?: number | null
+  new_number_value?: number
+  old_enum_value?: EnumOption
+  new_enum_value?: EnumOption
+  old_date_value?: StoryResponseDates
+  new_date_value?: StoryResponseDates
+  old_people_value?: UserCompact[]
+  new_people_value?: UserCompact[]
+  old_multi_enum_values?: EnumOption[]
+  new_multi_enum_values?: EnumOption[]
+  new_approval_status?: string
+  old_approval_status?: string
+  duplicate_of?: TaskCompact
+  duplicated_from?: TaskCompact
+  dependency?: TaskCompact
+  source?: 'web' | 'email' | 'mobile' | 'api' | 'unknown'
+  target?: TaskCompact & { [key: string]: unknown }
+}
+type TaskStoryCreateRequest = StoryBase & { parent_comment?: string }
+type TableRequest = TableCompact & { workspace: string }
+type CustomFieldTableSettingCompact = { gid?: string; resource_type?: string }
 type CustomFieldTableSettingResponse = CustomFieldTableSettingCompact & {
-  custom_field?: (CustomFieldCompact & { [key: string]: unknown }) | undefined
-  is_important?: boolean | undefined
+  custom_field?: CustomFieldCompact & { [key: string]: unknown }
+  is_important?: boolean
 }
 type TableResponse = TableCompact & {
-  modified_at?: string | undefined
-  created_at?: string | undefined
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-  custom_field_settings?: CustomFieldTableSettingResponse[] | undefined
-  default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer' | undefined
+  modified_at?: string
+  created_at?: string
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  custom_field_settings?: CustomFieldTableSettingResponse[]
+  default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
 }
-type TableUpdateRequestInput = {
+type TableUpdateRequest = {
   name?: string
   default_access_level?: 'admin' | 'editor' | 'commenter' | 'viewer'
 }
-type TagCompactInput = { gid?: string; resource_type?: string; name?: string }
-type TagBaseInput = TagCompactInput & {
+type TagBase = TagCompact & {
   color?:
     | 'dark-pink'
     | 'dark-green'
@@ -1986,104 +1525,65 @@ type TagBaseInput = TagCompactInput & {
     | null
   notes?: string
 }
-type TagCreateRequestInput = TagBaseInput & { followers?: string[]; workspace?: string }
-type TagBase = TagCompact & {
-  color?:
-    | (
-        | 'dark-pink'
-        | 'dark-green'
-        | 'dark-blue'
-        | 'dark-red'
-        | 'dark-teal'
-        | 'dark-brown'
-        | 'dark-orange'
-        | 'dark-purple'
-        | 'dark-warm-gray'
-        | 'light-pink'
-        | 'light-green'
-        | 'light-blue'
-        | 'light-red'
-        | 'light-teal'
-        | 'light-brown'
-        | 'light-orange'
-        | 'light-purple'
-        | 'light-warm-gray'
-        | null
-      )
-    | undefined
-  notes?: string | undefined
-}
+type TagCreateRequest = TagBase & { followers?: string[]; workspace?: string }
 type TagResponse = TagBase & {
-  created_at?: string | undefined
-  followers?: UserCompact[] | undefined
-  workspace?: WorkspaceCompact | undefined
-  permalink_url?: string | undefined
+  created_at?: string
+  followers?: UserCompact[]
+  workspace?: WorkspaceCompact
+  permalink_url?: string
 }
-type TagCreateTagForWorkspaceRequestInput = TagBaseInput & { followers?: string[] }
-type TaskTemplateCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-}
+type TagCreateTagForWorkspaceRequest = TagBase & { followers?: string[] }
+type TaskTemplateCompact = { gid?: string; resource_type?: string; name?: string }
 type TaskTemplateBase = TaskTemplateCompact
 type TaskTemplateRecipeCompact = {
-  name?: string | undefined
-  task_resource_subtype?: 'default_task' | 'milestone_task' | 'approval_task' | undefined
+  name?: string
+  task_resource_subtype?: 'default_task' | 'milestone_task' | 'approval_task'
 }
 type TaskTemplateRecipe = TaskTemplateRecipeCompact & {
-  description?: string | undefined
-  html_description?: string | undefined
-  memberships?: ProjectCompact[] | undefined
-  relative_start_on?: (number | null) | undefined
-  relative_due_on?: (number | null) | undefined
-  due_time?: (string | null) | undefined
-  dependencies?: TaskTemplateRecipeCompact[] | undefined
-  dependents?: TaskTemplateRecipeCompact[] | undefined
-  followers?: UserCompact[] | undefined
-  attachments?: AttachmentCompact[] | undefined
-  subtasks?: TaskTemplateRecipeCompact[] | undefined
-  custom_fields?: CustomFieldCompact[] | undefined
+  description?: string
+  html_description?: string
+  memberships?: ProjectCompact[]
+  relative_start_on?: number | null
+  relative_due_on?: number | null
+  due_time?: string | null
+  dependencies?: TaskTemplateRecipeCompact[]
+  dependents?: TaskTemplateRecipeCompact[]
+  followers?: UserCompact[]
+  attachments?: AttachmentCompact[]
+  subtasks?: TaskTemplateRecipeCompact[]
+  custom_fields?: CustomFieldCompact[]
 }
 type TaskTemplateResponse = TaskTemplateBase & {
-  name?: string | undefined
-  project?: (ProjectCompact | null) | undefined
-  template?: TaskTemplateRecipe | undefined
-  created_by?: UserCompact | undefined
-  created_at?: string | undefined
-}
-type TaskTemplateInstantiateTaskRequestInput = { name?: string }
-type TaskCompactInput = {
-  gid?: string
-  resource_type?: string
   name?: string
-  resource_subtype?: 'default_task' | 'milestone' | 'approval' | 'custom'
-  created_by?: { gid?: string; resource_type?: string }
+  project?: ProjectCompact | null
+  template?: TaskTemplateRecipe
+  created_by?: UserCompact
+  created_at?: string
 }
-type AsanaResourceInput = { gid?: string; resource_type?: string }
-type LikeInput = { gid?: string; user?: UserCompactInput }
-type SectionCompactInput = { gid?: string; resource_type?: string; name?: string }
-type TaskMembershipInput = { project?: ProjectCompactInput; section?: SectionCompactInput | null }
-type TaskBaseInput = TaskCompactInput & {
+type TaskTemplateInstantiateTaskRequest = { name?: string }
+type AsanaResource = { gid?: string; resource_type?: string }
+type TaskMembership = { project?: ProjectCompact; section?: SectionCompact | null }
+type TaskBase = TaskCompact & {
   approval_status?: 'pending' | 'approved' | 'rejected' | 'changes_requested'
   assignee_status?: 'today' | 'upcoming' | 'later' | 'new' | 'inbox'
-  assigned_by?: UserCompactInput | null
+  assigned_by?: UserCompact | null
   completed?: boolean
   completed_at?: string | null
-  completed_by?: UserCompactInput | null
+  completed_by?: UserCompact | null
   created_at?: string
-  dependencies?: AsanaResourceInput[]
-  dependents?: AsanaResourceInput[]
+  dependencies?: AsanaResource[]
+  dependents?: AsanaResource[]
   due_at?: string | null
   due_on?: string | null
   external?: { gid?: string; data?: string }
   html_notes?: string
   hearted?: boolean
-  hearts?: LikeInput[]
+  hearts?: Like[]
   has_subtasks_date_mismatch?: boolean
   is_rendered_as_separator?: boolean
   liked?: boolean
-  likes?: LikeInput[]
-  memberships?: TaskMembershipInput[]
+  likes?: Like[]
+  memberships?: TaskMembership[]
   modified_at?: string
   name?: string
   notes?: string
@@ -2094,7 +1594,7 @@ type TaskBaseInput = TaskCompactInput & {
   start_on?: string | null
   actual_time_minutes?: number | null
 }
-type TaskRequestBaseInput = TaskBaseInput & {
+type TaskRequestBase = TaskBase & {
   assignee?: string | null
   assignee_section?: string | null
   custom_fields?: { [key: string]: string }
@@ -2103,90 +1603,53 @@ type TaskRequestBaseInput = TaskBaseInput & {
   html_custom_fields?: { [key: string]: string }
   parent?: string | null
 }
-type TaskCreateRequestInput = TaskRequestBaseInput & {
+type TaskCreateRequest = TaskRequestBase & {
   followers?: string[]
   projects?: string[]
   tags?: string[]
   workspace?: string
 }
-type AsanaResource = { gid?: string | undefined; resource_type?: string | undefined }
-type TaskMembership = {
-  project?: ProjectCompact | undefined
-  section?: (SectionCompact | null) | undefined
-}
-type TaskBase = TaskCompact & {
-  approval_status?: 'pending' | 'approved' | 'rejected' | 'changes_requested' | undefined
-  assignee_status?: 'today' | 'upcoming' | 'later' | 'new' | 'inbox' | undefined
-  assigned_by?: (UserCompact | null) | undefined
-  completed?: boolean | undefined
-  completed_at?: (string | null) | undefined
-  completed_by?: (UserCompact | null) | undefined
-  created_at?: string | undefined
-  dependencies?: AsanaResource[] | undefined
-  dependents?: AsanaResource[] | undefined
-  due_at?: (string | null) | undefined
-  due_on?: (string | null) | undefined
-  external?: { gid?: string | undefined; data?: string | undefined } | undefined
-  html_notes?: string | undefined
-  hearted?: boolean | undefined
-  hearts?: Like[] | undefined
-  has_subtasks_date_mismatch?: boolean | undefined
-  is_rendered_as_separator?: boolean | undefined
-  liked?: boolean | undefined
-  likes?: Like[] | undefined
-  memberships?: TaskMembership[] | undefined
-  modified_at?: string | undefined
-  name?: string | undefined
-  notes?: string | undefined
-  num_hearts?: number | undefined
-  num_likes?: number | undefined
-  num_subtasks?: number | undefined
-  start_at?: (string | null) | undefined
-  start_on?: (string | null) | undefined
-  actual_time_minutes?: (number | null) | undefined
-}
-type EffectiveTaskMembership = TaskMembership & { is_inherited?: boolean | undefined }
+type EffectiveTaskMembership = TaskMembership & { is_inherited?: boolean }
 type TaskResponse = TaskBase & {
-  assignee?: (UserCompact | null) | undefined
-  assignee_section?: (SectionCompact & ({ [key: string]: unknown } | null)) | undefined
-  custom_fields?: CustomFieldResponse[] | undefined
-  custom_type?: (CustomTypeCompact | null) | undefined
-  custom_type_status_option?: (CustomTypeStatusOptionCompact | null) | undefined
-  followers?: UserCompact[] | undefined
-  parent?: (TaskCompact & ({ [key: string]: unknown } | null)) | undefined
-  projects?: ProjectCompact[] | undefined
-  effective_memberships?: EffectiveTaskMembership[] | undefined
-  tags?: TagCompact[] | undefined
-  workspace?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-  permalink_url?: string | undefined
+  assignee?: UserCompact | null
+  assignee_section?: SectionCompact & ({ [key: string]: unknown } | null)
+  custom_fields?: CustomFieldResponse[]
+  custom_type?: CustomTypeCompact | null
+  custom_type_status_option?: CustomTypeStatusOptionCompact | null
+  followers?: UserCompact[]
+  parent?: TaskCompact & ({ [key: string]: unknown } | null)
+  projects?: ProjectCompact[]
+  effective_memberships?: EffectiveTaskMembership[]
+  tags?: TagCompact[]
+  workspace?: WorkspaceCompact & { [key: string]: unknown }
+  permalink_url?: string
 }
-type TaskUpdateRequestInput = TaskRequestBaseInput
-type TaskDuplicateRequestInput = { name?: string; include?: string }
-type TaskSetParentRequestInput = { parent: string; insert_after?: string; insert_before?: string }
-type ModifyDependenciesRequestInput = { dependencies?: string[] }
-type DependencyTypeRequestInput = { [key: string]: unknown }
-type ModifyDependentsRequestInput = { dependents?: string[] }
-type TaskAddProjectRequestInput = {
+type TaskUpdateRequest = TaskRequestBase
+type TaskDuplicateRequest = { name?: string; include?: string }
+type TaskSetParentRequest = { parent: string; insert_after?: string; insert_before?: string }
+type ModifyDependenciesRequest = { dependencies?: string[] }
+type DependencyTypeRequest = { [key: string]: unknown }
+type ModifyDependentsRequest = { dependents?: string[] }
+type TaskAddProjectRequest = {
   project: string
   insert_after?: string | null
   insert_before?: string | null
   section?: string | null
 }
-type TaskRemoveProjectRequestInput = { project: string }
-type TaskAddTagRequestInput = { tag: string }
-type TaskRemoveTagRequestInput = { tag: string }
-type TaskRemoveFollowersRequestInput = { followers: string[] }
+type TaskRemoveProjectRequest = { project: string }
+type TaskAddTagRequest = { tag: string }
+type TaskRemoveTagRequest = { tag: string }
+type TaskRemoveFollowersRequest = { followers: string[] }
 type TeamMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  user?: UserCompact | undefined
-  team?: TeamCompact | undefined
-  is_guest?: boolean | undefined
-  is_limited_access?: boolean | undefined
-  is_admin?: boolean | undefined
+  gid?: string
+  resource_type?: string
+  user?: UserCompact
+  team?: TeamCompact
+  is_guest?: boolean
+  is_limited_access?: boolean
+  is_admin?: boolean
 }
-type TeamCompactInput = { gid?: string; resource_type?: string; name?: string }
-type TeamRequestInput = TeamCompactInput & {
+type TeamRequest = TeamCompact & {
   description?: string
   html_description?: string
   organization?: string
@@ -2201,54 +1664,27 @@ type TeamRequestInput = TeamCompactInput & {
   endorsed?: boolean
 }
 type TeamResponse = TeamCompact & {
-  description?: string | undefined
-  html_description?: string | undefined
-  organization?: (WorkspaceCompact & { [key: string]: unknown }) | undefined
-  permalink_url?: string | undefined
-  visibility?: 'secret' | 'request_to_join' | 'public' | undefined
-  edit_team_name_or_description_access_level?: 'all_team_members' | 'only_team_admins' | undefined
-  edit_team_visibility_or_trash_team_access_level?:
-    | 'all_team_members'
-    | 'only_team_admins'
-    | undefined
-  member_invite_management_access_level?: 'all_team_members' | 'only_team_admins' | undefined
-  guest_invite_management_access_level?: 'all_team_members' | 'only_team_admins' | undefined
-  join_request_management_access_level?: 'all_team_members' | 'only_team_admins' | undefined
-  team_member_removal_access_level?: 'all_team_members' | 'only_team_admins' | undefined
-  team_content_management_access_level?: 'no_restriction' | 'only_team_admins' | undefined
-  endorsed?: boolean | undefined
-  custom_field_settings?: CustomFieldSettingResponse[] | undefined
+  description?: string
+  html_description?: string
+  organization?: WorkspaceCompact & { [key: string]: unknown }
+  permalink_url?: string
+  visibility?: 'secret' | 'request_to_join' | 'public'
+  edit_team_name_or_description_access_level?: 'all_team_members' | 'only_team_admins'
+  edit_team_visibility_or_trash_team_access_level?: 'all_team_members' | 'only_team_admins'
+  member_invite_management_access_level?: 'all_team_members' | 'only_team_admins'
+  guest_invite_management_access_level?: 'all_team_members' | 'only_team_admins'
+  join_request_management_access_level?: 'all_team_members' | 'only_team_admins'
+  team_member_removal_access_level?: 'all_team_members' | 'only_team_admins'
+  team_content_management_access_level?: 'no_restriction' | 'only_team_admins'
+  endorsed?: boolean
+  custom_field_settings?: CustomFieldSettingResponse[]
 }
-type TeamAddUserRequestInput = { user?: string }
-type TeamRemoveUserRequestInput = { user?: string }
-type TimePeriodBase = TimePeriodCompact & { parent?: (TimePeriodCompact | null) | undefined }
+type TeamAddUserRequest = { user?: string }
+type TeamRemoveUserRequest = { user?: string }
+type TimePeriodBase = TimePeriodCompact & { parent?: TimePeriodCompact | null }
 type TimeTrackingCategoryCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  color?:
-    | 'none'
-    | 'red'
-    | 'orange'
-    | 'yellow-orange'
-    | 'yellow'
-    | 'yellow-green'
-    | 'green'
-    | 'blue-green'
-    | 'aqua'
-    | 'blue'
-    | 'indigo'
-    | 'purple'
-    | 'magenta'
-    | 'hot-pink'
-    | 'pink'
-    | 'cool-gray'
-    | undefined
-}
-type TimeTrackingCategoryResponse = TimeTrackingCategoryCompact & {
-  is_archived?: boolean | undefined
-}
-type TimeTrackingCategoryBaseRequestInput = {
+  gid?: string
+  resource_type?: string
   name?: string
   color?:
     | 'none'
@@ -2268,23 +1704,40 @@ type TimeTrackingCategoryBaseRequestInput = {
     | 'pink'
     | 'cool-gray'
 }
-type TimeTrackingCategoryUpdateRequestInput = TimeTrackingCategoryBaseRequestInput & {
-  is_archived?: boolean
+type TimeTrackingCategoryResponse = TimeTrackingCategoryCompact & { is_archived?: boolean }
+type TimeTrackingCategoryBaseRequest = {
+  name?: string
+  color?:
+    | 'none'
+    | 'red'
+    | 'orange'
+    | 'yellow-orange'
+    | 'yellow'
+    | 'yellow-green'
+    | 'green'
+    | 'blue-green'
+    | 'aqua'
+    | 'blue'
+    | 'indigo'
+    | 'purple'
+    | 'magenta'
+    | 'hot-pink'
+    | 'pink'
+    | 'cool-gray'
 }
+type TimeTrackingCategoryUpdateRequest = TimeTrackingCategoryBaseRequest & { is_archived?: boolean }
 type TimeTrackingEntryCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  duration_minutes?: number | undefined
-  entered_on?: string | undefined
-  attributable_to?: (ProjectCompact & { [key: string]: unknown }) | undefined
-  assignee?: (UserCompact & { [key: string]: unknown }) | undefined
-  created_by?: (UserCompact & { [key: string]: unknown }) | undefined
-  categories?: TimeTrackingCategoryCompact[] | undefined
+  gid?: string
+  resource_type?: string
+  duration_minutes?: number
+  entered_on?: string
+  attributable_to?: ProjectCompact & { [key: string]: unknown }
+  assignee?: UserCompact & { [key: string]: unknown }
+  created_by?: UserCompact & { [key: string]: unknown }
+  categories?: TimeTrackingCategoryCompact[]
 }
-type TimeTrackingCategoryCreateRequestInput = TimeTrackingCategoryBaseRequestInput & {
-  workspace: string
-}
-type CreateTimeTrackingEntryRequestInput = {
+type TimeTrackingCategoryCreateRequest = TimeTrackingCategoryBaseRequest & { workspace: string }
+type CreateTimeTrackingEntryRequest = {
   duration_minutes?: number
   entered_on?: string
   attributable_to?: string
@@ -2294,13 +1747,13 @@ type CreateTimeTrackingEntryRequestInput = {
   categories?: string[]
 }
 type TimeTrackingEntryBase = TimeTrackingEntryCompact & {
-  task?: TaskCompact | undefined
-  created_at?: string | undefined
-  approval_status?: 'DRAFT' | 'SUBMITTED' | 'APPROVED' | 'REJECTED' | undefined
-  billable_status?: 'billable' | 'nonBillable' | 'notApplicable' | undefined
-  description?: string | undefined
+  task?: TaskCompact
+  created_at?: string
+  approval_status?: 'DRAFT' | 'SUBMITTED' | 'APPROVED' | 'REJECTED'
+  billable_status?: 'billable' | 'nonBillable' | 'notApplicable'
+  description?: string
 }
-type UpdateTimeTrackingEntryRequestInput = {
+type UpdateTimeTrackingEntryRequest = {
   duration_minutes?: number
   entered_on?: string
   attributable_to?: string
@@ -2310,113 +1763,99 @@ type UpdateTimeTrackingEntryRequestInput = {
   categories?: string[]
 }
 type TimesheetApprovalStatusCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  created_at?: string | undefined
-  user?: UserCompact | undefined
-  workspace?: WorkspaceCompact | undefined
-  start_date?: string | undefined
-  end_date?: string | undefined
-  approval_status?: 'DRAFT' | 'SUBMITTED' | 'APPROVED' | 'REJECTED' | undefined
+  gid?: string
+  resource_type?: string
+  created_at?: string
+  user?: UserCompact
+  workspace?: WorkspaceCompact
+  start_date?: string
+  end_date?: string
+  approval_status?: 'DRAFT' | 'SUBMITTED' | 'APPROVED' | 'REJECTED'
 }
 type TimesheetApprovalStatusResponse = TimesheetApprovalStatusCompact & { [key: string]: unknown }
-type UpdateTimesheetApprovalStatusRequestInput = {
+type UpdateTimesheetApprovalStatusRequest = {
   approval_status: 'submitted' | 'draft' | 'approved' | 'rejected'
   message?: string
 }
-type CreateTimesheetApprovalStatusRequestInput = {
+type CreateTimesheetApprovalStatusRequest = {
   user: string
   workspace: string
   start_date: string
   end_date: string
 }
 type UserTaskListCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  name?: string | undefined
-  owner?: UserCompact | undefined
-  workspace?: WorkspaceCompact | undefined
+  gid?: string
+  resource_type?: string
+  name?: string
+  owner?: UserCompact
+  workspace?: WorkspaceCompact
 }
 type UserBaseResponse = UserCompact & {
-  email?: string | undefined
-  photo?:
-    | ({
-        image_21x21?: string | undefined
-        image_27x27?: string | undefined
-        image_36x36?: string | undefined
-        image_60x60?: string | undefined
-        image_128x128?: string | undefined
-        image_1024x1024?: string | undefined
-      } | null)
-    | undefined
+  email?: string
+  photo?: {
+    image_21x21?: string
+    image_27x27?: string
+    image_36x36?: string
+    image_60x60?: string
+    image_128x128?: string
+    image_1024x1024?: string
+  } | null
 }
 type UserResponse = UserBaseResponse & {
-  workspaces?: WorkspaceCompact[] | undefined
-  custom_fields?: CustomFieldCompact[] | undefined
+  workspaces?: WorkspaceCompact[]
+  custom_fields?: CustomFieldCompact[]
 }
-type UserUpdateRequestInput = UserCompactInput & {
+type UserUpdateRequest = UserCompact & {
   custom_fields?: { [key: string]: string }
   html_custom_fields?: { [key: string]: string }
 }
 type WebhookCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  active?: boolean | undefined
-  resource?: AsanaNamedResource | undefined
-  target?: string | undefined
+  gid?: string
+  resource_type?: string
+  active?: boolean
+  resource?: AsanaNamedResource
+  target?: string
 }
 type WebhookFilter = {
-  resource_type?: string | undefined
-  resource_subtype?: string | undefined
-  action?: string | undefined
-  fields?: string[] | undefined
-}
-type WebhookResponse = WebhookCompact & {
-  created_at?: string | undefined
-  last_failure_at?: string | undefined
-  last_failure_content?: string | undefined
-  last_success_at?: string | undefined
-  delivery_retry_count?: number | undefined
-  next_attempt_after?: string | undefined
-  failure_deletion_timestamp?: string | undefined
-  filters?: (WebhookFilter & { [key: string]: unknown })[] | undefined
-}
-type WebhookFilterInput = {
   resource_type?: string
   resource_subtype?: string
   action?: string
   fields?: string[]
 }
-type WebhookRequestInput = {
+type WebhookResponse = WebhookCompact & {
+  created_at?: string
+  last_failure_at?: string
+  last_failure_content?: string
+  last_success_at?: string
+  delivery_retry_count?: number
+  next_attempt_after?: string
+  failure_deletion_timestamp?: string
+  filters?: (WebhookFilter & { [key: string]: unknown })[]
+}
+type WebhookRequest = {
   resource: string
   target: string
-  filters?: (WebhookFilterInput & { [key: string]: unknown })[]
+  filters?: (WebhookFilter & { [key: string]: unknown })[]
 }
-type WebhookUpdateRequestInput = { filters?: (WebhookFilterInput & { [key: string]: unknown })[] }
+type WebhookUpdateRequest = { filters?: (WebhookFilter & { [key: string]: unknown })[] }
 type WorkspaceMembershipCompact = {
-  gid?: string | undefined
-  resource_type?: string | undefined
-  user?: UserCompact | undefined
-  workspace?: WorkspaceCompact | undefined
+  gid?: string
+  resource_type?: string
+  user?: UserCompact
+  workspace?: WorkspaceCompact
 }
 type WorkspaceMembershipResponse = WorkspaceMembershipCompact & {
-  user_task_list?: UserTaskListCompact | undefined
-  is_active?: boolean | undefined
-  is_admin?: boolean | undefined
-  is_guest?: boolean | undefined
-  is_view_only?: boolean | undefined
-  vacation_dates?:
-    | ({ start_on?: string | undefined; end_on?: (string | null) | undefined } | null)
-    | undefined
-  created_at?: string | undefined
+  user_task_list?: UserTaskListCompact
+  is_active?: boolean
+  is_admin?: boolean
+  is_guest?: boolean
+  is_view_only?: boolean
+  vacation_dates?: { start_on?: string; end_on?: string | null } | null
+  created_at?: string
 }
-type WorkspaceResponse = WorkspaceCompact & {
-  email_domains?: string[] | undefined
-  is_organization?: boolean | undefined
-}
-type WorkspaceCompactInput = { gid?: string; resource_type?: string; name?: string }
-type WorkspaceAddUserRequestInput = { user?: string }
-type WorkspaceRemoveUserRequestInput = { user?: string }
+type WorkspaceResponse = WorkspaceCompact & { email_domains?: string[]; is_organization?: boolean }
+type WorkspaceAddUserRequest = { user?: string }
+type WorkspaceRemoveUserRequest = { user?: string }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -2426,7 +1865,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: { target: string; user?: string; opt_pretty?: unknown; opt_fields?: unknown }
             }
-            output: { data?: AccessRequestResponse[] | undefined }
+            output: { data?: AccessRequestResponse[] }
             outputFormat: 'json'
             status: 200
           }
@@ -2480,43 +1919,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { json: { data?: AccessRequestCreateRequestInput } }
-            output: { data?: AccessRequestResponse | undefined }
+            input: { json: { data?: AccessRequestCreateRequest } }
+            output: { data?: AccessRequestResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: { data?: AccessRequestCreateRequestInput } }
+            input: { json: { data?: AccessRequestCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: { data?: AccessRequestCreateRequestInput } }
+            input: { json: { data?: AccessRequestCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: { data?: AccessRequestCreateRequestInput } }
+            input: { json: { data?: AccessRequestCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { json: { data?: AccessRequestCreateRequestInput } }
+            input: { json: { data?: AccessRequestCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: { data?: AccessRequestCreateRequestInput } }
+            input: { json: { data?: AccessRequestCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { json: { data?: AccessRequestCreateRequestInput } }
+            input: { json: { data?: AccessRequestCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -2527,7 +1966,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { access_request_gid: string } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -2567,7 +2006,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { access_request_gid: string } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -2614,7 +2053,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: AgentCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: AgentCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -2691,7 +2130,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { agent_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: AgentResponse | undefined }
+            output: { data?: AgentResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -2749,7 +2188,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: AiStudioRunResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: AiStudioRunResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -2836,7 +2275,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: AiStudioSeatResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: AiStudioSeatResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -2913,7 +2352,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { allocation_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: AllocationResponse | undefined }
+            output: { data?: AllocationResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -2969,15 +2408,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { allocation_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AllocationRequestInput } }
-            output: { data?: AllocationResponse | undefined }
+            } & { json: { data?: AllocationRequest } }
+            output: { data?: AllocationResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { allocation_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AllocationRequestInput } }
+            } & { json: { data?: AllocationRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -2985,7 +2424,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { allocation_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AllocationRequestInput } }
+            } & { json: { data?: AllocationRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -2993,7 +2432,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { allocation_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AllocationRequestInput } }
+            } & { json: { data?: AllocationRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -3001,7 +2440,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { allocation_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AllocationRequestInput } }
+            } & { json: { data?: AllocationRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -3009,7 +2448,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { allocation_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AllocationRequestInput } }
+            } & { json: { data?: AllocationRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -3017,7 +2456,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { allocation_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -3073,7 +2512,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: AllocationResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: AllocationResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -3176,15 +2615,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: AllocationRequestInput & { [key: string]: unknown } }
+              json: { data?: AllocationRequest & { [key: string]: unknown } }
             }
-            output: { data?: AllocationResponse | undefined }
+            output: { data?: AllocationResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: AllocationRequestInput & { [key: string]: unknown } }
+              json: { data?: AllocationRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3192,7 +2631,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: AllocationRequestInput & { [key: string]: unknown } }
+              json: { data?: AllocationRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3200,7 +2639,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: AllocationRequestInput & { [key: string]: unknown } }
+              json: { data?: AllocationRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3208,7 +2647,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: AllocationRequestInput & { [key: string]: unknown } }
+              json: { data?: AllocationRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3216,7 +2655,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: AllocationRequestInput & { [key: string]: unknown } }
+              json: { data?: AllocationRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3224,7 +2663,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: AllocationRequestInput & { [key: string]: unknown } }
+              json: { data?: AllocationRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3238,7 +2677,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { attachment_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: AttachmentResponse | undefined }
+            output: { data?: AttachmentResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -3325,7 +2764,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { attachment_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -3373,7 +2812,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: AttachmentCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: AttachmentCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -3450,15 +2889,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              form: AttachmentRequestInput
+              form: AttachmentRequest
             }
-            output: { data?: AttachmentResponse | undefined }
+            output: { data?: AttachmentResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              form: AttachmentRequestInput
+              form: AttachmentRequest
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3466,7 +2905,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              form: AttachmentRequestInput
+              form: AttachmentRequest
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3474,7 +2913,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              form: AttachmentRequestInput
+              form: AttachmentRequest
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3482,7 +2921,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              form: AttachmentRequestInput
+              form: AttachmentRequest
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3490,7 +2929,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              form: AttachmentRequestInput
+              form: AttachmentRequest
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3518,7 +2957,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: AuditLogEvent[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: AuditLogEvent[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -3638,15 +3077,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: BatchRequestInput }
+              json: { data?: BatchRequest }
             }
-            output: { data?: BatchResponse[] | undefined }
+            output: { data?: BatchResponse[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: BatchRequestInput }
+              json: { data?: BatchRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3654,7 +3093,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: BatchRequestInput }
+              json: { data?: BatchRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3662,7 +3101,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: BatchRequestInput }
+              json: { data?: BatchRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3670,7 +3109,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: BatchRequestInput }
+              json: { data?: BatchRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3678,7 +3117,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: BatchRequestInput }
+              json: { data?: BatchRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -3690,7 +3129,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { query: { parent: string; opt_pretty?: unknown } }
-            output: { data?: BudgetResponse[] | undefined }
+            output: { data?: BudgetResponse[] }
             outputFormat: 'json'
             status: 200
           }
@@ -3732,43 +3171,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequestInput } }
-            output: { data?: BudgetResponse | undefined }
+            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequest } }
+            output: { data?: BudgetResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequestInput } }
+            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequestInput } }
+            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequestInput } }
+            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequestInput } }
+            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequestInput } }
+            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequestInput } }
+            input: { query: { opt_pretty?: unknown } } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -3781,7 +3220,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: BudgetResponse | undefined }
+            output: { data?: BudgetResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -3837,15 +3276,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: BudgetRequestInput } }
-            output: { data?: BudgetResponse | undefined }
+            } & { json: { data?: BudgetRequest } }
+            output: { data?: BudgetResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: BudgetRequestInput } }
+            } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -3853,7 +3292,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: BudgetRequestInput } }
+            } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -3861,7 +3300,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: BudgetRequestInput } }
+            } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -3869,7 +3308,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: BudgetRequestInput } }
+            } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -3877,7 +3316,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: BudgetRequestInput } }
+            } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -3885,7 +3324,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { budget_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: BudgetRequestInput } }
+            } & { json: { data?: BudgetRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -3893,7 +3332,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { budget_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -3935,6 +3374,1786 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/command/coding_agent_sessions': {
+      $post:
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandCodingAgentSessionCreateRequest }
+            }
+            output: { data?: CommandCodingAgentSessionResponse }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandCodingAgentSessionCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandCodingAgentSessionCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandCodingAgentSessionCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandCodingAgentSessionCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandCodingAgentSessionCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/coding_agent_sessions/:session_gid': {
+      $get:
+        | {
+            input: { param: { session_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: { data?: CommandCodingAgentSessionResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { session_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { session_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { session_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { session_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { session_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/coding_agents': {
+      $get:
+        | {
+            input: {
+              query: {
+                opt_fields?: unknown
+                workspace: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: { data?: CommandCodingAgentCompact[]; next_page?: NextPage }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                opt_fields?: unknown
+                workspace: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                opt_fields?: unknown
+                workspace: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              query: {
+                opt_fields?: unknown
+                workspace: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              query: {
+                opt_fields?: unknown
+                workspace: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: {
+              query: {
+                opt_fields?: unknown
+                workspace: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/labels': {
+      $post:
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandLabelCreateRequest }
+            }
+            output: { data?: CommandLabelCompact }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandLabelCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandLabelCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandLabelCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandLabelCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandLabelCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/labels/:label_gid': {
+      $delete:
+        | {
+            input: { param: { label_gid: string } } & {
+              query: { teamspace: string; opt_pretty?: unknown }
+            }
+            output: { data?: EmptyResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { label_gid: string } } & {
+              query: { teamspace: string; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { label_gid: string } } & {
+              query: { teamspace: string; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { label_gid: string } } & {
+              query: { teamspace: string; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { label_gid: string } } & {
+              query: { teamspace: string; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { label_gid: string } } & {
+              query: { teamspace: string; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/releases': {
+      $get:
+        | {
+            input: {
+              query: {
+                workspace: string
+                teamspace?: string
+                name?: string
+                limit?: unknown
+                offset?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: { data?: CommandReleaseCompact[]; next_page?: NextPage }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                teamspace?: string
+                name?: string
+                limit?: unknown
+                offset?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                teamspace?: string
+                name?: string
+                limit?: unknown
+                offset?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                teamspace?: string
+                name?: string
+                limit?: unknown
+                offset?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                teamspace?: string
+                name?: string
+                limit?: unknown
+                offset?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                teamspace?: string
+                name?: string
+                limit?: unknown
+                offset?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $post:
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandReleaseCreateRequest }
+            }
+            output: { data?: CommandReleaseResponse }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandReleaseCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandReleaseCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandReleaseCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandReleaseCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandReleaseCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/releases/:release_gid': {
+      $get:
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: { data?: CommandReleaseResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $put:
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseUpdateRequest } }
+            output: { data?: CommandReleaseResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $delete:
+        | {
+            input: { param: { release_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: { data?: EmptyResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/releases/:release_gid/tickets': {
+      $get:
+        | {
+            input: { param: { release_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: { data?: CommandTicketCompact[]; next_page?: NextPage }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/releases/:release_gid/tickets/add': {
+      $post:
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: { data?: CommandReleaseResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/releases/:release_gid/tickets/remove': {
+      $post:
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: { data?: CommandReleaseResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTicketsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/releases/:release_gid/teamspaces/add': {
+      $post:
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: { data?: CommandReleaseResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/releases/:release_gid/teamspaces/remove': {
+      $post:
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: { data?: CommandReleaseResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { release_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandReleaseTeamspacesRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/teamspaces': {
+      $get:
+        | {
+            input: {
+              query: {
+                workspace: string
+                limit?: unknown
+                offset?: string
+                is_archived?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: { data?: CommandTeamspaceCompact[]; next_page?: NextPage }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                limit?: unknown
+                offset?: string
+                is_archived?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                limit?: unknown
+                offset?: string
+                is_archived?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                limit?: unknown
+                offset?: string
+                is_archived?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                limit?: unknown
+                offset?: string
+                is_archived?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: {
+              query: {
+                workspace: string
+                limit?: unknown
+                offset?: string
+                is_archived?: string
+                opt_fields?: unknown
+                opt_pretty?: unknown
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $post:
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTeamspaceCreateRequest }
+            }
+            output: { data?: CommandTeamspaceResponse }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTeamspaceCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTeamspaceCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTeamspaceCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTeamspaceCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTeamspaceCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/teamspaces/:teamspace_gid': {
+      $get:
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: { data?: CommandTeamspaceResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $put:
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTeamspaceUpdateRequest } }
+            output: { data?: CommandTeamspaceResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTeamspaceUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTeamspaceUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTeamspaceUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTeamspaceUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTeamspaceUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $delete:
+        | {
+            input: { param: { teamspace_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: { data?: EmptyResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/teamspaces/:teamspace_gid/tickets': {
+      $get:
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                type?: 'feature' | 'bug' | 'chore'
+                work_stage?: string
+                labels?: string
+                assignee?: string
+                releases?: string
+                is_completed?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: { data?: CommandTicketCompact[]; next_page?: NextPage }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                type?: 'feature' | 'bug' | 'chore'
+                work_stage?: string
+                labels?: string
+                assignee?: string
+                releases?: string
+                is_completed?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                type?: 'feature' | 'bug' | 'chore'
+                work_stage?: string
+                labels?: string
+                assignee?: string
+                releases?: string
+                is_completed?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                type?: 'feature' | 'bug' | 'chore'
+                work_stage?: string
+                labels?: string
+                assignee?: string
+                releases?: string
+                is_completed?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                type?: 'feature' | 'bug' | 'chore'
+                work_stage?: string
+                labels?: string
+                assignee?: string
+                releases?: string
+                is_completed?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { teamspace_gid: string } } & {
+              query: {
+                opt_fields?: unknown
+                completed_since?: string
+                modified_since?: string
+                type?: 'feature' | 'bug' | 'chore'
+                work_stage?: string
+                labels?: string
+                assignee?: string
+                releases?: string
+                is_completed?: string
+                opt_pretty?: unknown
+                limit?: unknown
+                offset?: string
+              }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/tickets': {
+      $post:
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTicketCreateRequest }
+            }
+            output: { data?: CommandTicketResponse }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTicketCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTicketCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTicketCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTicketCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
+              json: { data?: CommandTicketCreateRequest }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/tickets/:ticket_gid': {
+      $get:
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: { data?: CommandTicketResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $put:
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketUpdateRequest } }
+            output: { data?: CommandTicketResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $delete:
+        | {
+            input: { param: { ticket_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: { data?: EmptyResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { ticket_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { ticket_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { ticket_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { ticket_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { ticket_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/tickets/:ticket_gid/labels/add': {
+      $post:
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: { data?: CommandTicketResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/tickets/:ticket_gid/labels/remove': {
+      $post:
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: { data?: CommandTicketResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTicketLabelsRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/todos/:todo_gid': {
+      $get:
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: { data?: CommandTodoResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $put:
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoUpdateRequest } }
+            output: { data?: CommandTodoResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { todo_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoUpdateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+      $delete:
+        | {
+            input: { param: { todo_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: { data?: EmptyResponse }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { todo_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { todo_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { todo_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { todo_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { todo_gid: string } } & { query: { opt_pretty?: unknown } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
+    '/command/tickets/:ticket_gid/todos': {
+      $post:
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoCreateRequest } }
+            output: { data?: CommandTodoResponse }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoCreateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoCreateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 401
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoCreateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoCreateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { ticket_gid: string } } & {
+              query: { opt_fields?: unknown; opt_pretty?: unknown }
+            } & { json: { data?: CommandTodoCreateRequest } }
+            output: ErrorResponse
+            outputFormat: 'json'
+            status: 500
+          }
+    }
+  } & {
     '/projects/:project_gid/custom_field_settings': {
       $get:
         | {
@@ -3946,10 +5165,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: CustomFieldSettingResponse[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: CustomFieldSettingResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -4031,10 +5247,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: CustomFieldSettingResponse[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: CustomFieldSettingResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -4116,10 +5329,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: CustomFieldSettingResponse[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: CustomFieldSettingResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -4196,7 +5406,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: CustomFieldSettingResponse[] | undefined }
+            output: { data?: CustomFieldSettingResponse[] }
             outputFormat: 'json'
             status: 200
           }
@@ -4246,15 +5456,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CustomFieldCreateRequestInput }
+              json: { data?: CustomFieldCreateRequest }
             }
-            output: { data?: CustomFieldResponse | undefined }
+            output: { data?: CustomFieldResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CustomFieldCreateRequestInput }
+              json: { data?: CustomFieldCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -4262,7 +5472,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CustomFieldCreateRequestInput }
+              json: { data?: CustomFieldCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -4270,7 +5480,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CustomFieldCreateRequestInput }
+              json: { data?: CustomFieldCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -4278,7 +5488,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CustomFieldCreateRequestInput }
+              json: { data?: CustomFieldCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -4286,7 +5496,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CustomFieldCreateRequestInput }
+              json: { data?: CustomFieldCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -4300,7 +5510,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: CustomFieldResponse | undefined }
+            output: { data?: CustomFieldResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -4348,15 +5558,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CustomFieldRequestInput } }
-            output: { data?: CustomFieldResponse | undefined }
+            } & { json: { data?: CustomFieldRequest } }
+            output: { data?: CustomFieldResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CustomFieldRequestInput } }
+            } & { json: { data?: CustomFieldRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -4364,7 +5574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CustomFieldRequestInput } }
+            } & { json: { data?: CustomFieldRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -4372,7 +5582,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CustomFieldRequestInput } }
+            } & { json: { data?: CustomFieldRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -4380,7 +5590,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CustomFieldRequestInput } }
+            } & { json: { data?: CustomFieldRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -4388,7 +5598,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CustomFieldRequestInput } }
+            } & { json: { data?: CustomFieldRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -4396,7 +5606,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { custom_field_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -4443,7 +5653,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: CustomFieldResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: CustomFieldResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -4519,15 +5729,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionRequestInput } }
-            output: { data?: EnumOption | undefined }
+            } & { json: { data?: EnumOptionRequest } }
+            output: { data?: EnumOption }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionRequestInput } }
+            } & { json: { data?: EnumOptionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -4535,7 +5745,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionRequestInput } }
+            } & { json: { data?: EnumOptionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -4543,7 +5753,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionRequestInput } }
+            } & { json: { data?: EnumOptionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -4551,7 +5761,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionRequestInput } }
+            } & { json: { data?: EnumOptionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -4559,7 +5769,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionRequestInput } }
+            } & { json: { data?: EnumOptionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -4571,15 +5781,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInsertRequestInput } }
-            output: { data?: EnumOption | undefined }
+            } & { json: { data?: EnumOptionInsertRequest } }
+            output: { data?: EnumOption }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInsertRequestInput } }
+            } & { json: { data?: EnumOptionInsertRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -4587,7 +5797,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInsertRequestInput } }
+            } & { json: { data?: EnumOptionInsertRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -4595,7 +5805,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInsertRequestInput } }
+            } & { json: { data?: EnumOptionInsertRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -4603,7 +5813,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInsertRequestInput } }
+            } & { json: { data?: EnumOptionInsertRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -4611,7 +5821,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_field_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInsertRequestInput } }
+            } & { json: { data?: EnumOptionInsertRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -4623,15 +5833,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { enum_option_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInput } }
-            output: { data?: EnumOption | undefined }
+            } & { json: { data?: EnumOption } }
+            output: { data?: EnumOption }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { enum_option_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInput } }
+            } & { json: { data?: EnumOption } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -4639,7 +5849,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { enum_option_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInput } }
+            } & { json: { data?: EnumOption } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -4647,7 +5857,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { enum_option_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInput } }
+            } & { json: { data?: EnumOption } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -4655,7 +5865,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { enum_option_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInput } }
+            } & { json: { data?: EnumOption } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -4663,7 +5873,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { enum_option_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: EnumOptionInput } }
+            } & { json: { data?: EnumOption } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -4683,7 +5893,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: CustomTypeResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: CustomTypeResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -4770,7 +5980,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { custom_type_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: CustomTypeResponse | undefined }
+            output: { data?: CustomTypeResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -4822,11 +6032,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: { opt_fields?: unknown; resource: string; sync?: string; opt_pretty?: unknown }
             }
-            output: {
-              data?: EventResponse[] | undefined
-              sync?: string | undefined
-              has_more?: boolean | undefined
-            }
+            output: { data?: EventResponse[]; sync?: string; has_more?: boolean }
             outputFormat: 'json'
             status: 200
           }
@@ -4866,10 +6072,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: { opt_fields?: unknown; resource: string; sync?: string; opt_pretty?: unknown }
             }
-            output: {
-              errors?: { message?: string | undefined }[] | undefined
-              sync?: string | undefined
-            }
+            output: { errors?: { message?: string }[]; sync?: string }
             outputFormat: 'json'
             status: 412
           }
@@ -4886,37 +6089,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/exports/graph': {
       $post:
         | {
-            input: { json: { data?: GraphExportRequestInput } }
-            output: { data?: GraphExportResponse | undefined }
+            input: { json: { data?: GraphExportRequest } }
+            output: { data?: GraphExportResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: { data?: GraphExportRequestInput } }
+            input: { json: { data?: GraphExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: { data?: GraphExportRequestInput } }
+            input: { json: { data?: GraphExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: { data?: GraphExportRequestInput } }
+            input: { json: { data?: GraphExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: { data?: GraphExportRequestInput } }
+            input: { json: { data?: GraphExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { json: { data?: GraphExportRequestInput } }
+            input: { json: { data?: GraphExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -4926,37 +6129,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/exports/resource': {
       $post:
         | {
-            input: { json: { data?: ResourceExportRequestInput } }
-            output: { data?: ResourceExportResponse | undefined }
+            input: { json: { data?: ResourceExportRequest } }
+            output: { data?: ResourceExportResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: { data?: ResourceExportRequestInput } }
+            input: { json: { data?: ResourceExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: { data?: ResourceExportRequestInput } }
+            input: { json: { data?: ResourceExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: { data?: ResourceExportRequestInput } }
+            input: { json: { data?: ResourceExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: { data?: ResourceExportRequestInput } }
+            input: { json: { data?: ResourceExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { json: { data?: ResourceExportRequestInput } }
+            input: { json: { data?: ResourceExportRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -4969,7 +6172,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { goal_relationship_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: GoalRelationshipResponse | undefined }
+            output: { data?: GoalRelationshipResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -5017,15 +6220,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_relationship_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalRelationshipRequestInput } }
-            output: { data?: GoalRelationshipResponse | undefined }
+            } & { json: { data?: GoalRelationshipRequest } }
+            output: { data?: GoalRelationshipResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_relationship_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalRelationshipRequestInput } }
+            } & { json: { data?: GoalRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -5033,7 +6236,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_relationship_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalRelationshipRequestInput } }
+            } & { json: { data?: GoalRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -5041,7 +6244,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_relationship_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalRelationshipRequestInput } }
+            } & { json: { data?: GoalRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -5049,7 +6252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_relationship_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalRelationshipRequestInput } }
+            } & { json: { data?: GoalRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -5057,7 +6260,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_relationship_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalRelationshipRequestInput } }
+            } & { json: { data?: GoalRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -5077,10 +6280,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_fields?: unknown
               }
             }
-            output: {
-              data?: GoalRelationshipCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: GoalRelationshipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -5166,15 +6366,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalAddSupportingRelationshipRequestInput } }
-            output: { data?: GoalRelationshipResponse | undefined }
+            } & { json: { data?: GoalAddSupportingRelationshipRequest } }
+            output: { data?: GoalRelationshipResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalAddSupportingRelationshipRequestInput } }
+            } & { json: { data?: GoalAddSupportingRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -5182,7 +6382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalAddSupportingRelationshipRequestInput } }
+            } & { json: { data?: GoalAddSupportingRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -5190,7 +6390,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalAddSupportingRelationshipRequestInput } }
+            } & { json: { data?: GoalAddSupportingRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -5198,7 +6398,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalAddSupportingRelationshipRequestInput } }
+            } & { json: { data?: GoalAddSupportingRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -5206,7 +6406,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalAddSupportingRelationshipRequestInput } }
+            } & { json: { data?: GoalAddSupportingRelationshipRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -5217,15 +6417,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: GoalRemoveSupportingRelationshipRequestInput }
+              json: { data?: GoalRemoveSupportingRelationshipRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: GoalRemoveSupportingRelationshipRequestInput }
+              json: { data?: GoalRemoveSupportingRelationshipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5233,7 +6433,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: GoalRemoveSupportingRelationshipRequestInput }
+              json: { data?: GoalRemoveSupportingRelationshipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5241,7 +6441,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: GoalRemoveSupportingRelationshipRequestInput }
+              json: { data?: GoalRemoveSupportingRelationshipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5249,7 +6449,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: GoalRemoveSupportingRelationshipRequestInput }
+              json: { data?: GoalRemoveSupportingRelationshipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5257,7 +6457,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: GoalRemoveSupportingRelationshipRequestInput }
+              json: { data?: GoalRemoveSupportingRelationshipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5271,7 +6471,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: GoalResponse | undefined }
+            output: { data?: GoalResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -5327,15 +6527,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalUpdateRequestInput } }
-            output: { data?: GoalResponse | undefined }
+            } & { json: { data?: GoalUpdateRequest } }
+            output: { data?: GoalResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalUpdateRequestInput } }
+            } & { json: { data?: GoalUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -5343,7 +6543,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalUpdateRequestInput } }
+            } & { json: { data?: GoalUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -5351,7 +6551,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalUpdateRequestInput } }
+            } & { json: { data?: GoalUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -5359,7 +6559,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalUpdateRequestInput } }
+            } & { json: { data?: GoalUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -5367,7 +6567,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalUpdateRequestInput } }
+            } & { json: { data?: GoalUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -5375,7 +6575,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -5435,7 +6635,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: GoalCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: GoalCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -5562,15 +6762,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: GoalRequestInput }
+              json: { data?: GoalRequest }
             }
-            output: { data?: GoalResponse | undefined }
+            output: { data?: GoalResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: GoalRequestInput }
+              json: { data?: GoalRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5578,7 +6778,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: GoalRequestInput }
+              json: { data?: GoalRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5586,7 +6786,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: GoalRequestInput }
+              json: { data?: GoalRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5594,7 +6794,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: GoalRequestInput }
+              json: { data?: GoalRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5602,7 +6802,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: GoalRequestInput }
+              json: { data?: GoalRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5610,7 +6810,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: GoalRequestInput }
+              json: { data?: GoalRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5623,15 +6823,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricBaseInput } }
-            output: { data?: GoalResponse | undefined }
+            } & { json: { data?: GoalMetricBase } }
+            output: { data?: GoalResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricBaseInput } }
+            } & { json: { data?: GoalMetricBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -5639,7 +6839,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricBaseInput } }
+            } & { json: { data?: GoalMetricBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -5647,7 +6847,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricBaseInput } }
+            } & { json: { data?: GoalMetricBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -5655,7 +6855,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricBaseInput } }
+            } & { json: { data?: GoalMetricBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -5663,7 +6863,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricBaseInput } }
+            } & { json: { data?: GoalMetricBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -5671,7 +6871,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricBaseInput } }
+            } & { json: { data?: GoalMetricBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -5683,15 +6883,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricCurrentValueRequestInput } }
-            output: { data?: GoalResponse | undefined }
+            } & { json: { data?: GoalMetricCurrentValueRequest } }
+            output: { data?: GoalResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricCurrentValueRequestInput } }
+            } & { json: { data?: GoalMetricCurrentValueRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -5699,7 +6899,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricCurrentValueRequestInput } }
+            } & { json: { data?: GoalMetricCurrentValueRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -5707,7 +6907,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricCurrentValueRequestInput } }
+            } & { json: { data?: GoalMetricCurrentValueRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -5715,7 +6915,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricCurrentValueRequestInput } }
+            } & { json: { data?: GoalMetricCurrentValueRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -5723,7 +6923,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricCurrentValueRequestInput } }
+            } & { json: { data?: GoalMetricCurrentValueRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -5731,7 +6931,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: GoalMetricCurrentValueRequestInput } }
+            } & { json: { data?: GoalMetricCurrentValueRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -5743,15 +6943,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
-            output: { data?: GoalResponse | undefined }
+            } & { json: { data?: TaskAddFollowersRequest } }
+            output: { data?: GoalResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -5759,7 +6959,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -5767,7 +6967,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -5775,7 +6975,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -5783,7 +6983,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -5791,7 +6991,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -5803,15 +7003,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
-            output: { data?: GoalResponse | undefined }
+            } & { json: { data?: TaskAddFollowersRequest } }
+            output: { data?: GoalResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -5819,7 +7019,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -5827,7 +7027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -5835,7 +7035,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -5843,7 +7043,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -5851,7 +7051,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -5864,7 +7064,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: GoalCompact[] | undefined }
+            output: { data?: GoalCompact[] }
             outputFormat: 'json'
             status: 200
           }
@@ -5922,15 +7122,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
-            output: { data?: CustomFieldSettingResponse | undefined }
+            output: { data?: CustomFieldSettingResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5938,7 +7138,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5946,7 +7146,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5954,7 +7154,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5962,7 +7162,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5974,15 +7174,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5990,7 +7190,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -5998,7 +7198,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6006,7 +7206,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6014,7 +7214,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { goal_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6028,7 +7228,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { job_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: JobCompact | undefined }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 200
           }
@@ -6088,7 +7288,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: MembershipCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: MembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -6175,15 +7375,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_pretty?: unknown } } & {
-              json: { data?: CreateMembershipRequestInput }
+              json: { data?: CreateMembershipRequest }
             }
-            output: { data?: MembershipResponse | undefined }
+            output: { data?: MembershipResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_pretty?: unknown } } & {
-              json: { data?: CreateMembershipRequestInput }
+              json: { data?: CreateMembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6191,7 +7391,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_pretty?: unknown } } & {
-              json: { data?: CreateMembershipRequestInput }
+              json: { data?: CreateMembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6199,7 +7399,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_pretty?: unknown } } & {
-              json: { data?: CreateMembershipRequestInput }
+              json: { data?: CreateMembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6207,7 +7407,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_pretty?: unknown } } & {
-              json: { data?: CreateMembershipRequestInput }
+              json: { data?: CreateMembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6215,7 +7415,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_pretty?: unknown } } & {
-              json: { data?: CreateMembershipRequestInput }
+              json: { data?: CreateMembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6227,7 +7427,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: MembershipResponse | undefined }
+            output: { data?: MembershipResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -6264,15 +7464,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: MembershipRequestInput }
+              json: { data?: MembershipRequest }
             }
-            output: { data?: MembershipResponse | undefined }
+            output: { data?: MembershipResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: MembershipRequestInput }
+              json: { data?: MembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6280,7 +7480,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: MembershipRequestInput }
+              json: { data?: MembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6288,7 +7488,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: MembershipRequestInput }
+              json: { data?: MembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6296,7 +7496,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: MembershipRequestInput }
+              json: { data?: MembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6304,7 +7504,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: MembershipRequestInput }
+              json: { data?: MembershipRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6313,7 +7513,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { membership_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -6361,7 +7561,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: NotificationResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: NotificationResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -6442,15 +7642,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
-            output: { data?: MarkNotificationsResponse | undefined }
+            } & { json: { data: MarkNotificationsRequest } }
+            output: { data?: MarkNotificationsResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -6458,7 +7658,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -6466,7 +7666,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -6474,7 +7674,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -6482,7 +7682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -6494,15 +7694,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
-            output: { data?: MarkNotificationsResponse | undefined }
+            } & { json: { data: MarkNotificationsRequest } }
+            output: { data?: MarkNotificationsResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -6510,7 +7710,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -6518,7 +7718,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -6526,7 +7726,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -6534,7 +7734,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data: MarkNotificationsRequestInput } }
+            } & { json: { data: MarkNotificationsRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -6547,7 +7747,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { ooo_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: OooEntryResponse | undefined }
+            output: { data?: OooEntryResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -6595,15 +7795,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ooo_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: OooEntryBaseInput } }
-            output: { data?: OooEntryResponse | undefined }
+            } & { json: { data?: OooEntryBase } }
+            output: { data?: OooEntryResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { ooo_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: OooEntryBaseInput } }
+            } & { json: { data?: OooEntryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -6611,7 +7811,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ooo_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: OooEntryBaseInput } }
+            } & { json: { data?: OooEntryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -6619,7 +7819,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ooo_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: OooEntryBaseInput } }
+            } & { json: { data?: OooEntryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -6627,7 +7827,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ooo_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: OooEntryBaseInput } }
+            } & { json: { data?: OooEntryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -6635,7 +7835,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ooo_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: OooEntryBaseInput } }
+            } & { json: { data?: OooEntryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -6643,7 +7843,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { ooo_entry_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -6694,7 +7894,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: OooEntryResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: OooEntryResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -6786,15 +7986,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OooEntryCreateRequestInput & { [key: string]: unknown } }
+              json: { data?: OooEntryCreateRequest & { [key: string]: unknown } }
             }
-            output: { data?: OooEntryResponse | undefined }
+            output: { data?: OooEntryResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OooEntryCreateRequestInput & { [key: string]: unknown } }
+              json: { data?: OooEntryCreateRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6802,7 +8002,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OooEntryCreateRequestInput & { [key: string]: unknown } }
+              json: { data?: OooEntryCreateRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6810,7 +8010,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OooEntryCreateRequestInput & { [key: string]: unknown } }
+              json: { data?: OooEntryCreateRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6818,7 +8018,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OooEntryCreateRequestInput & { [key: string]: unknown } }
+              json: { data?: OooEntryCreateRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6826,7 +8026,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OooEntryCreateRequestInput & { [key: string]: unknown } }
+              json: { data?: OooEntryCreateRequest & { [key: string]: unknown } }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6838,15 +8038,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OrganizationExportRequestInput }
+              json: { data?: OrganizationExportRequest }
             }
-            output: { data?: OrganizationExportCompact | undefined }
+            output: { data?: OrganizationExportCompact }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OrganizationExportRequestInput }
+              json: { data?: OrganizationExportRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6854,7 +8054,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OrganizationExportRequestInput }
+              json: { data?: OrganizationExportRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6862,7 +8062,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OrganizationExportRequestInput }
+              json: { data?: OrganizationExportRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6870,7 +8070,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OrganizationExportRequestInput }
+              json: { data?: OrganizationExportRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6878,7 +8078,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: OrganizationExportRequestInput }
+              json: { data?: OrganizationExportRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -6892,7 +8092,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organization_export_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: OrganizationExportCompact | undefined }
+            output: { data?: OrganizationExportCompact }
             outputFormat: 'json'
             status: 200
           }
@@ -6952,10 +8152,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: DeprecatedPortfolioMembershipCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: DeprecatedPortfolioMembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -7047,7 +8244,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { portfolio_membership_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: DeprecatedPortfolioMembershipCompact | undefined }
+            output: { data?: DeprecatedPortfolioMembershipCompact }
             outputFormat: 'json'
             status: 200
           }
@@ -7105,10 +8302,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: DeprecatedPortfolioMembershipCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: DeprecatedPortfolioMembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -7198,7 +8392,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: PortfolioCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: PortfolioCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -7285,15 +8479,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRequestInput }
+              json: { data?: PortfolioRequest }
             }
-            output: { data?: PortfolioResponse | undefined }
+            output: { data?: PortfolioResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRequestInput }
+              json: { data?: PortfolioRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7301,7 +8495,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRequestInput }
+              json: { data?: PortfolioRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7309,7 +8503,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRequestInput }
+              json: { data?: PortfolioRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7317,7 +8511,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRequestInput }
+              json: { data?: PortfolioRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7325,7 +8519,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRequestInput }
+              json: { data?: PortfolioRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7339,7 +8533,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: PortfolioResponse | undefined }
+            output: { data?: PortfolioResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -7387,15 +8581,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioUpdateRequestInput } }
-            output: { data?: PortfolioResponse | undefined }
+            } & { json: { data?: PortfolioUpdateRequest } }
+            output: { data?: PortfolioResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioUpdateRequestInput } }
+            } & { json: { data?: PortfolioUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -7403,7 +8597,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioUpdateRequestInput } }
+            } & { json: { data?: PortfolioUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -7411,7 +8605,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioUpdateRequestInput } }
+            } & { json: { data?: PortfolioUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -7419,7 +8613,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioUpdateRequestInput } }
+            } & { json: { data?: PortfolioUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -7427,7 +8621,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioUpdateRequestInput } }
+            } & { json: { data?: PortfolioUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -7435,7 +8629,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -7482,7 +8676,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: PortfolioItemCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: PortfolioItemCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -7557,15 +8751,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioAddItemRequestInput }
+              json: { data?: PortfolioAddItemRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioAddItemRequestInput }
+              json: { data?: PortfolioAddItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7573,7 +8767,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioAddItemRequestInput }
+              json: { data?: PortfolioAddItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7581,7 +8775,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioAddItemRequestInput }
+              json: { data?: PortfolioAddItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7589,7 +8783,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioAddItemRequestInput }
+              json: { data?: PortfolioAddItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7597,7 +8791,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioAddItemRequestInput }
+              json: { data?: PortfolioAddItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7609,15 +8803,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRemoveItemRequestInput }
+              json: { data?: PortfolioRemoveItemRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRemoveItemRequestInput }
+              json: { data?: PortfolioRemoveItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7625,7 +8819,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRemoveItemRequestInput }
+              json: { data?: PortfolioRemoveItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7633,7 +8827,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRemoveItemRequestInput }
+              json: { data?: PortfolioRemoveItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7641,7 +8835,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRemoveItemRequestInput }
+              json: { data?: PortfolioRemoveItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7649,7 +8843,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: PortfolioRemoveItemRequestInput }
+              json: { data?: PortfolioRemoveItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7661,15 +8855,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
-            output: { data?: CustomFieldSettingResponse | undefined }
+            output: { data?: CustomFieldSettingResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7677,7 +8871,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7685,7 +8879,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7693,7 +8887,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7701,7 +8895,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: AddCustomFieldSettingRequestInput }
+              json: { data?: AddCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7713,15 +8907,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7729,7 +8923,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7737,7 +8931,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7745,7 +8939,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7753,7 +8947,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { portfolio_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -7766,15 +8960,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
-            output: { data?: PortfolioResponse | undefined }
+            } & { json: { data?: AddMembersRequest } }
+            output: { data?: PortfolioResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -7782,7 +8976,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -7790,7 +8984,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -7798,7 +8992,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -7806,7 +9000,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -7818,15 +9012,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
-            output: { data?: PortfolioResponse | undefined }
+            } & { json: { data?: RemoveMembersRequest } }
+            output: { data?: PortfolioResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -7834,7 +9028,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -7842,7 +9036,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -7850,7 +9044,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -7858,7 +9052,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -7870,15 +9064,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioDuplicateRequestInput } }
-            output: { data?: JobCompact | undefined }
+            } & { json: { data?: PortfolioDuplicateRequest } }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioDuplicateRequestInput } }
+            } & { json: { data?: PortfolioDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -7886,7 +9080,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioDuplicateRequestInput } }
+            } & { json: { data?: PortfolioDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -7894,7 +9088,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioDuplicateRequestInput } }
+            } & { json: { data?: PortfolioDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -7902,7 +9096,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioDuplicateRequestInput } }
+            } & { json: { data?: PortfolioDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -7910,7 +9104,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: PortfolioDuplicateRequestInput } }
+            } & { json: { data?: PortfolioDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -7923,7 +9117,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_brief_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: ProjectBriefResponse | undefined }
+            output: { data?: ProjectBriefResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8011,15 +9205,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_brief_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
-            output: { data?: ProjectBriefResponse | undefined }
+            } & { json: { data?: ProjectBriefRequest } }
+            output: { data?: ProjectBriefResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_brief_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -8027,7 +9221,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_brief_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -8035,7 +9229,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_brief_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -8043,7 +9237,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_brief_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -8051,7 +9245,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_brief_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -8059,7 +9253,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { project_brief_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8100,15 +9294,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
-            output: { data?: ProjectBriefResponse | undefined }
+            } & { json: { data?: ProjectBriefRequest } }
+            output: { data?: ProjectBriefResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -8116,7 +9310,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -8124,7 +9318,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -8132,7 +9326,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -8140,7 +9334,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -8148,7 +9342,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectBriefRequestInput } }
+            } & { json: { data?: ProjectBriefRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -8161,7 +9355,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_membership_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: ProjectMembershipNormalResponse | undefined }
+            output: { data?: ProjectMembershipNormalResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8219,10 +9413,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: ProjectMembershipCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: ProjectMembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -8304,7 +9495,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_portfolio_setting_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: ProjectPortfolioSettingResponse | undefined }
+            output: { data?: ProjectPortfolioSettingResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8352,15 +9543,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_portfolio_setting_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectPortfolioSettingUpdateRequestInput } }
-            output: { data?: ProjectPortfolioSettingResponse | undefined }
+            } & { json: { data?: ProjectPortfolioSettingUpdateRequest } }
+            output: { data?: ProjectPortfolioSettingResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_portfolio_setting_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectPortfolioSettingUpdateRequestInput } }
+            } & { json: { data?: ProjectPortfolioSettingUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -8368,7 +9559,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_portfolio_setting_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectPortfolioSettingUpdateRequestInput } }
+            } & { json: { data?: ProjectPortfolioSettingUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -8376,7 +9567,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_portfolio_setting_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectPortfolioSettingUpdateRequestInput } }
+            } & { json: { data?: ProjectPortfolioSettingUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -8384,7 +9575,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_portfolio_setting_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectPortfolioSettingUpdateRequestInput } }
+            } & { json: { data?: ProjectPortfolioSettingUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -8392,7 +9583,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_portfolio_setting_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectPortfolioSettingUpdateRequestInput } }
+            } & { json: { data?: ProjectPortfolioSettingUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -8410,10 +9601,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: ProjectPortfolioSettingCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: ProjectPortfolioSettingCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -8495,10 +9683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: ProjectPortfolioSettingCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: ProjectPortfolioSettingCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -8575,7 +9760,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: ProjectStatusResponse | undefined }
+            output: { data?: ProjectStatusResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8622,7 +9807,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { project_status_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8669,7 +9854,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_fields?: unknown
               }
             }
-            output: { data?: ProjectStatusCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: ProjectStatusCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -8742,15 +9927,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectStatusRequestInput } }
-            output: { data?: ProjectStatusResponse | undefined }
+            } & { json: { data?: ProjectStatusRequest } }
+            output: { data?: ProjectStatusResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectStatusRequestInput } }
+            } & { json: { data?: ProjectStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -8758,7 +9943,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectStatusRequestInput } }
+            } & { json: { data?: ProjectStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -8766,7 +9951,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectStatusRequestInput } }
+            } & { json: { data?: ProjectStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -8774,7 +9959,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectStatusRequestInput } }
+            } & { json: { data?: ProjectStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -8782,7 +9967,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectStatusRequestInput } }
+            } & { json: { data?: ProjectStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -8795,7 +9980,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: ProjectTemplateResponse | undefined }
+            output: { data?: ProjectTemplateResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8842,7 +10027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { project_template_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8897,10 +10082,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: ProjectTemplateCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: ProjectTemplateCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -8992,10 +10174,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: ProjectTemplateCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: ProjectTemplateCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -9071,15 +10250,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectTemplateInstantiateProjectRequestInput } }
-            output: { data?: JobCompact | undefined }
+            } & { json: { data?: ProjectTemplateInstantiateProjectRequest } }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { project_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectTemplateInstantiateProjectRequestInput } }
+            } & { json: { data?: ProjectTemplateInstantiateProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -9087,7 +10266,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectTemplateInstantiateProjectRequestInput } }
+            } & { json: { data?: ProjectTemplateInstantiateProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -9095,7 +10274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectTemplateInstantiateProjectRequestInput } }
+            } & { json: { data?: ProjectTemplateInstantiateProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -9103,7 +10282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectTemplateInstantiateProjectRequestInput } }
+            } & { json: { data?: ProjectTemplateInstantiateProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -9111,7 +10290,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectTemplateInstantiateProjectRequestInput } }
+            } & { json: { data?: ProjectTemplateInstantiateProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -9133,7 +10312,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: ProjectCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: ProjectCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -9225,15 +10404,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: ProjectRequestInput }
+              json: { data?: ProjectRequest }
             }
-            output: { data?: ProjectResponse | undefined }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: ProjectRequestInput }
+              json: { data?: ProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -9241,7 +10420,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: ProjectRequestInput }
+              json: { data?: ProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -9249,7 +10428,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: ProjectRequestInput }
+              json: { data?: ProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -9257,7 +10436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: ProjectRequestInput }
+              json: { data?: ProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -9265,7 +10444,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: ProjectRequestInput }
+              json: { data?: ProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -9279,7 +10458,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: ProjectResponse | undefined }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -9327,15 +10506,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectUpdateRequestInput } }
-            output: { data?: ProjectResponse | undefined }
+            } & { json: { data?: ProjectUpdateRequest } }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectUpdateRequestInput } }
+            } & { json: { data?: ProjectUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -9343,7 +10522,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectUpdateRequestInput } }
+            } & { json: { data?: ProjectUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -9351,7 +10530,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectUpdateRequestInput } }
+            } & { json: { data?: ProjectUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -9359,7 +10538,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectUpdateRequestInput } }
+            } & { json: { data?: ProjectUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -9367,7 +10546,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectUpdateRequestInput } }
+            } & { json: { data?: ProjectUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -9375,7 +10554,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -9416,15 +10595,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectDuplicateRequestInput } }
-            output: { data?: JobCompact | undefined }
+            } & { json: { data?: ProjectDuplicateRequest } }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectDuplicateRequestInput } }
+            } & { json: { data?: ProjectDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -9432,7 +10611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectDuplicateRequestInput } }
+            } & { json: { data?: ProjectDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -9440,7 +10619,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectDuplicateRequestInput } }
+            } & { json: { data?: ProjectDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -9448,7 +10627,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectDuplicateRequestInput } }
+            } & { json: { data?: ProjectDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -9456,7 +10635,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectDuplicateRequestInput } }
+            } & { json: { data?: ProjectDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -9475,7 +10654,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 include_inherited_projects?: string
               }
             }
-            output: { data?: ProjectCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: ProjectCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -9563,7 +10742,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: ProjectCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: ProjectCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -9641,15 +10820,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
-            output: { data?: ProjectResponse | undefined }
+            } & { json: { data?: ProjectRequest } }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -9657,7 +10836,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -9665,7 +10844,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -9673,7 +10852,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -9681,7 +10860,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -9700,7 +10879,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: ProjectCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: ProjectCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -9778,15 +10957,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
-            output: { data?: ProjectResponse | undefined }
+            } & { json: { data?: ProjectRequest } }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -9794,7 +10973,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -9802,7 +10981,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -9810,7 +10989,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -9818,7 +10997,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectRequestInput } }
+            } & { json: { data?: ProjectRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -9862,7 +11041,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 'start_on.after'?: string
               }
             }
-            output: { data?: ProjectCompact[] | undefined }
+            output: { data?: ProjectCompact[] }
             outputFormat: 'json'
             status: 200
           }
@@ -10107,15 +11286,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
-            output: { data?: CustomFieldSettingResponse | undefined }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
+            output: { data?: CustomFieldSettingResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -10123,7 +11302,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -10131,7 +11310,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -10139,7 +11318,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -10147,7 +11326,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -10158,15 +11337,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10174,7 +11353,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10182,7 +11361,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10190,7 +11369,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10198,7 +11377,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10212,7 +11391,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TaskCountResponse | undefined }
+            output: { data?: TaskCountResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -10263,15 +11442,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
-            output: { data?: ProjectResponse | undefined }
+            } & { json: { data?: AddMembersRequest } }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -10279,7 +11458,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -10287,7 +11466,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -10295,7 +11474,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -10303,7 +11482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddMembersRequestInput } }
+            } & { json: { data?: AddMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -10315,15 +11494,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
-            output: { data?: ProjectResponse | undefined }
+            } & { json: { data?: RemoveMembersRequest } }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -10331,7 +11510,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -10339,7 +11518,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -10347,7 +11526,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -10355,7 +11534,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveMembersRequestInput } }
+            } & { json: { data?: RemoveMembersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -10367,15 +11546,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddFollowersRequestInput } }
-            output: { data?: ProjectResponse | undefined }
+            } & { json: { data?: AddFollowersRequest } }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddFollowersRequestInput } }
+            } & { json: { data?: AddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -10383,7 +11562,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddFollowersRequestInput } }
+            } & { json: { data?: AddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -10391,7 +11570,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddFollowersRequestInput } }
+            } & { json: { data?: AddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -10399,7 +11578,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddFollowersRequestInput } }
+            } & { json: { data?: AddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -10407,7 +11586,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddFollowersRequestInput } }
+            } & { json: { data?: AddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -10419,15 +11598,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveFollowersRequestInput } }
-            output: { data?: ProjectResponse | undefined }
+            } & { json: { data?: RemoveFollowersRequest } }
+            output: { data?: ProjectResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveFollowersRequestInput } }
+            } & { json: { data?: RemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -10435,7 +11614,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveFollowersRequestInput } }
+            } & { json: { data?: RemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -10443,7 +11622,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveFollowersRequestInput } }
+            } & { json: { data?: RemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -10451,7 +11630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveFollowersRequestInput } }
+            } & { json: { data?: RemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -10459,7 +11638,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RemoveFollowersRequestInput } }
+            } & { json: { data?: RemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -10471,15 +11650,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectSaveAsTemplateRequestInput } }
-            output: { data?: JobCompact | undefined }
+            } & { json: { data?: ProjectSaveAsTemplateRequest } }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectSaveAsTemplateRequestInput } }
+            } & { json: { data?: ProjectSaveAsTemplateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -10487,7 +11666,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectSaveAsTemplateRequestInput } }
+            } & { json: { data?: ProjectSaveAsTemplateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -10495,7 +11674,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectSaveAsTemplateRequestInput } }
+            } & { json: { data?: ProjectSaveAsTemplateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -10503,7 +11682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectSaveAsTemplateRequestInput } }
+            } & { json: { data?: ProjectSaveAsTemplateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -10511,7 +11690,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: ProjectSaveAsTemplateRequestInput } }
+            } & { json: { data?: ProjectSaveAsTemplateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -10524,7 +11703,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: JobCompact | undefined }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
@@ -10591,10 +11770,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: RateOrPlaceholderCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: RateOrPlaceholderCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -10691,15 +11867,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RateRequestInput }
+              json: { data?: RateRequest }
             }
-            output: { data?: RateResponse | undefined }
+            output: { data?: RateResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RateRequestInput }
+              json: { data?: RateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10707,7 +11883,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RateRequestInput }
+              json: { data?: RateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10715,7 +11891,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RateRequestInput }
+              json: { data?: RateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10723,7 +11899,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RateRequestInput }
+              json: { data?: RateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10731,7 +11907,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RateRequestInput }
+              json: { data?: RateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10739,7 +11915,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RateRequestInput }
+              json: { data?: RateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -10753,7 +11929,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: RateResponse | undefined }
+            output: { data?: RateResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -10809,15 +11985,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RateUpdateRequestInput } }
-            output: { data?: RateResponse | undefined }
+            } & { json: { data?: RateUpdateRequest } }
+            output: { data?: RateResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RateUpdateRequestInput } }
+            } & { json: { data?: RateUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -10825,7 +12001,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RateUpdateRequestInput } }
+            } & { json: { data?: RateUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -10833,7 +12009,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RateUpdateRequestInput } }
+            } & { json: { data?: RateUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -10841,7 +12017,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RateUpdateRequestInput } }
+            } & { json: { data?: RateUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -10849,7 +12025,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RateUpdateRequestInput } }
+            } & { json: { data?: RateUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -10857,7 +12033,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { rate_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RateUpdateRequestInput } }
+            } & { json: { data?: RateUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -10865,7 +12041,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { rate_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -10919,7 +12095,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: ReactionCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: ReactionCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -11008,7 +12184,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: RecordItemCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: RecordItemCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -11128,7 +12304,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 sort_ascending?: string
               }
             }
-            output: { data?: RecordItemCompact[] | undefined }
+            output: { data?: RecordItemCompact[] }
             outputFormat: 'json'
             status: 200
           }
@@ -11294,15 +12470,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
-            output: { data?: RecordItemResponse | undefined }
+            output: { data?: RecordItemResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11310,7 +12486,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11318,7 +12494,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11326,7 +12502,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11334,7 +12510,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11342,7 +12518,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11350,7 +12526,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RecordItemRequestInput }
+              json: { data?: RecordItemRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11364,7 +12540,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: RecordItemResponse | undefined }
+            output: { data?: RecordItemResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -11420,15 +12596,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RecordItemUpdateRequestInput } }
-            output: { data?: RecordItemResponse | undefined }
+            } & { json: { data?: RecordItemUpdateRequest } }
+            output: { data?: RecordItemResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RecordItemUpdateRequestInput } }
+            } & { json: { data?: RecordItemUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -11436,7 +12612,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RecordItemUpdateRequestInput } }
+            } & { json: { data?: RecordItemUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -11444,7 +12620,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RecordItemUpdateRequestInput } }
+            } & { json: { data?: RecordItemUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -11452,7 +12628,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RecordItemUpdateRequestInput } }
+            } & { json: { data?: RecordItemUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -11460,7 +12636,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RecordItemUpdateRequestInput } }
+            } & { json: { data?: RecordItemUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -11468,7 +12644,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RecordItemUpdateRequestInput } }
+            } & { json: { data?: RecordItemUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -11476,7 +12652,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { record_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -11531,7 +12707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: RbacRoleCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: RbacRoleCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -11613,15 +12789,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RbacRoleRequestInput }
+              json: { data?: RbacRoleRequest }
             }
-            output: { data?: RbacRoleResponse | undefined }
+            output: { data?: RbacRoleResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RbacRoleRequestInput }
+              json: { data?: RbacRoleRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11629,7 +12805,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RbacRoleRequestInput }
+              json: { data?: RbacRoleRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11637,7 +12813,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RbacRoleRequestInput }
+              json: { data?: RbacRoleRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11645,7 +12821,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RbacRoleRequestInput }
+              json: { data?: RbacRoleRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11653,7 +12829,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: RbacRoleRequestInput }
+              json: { data?: RbacRoleRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -11667,7 +12843,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { role_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: RbacRoleResponse | undefined }
+            output: { data?: RbacRoleResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -11715,15 +12891,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { role_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RbacRoleUpdateRequestInput } }
-            output: { data?: RbacRoleResponse | undefined }
+            } & { json: { data?: RbacRoleUpdateRequest } }
+            output: { data?: RbacRoleResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { role_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RbacRoleUpdateRequestInput } }
+            } & { json: { data?: RbacRoleUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -11731,7 +12907,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { role_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RbacRoleUpdateRequestInput } }
+            } & { json: { data?: RbacRoleUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -11739,7 +12915,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { role_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RbacRoleUpdateRequestInput } }
+            } & { json: { data?: RbacRoleUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -11747,7 +12923,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { role_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RbacRoleUpdateRequestInput } }
+            } & { json: { data?: RbacRoleUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -11755,7 +12931,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { role_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: RbacRoleUpdateRequestInput } }
+            } & { json: { data?: RbacRoleUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -11763,7 +12939,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { role_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -11802,57 +12978,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/rule_triggers/:rule_trigger_gid/run': {
       $post:
         | {
-            input: { param: { rule_trigger_gid: string } } & {
-              json: { data?: RuleTriggerRequestInput }
-            }
-            output: { data?: RuleTriggerResponse | undefined }
+            input: { param: { rule_trigger_gid: string } } & { json: { data?: RuleTriggerRequest } }
+            output: { data?: RuleTriggerResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { rule_trigger_gid: string } } & {
-              json: { data?: RuleTriggerRequestInput }
-            }
+            input: { param: { rule_trigger_gid: string } } & { json: { data?: RuleTriggerRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { rule_trigger_gid: string } } & {
-              json: { data?: RuleTriggerRequestInput }
-            }
+            input: { param: { rule_trigger_gid: string } } & { json: { data?: RuleTriggerRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { rule_trigger_gid: string } } & {
-              json: { data?: RuleTriggerRequestInput }
-            }
+            input: { param: { rule_trigger_gid: string } } & { json: { data?: RuleTriggerRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { rule_trigger_gid: string } } & {
-              json: { data?: RuleTriggerRequestInput }
-            }
+            input: { param: { rule_trigger_gid: string } } & { json: { data?: RuleTriggerRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { rule_trigger_gid: string } } & {
-              json: { data?: RuleTriggerRequestInput }
-            }
+            input: { param: { rule_trigger_gid: string } } & { json: { data?: RuleTriggerRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { rule_trigger_gid: string } } & {
-              json: { data?: RuleTriggerRequestInput }
-            }
+            input: { param: { rule_trigger_gid: string } } & { json: { data?: RuleTriggerRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -11865,7 +13027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { section_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: SectionResponse | undefined }
+            output: { data?: SectionResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -11913,15 +13075,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { section_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
-            output: { data?: SectionResponse | undefined }
+            } & { json: { data?: SectionRequest } }
+            output: { data?: SectionResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { section_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -11929,7 +13091,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { section_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -11937,7 +13099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { section_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -11945,7 +13107,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { section_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -11953,7 +13115,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { section_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -11961,7 +13123,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { section_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -12008,7 +13170,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: SectionCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: SectionCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -12081,15 +13243,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
-            output: { data?: SectionResponse | undefined }
+            } & { json: { data?: SectionRequest } }
+            output: { data?: SectionResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -12097,7 +13259,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -12105,7 +13267,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -12113,7 +13275,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -12121,7 +13283,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: SectionRequestInput } }
+            } & { json: { data?: SectionRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -12132,15 +13294,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { section_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: SectionTaskInsertRequestInput }
+              json: { data?: SectionTaskInsertRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { section_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: SectionTaskInsertRequestInput }
+              json: { data?: SectionTaskInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12148,7 +13310,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { section_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: SectionTaskInsertRequestInput }
+              json: { data?: SectionTaskInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12156,7 +13318,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { section_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: SectionTaskInsertRequestInput }
+              json: { data?: SectionTaskInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12164,7 +13326,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { section_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: SectionTaskInsertRequestInput }
+              json: { data?: SectionTaskInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12172,7 +13334,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { section_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: SectionTaskInsertRequestInput }
+              json: { data?: SectionTaskInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12184,15 +13346,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ProjectSectionInsertRequestInput }
+              json: { data?: ProjectSectionInsertRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ProjectSectionInsertRequestInput }
+              json: { data?: ProjectSectionInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12200,7 +13362,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ProjectSectionInsertRequestInput }
+              json: { data?: ProjectSectionInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12208,7 +13370,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ProjectSectionInsertRequestInput }
+              json: { data?: ProjectSectionInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12216,7 +13378,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ProjectSectionInsertRequestInput }
+              json: { data?: ProjectSectionInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12224,7 +13386,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ProjectSectionInsertRequestInput }
+              json: { data?: ProjectSectionInsertRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12238,7 +13400,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { status_update_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: StatusUpdateResponse | undefined }
+            output: { data?: StatusUpdateResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -12285,7 +13447,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { status_update_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -12334,7 +13496,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: StatusUpdateCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: StatusUpdateCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -12416,15 +13578,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: StatusUpdateRequestInput }
+              json: { data?: StatusUpdateRequest }
             }
-            output: { data?: StatusUpdateResponse | undefined }
+            output: { data?: StatusUpdateResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: StatusUpdateRequestInput }
+              json: { data?: StatusUpdateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12432,7 +13594,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: StatusUpdateRequestInput }
+              json: { data?: StatusUpdateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12440,7 +13602,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: StatusUpdateRequestInput }
+              json: { data?: StatusUpdateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12448,7 +13610,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: StatusUpdateRequestInput }
+              json: { data?: StatusUpdateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12456,7 +13618,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: StatusUpdateRequestInput }
+              json: { data?: StatusUpdateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -12470,7 +13632,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: StoryResponse | undefined }
+            output: { data?: StoryResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -12518,15 +13680,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
-            output: { data?: StoryResponse | undefined }
+            } & { json: { data?: StoryBase } }
+            output: { data?: StoryResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -12534,7 +13696,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -12542,7 +13704,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -12550,7 +13712,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -12558,7 +13720,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { story_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -12566,7 +13728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { story_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -12616,7 +13778,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: StoryCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: StoryCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -12704,15 +13866,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskStoryCreateRequestInput } }
-            output: { data?: StoryResponse | undefined }
+            } & { json: { data?: TaskStoryCreateRequest } }
+            output: { data?: StoryResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskStoryCreateRequestInput } }
+            } & { json: { data?: TaskStoryCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -12720,7 +13882,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskStoryCreateRequestInput } }
+            } & { json: { data?: TaskStoryCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -12728,7 +13890,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskStoryCreateRequestInput } }
+            } & { json: { data?: TaskStoryCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -12736,7 +13898,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskStoryCreateRequestInput } }
+            } & { json: { data?: TaskStoryCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -12744,7 +13906,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskStoryCreateRequestInput } }
+            } & { json: { data?: TaskStoryCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -12765,7 +13927,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: StoryCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: StoryCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -12853,15 +14015,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
-            output: { data?: StoryResponse | undefined }
+            } & { json: { data?: StoryBase } }
+            output: { data?: StoryResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -12869,7 +14031,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -12877,7 +14039,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -12885,7 +14047,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -12893,7 +14055,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { record_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -12914,7 +14076,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: StoryCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: StoryCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -13002,15 +14164,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
-            output: { data?: StoryResponse | undefined }
+            } & { json: { data?: StoryBase } }
+            output: { data?: StoryResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -13018,7 +14180,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -13026,7 +14188,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -13034,7 +14196,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -13042,7 +14204,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { goal_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: StoryBaseInput } }
+            } & { json: { data?: StoryBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -13060,7 +14222,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: TableCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TableCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -13148,15 +14310,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TableRequestInput }
+              json: { data?: TableRequest }
             }
-            output: { data?: TableResponse | undefined }
+            output: { data?: TableResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TableRequestInput }
+              json: { data?: TableRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13164,7 +14326,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TableRequestInput }
+              json: { data?: TableRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13172,7 +14334,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TableRequestInput }
+              json: { data?: TableRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13180,7 +14342,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TableRequestInput }
+              json: { data?: TableRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13188,7 +14350,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TableRequestInput }
+              json: { data?: TableRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13196,7 +14358,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TableRequestInput }
+              json: { data?: TableRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13210,7 +14372,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TableResponse | undefined }
+            output: { data?: TableResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -13266,15 +14428,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TableUpdateRequestInput } }
-            output: { data?: TableResponse | undefined }
+            } & { json: { data?: TableUpdateRequest } }
+            output: { data?: TableResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TableUpdateRequestInput } }
+            } & { json: { data?: TableUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -13282,7 +14444,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TableUpdateRequestInput } }
+            } & { json: { data?: TableUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -13290,7 +14452,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TableUpdateRequestInput } }
+            } & { json: { data?: TableUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -13298,7 +14460,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TableUpdateRequestInput } }
+            } & { json: { data?: TableUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -13306,7 +14468,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TableUpdateRequestInput } }
+            } & { json: { data?: TableUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -13314,7 +14476,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TableUpdateRequestInput } }
+            } & { json: { data?: TableUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -13322,7 +14484,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -13369,15 +14531,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
-            output: { data?: CustomFieldTableSettingResponse | undefined }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
+            output: { data?: CustomFieldTableSettingResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -13385,7 +14547,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -13393,7 +14555,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -13401,7 +14563,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -13409,7 +14571,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -13417,7 +14579,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { table_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: AddCustomFieldSettingRequestInput } }
+            } & { json: { data?: AddCustomFieldSettingRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -13428,15 +14590,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13444,7 +14606,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13452,7 +14614,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13460,7 +14622,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13468,7 +14630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13476,7 +14638,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { table_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: RemoveCustomFieldSettingRequestInput }
+              json: { data?: RemoveCustomFieldSettingRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13495,10 +14657,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: CustomFieldTableSettingResponse[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: CustomFieldTableSettingResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -13593,10 +14752,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: CustomFieldTableSettingResponse[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: CustomFieldTableSettingResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -13692,7 +14848,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: TagCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TagCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -13769,15 +14925,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TagCreateRequestInput }
+              json: { data?: TagCreateRequest }
             }
-            output: { data?: TagResponse | undefined }
+            output: { data?: TagResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TagCreateRequestInput }
+              json: { data?: TagCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13785,7 +14941,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TagCreateRequestInput }
+              json: { data?: TagCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13793,7 +14949,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TagCreateRequestInput }
+              json: { data?: TagCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13801,7 +14957,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TagCreateRequestInput }
+              json: { data?: TagCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13809,7 +14965,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TagCreateRequestInput }
+              json: { data?: TagCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -13823,7 +14979,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tag_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TagResponse | undefined }
+            output: { data?: TagResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -13871,15 +15027,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tag_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagBaseInput } }
-            output: { data?: TagResponse | undefined }
+            } & { json: { data?: TagBase } }
+            output: { data?: TagResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { tag_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagBaseInput } }
+            } & { json: { data?: TagBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -13887,7 +15043,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tag_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagBaseInput } }
+            } & { json: { data?: TagBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -13895,7 +15051,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tag_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagBaseInput } }
+            } & { json: { data?: TagBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -13903,7 +15059,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tag_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagBaseInput } }
+            } & { json: { data?: TagBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -13911,7 +15067,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tag_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagBaseInput } }
+            } & { json: { data?: TagBase } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -13919,7 +15075,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { tag_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -13966,7 +15122,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TagCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TagCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -14048,7 +15204,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: TagCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TagCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -14121,15 +15277,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagCreateTagForWorkspaceRequestInput } }
-            output: { data?: TagResponse | undefined }
+            } & { json: { data?: TagCreateTagForWorkspaceRequest } }
+            output: { data?: TagResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagCreateTagForWorkspaceRequestInput } }
+            } & { json: { data?: TagCreateTagForWorkspaceRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -14137,7 +15293,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagCreateTagForWorkspaceRequestInput } }
+            } & { json: { data?: TagCreateTagForWorkspaceRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -14145,7 +15301,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagCreateTagForWorkspaceRequestInput } }
+            } & { json: { data?: TagCreateTagForWorkspaceRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -14153,7 +15309,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagCreateTagForWorkspaceRequestInput } }
+            } & { json: { data?: TagCreateTagForWorkspaceRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -14161,7 +15317,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TagCreateTagForWorkspaceRequestInput } }
+            } & { json: { data?: TagCreateTagForWorkspaceRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -14180,7 +15336,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: TaskTemplateCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskTemplateCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -14262,7 +15418,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { task_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TaskTemplateResponse | undefined }
+            output: { data?: TaskTemplateResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -14309,7 +15465,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { task_template_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -14356,15 +15512,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskTemplateInstantiateTaskRequestInput } }
-            output: { data?: JobCompact | undefined }
+            } & { json: { data?: TaskTemplateInstantiateTaskRequest } }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { task_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskTemplateInstantiateTaskRequestInput } }
+            } & { json: { data?: TaskTemplateInstantiateTaskRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -14372,7 +15528,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskTemplateInstantiateTaskRequestInput } }
+            } & { json: { data?: TaskTemplateInstantiateTaskRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -14380,7 +15536,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskTemplateInstantiateTaskRequestInput } }
+            } & { json: { data?: TaskTemplateInstantiateTaskRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -14388,7 +15544,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskTemplateInstantiateTaskRequestInput } }
+            } & { json: { data?: TaskTemplateInstantiateTaskRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -14396,7 +15552,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_template_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskTemplateInstantiateTaskRequestInput } }
+            } & { json: { data?: TaskTemplateInstantiateTaskRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -14421,7 +15577,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -14528,15 +15684,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TaskCreateRequestInput }
+              json: { data?: TaskCreateRequest }
             }
-            output: { data?: TaskResponse | undefined }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TaskCreateRequestInput }
+              json: { data?: TaskCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -14544,7 +15700,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TaskCreateRequestInput }
+              json: { data?: TaskCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -14552,7 +15708,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TaskCreateRequestInput }
+              json: { data?: TaskCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -14560,7 +15716,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TaskCreateRequestInput }
+              json: { data?: TaskCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -14568,7 +15724,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TaskCreateRequestInput }
+              json: { data?: TaskCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -14582,7 +15738,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TaskResponse | undefined }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -14630,15 +15786,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskUpdateRequestInput } }
-            output: { data?: TaskResponse | undefined }
+            } & { json: { data?: TaskUpdateRequest } }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskUpdateRequestInput } }
+            } & { json: { data?: TaskUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -14646,7 +15802,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskUpdateRequestInput } }
+            } & { json: { data?: TaskUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -14654,7 +15810,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskUpdateRequestInput } }
+            } & { json: { data?: TaskUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -14662,7 +15818,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskUpdateRequestInput } }
+            } & { json: { data?: TaskUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -14670,7 +15826,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskUpdateRequestInput } }
+            } & { json: { data?: TaskUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -14678,7 +15834,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -14719,15 +15875,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskDuplicateRequestInput } }
-            output: { data?: JobCompact | undefined }
+            } & { json: { data?: TaskDuplicateRequest } }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskDuplicateRequestInput } }
+            } & { json: { data?: TaskDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -14735,7 +15891,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskDuplicateRequestInput } }
+            } & { json: { data?: TaskDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -14743,7 +15899,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskDuplicateRequestInput } }
+            } & { json: { data?: TaskDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -14751,7 +15907,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskDuplicateRequestInput } }
+            } & { json: { data?: TaskDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -14759,7 +15915,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskDuplicateRequestInput } }
+            } & { json: { data?: TaskDuplicateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -14778,7 +15934,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -14866,7 +16022,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 completed_since?: string
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -14953,7 +16109,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -15036,7 +16192,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -15123,7 +16279,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -15196,15 +16352,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskCreateRequestInput } }
-            output: { data?: TaskResponse | undefined }
+            } & { json: { data?: TaskCreateRequest } }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskCreateRequestInput } }
+            } & { json: { data?: TaskCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -15212,7 +16368,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskCreateRequestInput } }
+            } & { json: { data?: TaskCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -15220,7 +16376,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskCreateRequestInput } }
+            } & { json: { data?: TaskCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -15228,7 +16384,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskCreateRequestInput } }
+            } & { json: { data?: TaskCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -15236,7 +16392,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskCreateRequestInput } }
+            } & { json: { data?: TaskCreateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -15248,15 +16404,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskSetParentRequestInput } }
-            output: { data?: TaskResponse | undefined }
+            } & { json: { data?: TaskSetParentRequest } }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskSetParentRequestInput } }
+            } & { json: { data?: TaskSetParentRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -15264,7 +16420,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskSetParentRequestInput } }
+            } & { json: { data?: TaskSetParentRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -15272,7 +16428,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskSetParentRequestInput } }
+            } & { json: { data?: TaskSetParentRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -15280,7 +16436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskSetParentRequestInput } }
+            } & { json: { data?: TaskSetParentRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -15288,7 +16444,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskSetParentRequestInput } }
+            } & { json: { data?: TaskSetParentRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -15306,7 +16462,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -15394,15 +16550,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependenciesRequest & DependencyTypeRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependenciesRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15410,7 +16566,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependenciesRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15418,7 +16574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependenciesRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15426,7 +16582,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependenciesRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15434,7 +16590,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependenciesRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15442,7 +16598,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependenciesRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15454,15 +16610,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput }
+              json: { data?: ModifyDependenciesRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput }
+              json: { data?: ModifyDependenciesRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15470,7 +16626,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput }
+              json: { data?: ModifyDependenciesRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15478,7 +16634,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput }
+              json: { data?: ModifyDependenciesRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15486,7 +16642,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput }
+              json: { data?: ModifyDependenciesRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15494,7 +16650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput }
+              json: { data?: ModifyDependenciesRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15502,7 +16658,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependenciesRequestInput }
+              json: { data?: ModifyDependenciesRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15521,7 +16677,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TaskCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TaskCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -15609,15 +16765,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependentsRequest & DependencyTypeRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependentsRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15625,7 +16781,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependentsRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15633,7 +16789,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependentsRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15641,7 +16797,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependentsRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15649,7 +16805,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependentsRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15657,7 +16813,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput & DependencyTypeRequestInput }
+              json: { data?: ModifyDependentsRequest & DependencyTypeRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15669,15 +16825,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput }
+              json: { data?: ModifyDependentsRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput }
+              json: { data?: ModifyDependentsRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15685,7 +16841,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput }
+              json: { data?: ModifyDependentsRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15693,7 +16849,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput }
+              json: { data?: ModifyDependentsRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15701,7 +16857,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput }
+              json: { data?: ModifyDependentsRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15709,7 +16865,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput }
+              json: { data?: ModifyDependentsRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15717,7 +16873,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: ModifyDependentsRequestInput }
+              json: { data?: ModifyDependentsRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15729,15 +16885,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddProjectRequestInput }
+              json: { data?: TaskAddProjectRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddProjectRequestInput }
+              json: { data?: TaskAddProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15745,7 +16901,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddProjectRequestInput }
+              json: { data?: TaskAddProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15753,7 +16909,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddProjectRequestInput }
+              json: { data?: TaskAddProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15761,7 +16917,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddProjectRequestInput }
+              json: { data?: TaskAddProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15769,7 +16925,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddProjectRequestInput }
+              json: { data?: TaskAddProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15781,15 +16937,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveProjectRequestInput }
+              json: { data?: TaskRemoveProjectRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveProjectRequestInput }
+              json: { data?: TaskRemoveProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15797,7 +16953,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveProjectRequestInput }
+              json: { data?: TaskRemoveProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15805,7 +16961,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveProjectRequestInput }
+              json: { data?: TaskRemoveProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15813,7 +16969,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveProjectRequestInput }
+              json: { data?: TaskRemoveProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15821,7 +16977,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveProjectRequestInput }
+              json: { data?: TaskRemoveProjectRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15833,15 +16989,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddTagRequestInput }
+              json: { data?: TaskAddTagRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddTagRequestInput }
+              json: { data?: TaskAddTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15849,7 +17005,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddTagRequestInput }
+              json: { data?: TaskAddTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15857,7 +17013,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddTagRequestInput }
+              json: { data?: TaskAddTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15865,7 +17021,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddTagRequestInput }
+              json: { data?: TaskAddTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15873,7 +17029,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskAddTagRequestInput }
+              json: { data?: TaskAddTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15885,15 +17041,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveTagRequestInput }
+              json: { data?: TaskRemoveTagRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveTagRequestInput }
+              json: { data?: TaskRemoveTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15901,7 +17057,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveTagRequestInput }
+              json: { data?: TaskRemoveTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15909,7 +17065,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveTagRequestInput }
+              json: { data?: TaskRemoveTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15917,7 +17073,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveTagRequestInput }
+              json: { data?: TaskRemoveTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15925,7 +17081,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { task_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TaskRemoveTagRequestInput }
+              json: { data?: TaskRemoveTagRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -15938,15 +17094,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
-            output: { data?: TaskResponse | undefined }
+            } & { json: { data?: TaskAddFollowersRequest } }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -15954,7 +17110,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -15962,7 +17118,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -15970,7 +17126,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -15978,7 +17134,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskAddFollowersRequestInput } }
+            } & { json: { data?: TaskAddFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -15990,15 +17146,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskRemoveFollowersRequestInput } }
-            output: { data?: TaskResponse | undefined }
+            } & { json: { data?: TaskRemoveFollowersRequest } }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskRemoveFollowersRequestInput } }
+            } & { json: { data?: TaskRemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -16006,7 +17162,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskRemoveFollowersRequestInput } }
+            } & { json: { data?: TaskRemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -16014,7 +17170,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskRemoveFollowersRequestInput } }
+            } & { json: { data?: TaskRemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -16022,7 +17178,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskRemoveFollowersRequestInput } }
+            } & { json: { data?: TaskRemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -16030,7 +17186,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TaskRemoveFollowersRequestInput } }
+            } & { json: { data?: TaskRemoveFollowersRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -16043,7 +17199,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: JobCompact | undefined }
+            output: { data?: JobCompact }
             outputFormat: 'json'
             status: 201
           }
@@ -16101,7 +17257,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { workspace_gid: string; custom_id: string } }
-            output: { data?: TaskResponse | undefined }
+            output: { data?: TaskResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -16206,7 +17362,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 sort_ascending?: string
               }
             }
-            output: { data?: TaskCompact[] | undefined }
+            output: { data?: TaskCompact[] }
             outputFormat: 'json'
             status: 200
           }
@@ -16573,7 +17729,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { team_membership_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TeamMembershipCompact | undefined }
+            output: { data?: TeamMembershipCompact }
             outputFormat: 'json'
             status: 200
           }
@@ -16633,7 +17789,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TeamMembershipCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TeamMembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -16730,7 +17886,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TeamMembershipCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TeamMembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -16813,7 +17969,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TeamMembershipCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TeamMembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -16893,15 +18049,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TeamRequestInput }
+              json: { data?: TeamRequest }
             }
-            output: { data?: TeamResponse | undefined }
+            output: { data?: TeamResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TeamRequestInput }
+              json: { data?: TeamRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -16909,7 +18065,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TeamRequestInput }
+              json: { data?: TeamRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -16917,7 +18073,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TeamRequestInput }
+              json: { data?: TeamRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -16925,7 +18081,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TeamRequestInput }
+              json: { data?: TeamRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -16933,7 +18089,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TeamRequestInput }
+              json: { data?: TeamRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -16947,7 +18103,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TeamResponse | undefined }
+            output: { data?: TeamResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -16995,15 +18151,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamRequestInput } }
-            output: { data?: TeamResponse | undefined }
+            } & { json: { data?: TeamRequest } }
+            output: { data?: TeamResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamRequestInput } }
+            } & { json: { data?: TeamRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -17011,7 +18167,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamRequestInput } }
+            } & { json: { data?: TeamRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -17019,7 +18175,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamRequestInput } }
+            } & { json: { data?: TeamRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -17027,7 +18183,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamRequestInput } }
+            } & { json: { data?: TeamRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -17035,7 +18191,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamRequestInput } }
+            } & { json: { data?: TeamRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -17053,7 +18209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TeamCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TeamCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -17136,7 +18292,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 organization: string
               }
             }
-            output: { data?: TeamCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TeamCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -17217,15 +18373,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamAddUserRequestInput } }
-            output: { data?: TeamMembershipCompact | undefined }
+            } & { json: { data?: TeamAddUserRequest } }
+            output: { data?: TeamMembershipCompact }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamAddUserRequestInput } }
+            } & { json: { data?: TeamAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -17233,7 +18389,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamAddUserRequestInput } }
+            } & { json: { data?: TeamAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -17241,7 +18397,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamAddUserRequestInput } }
+            } & { json: { data?: TeamAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -17249,7 +18405,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamAddUserRequestInput } }
+            } & { json: { data?: TeamAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -17257,7 +18413,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TeamAddUserRequestInput } }
+            } & { json: { data?: TeamAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -17268,15 +18424,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { team_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TeamRemoveUserRequestInput }
+              json: { data?: TeamRemoveUserRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { team_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TeamRemoveUserRequestInput }
+              json: { data?: TeamRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17284,7 +18440,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { team_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TeamRemoveUserRequestInput }
+              json: { data?: TeamRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17292,7 +18448,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { team_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TeamRemoveUserRequestInput }
+              json: { data?: TeamRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17300,7 +18456,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { team_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TeamRemoveUserRequestInput }
+              json: { data?: TeamRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17308,7 +18464,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { team_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: TeamRemoveUserRequestInput }
+              json: { data?: TeamRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17322,7 +18478,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { time_period_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TimePeriodBase | undefined }
+            output: { data?: TimePeriodBase }
             outputFormat: 'json'
             status: 200
           }
@@ -17382,7 +18538,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: TimePeriodCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: TimePeriodCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -17474,7 +18630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TimeTrackingCategoryResponse | undefined }
+            output: { data?: TimeTrackingCategoryResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -17522,15 +18678,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TimeTrackingCategoryUpdateRequestInput } }
-            output: { data?: TimeTrackingCategoryResponse | undefined }
+            } & { json: { data?: TimeTrackingCategoryUpdateRequest } }
+            output: { data?: TimeTrackingCategoryResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TimeTrackingCategoryUpdateRequestInput } }
+            } & { json: { data?: TimeTrackingCategoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -17538,7 +18694,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TimeTrackingCategoryUpdateRequestInput } }
+            } & { json: { data?: TimeTrackingCategoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -17546,7 +18702,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TimeTrackingCategoryUpdateRequestInput } }
+            } & { json: { data?: TimeTrackingCategoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -17554,7 +18710,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TimeTrackingCategoryUpdateRequestInput } }
+            } & { json: { data?: TimeTrackingCategoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -17562,7 +18718,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: TimeTrackingCategoryUpdateRequestInput } }
+            } & { json: { data?: TimeTrackingCategoryUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -17572,7 +18728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { time_tracking_category_gid: string } } & {
               query: { opt_pretty?: unknown }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -17631,10 +18787,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: TimeTrackingEntryCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: TimeTrackingEntryCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -17728,10 +18881,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: TimeTrackingCategoryCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: TimeTrackingCategoryCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -17813,15 +18963,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TimeTrackingCategoryCreateRequestInput }
+              json: { data?: TimeTrackingCategoryCreateRequest }
             }
-            output: { data?: TimeTrackingCategoryResponse | undefined }
+            output: { data?: TimeTrackingCategoryResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TimeTrackingCategoryCreateRequestInput }
+              json: { data?: TimeTrackingCategoryCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17829,7 +18979,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TimeTrackingCategoryCreateRequestInput }
+              json: { data?: TimeTrackingCategoryCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17837,7 +18987,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TimeTrackingCategoryCreateRequestInput }
+              json: { data?: TimeTrackingCategoryCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17845,7 +18995,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TimeTrackingCategoryCreateRequestInput }
+              json: { data?: TimeTrackingCategoryCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17853,7 +19003,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: TimeTrackingCategoryCreateRequestInput }
+              json: { data?: TimeTrackingCategoryCreateRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -17872,10 +19022,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: TimeTrackingEntryCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: TimeTrackingEntryCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -17948,15 +19095,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CreateTimeTrackingEntryRequestInput } }
-            output: { data?: TimeTrackingEntryBase | undefined }
+            } & { json: { data?: CreateTimeTrackingEntryRequest } }
+            output: { data?: TimeTrackingEntryBase }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CreateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: CreateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -17964,7 +19111,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CreateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: CreateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -17972,7 +19119,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CreateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: CreateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -17980,7 +19127,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CreateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: CreateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -17988,7 +19135,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CreateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: CreateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -17996,7 +19143,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: CreateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: CreateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -18009,7 +19156,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TimeTrackingEntryBase | undefined }
+            output: { data?: TimeTrackingEntryBase }
             outputFormat: 'json'
             status: 200
           }
@@ -18057,15 +19204,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimeTrackingEntryRequestInput } }
-            output: { data?: TimeTrackingEntryBase | undefined }
+            } & { json: { data?: UpdateTimeTrackingEntryRequest } }
+            output: { data?: TimeTrackingEntryBase }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: UpdateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -18073,7 +19220,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: UpdateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -18081,7 +19228,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: UpdateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -18089,7 +19236,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: UpdateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -18097,7 +19244,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: UpdateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -18105,7 +19252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimeTrackingEntryRequestInput } }
+            } & { json: { data?: UpdateTimeTrackingEntryRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -18115,7 +19262,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { time_tracking_entry_gid: string } } & {
               query: { opt_pretty?: unknown }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -18189,10 +19336,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: TimeTrackingEntryCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: TimeTrackingEntryCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -18336,7 +19480,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: TimesheetApprovalStatusResponse | undefined }
+            output: { data?: TimesheetApprovalStatusResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -18384,15 +19528,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimesheetApprovalStatusRequestInput } }
-            output: { data?: TimesheetApprovalStatusResponse | undefined }
+            } & { json: { data?: UpdateTimesheetApprovalStatusRequest } }
+            output: { data?: TimesheetApprovalStatusResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimesheetApprovalStatusRequestInput } }
+            } & { json: { data?: UpdateTimesheetApprovalStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -18400,7 +19544,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimesheetApprovalStatusRequestInput } }
+            } & { json: { data?: UpdateTimesheetApprovalStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -18408,7 +19552,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimesheetApprovalStatusRequestInput } }
+            } & { json: { data?: UpdateTimesheetApprovalStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 402
@@ -18416,7 +19560,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimesheetApprovalStatusRequestInput } }
+            } & { json: { data?: UpdateTimesheetApprovalStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -18424,7 +19568,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimesheetApprovalStatusRequestInput } }
+            } & { json: { data?: UpdateTimesheetApprovalStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -18432,7 +19576,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { timesheet_approval_status_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UpdateTimesheetApprovalStatusRequestInput } }
+            } & { json: { data?: UpdateTimesheetApprovalStatusRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -18455,10 +19599,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: {
-              data?: TimesheetApprovalStatusCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: TimesheetApprovalStatusCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -18555,15 +19696,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CreateTimesheetApprovalStatusRequestInput }
+              json: { data?: CreateTimesheetApprovalStatusRequest }
             }
-            output: { data?: TimesheetApprovalStatusResponse | undefined }
+            output: { data?: TimesheetApprovalStatusResponse }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CreateTimesheetApprovalStatusRequestInput }
+              json: { data?: CreateTimesheetApprovalStatusRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -18571,7 +19712,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CreateTimesheetApprovalStatusRequestInput }
+              json: { data?: CreateTimesheetApprovalStatusRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -18579,7 +19720,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CreateTimesheetApprovalStatusRequestInput }
+              json: { data?: CreateTimesheetApprovalStatusRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -18587,7 +19728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CreateTimesheetApprovalStatusRequestInput }
+              json: { data?: CreateTimesheetApprovalStatusRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -18595,7 +19736,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CreateTimesheetApprovalStatusRequestInput }
+              json: { data?: CreateTimesheetApprovalStatusRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -18603,7 +19744,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: CreateTimesheetApprovalStatusRequestInput }
+              json: { data?: CreateTimesheetApprovalStatusRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -18635,7 +19776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: AsanaNamedResource[] | undefined }
+            output: { data?: AsanaNamedResource[] }
             outputFormat: 'json'
             status: 200
           }
@@ -18777,7 +19918,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { user_task_list_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: UserTaskListCompact | undefined }
+            output: { data?: UserTaskListCompact }
             outputFormat: 'json'
             status: 200
           }
@@ -18829,7 +19970,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace: string }
             }
-            output: { data?: UserTaskListCompact | undefined }
+            output: { data?: UserTaskListCompact }
             outputFormat: 'json'
             status: 200
           }
@@ -18888,7 +20029,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: UserCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: UserCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -18975,7 +20116,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace?: string }
             }
-            output: { data?: UserResponse | undefined }
+            output: { data?: UserResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -19023,15 +20164,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace?: string }
-            } & { json: { data?: UserUpdateRequestInput } }
-            output: { data?: UserResponse | undefined }
+            } & { json: { data?: UserUpdateRequest } }
+            output: { data?: UserResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace?: string }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -19039,7 +20180,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace?: string }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -19047,7 +20188,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace?: string }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -19055,7 +20196,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace?: string }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -19063,7 +20204,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; workspace?: string }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -19089,7 +20230,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
               }
             }
-            output: { data?: AsanaNamedResource[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: AsanaNamedResource[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -19206,7 +20347,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { team_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; offset?: string }
             }
-            output: { data?: UserCompact[] | undefined }
+            output: { data?: UserCompact[] }
             outputFormat: 'json'
             status: 200
           }
@@ -19258,7 +20399,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown; offset?: string }
             }
-            output: { data?: UserCompact[] | undefined }
+            output: { data?: UserCompact[] }
             outputFormat: 'json'
             status: 200
           }
@@ -19310,7 +20451,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workspace_gid: string; user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: UserResponse | undefined }
+            output: { data?: UserResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -19358,15 +20499,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string; user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UserUpdateRequestInput } }
-            output: { data?: UserResponse | undefined }
+            } & { json: { data?: UserUpdateRequest } }
+            output: { data?: UserResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { workspace_gid: string; user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -19374,7 +20515,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string; user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -19382,7 +20523,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string; user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -19390,7 +20531,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string; user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -19398,7 +20539,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string; user_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: UserUpdateRequestInput } }
+            } & { json: { data?: UserUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -19418,7 +20559,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 opt_pretty?: unknown
               }
             }
-            output: { data?: WebhookResponse[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: WebhookResponse[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -19500,15 +20641,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: WebhookRequestInput }
+              json: { data?: WebhookRequest }
             }
-            output: { data?: WebhookResponse | undefined; 'X-Hook-Secret'?: string | undefined }
+            output: { data?: WebhookResponse; 'X-Hook-Secret'?: string }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: WebhookRequestInput }
+              json: { data?: WebhookRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -19516,7 +20657,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: WebhookRequestInput }
+              json: { data?: WebhookRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -19524,7 +20665,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: WebhookRequestInput }
+              json: { data?: WebhookRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -19532,7 +20673,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: WebhookRequestInput }
+              json: { data?: WebhookRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -19540,7 +20681,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { opt_fields?: unknown; opt_pretty?: unknown } } & {
-              json: { data?: WebhookRequestInput }
+              json: { data?: WebhookRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -19554,7 +20695,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { webhook_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: WebhookResponse | undefined }
+            output: { data?: WebhookResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -19602,15 +20743,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WebhookUpdateRequestInput } }
-            output: { data?: WebhookResponse | undefined }
+            } & { json: { data?: WebhookUpdateRequest } }
+            output: { data?: WebhookResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { webhook_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WebhookUpdateRequestInput } }
+            } & { json: { data?: WebhookUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -19618,7 +20759,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WebhookUpdateRequestInput } }
+            } & { json: { data?: WebhookUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -19626,7 +20767,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WebhookUpdateRequestInput } }
+            } & { json: { data?: WebhookUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -19634,7 +20775,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WebhookUpdateRequestInput } }
+            } & { json: { data?: WebhookUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -19642,7 +20783,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WebhookUpdateRequestInput } }
+            } & { json: { data?: WebhookUpdateRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -19650,7 +20791,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { webhook_gid: string } } & { query: { opt_pretty?: unknown } }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -19692,7 +20833,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workspace_membership_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: WorkspaceMembershipResponse | undefined }
+            output: { data?: WorkspaceMembershipResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -19749,10 +20890,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: {
-              data?: WorkspaceMembershipCompact[] | undefined
-              next_page?: NextPage | undefined
-            }
+            output: { data?: WorkspaceMembershipCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -19834,10 +20972,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             offset?: string
           }
         }
-        output: {
-          data?: WorkspaceMembershipCompact[] | undefined
-          next_page?: NextPage | undefined
-        }
+        output: { data?: WorkspaceMembershipCompact[]; next_page?: NextPage }
         outputFormat: 'json'
         status: 200
       }
@@ -19854,7 +20989,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 offset?: string
               }
             }
-            output: { data?: WorkspaceCompact[] | undefined; next_page?: NextPage | undefined }
+            output: { data?: WorkspaceCompact[]; next_page?: NextPage }
             outputFormat: 'json'
             status: 200
           }
@@ -19931,7 +21066,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
             }
-            output: { data?: WorkspaceResponse | undefined }
+            output: { data?: WorkspaceResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -19979,15 +21114,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceCompactInput } }
-            output: { data?: WorkspaceResponse | undefined }
+            } & { json: { data?: WorkspaceCompact } }
+            output: { data?: WorkspaceResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceCompactInput } }
+            } & { json: { data?: WorkspaceCompact } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -19995,7 +21130,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceCompactInput } }
+            } & { json: { data?: WorkspaceCompact } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -20003,7 +21138,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceCompactInput } }
+            } & { json: { data?: WorkspaceCompact } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -20011,7 +21146,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceCompactInput } }
+            } & { json: { data?: WorkspaceCompact } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -20019,7 +21154,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceCompactInput } }
+            } & { json: { data?: WorkspaceCompact } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -20031,15 +21166,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceAddUserRequestInput } }
-            output: { data?: UserBaseResponse | undefined }
+            } & { json: { data?: WorkspaceAddUserRequest } }
+            output: { data?: UserBaseResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceAddUserRequestInput } }
+            } & { json: { data?: WorkspaceAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
@@ -20047,7 +21182,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceAddUserRequestInput } }
+            } & { json: { data?: WorkspaceAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
@@ -20055,7 +21190,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceAddUserRequestInput } }
+            } & { json: { data?: WorkspaceAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
@@ -20063,7 +21198,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceAddUserRequestInput } }
+            } & { json: { data?: WorkspaceAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 404
@@ -20071,7 +21206,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace_gid: string } } & {
               query: { opt_fields?: unknown; opt_pretty?: unknown }
-            } & { json: { data?: WorkspaceAddUserRequestInput } }
+            } & { json: { data?: WorkspaceAddUserRequest } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -20082,15 +21217,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { workspace_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: WorkspaceRemoveUserRequestInput }
+              json: { data?: WorkspaceRemoveUserRequest }
             }
-            output: { data?: EmptyResponse | undefined }
+            output: { data?: EmptyResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { workspace_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: WorkspaceRemoveUserRequestInput }
+              json: { data?: WorkspaceRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -20098,7 +21233,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: WorkspaceRemoveUserRequestInput }
+              json: { data?: WorkspaceRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -20106,7 +21241,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: WorkspaceRemoveUserRequestInput }
+              json: { data?: WorkspaceRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -20114,7 +21249,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: WorkspaceRemoveUserRequestInput }
+              json: { data?: WorkspaceRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -20122,7 +21257,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace_gid: string } } & { query: { opt_pretty?: unknown } } & {
-              json: { data?: WorkspaceRemoveUserRequestInput }
+              json: { data?: WorkspaceRemoveUserRequest }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -20136,11 +21271,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workspace_gid: string } } & {
               query: { opt_pretty?: unknown; sync?: string }
             }
-            output: {
-              data?: EventResponse[] | undefined
-              sync?: string | undefined
-              has_more?: boolean | undefined
-            }
+            output: { data?: EventResponse[]; sync?: string; has_more?: boolean }
             outputFormat: 'json'
             status: 200
           }

@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteIntegrationMappingsSlackIntegrationMappingIdRoute,
-  deleteIntegrationMappingsTeamsIntegrationMappingIdRoute,
   getIntegrationMappingsSlackRoute,
-  getIntegrationMappingsTeamsRoute,
   postIntegrationMappingsSlackRoute,
-  postIntegrationMappingsTeamsRoute,
   putIntegrationMappingsSlackIntegrationMappingIdRoute,
+  deleteIntegrationMappingsSlackIntegrationMappingIdRoute,
+  getIntegrationMappingsTeamsRoute,
+  postIntegrationMappingsTeamsRoute,
   putIntegrationMappingsTeamsIntegrationMappingIdRoute,
+  deleteIntegrationMappingsTeamsIntegrationMappingIdRoute,
 } from '../routes'
 
 export const getIntegrationMappingsSlackRouteHandler: RouteHandler<

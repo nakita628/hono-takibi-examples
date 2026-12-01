@@ -2634,13 +2634,6 @@ export async function deleteTeamsUsernamePipelinesConfigVariablesVariableUuid(
   )
 }
 
-export async function getTeamsUsernameSearchCode(
-  args: InferRequestType<(typeof client.teams)[':username']['search']['code']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.teams[':username'].search.code.$get(args, options))
-}
-
 export async function getUser(options?: ClientRequestOptions) {
   return await parseResponse(client.user.$get(undefined, options))
 }
@@ -2813,13 +2806,6 @@ export async function deleteUsersSelectedUserPropertiesAppKeyPropertyName(
   return await parseResponse(
     client.users[':selected_user'].properties[':app_key'][':property_name'].$delete(args, options),
   )
-}
-
-export async function getUsersSelectedUserSearchCode(
-  args: InferRequestType<(typeof client.users)[':selected_user']['search']['code']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.users[':selected_user'].search.code.$get(args, options))
 }
 
 export async function getUsersSelectedUserSshKeys(
@@ -3408,13 +3394,6 @@ export async function getWorkspacesWorkspacePullrequestsSelectedUser(
   return await parseResponse(
     client.workspaces[':workspace'].pullrequests[':selected_user'].$get(args, options),
   )
-}
-
-export async function getWorkspacesWorkspaceSearchCode(
-  args: InferRequestType<(typeof client.workspaces)[':workspace']['search']['code']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.workspaces[':workspace'].search.code.$get(args, options))
 }
 
 export async function getWorkspacesWorkspaceSettingsGpgPublicKey(

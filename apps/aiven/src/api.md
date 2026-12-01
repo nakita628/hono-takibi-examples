@@ -3102,7 +3102,7 @@ curl https://api.aiven.io/project/string/ai-gateway/usage \
 
 <p><blockquote>This endpoint <b>may be changed or removed at any time</b>. Don't use it in production environments.</blockquote><p>
 
-<p>A row with no <code>key_id</code> is the whole project's usage for that time bucket and model, and is reported only when no <code>key_id</code> is asked for. A bucket nothing was spent on is left out rather than reported as zeroes. Both ends of the range must fall on a UTC minute. A bucket that the range cuts holds only the usage inside the range. A range on whole UTC hours at hour or day granularity is read from the hourly totals, which keep the whole history but take up to about 15 minutes to show recent usage. Any other range is read from the requests themselves, which are up to date but kept for 3 months only. The cost is an estimate at the rates the catalogue lists now, not what was charged at the time: the input outside the prompt cache, the tokens read from and written to it, and the output, each at a rate of its own. A model the catalogue no longer lists keeps its usage and is reported with no cost at all.</p>
+<p>A row with no <code>key_id</code> is the whole project's usage for that time bucket and model, and is reported only when no <code>key_id</code> is asked for. A bucket nothing was spent on is left out rather than reported as zeroes. Both ends of the range must fall on a UTC minute. A bucket that the range cuts holds only the usage inside the range. A range on whole UTC hours at hour or day granularity is read from the hourly totals, which keep the whole history but take up to about 15 minutes to show recent usage. Any other range is read from the requests themselves, which are up to date but kept for 3 months only. The cost is an estimate at the rates the catalogue lists now, not what was charged at the time: the input outside the prompt cache, the tokens read from and written to it, and the output, each at a rate of its own. A model the catalogue no longer lists keeps its usage and is reported with no cost at all. Token totals keep the counts the provider reported. <code>usage_unknown_request_count</code> counts requests missing provider counts, and <code>usage_unknown</code> lists the affected fields with their request counts. Their estimated cost can be incomplete. <code>usage_unchecked_request_count</code> counts records stored before completeness tracking or with unreadable completeness data. Older history is not checked retrospectively.</p>
 
 <h3 id="get-how-many-tokens-a-project-has-spent-on-the-ai-gateway-per-key-minute-hour-or-day-and-model-parameters">Parameters</h3>
 
@@ -3140,7 +3140,15 @@ curl https://api.aiven.io/project/string/ai-gateway/usage \
       "request_count": 0,
       "timestamp": "string",
       "total_tokens": 0,
-      "uncached_input_tokens": 0
+      "uncached_input_tokens": 0,
+      "usage_unchecked_request_count": 0,
+      "usage_unknown": [
+        {
+          "field": "input_tokens",
+          "request_count": 0
+        }
+      ],
+      "usage_unknown_request_count": 0
     }
   ]
 }
@@ -8328,7 +8336,8 @@ tokenAuth & oauth2 ( Scopes: accounts:read billing:read )
 > Code samples
 
 ```bash
-curl 'https://api.aiven.io/billing-group/string/invoice/string/csv?cookie=string'
+curl 'https://api.aiven.io/billing-group/string/invoice/string/csv?cookie=string' \
+  -H 'Accept: application/json'
 ```
 
 `GET /billing-group/{billing_group_id}/invoice/{invoice_number}/csv`
@@ -8348,11 +8357,45 @@ This operation is deprecated
 |cookie|query|string|true|Download cookie signature.|
 |project|query|string|false|Project name. Only required if the provided cookie comes from the Project Billing API.|
 
+> Example responses
+
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="get-a-single-invoice-as-a-csv-of-invoice-lines-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returns a CSV report|Inline|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="get-a-single-invoice-as-a-csv-of-invoice-lines-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="success">
 This operation does not require authentication
@@ -8365,7 +8408,8 @@ This operation does not require authentication
 > Code samples
 
 ```bash
-curl https://api.aiven.io/billing-group/string/invoice/string/string
+curl https://api.aiven.io/billing-group/string/invoice/string/string \
+  -H 'Accept: application/json'
 ```
 
 `GET /billing-group/{billing_group_id}/invoice/{invoice_number}/{download_cookie}`
@@ -8384,11 +8428,45 @@ This operation is deprecated
 |invoice_number|path|string|true|Invoice number|
 |download_cookie|path|string|true|Authentication cookie for file download|
 
+> Example responses
+
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="download-pdf-invoice-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returns a PDF report|Inline|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="download-pdf-invoice-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="success">
 This operation does not require authentication
@@ -8446,11 +8524,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="get-a-single-invoice-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupInvoiceGetResponse](#schemabillinggroupinvoicegetresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="get-a-single-invoice-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8520,11 +8630,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="get-invoice-lines-for-a-single-invoice-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupInvoiceLinesListResponse](#schemabillinggroupinvoicelineslistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="get-invoice-lines-for-a-single-invoice-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8592,11 +8734,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="get-invoices-generated-for-billing-group-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[BillingGroupInvoiceListResponse](#schemabillinggroupinvoicelistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="get-invoices-generated-for-billing-group-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11588,7 +11762,7 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-connectors \
 
 `GET /organization/{organization_id}/kafka-connect/custom-connectors`
 
-<p>Returns one entry per plugin_name, combining plugin metadata, the latest non-deleted file version (by semver), the distinct connector class types from that version, the total deployment_count across all versions (from user_config, synchronous), and the configuration_count of services actively running a connector class from this plugin (from service_state, collected asynchronously every ~15 minutes). Optionally filtered to a single plugin via plugin_name.</p>
+<p>Returns one entry per plugin_name, combining plugin metadata, the latest non-deleted file version (by semver), the distinct plugin class types from that version, the total deployment_count across all versions (from user_config, synchronous), and the configuration_count of services actively running a connector class from this plugin (from service_state, collected asynchronously every ~15 minutes). Optionally filtered to a single plugin via plugin_name.</p>
 
 <h3 id="list-custom-connectors-available-in-the-organization-parameters">Parameters</h3>
 
@@ -11694,7 +11868,7 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugin-classe
   "description": "string",
   "doc_url": "string",
   "plugin_class": "string",
-  "plugin_class_type": "source",
+  "plugin_class_type": "converter",
   "title": "string",
   "updated_at": "string",
   "updated_by": "string"
@@ -11801,7 +11975,7 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugin-classe
   "description": "string",
   "doc_url": "string",
   "plugin_class": "string",
-  "plugin_class_type": "source",
+  "plugin_class_type": "converter",
   "title": "string",
   "updated_at": "string",
   "updated_by": "string"
@@ -11915,7 +12089,7 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugin-classe
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -11967,7 +12141,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 tokenAuth & oauth2 ( Scopes: accounts:read )
 </aside>
 
-## List connector classes for a plugin, deduplicated by retaining the class from the latest non-deleted file version (by semver)
+## List plugin classes for a plugin, deduplicated by retaining the class from the latest non-deleted file version (by semver)
 
 <a id="opIdKafkaConnectCustomPluginClassListByName"></a>
 
@@ -11981,9 +12155,9 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugins/strin
 
 `GET /organization/{organization_id}/kafka-connect/custom-plugins/{plugin_name}/classes`
 
-<p>Only connector classes of type source or sink are returned. Returns an empty list if the plugin exists but all file versions are soft-deleted.</p>
+<p>Only classes of type source, sink, transformation, predicate, converter or header_converter are returned. Returns an empty list if the plugin exists but all file versions are soft-deleted.</p>
 
-<h3 id="list-connector-classes-for-a-plugin-deduplicated-by-retaining-the-class-from-the-latest-non-deleted-file-version-by-semver-parameters">Parameters</h3>
+<h3 id="list-plugin-classes-for-a-plugin-deduplicated-by-retaining-the-class-from-the-latest-non-deleted-file-version-by-semver-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -12004,7 +12178,7 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugins/strin
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -12027,14 +12201,14 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugins/strin
 }
 ```
 
-<h3 id="list-connector-classes-for-a-plugin-deduplicated-by-retaining-the-class-from-the-latest-non-deleted-file-version-by-semver-responses">Responses</h3>
+<h3 id="list-plugin-classes-for-a-plugin-deduplicated-by-retaining-the-class-from-the-latest-non-deleted-file-version-by-semver-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[KafkaConnectCustomPluginClassListByNameResponse](#schemakafkaconnectcustompluginclasslistbynameresponse)|
 |404|Not Found|Resource not found|Inline|
 
-<h3 id="list-connector-classes-for-a-plugin-deduplicated-by-retaining-the-class-from-the-latest-non-deleted-file-version-by-semver-responseschema">Response Schema</h3>
+<h3 id="list-plugin-classes-for-a-plugin-deduplicated-by-retaining-the-class-from-the-latest-non-deleted-file-version-by-semver-responseschema">Response Schema</h3>
 
 Status Code **404**
 
@@ -12397,7 +12571,7 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugin-files/
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -12743,7 +12917,7 @@ curl https://api.aiven.io/organization/string/kafka-connect/custom-plugin-files/
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -21351,7 +21525,10 @@ curl https://api.aiven.io/organization/string/application/vcs-integrations/strin
                     "client_secret": "stringst",
                     "issuer_url": "string",
                     "name": "string"
-                  }
+                  },
+                  "scopes": [
+                    "string"
+                  ]
                 }
               }
             ],
@@ -21711,11 +21888,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="list-users-credit-cards-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[UserCreditCardsListResponse](#schemausercreditcardslistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="list-users-credit-cards-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21774,11 +21983,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="add-credit-card-for-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[UserCreditCardAddResponse](#schemausercreditcardaddresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="add-credit-card-for-user-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21843,11 +22084,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="update-users-credit-card-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[UserCreditCardUpdateResponse](#schemausercreditcardupdateresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="update-users-credit-card-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21898,11 +22171,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="delete-users-credit-card-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[UserCreditCardDeleteResponse](#schemausercreditcarddeleteresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="delete-users-credit-card-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -25234,11 +25539,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="list-credits-available-to-the-project-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[ProjectCreditsListResponse](#schemaprojectcreditslistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="list-credits-available-to-the-project-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -25307,7 +25644,8 @@ tokenAuth & oauth2 ( Scopes: projects:write billing:write )
 > Code samples
 
 ```bash
-curl https://api.aiven.io/project/string/invoice/string/string
+curl https://api.aiven.io/project/string/invoice/string/string \
+  -H 'Accept: application/json'
 ```
 
 `GET /project/{project}/invoice/{invoice_number}/{download_cookie}`
@@ -25326,11 +25664,45 @@ This operation is deprecated
 |invoice_number|path|string|true|Invoice number|
 |download_cookie|path|string|true|Authentication cookie for file download|
 
+> Example responses
+
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="download-pdf-invoice-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returns a PDF report|Inline|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="download-pdf-invoice-1-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="success">
 This operation does not require authentication
@@ -25397,11 +25769,43 @@ This operation is deprecated
 }
 ```
 
+> 410 Response
+
+```json
+{
+  "message": "string",
+  "errors": [
+    {
+      "message": "string",
+      "error_code": "retired_api_endpoint"
+    }
+  ]
+}
+```
+
 <h3 id="list-project-invoices-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Response|[ProjectInvoiceListResponse](#schemaprojectinvoicelistresponse)|
+|410|Gone|URI no longer exists and has been permanently removed|Inline|
+
+<h3 id="list-project-invoices-responseschema">Response Schema</h3>
+
+Status Code **410**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+|errors|[object]|false|none|none|
+|» message|string|false|none|none|
+|» error_code|string|false|none|retired_api_endpoint: This endpoint has been removed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» error_code|retired_api_endpoint|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44559,6 +44963,7 @@ curl https://api.aiven.io/project/string/service \
 |» » integration_type|clickhouse_credentials|
 |» » integration_type|clickhouse_kafka|
 |» » integration_type|clickhouse_postgresql|
+|» » integration_type|context_catalog_postgresql|
 |» » integration_type|dashboard|
 |» » integration_type|datadog|
 |» » integration_type|datahub_metadata_ingestion|
@@ -49615,6 +50020,7 @@ curl https://api.aiven.io/project/string/integration \
 |» integration_type|clickhouse_credentials|
 |» integration_type|clickhouse_kafka|
 |» integration_type|clickhouse_postgresql|
+|» integration_type|context_catalog_postgresql|
 |» integration_type|dashboard|
 |» integration_type|datadog|
 |» integration_type|datahub_metadata_ingestion|
@@ -54713,7 +55119,15 @@ AIGatewayProjectBudgetSetResponse
       "request_count": 0,
       "timestamp": "string",
       "total_tokens": 0,
-      "uncached_input_tokens": 0
+      "uncached_input_tokens": 0,
+      "usage_unchecked_request_count": 0,
+      "usage_unknown": [
+        {
+          "field": "input_tokens",
+          "request_count": 0
+        }
+      ],
+      "usage_unknown_request_count": 0
     }
   ]
 }
@@ -59478,7 +59892,7 @@ KafkaConnectCustomConnectorsListResponse
   "description": "string",
   "doc_url": "string",
   "plugin_class": "string",
-  "plugin_class_type": "source",
+  "plugin_class_type": "converter",
   "title": "string",
   "updated_at": "string",
   "updated_by": "string"
@@ -59496,8 +59910,8 @@ KafkaConnectCustomPluginClassGetResponse
 |created_by|string|true|none|Email address of the user who created this entity.|
 |description|string|false|none|Optional user-provided description of the plugin class.|
 |doc_url|string|false|none|URL to the plugin class documentation.|
-|plugin_class|string|true|none|Fully qualified connector class name. Immutable after creation.|
-|plugin_class_type|string|true|none|Type of plugin class: source, sink, transformation.|
+|plugin_class|string|true|none|Fully qualified plugin class name. Immutable after creation.|
+|plugin_class_type|string|true|none|Type of plugin class: source, sink, transformation, predicate, converter, header_converter.|
 |title|string|true|none|Human-readable plugin class title.|
 |updated_at|string|true|none|Last update timestamp in ISO 8601 format, always in UTC.|
 |updated_by|string|false|none|Email address of the user who last updated this entity.|
@@ -59506,8 +59920,11 @@ KafkaConnectCustomPluginClassGetResponse
 
 |Property|Value|
 |---|---|
-|plugin_class_type|source|
+|plugin_class_type|converter|
+|plugin_class_type|header_converter|
+|plugin_class_type|predicate|
 |plugin_class_type|sink|
+|plugin_class_type|source|
 |plugin_class_type|transformation|
 
 <h2 id="tocS_KafkaConnectCustomPluginClassListResponse">KafkaConnectCustomPluginClassListResponse</h2>
@@ -59527,7 +59944,7 @@ KafkaConnectCustomPluginClassGetResponse
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -59561,7 +59978,7 @@ KafkaConnectCustomPluginClassListResponse
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -59620,7 +60037,7 @@ KafkaConnectCustomPluginClassUpdateRequestBody
   "description": "string",
   "doc_url": "string",
   "plugin_class": "string",
-  "plugin_class_type": "source",
+  "plugin_class_type": "converter",
   "title": "string",
   "updated_at": "string",
   "updated_by": "string"
@@ -59638,8 +60055,8 @@ KafkaConnectCustomPluginClassUpdateResponse
 |created_by|string|true|none|Email address of the user who created this entity.|
 |description|string|false|none|Optional user-provided description of the plugin class.|
 |doc_url|string|false|none|URL to the plugin class documentation.|
-|plugin_class|string|true|none|Fully qualified connector class name. Immutable after creation.|
-|plugin_class_type|string|true|none|Type of plugin class: source, sink, transformation.|
+|plugin_class|string|true|none|Fully qualified plugin class name. Immutable after creation.|
+|plugin_class_type|string|true|none|Type of plugin class: source, sink, transformation, predicate, converter, header_converter.|
 |title|string|true|none|Human-readable plugin class title.|
 |updated_at|string|true|none|Last update timestamp in ISO 8601 format, always in UTC.|
 |updated_by|string|false|none|Email address of the user who last updated this entity.|
@@ -59648,8 +60065,11 @@ KafkaConnectCustomPluginClassUpdateResponse
 
 |Property|Value|
 |---|---|
-|plugin_class_type|source|
+|plugin_class_type|converter|
+|plugin_class_type|header_converter|
+|plugin_class_type|predicate|
 |plugin_class_type|sink|
+|plugin_class_type|source|
 |plugin_class_type|transformation|
 
 <h2 id="tocS_KafkaConnectCustomPluginFileClassListResponse">KafkaConnectCustomPluginFileClassListResponse</h2>
@@ -59669,7 +60089,7 @@ KafkaConnectCustomPluginClassUpdateResponse
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -59811,7 +60231,7 @@ KafkaConnectCustomPluginFileCreateResponse
       "description": "string",
       "doc_url": "string",
       "plugin_class": "string",
-      "plugin_class_type": "source",
+      "plugin_class_type": "converter",
       "title": "string",
       "updated_at": "string",
       "updated_by": "string"
@@ -61635,6 +62055,7 @@ OrganizationVpcPeeringConnectionCreateResponse
 |state|REJECTED_BY_PEER|
 |vpc_peering_connection_type|aws-tgw-vpc-attachment|
 |vpc_peering_connection_type|aws-vpc-peering-connection|
+|vpc_peering_connection_type|azure-vhub-vnet-connection|
 |vpc_peering_connection_type|azure-vnet-peering|
 |vpc_peering_connection_type|do-vpc-peering|
 |vpc_peering_connection_type|google-vpc-peering|
@@ -61725,6 +62146,7 @@ OrganizationVpcPeeringConnectionDeleteByIdResponse
 |state|REJECTED_BY_PEER|
 |vpc_peering_connection_type|aws-tgw-vpc-attachment|
 |vpc_peering_connection_type|aws-vpc-peering-connection|
+|vpc_peering_connection_type|azure-vhub-vnet-connection|
 |vpc_peering_connection_type|azure-vnet-peering|
 |vpc_peering_connection_type|do-vpc-peering|
 |vpc_peering_connection_type|google-vpc-peering|
@@ -63871,7 +64293,10 @@ VcsIntegrationRepositoryFileScanRequestBody
                     "client_secret": "stringst",
                     "issuer_url": "string",
                     "name": "string"
-                  }
+                  },
+                  "scopes": [
+                    "string"
+                  ]
                 }
               }
             ],
@@ -66059,6 +66484,7 @@ VpcPeeringConnectionCreateResponse
 |state|REJECTED_BY_PEER|
 |vpc_peering_connection_type|aws-tgw-vpc-attachment|
 |vpc_peering_connection_type|aws-vpc-peering-connection|
+|vpc_peering_connection_type|azure-vhub-vnet-connection|
 |vpc_peering_connection_type|azure-vnet-peering|
 |vpc_peering_connection_type|do-vpc-peering|
 |vpc_peering_connection_type|google-vpc-peering|
@@ -66149,6 +66575,7 @@ VpcPeeringConnectionDeleteResponse
 |state|REJECTED_BY_PEER|
 |vpc_peering_connection_type|aws-tgw-vpc-attachment|
 |vpc_peering_connection_type|aws-vpc-peering-connection|
+|vpc_peering_connection_type|azure-vhub-vnet-connection|
 |vpc_peering_connection_type|azure-vnet-peering|
 |vpc_peering_connection_type|do-vpc-peering|
 |vpc_peering_connection_type|google-vpc-peering|
@@ -66355,6 +66782,7 @@ VpcPeeringConnectionWithRegionDeleteResponse
 |state|REJECTED_BY_PEER|
 |vpc_peering_connection_type|aws-tgw-vpc-attachment|
 |vpc_peering_connection_type|aws-vpc-peering-connection|
+|vpc_peering_connection_type|azure-vhub-vnet-connection|
 |vpc_peering_connection_type|azure-vnet-peering|
 |vpc_peering_connection_type|do-vpc-peering|
 |vpc_peering_connection_type|google-vpc-peering|
@@ -66445,6 +66873,7 @@ VpcPeeringConnectionWithResourceGroupDeleteResponse
 |state|REJECTED_BY_PEER|
 |vpc_peering_connection_type|aws-tgw-vpc-attachment|
 |vpc_peering_connection_type|aws-vpc-peering-connection|
+|vpc_peering_connection_type|azure-vhub-vnet-connection|
 |vpc_peering_connection_type|azure-vnet-peering|
 |vpc_peering_connection_type|do-vpc-peering|
 |vpc_peering_connection_type|google-vpc-peering|
@@ -81674,6 +82103,7 @@ ServiceIntegrationCreateRequestBody
 |integration_type|clickhouse_credentials|
 |integration_type|clickhouse_kafka|
 |integration_type|clickhouse_postgresql|
+|integration_type|context_catalog_postgresql|
 |integration_type|dashboard|
 |integration_type|datadog|
 |integration_type|datahub_metadata_ingestion|

@@ -31,6 +31,10 @@ export function getBudgetsKey() {
   return ['budgets'] as const
 }
 
+export function getCommandKey() {
+  return ['command'] as const
+}
+
 export function getCustomFieldsKey() {
   return ['custom_fields'] as const
 }
@@ -1606,6 +1610,1715 @@ export function useDeleteBudgetsBudgetGid<TError = unknown>(options?: {
         _: Key,
         { arg }: { arg: InferRequestType<(typeof client.budgets)[':budget_gid']['$delete']> },
       ) => parseResponse(client.budgets[':budget_gid'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostCommandCodingAgentSessionsKey() {
+  return ['command', '/command/coding_agent_sessions', 'POST'] as const
+}
+
+export function usePostCommandCodingAgentSessions<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agent_sessions.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.command.coding_agent_sessions.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandCodingAgentSessionsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.command.coding_agent_sessions.$post> },
+      ) => parseResponse(client.command.coding_agent_sessions.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandCodingAgentSessionsSessionGidKey(
+  args: InferRequestType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>,
+) {
+  return ['command', '/command/coding_agent_sessions/:session_gid', args] as const
+}
+
+export function useGetCommandCodingAgentSessionsSessionGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandCodingAgentSessionsSessionGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.command.coding_agent_sessions[':session_gid'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandCodingAgentSessionsSessionGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandCodingAgentSessionsSessionGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.command.coding_agent_sessions[':session_gid'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetCommandCodingAgentsKey(
+  args: InferRequestType<typeof client.command.coding_agents.$get>,
+) {
+  return ['command', '/command/coding_agents', args] as const
+}
+
+export function useGetCommandCodingAgents<TError = unknown>(
+  args: InferRequestType<typeof client.command.coding_agents.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandCodingAgentsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.coding_agents.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandCodingAgents<TError = unknown>(
+  args: InferRequestType<typeof client.command.coding_agents.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandCodingAgentsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.coding_agents.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostCommandLabelsKey() {
+  return ['command', '/command/labels', 'POST'] as const
+}
+
+export function usePostCommandLabels<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.labels.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.command.labels.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandLabelsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.command.labels.$post> }) =>
+        parseResponse(client.command.labels.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteCommandLabelsLabelGidKey() {
+  return ['command', '/command/labels/:label_gid', 'DELETE'] as const
+}
+
+export function useDeleteCommandLabelsLabelGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.labels)[':label_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.labels)[':label_gid']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteCommandLabelsLabelGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.command.labels)[':label_gid']['$delete']> },
+      ) => parseResponse(client.command.labels[':label_gid'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandReleasesKey(
+  args: InferRequestType<typeof client.command.releases.$get>,
+) {
+  return ['command', '/command/releases', args] as const
+}
+
+export function useGetCommandReleases<TError = unknown>(
+  args: InferRequestType<typeof client.command.releases.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandReleasesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.releases.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandReleases<TError = unknown>(
+  args: InferRequestType<typeof client.command.releases.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandReleasesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.releases.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostCommandReleasesKey() {
+  return ['command', '/command/releases', 'POST'] as const
+}
+
+export function usePostCommandReleases<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.command.releases.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandReleasesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.command.releases.$post> }) =>
+        parseResponse(client.command.releases.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandReleasesReleaseGidKey(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['$get']>,
+) {
+  return ['command', '/command/releases/:release_gid', args] as const
+}
+
+export function useGetCommandReleasesReleaseGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandReleasesReleaseGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.releases[':release_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandReleasesReleaseGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandReleasesReleaseGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.releases[':release_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutCommandReleasesReleaseGidKey() {
+  return ['command', '/command/releases/:release_gid', 'PUT'] as const
+}
+
+export function usePutCommandReleasesReleaseGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutCommandReleasesReleaseGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.command.releases)[':release_gid']['$put']> },
+      ) => parseResponse(client.command.releases[':release_gid'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteCommandReleasesReleaseGidKey() {
+  return ['command', '/command/releases/:release_gid', 'DELETE'] as const
+}
+
+export function useDeleteCommandReleasesReleaseGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteCommandReleasesReleaseGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.command.releases)[':release_gid']['$delete']> },
+      ) => parseResponse(client.command.releases[':release_gid'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandReleasesReleaseGidTicketsKey(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>,
+) {
+  return ['command', '/command/releases/:release_gid/tickets', args] as const
+}
+
+export function useGetCommandReleasesReleaseGidTickets<TError = unknown>(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandReleasesReleaseGidTicketsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.command.releases[':release_gid'].tickets.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandReleasesReleaseGidTickets<TError = unknown>(
+  args: InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandReleasesReleaseGidTicketsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.command.releases[':release_gid'].tickets.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostCommandReleasesReleaseGidTicketsAddKey() {
+  return ['command', '/command/releases/:release_gid/tickets/add', 'POST'] as const
+}
+
+export function usePostCommandReleasesReleaseGidTicketsAdd<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['add']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['add']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandReleasesReleaseGidTicketsAddKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.command.releases)[':release_gid']['tickets']['add']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.command.releases[':release_gid'].tickets.add.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostCommandReleasesReleaseGidTicketsRemoveKey() {
+  return ['command', '/command/releases/:release_gid/tickets/remove', 'POST'] as const
+}
+
+export function usePostCommandReleasesReleaseGidTicketsRemove<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandReleasesReleaseGidTicketsRemoveKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.command.releases[':release_gid'].tickets.remove.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostCommandReleasesReleaseGidTeamspacesAddKey() {
+  return ['command', '/command/releases/:release_gid/teamspaces/add', 'POST'] as const
+}
+
+export function usePostCommandReleasesReleaseGidTeamspacesAdd<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandReleasesReleaseGidTeamspacesAddKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.command.releases[':release_gid'].teamspaces.add.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostCommandReleasesReleaseGidTeamspacesRemoveKey() {
+  return ['command', '/command/releases/:release_gid/teamspaces/remove', 'POST'] as const
+}
+
+export function usePostCommandReleasesReleaseGidTeamspacesRemove<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandReleasesReleaseGidTeamspacesRemoveKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.command.releases[':release_gid'].teamspaces.remove.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandTeamspacesKey(
+  args: InferRequestType<typeof client.command.teamspaces.$get>,
+) {
+  return ['command', '/command/teamspaces', args] as const
+}
+
+export function useGetCommandTeamspaces<TError = unknown>(
+  args: InferRequestType<typeof client.command.teamspaces.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTeamspacesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.teamspaces.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandTeamspaces<TError = unknown>(
+  args: InferRequestType<typeof client.command.teamspaces.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTeamspacesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.teamspaces.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostCommandTeamspacesKey() {
+  return ['command', '/command/teamspaces', 'POST'] as const
+}
+
+export function usePostCommandTeamspaces<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.command.teamspaces.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandTeamspacesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.command.teamspaces.$post> }) =>
+        parseResponse(client.command.teamspaces.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandTeamspacesTeamspaceGidKey(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>,
+) {
+  return ['command', '/command/teamspaces/:teamspace_gid', args] as const
+}
+
+export function useGetCommandTeamspacesTeamspaceGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTeamspacesTeamspaceGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.command.teamspaces[':teamspace_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandTeamspacesTeamspaceGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTeamspacesTeamspaceGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.command.teamspaces[':teamspace_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutCommandTeamspacesTeamspaceGidKey() {
+  return ['command', '/command/teamspaces/:teamspace_gid', 'PUT'] as const
+}
+
+export function usePutCommandTeamspacesTeamspaceGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutCommandTeamspacesTeamspaceGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']> },
+      ) => parseResponse(client.command.teamspaces[':teamspace_gid'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteCommandTeamspacesTeamspaceGidKey() {
+  return ['command', '/command/teamspaces/:teamspace_gid', 'DELETE'] as const
+}
+
+export function useDeleteCommandTeamspacesTeamspaceGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteCommandTeamspacesTeamspaceGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>
+        },
+      ) => parseResponse(client.command.teamspaces[':teamspace_gid'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandTeamspacesTeamspaceGidTicketsKey(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>,
+) {
+  return ['command', '/command/teamspaces/:teamspace_gid/tickets', args] as const
+}
+
+export function useGetCommandTeamspacesTeamspaceGidTickets<TError = unknown>(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTeamspacesTeamspaceGidTicketsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.command.teamspaces[':teamspace_gid'].tickets.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandTeamspacesTeamspaceGidTickets<TError = unknown>(
+  args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTeamspacesTeamspaceGidTicketsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.command.teamspaces[':teamspace_gid'].tickets.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostCommandTicketsKey() {
+  return ['command', '/command/tickets', 'POST'] as const
+}
+
+export function usePostCommandTickets<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.tickets.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.command.tickets.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandTicketsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.command.tickets.$post> }) =>
+        parseResponse(client.command.tickets.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandTicketsTicketGidKey(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$get']>,
+) {
+  return ['command', '/command/tickets/:ticket_gid', args] as const
+}
+
+export function useGetCommandTicketsTicketGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTicketsTicketGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.tickets[':ticket_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandTicketsTicketGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTicketsTicketGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.tickets[':ticket_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutCommandTicketsTicketGidKey() {
+  return ['command', '/command/tickets/:ticket_gid', 'PUT'] as const
+}
+
+export function usePutCommandTicketsTicketGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutCommandTicketsTicketGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$put']> },
+      ) => parseResponse(client.command.tickets[':ticket_gid'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteCommandTicketsTicketGidKey() {
+  return ['command', '/command/tickets/:ticket_gid', 'DELETE'] as const
+}
+
+export function useDeleteCommandTicketsTicketGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteCommandTicketsTicketGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$delete']> },
+      ) => parseResponse(client.command.tickets[':ticket_gid'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostCommandTicketsTicketGidLabelsAddKey() {
+  return ['command', '/command/tickets/:ticket_gid/labels/add', 'POST'] as const
+}
+
+export function usePostCommandTicketsTicketGidLabelsAdd<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandTicketsTicketGidLabelsAddKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']
+          >
+        },
+      ) =>
+        parseResponse(client.command.tickets[':ticket_gid'].labels.add.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostCommandTicketsTicketGidLabelsRemoveKey() {
+  return ['command', '/command/tickets/:ticket_gid/labels/remove', 'POST'] as const
+}
+
+export function usePostCommandTicketsTicketGidLabelsRemove<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandTicketsTicketGidLabelsRemoveKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.command.tickets[':ticket_gid'].labels.remove.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetCommandTodosTodoGidKey(
+  args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$get']>,
+) {
+  return ['command', '/command/todos/:todo_gid', args] as const
+}
+
+export function useGetCommandTodosTodoGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTodosTodoGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.todos[':todo_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCommandTodosTodoGid<TError = unknown>(
+  args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCommandTodosTodoGidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.command.todos[':todo_gid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutCommandTodosTodoGidKey() {
+  return ['command', '/command/todos/:todo_gid', 'PUT'] as const
+}
+
+export function usePutCommandTodosTodoGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.todos)[':todo_gid']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutCommandTodosTodoGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.command.todos)[':todo_gid']['$put']> },
+      ) => parseResponse(client.command.todos[':todo_gid'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteCommandTodosTodoGidKey() {
+  return ['command', '/command/todos/:todo_gid', 'DELETE'] as const
+}
+
+export function useDeleteCommandTodosTodoGid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.todos)[':todo_gid']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteCommandTodosTodoGidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.command.todos)[':todo_gid']['$delete']> },
+      ) => parseResponse(client.command.todos[':todo_gid'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostCommandTicketsTicketGidTodosKey() {
+  return ['command', '/command/tickets/:ticket_gid/todos', 'POST'] as const
+}
+
+export function usePostCommandTicketsTicketGidTodos<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostCommandTicketsTicketGidTodosKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>
+        },
+      ) => parseResponse(client.command.tickets[':ticket_gid'].todos.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }

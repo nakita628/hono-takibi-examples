@@ -10699,7 +10699,8 @@ Checks the status of a given application task.
 
 ```json
 {
-  "status": "published"
+  "status": "published",
+  "pendingTask": false
 }
 ```
 
@@ -10784,7 +10785,8 @@ The indexing tasks' responses include a task ID that you can use to check the st
 
 ```json
 {
-  "status": "published"
+  "status": "published",
+  "pendingTask": false
 }
 ```
 
@@ -11226,7 +11228,8 @@ All Algolia write operations are asynchronous. When you make a request for a wri
 
 ```json
 {
-  "status": "published"
+  "status": "published",
+  "pendingTask": false
 }
 ```
 
@@ -11279,7 +11282,8 @@ Wait for a application-level task to complete.
 
 ```json
 {
-  "status": "published"
+  "status": "published",
+  "pendingTask": false
 }
 ```
 
@@ -11603,7 +11607,7 @@ This method replaces all records without downtime. It performs these operations:
 
 Notes:
 - Use the `safe` parameter to run these (asynchronous) operations in sequence.
-- If there's an error during one of these steps, the temporary index isn't deleted.
+- The method waits for every ingestion event of the pushed records to succeed before replacing your original index. If ingestion of any record batch fails (for example, the event status is `failed` or `critical`), the method throws an error, leaves your original index untouched, and tries to delete the temporary index.
 - This operation is rate-limited.
 - This method creates a temporary index, which temporarily doubles your record count.
 - Algolia doesn't count the three days with the highest number of records toward your monthly usage.
@@ -11867,7 +11871,7 @@ Helper: Similar to the `saveObjects` method but requires a Push connector (https
 |---|---|---|---|---|
 |indexName|query|string|true|The `indexName` to save `objects` into.|
 |objects|query|[object]|true|The objects to save in the index.|
-|waitForTasks|query|boolean|false|Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.|
+|waitForTasks|query|boolean|false|Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. When `true`, the method throws an error if the ingestion event of any batch doesn't succeed (for example, its status is `failed` or `critical`).|
 |batchSize|query|integer|false|The size of the chunk of `objects`. The number of `batch` calls will be equal to `length(objects) / batchSize`. Defaults to 1,000.|
 |requestOptions|query|object|false|The request options to pass to the `batch` method.|
 
@@ -12101,7 +12105,7 @@ Helper: Similar to the `partialUpdateObjects` method but requires a Push connect
 |indexName|query|string|true|The `indexName` where to update `objects`.|
 |objects|query|[object]|true|The objects to update.|
 |createIfNotExists|query|boolean|false|To be provided if non-existing objects are passed, otherwise, the call will fail.|
-|waitForTasks|query|boolean|false|Whether to wait until every `batch` task has been processed. This may take longer but is more reliable.|
+|waitForTasks|query|boolean|false|Whether to wait until every `batch` task has been processed. This may take longer but is more reliable. When `true`, the method throws an error if the ingestion event of any batch doesn't succeed (for example, its status is `failed` or `critical`).|
 |batchSize|query|integer|false|The size of the chunk of `objects`. The number of `batch` calls will be equal to `length(objects) / batchSize`. Defaults to 1,000.|
 |requestOptions|query|object|false|The request options to pass to the `batch` method.|
 
@@ -22576,7 +22580,8 @@ Task status, `published` if the task is completed, `notPublished` otherwise.
 
 ```json
 {
-  "status": "published"
+  "status": "published",
+  "pendingTask": false
 }
 ```
 
@@ -22585,6 +22590,7 @@ Task status, `published` if the task is completed, `notPublished` otherwise.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |status|[taskStatus](#schemataskstatus)|true|none|Task status, `published` if the task is completed, `notPublished` otherwise.|
+|pendingTask|boolean|false|none|**Deprecated.** Indicates whether the index has pending tasks. This value is deprecated and always `false`. Don't use it.|
 
 #### Enumerated Values
 
@@ -23241,12 +23247,12 @@ An event describe a step of the task execution flow.
 |type|log|
 |type|transform|
 
-<h2 id="tocS_CreatedAt2">CreatedAt2</h2>
+<h2 id="tocS_CreatedAt">CreatedAt</h2>
 <!-- backwards compatibility -->
-<a id="schemacreatedat2"></a>
-<a id="schema_CreatedAt2"></a>
-<a id="tocScreatedat2"></a>
-<a id="tocscreatedat2"></a>
+<a id="schemacreatedat-1"></a>
+<a id="schema_CreatedAt"></a>
+<a id="tocScreatedat-1"></a>
+<a id="tocscreatedat-1"></a>
 
 ```json
 "string"
@@ -23293,7 +23299,7 @@ Date and time when the resource was created, in RFC 3339 format.
 |data|[object]|false|none|This field is always null when used with the Push endpoint.<br>When used for a source discover or source validate run, it will include the sampled data of the source.<br>|
 |events|[[Event](#schemaevent)]|false|none|in case of error, observability events will be added to the response.|
 |message|string|false|none|a message describing the outcome of the operation that has been ran (push, discover or validate) run.|
-|createdAt|[CreatedAt2](#schemacreatedat2)|false|none|Date and time when the resource was created, in RFC 3339 format.|
+|createdAt|[CreatedAt](#schemacreatedat-1)|false|none|Date and time when the resource was created, in RFC 3339 format.|
 
 <h2 id="tocS_replaceAllObjectsWithTransformationResponse">replaceAllObjectsWithTransformationResponse</h2>
 <!-- backwards compatibility -->

@@ -1,15 +1,15 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCryptoCertificatekeypairsKpUuidIndexRoute,
   getCryptoCertificatekeypairsIndexRoute,
+  postCryptoCertificatekeypairsIndexRoute,
   getCryptoCertificatekeypairsKpUuidIndexRoute,
+  putCryptoCertificatekeypairsKpUuidIndexRoute,
+  patchCryptoCertificatekeypairsKpUuidIndexRoute,
+  deleteCryptoCertificatekeypairsKpUuidIndexRoute,
   getCryptoCertificatekeypairsKpUuidUsedByIndexRoute,
   getCryptoCertificatekeypairsKpUuidViewCertificateIndexRoute,
   getCryptoCertificatekeypairsKpUuidViewPrivateKeyIndexRoute,
-  patchCryptoCertificatekeypairsKpUuidIndexRoute,
   postCryptoCertificatekeypairsGenerateIndexRoute,
-  postCryptoCertificatekeypairsIndexRoute,
-  putCryptoCertificatekeypairsKpUuidIndexRoute,
 } from '../routes'
 
 export const getCryptoCertificatekeypairsIndexRouteHandler: RouteHandler<

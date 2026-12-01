@@ -140,6 +140,8 @@ BIN Lookup API is available through a Postman collection. Click the button below
 |» countryCode|body|string|false|The shopper country code.<br><br>Format: [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)<br>Example: NL or DE|
 |» encryptedCardNumber|body|string|false|The encrypted card number.|
 |» merchantAccount|body|string|true|The merchant account identifier, with which you want to process the transaction.|
+|» shopperReference|body|string|false|Your reference to uniquely identify the shopper that owns the `storedPaymentMethodId`. Required when `storedPaymentMethodId` is provided.|
+|» storedPaymentMethodId|body|string|false|The unique identifier of the stored payment method to look up, as returned by [`/storedPaymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/get/storedPaymentMethods). Use this to get the details of a stored card that is not present at charge time.<br><br>When provided, `shopperReference` is required and you must not include `cardNumber` or `encryptedCardNumber`.|
 |» supportedBrands|body|[string]|false|The card brands you support. This is the [`brands`](https://docs.adyen.com/api-explorer/Checkout/latest/post/paymentMethods#responses-200-paymentMethods-brands) array from your [`/paymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/post/paymentMethods) response. <br><br>If not included, our API uses the ones configured for your merchant account and, if provided, the country code.|
 
 > Example responses
@@ -7690,6 +7692,8 @@ This operation does not require authentication
   "countryCode": "string",
   "encryptedCardNumber": "string",
   "merchantAccount": "string",
+  "shopperReference": "string",
+  "storedPaymentMethodId": "string",
   "supportedBrands": [
     "string"
   ]
@@ -7704,6 +7708,8 @@ This operation does not require authentication
 |countryCode|string|false|none|The shopper country code.<br><br>Format: [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)<br>Example: NL or DE|
 |encryptedCardNumber|string|false|none|The encrypted card number.|
 |merchantAccount|string|true|none|The merchant account identifier, with which you want to process the transaction.|
+|shopperReference|string|false|none|Your reference to uniquely identify the shopper that owns the `storedPaymentMethodId`. Required when `storedPaymentMethodId` is provided.|
+|storedPaymentMethodId|string|false|none|The unique identifier of the stored payment method to look up, as returned by [`/storedPaymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/get/storedPaymentMethods). Use this to get the details of a stored card that is not present at charge time.<br><br>When provided, `shopperReference` is required and you must not include `cardNumber` or `encryptedCardNumber`.|
 |supportedBrands|[string]|false|none|The card brands you support. This is the [`brands`](https://docs.adyen.com/api-explorer/Checkout/latest/post/paymentMethods#responses-200-paymentMethods-brands) array from your [`/paymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/post/paymentMethods) response. <br><br>If not included, our API uses the ones configured for your merchant account and, if provided, the country code.|
 
 <h2 id="tocS_CardDetailsResponse">CardDetailsResponse</h2>

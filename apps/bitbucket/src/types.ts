@@ -1,24 +1,10 @@
 type Error = {
   type: string
-  error?:
-    | { message: string; detail?: string | undefined; data?: { [x: string]: unknown } | undefined }
-    | undefined
+  error?: { message: string; detail?: string; data?: { [key: string]: unknown } }
 }
 type SubjectTypes = {
-  repository?:
-    | {
-        links?:
-          | { events?: { href?: string | undefined; name?: string | undefined } | undefined }
-          | undefined
-      }
-    | undefined
-  workspace?:
-    | {
-        links?:
-          | { events?: { href?: string | undefined; name?: string | undefined } | undefined }
-          | undefined
-      }
-    | undefined
+  repository?: { links?: { events?: { href?: string; name?: string } } }
+  workspace?: { links?: { events?: { href?: string; name?: string } } }
 }
 type HookEvent = {
   event?:
@@ -51,217 +37,161 @@ type HookEvent = {
     | 'repo:push'
     | 'repo:transfer'
     | 'repo:updated'
-    | undefined
-  category?: string | undefined
-  label?: string | undefined
-  description?: string | undefined
+  category?: string
+  label?: string
+  description?: string
 }
 type PaginatedHookEvents = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: HookEvent[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: HookEvent[]
 }
-type Link = { href?: string | undefined; name?: string | undefined }
-type AccountLinks = { avatar?: Link | undefined }
-type Account = {
+type Object = { type: string }
+type Link = { href?: string; name?: string }
+type AccountLinks = { avatar?: Link }
+type Account = Object & {
+  links?: AccountLinks
+  created_on?: string
+  display_name?: string
+  uuid?: string
+}
+type TeamLinks = AccountLinks & {
+  self?: Link
+  html?: Link
+  members?: Link
+  projects?: Link
+  repositories?: Link
+}
+type Team = Account & { links?: TeamLinks }
+type Project = Object & {
+  links?: { html?: { href?: string; name?: string }; avatar?: { href?: string; name?: string } }
+  uuid?: string
+  key?: string
+  owner?: Team
+  name?: string
+  description?: string
+  is_private?: boolean
+  created_on?: string
+  updated_on?: string
+  has_publicly_visible_repos?: boolean
+  enforced_signed_commits?: boolean
+}
+type Author = Object & { raw?: string; user?: Account }
+type Committer = Object & { raw?: string; user?: Account }
+type BaseCommit = Object & {
+  hash?: string
+  date?: string
+  author?: Author
+  committer?: Committer
+  message?: string
+  summary?: { raw?: string; markup?: 'markdown' | 'creole' | 'plaintext'; html?: string }
+  parents?: BaseCommit[]
+}
+type Participant = Object & {
+  user?: Account
+  role?: 'PARTICIPANT' | 'REVIEWER'
+  approved?: boolean
+  state?: 'approved' | 'changes_requested' | null
+  participated_on?: string
+}
+type Commit = BaseCommit & { repository?: Repository; participants?: Participant[] }
+type Ref = {
   type: string
-  links?: AccountLinks | undefined
-  created_on?: string | undefined
-  display_name?: string | undefined
-  uuid?: string | undefined
+  links?: {
+    self?: { href?: string; name?: string }
+    commits?: { href?: string; name?: string }
+    html?: { href?: string; name?: string }
+  }
+  name?: string
+  target?: Commit
 }
-type TeamLinks = {
-  avatar?: Link | undefined
-  self?: Link | undefined
-  html?: Link | undefined
-  members?: Link | undefined
-  projects?: Link | undefined
-  repositories?: Link | undefined
+type Branch = Ref & {
+  merge_strategies?: (
+    | 'merge_commit'
+    | 'squash'
+    | 'fast_forward'
+    | 'squash_fast_forward'
+    | 'rebase_fast_forward'
+    | 'rebase_merge'
+  )[]
+  default_merge_strategy?: string
 }
-type Team = {
-  type: string
-  links?: TeamLinks | undefined
-  created_on?: string | undefined
-  display_name?: string | undefined
-  uuid?: string | undefined
-}
-type Project = {
-  type: string
-  links?:
-    | {
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        avatar?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  uuid?: string | undefined
-  key?: string | undefined
-  owner?: Team | undefined
-  name?: string | undefined
-  description?: string | undefined
-  is_private?: boolean | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  has_publicly_visible_repos?: boolean | undefined
-  enforced_signed_commits?: boolean | undefined
-}
-type Author = { type: string; raw?: string | undefined; user?: Account | undefined }
-type Committer = { type: string; raw?: string | undefined; user?: Account | undefined }
-type BaseCommit = {
-  type: string
-  hash?: string | undefined
-  date?: string | undefined
-  author?: Author | undefined
-  committer?: Committer | undefined
-  message?: string | undefined
-  summary?:
-    | {
-        raw?: string | undefined
-        markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-        html?: string | undefined
-      }
-    | undefined
-  parents?: BaseCommit[] | undefined
-}
-type Participant = {
-  type: string
-  user?: Account | undefined
-  role?: 'PARTICIPANT' | 'REVIEWER' | undefined
-  approved?: boolean | undefined
-  state?: 'approved' | 'changes_requested' | null | undefined
-  participated_on?: string | undefined
-}
-type Commit = {
-  type: string
-  hash?: string | undefined
-  date?: string | undefined
-  author?: Author | undefined
-  committer?: Committer | undefined
-  message?: string | undefined
-  summary?:
-    | {
-        raw?: string | undefined
-        markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-        html?: string | undefined
-      }
-    | undefined
-  parents?: BaseCommit[] | undefined
-  repository?: Repository | undefined
-  participants?: Participant[] | undefined
-}
-type Branch = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        commits?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  name?: string | undefined
-  target?: Commit | undefined
-  merge_strategies?:
-    | (
-        | 'merge_commit'
-        | 'squash'
-        | 'fast_forward'
-        | 'squash_fast_forward'
-        | 'rebase_fast_forward'
-        | 'rebase_merge'
-      )[]
-    | undefined
-  default_merge_strategy?: string | undefined
-}
-type Repository = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        avatar?: { href?: string | undefined; name?: string | undefined } | undefined
-        pullrequests?: { href?: string | undefined; name?: string | undefined } | undefined
-        commits?: { href?: string | undefined; name?: string | undefined } | undefined
-        forks?: { href?: string | undefined; name?: string | undefined } | undefined
-        watchers?: { href?: string | undefined; name?: string | undefined } | undefined
-        downloads?: { href?: string | undefined; name?: string | undefined } | undefined
-        clone?: { href?: string | undefined; name?: string | undefined }[] | undefined
-        hooks?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  uuid?: string | undefined
-  full_name?: string | undefined
-  is_private?: boolean | undefined
-  parent?: Repository | undefined
-  scm?: 'git' | undefined
-  owner?: Account | undefined
-  name?: string | undefined
-  description?: string | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  size?: number | undefined
-  language?: string | undefined
-  has_issues?: boolean | undefined
-  has_wiki?: boolean | undefined
-  fork_policy?: 'allow_forks' | 'no_public_forks' | 'no_forks' | undefined
-  enforced_signed_commits?: boolean | undefined
-  project?: Project | undefined
-  mainbranch?: Branch | undefined
+type Repository = Object & {
+  links?: {
+    self?: { href?: string; name?: string }
+    html?: { href?: string; name?: string }
+    avatar?: { href?: string; name?: string }
+    pullrequests?: { href?: string; name?: string }
+    commits?: { href?: string; name?: string }
+    forks?: { href?: string; name?: string }
+    watchers?: { href?: string; name?: string }
+    downloads?: { href?: string; name?: string }
+    clone?: { href?: string; name?: string }[]
+    hooks?: { href?: string; name?: string }
+  }
+  uuid?: string
+  full_name?: string
+  is_private?: boolean
+  parent?: Repository
+  scm?: 'git'
+  owner?: Account
+  name?: string
+  description?: string
+  created_on?: string
+  updated_on?: string
+  size?: number
+  language?: string
+  has_issues?: boolean
+  has_wiki?: boolean
+  fork_policy?: 'allow_forks' | 'no_public_forks' | 'no_forks'
+  enforced_signed_commits?: boolean
+  project?: Project
+  mainbranch?: Branch
 }
 type PaginatedRepositories = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Repository[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Repository[]
 }
-type Workspace = {
-  type: string
-  links?:
-    | {
-        avatar?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        members?: { href?: string | undefined; name?: string | undefined } | undefined
-        owners?: { href?: string | undefined; name?: string | undefined } | undefined
-        projects?: { href?: string | undefined; name?: string | undefined } | undefined
-        repositories?: { href?: string | undefined; name?: string | undefined } | undefined
-        snippets?: { href?: string | undefined; name?: string | undefined } | undefined
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  uuid?: string | undefined
-  name?: string | undefined
-  slug?: string | undefined
-  is_private?: boolean | undefined
-  is_personal?: boolean | undefined
-  enforced_signed_commits?: boolean | undefined
-  is_privacy_enforced?: boolean | undefined
-  forking_mode?: 'allow_forks' | 'internal_only' | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
+type Workspace = Object & {
+  links?: {
+    avatar?: { href?: string; name?: string }
+    html?: { href?: string; name?: string }
+    members?: { href?: string; name?: string }
+    owners?: { href?: string; name?: string }
+    projects?: { href?: string; name?: string }
+    repositories?: { href?: string; name?: string }
+    snippets?: { href?: string; name?: string }
+    self?: { href?: string; name?: string }
+  }
+  uuid?: string
+  name?: string
+  slug?: string
+  is_private?: boolean
+  is_personal?: boolean
+  enforced_signed_commits?: boolean
+  is_privacy_enforced?: boolean
+  forking_mode?: 'allow_forks' | 'internal_only'
+  created_on?: string
+  updated_on?: string
 }
-type Group = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  owner?: Account | undefined
-  workspace?: Workspace | undefined
-  name?: string | undefined
-  slug?: string | undefined
-  full_slug?: string | undefined
+type Group = Object & {
+  links?: { self?: { href?: string; name?: string }; html?: { href?: string; name?: string } }
+  owner?: Account
+  workspace?: Workspace
+  name?: string
+  slug?: string
+  full_slug?: string
 }
-type Branchrestriction = {
-  type: string
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  id?: number | undefined
+type Branchrestriction = Object & {
+  links?: { self?: { href?: string; name?: string } }
+  id?: number
   kind:
     | 'push'
     | 'delete'
@@ -282,457 +212,321 @@ type Branchrestriction = {
     | 'allow_auto_merge_when_builds_pass'
     | 'require_all_comments_resolved'
   branch_match_kind: 'branching_model' | 'glob'
-  branch_type?:
-    | 'feature'
-    | 'bugfix'
-    | 'release'
-    | 'hotfix'
-    | 'development'
-    | 'production'
-    | undefined
+  branch_type?: 'feature' | 'bugfix' | 'release' | 'hotfix' | 'development' | 'production'
   pattern: string
-  pipelines_source_branches?: string[] | undefined
-  value?: number | undefined
-  users?: Account[] | undefined
-  groups?: Group[] | undefined
+  pipelines_source_branches?: string[]
+  value?: number
+  users?: Account[]
+  groups?: Group[]
 }
 type PaginatedBranchrestrictions = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Branchrestriction[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Branchrestriction[]
 }
-type BranchingModel = {
-  type: string
-  branch_types?: { kind: 'feature' | 'bugfix' | 'release' | 'hotfix'; prefix: string }[] | undefined
-  development?: { branch?: Branch | undefined; name: string; use_mainbranch: boolean } | undefined
-  production?: { branch?: Branch | undefined; name: string; use_mainbranch: boolean } | undefined
+type BranchingModel = Object & {
+  branch_types?: { kind: 'feature' | 'bugfix' | 'release' | 'hotfix'; prefix: string }[]
+  development?: { branch?: Branch; name: string; use_mainbranch: boolean }
+  production?: { branch?: Branch; name: string; use_mainbranch: boolean }
 }
-type BranchingModelSettings = {
-  type: string
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  branch_types?:
-    | {
-        enabled?: boolean | undefined
-        kind: 'feature' | 'bugfix' | 'release' | 'hotfix'
-        prefix?: string | undefined
-      }[]
-    | undefined
-  development?:
-    | {
-        is_valid?: boolean | undefined
-        name?: string | undefined
-        use_mainbranch?: boolean | undefined
-      }
-    | undefined
-  production?:
-    | {
-        is_valid?: boolean | undefined
-        name?: string | undefined
-        use_mainbranch?: boolean | undefined
-        enabled?: boolean | undefined
-      }
-    | undefined
+type BranchingModelSettings = Object & {
+  links?: { self?: { href?: string; name?: string } }
+  branch_types?: {
+    enabled?: boolean
+    kind: 'feature' | 'bugfix' | 'release' | 'hotfix'
+    prefix?: string
+  }[]
+  development?: { is_valid?: boolean; name?: string; use_mainbranch?: boolean }
+  production?: { is_valid?: boolean; name?: string; use_mainbranch?: boolean; enabled?: boolean }
 }
-type Comment = {
-  type: string
-  id?: bigint | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  content?:
-    | {
-        raw?: string | undefined
-        markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-        html?: string | undefined
-      }
-    | undefined
-  user?: Account | undefined
-  deleted?: boolean | undefined
-  parent?: Comment | undefined
-  inline?:
-    | {
-        from?: number | undefined
-        to?: number | undefined
-        start_from?: number | undefined
-        start_to?: number | undefined
-        path: string
-      }
-    | undefined
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        code?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
+type Comment = Object & {
+  id?: bigint
+  created_on?: string
+  updated_on?: string
+  content?: { raw?: string; markup?: 'markdown' | 'creole' | 'plaintext'; html?: string }
+  user?: Account
+  deleted?: boolean
+  parent?: Comment
+  inline?: { from?: number; to?: number; start_from?: number; start_to?: number; path: string }
+  links?: {
+    self?: { href?: string; name?: string }
+    html?: { href?: string; name?: string }
+    code?: { href?: string; name?: string }
+  }
 }
-type CommitComment = {
-  type: string
-  id?: bigint | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  content?:
-    | {
-        raw?: string | undefined
-        markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-        html?: string | undefined
-      }
-    | undefined
-  user?: Account | undefined
-  deleted?: boolean | undefined
-  parent?: Comment | undefined
-  inline?:
-    | {
-        from?: number | undefined
-        to?: number | undefined
-        start_from?: number | undefined
-        start_to?: number | undefined
-        path: string
-      }
-    | undefined
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        code?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  commit?: Commit | undefined
-}
+type CommitComment = Comment & { commit?: Commit }
 type PaginatedCommitComments = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: CommitComment[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: CommitComment[]
 }
-type ApplicationProperty = { _attributes?: ('public' | 'read_only')[] | undefined }
+type ApplicationProperty = { _attributes?: ('public' | 'read_only')[] }
 type PullrequestEndpoint = {
-  repository?: Repository | undefined
-  branch?:
-    | {
-        name?: string | undefined
-        merge_strategies?:
-          | (
-              | 'merge_commit'
-              | 'squash'
-              | 'fast_forward'
-              | 'squash_fast_forward'
-              | 'rebase_fast_forward'
-              | 'rebase_merge'
-            )[]
-          | undefined
-        default_merge_strategy?: string | undefined
-      }
-    | undefined
-  commit?: { hash?: string | undefined } | undefined
+  repository?: Repository
+  branch?: {
+    name?: string
+    merge_strategies?: (
+      | 'merge_commit'
+      | 'squash'
+      | 'fast_forward'
+      | 'squash_fast_forward'
+      | 'rebase_fast_forward'
+      | 'rebase_merge'
+    )[]
+    default_merge_strategy?: string
+  }
+  commit?: { hash?: string }
 }
-type Pullrequest = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        commits?: { href?: string | undefined; name?: string | undefined } | undefined
-        approve?: { href?: string | undefined; name?: string | undefined } | undefined
-        diff?: { href?: string | undefined; name?: string | undefined } | undefined
-        diffstat?: { href?: string | undefined; name?: string | undefined } | undefined
-        comments?: { href?: string | undefined; name?: string | undefined } | undefined
-        activity?: { href?: string | undefined; name?: string | undefined } | undefined
-        merge?: { href?: string | undefined; name?: string | undefined } | undefined
-        decline?: { href?: string | undefined; name?: string | undefined } | undefined
-        mergeability_checks?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  id?: number | undefined
-  title?: string | undefined
-  rendered?:
-    | {
-        title?:
-          | {
-              raw?: string | undefined
-              markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-              html?: string | undefined
-            }
-          | undefined
-        description?:
-          | {
-              raw?: string | undefined
-              markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-              html?: string | undefined
-            }
-          | undefined
-        reason?:
-          | {
-              raw?: string | undefined
-              markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-              html?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
-  summary?:
-    | {
-        raw?: string | undefined
-        markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-        html?: string | undefined
-      }
-    | undefined
-  state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' | undefined
-  author?: Account | undefined
-  source?: PullrequestEndpoint | undefined
-  destination?: PullrequestEndpoint | undefined
-  merge_commit?: { hash?: string | undefined } | undefined
-  comment_count?: number | undefined
-  task_count?: number | undefined
-  close_source_branch?: boolean | undefined
-  closed_by?: Account | undefined
-  reason?: string | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  reviewers?: Account[] | undefined
-  participants?: Participant[] | undefined
-  draft?: boolean | undefined
-  queued?: boolean | undefined
+type Pullrequest = Object & {
+  links?: {
+    self?: { href?: string; name?: string }
+    html?: { href?: string; name?: string }
+    commits?: { href?: string; name?: string }
+    approve?: { href?: string; name?: string }
+    diff?: { href?: string; name?: string }
+    diffstat?: { href?: string; name?: string }
+    comments?: { href?: string; name?: string }
+    activity?: { href?: string; name?: string }
+    merge?: { href?: string; name?: string }
+    decline?: { href?: string; name?: string }
+    mergeability_checks?: { href?: string; name?: string }
+  }
+  id?: number
+  title?: string
+  rendered?: {
+    title?: { raw?: string; markup?: 'markdown' | 'creole' | 'plaintext'; html?: string }
+    description?: { raw?: string; markup?: 'markdown' | 'creole' | 'plaintext'; html?: string }
+    reason?: { raw?: string; markup?: 'markdown' | 'creole' | 'plaintext'; html?: string }
+  }
+  summary?: { raw?: string; markup?: 'markdown' | 'creole' | 'plaintext'; html?: string }
+  state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED'
+  author?: Account
+  source?: PullrequestEndpoint
+  destination?: PullrequestEndpoint
+  merge_commit?: { hash?: string }
+  comment_count?: number
+  task_count?: number
+  close_source_branch?: boolean
+  closed_by?: Account
+  reason?: string
+  created_on?: string
+  updated_on?: string
+  reviewers?: Account[]
+  participants?: Participant[]
+  draft?: boolean
+  queued?: boolean
 }
 type PaginatedPullrequests = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Pullrequest[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Pullrequest[]
 }
 type ReportData = {
-  type?: 'BOOLEAN' | 'DATE' | 'DURATION' | 'LINK' | 'NUMBER' | 'PERCENTAGE' | 'TEXT' | undefined
-  title?: string | undefined
-  value?: { [x: string]: unknown } | undefined
+  type?: 'BOOLEAN' | 'DATE' | 'DURATION' | 'LINK' | 'NUMBER' | 'PERCENTAGE' | 'TEXT'
+  title?: string
+  value?: { [key: string]: unknown }
 }
-type Report = {
-  type: string
-  uuid?: string | undefined
-  title?: string | undefined
-  details?: string | undefined
-  external_id?: string | undefined
-  reporter?: string | undefined
-  link?: string | undefined
-  remote_link_enabled?: boolean | undefined
-  logo_url?: string | undefined
-  report_type?: 'SECURITY' | 'COVERAGE' | 'TEST' | 'BUG' | undefined
-  result?: 'PASSED' | 'FAILED' | 'PENDING' | undefined
-  data?: ReportData[] | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
+type Report = Object & {
+  uuid?: string
+  title?: string
+  details?: string
+  external_id?: string
+  reporter?: string
+  link?: string
+  remote_link_enabled?: boolean
+  logo_url?: string
+  report_type?: 'SECURITY' | 'COVERAGE' | 'TEST' | 'BUG'
+  result?: 'PASSED' | 'FAILED' | 'PENDING'
+  data?: ReportData[]
+  created_on?: string
+  updated_on?: string
 }
 type PaginatedReports = {
-  page?: number | undefined
-  values?: Report[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: Report[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type ReportAnnotation = {
-  type: string
-  external_id?: string | undefined
-  uuid?: string | undefined
-  annotation_type?: 'VULNERABILITY' | 'CODE_SMELL' | 'BUG' | undefined
-  path?: string | undefined
-  line?: number | undefined
-  summary?: string | undefined
-  details?: string | undefined
-  result?: 'PASSED' | 'FAILED' | 'SKIPPED' | 'IGNORED' | undefined
-  severity?: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | undefined
-  link?: string | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
+type ReportAnnotation = Object & {
+  external_id?: string
+  uuid?: string
+  annotation_type?: 'VULNERABILITY' | 'CODE_SMELL' | 'BUG'
+  path?: string
+  line?: number
+  summary?: string
+  details?: string
+  result?: 'PASSED' | 'FAILED' | 'SKIPPED' | 'IGNORED'
+  severity?: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW'
+  link?: string
+  created_on?: string
+  updated_on?: string
 }
 type PaginatedAnnotations = {
-  page?: number | undefined
-  values?: ReportAnnotation[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: ReportAnnotation[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type Commitstatus = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        commit?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
+type Commitstatus = Object & {
+  links?: { self?: { href?: string; name?: string }; commit?: { href?: string; name?: string } }
   key: string
-  refname?: string | undefined
-  url?: string | undefined
+  refname?: string
+  url?: string
   state: 'FAILED' | 'INPROGRESS' | 'STOPPED' | 'SUCCESSFUL'
-  name?: string | undefined
-  description?: string | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
+  name?: string
+  description?: string
+  created_on?: string
+  updated_on?: string
 }
 type PaginatedCommitstatuses = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Commitstatus[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Commitstatus[]
 }
 type PaginatedChangeset = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: BaseCommit[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: BaseCommit[]
 }
 type PaginatedAccounts = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Account[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Account[]
 }
-type DeployKey = {
-  type: string
-  key?: string | undefined
-  repository?: Repository | undefined
-  comment?: string | undefined
-  label?: string | undefined
-  added_on?: string | undefined
-  last_used?: string | undefined
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  owner?: Account | undefined
+type DeployKey = Object & {
+  key?: string
+  repository?: Repository
+  comment?: string
+  label?: string
+  added_on?: string
+  last_used?: string
+  links?: { self?: { href?: string; name?: string } }
+  owner?: Account
 }
 type PaginatedDeployKeys = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: DeployKey[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: DeployKey[]
 }
-type DeploymentState = { type: string }
-type DeploymentEnvironment = { type: string; uuid?: string | undefined; name?: string | undefined }
-type DeploymentRelease = {
-  type: string
-  uuid?: string | undefined
-  name?: string | undefined
-  url?: string | undefined
-  commit?: Commit | undefined
-  created_on?: string | undefined
+type DeploymentState = Object & { [key: string]: unknown }
+type DeploymentEnvironment = Object & { uuid?: string; name?: string }
+type DeploymentRelease = Object & {
+  uuid?: string
+  name?: string
+  url?: string
+  commit?: Commit
+  created_on?: string
 }
-type Deployment = {
-  type: string
-  uuid?: string | undefined
-  state?: DeploymentState | undefined
-  environment?: DeploymentEnvironment | undefined
-  release?: DeploymentRelease | undefined
+type Deployment = Object & {
+  uuid?: string
+  state?: DeploymentState
+  environment?: DeploymentEnvironment
+  release?: DeploymentRelease
 }
 type PaginatedDeployments = {
-  page?: number | undefined
-  values?: Deployment[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: Deployment[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type DeploymentVariable = {
-  type: string
-  uuid?: string | undefined
-  key?: string | undefined
-  value?: string | undefined
-  secured?: boolean | undefined
+type DeploymentVariable = Object & {
+  uuid?: string
+  key?: string
+  value?: string
+  secured?: boolean
 }
 type PaginatedDeploymentVariable = {
-  page?: number | undefined
-  values?: DeploymentVariable[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: DeploymentVariable[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
 type CommitFile = {
   type: string
-  path?: string | undefined
-  commit?: Commit | undefined
-  attributes?: 'link' | 'executable' | 'subrepository' | 'binary' | 'lfs' | undefined
-  escaped_path?: string | undefined
+  path?: string
+  commit?: Commit
+  attributes?: 'link' | 'executable' | 'subrepository' | 'binary' | 'lfs'
+  escaped_path?: string
 }
 type Diffstat = {
   type: string
-  status?: 'added' | 'removed' | 'modified' | 'renamed' | undefined
-  lines_added?: number | undefined
-  lines_removed?: number | undefined
-  old?: CommitFile | undefined
-  new?: CommitFile | undefined
+  status?: 'added' | 'removed' | 'modified' | 'renamed'
+  lines_added?: number
+  lines_removed?: number
+  old?: CommitFile
+  new?: CommitFile
 }
 type PaginatedDiffstats = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Diffstat[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Diffstat[]
 }
-type EffectiveRepoBranchingModel = {
-  type: string
-  branch_types?: { kind: 'feature' | 'bugfix' | 'release' | 'hotfix'; prefix: string }[] | undefined
-  development?: { branch?: Branch | undefined; name: string; use_mainbranch: boolean } | undefined
-  production?: { branch?: Branch | undefined; name: string; use_mainbranch: boolean } | undefined
+type EffectiveRepoBranchingModel = Object & {
+  branch_types?: { kind: 'feature' | 'bugfix' | 'release' | 'hotfix'; prefix: string }[]
+  development?: { branch?: Branch; name: string; use_mainbranch: boolean }
+  production?: { branch?: Branch; name: string; use_mainbranch: boolean }
 }
-type UserLinks = {
-  avatar?: Link | undefined
-  self?: Link | undefined
-  html?: Link | undefined
-  repositories?: Link | undefined
+type UserLinks = AccountLinks & { self?: Link; html?: Link; repositories?: Link }
+type User = Account & {
+  links?: UserLinks
+  account_id?: string
+  account_status?: string
+  has_2fa_enabled?: boolean
+  nickname?: string
+  is_staff?: boolean
 }
-type User = {
-  type: string
-  links?: UserLinks | undefined
-  created_on?: string | undefined
-  display_name?: string | undefined
-  uuid?: string | undefined
-  account_id?: string | undefined
-  account_status?: string | undefined
-  has_2fa_enabled?: boolean | undefined
-  nickname?: string | undefined
-  is_staff?: boolean | undefined
-}
-type DefaultReviewerAndType = {
-  type: string
-  reviewer_type?: string | undefined
-  user?: User | undefined
-}
+type DefaultReviewerAndType = { type: string; reviewer_type?: string; user?: User }
 type PaginatedDefaultReviewerAndType = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: DefaultReviewerAndType[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: DefaultReviewerAndType[]
 }
 type PaginatedEnvironments = {
-  page?: number | undefined
-  values?: DeploymentEnvironment[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: DeploymentEnvironment[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
 type FileConflict = {
   type: string
-  path?: string | undefined
+  path?: string
   scenario?:
     | 'delete_modify'
     | 'modify_delete'
@@ -751,411 +545,323 @@ type FileConflict = {
     | 'rename'
     | 'subrepo'
     | 'unknown'
-    | undefined
-  message?: string | undefined
+  message?: string
 }
 type PaginatedFileConflicts = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: FileConflict[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: FileConflict[]
 }
 type PaginatedFiles = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: CommitFile[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: CommitFile[]
 }
-type Object = { type: string }
-type WebhooksSubscriptionLink = { href?: string | undefined }
-type WebhooksSubscriptionLinks = { self?: WebhooksSubscriptionLink | undefined }
-type WebhookSubscription = {
-  type: string
-  uuid?: string | undefined
-  url?: string | undefined
-  description?: string | undefined
-  subject_type?: 'repository' | 'workspace' | undefined
-  subject?: Object | undefined
-  active?: boolean | undefined
-  created_at?: string | undefined
-  events?:
-    | (
-        | 'issue:comment_created'
-        | 'issue:created'
-        | 'issue:updated'
-        | 'pipeline:span_created'
-        | 'project:updated'
-        | 'pullrequest:approved'
-        | 'pullrequest:changes_request_created'
-        | 'pullrequest:changes_request_removed'
-        | 'pullrequest:comment_created'
-        | 'pullrequest:comment_deleted'
-        | 'pullrequest:comment_reopened'
-        | 'pullrequest:comment_resolved'
-        | 'pullrequest:comment_updated'
-        | 'pullrequest:created'
-        | 'pullrequest:fulfilled'
-        | 'pullrequest:push'
-        | 'pullrequest:rejected'
-        | 'pullrequest:unapproved'
-        | 'pullrequest:updated'
-        | 'repo:commit_comment_created'
-        | 'repo:commit_status_created'
-        | 'repo:commit_status_updated'
-        | 'repo:created'
-        | 'repo:deleted'
-        | 'repo:fork'
-        | 'repo:imported'
-        | 'repo:push'
-        | 'repo:transfer'
-        | 'repo:updated'
-      )[]
-    | undefined
-  secret_set?: boolean | undefined
-  secret?: string | undefined
-  links?: WebhooksSubscriptionLinks | undefined
+type WebhooksSubscriptionLink = { href?: string }
+type WebhooksSubscriptionLinks = { self?: WebhooksSubscriptionLink }
+type WebhookSubscription = Object & {
+  uuid?: string
+  url?: string
+  description?: string
+  subject_type?: 'repository' | 'workspace'
+  subject?: Object
+  active?: boolean
+  created_at?: string
+  events?: (
+    | 'issue:comment_created'
+    | 'issue:created'
+    | 'issue:updated'
+    | 'pipeline:span_created'
+    | 'project:updated'
+    | 'pullrequest:approved'
+    | 'pullrequest:changes_request_created'
+    | 'pullrequest:changes_request_removed'
+    | 'pullrequest:comment_created'
+    | 'pullrequest:comment_deleted'
+    | 'pullrequest:comment_reopened'
+    | 'pullrequest:comment_resolved'
+    | 'pullrequest:comment_updated'
+    | 'pullrequest:created'
+    | 'pullrequest:fulfilled'
+    | 'pullrequest:push'
+    | 'pullrequest:rejected'
+    | 'pullrequest:unapproved'
+    | 'pullrequest:updated'
+    | 'repo:commit_comment_created'
+    | 'repo:commit_status_created'
+    | 'repo:commit_status_updated'
+    | 'repo:created'
+    | 'repo:deleted'
+    | 'repo:fork'
+    | 'repo:imported'
+    | 'repo:push'
+    | 'repo:transfer'
+    | 'repo:updated'
+  )[]
+  secret_set?: boolean
+  secret?: string
+  links?: WebhooksSubscriptionLinks
 }
 type PaginatedWebhookSubscriptions = {
-  values?: WebhookSubscription[] | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
+  values?: WebhookSubscription[]
+  pagelen?: number
+  next?: string
 }
-type MergeQueue = { type: string; uuid: string; name: string; state: string }
+type MergeQueue = Object & { uuid: string; name: string; state: string }
 type PaginatedMergeQueues = {
-  page?: number | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  values?: MergeQueue[] | undefined
+  page?: number
+  size?: number
+  pagelen?: number
+  values?: MergeQueue[]
 }
-type MergeQueueReference = { type?: 'merge_queue' | undefined; uuid?: string | undefined }
-type PipelineTarget = { type: string }
-type PipelineTrigger = { type: string }
-type PipelineState = { type: string }
-type PipelineVariable = {
-  type: string
-  uuid?: string | undefined
-  key?: string | undefined
-  value?: string | undefined
-  secured?: boolean | undefined
-}
+type MergeQueueReference = { type?: 'merge_queue'; uuid?: string }
+type PipelineTarget = Object & { [key: string]: unknown }
+type PipelineTrigger = Object & { [key: string]: unknown }
+type PipelineState = Object & { [key: string]: unknown }
+type PipelineVariable = Object & { uuid?: string; key?: string; value?: string; secured?: boolean }
 type PipelineConfigurationSource = { source: string; uri: string }
-type PipelinesLinksSectionHref = { type: string; href?: string | undefined }
-type PipelinesPipelineLinks = {
-  type: string
-  self?: PipelinesLinksSectionHref | undefined
-  steps?: PipelinesLinksSectionHref | undefined
+type PipelinesLinksSectionHref = Object & { href?: string }
+type PipelinesPipelineLinks = Object & {
+  self?: PipelinesLinksSectionHref
+  steps?: PipelinesLinksSectionHref
 }
-type Pipeline = {
-  type: string
-  uuid?: string | undefined
-  build_number?: number | undefined
-  creator?: Account | undefined
-  repository?: Repository | undefined
-  target?: PipelineTarget | undefined
-  trigger?: PipelineTrigger | undefined
-  state?: PipelineState | undefined
-  variables?: PipelineVariable[] | undefined
-  created_on?: string | undefined
-  completed_on?: string | undefined
-  build_seconds_used?: number | undefined
-  configuration_sources?: PipelineConfigurationSource[] | undefined
-  links?: PipelinesPipelineLinks | undefined
+type Pipeline = Object & {
+  uuid?: string
+  build_number?: number
+  creator?: Account
+  repository?: Repository
+  target?: PipelineTarget
+  trigger?: PipelineTrigger
+  state?: PipelineState
+  variables?: PipelineVariable[]
+  created_on?: string
+  completed_on?: string
+  build_seconds_used?: number
+  configuration_sources?: PipelineConfigurationSource[]
+  links?: PipelinesPipelineLinks
 }
 type MergeQueuePullrequest = {
-  type?: 'queued_pullrequest' | undefined
-  status?:
-    | 'QUEUED'
-    | 'PROCESSING'
-    | 'AWAITING_MERGE'
-    | 'MERGE_IN_PROGRESS'
-    | 'REMOVING'
-    | 'UNKNOWN'
-    | undefined
-  rank?: number | undefined
-  queued_on?: string | undefined
-  last_activity_on?: string | undefined
-  merge_queue?: MergeQueueReference | undefined
-  pipeline?: Pipeline | undefined
-  pullrequest?: Pullrequest | undefined
+  type?: 'queued_pullrequest'
+  status?: 'QUEUED' | 'PROCESSING' | 'AWAITING_MERGE' | 'MERGE_IN_PROGRESS' | 'REMOVING' | 'UNKNOWN'
+  rank?: number
+  queued_on?: string
+  last_activity_on?: string
+  merge_queue?: MergeQueueReference
+  pipeline?: Pipeline
+  pullrequest?: Pullrequest
 }
 type PaginatedMergeQueuePullrequests = {
-  page?: number | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  values?: MergeQueuePullrequest[] | undefined
+  page?: number
+  size?: number
+  pagelen?: number
+  values?: MergeQueuePullrequest[]
 }
-type RepositoryInheritanceState = {
-  type: string
-  override_settings?: { [x: string]: unknown } | undefined
-}
+type RepositoryInheritanceState = { type: string; override_settings?: { [key: string]: unknown } }
 type RepositoryGroupPermission = {
   type: string
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  permission?: 'read' | 'write' | 'admin' | 'none' | undefined
-  group?: Group | undefined
-  repository?: Repository | undefined
+  links?: { self?: { href?: string; name?: string } }
+  permission?: 'read' | 'write' | 'admin' | 'none'
+  group?: Group
+  repository?: Repository
 }
 type PaginatedRepositoryGroupPermissions = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: RepositoryGroupPermission[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: RepositoryGroupPermission[]
 }
 type BitbucketAppsPermissionsSerializersRepoPermissionUpdateSchema = {
   permission: 'read' | 'write' | 'admin'
 }
 type RepositoryUserPermission = {
   type: string
-  permission?: 'read' | 'write' | 'admin' | 'none' | undefined
-  user?: User | undefined
-  repository?: Repository | undefined
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
+  permission?: 'read' | 'write' | 'admin' | 'none'
+  user?: User
+  repository?: Repository
+  links?: { self?: { href?: string; name?: string } }
 }
 type PaginatedRepositoryUserPermissions = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: RepositoryUserPermission[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: RepositoryUserPermission[]
 }
 type PaginatedPipelines = {
-  page?: number | undefined
-  values?: Pipeline[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: Pipeline[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type PipelineCache = {
-  type: string
-  uuid?: string | undefined
-  pipeline_uuid?: string | undefined
-  step_uuid?: string | undefined
-  name?: string | undefined
-  key_hash?: string | undefined
-  path?: string | undefined
-  file_size_bytes?: number | undefined
-  created_on?: string | undefined
+type PipelineCache = Object & {
+  uuid?: string
+  pipeline_uuid?: string
+  step_uuid?: string
+  name?: string
+  key_hash?: string
+  path?: string
+  file_size_bytes?: number
+  created_on?: string
 }
 type PaginatedPipelineCaches = {
-  page?: number | undefined
-  values?: PipelineCache[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: PipelineCache[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type PipelineCacheContentUri = { uri?: string | undefined }
-type PipelineRunnerVersion = {
-  type: string
-  version?: string | undefined
-  current?: string | undefined
+type PipelineCacheContentUri = { uri?: string }
+type PipelineRunnerVersion = Object & { version?: string; current?: string }
+type PipelineRunnerState = Object & {
+  status?: 'UNREGISTERED' | 'ONLINE' | 'OFFLINE' | 'DISABLED' | 'ENABLED' | 'UNHEALTHY'
+  version?: PipelineRunnerVersion
+  updated_on?: string
+  cordoned?: boolean
 }
-type PipelineRunnerState = {
-  type: string
-  status?: 'UNREGISTERED' | 'ONLINE' | 'OFFLINE' | 'DISABLED' | 'ENABLED' | 'UNHEALTHY' | undefined
-  version?: PipelineRunnerVersion | undefined
-  updated_on?: string | undefined
-  cordoned?: boolean | undefined
+type PipelineRunnerOauthClient = Object & {
+  id?: string
+  secret?: string
+  token_endpoint?: string
+  audience?: string
 }
-type PipelineRunnerOauthClient = {
-  type: string
-  id?: string | undefined
-  secret?: string | undefined
-  token_endpoint?: string | undefined
-  audience?: string | undefined
-}
-type PipelineRunner = {
-  type: string
-  uuid?: string | undefined
-  name?: string | undefined
-  labels?: string[] | undefined
-  state?: PipelineRunnerState | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  oauth_client?: PipelineRunnerOauthClient | undefined
+type PipelineRunner = Object & {
+  uuid?: string
+  name?: string
+  labels?: string[]
+  state?: PipelineRunnerState
+  created_on?: string
+  updated_on?: string
+  oauth_client?: PipelineRunnerOauthClient
 }
 type PaginatedPipelineRunners = {
-  page?: number | undefined
-  values?: PipelineRunner[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: PipelineRunner[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type PipelineStepState = { type: string }
-type PipelineImage = {
-  name?: string | undefined
-  username?: string | undefined
-  password?: string | undefined
-  email?: string | undefined
-}
-type PipelineCommand = { name?: string | undefined; command?: string | undefined }
-type PipelineStep = {
-  type: string
-  uuid?: string | undefined
-  started_on?: string | undefined
-  completed_on?: string | undefined
-  state?: PipelineStepState | undefined
-  image?: PipelineImage | undefined
-  setup_commands?: PipelineCommand[] | undefined
-  script_commands?: PipelineCommand[] | undefined
+type PipelineStepState = Object & { [key: string]: unknown }
+type PipelineImage = { name?: string; username?: string; password?: string; email?: string }
+type PipelineCommand = { name?: string; command?: string }
+type PipelineStep = Object & {
+  uuid?: string
+  started_on?: string
+  completed_on?: string
+  state?: PipelineStepState
+  image?: PipelineImage
+  setup_commands?: PipelineCommand[]
+  script_commands?: PipelineCommand[]
 }
 type PaginatedPipelineSteps = {
-  page?: number | undefined
-  values?: PipelineStep[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: PipelineStep[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type PipelinesConfig = {
-  type: string
-  enabled?: boolean | undefined
-  repository?: Repository | undefined
+type PipelinesConfig = Object & { enabled?: boolean; repository?: Repository }
+type PipelineBuildNumber = Object & { next?: number }
+type PipelineSelector = Object & {
+  type?: 'branches' | 'tags' | 'bookmarks' | 'default' | 'custom'
+  pattern?: string
 }
-type PipelineBuildNumber = { type: string; next?: number | undefined }
-type PipelineSelector = {
-  type: 'branches' | 'tags' | 'bookmarks' | 'default' | 'custom'
-  pattern?: string | undefined
-}
-type PipelineSchedulePostRequestBody = {
-  type: string
+type PipelineSchedulePostRequestBody = Object & {
   target: { selector: PipelineSelector; ref_name: string; ref_type: 'branch' }
-  enabled?: boolean | undefined
+  enabled?: boolean
   cron_pattern: string
 }
-type PipelineRefTarget = {
-  type: string
-  ref_type?: 'branch' | 'tag' | 'named_branch' | 'bookmark' | undefined
-  ref_name?: string | undefined
-  commit?: Commit | undefined
-  selector?: PipelineSelector | undefined
+type PipelineRefTarget = PipelineTarget & {
+  ref_type?: 'branch' | 'tag' | 'named_branch' | 'bookmark'
+  ref_name?: string
+  commit?: Commit
+  selector?: PipelineSelector
 }
-type PipelineSchedule = {
-  type: string
-  uuid?: string | undefined
-  enabled?: boolean | undefined
-  target?: PipelineRefTarget | undefined
-  cron_pattern?: string | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
+type PipelineSchedule = Object & {
+  uuid?: string
+  enabled?: boolean
+  target?: PipelineRefTarget
+  cron_pattern?: string
+  created_on?: string
+  updated_on?: string
 }
 type PaginatedPipelineSchedules = {
-  page?: number | undefined
-  values?: PipelineSchedule[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: PipelineSchedule[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type PipelineSchedulePutRequestBody = { type: string; enabled?: boolean | undefined }
-type PipelineScheduleExecution = { type: string }
+type PipelineSchedulePutRequestBody = Object & { enabled?: boolean }
+type PipelineScheduleExecution = Object & { [key: string]: unknown }
 type PaginatedPipelineScheduleExecutions = {
-  page?: number | undefined
-  values?: PipelineScheduleExecution[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: PipelineScheduleExecution[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type PipelineSshKeyPair = {
-  type: string
-  private_key?: string | undefined
-  public_key?: string | undefined
+type PipelineSshKeyPair = Object & { private_key?: string; public_key?: string }
+type PipelineSshPublicKey = Object & {
+  key_type?: string
+  key?: string
+  md5_fingerprint?: string
+  sha256_fingerprint?: string
 }
-type PipelineSshPublicKey = {
-  type: string
-  key_type?: string | undefined
-  key?: string | undefined
-  md5_fingerprint?: string | undefined
-  sha256_fingerprint?: string | undefined
-}
-type PipelineKnownHost = {
-  type: string
-  uuid?: string | undefined
-  hostname?: string | undefined
-  public_key?: PipelineSshPublicKey | undefined
+type PipelineKnownHost = Object & {
+  uuid?: string
+  hostname?: string
+  public_key?: PipelineSshPublicKey
 }
 type PaginatedPipelineKnownHosts = {
-  page?: number | undefined
-  values?: PipelineKnownHost[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: PipelineKnownHost[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
 type PaginatedPipelineVariables = {
-  page?: number | undefined
-  values?: PipelineVariable[] | undefined
-  size?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
+  page?: number
+  values?: PipelineVariable[]
+  size?: number
+  pagelen?: number
+  next?: string
+  previous?: string
 }
-type CommentResolution = {
-  type: string
-  user?: Account | undefined
-  created_on?: string | undefined
-}
-type PullrequestComment = {
-  type: string
-  id?: bigint | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  content?:
-    | {
-        raw?: string | undefined
-        markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-        html?: string | undefined
-      }
-    | undefined
-  user?: Account | undefined
-  deleted?: boolean | undefined
-  parent?: Comment | undefined
-  inline?:
-    | {
-        from?: number | undefined
-        to?: number | undefined
-        start_from?: number | undefined
-        start_to?: number | undefined
-        path: string
-      }
-    | undefined
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        code?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  pullrequest?: Pullrequest | undefined
-  resolution?: CommentResolution | undefined
-  pending?: boolean | undefined
+type CommentResolution = { type: string; user?: Account; created_on?: string }
+type PullrequestComment = Comment & {
+  pullrequest?: Pullrequest
+  resolution?: CommentResolution
+  pending?: boolean
 }
 type PaginatedPullrequestComments = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: PullrequestComment[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: PullrequestComment[]
 }
 type PullrequestMergeParameters = {
   type: string
-  message?: string | undefined
-  close_source_branch?: boolean | undefined
+  message?: string
+  close_source_branch?: boolean
   merge_strategy?:
     | 'merge_commit'
     | 'squash'
@@ -1163,7 +869,6 @@ type PullrequestMergeParameters = {
     | 'squash_fast_forward'
     | 'rebase_fast_forward'
     | 'rebase_merge'
-    | undefined
 }
 type PullrequestMergeabilityCheck = {
   type:
@@ -1178,370 +883,256 @@ type PullrequestMergeabilityCheck = {
   required: boolean
   blocking: boolean
 }
-type PullrequestMergeabilityChecks = {
-  size?: number | undefined
-  values: PullrequestMergeabilityCheck[]
-}
-type PullrequestCommentTask = {
-  id?: bigint | undefined
+type PullrequestMergeabilityChecks = { size?: number; values: PullrequestMergeabilityCheck[] }
+type Task = {
+  id?: bigint
   created_on: string
   updated_on: string
   state: 'RESOLVED' | 'UNRESOLVED'
-  content: {
-    raw?: string | undefined
-    markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-    html?: string | undefined
-  }
+  content: { raw?: string; markup?: 'markdown' | 'creole' | 'plaintext'; html?: string }
   creator: Account
-  pending?: boolean | undefined
-  resolved_on?: string | undefined
-  resolved_by?: Account | undefined
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  comment?: Comment | undefined
+  pending?: boolean
+  resolved_on?: string
+  resolved_by?: Account
 }
+type PullrequestTask = Task & {
+  links?: { self?: { href?: string; name?: string }; html?: { href?: string; name?: string } }
+}
+type PullrequestCommentTask = PullrequestTask & { comment?: Comment }
 type PaginatedTasks = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: PullrequestCommentTask[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: PullrequestCommentTask[]
 }
-type PullrequestTaskCreate = {
-  content: { raw: string }
-  comment?: Comment | undefined
-  pending?: boolean | undefined
-}
-type PullrequestTaskUpdate = {
-  content?: { raw: string } | undefined
-  state?: 'RESOLVED' | 'UNRESOLVED' | undefined
-}
-type Ref = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        commits?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  name?: string | undefined
-  target?: Commit | undefined
-}
+type PullrequestTaskCreate = { content: { raw: string }; comment?: Comment; pending?: boolean }
+type PullrequestTaskUpdate = { content?: { raw: string }; state?: 'RESOLVED' | 'UNRESOLVED' }
 type PaginatedRefs = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Ref[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Ref[]
 }
 type PaginatedBranches = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Branch[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Branch[]
 }
-type Tag = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        commits?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  name?: string | undefined
-  target?: Commit | undefined
-  message?: string | undefined
-  date?: string | undefined
-  tagger?: Author | undefined
-}
+type Tag = Ref & { message?: string; date?: string; tagger?: Author }
 type PaginatedTags = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Tag[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Tag[]
 }
-type Treeentry = { type: string; path?: string | undefined; commit?: Commit | undefined }
+type Treeentry = { type: string; path?: string; commit?: Commit }
 type PaginatedTreeentries = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Treeentry[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Treeentry[]
 }
-type Snippet = {
-  type: string
-  id?: number | undefined
-  title?: string | undefined
-  scm?: 'git' | undefined
-  created_on?: string | undefined
-  updated_on?: string | undefined
-  owner?: Account | undefined
-  creator?: Account | undefined
-  is_private?: boolean | undefined
+type Snippet = Object & {
+  id?: number
+  title?: string
+  scm?: 'git'
+  created_on?: string
+  updated_on?: string
+  owner?: Account
+  creator?: Account
+  is_private?: boolean
 }
 type PaginatedSnippets = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Snippet[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Snippet[]
 }
-type SnippetComment = {
-  type: string
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  snippet?: Snippet | undefined
+type SnippetComment = Object & {
+  links?: { self?: { href?: string; name?: string }; html?: { href?: string; name?: string } }
+  snippet?: Snippet
 }
 type PaginatedSnippetComments = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: SnippetComment[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: SnippetComment[]
 }
-type SnippetCommit = {
-  type: string
-  hash?: string | undefined
-  date?: string | undefined
-  author?: Author | undefined
-  committer?: Committer | undefined
-  message?: string | undefined
-  summary?:
-    | {
-        raw?: string | undefined
-        markup?: 'markdown' | 'creole' | 'plaintext' | undefined
-        html?: string | undefined
-      }
-    | undefined
-  parents?: BaseCommit[] | undefined
-  links?:
-    | {
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-        html?: { href?: string | undefined; name?: string | undefined } | undefined
-        diff?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  snippet?: Snippet | undefined
+type SnippetCommit = BaseCommit & {
+  links?: {
+    self?: { href?: string; name?: string }
+    html?: { href?: string; name?: string }
+    diff?: { href?: string; name?: string }
+  }
+  snippet?: Snippet
 }
 type PaginatedSnippetCommit = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: SnippetCommit[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: SnippetCommit[]
 }
-type SearchSegment = { text?: string | undefined; match?: boolean | undefined }
-type SearchLine = { line?: number | undefined; segments?: SearchSegment[] | undefined }
-type SearchContentMatch = { lines?: SearchLine[] | undefined }
-type SearchCodeSearchResult = {
-  type?: string | undefined
-  content_match_count?: bigint | undefined
-  content_matches?: SearchContentMatch[] | undefined
-  path_matches?: SearchSegment[] | undefined
-  file?: CommitFile | undefined
+type WorkspaceBase = Object & {
+  links?: { avatar?: { href?: string; name?: string }; self?: { href?: string; name?: string } }
+  uuid?: string
+  slug?: string
 }
-type SearchResultPage = {
-  size?: bigint | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  query_substituted?: boolean | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: SearchCodeSearchResult[] | undefined
-}
-type WorkspaceBase = {
-  type: string
-  links?:
-    | {
-        avatar?: { href?: string | undefined; name?: string | undefined } | undefined
-        self?: { href?: string | undefined; name?: string | undefined } | undefined
-      }
-    | undefined
-  uuid?: string | undefined
-  slug?: string | undefined
-}
-type WorkspaceAccess = {
-  type: string
-  administrator?: boolean | undefined
-  workspace?: WorkspaceBase | undefined
-}
+type WorkspaceAccess = Object & { administrator?: boolean; workspace?: WorkspaceBase }
 type PaginatedWorkspaceAccess = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: WorkspaceAccess[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: WorkspaceAccess[]
 }
-type WorkspaceMembership = {
-  type: string
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  user?: Account | undefined
-  workspace?: Workspace | undefined
+type WorkspaceMembership = Object & {
+  links?: { self?: { href?: string; name?: string } }
+  user?: Account
+  workspace?: Workspace
 }
 type RepositoryPermission = {
   type: string
-  permission?: 'read' | 'write' | 'admin' | 'none' | undefined
-  user?: User | undefined
-  repository?: Repository | undefined
+  permission?: 'read' | 'write' | 'admin' | 'none'
+  user?: User
+  repository?: Repository
 }
 type PaginatedRepositoryPermissions = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: RepositoryPermission[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: RepositoryPermission[]
 }
-type GPGAccountKey = {
-  type: string
-  owner?: Account | undefined
-  key?: string | undefined
-  key_id?: string | undefined
-  fingerprint?: string | undefined
-  parent_fingerprint?: string | undefined
-  name?: string | undefined
-  expires_on?: string | undefined
-  created_on?: string | undefined
-  added_on?: string | undefined
-  last_used?: string | undefined
-  subkeys?: GPGAccountKey[] | undefined
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
+type GPGAccountKey = Object & {
+  owner?: Account
+  key?: string
+  key_id?: string
+  fingerprint?: string
+  parent_fingerprint?: string
+  name?: string
+  expires_on?: string
+  created_on?: string
+  added_on?: string
+  last_used?: string
+  subkeys?: GPGAccountKey[]
+  links?: { self?: { href?: string; name?: string } }
 }
 type PaginatedGpgUserKeys = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: GPGAccountKey[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: GPGAccountKey[]
 }
-type SshAccountKey = {
-  type: string
-  uuid?: string | undefined
-  key?: string | undefined
-  comment?: string | undefined
-  label?: string | undefined
-  created_on?: string | undefined
-  last_used?: string | undefined
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  owner?: Account | undefined
-  expires_on?: string | undefined
-  fingerprint?: string | undefined
+type SshKey = Object & {
+  uuid?: string
+  key?: string
+  comment?: string
+  label?: string
+  created_on?: string
+  last_used?: string
+  links?: { self?: { href?: string; name?: string } }
 }
+type SshAccountKey = SshKey & { owner?: Account; expires_on?: string; fingerprint?: string }
 type PaginatedSshUserKeys = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: SshAccountKey[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: SshAccountKey[]
 }
 type PaginatedWorkspaceMemberships = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: WorkspaceMembership[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: WorkspaceMembership[]
 }
 type PaginatedProjects = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: Project[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: Project[]
 }
-type ProjectBranchingModel = {
-  type: string
-  branch_types?: { kind: 'feature' | 'bugfix' | 'release' | 'hotfix'; prefix: string }[] | undefined
-  development?: { name: string; use_mainbranch: boolean } | undefined
-  production?: { name: string; use_mainbranch: boolean } | undefined
+type ProjectBranchingModel = Object & {
+  branch_types?: { kind: 'feature' | 'bugfix' | 'release' | 'hotfix'; prefix: string }[]
+  development?: { name: string; use_mainbranch: boolean }
+  production?: { name: string; use_mainbranch: boolean }
 }
-type ProjectDeployKey = {
-  type: string
-  key?: string | undefined
-  project?: Project | undefined
-  comment?: string | undefined
-  label?: string | undefined
-  added_on?: string | undefined
-  last_used?: string | undefined
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  created_by?: Account | undefined
+type ProjectDeployKey = Object & {
+  key?: string
+  project?: Project
+  comment?: string
+  label?: string
+  added_on?: string
+  last_used?: string
+  links?: { self?: { href?: string; name?: string } }
+  created_by?: Account
 }
 type PaginatedProjectDeployKeys = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: ProjectDeployKey[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: ProjectDeployKey[]
 }
 type ProjectGroupPermission = {
   type: string
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  permission?: 'read' | 'write' | 'create-repo' | 'admin' | 'none' | undefined
-  group?: Group | undefined
-  project?: Project | undefined
+  links?: { self?: { href?: string; name?: string } }
+  permission?: 'read' | 'write' | 'create-repo' | 'admin' | 'none'
+  group?: Group
+  project?: Project
 }
 type PaginatedProjectGroupPermissions = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: ProjectGroupPermission[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: ProjectGroupPermission[]
 }
 type BitbucketAppsPermissionsSerializersProjectPermissionUpdateSchema = {
   permission: 'read' | 'write' | 'create-repo' | 'admin'
 }
 type ProjectUserPermission = {
   type: string
-  links?:
-    | { self?: { href?: string | undefined; name?: string | undefined } | undefined }
-    | undefined
-  permission?: 'read' | 'write' | 'create-repo' | 'admin' | 'none' | undefined
-  user?: User | undefined
-  project?: Project | undefined
+  links?: { self?: { href?: string; name?: string } }
+  permission?: 'read' | 'write' | 'create-repo' | 'admin' | 'none'
+  user?: User
+  project?: Project
 }
 type PaginatedProjectUserPermissions = {
-  size?: number | undefined
-  page?: number | undefined
-  pagelen?: number | undefined
-  next?: string | undefined
-  previous?: string | undefined
-  values?: ProjectUserPermission[] | undefined
+  size?: number
+  page?: number
+  pagelen?: number
+  next?: string
+  previous?: string
+  values?: ProjectUserPermission[]
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -1604,9 +1195,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace: string } } & {
               query: {
-                role?: 'admin' | 'contributor' | 'member' | 'owner' | undefined
-                q?: string | undefined
-                sort?: string | undefined
+                role?: 'admin' | 'contributor' | 'member' | 'owner'
+                q?: string
+                sort?: string
               }
             }
             output: PaginatedRepositories
@@ -1616,9 +1207,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace: string } } & {
               query: {
-                role?: 'admin' | 'contributor' | 'member' | 'owner' | undefined
-                q?: string | undefined
-                sort?: string | undefined
+                role?: 'admin' | 'contributor' | 'member' | 'owner'
+                q?: string
+                sort?: string
               }
             }
             output: Error
@@ -1628,9 +1219,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workspace: string } } & {
               query: {
-                role?: 'admin' | 'contributor' | 'member' | 'owner' | undefined
-                q?: string | undefined
-                sort?: string | undefined
+                role?: 'admin' | 'contributor' | 'member' | 'owner'
+                q?: string
+                sort?: string
               }
             }
             output: Error
@@ -1643,7 +1234,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { redirect_to?: string | undefined }
+              query: { redirect_to?: string }
             }
             output: {}
             outputFormat: string
@@ -1651,7 +1242,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { redirect_to?: string | undefined }
+              query: { redirect_to?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1659,7 +1250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { redirect_to?: string | undefined }
+              query: { redirect_to?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1734,7 +1325,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { kind?: string | undefined; pattern?: string | undefined }
+              query: { kind?: string; pattern?: string }
             }
             output: PaginatedBranchrestrictions
             outputFormat: 'json'
@@ -1742,7 +1333,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { kind?: string | undefined; pattern?: string | undefined }
+              query: { kind?: string; pattern?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1750,7 +1341,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { kind?: string | undefined; pattern?: string | undefined }
+              query: { kind?: string; pattern?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1758,7 +1349,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { kind?: string | undefined; pattern?: string | undefined }
+              query: { kind?: string; pattern?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -2012,7 +1603,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/commit/:commit/comments': {
       $get: {
         input: { param: { commit: string; repo_slug: string; workspace: string } } & {
-          query: { q?: string | undefined; sort?: string | undefined }
+          query: { q?: string; sort?: string }
         }
         output: PaginatedCommitComments
         outputFormat: 'json'
@@ -2049,7 +1640,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: {
-              param: { comment_id: bigint; commit: string; repo_slug: string; workspace: string }
+              param: { comment_id: unknown; commit: string; repo_slug: string; workspace: string }
             }
             output: {}
             outputFormat: string
@@ -2057,7 +1648,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              param: { comment_id: bigint; commit: string; repo_slug: string; workspace: string }
+              param: { comment_id: unknown; commit: string; repo_slug: string; workspace: string }
             }
             output: {}
             outputFormat: string
@@ -2065,7 +1656,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get: {
         input: {
-          param: { comment_id: bigint; commit: string; repo_slug: string; workspace: string }
+          param: { comment_id: unknown; commit: string; repo_slug: string; workspace: string }
         }
         output: CommitComment
         outputFormat: 'json'
@@ -2074,7 +1665,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: {
-              param: { comment_id: bigint; commit: string; repo_slug: string; workspace: string }
+              param: { comment_id: unknown; commit: string; repo_slug: string; workspace: string }
             } & { json: CommitComment }
             output: {}
             outputFormat: string
@@ -2082,7 +1673,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              param: { comment_id: bigint; commit: string; repo_slug: string; workspace: string }
+              param: { comment_id: unknown; commit: string; repo_slug: string; workspace: string }
             } & { json: CommitComment }
             output: {}
             outputFormat: string
@@ -2139,7 +1730,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { workspace: string; repo_slug: string; commit: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: PaginatedPullrequests
             outputFormat: 'json'
@@ -2147,7 +1738,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string; commit: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: PaginatedPullrequests
             outputFormat: 'json'
@@ -2155,7 +1746,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string; commit: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2311,11 +1902,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { commit: string; repo_slug: string; workspace: string } } & {
-              query: {
-                refname?: string | undefined
-                q?: string | undefined
-                sort?: string | undefined
-              }
+              query: { refname?: string; q?: string; sort?: string }
             }
             output: PaginatedCommitstatuses
             outputFormat: 'json'
@@ -2323,11 +1910,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { commit: string; repo_slug: string; workspace: string } } & {
-              query: {
-                refname?: string | undefined
-                q?: string | undefined
-                sort?: string | undefined
-              }
+              query: { refname?: string; q?: string; sort?: string }
             }
             output: {}
             outputFormat: string
@@ -2335,11 +1918,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { commit: string; repo_slug: string; workspace: string } } & {
-              query: {
-                refname?: string | undefined
-                q?: string | undefined
-                sort?: string | undefined
-              }
+              query: { refname?: string; q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -2795,13 +2374,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { repo_slug: string; spec: string; workspace: string } } & {
           query: {
-            context?: number | undefined
-            path?: string | undefined
-            ignore_whitespace?: boolean | undefined
-            binary?: boolean | undefined
-            renames?: boolean | undefined
-            merge?: boolean | undefined
-            topic?: boolean | undefined
+            context?: unknown
+            path?: string
+            ignore_whitespace?: string
+            binary?: string
+            renames?: string
+            merge?: string
+            topic?: string
           }
         }
         output: {}
@@ -2814,11 +2393,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { repo_slug: string; spec: string; workspace: string } } & {
           query: {
-            ignore_whitespace?: boolean | undefined
-            merge?: boolean | undefined
-            path?: string | undefined
-            renames?: boolean | undefined
-            topic?: boolean | undefined
+            ignore_whitespace?: string
+            merge?: string
+            path?: string
+            renames?: string
+            topic?: string
           }
         }
         output: PaginatedDiffstats
@@ -3053,13 +2632,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { commit: string; path: string; repo_slug: string; workspace: string }
-            } & {
-              query: {
-                renames?: string | undefined
-                q?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            } & { query: { renames?: string; q?: string; sort?: string } }
             output: PaginatedFiles
             outputFormat: 'json'
             status: 200
@@ -3067,13 +2640,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { commit: string; path: string; repo_slug: string; workspace: string }
-            } & {
-              query: {
-                renames?: string | undefined
-                q?: string | undefined
-                sort?: string | undefined
-              }
-            }
+            } & { query: { renames?: string; q?: string; sort?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -3083,11 +2650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/forks': {
       $get: {
         input: { param: { repo_slug: string; workspace: string } } & {
-          query: {
-            role?: 'admin' | 'contributor' | 'member' | 'owner' | undefined
-            q?: string | undefined
-            sort?: string | undefined
-          }
+          query: { role?: 'admin' | 'contributor' | 'member' | 'owner'; q?: string; sort?: string }
         }
         output: PaginatedRepositories
         outputFormat: 'json'
@@ -3228,11 +2791,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { workspace: string; repo_slug: string } } & {
-              query: {
-                target_branch?: string | undefined
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
+              query: { target_branch?: string; page?: unknown; pagelen?: unknown }
             }
             output: PaginatedMergeQueues
             outputFormat: 'json'
@@ -3240,11 +2799,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string } } & {
-              query: {
-                target_branch?: string | undefined
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
+              query: { target_branch?: string; page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3252,11 +2807,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string } } & {
-              query: {
-                target_branch?: string | undefined
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
+              query: { target_branch?: string; page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3264,11 +2815,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string } } & {
-              query: {
-                target_branch?: string | undefined
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
+              query: { target_branch?: string; page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3314,7 +2861,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { workspace: string; repo_slug: string; merge_queue_uuid: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: PaginatedMergeQueuePullrequests
             outputFormat: 'json'
@@ -3322,7 +2869,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string; merge_queue_uuid: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3330,7 +2877,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string; merge_queue_uuid: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3338,7 +2885,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string; merge_queue_uuid: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3346,7 +2893,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string; merge_queue_uuid: string } } & {
-              query: { page?: number | undefined; pagelen?: number | undefined }
+              query: { page?: unknown; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3362,7 +2909,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: MergeQueuePullrequest
@@ -3375,7 +2922,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3388,7 +2935,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3401,7 +2948,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3414,7 +2961,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3428,7 +2975,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: {}
@@ -3441,7 +2988,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3454,7 +3001,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3467,7 +3014,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3480,7 +3027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 workspace: string
                 repo_slug: string
                 merge_queue_uuid: string
-                pullrequest_id: number
+                pullrequest_id: unknown
               }
             }
             output: Error
@@ -3791,21 +3338,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { workspace: string; repo_slug: string } } & {
           query: {
-            'creator.uuid'?: string | undefined
-            'target.ref_type'?: 'BRANCH' | 'TAG' | 'ANNOTATED_TAG' | undefined
-            'target.ref_name'?: string | undefined
-            'target.branch'?: string | undefined
-            'target.commit.hash'?: string | undefined
-            'target.selector.pattern'?: string | undefined
-            'target.selector.type'?:
-              | 'BRANCH'
-              | 'TAG'
-              | 'CUSTOM'
-              | 'PULLREQUESTS'
-              | 'DEFAULT'
-              | undefined
-            created_on?: string | undefined
-            trigger_type?: 'PUSH' | 'MANUAL' | 'SCHEDULED' | 'PARENT_STEP' | undefined
+            'creator.uuid'?: string
+            'target.ref_type'?: 'BRANCH' | 'TAG' | 'ANNOTATED_TAG'
+            'target.ref_name'?: string
+            'target.branch'?: string
+            'target.commit.hash'?: string
+            'target.selector.pattern'?: string
+            'target.selector.type'?: 'BRANCH' | 'TAG' | 'CUSTOM' | 'PULLREQUESTS' | 'DEFAULT'
+            created_on?: string
+            trigger_type?: 'PUSH' | 'MANUAL' | 'SCHEDULED' | 'PARENT_STEP'
             status?:
               | 'PARSING'
               | 'PENDING'
@@ -3817,10 +3358,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'FAILED'
               | 'STOPPED'
               | 'UNKNOWN'
-              | undefined
-            sort?: 'creator.uuid' | 'created_on' | 'run_creation_date' | undefined
-            page?: number | undefined
-            pagelen?: number | undefined
+            sort?: 'creator.uuid' | 'created_on' | 'run_creation_date'
+            page?: unknown
+            pagelen?: unknown
           }
         }
         output: PaginatedPipelines
@@ -3830,10 +3370,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { workspace: string; repo_slug: string } } & {
-              query: {
-                merge_defaults?: boolean | undefined
-                target_branch_to_create?: string | undefined
-              }
+              query: { merge_defaults?: string; target_branch_to_create?: string }
             } & { json: Pipeline }
             output: Pipeline
             outputFormat: 'json'
@@ -3841,10 +3378,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string } } & {
-              query: {
-                merge_defaults?: boolean | undefined
-                target_branch_to_create?: string | undefined
-              }
+              query: { merge_defaults?: string; target_branch_to_create?: string }
             } & { json: Pipeline }
             output: Error
             outputFormat: 'json'
@@ -3852,10 +3386,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string; repo_slug: string } } & {
-              query: {
-                merge_defaults?: boolean | undefined
-                target_branch_to_create?: string | undefined
-              }
+              query: { merge_defaults?: string; target_branch_to_create?: string }
             } & { json: Pipeline }
             output: Error
             outputFormat: 'json'
@@ -4073,8 +3604,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 step_uuid: string
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 304
           }
         | {
@@ -4099,8 +3630,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 step_uuid: string
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
         | {
@@ -4112,8 +3643,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 step_uuid: string
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 416
           }
     }
@@ -4158,8 +3689,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 log_uuid: string
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
     }
@@ -4657,7 +4188,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' | undefined }
+              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' }
             }
             output: PaginatedPullrequests
             outputFormat: 'json'
@@ -4665,7 +4196,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' | undefined }
+              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' }
             }
             output: {}
             outputFormat: string
@@ -4673,7 +4204,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' | undefined }
+              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' }
             }
             output: Error
             outputFormat: 'json'
@@ -4725,26 +4256,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id': {
       $get:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Pullrequest
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
       $put:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: Pullrequest
             }
             output: Pullrequest
@@ -4752,7 +4283,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: Pullrequest
             }
             output: Error
@@ -4760,7 +4291,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: Pullrequest
             }
             output: Error
@@ -4768,7 +4299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: Pullrequest
             }
             output: Error
@@ -4780,19 +4311,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/activity': {
       $get:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -4802,44 +4333,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/approve': {
       $delete:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
       $post:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Participant
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -4849,26 +4380,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/comments': {
       $get:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: PaginatedPullrequestComments
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
       $post:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: PullrequestComment
             }
             output: PullrequestComment
@@ -4876,7 +4407,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: PullrequestComment
             }
             output: Error
@@ -4884,7 +4415,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: PullrequestComment
             }
             output: Error
@@ -4898,8 +4429,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -4911,8 +4442,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -4924,8 +4455,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -4938,8 +4469,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -4951,8 +4482,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -4964,8 +4495,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -4978,8 +4509,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -4991,8 +4522,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5004,8 +4535,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5021,8 +4552,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5034,8 +4565,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5047,8 +4578,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5061,8 +4592,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5074,8 +4605,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5087,8 +4618,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5100,8 +4631,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                comment_id: bigint
-                pull_request_id: number
+                comment_id: unknown
+                pull_request_id: unknown
                 repo_slug: string
                 workspace: string
               }
@@ -5115,19 +4646,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/commits': {
       $get:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -5136,7 +4667,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/conflicts': {
       $get: {
-        input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+        input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
         output: {}
         outputFormat: string
         status: 302
@@ -5145,7 +4676,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/decline': {
       $post: {
-        input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+        input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
         output: Pullrequest
         outputFormat: 'json'
         status: 200
@@ -5154,7 +4685,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/diff': {
       $get: {
-        input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+        input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
         output: {}
         outputFormat: string
         status: 302
@@ -5163,7 +4694,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/diffstat': {
       $get: {
-        input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+        input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
         output: {}
         outputFormat: string
         status: 302
@@ -5173,40 +4704,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/merge': {
       $post:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { async?: boolean | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { async?: string }
             } & { json: PullrequestMergeParameters }
             output: Pullrequest
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { async?: boolean | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { async?: string }
             } & { json: PullrequestMergeParameters }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { async?: boolean | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { async?: string }
             } & { json: PullrequestMergeParameters }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { async?: boolean | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { async?: string }
             } & { json: PullrequestMergeParameters }
             output: {}
             outputFormat: string
             status: 409
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { async?: boolean | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { async?: string }
             } & { json: PullrequestMergeParameters }
             output: Error
             outputFormat: 'json'
@@ -5219,7 +4750,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
                 task_id: string
                 workspace: string
@@ -5232,7 +4763,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
                 task_id: string
                 workspace: string
@@ -5245,7 +4776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
                 task_id: string
                 workspace: string
@@ -5258,7 +4789,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
                 task_id: string
                 workspace: string
@@ -5273,56 +4804,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/mergeability/checks': {
       $get:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string }
             }
             output: PullrequestMergeabilityChecks
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string }
             }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5332,7 +4863,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/patch': {
       $get: {
-        input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+        input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
         output: {}
         outputFormat: string
         status: 302
@@ -5342,50 +4873,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/request-changes': {
       $delete:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
       $post:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Participant
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -5395,24 +4926,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/statuses': {
       $get:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string; sort?: string }
             }
             output: PaginatedCommitstatuses
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string; sort?: string }
             }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5423,48 +4954,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/repositories/:workspace/:repo_slug/pullrequests/:pull_request_id/tasks': {
       $get:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: {
-                q?: string | undefined
-                sort?: string | undefined
-                pagelen?: number | undefined
-              }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string; sort?: string; pagelen?: unknown }
             }
             output: PaginatedTasks
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: {
-                q?: string | undefined
-                sort?: string | undefined
-                pagelen?: number | undefined
-              }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string; sort?: string; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: {
-                q?: string | undefined
-                sort?: string | undefined
-                pagelen?: number | undefined
-              }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string; sort?: string; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
-              query: {
-                q?: string | undefined
-                sort?: string | undefined
-                pagelen?: number | undefined
-              }
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
+              query: { q?: string; sort?: string; pagelen?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -5472,7 +4987,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: PullrequestTaskCreate
             }
             output: PullrequestCommentTask
@@ -5480,7 +4995,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: PullrequestTaskCreate
             }
             output: Error
@@ -5488,7 +5003,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: PullrequestTaskCreate
             }
             output: Error
@@ -5496,7 +5011,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { pull_request_id: number; repo_slug: string; workspace: string } } & {
+            input: { param: { pull_request_id: unknown; repo_slug: string; workspace: string } } & {
               json: PullrequestTaskCreate
             }
             output: Error
@@ -5510,9 +5025,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             }
@@ -5523,9 +5038,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             }
@@ -5536,9 +5051,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             }
@@ -5550,9 +5065,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             }
@@ -5563,9 +5078,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             }
@@ -5576,9 +5091,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             }
@@ -5590,9 +5105,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             } & { json: PullrequestTaskUpdate }
@@ -5603,9 +5118,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             } & { json: PullrequestTaskUpdate }
@@ -5616,9 +5131,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             } & { json: PullrequestTaskUpdate }
@@ -5629,9 +5144,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                pull_request_id: number
+                pull_request_id: unknown
                 repo_slug: string
-                task_id: bigint
+                task_id: unknown
                 workspace: string
               }
             } & { json: PullrequestTaskUpdate }
@@ -5690,7 +5205,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: PaginatedRefs
             outputFormat: 'json'
@@ -5698,7 +5213,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5706,7 +5221,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5718,7 +5233,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: PaginatedBranches
             outputFormat: 'json'
@@ -5726,7 +5241,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5734,7 +5249,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5806,7 +5321,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: PaginatedTags
             outputFormat: 'json'
@@ -5814,7 +5329,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5822,7 +5337,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -5888,7 +5403,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { format?: 'meta' | undefined }
+              query: { format?: 'meta' }
             }
             output: PaginatedTreeentries
             outputFormat: 'json'
@@ -5896,7 +5411,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { format?: 'meta' | undefined }
+              query: { format?: 'meta' }
             }
             output: Error
             outputFormat: 'json'
@@ -5906,11 +5421,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
               query: {
-                message?: string | undefined
-                author?: string | undefined
-                parents?: string | undefined
-                files?: string | undefined
-                branch?: string | undefined
+                message?: string
+                author?: string
+                parents?: string
+                files?: string
+                branch?: string
               }
             }
             output: {}
@@ -5920,11 +5435,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
               query: {
-                message?: string | undefined
-                author?: string | undefined
-                parents?: string | undefined
-                files?: string | undefined
-                branch?: string | undefined
+                message?: string
+                author?: string
+                parents?: string
+                files?: string
+                branch?: string
               }
             }
             output: Error
@@ -5934,11 +5449,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
               query: {
-                message?: string | undefined
-                author?: string | undefined
-                parents?: string | undefined
-                files?: string | undefined
-                branch?: string | undefined
+                message?: string
+                author?: string
+                parents?: string
+                files?: string
+                branch?: string
               }
             }
             output: Error
@@ -5954,10 +5469,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { commit: string; path: string; repo_slug: string; workspace: string }
             } & {
               query: {
-                format?: 'meta' | 'rendered' | undefined
-                q?: string | undefined
-                sort?: string | undefined
-                max_depth?: number | undefined
+                format?: 'meta' | 'rendered'
+                q?: string
+                sort?: string
+                max_depth?: unknown
               }
             }
             output: PaginatedTreeentries
@@ -5969,10 +5484,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { commit: string; path: string; repo_slug: string; workspace: string }
             } & {
               query: {
-                format?: 'meta' | 'rendered' | undefined
-                q?: string | undefined
-                sort?: string | undefined
-                max_depth?: number | undefined
+                format?: 'meta' | 'rendered'
+                q?: string
+                sort?: string
+                max_depth?: unknown
               }
             }
             output: Error
@@ -6000,7 +5515,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { workspace: string } } & {
-              query: { role?: 'owner' | 'contributor' | 'member' | undefined }
+              query: { role?: 'owner' | 'contributor' | 'member' }
             }
             output: PaginatedSnippets
             outputFormat: 'json'
@@ -6008,7 +5523,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workspace: string } } & {
-              query: { role?: 'owner' | 'contributor' | 'member' | undefined }
+              query: { role?: 'owner' | 'contributor' | 'member' }
             }
             output: Error
             outputFormat: 'json'
@@ -6070,14 +5585,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -6088,14 +5597,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 401
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 401
           }
         | {
@@ -6106,14 +5609,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
@@ -6124,14 +5621,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 404
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
         | {
@@ -6142,14 +5633,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 410
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 410
           }
       $put:
@@ -6161,14 +5646,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -6179,14 +5658,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 401
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 401
           }
         | {
@@ -6197,14 +5670,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
@@ -6215,14 +5682,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 404
-          }
-        | {
-            input: { param: { encoded_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
     }
@@ -6271,45 +5732,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/snippets/:workspace/:encoded_id/comments/:comment_id': {
       $delete:
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } }
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } }
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } }
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
       $get:
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } }
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } }
             output: SnippetComment
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } }
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } }
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
       $put:
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } } & {
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } } & {
               json: SnippetComment
             }
             output: SnippetComment
@@ -6317,7 +5778,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } } & {
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } } & {
               json: SnippetComment
             }
             output: Error
@@ -6325,7 +5786,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { comment_id: bigint; encoded_id: string; workspace: string } } & {
+            input: { param: { comment_id: unknown; encoded_id: string; workspace: string } } & {
               json: SnippetComment
             }
             output: Error
@@ -6511,14 +5972,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -6529,14 +5984,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 401
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 401
           }
         | {
@@ -6547,14 +5996,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
@@ -6565,14 +6008,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 404
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
       $put:
@@ -6584,14 +6021,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Snippet
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -6602,14 +6033,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 401
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 401
           }
         | {
@@ -6620,14 +6045,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
@@ -6638,14 +6057,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 404
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
         | {
@@ -6656,14 +6069,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
-            status: 405
-          }
-        | {
-            input: { param: { encoded_id: string; node_id: string; workspace: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 405
           }
     }
@@ -6700,7 +6107,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { encoded_id: string; revision: string; workspace: string } } & {
-              query: { path?: string | undefined }
+              query: { path?: string }
             }
             output: {}
             outputFormat: string
@@ -6708,7 +6115,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; revision: string; workspace: string } } & {
-              query: { path?: string | undefined }
+              query: { path?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -6716,7 +6123,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { encoded_id: string; revision: string; workspace: string } } & {
-              query: { path?: string | undefined }
+              query: { path?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -6820,58 +6227,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/teams/:username/search/code': {
-      $get:
-        | {
-            input: { param: { username: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: SearchResultPage
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { username: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 400
-          }
-        | {
-            input: { param: { username: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 404
-          }
-        | {
-            input: { param: { username: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 429
-          }
-    }
-  } & {
     '/user': {
       $get:
         | { input: {}; output: Account; outputFormat: 'json'; status: 200 }
@@ -6892,19 +6247,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/user/workspaces': {
       $get:
         | {
-            input: { query: { sort?: string | undefined; administrator?: boolean | undefined } }
+            input: { query: { sort?: string; administrator?: string } }
             output: PaginatedWorkspaceAccess
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { sort?: string | undefined; administrator?: boolean | undefined } }
+            input: { query: { sort?: string; administrator?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { sort?: string | undefined; administrator?: boolean | undefined } }
+            input: { query: { sort?: string; administrator?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
@@ -6936,33 +6291,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/user/workspaces/:workspace/permissions/repositories': {
       $get:
         | {
-            input: { param: { workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
-            }
+            input: { param: { workspace: string } } & { query: { q?: string; sort?: string } }
             output: PaginatedRepositoryPermissions
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
-            }
+            input: { param: { workspace: string } } & { query: { q?: string; sort?: string } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
-            }
+            input: { param: { workspace: string } } & { query: { q?: string; sort?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
-            }
+            input: { param: { workspace: string } } & { query: { q?: string; sort?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
@@ -7176,58 +6523,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
     }
   } & {
-    '/users/:selected_user/search/code': {
-      $get:
-        | {
-            input: { param: { selected_user: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: SearchResultPage
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { selected_user: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 400
-          }
-        | {
-            input: { param: { selected_user: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 404
-          }
-        | {
-            input: { param: { selected_user: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 429
-          }
-    }
-  } & {
     '/users/:selected_user/ssh-keys': {
       $get:
         | {
@@ -7250,33 +6545,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { selected_user: string } } & {
-              query: { expires_on?: string | undefined }
-            } & { json: SshAccountKey }
+            input: { param: { selected_user: string } } & { query: { expires_on?: string } } & {
+              json: SshAccountKey
+            }
             output: SshAccountKey
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { selected_user: string } } & {
-              query: { expires_on?: string | undefined }
-            } & { json: SshAccountKey }
+            input: { param: { selected_user: string } } & { query: { expires_on?: string } } & {
+              json: SshAccountKey
+            }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { selected_user: string } } & {
-              query: { expires_on?: string | undefined }
-            } & { json: SshAccountKey }
+            input: { param: { selected_user: string } } & { query: { expires_on?: string } } & {
+              json: SshAccountKey
+            }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { selected_user: string } } & {
-              query: { expires_on?: string | undefined }
-            } & { json: SshAccountKey }
+            input: { param: { selected_user: string } } & { query: { expires_on?: string } } & {
+              json: SshAccountKey
+            }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -7560,13 +6855,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/workspaces/:workspace/permissions': {
       $get:
         | {
-            input: { param: { workspace: string } } & { query: { q?: string | undefined } }
+            input: { param: { workspace: string } } & { query: { q?: string } }
             output: PaginatedWorkspaceMemberships
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { workspace: string } } & { query: { q?: string | undefined } }
+            input: { param: { workspace: string } } & { query: { q?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
@@ -7576,17 +6871,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/workspaces/:workspace/permissions/repositories': {
       $get:
         | {
-            input: { param: { workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
-            }
+            input: { param: { workspace: string } } & { query: { q?: string; sort?: string } }
             output: PaginatedRepositoryPermissions
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
-            }
+            input: { param: { workspace: string } } & { query: { q?: string; sort?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
@@ -7597,7 +6888,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: PaginatedRepositoryPermissions
             outputFormat: 'json'
@@ -7605,7 +6896,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { repo_slug: string; workspace: string } } & {
-              query: { q?: string | undefined; sort?: string | undefined }
+              query: { q?: string; sort?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -8437,7 +7728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { selected_user: string; workspace: string } } & {
-              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' | undefined }
+              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' }
             }
             output: PaginatedPullrequests
             outputFormat: 'json'
@@ -8445,63 +7736,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { selected_user: string; workspace: string } } & {
-              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' | undefined }
+              query: { state?: 'OPEN' | 'MERGED' | 'DECLINED' | 'SUPERSEDED' }
             }
             output: Error
             outputFormat: 'json'
             status: 404
-          }
-    }
-  } & {
-    '/workspaces/:workspace/search/code': {
-      $get:
-        | {
-            input: { param: { workspace: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: SearchResultPage
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { workspace: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 400
-          }
-        | {
-            input: { param: { workspace: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 404
-          }
-        | {
-            input: { param: { workspace: string } } & {
-              query: {
-                search_query: string
-                page?: number | undefined
-                pagelen?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'json'
-            status: 429
           }
     }
   } & {

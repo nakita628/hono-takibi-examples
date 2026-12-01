@@ -1,13 +1,14 @@
 {
   "configs/accounting.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-01",
     "generated": true,
     "config": "3cb2ce7242b8f1ab5b0ca2b9d133811df42e4d68947f7d68538ca7763127da95",
     "sources": {
       "https://raw.githubusercontent.com/freee/freee-api-schema/master/v2020_06_15/open-api-3/api-schema.json": {
-        "etag": "W/\"b70504108199edee56c33a884801fd861bf1e21545c8e3682e152dbd9ad13cb8\"",
-        "sha256": "561ece2c7d1c0f7ce82e5d1ee57d3bde068cdd8286b663a3057ba51de2aa9c01"
+        "etag": "W/\"75fd71db62c44701f306f571c9a31875d8bd2717abe0d4be0e9cbcbedd65fc6f\"",
+        "sha256": "6036a66087817a5c65f6988742137bdbf8295c60626b31cdb1df46bef30c5fa3",
+        "canonical": "875418ade7be562c0c57e82a87872e880ddc846088a994abc8d7585b5e9a5294"
       }
     },
     "typecheck": {

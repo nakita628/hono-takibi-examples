@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { deleteAddonRoute, getAddonAddonKeyClientKeyRoute, putAddonRoute } from '../routes'
+import type { deleteAddonRoute, putAddonRoute, getAddonAddonKeyClientKeyRoute } from '../routes'
 
 export const deleteAddonRouteHandler: RouteHandler<typeof deleteAddonRoute> = async (c) => {
   throw new Error('Not implemented')

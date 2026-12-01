@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCollaborationsCollaborationIdRoute,
   getCollaborationsCollaborationIdRoute,
+  putCollaborationsCollaborationIdRoute,
+  deleteCollaborationsCollaborationIdRoute,
   getCollaborationsRoute,
   postCollaborationsRoute,
-  putCollaborationsCollaborationIdRoute,
 } from '../routes'
 
 export const getCollaborationsCollaborationIdRouteHandler: RouteHandler<

@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { deleteAiSessionsAiSessionIdRoute, getAiSessionsRoute } from '../routes'
+import type { getAiSessionsRoute, deleteAiSessionsAiSessionIdRoute } from '../routes'
 
 export const getAiSessionsRouteHandler: RouteHandler<typeof getAiSessionsRoute> = async (c) => {
   throw new Error('Not implemented')

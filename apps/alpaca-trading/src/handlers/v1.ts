@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getV1LocatesLocateIdRoute,
-  getV1LocatesQuotesRoute,
   getV1LocatesRoute,
   postV1LocatesRoute,
+  getV1LocatesLocateIdRoute,
+  getV1LocatesQuotesRoute,
 } from '../routes'
 
 export const getV1LocatesRouteHandler: RouteHandler<typeof getV1LocatesRoute> = async (c) => {

@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getShuttleReportsRoute,
-  getShuttleReportsShuttleReportIdRoute,
   postShuttleReportsRoute,
+  getShuttleReportsShuttleReportIdRoute,
 } from '../routes'
 
 export const getShuttleReportsRouteHandler: RouteHandler<typeof getShuttleReportsRoute> = async (

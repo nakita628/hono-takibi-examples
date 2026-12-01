@@ -379,7 +379,7 @@ type ExpenseApplicationsIndexResponseType = {
     id: bigint
     company_id: bigint
     title: string
-    issue_date: string
+    issue_date: string | null
     description?: string
     total_amount?: bigint
     status: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
@@ -500,7 +500,7 @@ type ExpenseApplicationResponseType = {
     id: bigint
     company_id: bigint
     title: string
-    issue_date: string
+    issue_date: string | null
     description?: string | null
     total_amount?: bigint
     status: 'draft' | 'in_progress' | 'approved' | 'rejected' | 'feedback'
@@ -538,7 +538,7 @@ type ExpenseApplicationResponseType = {
             | 'radio_button'
             | 'checkbox'
             | 'number'
-          value: unknown | null
+          value: any | null
         }[]
         amount_calculate_result?: {
           calculated_amount: bigint
@@ -28406,7 +28406,7 @@ const CompanyResponseSchema = z
                   .openapi({ description: '勘定科目名 (30文字以内)', example: 'ソフトウェア' }),
                 shortcut: z
                   .string()
-                  .max(20)
+                  .max(255)
                   .nullable()
                   .exactOptional()
                   .openapi({ description: 'ショートカット1 (20文字以内)', example: 'SOFUTO' }),
@@ -31386,6 +31386,7 @@ const ExpenseApplicationsIndexResponseSchema: z.ZodType<ExpenseApplicationsIndex
           title: z.string().openapi({ description: '申請タイトル', example: '大阪出張' }),
           issue_date: z
             .string()
+            .nullable()
             .openapi({ description: '申請日 (yyyy-mm-dd)', example: '2019-12-17' }),
           description: z
             .string()
@@ -31999,6 +32000,7 @@ const ExpenseApplicationResponseSchema: z.ZodType<ExpenseApplicationResponseType
         title: z.string().openapi({ description: '申請タイトル', example: '大阪出張' }),
         issue_date: z
           .string()
+          .nullable()
           .openapi({ description: '申請日 (yyyy-mm-dd)', example: '2019-12-17' }),
         description: z
           .string()
@@ -39217,6 +39219,24 @@ const PurchaseRequestFormIndexResponseSchema = z
               maximum: 1000,
               description:
                 '表示順（申請者が選択する申請フォームの表示順を設定できます。小さい数ほど上位に表示されます。（0を除く整数のみ。マイナス不可）未入力の場合、表示順が後ろになります。同じ数字が入力された場合、登録順で表示されます。）',
+              example: 1,
+            }),
+          route_setting_count: z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64().min(0n).max(2147483647n),
+            )
+            .openapi({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 2147483647,
+              description: '申請フォームに設定された経路数',
               example: 1,
             }),
         })
@@ -51780,6 +51800,7 @@ export const putApi1TagsIdRoute = createRoute({
             .openapi({ required: ['company_id', 'name'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -52090,6 +52111,7 @@ export const postApi1SectionsRoute = createRoute({
             .openapi({ required: ['company_id', 'name'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -52341,6 +52363,7 @@ export const putApi1SectionsIdRoute = createRoute({
             .openapi({ required: ['company_id', 'name'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -53998,6 +54021,7 @@ export const postApi1DealsRoute = createRoute({
             .openapi({ required: ['company_id', 'details', 'issue_date', 'type'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -54482,6 +54506,7 @@ export const putApi1DealsIdRoute = createRoute({
             .openapi({ required: ['company_id', 'details', 'issue_date', 'type'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -56474,6 +56499,7 @@ export const postApi1ManualJournalsRoute = createRoute({
             .openapi({ required: ['company_id', 'details', 'issue_date'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -56990,6 +57016,7 @@ export const putApi1ManualJournalsIdRoute = createRoute({
             .openapi({ required: ['company_id', 'details', 'issue_date'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -57857,6 +57884,7 @@ export const postApi1ItemsRoute = createRoute({
             .openapi({ required: ['company_id', 'name'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -58055,6 +58083,7 @@ export const putApi1ItemsIdRoute = createRoute({
             .openapi({ required: ['company_id', 'name'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -58302,6 +58331,7 @@ export const putApi1ItemsCodeUpsertRoute = createRoute({
             .openapi({ required: ['code', 'company_id', 'item'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -58855,6 +58885,7 @@ export const postApi1WalletablesRoute = createRoute({
             .openapi({ required: ['company_id', 'name', 'type'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -59083,6 +59114,7 @@ export const putApi1WalletablesTypeIdRoute = createRoute({
             .openapi({ required: ['company_id', 'name'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -60007,6 +60039,7 @@ export const postApi1TransfersRoute = createRoute({
             }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -61057,6 +61090,7 @@ export const postApi1WalletTxnsRoute = createRoute({
             }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -68612,11 +68646,7 @@ export const getApi1ReceiptsIdDownloadRoute = createRoute({
   responses: {
     200: {
       description: '',
-      content: {
-        'text/csv': { schema: z.string() },
-        'application/pdf': { schema: z.file().openapi({ type: 'string', format: 'binary' }) },
-        'image/*': { schema: z.file().openapi({ type: 'string', format: 'binary' }) },
-      },
+      content: { '*/*': { schema: z.file().openapi({ type: 'string', format: 'binary' }) } },
     },
     400: { description: '', content: { 'application/json': { schema: BadRequestErrorSchema } } },
     401: { description: '', content: { 'application/json': { schema: UnauthorizedErrorSchema } } },
@@ -69600,6 +69630,7 @@ export const postApi1ExpenseApplicationsRoute = createRoute({
             .openapi({ required: ['company_id', 'title'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -70442,6 +70473,7 @@ export const putApi1ExpenseApplicationsIdRoute = createRoute({
             .openapi({ required: ['company_id', 'title'] }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -70533,7 +70565,7 @@ export const postApi1ExpenseApplicationsIdActionsRoute = createRoute({
   tags: ['Expense applications'],
   summary: '経費申請の承認操作',
   description:
-    '\n<h2 id="_1">概要</h2>\n\n<p>指定した事業所の経費申請の承認操作を行う</p>\n\n<p>経費精算APIの使い方については、<a href="https://developer.freee.co.jp/tips/accounting-expense-applications" target="_blank">freee会計経費精算APIの使い方</a>をご参照ください</p>\n\n<h2 id="_2">注意点</h2>\n<ul>\n  <li>本APIでは、経費申請の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>\n  <li>\n    申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。\n    <ul>\n      <li>\n        承認操作は申請ステータスが申請中、承認済み、却下のものだけが対象です。\n        <ul>\n          <li>\n            初回申請の場合\n            <ul><li>申請の作成（POST）</li></ul>\n          </li>\n          <li>\n            作成済みの申請の申請ステータス変更・更新する場合\n            <ul><li>申請の更新（PUT）</li></ul>\n          </li>\n          <li>\n            申請中、承認済み、却下の申請の承認操作を行う場合\n            <ul><li>承認操作の実行（POST）</li></ul>\n          </li>\n        </ul>\n      </li>\n      <li>申請の削除（DELETE）が可能なのは申請ステータスが下書き、差戻しの場合のみです</li>\n    </ul>\n  </li>\n  <li>\n    承認者の指定に部門役職データ連携を活用した、以下のいずれかの承認ステップを含む申請経路にも対応しています。\n    <ul>\n      <li>役職指定（申請者の所属部門）</li>\n      <li>役職指定（申請時に部門指定）</li>\n      <li>部門および役職指定</li>\n    </ul>\n    次の承認ステップが部門選択型の場合は next_group_id を指定してください。\n  </li>\n  <li>本APIは駅すぱあと連携 (出発駅と到着駅から金額を自動入力する機能)には非対応です。駅すぱあと連携を使用した経費申請は承認操作できません。</li>\n  <li>本APIは条件分岐を含む申請経路にも対応しています。</li>\n</ul>',
+    '\n<h2 id="_1">概要</h2>\n\n<p>指定した事業所の経費申請の承認操作を行う</p>\n\n<p>経費精算APIの使い方については、<a href="https://developer.freee.co.jp/tips/accounting-expense-applications" target="_blank">freee会計経費精算APIの使い方</a>をご参照ください</p>\n\n<h2 id="_2">注意点</h2>\n<ul>\n  <li>本APIでは、経費申請の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>\n  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>\n  <li>\n    申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。\n    <ul>\n      <li>\n        承認操作は申請ステータスが申請中、承認済み、却下のものだけが対象です。\n        <ul>\n          <li>\n            初回申請の場合\n            <ul><li>申請の作成（POST）</li></ul>\n          </li>\n          <li>\n            作成済みの申請の申請ステータス変更・更新する場合\n            <ul><li>申請の更新（PUT）</li></ul>\n          </li>\n          <li>\n            申請中、承認済み、却下の申請の承認操作を行う場合\n            <ul><li>承認操作の実行（POST）</li></ul>\n          </li>\n        </ul>\n      </li>\n      <li>申請の削除（DELETE）が可能なのは申請ステータスが下書き、差戻しの場合のみです</li>\n    </ul>\n  </li>\n  <li>\n    承認者の指定に部門役職データ連携を活用した、以下のいずれかの承認ステップを含む申請経路にも対応しています。\n    <ul>\n      <li>役職指定（申請者の所属部門）</li>\n      <li>役職指定（申請時に部門指定）</li>\n      <li>部門および役職指定</li>\n    </ul>\n    次の承認ステップが部門選択型の場合は next_group_id を指定してください。\n  </li>\n  <li>本APIは駅すぱあと連携 (出発駅と到着駅から金額を自動入力する機能)には非対応です。駅すぱあと連携を使用した経費申請は承認操作できません。</li>\n  <li>本APIは条件分岐を含む申請経路にも対応しています。</li>\n</ul>',
   operationId: 'update_expense_application_action',
   request: {
     params: z.object({
@@ -73693,6 +73725,7 @@ export const postApi1PaymentRequestsRoute = createRoute({
             }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -74405,6 +74438,7 @@ export const putApi1PaymentRequestsIdRoute = createRoute({
             }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -74496,7 +74530,7 @@ export const postApi1PaymentRequestsIdActionsRoute = createRoute({
   tags: ['Payment requests'],
   summary: '支払依頼の承認操作',
   description:
-    '\n<h2 id="_1">概要</h2>\n\n<p>指定した事業所の支払依頼の承認操作を行う</p>\n\n<p>支払依頼APIの使い方については、<a href="https://developer.freee.co.jp/tips/accounting-payment-requests" target="_blank">freee会計支払依頼APIの使い方</a>をご参照ください</p>\n\n<h2 id="_2">注意点</h2>\n<ul>\n  <li>本APIでは、支払依頼の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>\n  <li>\n    申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。\n    <ul>\n      <li>\n        承認操作は申請ステータスが申請中、承認済み、却下のものだけが対象です。\n        <ul>\n          <li>\n            初回申請の場合\n            <ul><li>申請の作成（POST）</li></ul>\n          </li>\n          <li>\n            作成済みの申請の申請ステータス変更・更新する場合\n            <ul><li>申請の更新（PUT）</li></ul>\n          </li>\n          <li>\n            申請中、承認済み、却下の申請の承認操作を行う場合\n            <ul><li>承認操作の実行（POST）</li></ul>\n          </li>\n        </ul>\n      </li>\n      <li>申請の削除（DELETE）が可能なのは申請ステータスが下書き、差戻しの場合のみです</li>\n    </ul>\n  </li>\n  <li>\n    承認者の指定に部門役職データ連携を活用した、以下のいずれかの承認ステップを含む申請経路にも対応しています。\n    <ul>\n      <li>役職指定（申請者の所属部門）</li>\n      <li>役職指定（申請時に部門指定）</li>\n      <li>部門および役職指定</li>\n    </ul>\n    次の承認ステップが部門選択型の場合は next_group_id を指定してください。\n  </li>\n  <li>本APIは条件分岐を含む申請経路にも対応しています。</li>\n</ul>',
+    '\n<h2 id="_1">概要</h2>\n\n<p>指定した事業所の支払依頼の承認操作を行う</p>\n\n<p>支払依頼APIの使い方については、<a href="https://developer.freee.co.jp/tips/accounting-payment-requests" target="_blank">freee会計支払依頼APIの使い方</a>をご参照ください</p>\n\n<h2 id="_2">注意点</h2>\n<ul>\n  <li>本APIでは、支払依頼の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>\n  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>\n  <li>\n    申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。\n    <ul>\n      <li>\n        承認操作は申請ステータスが申請中、承認済み、却下のものだけが対象です。\n        <ul>\n          <li>\n            初回申請の場合\n            <ul><li>申請の作成（POST）</li></ul>\n          </li>\n          <li>\n            作成済みの申請の申請ステータス変更・更新する場合\n            <ul><li>申請の更新（PUT）</li></ul>\n          </li>\n          <li>\n            申請中、承認済み、却下の申請の承認操作を行う場合\n            <ul><li>承認操作の実行（POST）</li></ul>\n          </li>\n        </ul>\n      </li>\n      <li>申請の削除（DELETE）が可能なのは申請ステータスが下書き、差戻しの場合のみです</li>\n    </ul>\n  </li>\n  <li>\n    承認者の指定に部門役職データ連携を活用した、以下のいずれかの承認ステップを含む申請経路にも対応しています。\n    <ul>\n      <li>役職指定（申請者の所属部門）</li>\n      <li>役職指定（申請時に部門指定）</li>\n      <li>部門および役職指定</li>\n    </ul>\n    次の承認ステップが部門選択型の場合は next_group_id を指定してください。\n  </li>\n  <li>本APIは条件分岐を含む申請経路にも対応しています。</li>\n</ul>',
   operationId: 'update_payment_request_action',
   request: {
     params: z.object({
@@ -75172,6 +75206,7 @@ export const postApi1ApprovalRequestsRoute = createRoute({
             }),
         },
       },
+      required: true,
     },
   },
   responses: {
@@ -75568,7 +75603,7 @@ export const postApi1ApprovalRequestsIdActionsRoute = createRoute({
   tags: ['Approval requests'],
   summary: '各種申請の承認操作',
   description:
-    '\n<h2 id="_1">概要</h2>\n\n<p>指定した事業所の各種申請の承認操作を行う</p>\n\n<p>各種申請APIの使い方については、<a href="https://developer.freee.co.jp/tips/accounting-approval-requests" target="_blank">freee会計の各種申請APIの使い方</a>をご参照ください</p>\n\n<h2 id="_2">注意点</h2>\n<ul>\n  <li>本APIでは、各種申請の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>\n  <li>\n    申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。\n    <ul>\n      <li>\n        承認操作は申請ステータスが申請中、承認済み、却下のものだけが対象です。\n        <ul>\n          <li>\n            初回申請の場合\n            <ul><li>申請の作成（POST）</li></ul>\n          </li>\n          <li>\n            作成済みの申請の申請ステータス変更・更新する場合\n            <ul><li>申請の更新（PUT）</li></ul>\n          </li>\n          <li>\n            申請中、承認済み、却下の申請の承認操作を行う場合\n            <ul><li>承認操作の実行（POST）</li></ul>\n          </li>\n        </ul>\n      </li>\n      <li>申請の削除（DELETE）が可能なのは申請ステータスが下書き、差戻しの場合のみです</li>\n    </ul>\n  </li>\n  <li>\n    承認者の指定に部門役職データ連携を活用した、以下のいずれかの承認ステップを含む申請経路にも対応しています。\n    <ul>\n      <li>役職指定（申請者の所属部門）</li>\n      <li>役職指定（申請時に部門指定）</li>\n      <li>部門および役職指定</li>\n    </ul>\n    次の承認ステップが部門選択型の場合は next_group_id を指定してください。\n  </li>\n  <li>本APIは条件分岐を含む申請経路にも対応しています。</li>\n  <li>\n    申請フォームの項目に契約書（freeeサイン連携）が利用されている各種申請については、API経由で参照は可能ですが、作成と更新ができません。\n  </li>\n</ul>',
+    '\n<h2 id="_1">概要</h2>\n\n<p>指定した事業所の各種申請の承認操作を行う</p>\n\n<p>各種申請APIの使い方については、<a href="https://developer.freee.co.jp/tips/accounting-approval-requests" target="_blank">freee会計の各種申請APIの使い方</a>をご参照ください</p>\n\n<h2 id="_2">注意点</h2>\n<ul>\n  <li>本APIでは、各種申請の承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）を行うことができます。</li>\n  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>\n  <li>\n    申請ステータス(下書き、申請中)の指定と変更、及び承認操作（承認する、却下する、申請者へ差し戻す、特権承認する、承認済み・却下済みを取り消す）は以下を参考にして行ってください。\n    <ul>\n      <li>\n        承認操作は申請ステータスが申請中、承認済み、却下のものだけが対象です。\n        <ul>\n          <li>\n            初回申請の場合\n            <ul><li>申請の作成（POST）</li></ul>\n          </li>\n          <li>\n            作成済みの申請の申請ステータス変更・更新する場合\n            <ul><li>申請の更新（PUT）</li></ul>\n          </li>\n          <li>\n            申請中、承認済み、却下の申請の承認操作を行う場合\n            <ul><li>承認操作の実行（POST）</li></ul>\n          </li>\n        </ul>\n      </li>\n      <li>申請の削除（DELETE）が可能なのは申請ステータスが下書き、差戻しの場合のみです</li>\n    </ul>\n  </li>\n  <li>\n    承認者の指定に部門役職データ連携を活用した、以下のいずれかの承認ステップを含む申請経路にも対応しています。\n    <ul>\n      <li>役職指定（申請者の所属部門）</li>\n      <li>役職指定（申請時に部門指定）</li>\n      <li>部門および役職指定</li>\n    </ul>\n    次の承認ステップが部門選択型の場合は next_group_id を指定してください。\n  </li>\n  <li>本APIは条件分岐を含む申請経路にも対応しています。</li>\n  <li>\n    申請フォームの項目に契約書（freeeサイン連携）が利用されている各種申請については、API経由で参照は可能ですが、作成と更新ができません。\n  </li>\n</ul>',
   operationId: 'update_approval_request_action',
   request: {
     params: z.object({
@@ -77652,7 +77687,8 @@ export const postApi1PurchaseRequestsIdActionsRoute = createRoute({
   path: '/api/1/purchase_requests/{id}/actions',
   tags: ['Purchase requests'],
   summary: '購買申請の承認操作',
-  description: '<h2 id="_1">概要</h2>\n\n<p>指定した事業所の購買申請の承認操作を行う</p>',
+  description:
+    '<h2 id="_1">概要</h2>\n\n<p>指定した事業所の購買申請の承認操作を行う</p>\n\n<h2 id="_2">注意点</h2>\n<ul>\n  <li>承認経路が「指定なし」の申請は、申請者本人は承認（approve）できません。</li>\n</ul>',
   operationId: 'create_purchase_request_action',
   request: {
     params: z.object({
@@ -79384,18 +79420,38 @@ export const getApi1UserMatchersRoute = createRoute({
                         example: '課対仕入10%',
                       }),
                     min_amount: z
-                      .int()
+                      .preprocess(
+                        (val) =>
+                          typeof val === 'number' && Number.isSafeInteger(val)
+                            ? BigInt(val)
+                            : typeof val === 'string' && /^-?\d+$/.test(val)
+                              ? BigInt(val)
+                              : val,
+                        z.int64(),
+                      )
                       .nullable()
                       .exactOptional()
                       .openapi({
+                        type: ['integer', 'null'],
+                        format: 'int64',
                         description: '最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                         example: 1000,
                       }),
                     max_amount: z
-                      .int()
+                      .preprocess(
+                        (val) =>
+                          typeof val === 'number' && Number.isSafeInteger(val)
+                            ? BigInt(val)
+                            : typeof val === 'string' && /^-?\d+$/.test(val)
+                              ? BigInt(val)
+                              : val,
+                        z.int64(),
+                      )
                       .nullable()
                       .exactOptional()
                       .openapi({
+                        type: ['integer', 'null'],
+                        format: 'int64',
                         description: '最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                         example: 10000,
                       }),
@@ -79724,15 +79780,41 @@ export const postApi1UserMatchersRoute = createRoute({
                   example: '事業用クレジットカード',
                 }),
               min_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
-                .openapi({ description: '最小金額 (単位: 円)', example: 1000 }),
+                .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  description: '最小金額 (単位: 円)',
+                  example: 1000,
+                }),
               max_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
-                .openapi({ description: '最大金額 (単位: 円)', example: 10000 }),
+                .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  description: '最大金額 (単位: 円)',
+                  example: 10000,
+                }),
               deal_description: z
                 .string()
                 .nullable()
@@ -79929,18 +80011,38 @@ export const postApi1UserMatchersRoute = createRoute({
                   example: '課対仕入10%',
                 }),
               min_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
                 .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
                   description: '最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                   example: 1000,
                 }),
               max_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
                 .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
                   description: '最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                   example: 10000,
                 }),
@@ -80314,18 +80416,38 @@ export const getApi1UserMatchersIdRoute = createRoute({
                   example: '課対仕入10%',
                 }),
               min_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
                 .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
                   description: '最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                   example: 1000,
                 }),
               max_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
                 .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
                   description: '最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                   example: 10000,
                 }),
@@ -80699,15 +80821,41 @@ export const putApi1UserMatchersIdRoute = createRoute({
                   example: '事業用クレジットカード',
                 }),
               min_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
-                .openapi({ description: '最小金額 (単位: 円)', example: 1000 }),
+                .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  description: '最小金額 (単位: 円)',
+                  example: 1000,
+                }),
               max_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
-                .openapi({ description: '最大金額 (単位: 円)', example: 10000 }),
+                .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  description: '最大金額 (単位: 円)',
+                  example: 10000,
+                }),
               deal_description: z
                 .string()
                 .nullable()
@@ -80904,18 +81052,38 @@ export const putApi1UserMatchersIdRoute = createRoute({
                   example: '課対仕入10%',
                 }),
               min_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
                 .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
                   description: '最小金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                   example: 1000,
                 }),
               max_amount: z
-                .int()
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
                 .nullable()
                 .exactOptional()
                 .openapi({
+                  type: ['integer', 'null'],
+                  format: 'int64',
                   description: '最大金額 (単位: 円)。ルールが未設定の場合はnullが返ります。',
                   example: 10000,
                 }),

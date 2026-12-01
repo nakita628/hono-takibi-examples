@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSsfStreamsUuidIndexRoute,
   getSsfStreamsIndexRoute,
   getSsfStreamsUuidIndexRoute,
+  deleteSsfStreamsUuidIndexRoute,
 } from '../routes'
 
 export const getSsfStreamsIndexRouteHandler: RouteHandler<typeof getSsfStreamsIndexRoute> = async (

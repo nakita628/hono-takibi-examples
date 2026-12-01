@@ -24,6 +24,37 @@ import {
   getBudgetsBudgetGidRoute,
   putBudgetsBudgetGidRoute,
   deleteBudgetsBudgetGidRoute,
+  postCommandCodingAgentSessionsRoute,
+  getCommandCodingAgentSessionsSessionGidRoute,
+  getCommandCodingAgentsRoute,
+  postCommandLabelsRoute,
+  deleteCommandLabelsLabelGidRoute,
+  getCommandReleasesRoute,
+  postCommandReleasesRoute,
+  getCommandReleasesReleaseGidRoute,
+  putCommandReleasesReleaseGidRoute,
+  deleteCommandReleasesReleaseGidRoute,
+  getCommandReleasesReleaseGidTicketsRoute,
+  postCommandReleasesReleaseGidTicketsAddRoute,
+  postCommandReleasesReleaseGidTicketsRemoveRoute,
+  postCommandReleasesReleaseGidTeamspacesAddRoute,
+  postCommandReleasesReleaseGidTeamspacesRemoveRoute,
+  getCommandTeamspacesRoute,
+  postCommandTeamspacesRoute,
+  getCommandTeamspacesTeamspaceGidRoute,
+  putCommandTeamspacesTeamspaceGidRoute,
+  deleteCommandTeamspacesTeamspaceGidRoute,
+  getCommandTeamspacesTeamspaceGidTicketsRoute,
+  postCommandTicketsRoute,
+  getCommandTicketsTicketGidRoute,
+  putCommandTicketsTicketGidRoute,
+  deleteCommandTicketsTicketGidRoute,
+  postCommandTicketsTicketGidLabelsAddRoute,
+  postCommandTicketsTicketGidLabelsRemoveRoute,
+  getCommandTodosTodoGidRoute,
+  putCommandTodosTodoGidRoute,
+  deleteCommandTodosTodoGidRoute,
+  postCommandTicketsTicketGidTodosRoute,
   getProjectsProjectGidCustomFieldSettingsRoute,
   getPortfoliosPortfolioGidCustomFieldSettingsRoute,
   getGoalsGoalGidCustomFieldSettingsRoute,
@@ -297,6 +328,37 @@ import {
   getBudgetsBudgetGidRouteHandler,
   putBudgetsBudgetGidRouteHandler,
   deleteBudgetsBudgetGidRouteHandler,
+  postCommandCodingAgentSessionsRouteHandler,
+  getCommandCodingAgentSessionsSessionGidRouteHandler,
+  getCommandCodingAgentsRouteHandler,
+  postCommandLabelsRouteHandler,
+  deleteCommandLabelsLabelGidRouteHandler,
+  getCommandReleasesRouteHandler,
+  postCommandReleasesRouteHandler,
+  getCommandReleasesReleaseGidRouteHandler,
+  putCommandReleasesReleaseGidRouteHandler,
+  deleteCommandReleasesReleaseGidRouteHandler,
+  getCommandReleasesReleaseGidTicketsRouteHandler,
+  postCommandReleasesReleaseGidTicketsAddRouteHandler,
+  postCommandReleasesReleaseGidTicketsRemoveRouteHandler,
+  postCommandReleasesReleaseGidTeamspacesAddRouteHandler,
+  postCommandReleasesReleaseGidTeamspacesRemoveRouteHandler,
+  getCommandTeamspacesRouteHandler,
+  postCommandTeamspacesRouteHandler,
+  getCommandTeamspacesTeamspaceGidRouteHandler,
+  putCommandTeamspacesTeamspaceGidRouteHandler,
+  deleteCommandTeamspacesTeamspaceGidRouteHandler,
+  getCommandTeamspacesTeamspaceGidTicketsRouteHandler,
+  postCommandTicketsRouteHandler,
+  getCommandTicketsTicketGidRouteHandler,
+  putCommandTicketsTicketGidRouteHandler,
+  deleteCommandTicketsTicketGidRouteHandler,
+  postCommandTicketsTicketGidLabelsAddRouteHandler,
+  postCommandTicketsTicketGidLabelsRemoveRouteHandler,
+  getCommandTodosTodoGidRouteHandler,
+  putCommandTodosTodoGidRouteHandler,
+  deleteCommandTodosTodoGidRouteHandler,
+  postCommandTicketsTicketGidTodosRouteHandler,
   getProjectsProjectGidCustomFieldSettingsRouteHandler,
   getPortfoliosPortfolioGidCustomFieldSettingsRouteHandler,
   getGoalsGoalGidCustomFieldSettingsRouteHandler,
@@ -588,6 +650,67 @@ export const api = app
   .openapi(getBudgetsBudgetGidRoute, getBudgetsBudgetGidRouteHandler)
   .openapi(putBudgetsBudgetGidRoute, putBudgetsBudgetGidRouteHandler)
   .openapi(deleteBudgetsBudgetGidRoute, deleteBudgetsBudgetGidRouteHandler)
+  .openapi(postCommandCodingAgentSessionsRoute, postCommandCodingAgentSessionsRouteHandler)
+  .openapi(
+    getCommandCodingAgentSessionsSessionGidRoute,
+    getCommandCodingAgentSessionsSessionGidRouteHandler,
+  )
+  .openapi(getCommandCodingAgentsRoute, getCommandCodingAgentsRouteHandler)
+  .openapi(postCommandLabelsRoute, postCommandLabelsRouteHandler)
+  .openapi(deleteCommandLabelsLabelGidRoute, deleteCommandLabelsLabelGidRouteHandler)
+  .openapi(getCommandReleasesRoute, getCommandReleasesRouteHandler)
+  .openapi(postCommandReleasesRoute, postCommandReleasesRouteHandler)
+  .openapi(getCommandReleasesReleaseGidRoute, getCommandReleasesReleaseGidRouteHandler)
+  .openapi(putCommandReleasesReleaseGidRoute, putCommandReleasesReleaseGidRouteHandler)
+  .openapi(deleteCommandReleasesReleaseGidRoute, deleteCommandReleasesReleaseGidRouteHandler)
+  .openapi(
+    getCommandReleasesReleaseGidTicketsRoute,
+    getCommandReleasesReleaseGidTicketsRouteHandler,
+  )
+  .openapi(
+    postCommandReleasesReleaseGidTicketsAddRoute,
+    postCommandReleasesReleaseGidTicketsAddRouteHandler,
+  )
+  .openapi(
+    postCommandReleasesReleaseGidTicketsRemoveRoute,
+    postCommandReleasesReleaseGidTicketsRemoveRouteHandler,
+  )
+  .openapi(
+    postCommandReleasesReleaseGidTeamspacesAddRoute,
+    postCommandReleasesReleaseGidTeamspacesAddRouteHandler,
+  )
+  .openapi(
+    postCommandReleasesReleaseGidTeamspacesRemoveRoute,
+    postCommandReleasesReleaseGidTeamspacesRemoveRouteHandler,
+  )
+  .openapi(getCommandTeamspacesRoute, getCommandTeamspacesRouteHandler)
+  .openapi(postCommandTeamspacesRoute, postCommandTeamspacesRouteHandler)
+  .openapi(getCommandTeamspacesTeamspaceGidRoute, getCommandTeamspacesTeamspaceGidRouteHandler)
+  .openapi(putCommandTeamspacesTeamspaceGidRoute, putCommandTeamspacesTeamspaceGidRouteHandler)
+  .openapi(
+    deleteCommandTeamspacesTeamspaceGidRoute,
+    deleteCommandTeamspacesTeamspaceGidRouteHandler,
+  )
+  .openapi(
+    getCommandTeamspacesTeamspaceGidTicketsRoute,
+    getCommandTeamspacesTeamspaceGidTicketsRouteHandler,
+  )
+  .openapi(postCommandTicketsRoute, postCommandTicketsRouteHandler)
+  .openapi(getCommandTicketsTicketGidRoute, getCommandTicketsTicketGidRouteHandler)
+  .openapi(putCommandTicketsTicketGidRoute, putCommandTicketsTicketGidRouteHandler)
+  .openapi(deleteCommandTicketsTicketGidRoute, deleteCommandTicketsTicketGidRouteHandler)
+  .openapi(
+    postCommandTicketsTicketGidLabelsAddRoute,
+    postCommandTicketsTicketGidLabelsAddRouteHandler,
+  )
+  .openapi(
+    postCommandTicketsTicketGidLabelsRemoveRoute,
+    postCommandTicketsTicketGidLabelsRemoveRouteHandler,
+  )
+  .openapi(getCommandTodosTodoGidRoute, getCommandTodosTodoGidRouteHandler)
+  .openapi(putCommandTodosTodoGidRoute, putCommandTodosTodoGidRouteHandler)
+  .openapi(deleteCommandTodosTodoGidRoute, deleteCommandTodosTodoGidRouteHandler)
+  .openapi(postCommandTicketsTicketGidTodosRoute, postCommandTicketsTicketGidTodosRouteHandler)
   .openapi(
     getProjectsProjectGidCustomFieldSettingsRoute,
     getProjectsProjectGidCustomFieldSettingsRouteHandler,

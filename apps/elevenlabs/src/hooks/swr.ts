@@ -23954,6 +23954,188 @@ export function usePostV1ConvaiOutboundCampaignsCampaignsSubmit<TError = unknown
   }
 }
 
+export function getGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey(
+  args: InferRequestType<
+    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+  >,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/convai/outbound-campaigns/campaigns/:campaign_id/leads', keyArgs] as const
+}
+
+export function useGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey() {
+  return ['v1', '/v1/convai/outbound-campaigns/campaigns/:campaign_id/leads', 'POST'] as const
+}
+
+export function usePostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV1ConvaiOutboundCampaignsCampaignsCampaignIdKey(
   args: InferRequestType<
     (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['$get']
@@ -24201,133 +24383,6 @@ export function useImmutableGetV1ConvaiOutboundCampaignsCampaignsCampaignIdProgr
       async () =>
         parseResponse(
           client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].progress.$get(
-            args,
-            clientOptions,
-          ),
-        ),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function getGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey(
-  args: InferRequestType<
-    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-  >,
-) {
-  const { header: _, ...keyArgs } = args
-  return ['v1', '/v1/convai/outbound-campaigns/campaigns/:campaign_id/leads', keyArgs] as const
-}
-
-export function useGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<TError = unknown>(
-  args: InferRequestType<
-    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-  >,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWR<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(
-          client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(
-            args,
-            clientOptions,
-          ),
-        ),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function useImmutableGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeads<TError = unknown>(
-  args: InferRequestType<
-    (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-  >,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false
-      ? customKey === undefined
-        ? getGetV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsKey(args)
-        : customKey
-      : null
-  return {
-    swrKey,
-    ...useSWRImmutable<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<
-              ReturnType<
-                (typeof client.v1.convai)['outbound-campaigns']['campaigns'][':campaign_id']['leads']['$get']
-              >
-            >
-          >
-        >
-      >,
-      TError
-    >(
-      swrKey,
-      async () =>
-        parseResponse(
-          client.v1.convai['outbound-campaigns'].campaigns[':campaign_id'].leads.$get(
             args,
             clientOptions,
           ),
@@ -25859,6 +25914,52 @@ export function useImmutableGetV1ConvaiConversationsConversationIdTurnsTurnId<TE
   }
 }
 
+export function getPostV1ConvaiConversationsConversationIdStopKey() {
+  return ['v1', '/v1/convai/conversations/:conversation_id/stop', 'POST'] as const
+}
+
+export function usePostV1ConvaiConversationsConversationIdStop<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1ConvaiConversationsConversationIdStopKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.convai.conversations)[':conversation_id']['stop']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.convai.conversations[':conversation_id'].stop.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV1ConvaiConversationsConversationIdTurnsTurnIdEventsKey(
   args: InferRequestType<
     (typeof client.v1.convai.conversations)[':conversation_id']['turns'][':turn_id']['events']['$get']
@@ -26668,6 +26769,65 @@ export function usePatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedure
   }
 }
 
+export function getPatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibilityKey() {
+  return [
+    'v1',
+    '/v1/convai/agents/:agent_id/branches/:branch_id/procedures/:procedure_id/visibility',
+    'PATCH',
+  ] as const
+}
+
+export function usePatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibility<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPatchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibilityKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['branches'][':branch_id']['procedures'][':procedure_id']['visibility']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.convai.agents[':agent_id'].branches[':branch_id'].procedures[
+            ':procedure_id'
+          ].visibility.$patch(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostV1ConvaiConversationsConversationIdAnalysisRunKey() {
   return ['v1', '/v1/convai/conversations/:conversation_id/analysis/run', 'POST'] as const
 }
@@ -26772,6 +26932,251 @@ export function usePostV1ConvaiConversationsConversationIdAnalysisEvaluationsRun
             clientOptions,
           ),
         ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV1ConvaiAgentsAgentIdUserMemoryEraseKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/erase', 'POST'] as const
+}
+
+export function usePostV1ConvaiAgentsAgentIdUserMemoryErase<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1ConvaiAgentsAgentIdUserMemoryEraseKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['erase']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.convai.agents[':agent_id']['user-memory'].erase.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactIdKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/facts/:fact_id', 'DELETE'] as const
+}
+
+export function useDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV1ConvaiAgentsAgentIdUserMemoryFactsFactIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['facts'][':fact_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.convai.agents[':agent_id']['user-memory'].facts[':fact_id'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityIdKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/entities/:entity_id', 'DELETE'] as const
+}
+
+export function useDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['entities'][':entity_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.convai.agents[':agent_id']['user-memory'].entities[':entity_id'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV1ConvaiAgentsAgentIdUserMemoryExportKey() {
+  return ['v1', '/v1/convai/agents/:agent_id/user-memory/export', 'POST'] as const
+}
+
+export function usePostV1ConvaiAgentsAgentIdUserMemoryExport<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1ConvaiAgentsAgentIdUserMemoryExportKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.convai.agents)[':agent_id']['user-memory']['export']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.convai.agents[':agent_id']['user-memory'].export.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV1ConvaiUsersFindByIdentityKey() {
+  return ['v1', '/v1/convai/users/find-by-identity', 'POST'] as const
+}
+
+export function usePostV1ConvaiUsersFindByIdentity<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.convai.users)['find-by-identity']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.convai.users)['find-by-identity']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1ConvaiUsersFindByIdentityKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v1.convai.users)['find-by-identity']['$post']> },
+      ) => parseResponse(client.v1.convai.users['find-by-identity'].$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -27264,6 +27669,836 @@ export function useDeleteV1ConvaiEnvironmentsEnvironment<TError = unknown>(optio
           arg: InferRequestType<(typeof client.v1.convai.environments)[':environment']['$delete']>
         },
       ) => parseResponse(client.v1.convai.environments[':environment'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1SupportRequestersKey(
+  args: InferRequestType<typeof client.v1.support.requesters.$get>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/support/requesters', keyArgs] as const
+}
+
+export function useGetV1SupportRequesters<TError = unknown>(
+  args: InferRequestType<typeof client.v1.support.requesters.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportRequestersKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.requesters.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1SupportRequesters<TError = unknown>(
+  args: InferRequestType<typeof client.v1.support.requesters.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportRequestersKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.requesters.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.requesters.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV1SupportRequestersSyncSlackKey() {
+  return ['v1', '/v1/support/requesters/sync/slack', 'POST'] as const
+}
+
+export function usePostV1SupportRequestersSyncSlack<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.v1.support.requesters.sync.slack.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v1.support.requesters.sync.slack.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1SupportRequestersSyncSlackKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v1.support.requesters.sync.slack.$post> },
+      ) => parseResponse(client.v1.support.requesters.sync.slack.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1SupportTagsKey(args: InferRequestType<typeof client.v1.support.tags.$get>) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/support/tags', keyArgs] as const
+}
+
+export function useGetV1SupportTags<TError = unknown>(
+  args: InferRequestType<typeof client.v1.support.tags.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1SupportTagsKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.tags.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1SupportTags<TError = unknown>(
+  args: InferRequestType<typeof client.v1.support.tags.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1SupportTagsKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.tags.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV1SupportTagsKey() {
+  return ['v1', '/v1/support/tags', 'POST'] as const
+}
+
+export function usePostV1SupportTags<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tags.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v1.support.tags.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1SupportTagsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.v1.support.tags.$post> }) =>
+        parseResponse(client.v1.support.tags.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchV1SupportTagsTagIdKey() {
+  return ['v1', '/v1/support/tags/:tag_id', 'PATCH'] as const
+}
+
+export function usePatchV1SupportTagsTagId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support.tags)[':tag_id']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.support.tags)[':tag_id']['$patch']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchV1SupportTagsTagIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.v1.support.tags)[':tag_id']['$patch']> },
+      ) => parseResponse(client.v1.support.tags[':tag_id'].$patch(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1SupportSlaPoliciesKey(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies']['$get']>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/support/sla-policies', keyArgs] as const
+}
+
+export function useGetV1SupportSlaPolicies<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportSlaPoliciesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support['sla-policies'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1SupportSlaPolicies<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportSlaPoliciesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support['sla-policies'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV1SupportSlaPoliciesKey() {
+  return ['v1', '/v1/support/sla-policies', 'POST'] as const
+}
+
+export function usePostV1SupportSlaPolicies<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support)['sla-policies']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.support)['sla-policies']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1SupportSlaPoliciesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.v1.support)['sla-policies']['$post']> },
+      ) => parseResponse(client.v1.support['sla-policies'].$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1SupportSlaPoliciesPolicyIdKey(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/support/sla-policies/:policy_id', keyArgs] as const
+}
+
+export function useGetV1SupportSlaPoliciesPolicyId<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportSlaPoliciesPolicyIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v1.support['sla-policies'][':policy_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1SupportSlaPoliciesPolicyId<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportSlaPoliciesPolicyIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v1.support['sla-policies'][':policy_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPatchV1SupportSlaPoliciesPolicyIdKey() {
+  return ['v1', '/v1/support/sla-policies/:policy_id', 'PATCH'] as const
+}
+
+export function usePatchV1SupportSlaPoliciesPolicyId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchV1SupportSlaPoliciesPolicyIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v1.support)['sla-policies'][':policy_id']['$patch']>
+        },
+      ) =>
+        parseResponse(client.v1.support['sla-policies'][':policy_id'].$patch(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1SupportTicketsKey(
+  args: InferRequestType<typeof client.v1.support.tickets.$get>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/support/tickets', keyArgs] as const
+}
+
+export function useGetV1SupportTickets<TError = unknown>(
+  args: InferRequestType<typeof client.v1.support.tickets.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportTicketsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.tickets.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1SupportTickets<TError = unknown>(
+  args: InferRequestType<typeof client.v1.support.tickets.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportTicketsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.tickets.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV1SupportTicketsKey() {
+  return ['v1', '/v1/support/tickets', 'POST'] as const
+}
+
+export function usePostV1SupportTickets<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.support.tickets.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v1.support.tickets.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1SupportTicketsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.v1.support.tickets.$post> }) =>
+        parseResponse(client.v1.support.tickets.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV1SupportTicketsTicketIdMessagesKey() {
+  return ['v1', '/v1/support/tickets/:ticket_id/messages', 'POST'] as const
+}
+
+export function usePostV1SupportTicketsTicketIdMessages<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV1SupportTicketsTicketIdMessagesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.support.tickets)[':ticket_id']['messages']['$post']
+          >
+        },
+      ) =>
+        parseResponse(client.v1.support.tickets[':ticket_id'].messages.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV1SupportTicketsTicketIdKey(
+  args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/support/tickets/:ticket_id', keyArgs] as const
+}
+
+export function useGetV1SupportTicketsTicketId<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportTicketsTicketIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.tickets[':ticket_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1SupportTicketsTicketId<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1SupportTicketsTicketIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.support.tickets[':ticket_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteV1SupportTicketsTicketIdKey() {
+  return ['v1', '/v1/support/tickets/:ticket_id', 'DELETE'] as const
+}
+
+export function useDeleteV1SupportTicketsTicketId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV1SupportTicketsTicketIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$delete']> },
+      ) => parseResponse(client.v1.support.tickets[':ticket_id'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchV1SupportTicketsTicketIdKey() {
+  return ['v1', '/v1/support/tickets/:ticket_id', 'PATCH'] as const
+}
+
+export function usePatchV1SupportTicketsTicketId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchV1SupportTicketsTicketIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v1.support.tickets)[':ticket_id']['$patch']> },
+      ) => parseResponse(client.v1.support.tickets[':ticket_id'].$patch(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -33604,6 +34839,138 @@ export function useDeleteV1ReceptionCustomerFacingAgentsAgentIdTransferRulesRule
   }
 }
 
+export function getGetV1ReceptionPronunciationRulesKey(
+  args: InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$get']>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v1', '/v1/reception/pronunciation-rules', keyArgs] as const
+}
+
+export function useGetV1ReceptionPronunciationRules<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1ReceptionPronunciationRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v1.reception['pronunciation-rules'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1ReceptionPronunciationRules<TError = unknown>(
+  args: InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV1ReceptionPronunciationRulesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v1.reception['pronunciation-rules'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutV1ReceptionPronunciationRulesKey() {
+  return ['v1', '/v1/reception/pronunciation-rules', 'PUT'] as const
+}
+
+export function usePutV1ReceptionPronunciationRules<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v1.reception)['pronunciation-rules']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutV1ReceptionPronunciationRulesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v1.reception)['pronunciation-rules']['$put']> },
+      ) => parseResponse(client.v1.reception['pronunciation-rules'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV1ReceptionPhoneNumbersAssignmentsKey(
   args: InferRequestType<(typeof client.v1.reception)['phone-numbers']['assignments']['$get']>,
 ) {
@@ -35013,6 +36380,52 @@ export function usePostV1ReceptionResellerWorkspaces<TError = unknown>(options?:
         _: Key,
         { arg }: { arg: InferRequestType<typeof client.v1.reception.reseller.workspaces.$post> },
       ) => parseResponse(client.v1.reception.reseller.workspaces.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchV1ReceptionResellerWorkspacesWorkspaceIdKey() {
+  return ['v1', '/v1/reception/reseller/workspaces/:workspace_id', 'PATCH'] as const
+}
+
+export function usePatchV1ReceptionResellerWorkspacesWorkspaceId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchV1ReceptionResellerWorkspacesWorkspaceIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['$patch']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v1.reception.reseller.workspaces[':workspace_id'].$patch(arg, clientOptions),
+        ),
       restMutationOptions,
     ),
   }

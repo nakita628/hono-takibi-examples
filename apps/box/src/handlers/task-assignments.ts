@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTaskAssignmentsTaskAssignmentIdRoute,
-  getTaskAssignmentsTaskAssignmentIdRoute,
   postTaskAssignmentsRoute,
+  getTaskAssignmentsTaskAssignmentIdRoute,
   putTaskAssignmentsTaskAssignmentIdRoute,
+  deleteTaskAssignmentsTaskAssignmentIdRoute,
 } from '../routes'
 
 export const postTaskAssignmentsRouteHandler: RouteHandler<

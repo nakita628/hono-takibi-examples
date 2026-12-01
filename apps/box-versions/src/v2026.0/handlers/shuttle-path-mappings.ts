@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteShuttlePathMappingsShuttlePathMappingIdRoute,
   getShuttlePathMappingsRoute,
-  getShuttlePathMappingsShuttlePathMappingIdRoute,
   postShuttlePathMappingsRoute,
+  getShuttlePathMappingsShuttlePathMappingIdRoute,
   putShuttlePathMappingsShuttlePathMappingIdRoute,
+  deleteShuttlePathMappingsShuttlePathMappingIdRoute,
 } from '../routes'
 
 export const getShuttlePathMappingsRouteHandler: RouteHandler<

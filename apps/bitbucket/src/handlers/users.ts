@@ -1,23 +1,22 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteUsersSelectedUserGpgKeysFingerprintRoute,
-  deleteUsersSelectedUserPipelinesConfigVariablesVariableUuidRoute,
-  deleteUsersSelectedUserPropertiesAppKeyPropertyNameRoute,
-  deleteUsersSelectedUserSshKeysKeyIdRoute,
-  getUsersSelectedUserGpgKeysFingerprintRoute,
-  getUsersSelectedUserGpgKeysRoute,
-  getUsersSelectedUserPipelinesConfigVariablesRoute,
-  getUsersSelectedUserPipelinesConfigVariablesVariableUuidRoute,
-  getUsersSelectedUserPropertiesAppKeyPropertyNameRoute,
   getUsersSelectedUserRoute,
-  getUsersSelectedUserSearchCodeRoute,
-  getUsersSelectedUserSshKeysKeyIdRoute,
-  getUsersSelectedUserSshKeysRoute,
+  getUsersSelectedUserGpgKeysRoute,
   postUsersSelectedUserGpgKeysRoute,
+  deleteUsersSelectedUserGpgKeysFingerprintRoute,
+  getUsersSelectedUserGpgKeysFingerprintRoute,
+  getUsersSelectedUserPipelinesConfigVariablesRoute,
   postUsersSelectedUserPipelinesConfigVariablesRoute,
-  postUsersSelectedUserSshKeysRoute,
+  getUsersSelectedUserPipelinesConfigVariablesVariableUuidRoute,
   putUsersSelectedUserPipelinesConfigVariablesVariableUuidRoute,
+  deleteUsersSelectedUserPipelinesConfigVariablesVariableUuidRoute,
   putUsersSelectedUserPropertiesAppKeyPropertyNameRoute,
+  deleteUsersSelectedUserPropertiesAppKeyPropertyNameRoute,
+  getUsersSelectedUserPropertiesAppKeyPropertyNameRoute,
+  getUsersSelectedUserSshKeysRoute,
+  postUsersSelectedUserSshKeysRoute,
+  deleteUsersSelectedUserSshKeysKeyIdRoute,
+  getUsersSelectedUserSshKeysKeyIdRoute,
   putUsersSelectedUserSshKeysKeyIdRoute,
 } from '../routes'
 
@@ -95,12 +94,6 @@ export const deleteUsersSelectedUserPropertiesAppKeyPropertyNameRouteHandler: Ro
 
 export const getUsersSelectedUserPropertiesAppKeyPropertyNameRouteHandler: RouteHandler<
   typeof getUsersSelectedUserPropertiesAppKeyPropertyNameRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const getUsersSelectedUserSearchCodeRouteHandler: RouteHandler<
-  typeof getUsersSelectedUserSearchCodeRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

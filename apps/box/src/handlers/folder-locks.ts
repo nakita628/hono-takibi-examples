@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFolderLocksFolderLockIdRoute,
   getFolderLocksRoute,
   postFolderLocksRoute,
+  deleteFolderLocksFolderLockIdRoute,
 } from '../routes'
 
 export const getFolderLocksRouteHandler: RouteHandler<typeof getFolderLocksRoute> = async (c) => {

@@ -1,16 +1,16 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postWebLinksRoute,
+  getWebLinksWebLinkIdRoute,
+  postWebLinksWebLinkIdRoute,
+  putWebLinksWebLinkIdRoute,
   deleteWebLinksWebLinkIdRoute,
+  getWebLinksWebLinkIdTrashRoute,
   deleteWebLinksWebLinkIdTrashRoute,
   getWebLinksWebLinkIdGetSharedLinkRoute,
-  getWebLinksWebLinkIdRoute,
-  getWebLinksWebLinkIdTrashRoute,
-  postWebLinksRoute,
-  postWebLinksWebLinkIdRoute,
   putWebLinksWebLinkIdAddSharedLinkRoute,
-  putWebLinksWebLinkIdRemoveSharedLinkRoute,
-  putWebLinksWebLinkIdRoute,
   putWebLinksWebLinkIdUpdateSharedLinkRoute,
+  putWebLinksWebLinkIdRemoveSharedLinkRoute,
 } from '../routes'
 
 export const postWebLinksRouteHandler: RouteHandler<typeof postWebLinksRoute> = async (c) => {

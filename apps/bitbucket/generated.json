@@ -1,12 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-01",
     "generated": true,
     "config": "871d8758aeaca9bfdf1c0038f363e61258bf914128d5ca0cf85bd2bf3d14c165",
     "sources": {
       "https://developer.atlassian.com/cloud/bitbucket/swagger.v3.json": {
-        "sha256": "737b04c6c73de792187d3adc6afc8bb666cec45bf1950ab43f6dfba14abef2f1"
+        "sha256": "d6c7edaee7091f1cf6212acf97a2f69a8869dafb3aee4c1785af66b221016065",
+        "canonical": "9d19c304527db0d6778655d525f2327a7b5dd7af607fd348aee3c40fa3bc4b43"
       }
     },
     "typecheck": {

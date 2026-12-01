@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteDocgenTemplatesTemplateIdRoute,
+  postDocgenTemplatesRoute,
   getDocgenTemplatesRoute,
+  deleteDocgenTemplatesTemplateIdRoute,
   getDocgenTemplatesTemplateIdRoute,
   getDocgenTemplatesTemplateIdTagsRoute,
-  postDocgenTemplatesRoute,
 } from '../routes'
 
 export const postDocgenTemplatesRouteHandler: RouteHandler<

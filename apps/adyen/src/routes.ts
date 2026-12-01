@@ -4786,6 +4786,22 @@ const CardDetailsRequestSchema = z
         description:
           'The merchant account identifier, with which you want to process the transaction.',
       }),
+    shopperReference: z
+      .string()
+      .max(256)
+      .exactOptional()
+      .openapi({
+        description:
+          'Your reference to uniquely identify the shopper that owns the `storedPaymentMethodId`. Required when `storedPaymentMethodId` is provided.',
+      }),
+    storedPaymentMethodId: z
+      .string()
+      .max(64)
+      .exactOptional()
+      .openapi({
+        description:
+          'The unique identifier of the stored payment method to look up, as returned by [`/storedPaymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/get/storedPaymentMethods). Use this to get the details of a stored card that is not present at charge time.\n\nWhen provided, `shopperReference` is required and you must not include `cardNumber` or `encryptedCardNumber`.',
+      }),
     supportedBrands: z
       .array(z.string())
       .exactOptional()

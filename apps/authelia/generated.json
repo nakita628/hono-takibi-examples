@@ -6,13 +6,13 @@
     "config": "97c8709dcd5195d735a3bcea27d5138d74c3d0285d6eb1147c1c8767d355438b",
     "sources": {
       "https://raw.githubusercontent.com/authelia/authelia/master/api/openapi.yml": {
-        "etag": "W/\"a3e67e4388e2c897c367d448166455463c6cf9f167ea3f140f4d9e77b422bf63\"",
-        "sha256": "ad8409fb7c40a3601f2b10dbac6d59c5470db5bbea8285e74f9ffc262663bb57"
+        "etag": "W/\"a4af6aed2f9a8d073625a4411da160eb8ee82989acf20dbb1c33efb514b4754e\"",
+        "sha256": "18273de7f5d0159ea120582e89f3ee3b148c490339828474ec0ddd41a92f42be"
       }
     },
     "failed": {
-      "hono-takibi": "0.35.13",
-      "date": "2026-11-29",
+      "hono-takibi": "0.35.24",
+      "date": "2026-12-01",
       "error": "Error parsing https://raw.githubusercontent.com/authelia/authelia/master/api/openapi.yml: bad indentation of a mapping entry (43:3)"
     }
   }

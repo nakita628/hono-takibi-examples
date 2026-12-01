@@ -1,12 +1,12 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getV1beta1AcatsAccountIdAcatsIdAssetsRoute,
-  getV1beta1AcatsAccountIdAcatsIdRoute,
-  getV1beta1AcatsAccountIdRoute,
-  getV1beta1AcatsContrabrokersRoute,
   getV1beta1AcatsRoute,
-  getV1beta1LogosSymbolRoute,
+  getV1beta1AcatsAccountIdRoute,
   postV1beta1AcatsAccountIdRoute,
+  getV1beta1AcatsAccountIdAcatsIdRoute,
+  getV1beta1AcatsAccountIdAcatsIdAssetsRoute,
+  getV1beta1AcatsContrabrokersRoute,
+  getV1beta1LogosSymbolRoute,
 } from '../routes'
 
 export const getV1beta1AcatsRouteHandler: RouteHandler<typeof getV1beta1AcatsRoute> = async (c) => {

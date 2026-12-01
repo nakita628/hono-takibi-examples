@@ -10234,6 +10234,1481 @@ const AiStudioSeatResponseSchema = AiStudioSeatCompactSchema.and(
     }),
 ).openapi('AiStudioSeatResponse')
 
+const CommandCodingAgentSessionCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_coding_agent_session',
+        'x-insert-after': 'gid',
+      }),
+    status: z
+      .enum(['launching', 'active', 'completed', 'failed'])
+      .exactOptional()
+      .openapi({ description: 'The status of the session.', example: 'active' }),
+  })
+  .openapi({
+    description:
+      'A *coding agent session* is a run of a coding agent on a Command ticket or to-do.',
+    required: [],
+  })
+  .openapi('CommandCodingAgentSessionCompact')
+
+const CommandCodeChangeSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_code_change',
+        'x-insert-after': 'gid',
+      }),
+    provider: z
+      .enum(['github', 'gitlab'])
+      .exactOptional()
+      .openapi({
+        description:
+          'The code hosting integration the code change comes from. New integrations add values, so accept unknown ones.',
+        readOnly: true,
+        example: 'github',
+      }),
+    number: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'The number of the code change in its repository.',
+        readOnly: true,
+        example: 42,
+      }),
+    title: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The title of the code change.',
+        readOnly: true,
+        example: 'Add code_changes to the ticket object',
+      }),
+    url: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'A link to the code change on the code hosting site.',
+        readOnly: true,
+        example: 'https://github.com/octo-org/octo-repo/pull/42',
+      }),
+    state: z
+      .enum(['draft', 'open', 'queued', 'merged', 'closed'])
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'The state of the code change.', readOnly: true, example: 'open' }),
+    repository: z
+      .object({
+        name: z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'The name of the repository.', example: 'octo-repo' }),
+        url: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description: 'A link to the repository.',
+            example: 'https://github.com/octo-org/octo-repo',
+          }),
+      })
+      .exactOptional()
+      .openapi({
+        description: 'The repository the code change belongs to.',
+        readOnly: true,
+        required: [],
+      }),
+    author: z
+      .object({
+        username: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description: "The author's username on the code hosting site.",
+            example: 'octocat',
+          }),
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: "The account that opened the code change, or `null` when it isn't known.",
+        readOnly: true,
+        required: [],
+      }),
+    coding_agent_session: CommandCodingAgentSessionCompactSchema.and(
+      z
+        .looseObject({})
+        .nullable()
+        .openapi({
+          readOnly: true,
+          description:
+            'The coding agent session that opened the code change, or `null` when no coding agent session opened it.',
+        }),
+    ).exactOptional(),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'The time at which the code change was opened on the code hosting site.',
+        readOnly: true,
+        example: '2012-02-22T02:06:58.147Z',
+      }),
+    merged_at: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: "The time at which the code change was merged, or `null` if it isn't merged.",
+        readOnly: true,
+        example: '2012-02-22T02:06:58.147Z',
+      }),
+  })
+  .openapi({
+    description:
+      'A *code change* is a pull request or merge request linked to a Command ticket by a code hosting integration.',
+    required: [],
+  })
+  .openapi('CommandCodeChange')
+
+const CommandCodingAgentCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_coding_agent',
+        'x-insert-after': 'gid',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The display name of the coding agent.', example: 'Cursor' }),
+  })
+  .openapi({
+    description:
+      'A *coding agent* is a third-party agent, such as Cursor, that can work on Command tickets and to-dos.',
+    required: [],
+  })
+  .openapi('CommandCodingAgentCompact')
+
+const CommandCodingAgentResponseSchema = CommandCodingAgentCompactSchema.and(
+  z
+    .object({
+      workspace: WorkspaceCompactSchema.and(
+        z
+          .looseObject({})
+          .openapi({ readOnly: true, description: 'The workspace the coding agent is set up in.' }),
+      ).exactOptional(),
+    })
+    .openapi({ required: [] }),
+).openapi('CommandCodingAgentResponse')
+
+const CommandTicketCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_ticket',
+        'x-insert-after': 'gid',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the ticket.', example: 'Add the to-do endpoints' }),
+    short_id: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "Human-readable ID made of the teamspace's ticket prefix and a number. `null` when the ticket has no teamspace.",
+        readOnly: true,
+        example: 'CODE-42',
+      }),
+  })
+  .openapi({
+    description: 'A *ticket* is a piece of work in a Command teamspace, a release, or both.',
+    required: [],
+  })
+  .openapi('CommandTicketCompact')
+
+const CommandTodoCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_todo',
+        'x-insert-after': 'gid',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the to-do.', example: 'Write the tests' }),
+  })
+  .openapi({ description: 'A *to-do* is a checklist item on a Command ticket.', required: [] })
+  .openapi('CommandTodoCompact')
+
+const CommandCodingAgentSessionResponseSchema = CommandCodingAgentSessionCompactSchema.and(
+  z
+    .object({
+      workspace: WorkspaceCompactSchema.and(
+        z
+          .looseObject({})
+          .openapi({ readOnly: true, description: 'The workspace the session runs in.' }),
+      ).exactOptional(),
+      coding_agent: CommandCodingAgentCompactSchema.and(
+        z
+          .looseObject({})
+          .openapi({ readOnly: true, description: 'The coding agent running the session.' }),
+      ).exactOptional(),
+      target: z
+        .xor([CommandTicketCompactSchema, CommandTodoCompactSchema])
+        .exactOptional()
+        .openapi({ description: 'The ticket or to-do the session works on.', readOnly: true }),
+      fail_reason: z
+        .enum(['missing_api_key', 'missing_teamspace', 'missing_settings', 'provider_error'])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description: 'Why the session failed. `null` unless `status` is `failed`.',
+          readOnly: true,
+          example: 'missing_settings',
+        }),
+      external_url: z
+        .string()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "A link to the session in the coding agent's own app, once the agent has started it.",
+          readOnly: true,
+          example: 'https://cursor.com/agents/bc-123',
+        }),
+      created_by: UserCompactSchema.and(
+        z
+          .looseObject({})
+          .nullable()
+          .openapi({ readOnly: true, description: 'The user who started the session.' }),
+      ).exactOptional(),
+      created_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the session was started.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+    })
+    .openapi({ required: [] }),
+).openapi('CommandCodingAgentSessionResponse')
+
+const CommandCodingAgentSessionCreateRequestSchema = z
+  .object({
+    target: z
+      .string()
+      .openapi({
+        description: 'The gid of the ticket or to-do to start the session on.',
+        example: '12345',
+      }),
+    coding_agent: z
+      .string()
+      .openapi({
+        description:
+          "The gid of the coding agent to run the session. It must be set up in the target's workspace.",
+        example: '12345',
+      }),
+    repository_urls: z
+      .array(z.url())
+      .exactOptional()
+      .openapi({
+        description:
+          "The URLs of the repositories the coding agent works in. Each must be a repository the user's coding agent connection can access. Coding agents that work in a single repository accept at most one URL. Defaults to the repositories set for the target's teamspace and the user.",
+        example: ['https://github.com/acme/frontend'],
+      }),
+  })
+  .openapi({ required: ['target', 'coding_agent'] })
+  .openapi('CommandCodingAgentSessionCreateRequest')
+
+const CommandLabelCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_label',
+        'x-insert-after': 'gid',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the label.', example: 'Bug bash' }),
+    color: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The color of the label. Defaults to `none`.', example: 'blue' }),
+  })
+  .openapi({
+    description: 'A *label* categorizes Command tickets. Each teamspace has its own labels.',
+    required: [],
+  })
+  .openapi('CommandLabelCompact')
+
+const CommandLabelCreateRequestSchema = z
+  .object({
+    teamspace: z
+      .string()
+      .openapi({ description: 'The gid of the teamspace to add the label to.', example: '67890' }),
+    name: z
+      .string()
+      .openapi({
+        description: 'The name of the label. Leading and trailing spaces are removed.',
+        example: 'Bug bash',
+      }),
+    color: z
+      .enum([
+        'none',
+        'red',
+        'orange',
+        'yellow-orange',
+        'yellow',
+        'yellow-green',
+        'green',
+        'blue-green',
+        'aqua',
+        'blue',
+        'indigo',
+        'purple',
+        'magenta',
+        'hot-pink',
+        'pink',
+        'cool-gray',
+      ])
+      .exactOptional()
+      .openapi({ description: 'The color of the label. Defaults to `none`.', example: 'blue' }),
+  })
+  .openapi({ required: ['teamspace', 'name'] })
+  .openapi('CommandLabelCreateRequest')
+
+const CommandReleaseCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_release',
+        'x-insert-after': 'gid',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the release.', example: 'Command API v1' }),
+  })
+  .openapi({ description: 'A *release* groups Command tickets that ship together.', required: [] })
+  .openapi('CommandReleaseCompact')
+
+const CommandTeamspaceCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_teamspace',
+        'x-insert-after': 'gid',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the teamspace.', example: 'Platform' }),
+    is_archived: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: '*Read-only*. True if the teamspace is archived, false if not.',
+        readOnly: true,
+        example: false,
+      }),
+  })
+  .openapi({
+    description: 'A *teamspace* is where a software team plans and tracks its work in Command.',
+    required: [],
+  })
+  .openapi('CommandTeamspaceCompact')
+
+const CommandReleaseResponseSchema = CommandReleaseCompactSchema.and(
+  z
+    .object({
+      description: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description: "The release's description as plain text.",
+          example: 'Everything that ships with the first Command API.',
+        }),
+      html_description: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description:
+            "The release's description with formatting as HTML. See [rich text](/docs/rich-text).",
+          example: '<body>Everything that ships with the first Command API.</body>',
+        }),
+      workspace: WorkspaceCompactSchema.and(
+        z
+          .looseObject({})
+          .openapi({ readOnly: true, description: 'The workspace the release belongs to.' }),
+      ).exactOptional(),
+      owner: UserCompactSchema.and(
+        z.looseObject({}).nullable().openapi({ description: 'The release owner.' }),
+      ).exactOptional(),
+      start_on: z.iso
+        .date()
+        .nullable()
+        .exactOptional()
+        .openapi({ description: 'The day work on the release starts.', example: '2026-11-02' }),
+      due_on: z.iso
+        .date()
+        .nullable()
+        .exactOptional()
+        .openapi({ description: 'The day the release is due.', example: '2026-12-14' }),
+      is_completed: z
+        .boolean()
+        .exactOptional()
+        .openapi({ description: 'Whether the release is complete.', example: false }),
+      completed_at: z.iso
+        .datetime({ offset: true })
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "The time at which the release was completed, or `null` if it isn't completed.",
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      status: z
+        .enum(['on_track', 'at_risk', 'off_track', 'on_hold', 'not_started', 'complete', 'dropped'])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast.",
+          readOnly: true,
+          example: 'on_track',
+        }),
+      forecast: z.iso
+        .date()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet.",
+          readOnly: true,
+          example: '2026-12-10',
+        }),
+      teamspaces: z
+        .array(CommandTeamspaceCompactSchema)
+        .exactOptional()
+        .openapi({ description: 'The teamspaces the release is linked to.', readOnly: true }),
+      created_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the release was created.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      modified_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the release was last changed.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      permalink_url: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description: 'A url that points directly to the release in Command.',
+          readOnly: true,
+          example: 'https://app.asana.com/1/12345/dev/release/987654',
+        }),
+    })
+    .openapi({ required: [] }),
+).openapi('CommandReleaseResponse')
+
+const CommandReleaseCreateRequestSchema = z
+  .object({
+    workspace: z
+      .string()
+      .openapi({
+        description: 'The gid of the workspace to create the release in.',
+        example: '12345',
+      }),
+    name: z
+      .string()
+      .openapi({ description: 'The name of the release.', example: 'Command API v1' }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The release's description as plain text. Send `description` or `html_description`, not both.",
+        example: 'Everything that ships with the first Command API.',
+      }),
+    html_description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The release's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        example: '<body>Everything that ships with the first Command API.</body>',
+      }),
+    owner: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The release owner. This can either be the string "me", an email, or the gid of a user. Defaults to the user who creates the release. `null` creates the release without an owner.',
+        example: '12345',
+      }),
+    start_on: z.iso
+      .date()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: "The day work on the release starts. Needs a `due_on` and can't be after it.",
+        example: '2026-11-02',
+      }),
+    due_on: z.iso
+      .date()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'The day the release is due.', example: '2026-12-14' }),
+    teamspaces: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'The gids of the teamspaces to link the release to. The user needs admin access to each one.',
+        example: ['67890'],
+      }),
+  })
+  .openapi({ required: ['workspace', 'name'] })
+  .openapi('CommandReleaseCreateRequest')
+
+const CommandReleaseUpdateRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the release.', example: 'Command API v1' }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The release's description as plain text. Send `description` or `html_description`, not both.",
+        example: 'Everything that ships with the first Command API.',
+      }),
+    html_description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The release's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        example: '<body>Everything that ships with the first Command API.</body>',
+      }),
+    owner: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The release owner. This can either be the string "me", an email, or the gid of a user. `null` clears the owner.',
+        example: '12345',
+      }),
+    start_on: z.iso
+      .date()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "The day work on the release starts. Needs a `due_on` and can't be after it. `null` clears it.",
+        example: '2026-11-02',
+      }),
+    due_on: z.iso
+      .date()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'The day the release is due. `null` clears it.',
+        example: '2026-12-14',
+      }),
+    is_completed: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: '`true` completes the release, `false` reopens it.', example: true }),
+  })
+  .openapi({ required: [] })
+  .openapi('CommandReleaseUpdateRequest')
+
+const CommandReleaseTicketsRequestSchema = z
+  .object({
+    tickets: z
+      .array(z.string())
+      .openapi({ description: 'The gids of the tickets.', example: ['12345', '67890'] }),
+  })
+  .openapi({ required: ['tickets'] })
+  .openapi('CommandReleaseTicketsRequest')
+
+const CommandReleaseTeamspacesRequestSchema = z
+  .object({
+    teamspaces: z
+      .array(z.string())
+      .openapi({
+        description: 'The gids of the teamspaces. The user needs edit access to each one.',
+        example: ['12345', '67890'],
+      }),
+  })
+  .openapi({ required: ['teamspaces'] })
+  .openapi('CommandReleaseTeamspacesRequest')
+
+const CommandWorkStageCompactSchema = z
+  .object({
+    gid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Globally unique identifier of the resource, as a string.',
+        readOnly: true,
+        example: '12345',
+        'x-insert-after': false,
+      }),
+    resource_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The base type of this resource.',
+        readOnly: true,
+        example: 'command_work_stage',
+        'x-insert-after': 'gid',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the work stage.', example: 'In review' }),
+    category: z
+      .enum(['unplanned', 'not_started', 'in_progress', 'completed', 'canceled'])
+      .exactOptional()
+      .openapi({ description: 'The category of the work stage.', example: 'in_progress' }),
+  })
+  .openapi({
+    description:
+      "A *work stage* is a step of a Command teamspace's workflow, such as In progress or In review.",
+    required: [],
+  })
+  .openapi('CommandWorkStageCompact')
+
+const CommandTeamspaceResponseSchema = CommandTeamspaceCompactSchema.and(
+  z
+    .object({
+      description: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description: "The teamspace's description as plain text.",
+          readOnly: true,
+          example: 'Everything the platform team is working on.',
+        }),
+      html_description: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description:
+            "The teamspace's description with formatting as HTML. See [rich text](/docs/rich-text).",
+          readOnly: true,
+          example: '<body>Everything the platform team is working on.</body>',
+        }),
+      ticket_prefix: z
+        .string()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description: 'The prefix of the ticket IDs in this teamspace: `CODE` gives `CODE-42`.',
+          readOnly: true,
+          example: 'CODE',
+        }),
+      workspace: WorkspaceCompactSchema.and(
+        z
+          .looseObject({})
+          .openapi({ readOnly: true, description: 'The workspace the teamspace belongs to.' }),
+      ).exactOptional(),
+      owner: UserCompactSchema.and(
+        z
+          .looseObject({})
+          .nullable()
+          .openapi({ readOnly: true, description: 'The teamspace owner.' }),
+      ).exactOptional(),
+      created_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the teamspace was created.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      modified_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the teamspace was last changed.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      permalink_url: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description: 'A url that points directly to the teamspace in Command.',
+          readOnly: true,
+          example: 'https://app.asana.com/1/12345/dev/space/67890',
+        }),
+      cycle_length_weeks: z
+        .int()
+        .exactOptional()
+        .openapi({ description: 'The length of each cycle in weeks.', readOnly: true, example: 2 }),
+      cycle_start_on: z.iso
+        .date()
+        .exactOptional()
+        .openapi({
+          description: 'The start date of one cycle. All other cycles line up with it.',
+          readOnly: true,
+          example: '2026-11-02',
+        }),
+      current_cycle: z
+        .object({
+          start_on: z.iso
+            .date()
+            .exactOptional()
+            .openapi({ description: "The cycle's first day.", example: '2026-11-02' }),
+          end_on: z.iso
+            .date()
+            .exactOptional()
+            .openapi({ description: "The cycle's last day.", example: '2026-11-15' }),
+        })
+        .exactOptional()
+        .openapi({
+          description: 'The cycle that includes today (UTC).',
+          readOnly: true,
+          required: [],
+        }),
+      work_stages: z
+        .array(CommandWorkStageCompactSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). The teamspace's work stages. Use their gids to set a ticket's work stage.",
+          readOnly: true,
+        }),
+      labels: z
+        .array(CommandLabelCompactSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). The teamspace's labels that aren't archived. Use their gids to label the teamspace's tickets.",
+          readOnly: true,
+        }),
+    })
+    .openapi({ required: [] }),
+).openapi('CommandTeamspaceResponse')
+
+const CommandTeamspaceCreateRequestSchema = z
+  .object({
+    workspace: z
+      .string()
+      .openapi({
+        description: 'The gid of the workspace to create the teamspace in.',
+        example: '12345',
+      }),
+    name: z
+      .string()
+      .openapi({
+        description: 'The name of the teamspace, 1 to 200 characters.',
+        example: 'Platform',
+      }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The teamspace's description as plain text. Send `description` or `html_description`, not both.",
+        example: 'Everything the platform team is working on.',
+      }),
+    html_description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The teamspace's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        example: '<body>Everything the platform team is working on.</body>',
+      }),
+    ticket_prefix: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The prefix of the ticket IDs in this teamspace, 1 to 20 letters or digits, unused in the workspace. It's stored in upper case. Defaults to a prefix derived from `name`.",
+        example: 'CODE',
+      }),
+    cycle_length_weeks: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'The length of each cycle in weeks, 1 to 12. Defaults to 1.',
+        example: 2,
+      }),
+    cycle_start_on: z.iso
+      .date()
+      .exactOptional()
+      .openapi({
+        description:
+          'The start date of one cycle; all other cycles line up with it. Defaults to the Monday of the current week (UTC). No earlier than today minus (7 x `cycle_length_weeks` - 1) days.',
+        example: '2026-11-02',
+      }),
+  })
+  .openapi({ required: ['workspace', 'name'] })
+  .openapi('CommandTeamspaceCreateRequest')
+
+const CommandTeamspaceUpdateRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The name of the teamspace, 1 to 200 characters.',
+        example: 'Platform',
+      }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The teamspace's description as plain text. Send `description` or `html_description`, not both.",
+        example: 'Everything the platform team is working on.',
+      }),
+    html_description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The teamspace's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        example: '<body>Everything the platform team is working on.</body>',
+      }),
+    ticket_prefix: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The prefix of the ticket IDs in this teamspace, 1 to 20 letters or digits, unused in the workspace. It's stored in upper case. Changing it changes the prefix of every existing ticket ID in the teamspace; the numbers stay the same.",
+        example: 'CODE',
+      }),
+    cycle_length_weeks: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'The length of each cycle in weeks, 1 to 12. When only `cycle_length_weeks` changes, the current start date is kept and, if the cycle it starts no longer includes today, moved forward by whole cycles.',
+        example: 2,
+      }),
+    cycle_start_on: z.iso
+      .date()
+      .exactOptional()
+      .openapi({
+        description:
+          'The start date of one cycle; all other cycles line up with it. No earlier than today minus (7 x `cycle_length_weeks` - 1) days, so the cycle it starts includes today or begins later.',
+        example: '2026-11-02',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('CommandTeamspaceUpdateRequest')
+
+const CommandTicketResponseSchema = CommandTicketCompactSchema.and(
+  z
+    .object({
+      description: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description: "The ticket's description as plain text.",
+          readOnly: true,
+          example: 'Return the full ticket object.',
+        }),
+      html_description: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description:
+            "The ticket's description with formatting as HTML. See [rich text](/docs/rich-text).",
+          readOnly: true,
+          example: '<body>Return the full ticket object.</body>',
+        }),
+      workspace: WorkspaceCompactSchema.and(
+        z
+          .looseObject({})
+          .openapi({
+            readOnly: true,
+            description:
+              'The workspace the ticket belongs to, which is the workspace of its teamspace and releases.',
+          }),
+      ).exactOptional(),
+      teamspace: CommandTeamspaceCompactSchema.and(
+        z
+          .looseObject({})
+          .nullable()
+          .openapi({
+            readOnly: true,
+            description:
+              'The teamspace the ticket belongs to. `null` when the ticket is only in releases.',
+          }),
+      ).exactOptional(),
+      type: z
+        .enum(['feature', 'bug', 'chore'])
+        .nullable()
+        .exactOptional()
+        .openapi({ description: "The ticket's type.", readOnly: true, example: 'feature' }),
+      size: z
+        .enum(['s', 'm', 'l', 'xl'])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). The ticket's size, or `null` when the ticket has no size.",
+          readOnly: true,
+          example: 'm',
+        }),
+      work_stage: CommandWorkStageCompactSchema.and(
+        z
+          .looseObject({})
+          .nullable()
+          .openapi({
+            readOnly: true,
+            description:
+              "The ticket's work stage, one of its teamspace's work stages. `null` when the ticket has no teamspace.",
+          }),
+      ).exactOptional(),
+      is_completed: z
+        .boolean()
+        .exactOptional()
+        .openapi({
+          description:
+            "`true` when the ticket's work stage is in the completed or canceled category.",
+          readOnly: true,
+          example: false,
+        }),
+      completed_at: z.iso
+        .datetime({ offset: true })
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "The time at which the ticket was completed, or `null` if it isn't completed.",
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      assignee: UserCompactSchema.and(
+        z
+          .looseObject({})
+          .nullable()
+          .openapi({ readOnly: true, description: 'The user the ticket is assigned to.' }),
+      ).exactOptional(),
+      labels: z
+        .array(CommandLabelCompactSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). The ticket's labels, from its teamspace's labels. Empty for a ticket without a teamspace. Set them on create with `labels` in the request body, and change them later with `/labels/add` and `/labels/remove`.",
+          readOnly: true,
+        }),
+      releases: z
+        .array(CommandReleaseCompactSchema)
+        .exactOptional()
+        .openapi({ description: 'The releases the ticket belongs to.', readOnly: true }),
+      dependencies: z
+        .array(z.xor([CommandTicketCompactSchema, CommandTodoCompactSchema, TaskCompactSchema]))
+        .exactOptional()
+        .openapi({
+          description:
+            '[Opt In](/docs/inputoutput-options). What this ticket waits on: Command tickets from any teamspace, Command to-dos and regular tasks, told apart by `resource_type`. Only items the user has access to are included. Change them with `/tasks/{task_gid}/addDependencies` and `/tasks/{task_gid}/removeDependencies`.',
+          readOnly: true,
+        }),
+      dependents: z
+        .array(z.xor([CommandTicketCompactSchema, CommandTodoCompactSchema, TaskCompactSchema]))
+        .exactOptional()
+        .openapi({
+          description:
+            '[Opt In](/docs/inputoutput-options). What waits on this ticket: Command tickets from any teamspace, Command to-dos and regular tasks, told apart by `resource_type`. Only items the user has access to are included. Change them with `/tasks/{task_gid}/addDependents` and `/tasks/{task_gid}/removeDependents`.',
+          readOnly: true,
+        }),
+      todos: z
+        .array(CommandTodoCompactSchema)
+        .exactOptional()
+        .openapi({
+          description: "The ticket's to-dos, in the order the ticket shows them.",
+          readOnly: true,
+        }),
+      delegated_coding_agents: z
+        .array(CommandCodingAgentCompactSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). Coding agents the ticket or one of its to-dos was delegated to, through a coding agent session that isn't archived. Each agent appears once.",
+          readOnly: true,
+        }),
+      coding_agent_sessions: z
+        .array(CommandCodingAgentSessionCompactSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). Coding agent sessions started on the ticket or one of its to-dos that aren't archived, newest first.",
+          readOnly: true,
+        }),
+      code_changes: z
+        .array(CommandCodeChangeSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            '[Opt In](/docs/inputoutput-options). Pull requests and merge requests linked to the ticket by a code hosting integration. A pull request linked to several tickets appears on each of them.',
+          readOnly: true,
+        }),
+      created_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the ticket was created.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      modified_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the ticket was last changed.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      permalink_url: z
+        .string()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'A url that points directly to the ticket in Command. `null` when the ticket has no teamspace.',
+          readOnly: true,
+          example: 'https://app.asana.com/1/12345/dev/space/67890/ticket/321654',
+        }),
+      predicted_start_on: z.iso
+        .date()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). The day Command's forecast expects work on the ticket to start, or `null` when there's no forecast.",
+          readOnly: true,
+          example: '2026-11-02',
+        }),
+      predicted_completion_on: z.iso
+        .date()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). The day Command's forecast expects the ticket to be completed, or `null` when there's no forecast.",
+          readOnly: true,
+          example: '2026-11-13',
+        }),
+    })
+    .openapi({ required: [] }),
+).openapi('CommandTicketResponse')
+
+const CommandTicketCreateRequestSchema = z
+  .object({
+    silent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Suppresses ticket assignment and reassignment system stories and resulting notifications.',
+      }),
+    name: z
+      .string()
+      .openapi({ description: 'The name of the ticket.', example: 'Add the to-do endpoints' }),
+    teamspace: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The gid of the teamspace to create the ticket in. Send `teamspace`, `releases` or both.',
+        example: '12345',
+      }),
+    releases: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          "The gids of the releases to add the ticket to. Required when `teamspace` isn't sent. A release that isn't linked to the ticket's teamspace yet gets linked.",
+        example: ['12345'],
+      }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The ticket's description as plain text. Send `description` or `html_description`, not both.",
+        example: 'Return the full ticket object.',
+      }),
+    html_description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The ticket's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        example: '<body>Return the full ticket object.</body>',
+      }),
+    type: z
+      .enum(['feature', 'bug', 'chore'])
+      .exactOptional()
+      .openapi({ description: "The ticket's type. Defaults to `feature`.", example: 'bug' }),
+    size: z
+      .enum(['s', 'm', 'l', 'xl'])
+      .exactOptional()
+      .openapi({
+        description: "The ticket's size. Needs the workspace's Size field.",
+        example: 'm',
+      }),
+    work_stage: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The gid of one of the teamspace's work stages. If omitted, defaults to the teamspace's unplanned stage when available and the ticket is unplanned, or to its not started stage otherwise.",
+        example: '12345',
+      }),
+    assignee: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The user to assign the ticket to. This can either be the string "me", an email, or the gid of a user.',
+        example: '12345',
+      }),
+    labels: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description: "Gids of the teamspace's labels to put on the ticket. Needs a teamspace.",
+        example: ['12345'],
+      }),
+  })
+  .openapi({ required: ['name'] })
+  .openapi('CommandTicketCreateRequest')
+
+const CommandTicketLabelsRequestSchema = z
+  .object({
+    labels: z
+      .array(z.string())
+      .openapi({ description: 'The gids of the labels.', example: ['12345', '67890'] }),
+  })
+  .openapi({ required: ['labels'] })
+  .openapi('CommandTicketLabelsRequest')
+
+const CommandTicketUpdateRequestSchema = z
+  .object({
+    silent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'Suppresses ticket assignment and reassignment system stories and resulting notifications.',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the ticket.', example: 'Add the to-do endpoints' }),
+    description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The ticket's description as plain text. Send `description` or `html_description`, not both.",
+        example: 'Return the full ticket object.',
+      }),
+    html_description: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The ticket's description with formatting as HTML. See [rich text](/docs/rich-text). Send `description` or `html_description`, not both.",
+        example: '<body>Return the full ticket object.</body>',
+      }),
+    type: z
+      .enum(['feature', 'bug', 'chore'])
+      .exactOptional()
+      .openapi({ description: "The ticket's type.", example: 'bug' }),
+    size: z
+      .enum(['s', 'm', 'l', 'xl'])
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: "The ticket's size. `null` clears it. Needs the workspace's Size field.",
+        example: 'm',
+      }),
+    work_stage: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: "The gid of one of the ticket's teamspace work stages.",
+        example: '12345',
+      }),
+    assignee: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The user to assign the ticket to. This can either be the string "me", an email, or the gid of a user. `null` unassigns the ticket.',
+        example: '12345',
+      }),
+    teamspace: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "The gid of the teamspace to put the ticket in, or `null` to take the ticket out of its teamspace. Moving a ticket to another teamspace sets its work stage to the new teamspace's unplanned stage when available and the ticket is unplanned, or to its not started stage otherwise. An explicit `work_stage` in the same request takes precedence. `null` needs the ticket to be in at least one release.",
+        example: '12345',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('CommandTicketUpdateRequest')
+
+const CommandTodoCreateRequestSchema = z
+  .object({
+    name: z.string().openapi({ description: 'The name of the to-do.', example: 'Write the tests' }),
+    assignee: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The user to assign the to-do to. This can either be the string "me", an email, or the gid of a user.',
+        example: '12345',
+      }),
+    insert_before: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "A to-do of the ticket to insert the new to-do before. Send `insert_before` or `insert_after`, not both. Without either, the to-do goes at the end of the ticket's to-dos.",
+        example: '124816',
+      }),
+    insert_after: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'A to-do of the ticket to insert the new to-do after. Send `insert_before` or `insert_after`, not both.',
+        example: '987654',
+      }),
+  })
+  .openapi({ required: ['name'] })
+  .openapi('CommandTodoCreateRequest')
+
+const CommandTodoUpdateRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The name of the to-do.', example: 'Write the tests' }),
+    assignee: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The user to assign the to-do to. This can either be the string "me", an email, or the gid of a user. `null` unassigns the to-do.',
+        example: '12345',
+      }),
+    is_completed: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: '`true` completes the to-do, `false` reopens it.', example: true }),
+  })
+  .openapi({ required: [] })
+  .openapi('CommandTodoUpdateRequest')
+
+const CommandTodoResponseSchema = CommandTodoCompactSchema.and(
+  z
+    .object({
+      workspace: WorkspaceCompactSchema.and(
+        z
+          .looseObject({})
+          .openapi({
+            readOnly: true,
+            description: "The workspace the to-do belongs to, which is its ticket's workspace.",
+          }),
+      ).exactOptional(),
+      ticket: CommandTicketCompactSchema.and(
+        z
+          .looseObject({})
+          .nullable()
+          .openapi({
+            readOnly: true,
+            description:
+              'The ticket the to-do belongs to. `null` when the to-do has no ticket you can see, for example because the ticket is in the trash.',
+          }),
+      ).exactOptional(),
+      assignee: UserCompactSchema.and(
+        z.looseObject({}).nullable().openapi({ description: 'The user the to-do is assigned to.' }),
+      ).exactOptional(),
+      is_completed: z
+        .boolean()
+        .exactOptional()
+        .openapi({ description: 'Whether the to-do is done.', example: false }),
+      completed_at: z.iso
+        .datetime({ offset: true })
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            "The time at which the to-do was completed, or `null` if it isn't completed.",
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      delegated_coding_agents: z
+        .array(CommandCodingAgentCompactSchema)
+        .exactOptional()
+        .openapi({
+          description:
+            "[Opt In](/docs/inputoutput-options). Coding agents the to-do was delegated to, through a coding agent session that isn't archived. Each agent appears once.",
+          readOnly: true,
+        }),
+      created_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the to-do was created.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+      modified_at: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          description: 'The time at which the to-do was last changed.',
+          readOnly: true,
+          example: '2012-02-22T02:06:58.147Z',
+        }),
+    })
+    .openapi({ required: [] }),
+).openapi('CommandTodoResponse')
+
 const GenericErrorResponseResponse = {
   description:
     'Sadly, sometimes requests to the API are not successful. Failures can occur for a wide range of reasons. In all cases, the API should return an HTTP Status Code that indicates the nature of the failure, with a response body in JSON format containing additional information. In the event of a server error the response body will contain an error phrase. These phrases are automatically generated using the [node-asana-phrase library](https://github.com/Asana/node-asana-phrase) and can be used by Asana support to quickly look up the incident that caused the server error.',
@@ -11482,6 +12957,8 @@ const Oauth2SecurityScheme = {
         'command_coding_agent_sessions:read': 'View access to Command coding agent sessions',
         'command_coding_agent_sessions:write': 'Start Command coding agent sessions',
         'command_coding_agents:read': 'View access to Command coding agents',
+        'command_labels:write': 'Create access to Command labels',
+        'command_labels:delete': 'Delete access to Command labels',
         'command_releases:read': 'View access to Command releases',
         'command_releases:write': 'Create and modify access to Command releases',
         'command_releases:delete': 'Delete access to Command releases',
@@ -13481,6 +14958,4385 @@ export const deleteBudgetsBudgetGidRoute = createRoute({
     500: InternalServerErrorResponse,
   },
   security: [{ personalAccessToken: [] }, { oauth2: [] }],
+})
+
+export const postCommandCodingAgentSessionsRoute = createRoute({
+  method: 'post',
+  path: '/command/coding_agent_sessions',
+  tags: ['Command Coding Agent Sessions'],
+  summary: 'Start a coding agent session',
+  description:
+    "<b>Required scope: </b><code>command_coding_agent_sessions:write</code>\n\nStarts a coding agent session on a ticket or to-do, as delegating to a coding agent in Asana does. Requires permission to comment on the target and to use the coding agent. The target must be in a Command teamspace, and the user must have connected their account and set up the coding agent's settings in that teamspace; otherwise the request fails with `403` and the error `coding_agent_not_ready`. A ticket and its to-dos can have at most 10 sessions in status `launching` or `active` at once; starting another fails with `403` and the error `too_many_running_coding_agent_sessions`. The session is returned with status `launching`; problems found while launching show up later as status `failed` with a `fail_reason`.",
+  operationId: 'createCommandCodingAgentSession',
+  request: {
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'coding_agent',
+              'coding_agent.name',
+              'created_at',
+              'created_by',
+              'created_by.name',
+              'external_url',
+              'fail_reason',
+              'status',
+              'target',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'coding_agent',
+              'coding_agent.name',
+              'created_at',
+              'created_by',
+              'created_by.name',
+              'external_url',
+              'fail_reason',
+              'status',
+              'target',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'coding_agent',
+                  'coding_agent.name',
+                  'created_at',
+                  'created_by',
+                  'created_by.name',
+                  'external_url',
+                  'fail_reason',
+                  'status',
+                  'target',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The session to start.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandCodingAgentSessionCreateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successfully started the coding agent session.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandCodingAgentSessionResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_coding_agent_sessions:write'] }],
+})
+
+export const getCommandCodingAgentSessionsSessionGidRoute = createRoute({
+  method: 'get',
+  path: '/command/coding_agent_sessions/{session_gid}',
+  tags: ['Command Coding Agent Sessions'],
+  summary: 'Get a coding agent session',
+  description:
+    "<b>Required scope: </b><code>command_coding_agent_sessions:read</code>\n\nReturns the full record for a single coding agent session. Its status moves from `launching` to `active`, then to `completed` or `failed`. The gid of anything that isn't a coding agent session on a ticket or to-do returns 404.",
+  operationId: 'getCommandCodingAgentSession',
+  request: {
+    params: z.object({ session_gid: CodingAgentSessionPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'coding_agent',
+              'coding_agent.name',
+              'created_at',
+              'created_by',
+              'created_by.name',
+              'external_url',
+              'fail_reason',
+              'status',
+              'target',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'coding_agent',
+              'coding_agent.name',
+              'created_at',
+              'created_by',
+              'created_by.name',
+              'external_url',
+              'fail_reason',
+              'status',
+              'target',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'coding_agent',
+                  'coding_agent.name',
+                  'created_at',
+                  'created_by',
+                  'created_by.name',
+                  'external_url',
+                  'fail_reason',
+                  'status',
+                  'target',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the coding agent session.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandCodingAgentSessionResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_coding_agent_sessions:read'] }],
+})
+
+export const getCommandCodingAgentsRoute = createRoute({
+  method: 'get',
+  path: '/command/coding_agents',
+  tags: ['Command Coding Agent Sessions'],
+  summary: 'Get coding agents in a workspace',
+  description:
+    '<b>Required scope: </b><code>command_coding_agents:read</code>\n\nReturns compact records for the coding agents turned on in a workspace.',
+  operationId: 'getCommandCodingAgents',
+  request: {
+    query: z.object({
+      workspace: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace',
+            in: 'query',
+            required: true,
+            description: 'The workspace to list coding agents for.',
+            schema: { type: 'string' },
+            example: '12345',
+          },
+        }),
+      opt_pretty: PrettyParamsSchema,
+      limit: LimitParamsSchema,
+      offset: OffsetParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(z.enum(['name', 'offset', 'path', 'uri', 'workspace', 'workspace.name'])),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: ['name', 'offset', 'path', 'uri', 'workspace', 'workspace.name'],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['name', 'offset', 'path', 'uri', 'workspace', 'workspace.name'],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the coding agents.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              data: z.array(CommandCodingAgentCompactSchema).exactOptional(),
+              next_page: NextPageSchema.exactOptional(),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_coding_agents:read'] }],
+})
+
+export const postCommandLabelsRoute = createRoute({
+  method: 'post',
+  path: '/command/labels',
+  tags: ['Command Labels'],
+  summary: 'Create a label',
+  description:
+    "<b>Required scope: </b><code>command_labels:write</code>\n\nAdds a label to a teamspace's labels, after its existing labels. The user needs edit access to the teamspace's Labels field. The gid of a project that isn't a teamspace returns 404. Returns the full record of the new label.",
+  operationId: 'createCommandLabel',
+  request: {
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(z.enum(['color', 'name'])),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: ['color', 'name'],
+            schema: { type: 'array', items: { type: 'string', enum: ['color', 'name'] } },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The label to create.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandLabelCreateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successfully created the label.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandLabelCompactSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_labels:write'] }],
+})
+
+export const deleteCommandLabelsLabelGidRoute = createRoute({
+  method: 'delete',
+  path: '/command/labels/{label_gid}',
+  tags: ['Command Labels'],
+  summary: 'Delete a label',
+  description:
+    "<b>Required scope: </b><code>command_labels:delete</code>\n\nRemoves a label from a teamspace's labels. Tickets that have the label stop showing it. The user needs edit access to the teamspace's Labels field. A gid that isn't one of the teamspace's labels returns 404. Returns an empty data record.",
+  operationId: 'deleteCommandLabel',
+  request: {
+    params: z.object({ label_gid: LabelPathGidParamsSchema }),
+    query: z.object({
+      teamspace: z
+        .string()
+        .openapi({
+          param: {
+            name: 'teamspace',
+            in: 'query',
+            required: true,
+            description: 'The gid of the teamspace the label belongs to.',
+            schema: { type: 'string' },
+            example: '67890',
+          },
+        }),
+      opt_pretty: PrettyParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully deleted the label.',
+      content: {
+        'application/json': {
+          schema: z.object({ data: EmptyResponseSchema.exactOptional() }).openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_labels:delete'] }],
+})
+
+export const getCommandReleasesRoute = createRoute({
+  method: 'get',
+  path: '/command/releases',
+  tags: ['Command Releases'],
+  summary: 'Get releases in a workspace',
+  description:
+    '<b>Required scope: </b><code>command_releases:read</code>\n\nReturns compact records for the Command releases in a workspace that the user can see. Pass `teamspace` to only return releases linked to that teamspace, and `name` to only return releases whose name contains that text.',
+  operationId: 'getCommandReleases',
+  request: {
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      workspace: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace',
+            in: 'query',
+            required: true,
+            description: 'The workspace to list releases for.',
+            schema: { type: 'string' },
+            example: '12345',
+          },
+        }),
+      teamspace: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'teamspace',
+            in: 'query',
+            required: false,
+            description: 'Only return releases linked to this teamspace.',
+            schema: { type: 'string' },
+            example: '67890',
+          },
+        }),
+      name: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'name',
+            in: 'query',
+            required: false,
+            description:
+              'Only return releases whose name contains this text, ignoring case and surrounding spaces.',
+            schema: { type: 'string' },
+            example: 'mobile',
+          },
+        }),
+      limit: LimitParamsSchema,
+      offset: OffsetParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'offset',
+              'owner',
+              'owner.name',
+              'path',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'uri',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'offset',
+              'owner',
+              'owner.name',
+              'path',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'uri',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'offset',
+                  'owner',
+                  'owner.name',
+                  'path',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'uri',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the releases.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              data: z.array(CommandReleaseCompactSchema).exactOptional(),
+              next_page: NextPageSchema.exactOptional(),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:read'] }],
+})
+
+export const postCommandReleasesRoute = createRoute({
+  method: 'post',
+  path: '/command/releases',
+  tags: ['Command Releases'],
+  summary: 'Create a release',
+  description:
+    '<b>Required scope: </b><code>command_releases:write</code>\n\nCreates a Command release the way the web app does and links it to the teamspaces sent. New releases are visible to their members only. Returns the full record of the new release.',
+  operationId: 'createCommandRelease',
+  request: {
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The release to create.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseCreateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successfully created the release.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:write'] }],
+})
+
+export const getCommandReleasesReleaseGidRoute = createRoute({
+  method: 'get',
+  path: '/command/releases/{release_gid}',
+  tags: ['Command Releases'],
+  summary: 'Get a release',
+  description:
+    "<b>Required scope: </b><code>command_releases:read</code>\n\nReturns the full record for a single Command release. The gid of a project that isn't a release returns 404.",
+  operationId: 'getCommandRelease',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the requested release.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:read'] }],
+})
+
+export const putCommandReleasesReleaseGidRoute = createRoute({
+  method: 'put',
+  path: '/command/releases/{release_gid}',
+  tags: ['Command Releases'],
+  summary: 'Update a release',
+  description:
+    "<b>Required scope: </b><code>command_releases:write</code>\n\nUpdates the fields sent; fields left out keep their values. The gid of a project that isn't a release returns 404. Returns the full record of the updated release.",
+  operationId: 'updateCommandRelease',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The fields to update.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseUpdateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully updated the release.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:write'] }],
+})
+
+export const deleteCommandReleasesReleaseGidRoute = createRoute({
+  method: 'delete',
+  path: '/command/releases/{release_gid}',
+  tags: ['Command Releases'],
+  summary: 'Delete a release',
+  description:
+    "<b>Required scope: </b><code>command_releases:delete</code>\n\nMoves the release to the trash, where it can be restored, as deleting a project does. Allowed for release admins and organization admins. The gid of a project that isn't a release returns 404. Returns an empty data record.",
+  operationId: 'deleteCommandRelease',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({ opt_pretty: PrettyParamsSchema }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully deleted the release.',
+      content: {
+        'application/json': {
+          schema: z.object({ data: EmptyResponseSchema.exactOptional() }).openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:delete'] }],
+})
+
+export const getCommandReleasesReleaseGidTicketsRoute = createRoute({
+  method: 'get',
+  path: '/command/releases/{release_gid}/tickets',
+  tags: ['Command Releases'],
+  summary: 'Get tickets in a release',
+  description:
+    "<b>Required scope: </b><code>command_tickets:read</code>\n\nReturns compact records for the Command tickets in a release, including tickets without a teamspace. The gid of a project that isn't a release returns 404.",
+  operationId: 'getCommandReleaseTickets',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({
+      completed_since: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'completed_since',
+            in: 'query',
+            required: false,
+            description:
+              'Only return tickets that are either incomplete or that have been completed since this time. Accepts a date-time string or the keyword *now*.',
+            schema: { type: 'string' },
+            example: '2012-02-22T02:06:58.158Z',
+          },
+        }),
+      modified_since: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'modified_since',
+            in: 'query',
+            required: false,
+            description: 'Only return tickets that have been modified since this time.',
+            schema: { type: 'string', format: 'date-time' },
+            example: '2012-02-22T02:06:58.158Z',
+          },
+        }),
+      opt_pretty: PrettyParamsSchema,
+      limit: LimitParamsSchema,
+      offset: OffsetParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'offset',
+              'path',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'uri',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'offset',
+              'path',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'uri',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'code_changes',
+                  'code_changes.author',
+                  'code_changes.author.username',
+                  'code_changes.coding_agent_session',
+                  'code_changes.coding_agent_session.status',
+                  'code_changes.created_at',
+                  'code_changes.merged_at',
+                  'code_changes.number',
+                  'code_changes.provider',
+                  'code_changes.repository',
+                  'code_changes.repository.name',
+                  'code_changes.repository.url',
+                  'code_changes.state',
+                  'code_changes.title',
+                  'code_changes.url',
+                  'coding_agent_sessions',
+                  'coding_agent_sessions.status',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'dependencies',
+                  'dependents',
+                  'description',
+                  'html_description',
+                  'is_completed',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'offset',
+                  'path',
+                  'permalink_url',
+                  'predicted_completion_on',
+                  'predicted_start_on',
+                  'releases',
+                  'releases.name',
+                  'short_id',
+                  'size',
+                  'teamspace',
+                  'teamspace.is_archived',
+                  'teamspace.name',
+                  'todos',
+                  'todos.name',
+                  'type',
+                  'uri',
+                  'work_stage',
+                  'work_stage.category',
+                  'work_stage.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the tickets in the release.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              data: z.array(CommandTicketCompactSchema).exactOptional(),
+              next_page: NextPageSchema.exactOptional(),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:read'] }],
+})
+
+export const postCommandReleasesReleaseGidTicketsAddRoute = createRoute({
+  method: 'post',
+  path: '/command/releases/{release_gid}/tickets/add',
+  tags: ['Command Releases'],
+  summary: 'Add tickets to a release',
+  description:
+    "<b>Required scope: </b><code>command_releases:write</code>\n\nAdds tickets to the release. Adding a ticket links the release to the ticket's teamspace if it isn't linked yet. Tickets already in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.",
+  operationId: 'addCommandReleaseTickets',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The tickets to add.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseTicketsRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully added the tickets to the release.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:write'] }],
+})
+
+export const postCommandReleasesReleaseGidTicketsRemoveRoute = createRoute({
+  method: 'post',
+  path: '/command/releases/{release_gid}/tickets/remove',
+  tags: ['Command Releases'],
+  summary: 'Remove tickets from a release',
+  description:
+    "<b>Required scope: </b><code>command_releases:write</code>\n\nRemoves tickets from the release. The tickets stay in their teamspaces. A ticket without a teamspace can't be removed from its last release. Tickets that aren't in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.",
+  operationId: 'removeCommandReleaseTickets',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The tickets to remove.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseTicketsRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully removed the tickets from the release.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:write'] }],
+})
+
+export const postCommandReleasesReleaseGidTeamspacesAddRoute = createRoute({
+  method: 'post',
+  path: '/command/releases/{release_gid}/teamspaces/add',
+  tags: ['Command Releases'],
+  summary: 'Link a release to teamspaces',
+  description:
+    "<b>Required scope: </b><code>command_releases:write</code>\n\nLinks the release to teamspaces. Linking needs admin access to the release and edit access to each teamspace. Members of a linked teamspace get access to the release. Teamspaces already linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.",
+  operationId: 'addCommandReleaseTeamspaces',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The teamspaces to link.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseTeamspacesRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully linked the release to the teamspaces.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:write'] }],
+})
+
+export const postCommandReleasesReleaseGidTeamspacesRemoveRoute = createRoute({
+  method: 'post',
+  path: '/command/releases/{release_gid}/teamspaces/remove',
+  tags: ['Command Releases'],
+  summary: 'Unlink a release from teamspaces',
+  description:
+    "<b>Required scope: </b><code>command_releases:write</code>\n\nUnlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace's tickets from the release; the tickets stay in their teamspace. Teamspaces that aren't linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.",
+  operationId: 'removeCommandReleaseTeamspaces',
+  request: {
+    params: z.object({ release_gid: ReleasePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'completed_at',
+              'created_at',
+              'description',
+              'due_on',
+              'forecast',
+              'html_description',
+              'is_completed',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'start_on',
+              'status',
+              'teamspaces',
+              'teamspaces.is_archived',
+              'teamspaces.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'completed_at',
+                  'created_at',
+                  'description',
+                  'due_on',
+                  'forecast',
+                  'html_description',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'start_on',
+                  'status',
+                  'teamspaces',
+                  'teamspaces.is_archived',
+                  'teamspaces.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The teamspaces to unlink.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseTeamspacesRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully unlinked the release from the teamspaces.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandReleaseResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_releases:write'] }],
+})
+
+export const getCommandTeamspacesRoute = createRoute({
+  method: 'get',
+  path: '/command/teamspaces',
+  tags: ['Command Teamspaces'],
+  summary: 'Get teamspaces in a workspace',
+  description:
+    "<b>Required scope: </b><code>command_teamspaces:read</code>\n\nReturns compact records for the Command teamspaces in a workspace that you can see. Trashed teamspaces aren't included. Use `is_archived` to filter by archived state; when omitted, both archived and non-archived teamspaces are returned.",
+  operationId: 'getCommandTeamspaces',
+  request: {
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      workspace: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace',
+            in: 'query',
+            required: true,
+            description: 'The workspace to list teamspaces for.',
+            schema: { type: 'string' },
+            example: '12345',
+          },
+        }),
+      limit: LimitParamsSchema,
+      offset: OffsetParamsSchema,
+      is_archived: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'is_archived',
+            in: 'query',
+            required: false,
+            description:
+              'Filter teamspaces by archived state. When omitted, archived and non-archived teamspaces are returned. Trashed teamspaces are never included.',
+            schema: { type: 'boolean' },
+          },
+        }),
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'offset',
+              'owner',
+              'owner.name',
+              'path',
+              'permalink_url',
+              'ticket_prefix',
+              'uri',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'offset',
+              'owner',
+              'owner.name',
+              'path',
+              'permalink_url',
+              'ticket_prefix',
+              'uri',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'created_at',
+                  'current_cycle',
+                  'current_cycle.end_on',
+                  'current_cycle.start_on',
+                  'cycle_length_weeks',
+                  'cycle_start_on',
+                  'description',
+                  'html_description',
+                  'is_archived',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'offset',
+                  'owner',
+                  'owner.name',
+                  'path',
+                  'permalink_url',
+                  'ticket_prefix',
+                  'uri',
+                  'work_stages',
+                  'work_stages.category',
+                  'work_stages.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the teamspaces.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              data: z.array(CommandTeamspaceCompactSchema).exactOptional(),
+              next_page: NextPageSchema.exactOptional(),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_teamspaces:read'] }],
+})
+
+export const postCommandTeamspacesRoute = createRoute({
+  method: 'post',
+  path: '/command/teamspaces',
+  tags: ['Command Teamspaces'],
+  summary: 'Create a teamspace',
+  description:
+    '<b>Required scope: </b><code>command_teamspaces:write</code>\n\nCreates a Command teamspace and sets it up the way the web app does: its board view, the Command fields (ticket type, work stage, releases, ticket ID and predicted dates) and the Insights dashboard. The Insights dashboard can finish setting up shortly after the response. Returns the full record of the new teamspace.',
+  operationId: 'createCommandTeamspace',
+  request: {
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'ticket_prefix',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'ticket_prefix',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'created_at',
+                  'current_cycle',
+                  'current_cycle.end_on',
+                  'current_cycle.start_on',
+                  'cycle_length_weeks',
+                  'cycle_start_on',
+                  'description',
+                  'html_description',
+                  'is_archived',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'ticket_prefix',
+                  'work_stages',
+                  'work_stages.category',
+                  'work_stages.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The teamspace to create.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTeamspaceCreateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successfully created the teamspace.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTeamspaceResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_teamspaces:write'] }],
+})
+
+export const getCommandTeamspacesTeamspaceGidRoute = createRoute({
+  method: 'get',
+  path: '/command/teamspaces/{teamspace_gid}',
+  tags: ['Command Teamspaces'],
+  summary: 'Get a teamspace',
+  description:
+    "<b>Required scope: </b><code>command_teamspaces:read</code>\n\nReturns the full record for a single Command teamspace. The gid of a project that isn't a teamspace returns 404.",
+  operationId: 'getCommandTeamspace',
+  request: {
+    params: z.object({ teamspace_gid: TeamspacePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'ticket_prefix',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'ticket_prefix',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'created_at',
+                  'current_cycle',
+                  'current_cycle.end_on',
+                  'current_cycle.start_on',
+                  'cycle_length_weeks',
+                  'cycle_start_on',
+                  'description',
+                  'html_description',
+                  'is_archived',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'ticket_prefix',
+                  'work_stages',
+                  'work_stages.category',
+                  'work_stages.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the requested teamspace.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTeamspaceResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_teamspaces:read'] }],
+})
+
+export const putCommandTeamspacesTeamspaceGidRoute = createRoute({
+  method: 'put',
+  path: '/command/teamspaces/{teamspace_gid}',
+  tags: ['Command Teamspaces'],
+  summary: 'Update a teamspace',
+  description:
+    "<b>Required scope: </b><code>command_teamspaces:write</code>\n\nUpdates the fields sent; fields left out keep their values. Needs edit access to the teamspace, and the cycle fields need permission to change the teamspace's settings. The gid of a project that isn't a teamspace returns 404. Returns the full record of the updated teamspace.",
+  operationId: 'updateCommandTeamspace',
+  request: {
+    params: z.object({ teamspace_gid: TeamspacePathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'ticket_prefix',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'created_at',
+              'current_cycle',
+              'current_cycle.end_on',
+              'current_cycle.start_on',
+              'cycle_length_weeks',
+              'cycle_start_on',
+              'description',
+              'html_description',
+              'is_archived',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'owner',
+              'owner.name',
+              'permalink_url',
+              'ticket_prefix',
+              'work_stages',
+              'work_stages.category',
+              'work_stages.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'created_at',
+                  'current_cycle',
+                  'current_cycle.end_on',
+                  'current_cycle.start_on',
+                  'cycle_length_weeks',
+                  'cycle_start_on',
+                  'description',
+                  'html_description',
+                  'is_archived',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'owner',
+                  'owner.name',
+                  'permalink_url',
+                  'ticket_prefix',
+                  'work_stages',
+                  'work_stages.category',
+                  'work_stages.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The fields to update.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTeamspaceUpdateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully updated the teamspace.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTeamspaceResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_teamspaces:write'] }],
+})
+
+export const deleteCommandTeamspacesTeamspaceGidRoute = createRoute({
+  method: 'delete',
+  path: '/command/teamspaces/{teamspace_gid}',
+  tags: ['Command Teamspaces'],
+  summary: 'Delete a teamspace',
+  description:
+    "<b>Required scope: </b><code>command_teamspaces:delete</code>\n\nMoves the teamspace to the trash, where it can be restored, as deleting a project does. Allowed for teamspace admins with full Command access and for organization admins. The gid of a project that isn't a teamspace returns 404. Returns an empty data record.",
+  operationId: 'deleteCommandTeamspace',
+  request: {
+    params: z.object({ teamspace_gid: TeamspacePathGidParamsSchema }),
+    query: z.object({ opt_pretty: PrettyParamsSchema }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully deleted the teamspace.',
+      content: {
+        'application/json': {
+          schema: z.object({ data: EmptyResponseSchema.exactOptional() }).openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_teamspaces:delete'] }],
+})
+
+export const getCommandTeamspacesTeamspaceGidTicketsRoute = createRoute({
+  method: 'get',
+  path: '/command/teamspaces/{teamspace_gid}/tickets',
+  tags: ['Command Teamspaces'],
+  summary: 'Get tickets in a teamspace',
+  description:
+    "<b>Required scope: </b><code>command_tickets:read</code>\n\nReturns compact records for the Command tickets in a teamspace. Filters combine with AND. With filters, a page can hold fewer than `limit` tickets, or none, while `next_page` is still set, so keep following `next_page` until it's `null`. The gid of a project that isn't a teamspace returns 404.",
+  operationId: 'getCommandTeamspaceTickets',
+  request: {
+    params: z.object({ teamspace_gid: TeamspacePathGidParamsSchema }),
+    query: z.object({
+      completed_since: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'completed_since',
+            in: 'query',
+            required: false,
+            description:
+              'Only return tickets that are either incomplete or that have been completed since this time. Accepts a date-time string or the keyword *now*.',
+            schema: { type: 'string' },
+            example: '2012-02-22T02:06:58.158Z',
+          },
+        }),
+      modified_since: z.iso
+        .datetime({ offset: true })
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'modified_since',
+            in: 'query',
+            required: false,
+            description: 'Only return tickets that have been modified since this time.',
+            schema: { type: 'string', format: 'date-time' },
+            example: '2012-02-22T02:06:58.158Z',
+          },
+        }),
+      type: z
+        .enum(['feature', 'bug', 'chore'])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'type',
+            in: 'query',
+            required: false,
+            description: 'Only return tickets of this type.',
+            schema: { type: 'string', enum: ['feature', 'bug', 'chore'] },
+            example: 'bug',
+          },
+        }),
+      work_stage: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'work_stage',
+            in: 'query',
+            required: false,
+            description:
+              "Only return tickets in this work stage, the gid of one of the teamspace's work stages.",
+            schema: { type: 'string' },
+            example: '12345',
+          },
+        }),
+      labels: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'labels',
+            in: 'query',
+            required: false,
+            description:
+              "Comma-separated gids of the teamspace's labels, up to 10. Only return tickets with at least one of these labels. An empty value returns tickets without labels.",
+            schema: { type: 'string' },
+            example: '12345,67890',
+          },
+        }),
+      assignee: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'assignee',
+            in: 'query',
+            required: false,
+            description:
+              'Only return tickets assigned to this user. This can either be the string "me", an email, or the gid of a user.',
+            schema: { type: 'string' },
+            example: '14641',
+          },
+        }),
+      releases: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'releases',
+            in: 'query',
+            required: false,
+            description:
+              'Comma-separated release gids, up to 10. Only return tickets in at least one of these releases. An empty value returns tickets in no release.',
+            schema: { type: 'string' },
+            example: '987654,876543',
+          },
+        }),
+      is_completed: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'is_completed',
+            in: 'query',
+            required: false,
+            description:
+              "`true` returns only completed tickets, `false` only tickets that aren't completed.",
+            schema: { type: 'boolean' },
+            example: false,
+          },
+        }),
+      opt_pretty: PrettyParamsSchema,
+      limit: LimitParamsSchema,
+      offset: OffsetParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'offset',
+              'path',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'uri',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'offset',
+              'path',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'uri',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'code_changes',
+                  'code_changes.author',
+                  'code_changes.author.username',
+                  'code_changes.coding_agent_session',
+                  'code_changes.coding_agent_session.status',
+                  'code_changes.created_at',
+                  'code_changes.merged_at',
+                  'code_changes.number',
+                  'code_changes.provider',
+                  'code_changes.repository',
+                  'code_changes.repository.name',
+                  'code_changes.repository.url',
+                  'code_changes.state',
+                  'code_changes.title',
+                  'code_changes.url',
+                  'coding_agent_sessions',
+                  'coding_agent_sessions.status',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'dependencies',
+                  'dependents',
+                  'description',
+                  'html_description',
+                  'is_completed',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'offset',
+                  'path',
+                  'permalink_url',
+                  'predicted_completion_on',
+                  'predicted_start_on',
+                  'releases',
+                  'releases.name',
+                  'short_id',
+                  'size',
+                  'teamspace',
+                  'teamspace.is_archived',
+                  'teamspace.name',
+                  'todos',
+                  'todos.name',
+                  'type',
+                  'uri',
+                  'work_stage',
+                  'work_stage.category',
+                  'work_stage.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the tickets in the teamspace.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              data: z.array(CommandTicketCompactSchema).exactOptional(),
+              next_page: NextPageSchema.exactOptional(),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:read'] }],
+})
+
+export const postCommandTicketsRoute = createRoute({
+  method: 'post',
+  path: '/command/tickets',
+  tags: ['Command Tickets'],
+  summary: 'Create a ticket',
+  description:
+    '<b>Required scope: </b><code>command_tickets:write</code>\n\nCreates a ticket that is fully set up when the response returns. Send `teamspace`, `releases` or both. Returns the full record of the new ticket.',
+  operationId: 'createCommandTicket',
+  request: {
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'code_changes',
+                  'code_changes.author',
+                  'code_changes.author.username',
+                  'code_changes.coding_agent_session',
+                  'code_changes.coding_agent_session.status',
+                  'code_changes.created_at',
+                  'code_changes.merged_at',
+                  'code_changes.number',
+                  'code_changes.provider',
+                  'code_changes.repository',
+                  'code_changes.repository.name',
+                  'code_changes.repository.url',
+                  'code_changes.state',
+                  'code_changes.title',
+                  'code_changes.url',
+                  'coding_agent_sessions',
+                  'coding_agent_sessions.status',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'dependencies',
+                  'dependents',
+                  'description',
+                  'html_description',
+                  'is_completed',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'permalink_url',
+                  'predicted_completion_on',
+                  'predicted_start_on',
+                  'releases',
+                  'releases.name',
+                  'short_id',
+                  'size',
+                  'teamspace',
+                  'teamspace.is_archived',
+                  'teamspace.name',
+                  'todos',
+                  'todos.name',
+                  'type',
+                  'work_stage',
+                  'work_stage.category',
+                  'work_stage.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The ticket to create.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketCreateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successfully created the ticket.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:write'] }],
+})
+
+export const getCommandTicketsTicketGidRoute = createRoute({
+  method: 'get',
+  path: '/command/tickets/{ticket_gid}',
+  tags: ['Command Tickets'],
+  summary: 'Get a ticket',
+  description:
+    "<b>Required scope: </b><code>command_tickets:read</code>\n\nReturns the full record for a single Command ticket. The gid of a task that isn't a ticket returns 404.",
+  operationId: 'getCommandTicket',
+  request: {
+    params: z.object({ ticket_gid: TicketPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'code_changes',
+                  'code_changes.author',
+                  'code_changes.author.username',
+                  'code_changes.coding_agent_session',
+                  'code_changes.coding_agent_session.status',
+                  'code_changes.created_at',
+                  'code_changes.merged_at',
+                  'code_changes.number',
+                  'code_changes.provider',
+                  'code_changes.repository',
+                  'code_changes.repository.name',
+                  'code_changes.repository.url',
+                  'code_changes.state',
+                  'code_changes.title',
+                  'code_changes.url',
+                  'coding_agent_sessions',
+                  'coding_agent_sessions.status',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'dependencies',
+                  'dependents',
+                  'description',
+                  'html_description',
+                  'is_completed',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'permalink_url',
+                  'predicted_completion_on',
+                  'predicted_start_on',
+                  'releases',
+                  'releases.name',
+                  'short_id',
+                  'size',
+                  'teamspace',
+                  'teamspace.is_archived',
+                  'teamspace.name',
+                  'todos',
+                  'todos.name',
+                  'type',
+                  'work_stage',
+                  'work_stage.category',
+                  'work_stage.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the requested ticket.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:read'] }],
+})
+
+export const putCommandTicketsTicketGidRoute = createRoute({
+  method: 'put',
+  path: '/command/tickets/{ticket_gid}',
+  tags: ['Command Tickets'],
+  summary: 'Update a ticket',
+  description:
+    "<b>Required scope: </b><code>command_tickets:write</code>\n\nUpdates the fields sent; fields left out keep their values. The gid of a task that isn't a ticket returns 404. Returns the full record of the updated ticket.",
+  operationId: 'updateCommandTicket',
+  request: {
+    params: z.object({ ticket_gid: TicketPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'code_changes',
+                  'code_changes.author',
+                  'code_changes.author.username',
+                  'code_changes.coding_agent_session',
+                  'code_changes.coding_agent_session.status',
+                  'code_changes.created_at',
+                  'code_changes.merged_at',
+                  'code_changes.number',
+                  'code_changes.provider',
+                  'code_changes.repository',
+                  'code_changes.repository.name',
+                  'code_changes.repository.url',
+                  'code_changes.state',
+                  'code_changes.title',
+                  'code_changes.url',
+                  'coding_agent_sessions',
+                  'coding_agent_sessions.status',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'dependencies',
+                  'dependents',
+                  'description',
+                  'html_description',
+                  'is_completed',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'permalink_url',
+                  'predicted_completion_on',
+                  'predicted_start_on',
+                  'releases',
+                  'releases.name',
+                  'short_id',
+                  'size',
+                  'teamspace',
+                  'teamspace.is_archived',
+                  'teamspace.name',
+                  'todos',
+                  'todos.name',
+                  'type',
+                  'work_stage',
+                  'work_stage.category',
+                  'work_stage.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The fields to update.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketUpdateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully updated the ticket.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:write'] }],
+})
+
+export const deleteCommandTicketsTicketGidRoute = createRoute({
+  method: 'delete',
+  path: '/command/tickets/{ticket_gid}',
+  tags: ['Command Tickets'],
+  summary: 'Delete a ticket',
+  description:
+    "<b>Required scope: </b><code>command_tickets:delete</code>\n\nMoves the ticket to the trash, where it can be restored, as deleting a task does. The gid of a task that isn't a ticket returns 404. Returns an empty data record.",
+  operationId: 'deleteCommandTicket',
+  request: {
+    params: z.object({ ticket_gid: TicketPathGidParamsSchema }),
+    query: z.object({ opt_pretty: PrettyParamsSchema }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully deleted the ticket.',
+      content: {
+        'application/json': {
+          schema: z.object({ data: EmptyResponseSchema.exactOptional() }).openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:delete'] }],
+})
+
+export const postCommandTicketsTicketGidLabelsAddRoute = createRoute({
+  method: 'post',
+  path: '/command/tickets/{ticket_gid}/labels/add',
+  tags: ['Command Tickets'],
+  summary: 'Add labels to a ticket',
+  description:
+    "<b>Required scope: </b><code>command_tickets:write</code>\n\nAdds labels from the ticket's teamspace to the ticket. Labels already on the ticket are ignored. The gid of a task that isn't a ticket returns 404. Returns the full record of the ticket.",
+  operationId: 'addCommandTicketLabels',
+  request: {
+    params: z.object({ ticket_gid: TicketPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'code_changes',
+                  'code_changes.author',
+                  'code_changes.author.username',
+                  'code_changes.coding_agent_session',
+                  'code_changes.coding_agent_session.status',
+                  'code_changes.created_at',
+                  'code_changes.merged_at',
+                  'code_changes.number',
+                  'code_changes.provider',
+                  'code_changes.repository',
+                  'code_changes.repository.name',
+                  'code_changes.repository.url',
+                  'code_changes.state',
+                  'code_changes.title',
+                  'code_changes.url',
+                  'coding_agent_sessions',
+                  'coding_agent_sessions.status',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'dependencies',
+                  'dependents',
+                  'description',
+                  'html_description',
+                  'is_completed',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'permalink_url',
+                  'predicted_completion_on',
+                  'predicted_start_on',
+                  'releases',
+                  'releases.name',
+                  'short_id',
+                  'size',
+                  'teamspace',
+                  'teamspace.is_archived',
+                  'teamspace.name',
+                  'todos',
+                  'todos.name',
+                  'type',
+                  'work_stage',
+                  'work_stage.category',
+                  'work_stage.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The labels to add.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketLabelsRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully added the labels to the ticket.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:write'] }],
+})
+
+export const postCommandTicketsTicketGidLabelsRemoveRoute = createRoute({
+  method: 'post',
+  path: '/command/tickets/{ticket_gid}/labels/remove',
+  tags: ['Command Tickets'],
+  summary: 'Remove labels from a ticket',
+  description:
+    "<b>Required scope: </b><code>command_tickets:write</code>\n\nRemoves labels from the ticket. Labels that aren't on the ticket are ignored. The gid of a task that isn't a ticket returns 404. Returns the full record of the ticket.",
+  operationId: 'removeCommandTicketLabels',
+  request: {
+    params: z.object({ ticket_gid: TicketPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'code_changes',
+              'code_changes.author',
+              'code_changes.author.username',
+              'code_changes.coding_agent_session',
+              'code_changes.coding_agent_session.status',
+              'code_changes.created_at',
+              'code_changes.merged_at',
+              'code_changes.number',
+              'code_changes.provider',
+              'code_changes.repository',
+              'code_changes.repository.name',
+              'code_changes.repository.url',
+              'code_changes.state',
+              'code_changes.title',
+              'code_changes.url',
+              'coding_agent_sessions',
+              'coding_agent_sessions.status',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'dependencies',
+              'dependents',
+              'description',
+              'html_description',
+              'is_completed',
+              'labels',
+              'labels.color',
+              'labels.name',
+              'modified_at',
+              'name',
+              'permalink_url',
+              'predicted_completion_on',
+              'predicted_start_on',
+              'releases',
+              'releases.name',
+              'short_id',
+              'size',
+              'teamspace',
+              'teamspace.is_archived',
+              'teamspace.name',
+              'todos',
+              'todos.name',
+              'type',
+              'work_stage',
+              'work_stage.category',
+              'work_stage.name',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'code_changes',
+                  'code_changes.author',
+                  'code_changes.author.username',
+                  'code_changes.coding_agent_session',
+                  'code_changes.coding_agent_session.status',
+                  'code_changes.created_at',
+                  'code_changes.merged_at',
+                  'code_changes.number',
+                  'code_changes.provider',
+                  'code_changes.repository',
+                  'code_changes.repository.name',
+                  'code_changes.repository.url',
+                  'code_changes.state',
+                  'code_changes.title',
+                  'code_changes.url',
+                  'coding_agent_sessions',
+                  'coding_agent_sessions.status',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'dependencies',
+                  'dependents',
+                  'description',
+                  'html_description',
+                  'is_completed',
+                  'labels',
+                  'labels.color',
+                  'labels.name',
+                  'modified_at',
+                  'name',
+                  'permalink_url',
+                  'predicted_completion_on',
+                  'predicted_start_on',
+                  'releases',
+                  'releases.name',
+                  'short_id',
+                  'size',
+                  'teamspace',
+                  'teamspace.is_archived',
+                  'teamspace.name',
+                  'todos',
+                  'todos.name',
+                  'type',
+                  'work_stage',
+                  'work_stage.category',
+                  'work_stage.name',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The labels to remove.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketLabelsRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully removed the labels from the ticket.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTicketResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:write'] }],
+})
+
+export const getCommandTodosTodoGidRoute = createRoute({
+  method: 'get',
+  path: '/command/todos/{todo_gid}',
+  tags: ['Command To-dos'],
+  summary: 'Get a to-do',
+  description:
+    "<b>Required scope: </b><code>command_tickets:read</code>\n\nReturns the full record for a single Command to-do. The gid of a task that isn't a to-do returns 404.",
+  operationId: 'getCommandTodo',
+  request: {
+    params: z.object({ todo_gid: TodoPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'is_completed',
+              'modified_at',
+              'name',
+              'ticket',
+              'ticket.name',
+              'ticket.short_id',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'is_completed',
+              'modified_at',
+              'name',
+              'ticket',
+              'ticket.name',
+              'ticket.short_id',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'ticket',
+                  'ticket.name',
+                  'ticket.short_id',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully retrieved the requested to-do.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTodoResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:read'] }],
+})
+
+export const putCommandTodosTodoGidRoute = createRoute({
+  method: 'put',
+  path: '/command/todos/{todo_gid}',
+  tags: ['Command To-dos'],
+  summary: 'Update a to-do',
+  description:
+    "<b>Required scope: </b><code>command_tickets:write</code>\n\nUpdates the fields sent; fields left out keep their values. The gid of a task that isn't a to-do returns 404. Returns the full record of the updated to-do.",
+  operationId: 'updateCommandTodo',
+  request: {
+    params: z.object({ todo_gid: TodoPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'is_completed',
+              'modified_at',
+              'name',
+              'ticket',
+              'ticket.name',
+              'ticket.short_id',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'is_completed',
+              'modified_at',
+              'name',
+              'ticket',
+              'ticket.name',
+              'ticket.short_id',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'ticket',
+                  'ticket.name',
+                  'ticket.short_id',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The fields to update.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTodoUpdateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successfully updated the to-do.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTodoResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:write'] }],
+})
+
+export const deleteCommandTodosTodoGidRoute = createRoute({
+  method: 'delete',
+  path: '/command/todos/{todo_gid}',
+  tags: ['Command To-dos'],
+  summary: 'Delete a to-do',
+  description:
+    "<b>Required scope: </b><code>command_tickets:delete</code>\n\nMoves the to-do to the trash, where it can be restored, as deleting a task does. The gid of a task that isn't a to-do returns 404. Returns an empty data record.",
+  operationId: 'deleteCommandTodo',
+  request: {
+    params: z.object({ todo_gid: TodoPathGidParamsSchema }),
+    query: z.object({ opt_pretty: PrettyParamsSchema }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully deleted the to-do.',
+      content: {
+        'application/json': {
+          schema: z.object({ data: EmptyResponseSchema.exactOptional() }).openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:delete'] }],
+})
+
+export const postCommandTicketsTicketGidTodosRoute = createRoute({
+  method: 'post',
+  path: '/command/tickets/{ticket_gid}/todos',
+  tags: ['Command To-dos'],
+  summary: 'Create a to-do',
+  description:
+    "<b>Required scope: </b><code>command_tickets:write</code>\n\nCreates a to-do on the ticket. Without `insert_before` or `insert_after`, the to-do goes at the end of the ticket's to-dos. A ticket can have at most 45 to-dos. Returns the full record of the new to-do.",
+  operationId: 'createCommandTodo',
+  request: {
+    params: z.object({ ticket_gid: TicketPathGidParamsSchema }),
+    query: z.object({
+      opt_pretty: PrettyParamsSchema,
+      opt_fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'assignee',
+              'assignee.name',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'is_completed',
+              'modified_at',
+              'name',
+              'ticket',
+              'ticket.name',
+              'ticket.short_id',
+              'workspace',
+              'workspace.name',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'opt_fields',
+            in: 'query',
+            description:
+              'This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).',
+            required: false,
+            example: [
+              'assignee',
+              'assignee.name',
+              'completed_at',
+              'created_at',
+              'delegated_coding_agents',
+              'delegated_coding_agents.name',
+              'is_completed',
+              'modified_at',
+              'name',
+              'ticket',
+              'ticket.name',
+              'ticket.short_id',
+              'workspace',
+              'workspace.name',
+            ],
+            schema: {
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'assignee',
+                  'assignee.name',
+                  'completed_at',
+                  'created_at',
+                  'delegated_coding_agents',
+                  'delegated_coding_agents.name',
+                  'is_completed',
+                  'modified_at',
+                  'name',
+                  'ticket',
+                  'ticket.name',
+                  'ticket.short_id',
+                  'workspace',
+                  'workspace.name',
+                ],
+              },
+            },
+            style: 'form',
+            explode: false,
+          },
+        }),
+    }),
+    body: {
+      description: 'The to-do to create.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTodoCreateRequestSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successfully created the to-do.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ data: CommandTodoResponseSchema.exactOptional() })
+            .openapi({ required: [] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+    500: InternalServerErrorResponse,
+  },
+  security: [{ personalAccessToken: [] }, { oauth2: ['command_tickets:write'] }],
 })
 
 export const getProjectsProjectGidCustomFieldSettingsRoute = createRoute({

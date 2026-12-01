@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteMetadataCascadePoliciesMetadataCascadePolicyIdRoute,
-  getMetadataCascadePoliciesMetadataCascadePolicyIdRoute,
   getMetadataCascadePoliciesRoute,
-  postMetadataCascadePoliciesMetadataCascadePolicyIdApplyRoute,
   postMetadataCascadePoliciesRoute,
+  getMetadataCascadePoliciesMetadataCascadePolicyIdRoute,
+  deleteMetadataCascadePoliciesMetadataCascadePolicyIdRoute,
+  postMetadataCascadePoliciesMetadataCascadePolicyIdApplyRoute,
 } from '../routes'
 
 export const getMetadataCascadePoliciesRouteHandler: RouteHandler<

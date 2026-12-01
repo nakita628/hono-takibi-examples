@@ -6442,6 +6442,10 @@ For more information on the workflow for using asynchronous jobs, see [API reque
       "code": "unsafe_input",
       "message": "string"
     }
+  },
+  "model_expiry": {
+    "model": "craft_v1_2k",
+    "expires_at": 1798761600
   }
 }
 ```
@@ -6676,7 +6680,8 @@ curl https://api.canva.com/rest/v1/image-transformations \
       {
         "type": "background_removal"
       }
-    ]
+    ],
+    "idempotency_key": "550e8400-e29b-41d4-a716-446655440000"
   }'
 ```
 
@@ -6716,7 +6721,8 @@ For more information on the workflow for using asynchronous jobs, see [API reque
     {
       "type": "background_removal"
     }
-  ]
+  ],
+  "idempotency_key": "550e8400-e29b-41d4-a716-446655440000"
 }
 ```
 
@@ -6728,6 +6734,7 @@ For more information on the workflow for using asynchronous jobs, see [API reque
 |» asset_id|body|string|true|The ID of the source asset to transform. The asset must be an image asset;<br>referencing any other asset type (such as a video) fails with an<br>`unsupported_content_type` error.<br><br>The asset must also have finished uploading. An asset that is still uploading has no<br>image to transform yet and fails with an `asset_not_ready` error. If you've just<br>created the asset, poll its upload job — for example with the<br>[Get asset upload job](https://www.canva.dev/docs/apps/rest-apis/reference/assets/get-asset-upload-job/)<br>endpoint — until it returns a `success` status before starting a transformation.|
 |» name|body|string|false|A name for the new image asset that the job produces. Canva doesn't localize this<br>value, so provide a name in the user's language. When omitted, the new asset inherits<br>the name of the source asset.|
 |» transformations|body|[[ImageTransformationType](#schemaimagetransformationtype)]|true|The transformations to apply, in order. Must contain at least one transformation.<br>Each transformation is stacked on the result of the previous one. The job's result<br>is a single new image asset with all of the transformations applied; intermediate<br>results are not returned.|
+|» idempotency_key|body|string(uuid)|false|A key that makes the request idempotent. If you retry a request with the same key,<br>the API returns the original job instead of starting a new transformation, even if<br>the other request parameters differ. Canva keeps each key for 24 hours after the job<br>is created. If you don't specify a key, each request starts a new job.|
 
 > Example responses
 
@@ -9307,96 +9314,6 @@ An object representing an asset with associated metadata.
 
 Type of an asset.
 
-<h2 id="tocS_ImportStatus">ImportStatus</h2>
-<!-- backwards compatibility -->
-<a id="schemaimportstatus"></a>
-<a id="schema_ImportStatus"></a>
-<a id="tocSimportstatus"></a>
-<a id="tocsimportstatus"></a>
-
-```json
-{
-  "state": "success",
-  "error": {
-    "code": "file_too_big",
-    "message": "string"
-  }
-}
-```
-
-The import status of the asset.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|state|[ImportStatusState](#schemaimportstatusstate)|true|none|**Deprecated.** State of the import job for an uploaded asset.|
-|error|[ImportError](#schemaimporterror)|false|none|**Deprecated.** If the import fails, this object provides details about the error.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|state|failed|
-|state|in_progress|
-|state|success|
-
-<h2 id="tocS_ImportStatusState">ImportStatusState</h2>
-<!-- backwards compatibility -->
-<a id="schemaimportstatusstate"></a>
-<a id="schema_ImportStatusState"></a>
-<a id="tocSimportstatusstate"></a>
-<a id="tocsimportstatusstate"></a>
-
-```json
-"success"
-```
-
-State of the import job for an uploaded asset.
-
-<h2 id="tocS_ImportError">ImportError</h2>
-<!-- backwards compatibility -->
-<a id="schemaimporterror"></a>
-<a id="schema_ImportError"></a>
-<a id="tocSimporterror"></a>
-<a id="tocsimporterror"></a>
-
-```json
-{
-  "code": "file_too_big",
-  "message": "string"
-}
-```
-
-If the import fails, this object provides details about the error.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|code|[ImportErrorCode](#schemaimporterrorcode)|true|none|**Deprecated.** A short string indicating why the upload failed. This field can be used to handle errors programmatically.<br>|
-|message|string|true|none|A human-readable description of what went wrong.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|code|file_too_big|
-|code|import_failed|
-
-<h2 id="tocS_ImportErrorCode">ImportErrorCode</h2>
-<!-- backwards compatibility -->
-<a id="schemaimporterrorcode"></a>
-<a id="schema_ImportErrorCode"></a>
-<a id="tocSimporterrorcode"></a>
-<a id="tocsimporterrorcode"></a>
-
-```json
-"file_too_big"
-```
-
-A short string indicating why the upload failed. This field can be used to handle errors programmatically.
-
 <h2 id="tocS_CreateAssetUploadJobResponse">CreateAssetUploadJobResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemacreateassetuploadjobresponse"></a>
@@ -9615,6 +9532,96 @@ Metadata for the asset being uploaded.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name_base64|string|true|none|The asset's name, encoded in Base64.<br><br>The maximum length of an asset name in Canva (unencoded) is 50 characters.<br><br>Base64 encoding allows names containing emojis and other special<br>characters to be sent using HTTP headers.<br>For example, "My Awesome Upload 🚀" Base64 encoded<br>is `TXkgQXdlc29tZSBVcGxvYWQg8J+agA==`.|
+
+<h2 id="tocS_ImportStatus">ImportStatus</h2>
+<!-- backwards compatibility -->
+<a id="schemaimportstatus"></a>
+<a id="schema_ImportStatus"></a>
+<a id="tocSimportstatus"></a>
+<a id="tocsimportstatus"></a>
+
+```json
+{
+  "state": "success",
+  "error": {
+    "code": "file_too_big",
+    "message": "string"
+  }
+}
+```
+
+The import status of the asset.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|state|[ImportStatusState](#schemaimportstatusstate)|true|none|**Deprecated.** State of the import job for an uploaded asset.|
+|error|[ImportError](#schemaimporterror)|false|none|**Deprecated.** If the import fails, this object provides details about the error.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|state|failed|
+|state|in_progress|
+|state|success|
+
+<h2 id="tocS_ImportStatusState">ImportStatusState</h2>
+<!-- backwards compatibility -->
+<a id="schemaimportstatusstate"></a>
+<a id="schema_ImportStatusState"></a>
+<a id="tocSimportstatusstate"></a>
+<a id="tocsimportstatusstate"></a>
+
+```json
+"success"
+```
+
+State of the import job for an uploaded asset.
+
+<h2 id="tocS_ImportError">ImportError</h2>
+<!-- backwards compatibility -->
+<a id="schemaimporterror"></a>
+<a id="schema_ImportError"></a>
+<a id="tocSimporterror"></a>
+<a id="tocsimporterror"></a>
+
+```json
+{
+  "code": "file_too_big",
+  "message": "string"
+}
+```
+
+If the import fails, this object provides details about the error.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|[ImportErrorCode](#schemaimporterrorcode)|true|none|**Deprecated.** A short string indicating why the upload failed. This field can be used to handle errors programmatically.<br>|
+|message|string|true|none|A human-readable description of what went wrong.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|code|file_too_big|
+|code|import_failed|
+
+<h2 id="tocS_ImportErrorCode">ImportErrorCode</h2>
+<!-- backwards compatibility -->
+<a id="schemaimporterrorcode"></a>
+<a id="schema_ImportErrorCode"></a>
+<a id="tocSimporterrorcode"></a>
+<a id="tocsimporterrorcode"></a>
+
+```json
+"file_too_big"
+```
+
+A short string indicating why the upload failed. This field can be used to handle errors programmatically.
 
 <h2 id="tocS_CreateDesignAutofillJobRequest">CreateDesignAutofillJobRequest</h2>
 <!-- backwards compatibility -->
@@ -19039,6 +19046,10 @@ alongside its download `url`.
       "code": "unsafe_input",
       "message": "string"
     }
+  },
+  "model_expiry": {
+    "model": "craft_v1_2k",
+    "expires_at": 1798761600
   }
 }
 ```
@@ -19048,6 +19059,7 @@ alongside its download `url`.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |job|[ImageGenerationJob](#schemaimagegenerationjob)|true|none|Details about the image generation job. If the job status is `success`, the job's<br>`result` is present.|
+|model_expiry|[ImageGenerationModelExpiry](#schemaimagegenerationmodelexpiry)|false|none|Notice that the `model` requested is scheduled for retirement. Only present when the<br>request pins a model that has an expiry time. From the expiry time, new jobs that pin the<br>model fail with the `model_retired` error code and don't include this notice. Canva doesn't<br>guarantee a minimum notice period, so handle this notice as soon as it appears: switch to a<br>different model, or omit `model` to let Canva select one.|
 
 <h2 id="tocS_GetImageGenerationJobResponse">GetImageGenerationJobResponse</h2>
 <!-- backwards compatibility -->
@@ -19281,6 +19293,41 @@ uses a different model to serve the request.
 The model strengths below are based on Canva's evaluations. Results vary by
 prompt, so test with your own prompts before pinning a model.
 
+<h2 id="tocS_ImageGenerationModelExpiry">ImageGenerationModelExpiry</h2>
+<!-- backwards compatibility -->
+<a id="schemaimagegenerationmodelexpiry"></a>
+<a id="schema_ImageGenerationModelExpiry"></a>
+<a id="tocSimagegenerationmodelexpiry"></a>
+<a id="tocsimagegenerationmodelexpiry"></a>
+
+```json
+{
+  "model": "craft_v1_2k",
+  "expires_at": 1798761600
+}
+```
+
+Notice that the `model` requested is scheduled for retirement. Only present when the
+request pins a model that has an expiry time. From the expiry time, new jobs that pin the
+model fail with the `model_retired` error code and don't include this notice. Canva doesn't
+guarantee a minimum notice period, so handle this notice as soon as it appears: switch to a
+different model, or omit `model` to let Canva select one.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|model|[ImageGenerationModel](#schemaimagegenerationmodel)|true|none|The model to use for image generation. We recommend omitting this parameter: Canva<br>then selects the best available model for the request and falls back to another<br>model if one is temporarily unavailable. Set it only if you need a specific model's<br>output. If the requested model can't serve the request, the job fails. Canva never<br>uses a different model to serve the request.<br><br>The model strengths below are based on Canva's evaluations. Results vary by<br>prompt, so test with your own prompts before pinning a model.|
+|expires_at|integer(int64)|true|none|When the model stops being available, as a Unix timestamp (in seconds since the Unix<br>Epoch).|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|model|craft_v1_2k|
+|model|lucid_origin|
+|model|z_image_turbo|
+
 <h2 id="tocS_ImageGenerationAspectRatio">ImageGenerationAspectRatio</h2>
 <!-- backwards compatibility -->
 <a id="schemaimagegenerationaspectratio"></a>
@@ -19359,7 +19406,8 @@ If the image generation job fails, this object provides details about the error.
     {
       "type": "background_removal"
     }
-  ]
+  ],
+  "idempotency_key": "550e8400-e29b-41d4-a716-446655440000"
 }
 ```
 
@@ -19370,6 +19418,7 @@ If the image generation job fails, this object provides details about the error.
 |asset_id|string|true|none|The ID of the source asset to transform. The asset must be an image asset;<br>referencing any other asset type (such as a video) fails with an<br>`unsupported_content_type` error.<br><br>The asset must also have finished uploading. An asset that is still uploading has no<br>image to transform yet and fails with an `asset_not_ready` error. If you've just<br>created the asset, poll its upload job — for example with the<br>[Get asset upload job](https://www.canva.dev/docs/apps/rest-apis/reference/assets/get-asset-upload-job/)<br>endpoint — until it returns a `success` status before starting a transformation.|
 |name|string|false|none|A name for the new image asset that the job produces. Canva doesn't localize this<br>value, so provide a name in the user's language. When omitted, the new asset inherits<br>the name of the source asset.|
 |transformations|[[ImageTransformationType](#schemaimagetransformationtype)]|true|none|The transformations to apply, in order. Must contain at least one transformation.<br>Each transformation is stacked on the result of the previous one. The job's result<br>is a single new image asset with all of the transformations applied; intermediate<br>results are not returned.|
+|idempotency_key|string(uuid)|false|none|A key that makes the request idempotent. If you retry a request with the same key,<br>the API returns the original job instead of starting a new transformation, even if<br>the other request parameters differ. Canva keeps each key for 24 hours after the job<br>is created. If you don't specify a key, each request starts a new job.|
 
 <h2 id="tocS_ImageTransformationType">ImageTransformationType</h2>
 <!-- backwards compatibility -->

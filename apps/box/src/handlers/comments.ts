@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCommentsCommentIdRoute,
   getCommentsCommentIdRoute,
-  postCommentsRoute,
   putCommentsCommentIdRoute,
+  deleteCommentsCommentIdRoute,
+  postCommentsRoute,
 } from '../routes'
 
 export const getCommentsCommentIdRouteHandler: RouteHandler<

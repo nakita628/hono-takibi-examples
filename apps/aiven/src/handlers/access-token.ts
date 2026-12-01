@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAccessTokenTokenPrefixRoute,
-  getAccessTokenRoute,
   postAccessTokenRoute,
+  getAccessTokenRoute,
+  deleteAccessTokenTokenPrefixRoute,
   putAccessTokenTokenPrefixRoute,
 } from '../routes'
 

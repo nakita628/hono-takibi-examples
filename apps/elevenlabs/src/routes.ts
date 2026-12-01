@@ -1003,48 +1003,10 @@ type ASTSubtractionOperatorNodeOutputType = {
   right: z.infer<typeof ASTNodeOutputSchema>
 }
 
-const ASRQualitySchema = z
-  .literal('high')
-  .default('high')
-  .openapi({ title: 'ASRQuality' })
-  .openapi('ASRQuality')
-
-const ASRProviderSchema = z
-  .enum([
-    'elevenlabs',
-    'scribe_realtime',
-    'scribe_v2_turbo',
-    'scribe_v3_live',
-    'scribe_v3_live_medical',
-  ])
-  .default('scribe_realtime')
-  .openapi({
-    title: 'ASRProvider',
-    'x-fern-enum': {
-      elevenlabs: { description: 'Deprecated: Use scribe_realtime instead.', deprecated: true },
-    },
-  })
-  .openapi('ASRProvider')
-
-const ASRInputFormatSchema = z
-  .enum(['pcm_8000', 'pcm_16000', 'pcm_22050', 'pcm_24000', 'pcm_44100', 'pcm_48000', 'ulaw_8000'])
-  .default('pcm_16000')
-  .openapi({ title: 'ASRInputFormat' })
-  .openapi('ASRInputFormat')
-
-const ASRConversationalConfigSchema = z
+const ASRConversationalConfigOverrideSchema = z
   .object({
-    quality: ASRQualitySchema.default('high')
-      .exactOptional()
-      .openapi({ description: 'The quality of the transcription' }),
-    provider: ASRProviderSchema.default('scribe_realtime')
-      .exactOptional()
-      .openapi({ description: 'The provider of the transcription service' }),
-    user_input_audio_format: ASRInputFormatSchema.default('pcm_16000')
-      .exactOptional()
-      .openapi({ description: 'The format of the audio to be transcribed' }),
     keywords: z
-      .array(z.string())
+      .union([z.array(z.string()), z.null().nullable()])
       .exactOptional()
       .openapi({
         title: 'Keywords',
@@ -1054,65 +1016,16 @@ const ASRConversationalConfigSchema = z
       }),
   })
   .openapi({
-    title: 'ASRConversationalConfig',
-    example: {
-      keywords: ['hello', 'world'],
-      provider: 'scribe_realtime',
-      quality: 'high',
-      user_input_audio_format: 'pcm_16000',
-    },
+    title: 'ASRConversationalConfigOverride',
+    example: { keywords: ['hello', 'world'] },
     required: [],
   })
-  .openapi('ASRConversationalConfig')
+  .openapi('ASRConversationalConfigOverride')
 
-const TurnModeSchema = z
-  .enum(['silence', 'turn'])
-  .default('turn')
-  .openapi({ title: 'TurnMode' })
-  .openapi('TurnMode')
-
-const TurnEagernessSchema = z
-  .enum(['patient', 'normal', 'eager'])
-  .default('normal')
-  .openapi({
-    title: 'TurnEagerness',
-    description:
-      "Agent's eagerness to respond. Higher values make agent wait for higher turn probability.",
-  })
-  .openapi('TurnEagerness')
-
-const SpellingPatienceSchema = z
-  .enum(['auto', 'off'])
-  .default('auto')
-  .openapi({
-    title: 'SpellingPatience',
-    description:
-      'Controls if the agent should be more patient when user is spelling numbers and named entities.',
-  })
-  .openapi('SpellingPatience')
-
-const TurnModelSchema = z
-  .enum(['turn_v2', 'turn_v3'])
-  .default('turn_v3')
-  .openapi({ title: 'TurnModel', description: 'Version of the turn detection model to use.' })
-  .openapi('TurnModel')
-
-const SoftTimeoutConfigSchema = z
+const SoftTimeoutConfigOverrideSchema = z
   .object({
-    timeout_seconds: z
-      .number()
-      .default(-1)
-      .exactOptional()
-      .openapi({
-        title: 'Timeout Seconds',
-        description:
-          'Time in seconds before showing the predefined message while waiting for LLM response. Set to -1 to disable.',
-      }),
     message: z
-      .string()
-      .min(1)
-      .max(200)
-      .default('Hhmmmm...yeah.')
+      .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({
         title: 'Message',
@@ -1122,8 +1035,7 @@ const SoftTimeoutConfigSchema = z
         'x-convai-language-override': true,
       }),
     additional_soft_timeout_messages: z
-      .array(z.string())
-      .max(30)
+      .union([z.array(z.string()), z.null().nullable()])
       .exactOptional()
       .openapi({
         title: 'Additional Soft Timeout Messages',
@@ -1132,186 +1044,25 @@ const SoftTimeoutConfigSchema = z
         'x-convai-client-override': true,
         'x-convai-language-override': true,
       }),
-    use_llm_generated_message: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Use Llm Generated Message',
-        description:
-          'If enabled, the soft timeout message will be generated dynamically instead of using the static message.',
-      }),
-    randomize_fillers: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Randomize Fillers',
-        description:
-          'If enabled, shuffle the order of static soft timeout messages once at the start of each turn. Only applies when use_llm_generated_message is false.',
-      }),
-    max_soft_timeouts_per_generation: z
-      .int()
-      .min(1)
-      .max(8)
-      .default(1)
-      .exactOptional()
-      .openapi({
-        title: 'Max Soft Timeouts Per Generation',
-        description:
-          'Maximum filler messages while waiting for a single LLM response. Fires every timeout_seconds until the LLM streams content or this limit is reached.',
-      }),
-    pause_after_filler: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Pause After Filler',
-        description:
-          "If enabled, leave a short pause after a filler message before the agent's response, so the two do not run together.",
-      }),
-    llm_generated_message_prompt_override: z
-      .union([z.string().min(1).max(1000), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Llm Generated Message Prompt Override',
-        description:
-          'Custom prompt for generating the soft timeout filler message when use_llm_generated_message is enabled. Recent conversation context is provided as a separate user message. If not set, the default prompt will be used. Supports dynamic variables (e.g., {{system__time}}, {{custom_variable}}).',
-        examples: [
-          'Output a SHORT neutral filler phrase (1-4 words MAX) acknowledging you heard the user.',
-        ],
-      }),
-    disable_until_first_user_message: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Disable Until First User Message',
-        description:
-          "When true, soft timeout fillers are suppressed until the conversation has at least one real user message. Prevents fillers during the agent's opening turn (e.g. workflow generate-immediately / tool calls before the user speaks).",
-      }),
   })
   .openapi({
-    title: 'SoftTimeoutConfig',
-    description: 'Configuration for soft timeout functionality during LLM response generation.',
-    example: { message: 'Hhmmmm...yeah.', timeout_seconds: 2, use_llm_generated_message: false },
+    title: 'SoftTimeoutConfigOverride',
+    example: { message: 'Hhmmmm...yeah.' },
     required: [],
   })
-  .openapi('SoftTimeoutConfig')
+  .openapi('SoftTimeoutConfigOverride')
 
-const TurnConfigSchema = z
+const TurnConfigOverrideSchema = z
   .object({
-    turn_timeout: z
-      .number()
-      .default(7)
-      .exactOptional()
-      .openapi({
-        title: 'Turn Timeout',
-        description: "Maximum wait time for the user's reply before re-engaging the user",
-      }),
-    initial_wait_time: z
-      .union([z.number(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Initial Wait Time',
-        description:
-          'How long the agent will wait for the user to start the conversation if the first message is empty. If not set, uses the regular turn_timeout.',
-      }),
-    silence_end_call_timeout: z
-      .number()
-      .default(-1)
-      .exactOptional()
-      .openapi({
-        title: 'Silence End Call Timeout',
-        description: 'Maximum wait time since the user last spoke before terminating the call',
-      }),
-    mode: TurnModeSchema.default('turn')
-      .exactOptional()
-      .openapi({ description: 'The mode of turn detection', 'x-fern-ignore': true }),
-    turn_eagerness: TurnEagernessSchema.default('normal')
+    soft_timeout_config: z
+      .union([SoftTimeoutConfigOverrideSchema, z.null().nullable()])
       .exactOptional()
       .openapi({
         description:
-          'Controls how eager the agent is to respond. Low = less eager (waits longer), Standard = default eagerness, High = more eager (responds sooner)',
-      }),
-    spelling_patience: SpellingPatienceSchema.default('auto')
-      .exactOptional()
-      .openapi({
-        description:
-          'Controls if the agent should be more patient when user is spelling numbers and named entities. Auto = model based, Off = never wait extra',
-      }),
-    speculative_turn: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Speculative Turn',
-        description:
-          'When enabled, starts generating LLM responses during silence before full turn confidence is reached, reducing perceived latency. May increase LLM costs.',
-      }),
-    retranscribe_on_turn_timeout: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Retranscribe On Turn Timeout',
-        description:
-          'When enabled, if VAD detects no speech, attempts to re-transcribe accumulated audio at turn timeout. Disables silence discount billing while enabled for the active agent or workflow node.',
-      }),
-    turn_model: TurnModelSchema.default('turn_v3').exactOptional(),
-    interruption_ignore_terms: z
-      .array(z.string())
-      .exactOptional()
-      .openapi({
-        title: 'Interruption Ignore Terms',
-        description:
-          "List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.",
-      }),
-    interruption_ignore_term_languages: z
-      .array(z.string())
-      .exactOptional()
-      .openapi({
-        title: 'Interruption Ignore Term Languages',
-        description:
-          'Language codes for which preset ignore-term categories have been activated. Stored explicitly so display is not inferred from term overlap.',
-      }),
-    merge_with_default_ignore_terms: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Merge With Default Ignore Terms',
-        description:
-          'When enabled, the curated default terms for interruption_ignore_term_languages are used in addition to interruption_ignore_terms.',
-      }),
-    transcribe_on_disabled_interruptions: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Transcribe On Disabled Interruptions',
-        description:
-          "When interruptions are disabled, still transcribe what the user says so it can carry into the next turn. When off, user speech during a non-interruptible turn is ignored and won't trigger a turn.",
-      }),
-    soft_timeout_config: SoftTimeoutConfigSchema.exactOptional().openapi({
-      description:
-        'Configuration for soft timeout functionality. Provides immediate feedback during longer LLM responses.',
-    }),
-    noisy_environment_detection: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Noisy Environment Detection',
-        description:
-          'When enabled, the agent politely suggests the user move somewhere quieter when it hears other voices in the background. This improves transcription and turn-taking accuracy.',
-        'x-convai-override-disallowed': true,
+          'Configuration for soft timeout functionality. Provides immediate feedback during longer LLM responses.',
       }),
     noisy_environment_message: z
-      .string()
-      .default(
-        "Uhh ... sorry, I'm picking up some noise in the background. Could you move somewhere quieter?",
-      )
+      .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({
         title: 'Noisy Environment Message',
@@ -1321,25 +1072,11 @@ const TurnConfigSchema = z
       }),
   })
   .openapi({
-    title: 'TurnConfig',
-    example: {
-      interruption_ignore_term_languages: [],
-      interruption_ignore_terms: [],
-      merge_with_default_ignore_terms: false,
-      mode: 'turn',
-      retranscribe_on_turn_timeout: false,
-      silence_end_call_timeout: -1,
-      soft_timeout_config: { message: 'Hhmmmm...yeah.', timeout_seconds: -1 },
-      speculative_turn: false,
-      spelling_patience: 'auto',
-      transcribe_on_disabled_interruptions: false,
-      turn_eagerness: 'normal',
-      turn_model: 'turn_v3',
-      turn_timeout: 7,
-    },
+    title: 'TurnConfigOverride',
+    example: { soft_timeout_config: { message: 'Hhmmmm...yeah.' } },
     required: [],
   })
-  .openapi('TurnConfig')
+  .openapi('TurnConfigOverride')
 
 const TTSConversationalModelSchema = z
   .enum([
@@ -1417,42 +1154,6 @@ const SupportedVoiceSchema = z
   .openapi({ required: ['label', 'voice_id'], title: 'SupportedVoice' })
   .openapi('SupportedVoice')
 
-const SuggestedAudioTagSchema = z
-  .object({
-    tag: z
-      .string()
-      .min(1)
-      .max(30)
-      .openapi({
-        title: 'Tag',
-        description: "Audio tag to use (for best performance, 1-2 words, e.g., 'happy', 'excited')",
-      }),
-    description: z
-      .union([z.string().max(200), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Description',
-        description: 'Optional description of when to use this tag',
-      }),
-  })
-  .openapi({ required: ['tag'], title: 'SuggestedAudioTag' })
-  .openapi('SuggestedAudioTag')
-
-const TTSOutputFormatSchema = z
-  .enum(['pcm_8000', 'pcm_16000', 'pcm_22050', 'pcm_24000', 'pcm_44100', 'pcm_48000', 'ulaw_8000'])
-  .default('pcm_16000')
-  .openapi({ title: 'TTSOutputFormat' })
-  .openapi('TTSOutputFormat')
-
-const TextNormalisationTypeSchema = z
-  .enum(['system_prompt', 'elevenlabs'])
-  .default('system_prompt')
-  .openapi({
-    title: 'TextNormalisationType',
-    description: 'Method for converting numbers to words before sending to TTS',
-  })
-  .openapi('TextNormalisationType')
-
 const PydanticPronunciationDictionaryVersionLocatorSchema = z
   .object({
     pronunciation_dictionary_id: z
@@ -1475,526 +1176,6 @@ const PydanticPronunciationDictionaryVersionLocatorSchema = z
       "A locator for other documents to be able to reference a specific dictionary and it's version.\nThis is a pydantic version of PronunciationDictionaryVersionLocatorDBModel.\nRequired to ensure compat with the rest of the agent data models.",
   })
   .openapi('PydanticPronunciationDictionaryVersionLocator')
-
-const EffectsSpecInputSchema = z
-  .object({
-    filter_preset_id: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Filter Preset Id',
-        description:
-          'ID of a filter preset that colors the voice, such as `phone` or `old_radio`. List valid IDs with `GET /v1/audio-effects/catalog`.',
-      }),
-    distance: z
-      .number()
-      .min(0)
-      .max(1)
-      .default(0)
-      .exactOptional()
-      .openapi({
-        title: 'Distance',
-        description:
-          'How far the speaker sounds from the microphone, from 0 (close, unchanged) to 1 (far). Higher values roll off low and high frequencies and, when an environment is set, shift the balance from the dry voice toward the reverb.',
-      }),
-    environment_id: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Environment Id',
-        description:
-          'ID of a reverb environment that places the voice in a space, such as `small_room` or `hall`. List valid IDs with `GET /v1/audio-effects/catalog`. Reverb is rendered in stereo and adds a tail of up to several seconds after the speech ends.',
-      }),
-    background_noise_id: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Background Noise Id',
-        description:
-          'ID of a background noise bed looped under the voice, such as `cafe` or `keyboard`. List valid IDs with `GET /v1/audio-effects/catalog`.',
-      }),
-    send_level: z
-      .number()
-      .min(0)
-      .max(1)
-      .default(1)
-      .exactOptional()
-      .openapi({
-        title: 'Send Level',
-        description:
-          'How much of the voice feeds the reverb, from 0 (none) to 1 (full). Only applies when `environment_id` is set; 0 turns the reverb off.',
-      }),
-    pan: z
-      .number()
-      .min(-1)
-      .max(1)
-      .default(0)
-      .exactOptional()
-      .openapi({
-        title: 'Pan',
-        description:
-          'Stereo position of the voice, from -1 (hard left) through 0 (center) to 1 (hard right). Only the voice is panned; reverb and background noise stay centered.',
-      }),
-  })
-  .openapi({
-    title: 'EffectsSpec',
-    description:
-      'Audio effects applied to generated speech: a filter preset, perceived distance, a reverb\nenvironment, a background noise bed, and stereo panning. Leave every field at its default\nto get unprocessed audio.',
-    required: [],
-  })
-  .openapi('EffectsSpecInput')
-
-const TTSConversationalConfigInputSchema = z
-  .object({
-    model_id: TTSConversationalModelSchema.default('eleven_v4_turbo')
-      .exactOptional()
-      .openapi({ description: 'The model to use for TTS', 'x-convai-client-override': true }),
-    voice_id: z
-      .string()
-      .min(0)
-      .default('cjVigY5qzO86Huf0OWal')
-      .exactOptional()
-      .openapi({
-        title: 'Voice Id',
-        description: 'The voice ID to use for TTS',
-        'x-convai-client-override': true,
-        'x-convai-language-override': true,
-      }),
-    supported_voices: z
-      .array(SupportedVoiceSchema)
-      .exactOptional()
-      .openapi({
-        title: 'Supported Voices',
-        description: 'Additional supported voices for the agent',
-        'x-convai-client-override': true,
-        'x-convai-soft-override-disallowed': true,
-      }),
-    expressive_mode: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Expressive Mode',
-        description:
-          'When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.',
-      }),
-    suggested_audio_tags: z
-      .array(SuggestedAudioTagSchema)
-      .max(20)
-      .exactOptional()
-      .openapi({
-        title: 'Suggested Audio Tags',
-        description:
-          'Suggested audio tags to boost expressive speech (for eleven_v3 and eleven_v3_conversational models). The agent can still use other tags not listed here.',
-      }),
-    agent_output_audio_format: TTSOutputFormatSchema.default('pcm_16000')
-      .exactOptional()
-      .openapi({ description: 'The audio format to use for TTS' }),
-    optimize_streaming_latency: TTSOptimizeStreamingLatencySchema.default(3)
-      .exactOptional()
-      .openapi({
-        description: 'Deprecated: this field is a no-op and is ignored.',
-        deprecated: true,
-      }),
-    stability: z
-      .number()
-      .min(0)
-      .max(1)
-      .default(0.5)
-      .exactOptional()
-      .openapi({
-        title: 'Stability',
-        description: 'The stability of generated speech',
-        'x-convai-client-override': true,
-      }),
-    speed: z
-      .number()
-      .min(0.7)
-      .max(1.2)
-      .default(1)
-      .exactOptional()
-      .openapi({
-        title: 'Speed',
-        description: 'The speed of generated speech',
-        'x-convai-client-override': true,
-      }),
-    similarity_boost: z
-      .number()
-      .min(0)
-      .max(1)
-      .default(0.8)
-      .exactOptional()
-      .openapi({
-        title: 'Similarity Boost',
-        description: 'The similarity boost for generated speech',
-        'x-convai-client-override': true,
-      }),
-    clone_strength: z
-      .number()
-      .min(0)
-      .max(1)
-      .default(0)
-      .exactOptional()
-      .openapi({
-        title: 'Clone Strength',
-        description: 'The clone strength for generated speech',
-        'x-convai-client-override': true,
-        'x-convai-language-override': true,
-      }),
-    text_normalisation_type: TextNormalisationTypeSchema.default('system_prompt')
-      .exactOptional()
-      .openapi({
-        description:
-          'Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.',
-      }),
-    pronunciation_dictionary_locators: z
-      .array(PydanticPronunciationDictionaryVersionLocatorSchema)
-      .exactOptional()
-      .openapi({
-        title: 'Pronunciation Dictionary Locators',
-        description: 'The pronunciation dictionary locators',
-        'x-convai-client-override': true,
-      }),
-    enable_phoneme_tags: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Enable Phoneme Tags',
-        description:
-          'Opt-in to SSML phoneme tag handling for V3 models. When enabled, phoneme tags (inline and from pronunciation dictionaries) are parsed into inline IPA before being sent to the model.',
-      }),
-    audio_effects: z
-      .union([EffectsSpecInputSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        description:
-          'Optional TTS effects spec: filter preset, distance (proximity EQ), and environment (convolution reverb).',
-      }),
-  })
-  .openapi({
-    title: 'TTSConversationalConfig',
-    example: {
-      agent_output_audio_format: 'pcm_16000',
-      model_id: 'eleven_turbo_v2',
-      optimize_streaming_latency: 3,
-      pronunciation_dictionary_locators: [],
-      similarity_boost: 0.8,
-      speed: 1,
-      stability: 0.5,
-      voice_id: 'cjVigY5qzO86Huf0OWal',
-    },
-    required: [],
-  })
-  .openapi('TTSConversationalConfigInput')
-
-const ClientEventSchema = z
-  .enum([
-    'conversation_initiation_metadata',
-    'asr_initiation_metadata',
-    'ping',
-    'audio',
-    'interruption',
-    'user_transcript',
-    'tentative_user_transcript',
-    'agent_response',
-    'agent_response_correction',
-    'client_tool_call',
-    'mcp_tool_call',
-    'mcp_connection_status',
-    'agent_tool_request',
-    'agent_tool_response',
-    'agent_tool_response_full_payload',
-    'agent_response_metadata',
-    'vad_score',
-    'agent_chat_response_part',
-    'client_error',
-    'guardrail_triggered',
-    'dtmf_request',
-    'agent_response_complete',
-    'context_usage',
-    'internal_turn_probability',
-    'internal_tentative_agent_response',
-  ])
-  .openapi({ title: 'ClientEvent' })
-  .openapi('ClientEvent')
-
-const FileInputConfigSchema = z
-  .object({
-    enabled: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Enabled',
-        description:
-          'When enabled, users may attach images, PDFs, or text files in chat when the LLM supports multimodal input.',
-      }),
-    max_files_in_memory: z
-      .int()
-      .min(1)
-      .max(30)
-      .default(10)
-      .exactOptional()
-      .openapi({
-        title: 'Max Files In Memory',
-        description:
-          'Number of most-recent files kept in memory during a conversation. Older files are summarized and their bytes freed.',
-      }),
-    max_files_per_conversation: z
-      .int()
-      .default(10)
-      .exactOptional()
-      .openapi({
-        title: 'Max Files Per Conversation',
-        description:
-          'Total files a user can upload in one conversation. Uploads are billed per file. Use -1 for no limit, or a value >= max_files_in_memory.',
-      }),
-  })
-  .openapi({ title: 'FileInputConfig', required: [] })
-  .openapi('FileInputConfig')
-
-const DTMFInputConfigSchema = z
-  .object({
-    dtmf_input_timeout: z
-      .number()
-      .min(0.5)
-      .max(10)
-      .default(2)
-      .exactOptional()
-      .openapi({
-        title: 'Dtmf Input Timeout',
-        description: 'Timeout in seconds to wait for additional DTMF digits',
-      }),
-    hash_terminator: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Hash Terminator',
-        description: 'If true, pressing # immediately completes DTMF input',
-      }),
-    redact_input: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Redact Input',
-        description:
-          "If true, replace the caller's DTMF (keypad) entries with a redaction marker in the transcript, conversation log and analysis. Digits the agent repeats back or passes to a tool are not affected.",
-      }),
-  })
-  .openapi({
-    title: 'DTMFInputConfig',
-    description: 'Configuration for DTMF (keypad) input collection during phone calls.',
-    required: [],
-  })
-  .openapi('DTMFInputConfig')
-
-const BackgroundSoundSourceTypeSchema = z
-  .literal('preset')
-  .openapi({
-    title: 'BackgroundSoundSourceType',
-    description: 'The type of background sound source.',
-  })
-  .openapi('BackgroundSoundSourceType')
-
-const BackgroundSoundPresetIdSchema = z
-  .enum([
-    'office2',
-    'office1',
-    'restaurant',
-    'city',
-    'typing',
-    'elevator1',
-    'elevator2',
-    'elevator3',
-    'elevator4',
-  ])
-  .openapi({
-    title: 'BackgroundSoundPresetId',
-    description: 'Predefined background sound preset identifiers.',
-  })
-  .openapi('BackgroundSoundPresetId')
-
-const BackgroundSoundConfigSchema = z
-  .object({
-    source_type: z
-      .union([BackgroundSoundSourceTypeSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({ description: 'The type of background sound source.' }),
-    source_id: z
-      .union([BackgroundSoundPresetIdSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({ title: 'Source Id', description: 'Identifier for the sound source.' }),
-    volume: z
-      .number()
-      .min(0.01)
-      .max(1)
-      .default(0.15)
-      .exactOptional()
-      .openapi({
-        title: 'Volume',
-        description: 'Volume level for background sound (0.01 to 1.0).',
-      }),
-    crossfade_loop: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Crossfade Loop',
-        description:
-          'Apply a crossfade at the loop boundary to avoid audible pops when the sound loops.',
-      }),
-  })
-  .openapi({ title: 'BackgroundSoundConfig', required: [] })
-  .openapi('BackgroundSoundConfig')
-
-const ConversationConfigInputSchema = z
-  .object({
-    text_only: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Text Only',
-        description:
-          'If enabled audio will not be processed and only text will be used, use to avoid audio pricing.',
-        'x-convai-client-override': true,
-      }),
-    max_duration_seconds: z
-      .int()
-      .default(600)
-      .exactOptional()
-      .openapi({
-        title: 'Max Duration Seconds',
-        description: 'The maximum duration of a conversation in seconds',
-        'x-convai-client-override': true,
-      }),
-    client_events: z
-      .array(ClientEventSchema)
-      .exactOptional()
-      .openapi({
-        title: 'Client Events',
-        description: 'The events that will be sent to the client',
-      }),
-    file_input: FileInputConfigSchema.exactOptional().openapi({
-      description: 'Configuration for file input (image/PDF uploads) during conversations.',
-      'x-convai-client-override': true,
-    }),
-    monitoring_enabled: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Monitoring Enabled',
-        description: 'Enable real-time monitoring of conversations via WebSocket',
-      }),
-    monitoring_events: z
-      .array(ClientEventSchema)
-      .exactOptional()
-      .openapi({
-        title: 'Monitoring Events',
-        description: 'The events that will be sent to monitoring connections.',
-      }),
-    dtmf_input_settings: z
-      .union([DTMFInputConfigSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({ description: 'Configure DTMF (keypad) input collection during phone calls' }),
-    background_sound: BackgroundSoundConfigSchema.exactOptional().openapi({
-      description: 'Configuration for background sound during conversations.',
-    }),
-    source_attribution: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Source Attribution',
-        description:
-          'When enabled and knowledge base content is present, the LLM is instructed to report which sources it used.',
-      }),
-  })
-  .openapi({
-    title: 'ConversationConfig',
-    example: { client_events: ['audio', 'interruption'], max_duration_seconds: 600 },
-    required: [],
-  })
-  .openapi('ConversationConfigInput')
-
-const ASRConversationalConfigOverrideSchema = z
-  .object({
-    keywords: z
-      .union([z.array(z.string()), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Keywords',
-        description: 'Keywords to boost prediction probability for',
-        'x-convai-client-override': true,
-        'x-convai-soft-override-disallowed': true,
-      }),
-  })
-  .openapi({
-    title: 'ASRConversationalConfigOverride',
-    example: { keywords: ['hello', 'world'] },
-    required: [],
-  })
-  .openapi('ASRConversationalConfigOverride')
-
-const SoftTimeoutConfigOverrideSchema = z
-  .object({
-    message: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Message',
-        description:
-          'Message to show when the first soft timeout is reached while waiting for LLM response. Supports dynamic variables (e.g., {{system__time}}, {{custom_variable}}).',
-        'x-convai-client-override': true,
-        'x-convai-language-override': true,
-      }),
-    additional_soft_timeout_messages: z
-      .union([z.array(z.string()), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Additional Soft Timeout Messages',
-        description:
-          'Extra static filler messages for subsequent soft timeouts in the same LLM generation. The first timeout uses `message`. If fewer messages are configured than `max_soft_timeouts_per_generation`, the last configured message is repeated; otherwise a built-in filler is used.',
-        'x-convai-client-override': true,
-        'x-convai-language-override': true,
-      }),
-  })
-  .openapi({
-    title: 'SoftTimeoutConfigOverride',
-    example: { message: 'Hhmmmm...yeah.' },
-    required: [],
-  })
-  .openapi('SoftTimeoutConfigOverride')
-
-const TurnConfigOverrideSchema = z
-  .object({
-    soft_timeout_config: z
-      .union([SoftTimeoutConfigOverrideSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        description:
-          'Configuration for soft timeout functionality. Provides immediate feedback during longer LLM responses.',
-      }),
-    noisy_environment_message: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Noisy Environment Message',
-        description: 'What the agent says when it detects a noisy environment.',
-        'x-convai-client-override': true,
-        'x-convai-language-override': true,
-      }),
-  })
-  .openapi({
-    title: 'TurnConfigOverride',
-    example: { soft_timeout_config: { message: 'Hhmmmm...yeah.' } },
-    required: [],
-  })
-  .openapi('TurnConfigOverride')
 
 const TTSConversationalConfigOverrideSchema = z
   .object({
@@ -2438,6 +1619,1621 @@ const ConversationConfigClientOverrideInputSchema = z
   })
   .openapi('ConversationConfigClientOverrideInput')
 
+const ConversationInitiationSourceSchema = z
+  .enum([
+    'unknown',
+    'android_sdk',
+    'node_js_sdk',
+    'react_native_sdk',
+    'react_sdk',
+    'js_sdk',
+    'python_sdk',
+    'widget',
+    'sip_trunk',
+    'twilio',
+    'exotel',
+    'genesys',
+    'avaya',
+    'audiocodes',
+    'swift_sdk',
+    'whatsapp',
+    'twilio_sms',
+    'flutter_sdk',
+    'unity_sdk',
+    'zendesk_integration',
+    'slack_integration',
+    'telegram_integration',
+    'intercom_integration',
+    'freshdesk_integration',
+    'plain_integration',
+    'salesforce_integration',
+    'template_preview',
+    'genesys_bot_connector',
+    'subagent_tool',
+    'agent_messages_api',
+    'websocket_api',
+  ])
+  .default('unknown')
+  .openapi({
+    title: 'ConversationInitiationSource',
+    description: 'Enum representing the possible sources for conversation initiation.',
+  })
+  .openapi('ConversationInitiationSource')
+
+const ConversationInitiationSourceInfoSchema = z
+  .object({
+    source: z
+      .union([ConversationInitiationSourceSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'Source of the conversation initiation' }),
+    version: z
+      .union([z.string().max(50), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Version', description: 'The SDK version number' }),
+  })
+  .openapi({
+    title: 'ConversationInitiationSourceInfo',
+    description: 'Information about the source of conversation initiation',
+    required: [],
+  })
+  .openapi('ConversationInitiationSourceInfo')
+
+const ConversationInitiationClientDataRequestInputSchema = z
+  .object({
+    conversation_config_override: ConversationConfigClientOverrideInputSchema.exactOptional(),
+    custom_llm_extra_body: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({ title: 'Custom Llm Extra Body' }),
+    user_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'User Id',
+        description:
+          "ID of the end user participating in this conversation (for agent owner's user identification)",
+      }),
+    source_info: ConversationInitiationSourceInfoSchema.exactOptional(),
+    branch_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Branch Id',
+        description: 'ID of the agent branch to use for this conversation',
+      }),
+    environment: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Environment',
+        description: 'Environment to use for resolving environment variables',
+      }),
+    starting_workflow_node_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Starting Workflow Node Id',
+        description: 'If set, start the workflow at this node id instead of the default entry',
+      }),
+    procedure_ids: z
+      .union([z.array(z.string()), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Procedure Ids',
+        description:
+          "If set, only these procedures are available to the starting agent. Each ID must be attached to that agent; unknown IDs fail conversation start. An empty list disables all of that agent's procedures. Not applied after an agent transfer. Requires enable_procedure_ids_from_client.",
+      }),
+    start_procedure_ids: z
+      .union([z.array(z.string()), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Start Procedure Ids',
+        description:
+          'If set, these free-form procedures start when the conversation starts. Accepts at most five IDs. Each ID must be available after procedure_ids is applied. Unknown IDs and structured procedures fail conversation start. Requires enable_procedure_ids_from_client.',
+      }),
+    dynamic_variables: z.looseObject({}).exactOptional().openapi({ title: 'Dynamic Variables' }),
+  })
+  .openapi({ title: 'ConversationInitiationClientDataRequest', required: [] })
+  .openapi('ConversationInitiationClientDataRequestInput')
+
+const SubmitCampaignRecipientSchema = z
+  .object({
+    phone_number: z
+      .union([z.string().max(64), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Phone Number',
+        description: 'The number to call, in E.164 format such as `+14155550100`.',
+      }),
+    phone_numbers: z
+      .union([z.array(z.string()).max(5), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Phone Numbers',
+        description:
+          'More numbers to call, in order after `phone_number`. The lead moves on to the next one when calls to its current number keep failing.',
+      }),
+    whatsapp_user_id: z
+      .union([z.string().max(256), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Whatsapp User Id',
+        description:
+          "The contact's WhatsApp user ID. WhatsApp campaigns use it instead of the phone numbers.",
+      }),
+    id: z
+      .union([z.string().max(256), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Id',
+        description: "Your identifier for the recipient, returned as its lead's `recipient_id`.",
+      }),
+    timezone_override: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Timezone Override',
+        description:
+          "IANA timezone to read the calling windows and callback times in for this recipient, overriding the campaign's.",
+      }),
+    conversation_initiation_client_data: z
+      .union([ConversationInitiationClientDataRequestInputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: "Dynamic variables and overrides for this recipient's calls." }),
+  })
+  .openapi({ title: 'SubmitCampaignRecipient', required: [] })
+  .openapi('SubmitCampaignRecipient')
+
+type AddLeadsRequestType = { recipients: z.infer<typeof SubmitCampaignRecipientSchema>[] }
+
+const TwilioMachineDetectionModeSchema = z
+  .enum(['enable', 'detect_message_end'])
+  .default('enable')
+  .openapi({
+    title: 'TwilioMachineDetectionMode',
+    description:
+      'Which Twilio answering-machine-detection (AMD) mode to request for a call.\n\n`enable` returns a verdict as soon as Twilio can tell a human from a machine.\n`detect_message_end` additionally waits for the greeting to finish, which is what\ndistinguishes the `machine_end_*` verdicts, at the cost of a later result.',
+  })
+  .openapi('TwilioMachineDetectionMode')
+
+const TwilioMachineDetectionActionSchema = z
+  .literal('hang_up')
+  .openapi({ title: 'TwilioMachineDetectionAction' })
+  .openapi('TwilioMachineDetectionAction')
+
+const TwilioAnsweredBySchema = z
+  .enum([
+    'human',
+    'fax',
+    'unknown',
+    'machine_start',
+    'machine_end_beep',
+    'machine_end_silence',
+    'machine_end_other',
+  ])
+  .openapi({
+    title: 'TwilioAnsweredBy',
+    description: 'Carrier-level AMD verdict reported by Twilio via `AnsweredBy`.',
+  })
+  .openapi('TwilioAnsweredBy')
+
+const TwilioMachineDetectionRuleSchema = z
+  .object({
+    action: TwilioMachineDetectionActionSchema,
+    answered_by: z
+      .array(TwilioAnsweredBySchema)
+      .min(1)
+      .openapi({ title: 'Answered By', description: 'Verdicts that trigger the action.' }),
+  })
+  .openapi({
+    required: ['action', 'answered_by'],
+    title: 'TwilioMachineDetectionRule',
+    description: 'Action to take on a live call for the given AMD verdicts.',
+  })
+  .openapi('TwilioMachineDetectionRule')
+
+const TwilioMachineDetectionConfigSchema = z
+  .object({
+    mode: TwilioMachineDetectionModeSchema.default('enable')
+      .exactOptional()
+      .openapi({
+        description:
+          'How thorough the detection should be. `enable` returns a verdict as soon as Twilio can tell a human from a machine. `detect_message_end` also waits for the voicemail greeting to finish, which is what produces the `machine_end_*` verdicts, but returns a result later.',
+      }),
+    actions: z
+      .array(TwilioMachineDetectionRuleSchema)
+      .exactOptional()
+      .openapi({
+        title: 'Actions',
+        description:
+          'Actions to take on the call per AMD verdict. Each action can appear in at most one rule, so list all of its verdicts together. Verdicts without a rule leave the call running.',
+      }),
+  })
+  .openapi({
+    title: 'TwilioMachineDetectionConfig',
+    description: "How to run Twilio's carrier-level answering machine detection (AMD) on a call.",
+    required: [],
+  })
+  .openapi('TwilioMachineDetectionConfig')
+
+const PhoneVoiceConfigOutputSchema = z
+  .object({
+    ringing_timeout_secs: z
+      .int()
+      .min(1)
+      .max(999)
+      .default(60)
+      .exactOptional()
+      .openapi({
+        title: 'Ringing Timeout Secs',
+        description:
+          "How long to ring the recipient before giving up, in seconds. Note that this will also be limited by the provider's own constraints.",
+      }),
+    twilio_call_recording_enabled: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Twilio Call Recording Enabled',
+        description:
+          'Whether to record the call using Twilio call recording. Ignored for non-Twilio providers. Recordings are stored in your Twilio account.',
+      }),
+    twilio_machine_detection: z
+      .union([TwilioMachineDetectionConfigSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          "Configuration for Twilio's carrier-level answering machine detection (AMD). Omit or set to null to disable it. Ignored for non-Twilio providers and for inbound calls. The resulting verdict is delivered as its own `answering_machine_detection` webhook event, which requires that event to be enabled on the workspace or agent webhook settings; it is not part of the conversation or the post-call webhook. Detection runs asynchronously so it never delays the start of the conversation, and the verdict can arrive at any point during the call -- with `detect_message_end`, even after it has ended. Twilio bills separately for AMD.",
+      }),
+    mode: z.literal('voice').default('voice').exactOptional().openapi({ title: 'Mode' }),
+  })
+  .openapi({ title: 'PhoneVoiceConfig', required: [] })
+  .openapi('PhoneVoiceConfigOutput')
+
+const PhoneChannelConfigOutputSchema = z
+  .object({
+    channel: z.literal('phone').default('phone').exactOptional().openapi({ title: 'Channel' }),
+    agent_phone_number_id: z
+      .string()
+      .min(1)
+      .max(256)
+      .openapi({ title: 'Agent Phone Number Id', description: 'The phone number to call from.' }),
+    mode_config: PhoneVoiceConfigOutputSchema.exactOptional(),
+  })
+  .openapi({ required: ['agent_phone_number_id'], title: 'PhoneChannelConfig' })
+  .openapi('PhoneChannelConfigOutput')
+
+const WhatsAppVoiceConfigSchema = z
+  .object({
+    mode: z.literal('voice').default('voice').exactOptional().openapi({ title: 'Mode' }),
+    whatsapp_call_permission_request_template_name: z
+      .string()
+      .openapi({
+        title: 'Whatsapp Call Permission Request Template Name',
+        description: 'The approved template that asks the contact for permission to call.',
+      }),
+    whatsapp_call_permission_request_template_language_code: z
+      .string()
+      .openapi({
+        title: 'Whatsapp Call Permission Request Template Language Code',
+        description: 'The language code of that template.',
+      }),
+  })
+  .openapi({
+    required: [
+      'whatsapp_call_permission_request_template_name',
+      'whatsapp_call_permission_request_template_language_code',
+    ],
+    title: 'WhatsAppVoiceConfig',
+  })
+  .openapi('WhatsAppVoiceConfig')
+
+const WhatsAppTemplateComponentButtonSchema = z
+  .object({
+    type: z.string().openapi({ title: 'Type' }),
+    text: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Text' }),
+    url: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Url' }),
+  })
+  .openapi({ required: ['type'], title: 'WhatsAppTemplateComponentButton' })
+  .openapi('WhatsAppTemplateComponentButton')
+
+const WhatsAppTemplateComponentSchema = z
+  .object({
+    type: z.string().openapi({ title: 'Type' }),
+    format: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Format' }),
+    text: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Text' }),
+    buttons: z
+      .union([z.array(WhatsAppTemplateComponentButtonSchema), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Buttons' }),
+  })
+  .openapi({ required: ['type'], title: 'WhatsAppTemplateComponent' })
+  .openapi('WhatsAppTemplateComponent')
+
+const WhatsAppTemplateSchema = z
+  .object({
+    name: z.string().openapi({ title: 'Name' }),
+    language: z
+      .string()
+      .openapi({
+        title: 'Language',
+        description:
+          'https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/supported-languages',
+      }),
+    parameter_format: z
+      .enum(['POSITIONAL', 'NAMED'])
+      .default('POSITIONAL')
+      .exactOptional()
+      .openapi({ title: 'Parameter Format' }),
+    components: z.array(WhatsAppTemplateComponentSchema).openapi({ title: 'Components' }),
+    category: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Category',
+        description:
+          'https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates/',
+      }),
+  })
+  .openapi({ required: ['name', 'language', 'components'], title: 'WhatsAppTemplate' })
+  .openapi('WhatsAppTemplate')
+
+const WhatsAppMessageConfigSchema = z
+  .object({
+    mode: z.literal('message').default('message').exactOptional().openapi({ title: 'Mode' }),
+    template: WhatsAppTemplateSchema.openapi({
+      description: 'The Meta template as it was approved at submission.',
+    }),
+  })
+  .openapi({ required: ['template'], title: 'WhatsAppMessageConfig' })
+  .openapi('WhatsAppMessageConfig')
+
+const WhatsAppChannelConfigSchema = z
+  .object({
+    channel: z
+      .literal('whatsapp')
+      .default('whatsapp')
+      .exactOptional()
+      .openapi({ title: 'Channel' }),
+    whatsapp_phone_number_id: z
+      .string()
+      .min(1)
+      .openapi({
+        title: 'Whatsapp Phone Number Id',
+        description: 'The WhatsApp phone number to call or message from.',
+      }),
+    mode_config: z
+      .xor([WhatsAppVoiceConfigSchema, WhatsAppMessageConfigSchema])
+      .openapi({
+        title: 'Mode Config',
+        discriminator: {
+          propertyName: 'mode',
+          mapping: {
+            message: '#/components/schemas/WhatsAppMessageConfig',
+            voice: '#/components/schemas/WhatsAppVoiceConfig',
+          },
+        },
+      }),
+  })
+  .openapi({
+    required: ['whatsapp_phone_number_id', 'mode_config'],
+    title: 'WhatsAppChannelConfig',
+  })
+  .openapi('WhatsAppChannelConfig')
+
+const CampaignStatusSchema = z
+  .enum(['draft', 'active', 'paused', 'stopping', 'stopped', 'completed', 'failed', 'attention'])
+  .openapi({ title: 'CampaignStatus' })
+  .openapi('CampaignStatus')
+
+const IntervalPlacementSchema = z
+  .enum(['start', 'random', 'rotate'])
+  .default('start')
+  .openapi({ title: 'IntervalPlacement' })
+  .openapi('IntervalPlacement')
+
+const RetryPolicySchema = z
+  .object({
+    retry_delay_seconds: z
+      .int()
+      .gt(0)
+      .default(600)
+      .exactOptional()
+      .openapi({
+        title: 'Retry Delay Seconds',
+        description: 'How long to wait before a short retry.',
+      }),
+    max_short_retries: z
+      .int()
+      .min(0)
+      .max(30)
+      .default(1)
+      .exactOptional()
+      .openapi({
+        title: 'Max Short Retries',
+        description:
+          'Retries a calling window allows after a failed call. Once used up, the next retry waits for the following window, which starts afresh.',
+      }),
+    max_total_calls: z
+      .int()
+      .min(1)
+      .max(30)
+      .default(6)
+      .exactOptional()
+      .openapi({
+        title: 'Max Total Calls',
+        description: 'The most calls a lead gets, counting the first.',
+      }),
+    max_callbacks: z
+      .int()
+      .min(0)
+      .max(30)
+      .default(2)
+      .exactOptional()
+      .openapi({
+        title: 'Max Callbacks',
+        description: 'The most callbacks to honor for one number.',
+      }),
+    max_redirects: z
+      .int()
+      .min(0)
+      .max(30)
+      .default(2)
+      .exactOptional()
+      .openapi({
+        title: 'Max Redirects',
+        description: 'The most times a lead follows a request to call another number.',
+      }),
+    interval_placement: IntervalPlacementSchema.default('start')
+      .exactOptional()
+      .openapi({
+        description:
+          'Where in a later calling window a pushed-back call lands: at its `start`, at a `random` time, or `rotate`d `rotate_step_seconds` past where the last call in that window failed.',
+      }),
+    rotate_step_seconds: z
+      .int()
+      .gt(0)
+      .default(900)
+      .exactOptional()
+      .openapi({
+        title: 'Rotate Step Seconds',
+        description: 'How far `rotate` placement moves each call. Only used by `rotate`.',
+      }),
+    max_consecutive_failures_per_number: z
+      .union([z.int().min(1).max(30), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Max Consecutive Failures Per Number',
+        description:
+          'Calls to one number that may fail in a row before the lead moves on to its next listed number, or ends when there is none. An answered call, or a redirect to a new number, restarts the count. Unset leaves only `max_total_calls`.',
+      }),
+  })
+  .openapi({ title: 'RetryPolicy', required: [] })
+  .openapi('RetryPolicy')
+
+const CallingIntervalPolicySchema = z
+  .object({
+    start: z
+      .string()
+      .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+      .openapi({ title: 'Start', description: 'Local start time, as `HH:MM`.' }),
+    end: z
+      .string()
+      .regex(/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/)
+      .openapi({
+        title: 'End',
+        description: 'Local end time, as `HH:MM`; `24:00` ends at midnight.',
+      }),
+  })
+  .openapi({ required: ['start', 'end'], title: 'CallingIntervalPolicy' })
+  .openapi('CallingIntervalPolicy')
+
+const CallingPeriodPolicySchema = z
+  .object({
+    weekdays: z.array(z.int()).min(1).openapi({ title: 'Weekdays' }),
+    intervals: z
+      .array(CallingIntervalPolicySchema)
+      .min(1)
+      .openapi({
+        title: 'Intervals',
+        description: 'Windows on each of those days. They may not overlap on any day.',
+      }),
+  })
+  .openapi({ required: ['weekdays', 'intervals'], title: 'CallingPeriodPolicy' })
+  .openapi('CallingPeriodPolicy')
+
+const DateOverridePolicySchema = z
+  .object({
+    start_date: z.iso
+      .date()
+      .openapi({ title: 'Start Date', description: 'First local date the override applies on.' }),
+    end_date: z.iso
+      .date()
+      .openapi({
+        title: 'End Date',
+        description: 'Last local date the override applies on, inclusive.',
+      }),
+    intervals: z
+      .array(CallingIntervalPolicySchema)
+      .exactOptional()
+      .openapi({
+        title: 'Intervals',
+        description:
+          'Calling windows on every day from `start_date` to `end_date`, replacing the weekly ones. Empty means no calls on those days.',
+      }),
+    name: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Name' }),
+  })
+  .openapi({ required: ['start_date', 'end_date'], title: 'DateOverridePolicy' })
+  .openapi('DateOverridePolicy')
+
+const DataCollectionPolicySchema = z
+  .object({
+    callback_time: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Callback Time' }),
+    redirect_phone_number: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Redirect Phone Number' }),
+    stop: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Stop' }),
+    mappings: z
+      .record(z.string(), z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Mappings',
+        description:
+          "Copies data collection results into dynamic variables for later calls: each key is a data collection item ID and its value the variable's name.",
+      }),
+  })
+  .openapi({ title: 'DataCollectionPolicy', required: [] })
+  .openapi('DataCollectionPolicy')
+
+const FollowupContextPolicySchema = z
+  .object({
+    call_type: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({ title: 'Call Type', description: 'Pass the call type as `campaign__call_type`.' }),
+    previous_conversation_id: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Previous Conversation Id',
+        description: "Pass the last conversation's ID as `campaign__previous_conversation_id`.",
+      }),
+    previous_summary: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Previous Summary',
+        description: "Pass the last conversation's summary as `campaign__previous_summary`.",
+      }),
+    previous_transcript: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Previous Transcript',
+        description: "Pass the last conversation's transcript as `campaign__previous_transcript`.",
+      }),
+  })
+  .openapi({
+    title: 'FollowupContextPolicy',
+    description: 'Which `campaign__` dynamic variables follow-up calls get.',
+    required: [],
+  })
+  .openapi('FollowupContextPolicy')
+
+const CampaignPolicySnapshotSchema = z
+  .object({
+    timezone: z.string().openapi({ title: 'Timezone' }),
+    retry: RetryPolicySchema,
+    calling_periods: z.array(CallingPeriodPolicySchema).openapi({ title: 'Calling Periods' }),
+    date_overrides: z
+      .array(DateOverridePolicySchema)
+      .exactOptional()
+      .openapi({ title: 'Date Overrides' }),
+    data_collection: DataCollectionPolicySchema,
+    followup_context: FollowupContextPolicySchema,
+  })
+  .openapi({
+    required: ['timezone', 'retry', 'calling_periods', 'data_collection', 'followup_context'],
+    title: 'CampaignPolicySnapshot',
+    description:
+      'The policy the campaign took when it was created, laid out like a submitted `policy`.',
+  })
+  .openapi('CampaignPolicySnapshot')
+
+const CampaignVariantSchema = z
+  .enum(['simple', 'advanced'])
+  .openapi({ title: 'CampaignVariant' })
+  .openapi('CampaignVariant')
+
+const CampaignSourceSchema = z
+  .enum(['ui', 'api'])
+  .openapi({ title: 'CampaignSource' })
+  .openapi('CampaignSource')
+
+const OutboundChannelSchema = z
+  .enum(['phone', 'whatsapp'])
+  .openapi({ title: 'OutboundChannel' })
+  .openapi('OutboundChannel')
+
+const OutboundModeSchema = z
+  .enum(['voice', 'message'])
+  .openapi({ title: 'OutboundMode' })
+  .openapi('OutboundMode')
+
+const RecipientDeliveryCountsSchema = z
+  .object({
+    sent: z.int().default(0).exactOptional().openapi({ title: 'Sent' }),
+    delivered: z.int().default(0).exactOptional().openapi({ title: 'Delivered' }),
+    read: z.int().default(0).exactOptional().openapi({ title: 'Read' }),
+    replied: z.int().default(0).exactOptional().openapi({ title: 'Replied' }),
+    failed: z.int().default(0).exactOptional().openapi({ title: 'Failed' }),
+  })
+  .openapi({ title: 'RecipientDeliveryCounts', required: [] })
+  .openapi('RecipientDeliveryCounts')
+
+const CampaignSummaryCountsSchema = z
+  .object({
+    leads: z.int().openapi({ title: 'Leads' }),
+    terminal_leads: z
+      .int()
+      .openapi({ title: 'Terminal Leads', description: "Leads that won't be called again." }),
+    open_attention: z
+      .int()
+      .openapi({ title: 'Open Attention', description: 'Attention items not yet resolved.' }),
+    delivery: z
+      .union([RecipientDeliveryCountsSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description: 'How many messages reached each stage; set when getting one message campaign.',
+      }),
+  })
+  .openapi({
+    required: ['leads', 'terminal_leads', 'open_attention'],
+    title: 'CampaignSummaryCounts',
+  })
+  .openapi('CampaignSummaryCounts')
+
+type CampaignResponseType = {
+  campaign_id: string
+  call_name: string
+  agent_id: string
+  channel_config:
+    | z.infer<typeof PhoneChannelConfigOutputSchema>
+    | z.infer<typeof WhatsAppChannelConfigSchema>
+  status: z.infer<typeof CampaignStatusSchema>
+  policy: z.infer<typeof CampaignPolicySnapshotSchema>
+  variant: z.infer<typeof CampaignVariantSchema>
+  source: z.infer<typeof CampaignSourceSchema> | null
+  created_at_unix: number
+  scheduled_time_unix: number | null
+  updated_at_unix: number
+  branch_id: string | null
+  environment: string | null
+  target_concurrency_limit: number | null
+  channel: z.infer<typeof OutboundChannelSchema>
+  mode: z.infer<typeof OutboundModeSchema>
+  counts: z.infer<typeof CampaignSummaryCountsSchema>
+  agent_name: string
+}
+
+const CampaignResponseSchema: z.ZodType<CampaignResponseType> = z
+  .object({
+    campaign_id: z.string().openapi({ title: 'Campaign Id' }),
+    call_name: z.string().openapi({ title: 'Call Name', description: "The campaign's name." }),
+    agent_id: z.string().openapi({ title: 'Agent Id' }),
+    channel_config: z
+      .xor([PhoneChannelConfigOutputSchema, WhatsAppChannelConfigSchema])
+      .openapi({
+        title: 'Channel Config',
+        discriminator: {
+          propertyName: 'channel',
+          mapping: {
+            phone: '#/components/schemas/PhoneChannelConfig-Output',
+            whatsapp: '#/components/schemas/WhatsAppChannelConfig',
+          },
+        },
+      }),
+    status: CampaignStatusSchema.openapi({
+      description:
+        "`attention` means an open attention item holds back some of the campaign's calls while the rest go ahead. `stopping` means queued calls are cancelled and calls already placed are finishing.",
+    }),
+    policy: CampaignPolicySnapshotSchema.openapi({
+      description: 'The policy the campaign took when it was created.',
+    }),
+    variant: CampaignVariantSchema,
+    source: z
+      .union([CampaignSourceSchema, z.null().nullable()])
+      .openapi({ description: 'Whether the campaign was created in the app or through the API.' }),
+    created_at_unix: z.int().openapi({ title: 'Created At Unix' }),
+    scheduled_time_unix: z
+      .union([z.int(), z.null().nullable()])
+      .openapi({
+        title: 'Scheduled Time Unix',
+        description: 'When the campaign starts calling; unset to start once created.',
+      }),
+    updated_at_unix: z.int().openapi({ title: 'Updated At Unix' }),
+    branch_id: z
+      .union([z.string(), z.null().nullable()])
+      .openapi({ title: 'Branch Id', description: 'The agent branch the campaign calls with.' }),
+    environment: z
+      .union([z.string(), z.null().nullable()])
+      .openapi({
+        title: 'Environment',
+        description: "The environment the agent's environment variables resolve in.",
+      }),
+    target_concurrency_limit: z
+      .union([z.int(), z.null().nullable()])
+      .openapi({
+        title: 'Target Concurrency Limit',
+        description: 'The most calls the campaign places at once.',
+      }),
+    channel: OutboundChannelSchema,
+    mode: OutboundModeSchema,
+    counts: CampaignSummaryCountsSchema,
+    agent_name: z.string().default('').openapi({ title: 'Agent Name' }),
+  })
+  .openapi({
+    required: [
+      'campaign_id',
+      'call_name',
+      'agent_id',
+      'channel_config',
+      'status',
+      'policy',
+      'variant',
+      'source',
+      'created_at_unix',
+      'scheduled_time_unix',
+      'updated_at_unix',
+      'branch_id',
+      'environment',
+      'target_concurrency_limit',
+      'channel',
+      'mode',
+      'counts',
+      'agent_name',
+    ],
+    title: 'CampaignResponse',
+  })
+  .openapi('CampaignResponse')
+
+type AddLeadsResponseType = { campaign: z.infer<typeof CampaignResponseSchema>; added: number }
+
+const ASRQualitySchema = z
+  .literal('high')
+  .default('high')
+  .openapi({ title: 'ASRQuality' })
+  .openapi('ASRQuality')
+
+const ASRProviderSchema = z
+  .enum([
+    'elevenlabs',
+    'scribe_realtime',
+    'scribe_v2_turbo',
+    'scribe_v3_live',
+    'scribe_v3_live_medical',
+  ])
+  .default('scribe_v3_live')
+  .openapi({
+    title: 'ASRProvider',
+    'x-fern-enum': {
+      elevenlabs: { description: 'Deprecated: Use scribe_realtime instead.', deprecated: true },
+    },
+  })
+  .openapi('ASRProvider')
+
+const ASRInputFormatSchema = z
+  .enum(['pcm_8000', 'pcm_16000', 'pcm_22050', 'pcm_24000', 'pcm_44100', 'pcm_48000', 'ulaw_8000'])
+  .default('pcm_16000')
+  .openapi({ title: 'ASRInputFormat' })
+  .openapi('ASRInputFormat')
+
+const ASRConversationalConfigSchema = z
+  .object({
+    quality: ASRQualitySchema.default('high')
+      .exactOptional()
+      .openapi({ description: 'The quality of the transcription' }),
+    provider: ASRProviderSchema.default('scribe_v3_live')
+      .exactOptional()
+      .openapi({ description: 'The provider of the transcription service' }),
+    user_input_audio_format: ASRInputFormatSchema.default('pcm_16000')
+      .exactOptional()
+      .openapi({ description: 'The format of the audio to be transcribed' }),
+    keywords: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Keywords',
+        description: 'Keywords to boost prediction probability for',
+        'x-convai-client-override': true,
+        'x-convai-soft-override-disallowed': true,
+      }),
+  })
+  .openapi({
+    title: 'ASRConversationalConfig',
+    example: {
+      keywords: ['hello', 'world'],
+      provider: 'scribe_v3_live',
+      quality: 'high',
+      user_input_audio_format: 'pcm_16000',
+    },
+    required: [],
+  })
+  .openapi('ASRConversationalConfig')
+
+const TurnModeSchema = z
+  .enum(['silence', 'turn'])
+  .default('turn')
+  .openapi({ title: 'TurnMode' })
+  .openapi('TurnMode')
+
+const TurnEagernessSchema = z
+  .enum(['patient', 'normal', 'eager'])
+  .default('normal')
+  .openapi({
+    title: 'TurnEagerness',
+    description:
+      "Agent's eagerness to respond. Higher values make agent wait for higher turn probability.",
+  })
+  .openapi('TurnEagerness')
+
+const SpellingPatienceSchema = z
+  .enum(['auto', 'off'])
+  .default('auto')
+  .openapi({
+    title: 'SpellingPatience',
+    description:
+      'Controls if the agent should be more patient when user is spelling numbers and named entities.',
+  })
+  .openapi('SpellingPatience')
+
+const TurnModelSchema = z
+  .enum(['turn_v2', 'turn_v3'])
+  .default('turn_v3')
+  .openapi({ title: 'TurnModel', description: 'Version of the turn detection model to use.' })
+  .openapi('TurnModel')
+
+const SoftTimeoutConfigSchema = z
+  .object({
+    timeout_seconds: z
+      .number()
+      .default(-1)
+      .exactOptional()
+      .openapi({
+        title: 'Timeout Seconds',
+        description:
+          'Time in seconds before showing the predefined message while waiting for LLM response. Set to -1 to disable.',
+      }),
+    message: z
+      .string()
+      .min(1)
+      .max(200)
+      .default('Hhmmmm...yeah.')
+      .exactOptional()
+      .openapi({
+        title: 'Message',
+        description:
+          'Message to show when the first soft timeout is reached while waiting for LLM response. Supports dynamic variables (e.g., {{system__time}}, {{custom_variable}}).',
+        'x-convai-client-override': true,
+        'x-convai-language-override': true,
+      }),
+    additional_soft_timeout_messages: z
+      .array(z.string())
+      .max(30)
+      .exactOptional()
+      .openapi({
+        title: 'Additional Soft Timeout Messages',
+        description:
+          'Extra static filler messages for subsequent soft timeouts in the same LLM generation. The first timeout uses `message`. If fewer messages are configured than `max_soft_timeouts_per_generation`, the last configured message is repeated; otherwise a built-in filler is used.',
+        'x-convai-client-override': true,
+        'x-convai-language-override': true,
+      }),
+    use_llm_generated_message: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Use Llm Generated Message',
+        description:
+          'If enabled, the soft timeout message will be generated dynamically instead of using the static message.',
+      }),
+    randomize_fillers: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Randomize Fillers',
+        description:
+          'If enabled, shuffle the order of static soft timeout messages once at the start of each turn. Only applies when use_llm_generated_message is false.',
+      }),
+    max_soft_timeouts_per_generation: z
+      .int()
+      .min(1)
+      .max(8)
+      .default(1)
+      .exactOptional()
+      .openapi({
+        title: 'Max Soft Timeouts Per Generation',
+        description:
+          'Maximum filler messages while waiting for a single LLM response. Fires every timeout_seconds until the LLM streams content or this limit is reached.',
+      }),
+    pause_after_filler: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Pause After Filler',
+        description:
+          "If enabled, leave a short pause after a filler message before the agent's response, so the two do not run together.",
+      }),
+    llm_generated_message_prompt_override: z
+      .union([z.string().min(1).max(1000), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Llm Generated Message Prompt Override',
+        description:
+          'Custom prompt for generating the soft timeout filler message when use_llm_generated_message is enabled. Recent conversation context is provided as a separate user message. If not set, the default prompt will be used. Supports dynamic variables (e.g., {{system__time}}, {{custom_variable}}).',
+        examples: [
+          'Output a SHORT neutral filler phrase (1-4 words MAX) acknowledging you heard the user.',
+        ],
+      }),
+    disable_until_first_user_message: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Disable Until First User Message',
+        description:
+          "When true, soft timeout fillers are suppressed until the conversation has at least one real user message. Prevents fillers during the agent's opening turn (e.g. workflow generate-immediately / tool calls before the user speaks).",
+      }),
+  })
+  .openapi({
+    title: 'SoftTimeoutConfig',
+    description: 'Configuration for soft timeout functionality during LLM response generation.',
+    example: { message: 'Hhmmmm...yeah.', timeout_seconds: 2, use_llm_generated_message: false },
+    required: [],
+  })
+  .openapi('SoftTimeoutConfig')
+
+const TurnConfigSchema = z
+  .object({
+    turn_timeout: z
+      .number()
+      .default(7)
+      .exactOptional()
+      .openapi({
+        title: 'Turn Timeout',
+        description: "Maximum wait time for the user's reply before re-engaging the user",
+      }),
+    initial_wait_time: z
+      .union([z.number(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Initial Wait Time',
+        description:
+          'How long the agent will wait for the user to start the conversation if the first message is empty. If not set, uses the regular turn_timeout.',
+      }),
+    silence_end_call_timeout: z
+      .number()
+      .default(-1)
+      .exactOptional()
+      .openapi({
+        title: 'Silence End Call Timeout',
+        description: 'Maximum wait time since the user last spoke before terminating the call',
+      }),
+    mode: TurnModeSchema.default('turn')
+      .exactOptional()
+      .openapi({ description: 'The mode of turn detection', 'x-fern-ignore': true }),
+    turn_eagerness: TurnEagernessSchema.default('normal')
+      .exactOptional()
+      .openapi({
+        description:
+          'Controls how eager the agent is to respond. Low = less eager (waits longer), Standard = default eagerness, High = more eager (responds sooner)',
+      }),
+    spelling_patience: SpellingPatienceSchema.default('auto')
+      .exactOptional()
+      .openapi({
+        description:
+          'Controls if the agent should be more patient when user is spelling numbers and named entities. Auto = model based, Off = never wait extra',
+      }),
+    speculative_turn: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Speculative Turn',
+        description:
+          'When enabled, starts generating LLM responses during silence before full turn confidence is reached, reducing perceived latency. May increase LLM costs.',
+      }),
+    retranscribe_on_turn_timeout: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Retranscribe On Turn Timeout',
+        description:
+          'When enabled, if VAD detects no speech, attempts to re-transcribe accumulated audio at turn timeout. Disables silence discount billing while enabled for the active agent or workflow node.',
+      }),
+    turn_model: TurnModelSchema.default('turn_v3').exactOptional(),
+    interruption_ignore_terms: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Interruption Ignore Terms',
+        description:
+          "List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.",
+      }),
+    interruption_ignore_term_languages: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Interruption Ignore Term Languages',
+        description:
+          'Language codes for which preset ignore-term categories have been activated. Stored explicitly so display is not inferred from term overlap.',
+      }),
+    merge_with_default_ignore_terms: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Merge With Default Ignore Terms',
+        description:
+          'When enabled, the curated default terms for interruption_ignore_term_languages are used in addition to interruption_ignore_terms.',
+      }),
+    transcribe_on_disabled_interruptions: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Transcribe On Disabled Interruptions',
+        description:
+          "When interruptions are disabled, still transcribe what the user says so it can carry into the next turn. When off, user speech during a non-interruptible turn is ignored and won't trigger a turn.",
+      }),
+    soft_timeout_config: SoftTimeoutConfigSchema.exactOptional().openapi({
+      description:
+        'Configuration for soft timeout functionality. Provides immediate feedback during longer LLM responses.',
+    }),
+    noisy_environment_detection: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Noisy Environment Detection',
+        description:
+          'When enabled, the agent politely suggests the user move somewhere quieter when it hears other voices in the background. This improves transcription and turn-taking accuracy.',
+        'x-convai-override-disallowed': true,
+      }),
+    noisy_environment_message: z
+      .string()
+      .default('Sorry, I am hearing other people around you. Could you move to a quiet place?')
+      .exactOptional()
+      .openapi({
+        title: 'Noisy Environment Message',
+        description: 'What the agent says when it detects a noisy environment.',
+        'x-convai-client-override': true,
+        'x-convai-language-override': true,
+      }),
+  })
+  .openapi({
+    title: 'TurnConfig',
+    example: {
+      interruption_ignore_term_languages: [],
+      interruption_ignore_terms: [],
+      merge_with_default_ignore_terms: false,
+      mode: 'turn',
+      retranscribe_on_turn_timeout: false,
+      silence_end_call_timeout: -1,
+      soft_timeout_config: { message: 'Hhmmmm...yeah.', timeout_seconds: -1 },
+      speculative_turn: false,
+      spelling_patience: 'auto',
+      transcribe_on_disabled_interruptions: false,
+      turn_eagerness: 'normal',
+      turn_model: 'turn_v3',
+      turn_timeout: 7,
+    },
+    required: [],
+  })
+  .openapi('TurnConfig')
+
+const SuggestedAudioTagSchema = z
+  .object({
+    tag: z
+      .string()
+      .min(1)
+      .max(30)
+      .openapi({
+        title: 'Tag',
+        description: "Audio tag to use (for best performance, 1-2 words, e.g., 'happy', 'excited')",
+      }),
+    description: z
+      .union([z.string().max(200), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Description',
+        description: 'Optional description of when to use this tag',
+      }),
+  })
+  .openapi({ required: ['tag'], title: 'SuggestedAudioTag' })
+  .openapi('SuggestedAudioTag')
+
+const TTSOutputFormatSchema = z
+  .enum(['pcm_8000', 'pcm_16000', 'pcm_22050', 'pcm_24000', 'pcm_44100', 'pcm_48000', 'ulaw_8000'])
+  .default('pcm_16000')
+  .openapi({ title: 'TTSOutputFormat' })
+  .openapi('TTSOutputFormat')
+
+const TextNormalisationTypeSchema = z
+  .enum(['system_prompt', 'elevenlabs'])
+  .default('system_prompt')
+  .openapi({
+    title: 'TextNormalisationType',
+    description: 'Method for converting numbers to words before sending to TTS',
+  })
+  .openapi('TextNormalisationType')
+
+const EffectsSpecInputSchema = z
+  .object({
+    filter_preset_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Filter Preset Id',
+        description:
+          'ID of a filter preset that colors the voice, such as `phone` or `old_radio`. List valid IDs with `GET /v1/audio-effects/catalog`.',
+      }),
+    distance: z
+      .number()
+      .min(0)
+      .max(1)
+      .default(0)
+      .exactOptional()
+      .openapi({
+        title: 'Distance',
+        description:
+          'How far the speaker sounds from the microphone, from 0 (close, unchanged) to 1 (far). Higher values roll off low and high frequencies and, when an environment is set, shift the balance from the dry voice toward the reverb.',
+      }),
+    environment_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Environment Id',
+        description:
+          'ID of a reverb environment that places the voice in a space, such as `small_room` or `hall`. List valid IDs with `GET /v1/audio-effects/catalog`. Reverb is rendered in stereo and adds a tail of up to several seconds after the speech ends.',
+      }),
+    background_noise_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Background Noise Id',
+        description:
+          'ID of a background noise bed looped under the voice, such as `cafe` or `keyboard`. List valid IDs with `GET /v1/audio-effects/catalog`.',
+      }),
+    send_level: z
+      .number()
+      .min(0)
+      .max(1)
+      .default(1)
+      .exactOptional()
+      .openapi({
+        title: 'Send Level',
+        description:
+          'How much of the voice feeds the reverb, from 0 (none) to 1 (full). Only applies when `environment_id` is set; 0 turns the reverb off.',
+      }),
+    pan: z
+      .number()
+      .min(-1)
+      .max(1)
+      .default(0)
+      .exactOptional()
+      .openapi({
+        title: 'Pan',
+        description:
+          'Stereo position of the voice, from -1 (hard left) through 0 (center) to 1 (hard right). Only the voice is panned; reverb and background noise stay centered.',
+      }),
+  })
+  .openapi({
+    title: 'EffectsSpec',
+    description:
+      'Audio effects applied to generated speech: a filter preset, perceived distance, a reverb\nenvironment, a background noise bed, and stereo panning. Leave every field at its default\nto get unprocessed audio.',
+    required: [],
+  })
+  .openapi('EffectsSpecInput')
+
+const TTSConversationalConfigInputSchema = z
+  .object({
+    model_id: TTSConversationalModelSchema.default('eleven_v4_turbo')
+      .exactOptional()
+      .openapi({ description: 'The model to use for TTS', 'x-convai-client-override': true }),
+    voice_id: z
+      .string()
+      .min(0)
+      .default('cjVigY5qzO86Huf0OWal')
+      .exactOptional()
+      .openapi({
+        title: 'Voice Id',
+        description: 'The voice ID to use for TTS',
+        'x-convai-client-override': true,
+        'x-convai-language-override': true,
+      }),
+    supported_voices: z
+      .array(SupportedVoiceSchema)
+      .exactOptional()
+      .openapi({
+        title: 'Supported Voices',
+        description: 'Additional supported voices for the agent',
+        'x-convai-client-override': true,
+        'x-convai-soft-override-disallowed': true,
+      }),
+    expressive_mode: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Expressive Mode',
+        description:
+          'When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.',
+      }),
+    suggested_audio_tags: z
+      .array(SuggestedAudioTagSchema)
+      .max(20)
+      .exactOptional()
+      .openapi({
+        title: 'Suggested Audio Tags',
+        description:
+          'Suggested audio tags to boost expressive speech (for eleven_v3 and eleven_v3_conversational models). The agent can still use other tags not listed here.',
+      }),
+    agent_output_audio_format: TTSOutputFormatSchema.default('pcm_16000')
+      .exactOptional()
+      .openapi({ description: 'The audio format to use for TTS' }),
+    optimize_streaming_latency: TTSOptimizeStreamingLatencySchema.default(3)
+      .exactOptional()
+      .openapi({
+        description: 'Deprecated: this field is a no-op and is ignored.',
+        deprecated: true,
+      }),
+    stability: z
+      .number()
+      .min(0)
+      .max(1)
+      .default(0.5)
+      .exactOptional()
+      .openapi({
+        title: 'Stability',
+        description: 'The stability of generated speech',
+        'x-convai-client-override': true,
+      }),
+    speed: z
+      .number()
+      .min(0.7)
+      .max(1.2)
+      .default(1)
+      .exactOptional()
+      .openapi({
+        title: 'Speed',
+        description: 'The speed of generated speech',
+        'x-convai-client-override': true,
+      }),
+    similarity_boost: z
+      .number()
+      .min(0)
+      .max(1)
+      .default(0.8)
+      .exactOptional()
+      .openapi({
+        title: 'Similarity Boost',
+        description: 'The similarity boost for generated speech',
+        'x-convai-client-override': true,
+      }),
+    clone_strength: z
+      .number()
+      .min(0)
+      .max(1)
+      .default(0)
+      .exactOptional()
+      .openapi({
+        title: 'Clone Strength',
+        description: 'The clone strength for generated speech',
+        'x-convai-client-override': true,
+        'x-convai-language-override': true,
+      }),
+    text_normalisation_type: TextNormalisationTypeSchema.default('system_prompt')
+      .exactOptional()
+      .openapi({
+        description:
+          'Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.',
+      }),
+    pronunciation_dictionary_locators: z
+      .array(PydanticPronunciationDictionaryVersionLocatorSchema)
+      .exactOptional()
+      .openapi({
+        title: 'Pronunciation Dictionary Locators',
+        description: 'The pronunciation dictionary locators',
+        'x-convai-client-override': true,
+      }),
+    enable_phoneme_tags: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Enable Phoneme Tags',
+        description:
+          'Opt-in to SSML phoneme tag handling for V3 models. When enabled, phoneme tags (inline and from pronunciation dictionaries) are parsed into inline IPA before being sent to the model.',
+      }),
+    audio_effects: z
+      .union([EffectsSpecInputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'Optional TTS effects spec: filter preset, distance (proximity EQ), and environment (convolution reverb).',
+      }),
+  })
+  .openapi({
+    title: 'TTSConversationalConfig',
+    example: {
+      agent_output_audio_format: 'pcm_16000',
+      model_id: 'eleven_turbo_v2',
+      optimize_streaming_latency: 3,
+      pronunciation_dictionary_locators: [],
+      similarity_boost: 0.8,
+      speed: 1,
+      stability: 0.5,
+      voice_id: 'cjVigY5qzO86Huf0OWal',
+    },
+    required: [],
+  })
+  .openapi('TTSConversationalConfigInput')
+
+const ClientEventSchema = z
+  .enum([
+    'conversation_initiation_metadata',
+    'asr_initiation_metadata',
+    'ping',
+    'audio',
+    'interruption',
+    'user_transcript',
+    'tentative_user_transcript',
+    'agent_response',
+    'agent_response_correction',
+    'client_tool_call',
+    'mcp_tool_call',
+    'mcp_connection_status',
+    'agent_tool_request',
+    'agent_tool_response',
+    'agent_tool_response_full_payload',
+    'agent_response_metadata',
+    'vad_score',
+    'agent_chat_response_part',
+    'client_error',
+    'guardrail_triggered',
+    'dtmf_request',
+    'agent_response_complete',
+    'context_usage',
+    'agent_speaker',
+    'internal_turn_probability',
+    'internal_tentative_agent_response',
+  ])
+  .openapi({ title: 'ClientEvent' })
+  .openapi('ClientEvent')
+
+const FileInputConfigSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Enabled',
+        description:
+          'When enabled, users may attach images, PDFs, or text files in chat when the LLM supports multimodal input.',
+      }),
+    max_files_in_memory: z
+      .int()
+      .min(1)
+      .max(30)
+      .default(10)
+      .exactOptional()
+      .openapi({
+        title: 'Max Files In Memory',
+        description:
+          'Number of most-recent files kept in memory during a conversation. Older files are summarized and their bytes freed.',
+      }),
+    max_files_per_conversation: z
+      .int()
+      .default(10)
+      .exactOptional()
+      .openapi({
+        title: 'Max Files Per Conversation',
+        description:
+          'Total files a user can upload in one conversation. Uploads are billed per file. Use -1 for no limit, or a value >= max_files_in_memory.',
+      }),
+  })
+  .openapi({ title: 'FileInputConfig', required: [] })
+  .openapi('FileInputConfig')
+
+const DTMFInputConfigSchema = z
+  .object({
+    dtmf_input_timeout: z
+      .number()
+      .min(0.5)
+      .max(10)
+      .default(2)
+      .exactOptional()
+      .openapi({
+        title: 'Dtmf Input Timeout',
+        description: 'Timeout in seconds to wait for additional DTMF digits',
+      }),
+    hash_terminator: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Hash Terminator',
+        description: 'If true, pressing # immediately completes DTMF input',
+      }),
+    redact_input: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Redact Input',
+        description:
+          "If true, replace the caller's DTMF (keypad) entries with a redaction marker in the transcript, conversation log and analysis. Digits the agent repeats back or passes to a tool are not affected.",
+      }),
+  })
+  .openapi({
+    title: 'DTMFInputConfig',
+    description: 'Configuration for DTMF (keypad) input collection during phone calls.',
+    required: [],
+  })
+  .openapi('DTMFInputConfig')
+
+const BackgroundSoundSourceTypeSchema = z
+  .literal('preset')
+  .openapi({
+    title: 'BackgroundSoundSourceType',
+    description: 'The type of background sound source.',
+  })
+  .openapi('BackgroundSoundSourceType')
+
+const BackgroundSoundPresetIdSchema = z
+  .enum([
+    'office2',
+    'office1',
+    'restaurant',
+    'city',
+    'typing',
+    'elevator1',
+    'elevator2',
+    'elevator3',
+    'elevator4',
+  ])
+  .openapi({
+    title: 'BackgroundSoundPresetId',
+    description: 'Predefined background sound preset identifiers.',
+  })
+  .openapi('BackgroundSoundPresetId')
+
+const BackgroundSoundConfigSchema = z
+  .object({
+    source_type: z
+      .union([BackgroundSoundSourceTypeSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'The type of background sound source.' }),
+    source_id: z
+      .union([BackgroundSoundPresetIdSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Source Id', description: 'Identifier for the sound source.' }),
+    volume: z
+      .number()
+      .min(0.01)
+      .max(1)
+      .default(0.15)
+      .exactOptional()
+      .openapi({
+        title: 'Volume',
+        description: 'Volume level for background sound (0.01 to 1.0).',
+      }),
+    crossfade_loop: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Crossfade Loop',
+        description:
+          'Apply a crossfade at the loop boundary to avoid audible pops when the sound loops.',
+      }),
+  })
+  .openapi({ title: 'BackgroundSoundConfig', required: [] })
+  .openapi('BackgroundSoundConfig')
+
+const ConversationConfigInputSchema = z
+  .object({
+    text_only: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Text Only',
+        description:
+          'If enabled audio will not be processed and only text will be used, use to avoid audio pricing.',
+        'x-convai-client-override': true,
+      }),
+    max_duration_seconds: z
+      .int()
+      .default(600)
+      .exactOptional()
+      .openapi({
+        title: 'Max Duration Seconds',
+        description: 'The maximum duration of a conversation in seconds',
+        'x-convai-client-override': true,
+      }),
+    max_duration_warning_seconds: z
+      .union([z.int().min(1), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Max Duration Warning Seconds',
+        description:
+          'How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.',
+        'x-convai-override-disallowed': true,
+      }),
+    client_events: z
+      .array(ClientEventSchema)
+      .exactOptional()
+      .openapi({
+        title: 'Client Events',
+        description: 'The events that will be sent to the client',
+      }),
+    file_input: FileInputConfigSchema.exactOptional().openapi({
+      description: 'Configuration for file input (image/PDF uploads) during conversations.',
+      'x-convai-client-override': true,
+    }),
+    monitoring_enabled: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Monitoring Enabled',
+        description: 'Enable real-time monitoring of conversations via WebSocket',
+      }),
+    monitoring_events: z
+      .array(ClientEventSchema)
+      .exactOptional()
+      .openapi({
+        title: 'Monitoring Events',
+        description: 'The events that will be sent to monitoring connections.',
+      }),
+    dtmf_input_settings: z
+      .union([DTMFInputConfigSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'Configure DTMF (keypad) input collection during phone calls' }),
+    background_sound: BackgroundSoundConfigSchema.exactOptional().openapi({
+      description: 'Configuration for background sound during conversations.',
+    }),
+    source_attribution: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Source Attribution',
+        description:
+          'When enabled and knowledge base content is present, the LLM is instructed to report which sources it used.',
+      }),
+  })
+  .openapi({
+    title: 'ConversationConfig',
+    example: { client_events: ['audio', 'interruption'], max_duration_seconds: 600 },
+    required: [],
+  })
+  .openapi('ConversationConfigInput')
+
 const LanguagePresetTranslationSchema = z
   .object({
     source_hash: z.string().openapi({ title: 'Source Hash' }),
@@ -2587,6 +3383,22 @@ const ObjectJsonSchemaPropertyInputSchema: z.ZodType<ObjectJsonSchemaPropertyInp
         required_constraints: z
           .union([RequiredConstraintsSchema, z.null().nullable()])
           .exactOptional(),
+        additional_properties: z
+          .union([
+            z.xor([
+              LiteralJsonSchemaPropertySchema,
+              ObjectJsonSchemaPropertyInputSchema,
+              ArrayJsonSchemaPropertyInputSchema,
+              AnyOfJsonSchemaPropertyInputSchema,
+            ]),
+            z.null().nullable(),
+          ])
+          .exactOptional()
+          .openapi({
+            title: 'Additional Properties',
+            description:
+              "Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.",
+          }),
       })
       .openapi({ title: 'ObjectJsonSchemaProperty', required: [] }),
   )
@@ -3292,6 +4104,27 @@ const TwilioTransferInputSchema = z
 
 const SIPColdConferenceTransferConfigInputSchema = z
   .object({
+    custom_sip_headers: z
+      .array(
+        z
+          .xor([CustomSIPHeaderSchema, CustomSIPHeaderWithDynamicVariableSchema])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                dynamic: '#/components/schemas/CustomSIPHeaderWithDynamicVariable',
+                static: '#/components/schemas/CustomSIPHeader',
+              },
+            },
+          }),
+      )
+      .max(20)
+      .exactOptional()
+      .openapi({
+        title: 'Custom Sip Headers',
+        description:
+          'Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.',
+      }),
     transfer_destination: z
       .xor([PhoneDestinationInputSchema, PhoneDynamicVariableDestinationInputSchema])
       .openapi({
@@ -7626,10 +8459,21 @@ const WidgetTextContentsSchema = z
         description:
           'Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.',
       }),
+    resume_call: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Resume Call',
+        description: 'Text and ARIA label for the button that resumes the conversation.',
+      }),
     end_call: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({ title: 'End Call', description: 'Text and ARIA label for the end call button.' }),
+    end_chat: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'End Chat', description: 'Text and ARIA label for the end chat button.' }),
     mute_microphone: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
@@ -7652,6 +8496,35 @@ const WidgetTextContentsSchema = z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({ title: 'Expand', description: 'ARIA label for the expand button.' }),
+    expand_widget: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Expand Widget',
+        description: 'ARIA label for the header button that expands the widget.',
+      }),
+    collapse_widget: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Collapse Widget',
+        description:
+          'ARIA label for the header button that collapses the widget back to its compact size.',
+      }),
+    dismiss: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Dismiss',
+        description: 'ARIA label for the button that hides a dismissible widget.',
+      }),
+    open_chat: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Open Chat',
+        description: 'ARIA label for the launcher button that reopens a dismissed widget.',
+      }),
     copied: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
@@ -7673,6 +8546,48 @@ const WidgetTextContentsSchema = z
         title: 'Dismiss Terms',
         description: 'Text and ARIA label for the cancel terms button.',
       }),
+    end_chat_confirmation_title: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'End Chat Confirmation Title',
+        description: 'Title displayed in the confirmation dialog before ending a chat.',
+      }),
+    end_chat_confirmation_description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'End Chat Confirmation Description',
+        description: 'Description displayed in the confirmation dialog before ending a chat.',
+      }),
+    end_call_confirmation_title: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'End Call Confirmation Title',
+        description: 'Title displayed in the confirmation dialog before ending a call.',
+      }),
+    end_call_confirmation_description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'End Call Confirmation Description',
+        description: 'Description displayed in the confirmation dialog before ending a call.',
+      }),
+    end_call_confirm: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'End Call Confirm',
+        description: 'Text and ARIA label for the button that confirms ending a call.',
+      }),
+    cancel_end_confirmation: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Cancel End Confirmation',
+        description: 'Text and ARIA label for the button that cancels ending a chat or call.',
+      }),
     listening_status: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
@@ -7693,6 +8608,13 @@ const WidgetTextContentsSchema = z
       .openapi({
         title: 'Connecting Status',
         description: 'Status displayed when the agent is connecting.',
+      }),
+    reconnecting_status: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Reconnecting Status',
+        description: 'Status displayed when the agent is reconnecting.',
       }),
     chatting_status: z
       .union([z.string(), z.null().nullable()])
@@ -7844,6 +8766,20 @@ const WidgetTextContentsSchema = z
         title: 'Voice Mode',
         description: 'Text and ARIA label for the switch to voice mode button.',
       }),
+    voice_mode_label: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Voice Mode Label',
+        description: 'Label for the voice option in the conversation mode toggle.',
+      }),
+    text_mode_label: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Text Mode Label',
+        description: 'Label for the text option in the conversation mode toggle.',
+      }),
     switched_to_text_mode: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
@@ -7939,12 +8875,48 @@ const WidgetTextContentsSchema = z
         title: 'Typing Indicator',
         description: 'Status text displayed while the agent is typing.',
       }),
+    thinking_status: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Thinking Status',
+        description: 'Status text displayed while the agent is thinking.',
+      }),
     rich_content_unavailable: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({
         title: 'Rich Content Unavailable',
         description: 'Fallback message displayed when rich content cannot be rendered.',
+      }),
+    carousel_previous: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Carousel Previous',
+        description: 'ARIA label for the previous button in a rich content carousel.',
+      }),
+    carousel_next: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Carousel Next',
+        description: 'ARIA label for the next button in a rich content carousel.',
+      }),
+    new_message: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'New Message',
+        description: 'Label for the button that scrolls to one new message.',
+      }),
+    new_messages: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'New Messages',
+        description:
+          'Label for the button that scrolls to new messages. Keep the count placeholder from the default, which is replaced with the number of messages.',
       }),
   })
   .openapi({ title: 'WidgetTextContents', required: [] })
@@ -8077,6 +9049,12 @@ const WidgetStylesSchema = z
   })
   .openapi({ title: 'WidgetStyles', required: [] })
   .openapi('WidgetStyles')
+
+const WidgetLayoutSchema = z
+  .enum(['default', 'side-panel'])
+  .default('default')
+  .openapi({ title: 'WidgetLayout' })
+  .openapi('WidgetLayout')
 
 const WidgetTextContentsTranslationSchema = z
   .object({
@@ -8425,6 +9403,12 @@ const WidgetConfigInputSchema = z
       .openapi({
         title: 'Transcript Speech Sync Enabled',
         description: 'Whether voice call transcripts are revealed as the agent speaks',
+      }),
+    layout: WidgetLayoutSchema.default('default')
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether the widget floats over a corner of the page or opens as a full-height side panel',
       }),
     language_selector: z
       .boolean()
@@ -9635,6 +10619,82 @@ const ConversationHistoryRedactionConfigSchema = z
   .openapi({ title: 'ConversationHistoryRedactionConfig', required: [] })
   .openapi('ConversationHistoryRedactionConfig')
 
+const UserMemoryScaleSchema = z
+  .enum(['minimal', 'balanced', 'maximum'])
+  .default('balanced')
+  .openapi({
+    title: 'UserMemoryScale',
+    description: "How much of a user's history an agent carries into the prompt.",
+  })
+  .openapi('UserMemoryScale')
+
+const IdentityVerificationMethodSchema = z
+  .enum(['unverified', 'workspace_asserted', 'provider_asserted', 'challenge_verified'])
+  .openapi({ title: 'IdentityVerificationMethod' })
+  .openapi('IdentityVerificationMethod')
+
+const IdentityPolicyRuleSchema = z
+  .strictObject({
+    verification_method: IdentityVerificationMethodSchema.openapi({
+      description: 'How the conversation established who the end user is.',
+    }),
+  })
+  .openapi({
+    required: ['verification_method'],
+    title: 'IdentityPolicyRule',
+    description:
+      'Recognizes an end user the conversation established by `verification_method`.\n\nFields a rule gains later narrow what it matches and default to matching\nanything, so a stored rule keeps its meaning.',
+  })
+  .openapi('IdentityPolicyRule')
+
+const IdentityPolicyInputSchema = z
+  .object({
+    rules: z
+      .array(IdentityPolicyRuleSchema)
+      .min(1)
+      .openapi({
+        title: 'Rules',
+        description:
+          "The end user is recognized when any rule matches. `workspace_asserted`: ids your backend sends through the API, your webhooks or your own app. `challenge_verified`: identities the user proved through a challenge. `provider_asserted`: platform-provided ids, the account a user messages from as the platform (Slack, WhatsApp, Telegram) reports it; ElevenLabs does not verify who uses the account. `unverified`: identities nobody verified, such as a caller's phone number, which can be spoofed.",
+      }),
+  })
+  .openapi({
+    required: ['rules'],
+    title: 'IdentityPolicy',
+    description:
+      'Which end users an agent feature recognizes. Each feature that acts for an end\nuser embeds its own, with its own default.',
+  })
+  .openapi('IdentityPolicyInput')
+
+const UserMemorySettingsInputSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Enabled',
+        description:
+          "Whether this agent reads and writes what it remembers about its users. User memories are for business or professional use only, and their use is covered by the ElevenLabs Data Processing Addendum. Each agent remembers its users apart: no agent reads what another learned. Memories are built from the agent's stored conversations, so a value its conversation history redaction removes is never remembered. Keeping special category data in memories requires a lawful basis and the notices and consents the DPA and the ElevenAgent Terms require; health data also requires a HIPAA BAA that permits processing it. Tell end users that the agent remembers them across conversations and give them a way to opt out; erase a user's memories with the Erase User Memory endpoint.",
+      }),
+    scale: UserMemoryScaleSchema.default('balanced')
+      .exactOptional()
+      .openapi({
+        description:
+          "How much of the user's history the agent carries into the prompt: remembered facts plus verbatim transcript from earlier conversations. `minimal` keeps the facts and a short window of recent conversation, for high-volume short conversations. `balanced` suits most agents. `maximum` carries as much recent conversation as fits. Larger scales cost more prompt tokens per turn, but tend to remember intricate details better.",
+      }),
+    identity_policy: IdentityPolicyInputSchema.exactOptional().openapi({
+      description:
+        'Which end users memories recognize. By default only ids your backend sends; `provider_asserted` (platform-provided ids, matched only within the workspace) can be added. `unverified` and `challenge_verified` are not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require.',
+    }),
+  })
+  .openapi({
+    title: 'UserMemorySettings',
+    description: 'Whether an agent remembers its end users, and how much of it it carries.',
+    required: [],
+  })
+  .openapi('UserMemorySettingsInput')
+
 const PrivacyConfigInputSchema = z
   .object({
     record_voice: z
@@ -9684,6 +10744,10 @@ const PrivacyConfigInputSchema = z
       ConversationHistoryRedactionConfigSchema.exactOptional().openapi({
         description: 'Config for PII redaction in the conversation history',
       }),
+    user_memory: UserMemorySettingsInputSchema.exactOptional().openapi({
+      description:
+        'Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.',
+    }),
   })
   .openapi({
     title: 'PrivacyConfig',
@@ -10381,7 +11445,7 @@ const ASRConversationalConfigWorkflowOverrideSchema = z
     title: 'ASRConversationalConfigWorkflowOverride',
     example: {
       keywords: ['hello', 'world'],
-      provider: 'scribe_realtime',
+      provider: 'scribe_v3_live',
       quality: 'high',
       user_input_audio_format: 'pcm_16000',
     },
@@ -11434,7 +12498,7 @@ const ConversationalConfigAPIModelWorkflowOverrideInputSchema: z.ZodType<Convers
         },
         asr: {
           keywords: ['hello', 'world'],
-          provider: 'scribe_realtime',
+          provider: 'scribe_v3_live',
           quality: 'high',
           user_input_audio_format: 'pcm_16000',
         },
@@ -11653,6 +12717,138 @@ const WorkflowStandaloneAgentNodeModelInputSchema = z
   .openapi({ title: 'WorkflowStandaloneAgentNodeModel', required: [] })
   .openapi('WorkflowStandaloneAgentNodeModelInput')
 
+const TranslatedStringSchema = z
+  .object({ value: z.string().min(1).openapi({ title: 'Value' }) })
+  .openapi({ required: ['value'], title: 'TranslatedString' })
+  .openapi('TranslatedString')
+
+const SayNodeLiteralMessageInputSchema = z
+  .object({
+    type: z.literal('literal').default('literal').exactOptional().openapi({ title: 'Type' }),
+    text: z
+      .string()
+      .min(1)
+      .openapi({ title: 'Text', description: 'Literal text message to be spoken by the agent.' }),
+    text_translations: z
+      .record(z.string(), TranslatedStringSchema)
+      .exactOptional()
+      .openapi({ title: 'Text Translations', description: 'Translations for the text field' }),
+  })
+  .openapi({ required: ['text'], title: 'SayNodeLiteralMessage' })
+  .openapi('SayNodeLiteralMessageInput')
+
+const SayNodePromptMessageInputSchema = z
+  .object({
+    type: z.literal('prompt').default('prompt').exactOptional().openapi({ title: 'Type' }),
+    prompt: z
+      .string()
+      .openapi({
+        title: 'Prompt',
+        description: 'LLM prompt describing what message should be generated.',
+      }),
+  })
+  .openapi({ required: ['prompt'], title: 'SayNodePromptMessage' })
+  .openapi('SayNodePromptMessageInput')
+
+type WorkflowSayNodeModelInputType = {
+  type?: 'say'
+  position?: z.infer<typeof PositionInputSchema>
+  edge_order?: string[]
+  conversation_config?: z.infer<typeof ConversationalConfigAPIModelWorkflowOverrideInputSchema>
+  additional_prompt?: string
+  additional_knowledge_base?: z.infer<typeof KnowledgeBaseLocatorSchema>[]
+  additional_tool_ids?: string[]
+  label: string
+  message:
+    | z.infer<typeof SayNodeLiteralMessageInputSchema>
+    | z.infer<typeof SayNodePromptMessageInputSchema>
+  wait_for_speech_completion?: boolean
+  wait_for_user_response?: boolean
+}
+
+const WorkflowSayNodeModelInputSchema: z.ZodType<WorkflowSayNodeModelInputType> = z
+  .object({
+    type: z.literal('say').default('say').exactOptional().openapi({ title: 'Type' }),
+    position: PositionInputSchema.exactOptional().openapi({
+      description: 'Position of the node in the workflow.',
+    }),
+    edge_order: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Edge Order',
+        description: 'The ids of outgoing edges in the order they should be evaluated.',
+      }),
+    conversation_config:
+      ConversationalConfigAPIModelWorkflowOverrideInputSchema.exactOptional().openapi({
+        description:
+          'Configuration overrides applied while the subagent is conducting the conversation.',
+      }),
+    additional_prompt: z
+      .string()
+      .exactOptional()
+      .openapi({
+        title: 'Additional Prompt',
+        description:
+          "Specific goal for this subagent. It will be added to the system prompt and can be used to further refine the agent's behavior in this specific context.",
+      }),
+    additional_knowledge_base: z
+      .array(KnowledgeBaseLocatorSchema)
+      .exactOptional()
+      .openapi({
+        title: 'Additional Knowledge Base',
+        description:
+          "Additional knowledge base documents that the subagent has access to. These will be used in addition to the main agent's documents.",
+      }),
+    additional_tool_ids: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Additional Tool Ids',
+        description:
+          "IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.",
+      }),
+    label: z
+      .string()
+      .openapi({
+        title: 'Label',
+        description: 'Human-readable label for the node used throughout the UI.',
+      }),
+    message: z
+      .xor([SayNodeLiteralMessageInputSchema, SayNodePromptMessageInputSchema])
+      .openapi({
+        title: 'Message',
+        description: 'Message to be said by this node.',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            literal: '#/components/schemas/SayNodeLiteralMessage-Input',
+            prompt: '#/components/schemas/SayNodePromptMessage-Input',
+          },
+        },
+      }),
+    wait_for_speech_completion: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Wait For Speech Completion',
+        description:
+          'When enabled, the say node will wait for the speech output to be fully delivered before progressing to the next node in the workflow.',
+      }),
+    wait_for_user_response: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Wait For User Response',
+        description:
+          'When enabled, the say node speaks its message and then waits for the user to respond before evaluating outgoing edges and progressing. On silence, advances after the conversation turn timeout.',
+      }),
+  })
+  .openapi({ required: ['label', 'message'], title: 'WorkflowSayNodeModel' })
+  .openapi('WorkflowSayNodeModelInput')
+
 const WorkflowToolLocatorSchema = z
   .object({
     tool_id: z.string().openapi({ title: 'Tool Id' }),
@@ -11716,6 +12912,58 @@ const WorkflowToolNodeModelInputSchema = z
   .openapi({ title: 'WorkflowToolNodeModel', required: [] })
   .openapi('WorkflowToolNodeModelInput')
 
+const StateUpdateInputSchema = z
+  .object({
+    type: z
+      .literal('dynamic_variable')
+      .default('dynamic_variable')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+    variable_name: z.string().openapi({ title: 'Variable Name' }),
+    expression: ASTNodeInputSchema,
+    required: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Required',
+        description:
+          'When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.',
+      }),
+  })
+  .openapi({ required: ['variable_name', 'expression'], title: 'StateUpdate' })
+  .openapi('StateUpdateInput')
+
+const WorkflowUpdateStateNodeModelInputSchema = z
+  .object({
+    type: z
+      .literal('update_state')
+      .default('update_state')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+    position: PositionInputSchema.exactOptional().openapi({
+      description: 'Position of the node in the workflow.',
+    }),
+    edge_order: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        title: 'Edge Order',
+        description: 'The ids of outgoing edges in the order they should be evaluated.',
+      }),
+    label: z
+      .string()
+      .openapi({
+        title: 'Label',
+        description: 'Human-readable label for the node used throughout the UI.',
+      }),
+    updates: z
+      .array(StateUpdateInputSchema)
+      .openapi({ title: 'Updates', description: 'List of state updates to apply.' }),
+  })
+  .openapi({ required: ['label', 'updates'], title: 'WorkflowUpdateStateNodeModel' })
+  .openapi('WorkflowUpdateStateNodeModelInput')
+
 const WorkflowStartProcedureNodeModelInputSchema = z
   .object({
     type: z
@@ -11758,7 +13006,9 @@ type AgentWorkflowRequestModelType = {
       | z.infer<typeof WorkflowPhoneNumberNodeModelInputSchema>
       | z.infer<typeof WorkflowOverrideAgentNodeModelInputSchema>
       | z.infer<typeof WorkflowStandaloneAgentNodeModelInputSchema>
+      | z.infer<typeof WorkflowSayNodeModelInputSchema>
       | z.infer<typeof WorkflowToolNodeModelInputSchema>
+      | z.infer<typeof WorkflowUpdateStateNodeModelInputSchema>
       | z.infer<typeof WorkflowStartProcedureNodeModelInputSchema>
   }
   prevent_subagent_loops?: boolean
@@ -11791,8 +13041,15 @@ const AgentWorkflowRequestModelSchema: z.ZodType<AgentWorkflowRequestModelType> 
             WorkflowStandaloneAgentNodeModelInputSchema.openapi({
               description: 'Transfer the conversation to a standalone agent.',
             }),
+            WorkflowSayNodeModelInputSchema.openapi({
+              description:
+                'Say a predefined literal message or generate a single LLM response according to a given prompt.',
+            }),
             WorkflowToolNodeModelInputSchema.openapi({
               description: 'Executes one or more tools in parallel.',
+            }),
+            WorkflowUpdateStateNodeModelInputSchema.openapi({
+              description: 'Applies updates to the conversation state.',
             }),
             WorkflowStartProcedureNodeModelInputSchema.openapi({
               description: 'Starts a procedure, then continues along its outgoing edges.',
@@ -11805,10 +13062,12 @@ const AgentWorkflowRequestModelSchema: z.ZodType<AgentWorkflowRequestModelType> 
                 end: '#/components/schemas/WorkflowEndNodeModel-Input',
                 override_agent: '#/components/schemas/WorkflowOverrideAgentNodeModel-Input',
                 phone_number: '#/components/schemas/WorkflowPhoneNumberNodeModel-Input',
+                say: '#/components/schemas/WorkflowSayNodeModel-Input',
                 standalone_agent: '#/components/schemas/WorkflowStandaloneAgentNodeModel-Input',
                 start: '#/components/schemas/WorkflowStartNodeModel-Input',
                 start_procedure: '#/components/schemas/WorkflowStartProcedureNodeModel-Input',
                 tool: '#/components/schemas/WorkflowToolNodeModel-Input',
+                update_state: '#/components/schemas/WorkflowUpdateStateNodeModel-Input',
               },
             },
           }),
@@ -11958,6 +13217,22 @@ const ObjectJsonSchemaPropertyOutputSchema: z.ZodType<ObjectJsonSchemaPropertyOu
         required_constraints: z
           .union([RequiredConstraintsSchema, z.null().nullable()])
           .exactOptional(),
+        additional_properties: z
+          .union([
+            z.xor([
+              LiteralJsonSchemaPropertySchema,
+              ObjectJsonSchemaPropertyOutputSchema,
+              ArrayJsonSchemaPropertyOutputSchema,
+              AnyOfJsonSchemaPropertyOutputSchema,
+            ]),
+            z.null().nullable(),
+          ])
+          .exactOptional()
+          .openapi({
+            title: 'Additional Properties',
+            description:
+              "Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.",
+          }),
       })
       .openapi({ title: 'ObjectJsonSchemaProperty', required: [] }),
   )
@@ -12252,6 +13527,26 @@ const TwilioTransferOutputSchema = z
 
 const SIPColdConferenceTransferConfigOutputSchema = z
   .object({
+    custom_sip_headers: z
+      .array(
+        z
+          .xor([CustomSIPHeaderSchema, CustomSIPHeaderWithDynamicVariableSchema])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                dynamic: '#/components/schemas/CustomSIPHeaderWithDynamicVariable',
+                static: '#/components/schemas/CustomSIPHeader',
+              },
+            },
+          }),
+      )
+      .max(20)
+      .openapi({
+        title: 'Custom Sip Headers',
+        description:
+          'Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.',
+      }),
     transfer_destination: z
       .discriminatedUnion('type', [
         PhoneDestinationOutputSchema,
@@ -12272,7 +13567,10 @@ const SIPColdConferenceTransferConfigOutputSchema = z
       .default('sip_cold_conference_transfer')
       .openapi({ title: 'Type' }),
   })
-  .openapi({ required: ['transfer_destination', 'type'], title: 'SIPColdConferenceTransferConfig' })
+  .openapi({
+    required: ['custom_sip_headers', 'transfer_destination', 'type'],
+    title: 'SIPColdConferenceTransferConfig',
+  })
   .openapi('SIPColdConferenceTransferConfigOutput')
 
 const SipUriDestinationOutputSchema = z
@@ -14838,6 +16136,10 @@ const TransferToNumberResultSipSuccessModelSchema = z
     transfer_number: z.string().openapi({ title: 'Transfer Number' }),
     reason: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Reason' }),
     note: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Note' }),
+    conference_transfer_sip_call_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Conference Transfer Sip Call Id' }),
   })
   .openapi({ required: ['transfer_number'], title: 'TransferToNumberResultSipSuccessModel' })
   .openapi('TransferToNumberResultSipSuccessModel')
@@ -14910,6 +16212,10 @@ const TransferToNumberResultErrorModelSchema = z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({ title: 'Details' }),
+    conference_transfer_sip_call_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Conference Transfer Sip Call Id' }),
   })
   .openapi({ required: ['error'], title: 'TransferToNumberResultErrorModel' })
   .openapi('TransferToNumberResultErrorModel')
@@ -15549,6 +16855,10 @@ const LLMInputOutputTokensUsageSchema = z
     output_total: LLMTokensCategoryUsageSchema.exactOptional().openapi({
       description: 'Output (completion) tokens.',
     }),
+    output_total_reasoning_portion: LLMTokensCategoryUsageSchema.exactOptional().openapi({
+      description:
+        'Subset of `output_total` spent on reasoning, when the provider reports it. Informational; already charged as part of `output_total`.',
+    }),
   })
   .openapi({ title: 'LLMInputOutputTokensUsage', required: [] })
   .openapi('LLMInputOutputTokensUsage')
@@ -15568,7 +16878,7 @@ const LLMUsageOutputSchema = z
   .openapi('LLMUsageOutput')
 
 const TranscriptPlatformEventSchema = z
-  .enum(['user_turn_timeout', 'skip_turn_wait_elapsed'])
+  .enum(['user_turn_timeout', 'skip_turn_wait_elapsed', 'turn_stopped'])
   .openapi({ title: 'TranscriptPlatformEvent' })
   .openapi('TranscriptPlatformEvent')
 
@@ -16923,7 +18233,7 @@ const ConversationalConfigAPIModelWorkflowOverrideOutputSchema: z.ZodType<Conver
         },
         asr: {
           keywords: ['hello', 'world'],
-          provider: 'scribe_realtime',
+          provider: 'scribe_v3_live',
           quality: 'high',
           user_input_audio_format: 'pcm_16000',
         },
@@ -17140,6 +18450,143 @@ const WorkflowStandaloneAgentNodeModelOutputSchema = z
   })
   .openapi('WorkflowStandaloneAgentNodeModelOutput')
 
+const SayNodeLiteralMessageOutputSchema = z
+  .object({
+    type: z.literal('literal').default('literal').openapi({ title: 'Type' }),
+    text: z
+      .string()
+      .min(1)
+      .openapi({ title: 'Text', description: 'Literal text message to be spoken by the agent.' }),
+    text_translations: z
+      .record(z.string(), TranslatedStringSchema)
+      .openapi({ title: 'Text Translations', description: 'Translations for the text field' }),
+  })
+  .openapi({ required: ['type', 'text', 'text_translations'], title: 'SayNodeLiteralMessage' })
+  .openapi('SayNodeLiteralMessageOutput')
+
+const SayNodePromptMessageOutputSchema = z
+  .object({
+    type: z.literal('prompt').default('prompt').openapi({ title: 'Type' }),
+    prompt: z
+      .string()
+      .openapi({
+        title: 'Prompt',
+        description: 'LLM prompt describing what message should be generated.',
+      }),
+  })
+  .openapi({ required: ['type', 'prompt'], title: 'SayNodePromptMessage' })
+  .openapi('SayNodePromptMessageOutput')
+
+type WorkflowSayNodeModelOutputType = {
+  type: 'say'
+  position: z.infer<typeof PositionOutputSchema>
+  edge_order: string[]
+  conversation_config: z.infer<typeof ConversationalConfigAPIModelWorkflowOverrideOutputSchema>
+  additional_prompt: string
+  additional_knowledge_base: z.infer<typeof KnowledgeBaseLocatorSchema>[]
+  additional_tool_ids: string[]
+  label: string
+  message:
+    | z.infer<typeof SayNodeLiteralMessageOutputSchema>
+    | z.infer<typeof SayNodePromptMessageOutputSchema>
+  wait_for_speech_completion: boolean
+  wait_for_user_response: boolean
+}
+
+const WorkflowSayNodeModelOutputSchema: z.ZodType<WorkflowSayNodeModelOutputType> = z
+  .object({
+    type: z.literal('say').default('say').openapi({ title: 'Type' }),
+    position: PositionOutputSchema.openapi({
+      description: 'Position of the node in the workflow.',
+    }),
+    edge_order: z
+      .array(z.string())
+      .openapi({
+        title: 'Edge Order',
+        description: 'The ids of outgoing edges in the order they should be evaluated.',
+      }),
+    conversation_config: ConversationalConfigAPIModelWorkflowOverrideOutputSchema.openapi({
+      description:
+        'Configuration overrides applied while the subagent is conducting the conversation.',
+    }),
+    additional_prompt: z
+      .string()
+      .openapi({
+        title: 'Additional Prompt',
+        description:
+          "Specific goal for this subagent. It will be added to the system prompt and can be used to further refine the agent's behavior in this specific context.",
+      }),
+    additional_knowledge_base: z
+      .array(KnowledgeBaseLocatorSchema)
+      .openapi({
+        title: 'Additional Knowledge Base',
+        description:
+          "Additional knowledge base documents that the subagent has access to. These will be used in addition to the main agent's documents.",
+      }),
+    additional_tool_ids: z
+      .array(z.string())
+      .openapi({
+        title: 'Additional Tool Ids',
+        description:
+          "IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.",
+      }),
+    label: z
+      .string()
+      .openapi({
+        title: 'Label',
+        description: 'Human-readable label for the node used throughout the UI.',
+      }),
+    message: z
+      .discriminatedUnion('type', [
+        SayNodeLiteralMessageOutputSchema,
+        SayNodePromptMessageOutputSchema,
+      ])
+      .openapi({
+        title: 'Message',
+        description: 'Message to be said by this node.',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            literal: '#/components/schemas/SayNodeLiteralMessage-Output',
+            prompt: '#/components/schemas/SayNodePromptMessage-Output',
+          },
+        },
+      }),
+    wait_for_speech_completion: z
+      .boolean()
+      .default(false)
+      .openapi({
+        title: 'Wait For Speech Completion',
+        description:
+          'When enabled, the say node will wait for the speech output to be fully delivered before progressing to the next node in the workflow.',
+      }),
+    wait_for_user_response: z
+      .boolean()
+      .default(false)
+      .openapi({
+        title: 'Wait For User Response',
+        description:
+          'When enabled, the say node speaks its message and then waits for the user to respond before evaluating outgoing edges and progressing. On silence, advances after the conversation turn timeout.',
+      }),
+  })
+  .openapi({
+    required: [
+      'type',
+      'position',
+      'edge_order',
+      'conversation_config',
+      'additional_prompt',
+      'additional_knowledge_base',
+      'additional_tool_ids',
+      'label',
+      'message',
+      'wait_for_speech_completion',
+      'wait_for_user_response',
+    ],
+    title: 'WorkflowSayNodeModel',
+  })
+  .openapi('WorkflowSayNodeModelOutput')
+
 const WorkflowToolNodeModelOutputSchema = z
   .object({
     type: z.literal('tool').default('tool').openapi({ title: 'Type' }),
@@ -17165,6 +18612,51 @@ const WorkflowToolNodeModelOutputSchema = z
     title: 'WorkflowToolNodeModel',
   })
   .openapi('WorkflowToolNodeModelOutput')
+
+const StateUpdateOutputSchema = z
+  .object({
+    type: z.literal('dynamic_variable').default('dynamic_variable').openapi({ title: 'Type' }),
+    variable_name: z.string().openapi({ title: 'Variable Name' }),
+    expression: ASTNodeOutputSchema,
+    required: z
+      .boolean()
+      .default(true)
+      .openapi({
+        title: 'Required',
+        description:
+          'When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.',
+      }),
+  })
+  .openapi({ required: ['type', 'variable_name', 'expression', 'required'], title: 'StateUpdate' })
+  .openapi('StateUpdateOutput')
+
+const WorkflowUpdateStateNodeModelOutputSchema = z
+  .object({
+    type: z.literal('update_state').default('update_state').openapi({ title: 'Type' }),
+    position: PositionOutputSchema.openapi({
+      description: 'Position of the node in the workflow.',
+    }),
+    edge_order: z
+      .array(z.string())
+      .openapi({
+        title: 'Edge Order',
+        description: 'The ids of outgoing edges in the order they should be evaluated.',
+      }),
+    label: z
+      .string()
+      .openapi({
+        title: 'Label',
+        description: 'Human-readable label for the node used throughout the UI.',
+      }),
+    updates: z
+      .array(StateUpdateOutputSchema)
+      .openapi({ title: 'Updates', description: 'List of state updates to apply.' }),
+  })
+  .openapi({
+    required: ['type', 'position', 'edge_order', 'label', 'updates'],
+    title: 'WorkflowUpdateStateNodeModel',
+  })
+  .openapi('WorkflowUpdateStateNodeModelOutput')
 
 const WorkflowStartProcedureNodeModelOutputSchema = z
   .object({
@@ -17203,7 +18695,9 @@ type AgentWorkflowResponseModelType = {
       | z.infer<typeof WorkflowPhoneNumberNodeModelOutputSchema>
       | z.infer<typeof WorkflowOverrideAgentNodeModelOutputSchema>
       | z.infer<typeof WorkflowStandaloneAgentNodeModelOutputSchema>
+      | z.infer<typeof WorkflowSayNodeModelOutputSchema>
       | z.infer<typeof WorkflowToolNodeModelOutputSchema>
+      | z.infer<typeof WorkflowUpdateStateNodeModelOutputSchema>
       | z.infer<typeof WorkflowStartProcedureNodeModelOutputSchema>
   }
   prevent_subagent_loops: boolean
@@ -17225,7 +18719,7 @@ type ArrayJsonSchemaPropertyInputType = {
   property_kind?: 'array' | 'object'
   description?: string
   dynamic_variable?: string
-  constant_value?: unknown[] | null
+  constant_value?: any[] | null
   is_omitted?: boolean
   type?: 'array'
   items?:
@@ -17238,7 +18732,7 @@ type ArrayJsonSchemaPropertyInputType = {
 type ArrayJsonSchemaPropertyOutputType = {
   description?: string
   dynamic_variable?: string
-  constant_value?: unknown[] | null
+  constant_value?: any[] | null
   is_omitted?: boolean
   type?: 'array'
   items?:
@@ -17324,76 +18818,6 @@ const BatchCallStatusSchema = z
   .openapi({ title: 'BatchCallStatus' })
   .openapi('BatchCallStatus')
 
-const TwilioMachineDetectionModeSchema = z
-  .enum(['enable', 'detect_message_end'])
-  .default('enable')
-  .openapi({
-    title: 'TwilioMachineDetectionMode',
-    description:
-      'Which Twilio answering-machine-detection (AMD) mode to request for a call.\n\n`enable` returns a verdict as soon as Twilio can tell a human from a machine.\n`detect_message_end` additionally waits for the greeting to finish, which is what\ndistinguishes the `machine_end_*` verdicts, at the cost of a later result.',
-  })
-  .openapi('TwilioMachineDetectionMode')
-
-const TwilioMachineDetectionActionSchema = z
-  .literal('hang_up')
-  .openapi({ title: 'TwilioMachineDetectionAction' })
-  .openapi('TwilioMachineDetectionAction')
-
-const TwilioAnsweredBySchema = z
-  .enum([
-    'human',
-    'fax',
-    'unknown',
-    'machine_start',
-    'machine_end_beep',
-    'machine_end_silence',
-    'machine_end_other',
-  ])
-  .openapi({
-    title: 'TwilioAnsweredBy',
-    description: 'Carrier-level AMD verdict reported by Twilio via `AnsweredBy`.',
-  })
-  .openapi('TwilioAnsweredBy')
-
-const TwilioMachineDetectionRuleSchema = z
-  .object({
-    action: TwilioMachineDetectionActionSchema,
-    answered_by: z
-      .array(TwilioAnsweredBySchema)
-      .min(1)
-      .openapi({ title: 'Answered By', description: 'Verdicts that trigger the action.' }),
-  })
-  .openapi({
-    required: ['action', 'answered_by'],
-    title: 'TwilioMachineDetectionRule',
-    description: 'Action to take on a live call for the given AMD verdicts.',
-  })
-  .openapi('TwilioMachineDetectionRule')
-
-const TwilioMachineDetectionConfigSchema = z
-  .object({
-    mode: TwilioMachineDetectionModeSchema.default('enable')
-      .exactOptional()
-      .openapi({
-        description:
-          'How thorough the detection should be. `enable` returns a verdict as soon as Twilio can tell a human from a machine. `detect_message_end` also waits for the voicemail greeting to finish, which is what produces the `machine_end_*` verdicts, but returns a result later.',
-      }),
-    actions: z
-      .array(TwilioMachineDetectionRuleSchema)
-      .exactOptional()
-      .openapi({
-        title: 'Actions',
-        description:
-          'Actions to take on the call per AMD verdict. Each action can appear in at most one rule, so list all of its verdicts together. Verdicts without a rule leave the call running.',
-      }),
-  })
-  .openapi({
-    title: 'TwilioMachineDetectionConfig',
-    description: "How to run Twilio's carrier-level answering machine detection (AMD) on a call.",
-    required: [],
-  })
-  .openapi('TwilioMachineDetectionConfig')
-
 const TelephonyCallConfigOutputSchema = z
   .object({
     ringing_timeout_secs: z
@@ -17440,64 +18864,6 @@ const BatchCallRecipientStatusSchema = z
   ])
   .openapi({ title: 'BatchCallRecipientStatus' })
   .openapi('BatchCallRecipientStatus')
-
-const ConversationInitiationSourceSchema = z
-  .enum([
-    'unknown',
-    'android_sdk',
-    'node_js_sdk',
-    'react_native_sdk',
-    'react_sdk',
-    'js_sdk',
-    'python_sdk',
-    'widget',
-    'sip_trunk',
-    'twilio',
-    'exotel',
-    'genesys',
-    'avaya',
-    'audiocodes',
-    'swift_sdk',
-    'whatsapp',
-    'twilio_sms',
-    'flutter_sdk',
-    'unity_sdk',
-    'zendesk_integration',
-    'slack_integration',
-    'telegram_integration',
-    'intercom_integration',
-    'freshdesk_integration',
-    'plain_integration',
-    'salesforce_integration',
-    'template_preview',
-    'genesys_bot_connector',
-    'subagent_tool',
-    'agent_messages_api',
-  ])
-  .default('unknown')
-  .openapi({
-    title: 'ConversationInitiationSource',
-    description: 'Enum representing the possible sources for conversation initiation.',
-  })
-  .openapi('ConversationInitiationSource')
-
-const ConversationInitiationSourceInfoSchema = z
-  .object({
-    source: z
-      .union([ConversationInitiationSourceSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({ description: 'Source of the conversation initiation' }),
-    version: z
-      .union([z.string().max(50), z.null().nullable()])
-      .exactOptional()
-      .openapi({ title: 'Version', description: 'The SDK version number' }),
-  })
-  .openapi({
-    title: 'ConversationInitiationSourceInfo',
-    description: 'Information about the source of conversation initiation',
-    required: [],
-  })
-  .openapi('ConversationInitiationSourceInfo')
 
 const DynamicVariableInternalValueTypeSchema = z.any().openapi('DynamicVariableInternalValueType')
 
@@ -18449,64 +19815,6 @@ type BodySimulatesAConversationV1ConvaiAgentsAgentIdSimulateConversationPostType
   new_turns_limit?: number
 }
 
-const ConversationInitiationClientDataRequestInputSchema = z
-  .object({
-    conversation_config_override: ConversationConfigClientOverrideInputSchema.exactOptional(),
-    custom_llm_extra_body: z
-      .looseObject({})
-      .exactOptional()
-      .openapi({ title: 'Custom Llm Extra Body' }),
-    user_id: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'User Id',
-        description:
-          "ID of the end user participating in this conversation (for agent owner's user identification)",
-      }),
-    source_info: ConversationInitiationSourceInfoSchema.exactOptional(),
-    branch_id: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Branch Id',
-        description: 'ID of the agent branch to use for this conversation',
-      }),
-    environment: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Environment',
-        description: 'Environment to use for resolving environment variables',
-      }),
-    starting_workflow_node_id: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Starting Workflow Node Id',
-        description: 'If set, start the workflow at this node id instead of the default entry',
-      }),
-    procedure_ids: z
-      .union([z.array(z.string()), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Procedure Ids',
-        description:
-          "If set, only these procedures are available to the starting agent. Each ID must be attached to that agent; unknown IDs fail conversation start. An empty list disables all of that agent's procedures. Not applied after an agent transfer. Requires enable_procedure_ids_from_client.",
-      }),
-    start_procedure_ids: z
-      .union([z.array(z.string()), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Start Procedure Ids',
-        description:
-          'If set, these free-form procedures start when the conversation starts. Accepts at most five IDs. Each ID must be available after procedure_ids is applied. Unknown IDs and structured procedures fail conversation start. Requires enable_procedure_ids_from_client.',
-      }),
-    dynamic_variables: z.looseObject({}).exactOptional().openapi({ title: 'Dynamic Variables' }),
-  })
-  .openapi({ title: 'ConversationInitiationClientDataRequest', required: [] })
-  .openapi('ConversationInitiationClientDataRequestInput')
-
 const OutboundCallRecipientSchema = z
   .object({
     id: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Id' }),
@@ -18574,555 +19882,6 @@ type BodySubmitABatchCallRequestV1ConvaiBatchCallingSubmitPostType = {
 
 type BooleanSchemaType = { title?: string | null; description?: string | null; type?: 'boolean' }
 
-const PhoneVoiceConfigOutputSchema = z
-  .object({
-    ringing_timeout_secs: z
-      .int()
-      .min(1)
-      .max(999)
-      .default(60)
-      .exactOptional()
-      .openapi({
-        title: 'Ringing Timeout Secs',
-        description:
-          "How long to ring the recipient before giving up, in seconds. Note that this will also be limited by the provider's own constraints.",
-      }),
-    twilio_call_recording_enabled: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Twilio Call Recording Enabled',
-        description:
-          'Whether to record the call using Twilio call recording. Ignored for non-Twilio providers. Recordings are stored in your Twilio account.',
-      }),
-    twilio_machine_detection: z
-      .union([TwilioMachineDetectionConfigSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        description:
-          "Configuration for Twilio's carrier-level answering machine detection (AMD). Omit or set to null to disable it. Ignored for non-Twilio providers and for inbound calls. The resulting verdict is delivered as its own `answering_machine_detection` webhook event, which requires that event to be enabled on the workspace or agent webhook settings; it is not part of the conversation or the post-call webhook. Detection runs asynchronously so it never delays the start of the conversation, and the verdict can arrive at any point during the call -- with `detect_message_end`, even after it has ended. Twilio bills separately for AMD.",
-      }),
-    mode: z.literal('voice').default('voice').exactOptional().openapi({ title: 'Mode' }),
-  })
-  .openapi({ title: 'PhoneVoiceConfig', required: [] })
-  .openapi('PhoneVoiceConfigOutput')
-
-const PhoneChannelConfigOutputSchema = z
-  .object({
-    channel: z.literal('phone').default('phone').exactOptional().openapi({ title: 'Channel' }),
-    agent_phone_number_id: z
-      .string()
-      .min(1)
-      .max(256)
-      .openapi({ title: 'Agent Phone Number Id', description: 'The phone number to call from.' }),
-    mode_config: PhoneVoiceConfigOutputSchema.exactOptional(),
-  })
-  .openapi({ required: ['agent_phone_number_id'], title: 'PhoneChannelConfig' })
-  .openapi('PhoneChannelConfigOutput')
-
-const WhatsAppVoiceConfigSchema = z
-  .object({
-    mode: z.literal('voice').default('voice').exactOptional().openapi({ title: 'Mode' }),
-    whatsapp_call_permission_request_template_name: z
-      .string()
-      .openapi({
-        title: 'Whatsapp Call Permission Request Template Name',
-        description: 'The approved template that asks the contact for permission to call.',
-      }),
-    whatsapp_call_permission_request_template_language_code: z
-      .string()
-      .openapi({
-        title: 'Whatsapp Call Permission Request Template Language Code',
-        description: 'The language code of that template.',
-      }),
-  })
-  .openapi({
-    required: [
-      'whatsapp_call_permission_request_template_name',
-      'whatsapp_call_permission_request_template_language_code',
-    ],
-    title: 'WhatsAppVoiceConfig',
-  })
-  .openapi('WhatsAppVoiceConfig')
-
-const WhatsAppTemplateComponentButtonSchema = z
-  .object({
-    type: z.string().openapi({ title: 'Type' }),
-    text: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Text' }),
-    url: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Url' }),
-  })
-  .openapi({ required: ['type'], title: 'WhatsAppTemplateComponentButton' })
-  .openapi('WhatsAppTemplateComponentButton')
-
-const WhatsAppTemplateComponentSchema = z
-  .object({
-    type: z.string().openapi({ title: 'Type' }),
-    format: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Format' }),
-    text: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Text' }),
-    buttons: z
-      .union([z.array(WhatsAppTemplateComponentButtonSchema), z.null().nullable()])
-      .exactOptional()
-      .openapi({ title: 'Buttons' }),
-  })
-  .openapi({ required: ['type'], title: 'WhatsAppTemplateComponent' })
-  .openapi('WhatsAppTemplateComponent')
-
-const WhatsAppTemplateSchema = z
-  .object({
-    name: z.string().openapi({ title: 'Name' }),
-    language: z
-      .string()
-      .openapi({
-        title: 'Language',
-        description:
-          'https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/supported-languages',
-      }),
-    parameter_format: z
-      .enum(['POSITIONAL', 'NAMED'])
-      .default('POSITIONAL')
-      .exactOptional()
-      .openapi({ title: 'Parameter Format' }),
-    components: z.array(WhatsAppTemplateComponentSchema).openapi({ title: 'Components' }),
-    category: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Category',
-        description:
-          'https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates/',
-      }),
-  })
-  .openapi({ required: ['name', 'language', 'components'], title: 'WhatsAppTemplate' })
-  .openapi('WhatsAppTemplate')
-
-const WhatsAppMessageConfigSchema = z
-  .object({
-    mode: z.literal('message').default('message').exactOptional().openapi({ title: 'Mode' }),
-    template: WhatsAppTemplateSchema.openapi({
-      description: 'The Meta template as it was approved at submission.',
-    }),
-  })
-  .openapi({ required: ['template'], title: 'WhatsAppMessageConfig' })
-  .openapi('WhatsAppMessageConfig')
-
-const WhatsAppChannelConfigSchema = z
-  .object({
-    channel: z
-      .literal('whatsapp')
-      .default('whatsapp')
-      .exactOptional()
-      .openapi({ title: 'Channel' }),
-    whatsapp_phone_number_id: z
-      .string()
-      .min(1)
-      .openapi({
-        title: 'Whatsapp Phone Number Id',
-        description: 'The WhatsApp phone number to call or message from.',
-      }),
-    mode_config: z
-      .xor([WhatsAppVoiceConfigSchema, WhatsAppMessageConfigSchema])
-      .openapi({
-        title: 'Mode Config',
-        discriminator: {
-          propertyName: 'mode',
-          mapping: {
-            message: '#/components/schemas/WhatsAppMessageConfig',
-            voice: '#/components/schemas/WhatsAppVoiceConfig',
-          },
-        },
-      }),
-  })
-  .openapi({
-    required: ['whatsapp_phone_number_id', 'mode_config'],
-    title: 'WhatsAppChannelConfig',
-  })
-  .openapi('WhatsAppChannelConfig')
-
-const CampaignStatusSchema = z
-  .enum(['active', 'paused', 'stopping', 'stopped', 'completed', 'failed', 'attention'])
-  .openapi({ title: 'CampaignStatus' })
-  .openapi('CampaignStatus')
-
-const IntervalPlacementSchema = z
-  .enum(['start', 'random', 'rotate'])
-  .default('start')
-  .openapi({ title: 'IntervalPlacement' })
-  .openapi('IntervalPlacement')
-
-const RetryPolicySchema = z
-  .object({
-    retry_delay_seconds: z
-      .int()
-      .gt(0)
-      .default(600)
-      .exactOptional()
-      .openapi({
-        title: 'Retry Delay Seconds',
-        description: 'How long to wait before a short retry.',
-      }),
-    max_short_retries: z
-      .int()
-      .min(0)
-      .max(30)
-      .default(1)
-      .exactOptional()
-      .openapi({
-        title: 'Max Short Retries',
-        description:
-          'Retries a calling window allows after a failed call. Once used up, the next retry waits for the following window, which starts afresh.',
-      }),
-    max_total_calls: z
-      .int()
-      .min(1)
-      .max(30)
-      .default(6)
-      .exactOptional()
-      .openapi({
-        title: 'Max Total Calls',
-        description: 'The most calls a lead gets, counting the first.',
-      }),
-    max_callbacks: z
-      .int()
-      .min(0)
-      .max(30)
-      .default(2)
-      .exactOptional()
-      .openapi({
-        title: 'Max Callbacks',
-        description: 'The most callbacks to honor for one number.',
-      }),
-    max_redirects: z
-      .int()
-      .min(0)
-      .max(30)
-      .default(2)
-      .exactOptional()
-      .openapi({
-        title: 'Max Redirects',
-        description: 'The most times a lead follows a request to call another number.',
-      }),
-    interval_placement: IntervalPlacementSchema.default('start')
-      .exactOptional()
-      .openapi({
-        description:
-          'Where in a later calling window a pushed-back call lands: at its `start`, at a `random` time, or `rotate`d `rotate_step_seconds` past where the last call in that window failed.',
-      }),
-    rotate_step_seconds: z
-      .int()
-      .gt(0)
-      .default(900)
-      .exactOptional()
-      .openapi({
-        title: 'Rotate Step Seconds',
-        description: 'How far `rotate` placement moves each call. Only used by `rotate`.',
-      }),
-    max_consecutive_failures_per_number: z
-      .union([z.int().min(1).max(30), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Max Consecutive Failures Per Number',
-        description:
-          'Calls to one number that may fail in a row before the lead moves on to its next listed number, or ends when there is none. An answered call, or a redirect to a new number, restarts the count. Unset leaves only `max_total_calls`.',
-      }),
-  })
-  .openapi({ title: 'RetryPolicy', required: [] })
-  .openapi('RetryPolicy')
-
-const CallingIntervalPolicySchema = z
-  .object({
-    start: z
-      .string()
-      .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
-      .openapi({ title: 'Start', description: 'Local start time, as `HH:MM`.' }),
-    end: z
-      .string()
-      .regex(/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/)
-      .openapi({
-        title: 'End',
-        description: 'Local end time, as `HH:MM`; `24:00` ends at midnight.',
-      }),
-  })
-  .openapi({ required: ['start', 'end'], title: 'CallingIntervalPolicy' })
-  .openapi('CallingIntervalPolicy')
-
-const CallingPeriodPolicySchema = z
-  .object({
-    weekdays: z.array(z.int()).min(1).openapi({ title: 'Weekdays' }),
-    intervals: z
-      .array(CallingIntervalPolicySchema)
-      .min(1)
-      .openapi({
-        title: 'Intervals',
-        description: 'Windows on each of those days. They may not overlap on any day.',
-      }),
-  })
-  .openapi({ required: ['weekdays', 'intervals'], title: 'CallingPeriodPolicy' })
-  .openapi('CallingPeriodPolicy')
-
-const DateOverridePolicySchema = z
-  .object({
-    start_date: z.iso
-      .date()
-      .openapi({ title: 'Start Date', description: 'First local date the override applies on.' }),
-    end_date: z.iso
-      .date()
-      .openapi({
-        title: 'End Date',
-        description: 'Last local date the override applies on, inclusive.',
-      }),
-    intervals: z
-      .array(CallingIntervalPolicySchema)
-      .exactOptional()
-      .openapi({
-        title: 'Intervals',
-        description:
-          'Calling windows on every day from `start_date` to `end_date`, replacing the weekly ones. Empty means no calls on those days.',
-      }),
-    name: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Name' }),
-  })
-  .openapi({ required: ['start_date', 'end_date'], title: 'DateOverridePolicy' })
-  .openapi('DateOverridePolicy')
-
-const DataCollectionPolicySchema = z
-  .object({
-    callback_time: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({ title: 'Callback Time' }),
-    redirect_phone_number: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({ title: 'Redirect Phone Number' }),
-    stop: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Stop' }),
-    mappings: z
-      .record(z.string(), z.string())
-      .exactOptional()
-      .openapi({
-        title: 'Mappings',
-        description:
-          "Copies data collection results into dynamic variables for later calls: each key is a data collection item ID and its value the variable's name.",
-      }),
-  })
-  .openapi({ title: 'DataCollectionPolicy', required: [] })
-  .openapi('DataCollectionPolicy')
-
-const FollowupContextPolicySchema = z
-  .object({
-    call_type: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({ title: 'Call Type', description: 'Pass the call type as `campaign__call_type`.' }),
-    previous_conversation_id: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Previous Conversation Id',
-        description: "Pass the last conversation's ID as `campaign__previous_conversation_id`.",
-      }),
-    previous_summary: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Previous Summary',
-        description: "Pass the last conversation's summary as `campaign__previous_summary`.",
-      }),
-    previous_transcript: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Previous Transcript',
-        description: "Pass the last conversation's transcript as `campaign__previous_transcript`.",
-      }),
-  })
-  .openapi({
-    title: 'FollowupContextPolicy',
-    description: 'Which `campaign__` dynamic variables follow-up calls get.',
-    required: [],
-  })
-  .openapi('FollowupContextPolicy')
-
-const CampaignPolicySnapshotSchema = z
-  .object({
-    timezone: z.string().openapi({ title: 'Timezone' }),
-    retry: RetryPolicySchema,
-    calling_periods: z.array(CallingPeriodPolicySchema).openapi({ title: 'Calling Periods' }),
-    date_overrides: z
-      .array(DateOverridePolicySchema)
-      .exactOptional()
-      .openapi({ title: 'Date Overrides' }),
-    data_collection: DataCollectionPolicySchema,
-    followup_context: FollowupContextPolicySchema,
-  })
-  .openapi({
-    required: ['timezone', 'retry', 'calling_periods', 'data_collection', 'followup_context'],
-    title: 'CampaignPolicySnapshot',
-    description:
-      'The policy the campaign took when it was created, laid out like a submitted `policy`.',
-  })
-  .openapi('CampaignPolicySnapshot')
-
-const CampaignVariantSchema = z
-  .enum(['simple', 'advanced'])
-  .openapi({ title: 'CampaignVariant' })
-  .openapi('CampaignVariant')
-
-const CampaignSourceSchema = z
-  .enum(['ui', 'api'])
-  .openapi({ title: 'CampaignSource' })
-  .openapi('CampaignSource')
-
-const OutboundChannelSchema = z
-  .enum(['phone', 'whatsapp'])
-  .openapi({ title: 'OutboundChannel' })
-  .openapi('OutboundChannel')
-
-const OutboundModeSchema = z
-  .enum(['voice', 'message'])
-  .openapi({ title: 'OutboundMode' })
-  .openapi('OutboundMode')
-
-const RecipientDeliveryCountsSchema = z
-  .object({
-    sent: z.int().default(0).exactOptional().openapi({ title: 'Sent' }),
-    delivered: z.int().default(0).exactOptional().openapi({ title: 'Delivered' }),
-    read: z.int().default(0).exactOptional().openapi({ title: 'Read' }),
-    replied: z.int().default(0).exactOptional().openapi({ title: 'Replied' }),
-    failed: z.int().default(0).exactOptional().openapi({ title: 'Failed' }),
-  })
-  .openapi({ title: 'RecipientDeliveryCounts', required: [] })
-  .openapi('RecipientDeliveryCounts')
-
-const CampaignSummaryCountsSchema = z
-  .object({
-    leads: z.int().openapi({ title: 'Leads' }),
-    terminal_leads: z
-      .int()
-      .openapi({ title: 'Terminal Leads', description: "Leads that won't be called again." }),
-    open_attention: z
-      .int()
-      .openapi({ title: 'Open Attention', description: 'Attention items not yet resolved.' }),
-    delivery: z
-      .union([RecipientDeliveryCountsSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        description: 'How many messages reached each stage; set when getting one message campaign.',
-      }),
-  })
-  .openapi({
-    required: ['leads', 'terminal_leads', 'open_attention'],
-    title: 'CampaignSummaryCounts',
-  })
-  .openapi('CampaignSummaryCounts')
-
-type CampaignResponseType = {
-  campaign_id: string
-  call_name: string
-  agent_id: string
-  channel_config:
-    | z.infer<typeof PhoneChannelConfigOutputSchema>
-    | z.infer<typeof WhatsAppChannelConfigSchema>
-  status: z.infer<typeof CampaignStatusSchema>
-  policy: z.infer<typeof CampaignPolicySnapshotSchema>
-  variant: z.infer<typeof CampaignVariantSchema>
-  source: z.infer<typeof CampaignSourceSchema> | null
-  created_at_unix: number
-  scheduled_time_unix: number | null
-  updated_at_unix: number
-  branch_id: string | null
-  environment: string | null
-  target_concurrency_limit: number | null
-  channel: z.infer<typeof OutboundChannelSchema>
-  mode: z.infer<typeof OutboundModeSchema>
-  counts: z.infer<typeof CampaignSummaryCountsSchema>
-  agent_name: string
-}
-
-const CampaignResponseSchema: z.ZodType<CampaignResponseType> = z
-  .object({
-    campaign_id: z.string().openapi({ title: 'Campaign Id' }),
-    call_name: z.string().openapi({ title: 'Call Name', description: "The campaign's name." }),
-    agent_id: z.string().openapi({ title: 'Agent Id' }),
-    channel_config: z
-      .xor([PhoneChannelConfigOutputSchema, WhatsAppChannelConfigSchema])
-      .openapi({
-        title: 'Channel Config',
-        discriminator: {
-          propertyName: 'channel',
-          mapping: {
-            phone: '#/components/schemas/PhoneChannelConfig-Output',
-            whatsapp: '#/components/schemas/WhatsAppChannelConfig',
-          },
-        },
-      }),
-    status: CampaignStatusSchema.openapi({
-      description:
-        "`attention` means an open attention item holds back some of the campaign's calls while the rest go ahead. `stopping` means queued calls are cancelled and calls already placed are finishing.",
-    }),
-    policy: CampaignPolicySnapshotSchema.openapi({
-      description: 'The policy the campaign took when it was created.',
-    }),
-    variant: CampaignVariantSchema,
-    source: z
-      .union([CampaignSourceSchema, z.null().nullable()])
-      .openapi({ description: 'Whether the campaign was created in the app or through the API.' }),
-    created_at_unix: z.int().openapi({ title: 'Created At Unix' }),
-    scheduled_time_unix: z
-      .union([z.int(), z.null().nullable()])
-      .openapi({
-        title: 'Scheduled Time Unix',
-        description: 'When the campaign starts calling; unset to start once created.',
-      }),
-    updated_at_unix: z.int().openapi({ title: 'Updated At Unix' }),
-    branch_id: z
-      .union([z.string(), z.null().nullable()])
-      .openapi({ title: 'Branch Id', description: 'The agent branch the campaign calls with.' }),
-    environment: z
-      .union([z.string(), z.null().nullable()])
-      .openapi({
-        title: 'Environment',
-        description: "The environment the agent's environment variables resolve in.",
-      }),
-    target_concurrency_limit: z
-      .union([z.int(), z.null().nullable()])
-      .openapi({
-        title: 'Target Concurrency Limit',
-        description: 'The most calls the campaign places at once.',
-      }),
-    channel: OutboundChannelSchema,
-    mode: OutboundModeSchema,
-    counts: CampaignSummaryCountsSchema,
-    agent_name: z.string().default('').openapi({ title: 'Agent Name' }),
-  })
-  .openapi({
-    required: [
-      'campaign_id',
-      'call_name',
-      'agent_id',
-      'channel_config',
-      'status',
-      'policy',
-      'variant',
-      'source',
-      'created_at_unix',
-      'scheduled_time_unix',
-      'updated_at_unix',
-      'branch_id',
-      'environment',
-      'target_concurrency_limit',
-      'channel',
-      'mode',
-      'counts',
-      'agent_name',
-    ],
-    title: 'CampaignResponse',
-  })
-  .openapi('CampaignResponse')
-
 type CampaignPageResponseType = {
   campaigns: z.infer<typeof CampaignResponseSchema>[]
   next_cursor: string | null
@@ -19153,8 +19912,15 @@ const AgentWorkflowResponseModelSchema: z.ZodType<AgentWorkflowResponseModelType
             WorkflowStandaloneAgentNodeModelOutputSchema.openapi({
               description: 'Transfer the conversation to a standalone agent.',
             }),
+            WorkflowSayNodeModelOutputSchema.openapi({
+              description:
+                'Say a predefined literal message or generate a single LLM response according to a given prompt.',
+            }),
             WorkflowToolNodeModelOutputSchema.openapi({
               description: 'Executes one or more tools in parallel.',
+            }),
+            WorkflowUpdateStateNodeModelOutputSchema.openapi({
+              description: 'Applies updates to the conversation state.',
             }),
             WorkflowStartProcedureNodeModelOutputSchema.openapi({
               description: 'Starts a procedure, then continues along its outgoing edges.',
@@ -19167,10 +19933,12 @@ const AgentWorkflowResponseModelSchema: z.ZodType<AgentWorkflowResponseModelType
                 end: '#/components/schemas/WorkflowEndNodeModel-Output',
                 override_agent: '#/components/schemas/WorkflowOverrideAgentNodeModel-Output',
                 phone_number: '#/components/schemas/WorkflowPhoneNumberNodeModel-Output',
+                say: '#/components/schemas/WorkflowSayNodeModel-Output',
                 standalone_agent: '#/components/schemas/WorkflowStandaloneAgentNodeModel-Output',
                 start: '#/components/schemas/WorkflowStartNodeModel-Output',
                 start_procedure: '#/components/schemas/WorkflowStartProcedureNodeModel-Output',
                 tool: '#/components/schemas/WorkflowToolNodeModel-Output',
+                update_state: '#/components/schemas/WorkflowUpdateStateNodeModel-Output',
               },
             },
           }),
@@ -19828,6 +20596,15 @@ const ConversationConfigOutputSchema = z
         title: 'Max Duration Seconds',
         description: 'The maximum duration of a conversation in seconds',
         'x-convai-client-override': true,
+      }),
+    max_duration_warning_seconds: z
+      .union([z.int().min(1), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Max Duration Warning Seconds',
+        description:
+          'How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.',
+        'x-convai-override-disallowed': true,
       }),
     client_events: z
       .array(ClientEventSchema)
@@ -20714,6 +21491,12 @@ const WidgetConfigOutputSchema = z
         title: 'Transcript Speech Sync Enabled',
         description: 'Whether voice call transcripts are revealed as the agent speaks',
       }),
+    layout: WidgetLayoutSchema.default('default')
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether the widget floats over a corner of the page or opens as a full-height side panel',
+      }),
     language_selector: z
       .boolean()
       .default(false)
@@ -20939,6 +21722,54 @@ const GuardrailsV1OutputSchema = z
   .openapi({ title: 'GuardrailsV1', required: [] })
   .openapi('GuardrailsV1Output')
 
+const IdentityPolicyOutputSchema = z
+  .object({
+    rules: z
+      .array(IdentityPolicyRuleSchema)
+      .min(1)
+      .openapi({
+        title: 'Rules',
+        description:
+          "The end user is recognized when any rule matches. `workspace_asserted`: ids your backend sends through the API, your webhooks or your own app. `challenge_verified`: identities the user proved through a challenge. `provider_asserted`: platform-provided ids, the account a user messages from as the platform (Slack, WhatsApp, Telegram) reports it; ElevenLabs does not verify who uses the account. `unverified`: identities nobody verified, such as a caller's phone number, which can be spoofed.",
+      }),
+  })
+  .openapi({
+    required: ['rules'],
+    title: 'IdentityPolicy',
+    description:
+      'Which end users an agent feature recognizes. Each feature that acts for an end\nuser embeds its own, with its own default.',
+  })
+  .openapi('IdentityPolicyOutput')
+
+const UserMemorySettingsOutputSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Enabled',
+        description:
+          "Whether this agent reads and writes what it remembers about its users. User memories are for business or professional use only, and their use is covered by the ElevenLabs Data Processing Addendum. Each agent remembers its users apart: no agent reads what another learned. Memories are built from the agent's stored conversations, so a value its conversation history redaction removes is never remembered. Keeping special category data in memories requires a lawful basis and the notices and consents the DPA and the ElevenAgent Terms require; health data also requires a HIPAA BAA that permits processing it. Tell end users that the agent remembers them across conversations and give them a way to opt out; erase a user's memories with the Erase User Memory endpoint.",
+      }),
+    scale: UserMemoryScaleSchema.default('balanced')
+      .exactOptional()
+      .openapi({
+        description:
+          "How much of the user's history the agent carries into the prompt: remembered facts plus verbatim transcript from earlier conversations. `minimal` keeps the facts and a short window of recent conversation, for high-volume short conversations. `balanced` suits most agents. `maximum` carries as much recent conversation as fits. Larger scales cost more prompt tokens per turn, but tend to remember intricate details better.",
+      }),
+    identity_policy: IdentityPolicyOutputSchema.exactOptional().openapi({
+      description:
+        'Which end users memories recognize. By default only ids your backend sends; `provider_asserted` (platform-provided ids, matched only within the workspace) can be added. `unverified` and `challenge_verified` are not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require.',
+    }),
+  })
+  .openapi({
+    title: 'UserMemorySettings',
+    description: 'Whether an agent remembers its end users, and how much of it it carries.',
+    required: [],
+  })
+  .openapi('UserMemorySettingsOutput')
+
 const PrivacyConfigOutputSchema = z
   .object({
     record_voice: z
@@ -20988,6 +21819,10 @@ const PrivacyConfigOutputSchema = z
       ConversationHistoryRedactionConfigSchema.exactOptional().openapi({
         description: 'Config for PII redaction in the conversation history',
       }),
+    user_memory: UserMemorySettingsOutputSchema.exactOptional().openapi({
+      description:
+        'Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.',
+    }),
   })
   .openapi({
     title: 'PrivacyConfig',
@@ -21639,6 +22474,16 @@ const ProcedureTypeSchema = z
   .openapi({ title: 'ProcedureType' })
   .openapi('ProcedureType')
 
+const ProcedureVisibilityOutputSchema = z
+  .object({
+    expression: ASTNodeOutputSchema.openapi({
+      description:
+        'Condition on dynamic variables. The procedure is visible to the agent in its procedure menu only while this evaluates to true.',
+    }),
+  })
+  .openapi({ required: ['expression'], title: 'ProcedureVisibility' })
+  .openapi('ProcedureVisibilityOutput')
+
 const ProcedureRefResponseModelSchema = z
   .object({
     procedure_id: z.string().openapi({ title: 'Procedure Id', description: 'Procedure ID' }),
@@ -21655,9 +22500,7 @@ const ProcedureRefResponseModelSchema = z
       .default('')
       .exactOptional()
       .openapi({ title: 'Name', description: 'Procedure name' }),
-    type: ProcedureTypeSchema.default('free_form')
-      .exactOptional()
-      .openapi({ description: 'Procedure type' }),
+    type: ProcedureTypeSchema.openapi({ description: 'Procedure type' }),
     trigger: z
       .string()
       .default('')
@@ -21709,9 +22552,16 @@ const ProcedureRefResponseModelSchema = z
         title: 'Folder Parent Id',
         description: 'Procedure ID of the folder this procedure is placed in. None means root.',
       }),
+    visibility: z
+      .union([ProcedureVisibilityOutputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.',
+      }),
   })
   .openapi({
-    required: ['procedure_id'],
+    required: ['procedure_id', 'type'],
     title: 'ProcedureRefResponseModel',
     example: {
       name: 'Customer Support Procedure',
@@ -22104,6 +22954,10 @@ const ConversationHistorySIPTrunkingPhoneCallModelSchema = z
       .exactOptional()
       .openapi({ title: 'Call Id' }),
     call_sid: z.string().openapi({ title: 'Call Sid' }),
+    conference_transfer_sip_call_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Conference Transfer Sip Call Id' }),
     sip_header_dynamic_variables: z
       .record(z.string(), z.string())
       .exactOptional()
@@ -22277,6 +23131,33 @@ const ZendeskPlatformMetadataSchema = z
   .openapi({ required: ['ticket_id'], title: 'ZendeskPlatformMetadata' })
   .openapi('ZendeskPlatformMetadata')
 
+const SlackPlatformMetadataSchema = z
+  .object({
+    conversation_initiation_source: z
+      .literal('slack_integration')
+      .default('slack_integration')
+      .exactOptional()
+      .openapi({ title: 'Conversation Initiation Source' }),
+    channel_id: z.string().openapi({ title: 'Channel Id' }),
+    thread_ts: z.string().openapi({ title: 'Thread Ts' }),
+    slack_user_id: z.string().openapi({ title: 'Slack User Id' }),
+    team_id: z.string().openapi({ title: 'Team Id' }),
+    trigger_message_ts: z.string().openapi({ title: 'Trigger Message Ts' }),
+    channel_type: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Channel Type' }),
+  })
+  .openapi({
+    required: [
+      'channel_id',
+      'thread_ts',
+      'slack_user_id',
+      'team_id',
+      'trigger_message_ts',
+      'channel_type',
+    ],
+    title: 'SlackPlatformMetadata',
+  })
+  .openapi('SlackPlatformMetadata')
+
 const AsyncConversationMetadataSchema = z
   .object({
     delivery_status: z.enum(['pending', 'success', 'failed']).openapi({ title: 'Delivery Status' }),
@@ -22307,12 +23188,17 @@ const AsyncConversationMetadataSchema = z
     platform_metadata: z
       .union([
         z
-          .xor([PlainPlatformMetadataSchema, ZendeskPlatformMetadataSchema])
+          .xor([
+            PlainPlatformMetadataSchema,
+            ZendeskPlatformMetadataSchema,
+            SlackPlatformMetadataSchema,
+          ])
           .openapi({
             discriminator: {
               propertyName: 'conversation_initiation_source',
               mapping: {
                 plain_integration: '#/components/schemas/PlainPlatformMetadata',
+                slack_integration: '#/components/schemas/SlackPlatformMetadata',
                 zendesk_integration: '#/components/schemas/ZendeskPlatformMetadata',
               },
             },
@@ -25817,6 +26703,14 @@ type ObjectJsonSchemaPropertyInputType = {
       | z.infer<typeof AnyOfJsonSchemaPropertyInputSchema>
   }
   required_constraints?: z.infer<typeof RequiredConstraintsSchema> | null
+  additional_properties?:
+    | (
+        | z.infer<typeof LiteralJsonSchemaPropertySchema>
+        | ObjectJsonSchemaPropertyInputType
+        | z.infer<typeof ArrayJsonSchemaPropertyInputSchema>
+        | z.infer<typeof AnyOfJsonSchemaPropertyInputSchema>
+      )
+    | null
 }
 
 type ObjectJsonSchemaPropertyOutputType = {
@@ -25834,6 +26728,14 @@ type ObjectJsonSchemaPropertyOutputType = {
       | z.infer<typeof AnyOfJsonSchemaPropertyOutputSchema>
   }
   required_constraints?: z.infer<typeof RequiredConstraintsSchema> | null
+  additional_properties?:
+    | (
+        | z.infer<typeof LiteralJsonSchemaPropertySchema>
+        | ObjectJsonSchemaPropertyOutputType
+        | z.infer<typeof ArrayJsonSchemaPropertyOutputSchema>
+        | z.infer<typeof AnyOfJsonSchemaPropertyOutputSchema>
+      )
+    | null
 }
 
 type ObjectSchemaType = {
@@ -27881,54 +28783,6 @@ type RunAgentTestsRequestModelType = {
   repeat_count?: number
 }
 
-const SubmitCampaignRecipientSchema = z
-  .object({
-    phone_number: z
-      .union([z.string().max(64), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Phone Number',
-        description: 'The number to call, in E.164 format such as `+14155550100`.',
-      }),
-    phone_numbers: z
-      .union([z.array(z.string()).max(5), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Phone Numbers',
-        description:
-          'More numbers to call, in order after `phone_number`. The lead moves on to the next one when calls to its current number keep failing.',
-      }),
-    whatsapp_user_id: z
-      .union([z.string().max(256), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Whatsapp User Id',
-        description:
-          "The contact's WhatsApp user ID. WhatsApp campaigns use it instead of the phone numbers.",
-      }),
-    id: z
-      .union([z.string().max(256), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Id',
-        description: "Your identifier for the recipient, returned as its lead's `recipient_id`.",
-      }),
-    timezone_override: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Timezone Override',
-        description:
-          "IANA timezone to read the calling windows and callback times in for this recipient, overriding the campaign's.",
-      }),
-    conversation_initiation_client_data: z
-      .union([ConversationInitiationClientDataRequestInputSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({ description: "Dynamic variables and overrides for this recipient's calls." }),
-  })
-  .openapi({ title: 'SubmitCampaignRecipient', required: [] })
-  .openapi('SubmitCampaignRecipient')
-
 const PhoneVoiceConfigInputSchema = z
   .object({
     ringing_timeout_secs: z
@@ -29825,6 +30679,31 @@ const AddKnowledgeBaseResponseModelSchema = z
   .openapi({ required: ['id', 'name'], title: 'AddKnowledgeBaseResponseModel' })
   .openapi('AddKnowledgeBaseResponseModel')
 
+const AddLeadsRequestSchema: z.ZodType<AddLeadsRequestType> = z
+  .object({
+    recipients: z
+      .array(SubmitCampaignRecipientSchema)
+      .min(1)
+      .max(10000)
+      .openapi({
+        title: 'Recipients',
+        description:
+          'Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.',
+      }),
+  })
+  .openapi({ required: ['recipients'], title: 'AddLeadsRequest' })
+  .openapi('AddLeadsRequest')
+
+const AddLeadsResponseSchema: z.ZodType<AddLeadsResponseType> = z
+  .object({
+    campaign: CampaignResponseSchema,
+    added: z
+      .int()
+      .openapi({ title: 'Added', description: "Recipients the campaign didn't have yet." }),
+  })
+  .openapi({ required: ['campaign', 'added'], title: 'AddLeadsResponse' })
+  .openapi('AddLeadsResponse')
+
 const ProjectResponseModelSchema = z
   .object({
     project_id: z.string().openapi({ title: 'Project Id', description: 'The ID of the project.' }),
@@ -30618,6 +31497,13 @@ const AutoRebaseAttemptSchema = z
 
 const BranchSyncStatusSchema = z
   .object({
+    branch_id: z
+      .string()
+      .openapi({
+        title: 'Branch Id',
+        description:
+          'ID of the branch this branch is kept in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.',
+      }),
     last_attempt: z
       .union([AutoRebaseAttemptSchema, z.null().nullable()])
       .exactOptional()
@@ -30626,7 +31512,7 @@ const BranchSyncStatusSchema = z
           "Latest automatic attempt to pull the synced branch's new versions in, run after each of them. Null when none has run since sync was turned on.",
       }),
   })
-  .openapi({ title: 'BranchSyncStatus', required: [] })
+  .openapi({ required: ['branch_id'], title: 'BranchSyncStatus' })
   .openapi('BranchSyncStatus')
 
 const AgentVersionParentsSchema = z
@@ -30709,7 +31595,7 @@ const AgentBranchResponseSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.',
+          'Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.',
       }),
     access_info: z
       .union([ResourceAccessInfoSchema, z.null().nullable()])
@@ -30766,7 +31652,7 @@ const AgentBranchSummarySchema = z
       .exactOptional()
       .openapi({
         description:
-          'Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.',
+          'Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.',
       }),
     access_info: z
       .union([ResourceAccessInfoSchema, z.null().nullable()])
@@ -30784,6 +31670,14 @@ const AgentBranchSummarySchema = z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({ title: 'Parent Branch Id', description: 'ID of the parent branch' }),
+    base_branch_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Base Branch Id',
+        description:
+          'ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.',
+      }),
     draft_exists: z
       .boolean()
       .default(false)
@@ -30817,7 +31711,7 @@ const AgentBranchSummarySchema = z
       .openapi({
         title: 'Commits Ahead',
         description:
-          'Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).',
+          'Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).',
       }),
     commits_behind: z
       .union([z.int(), z.null().nullable()])
@@ -30825,7 +31719,7 @@ const AgentBranchSummarySchema = z
       .openapi({
         title: 'Commits Behind',
         description:
-          'Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).',
+          'Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).',
       }),
     merged_into_branch_id: z
       .union([z.string(), z.null().nullable()])
@@ -31667,7 +32561,7 @@ const AgentOutputErrorSchema = z
   .openapi('AgentOutputError')
 
 const AgentOutputStatusSchema = z
-  .enum(['in_progress', 'completed', 'requires_action', 'failed', 'timed_out'])
+  .enum(['in_progress', 'completed', 'requires_action', 'failed', 'timed_out', 'interrupted'])
   .openapi({ title: 'AgentOutputStatus' })
   .openapi('AgentOutputStatus')
 
@@ -33328,6 +34222,8 @@ const AudioWithTimestampsResponseModelSchema = z
 const AuditActivityNameSchema = z
   .enum([
     'Account Security Change',
+    'Agents User Deleted',
+    'Agents User Exported',
     'Agents User Memory Entity Deleted',
     'Agents User Memory Erased',
     'Agents User Memory Exported',
@@ -38190,6 +39086,15 @@ const BodySpeechToTextV1SpeechToTextPostSchema = z
         description:
           "Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.",
       }),
+    infer_speaker_names: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Infer Speaker Names',
+        description:
+          'Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.',
+      }),
     entity_redaction: z
       .union([z.string(), z.array(z.string()), z.null().nullable()])
       .exactOptional()
@@ -39190,7 +40095,15 @@ const BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatchSchema = z
       .openapi({
         title: 'Auto Rebase',
         description:
-          'When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.',
+          'When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.',
+      }),
+    sync_branch_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Sync Branch Id',
+        description:
+          "ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.",
       }),
   })
   .openapi({
@@ -39554,7 +40467,7 @@ const BodyUpdateVoiceCollectionV1VoicesCollectionsCollectionIdPatchSchema = z
   .openapi('BodyUpdateVoiceCollectionV1VoicesCollectionsCollectionIdPatch')
 
 const WorkspaceWebhookEventTypeSchema = z
-  .enum(['voice_library_removal_notice', 'speech_to_text', 'agent_qa', 'flows'])
+  .enum(['voice_library_removal_notice', 'speech_to_text', 'agent_qa', 'flows', 'support_ticket'])
   .openapi({ title: 'WorkspaceWebhookEventType' })
   .openapi('WorkspaceWebhookEventType')
 
@@ -42749,7 +43662,7 @@ const OpenAIAudioOutputFormatSchema = z
 const OpenAIAudioOutputConfigOutputSchema = z
   .object({
     format: OpenAIAudioOutputFormatSchema.exactOptional(),
-    voice: z.string().default('brian').exactOptional().openapi({ title: 'Voice' }),
+    voice: z.string().default('default').exactOptional().openapi({ title: 'Voice' }),
   })
   .openapi({ title: 'OpenAIAudioOutputConfig', required: [] })
   .openapi('OpenAIAudioOutputConfigOutput')
@@ -43934,7 +44847,7 @@ const OpenAIAudioInputConfigInputSchema = z
 const OpenAIAudioOutputConfigInputSchema = z
   .object({
     format: OpenAIAudioOutputFormatSchema.exactOptional(),
-    voice: z.string().default('brian').exactOptional().openapi({ title: 'Voice' }),
+    voice: z.string().default('default').exactOptional().openapi({ title: 'Voice' }),
   })
   .openapi({ title: 'OpenAIAudioOutputConfig', required: [] })
   .openapi('OpenAIAudioOutputConfigInput')
@@ -44417,7 +45330,7 @@ const CreatePhoneAssignmentRequestSchema = z
       .openapi({
         title: 'Area Codes',
         description:
-          'Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business\'s country are ignored, and any number is given when none of these is available.',
+          'Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business\'s country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address\'s own area, or where numbers have no area.',
         examples: [['415', '628']],
       }),
     number_type: z
@@ -44509,6 +45422,16 @@ const CreatePrivateKeyJWTRequestSchema = z
   })
   .openapi('CreatePrivateKeyJWTRequest')
 
+const ProcedureVisibilityInputSchema = z
+  .object({
+    expression: ASTNodeInputSchema.openapi({
+      description:
+        'Condition on dynamic variables. The procedure is visible to the agent in its procedure menu only while this evaluates to true.',
+    }),
+  })
+  .openapi({ required: ['expression'], title: 'ProcedureVisibility' })
+  .openapi('ProcedureVisibilityInput')
+
 const CreateProcedureRequestModelSchema = z
   .object({
     name: z
@@ -44539,6 +45462,13 @@ const CreateProcedureRequestModelSchema = z
       .openapi({
         title: 'Folder Parent Id',
         description: 'Procedure ID of the folder to create this procedure in, or null for root.',
+      }),
+    visibility: z
+      .union([ProcedureVisibilityInputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.',
       }),
   })
   .openapi({ title: 'CreateProcedureRequestModel', required: [] })
@@ -45100,6 +46030,316 @@ const CreateTeamInviteRequestSchema = z
   .openapi({ required: ['email'], title: 'CreateTeamInviteRequest' })
   .openapi('CreateTeamInviteRequest')
 
+const TicketRequesterAuthorRequestSchema = z
+  .object({
+    type: z.literal('requester').default('requester').exactOptional().openapi({ title: 'Type' }),
+  })
+  .openapi({ title: 'TicketRequesterAuthorRequest', required: [] })
+  .openapi('TicketRequesterAuthorRequest')
+
+const TicketHumanAgentAuthorRequestSchema = z
+  .object({
+    type: z
+      .literal('human_agent')
+      .default('human_agent')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+  })
+  .openapi({ title: 'TicketHumanAgentAuthorRequest', required: [] })
+  .openapi('TicketHumanAgentAuthorRequest')
+
+const TicketEventVisibilitySchema = z
+  .enum(['public', 'internal'])
+  .openapi({ title: 'TicketEventVisibility' })
+  .openapi('TicketEventVisibility')
+
+const TicketStatusSchema = z
+  .enum(['open', 'pending', 'waiting', 'resolved'])
+  .openapi({ title: 'TicketStatus' })
+  .openapi('TicketStatus')
+
+const CreateTicketMessageRequestSchema = z
+  .object({
+    author: z
+      .xor([TicketRequesterAuthorRequestSchema, TicketHumanAgentAuthorRequestSchema])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            human_agent: '#/components/schemas/TicketHumanAgentAuthorRequest',
+            requester: '#/components/schemas/TicketRequesterAuthorRequest',
+          },
+        },
+      }),
+    body: z.string().min(1).openapi({ title: 'Body' }),
+    visibility: TicketEventVisibilitySchema,
+    status: z.union([TicketStatusSchema, z.null().nullable()]).exactOptional(),
+  })
+  .openapi({ required: ['author', 'body', 'visibility'], title: 'CreateTicketMessageRequest' })
+  .openapi('CreateTicketMessageRequest')
+
+const TicketEventRequesterAuthorResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    first_name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'First Name' }),
+    last_name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Last Name' }),
+    full_name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Full Name' }),
+    email: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Email' }),
+    type: z.literal('requester').default('requester').openapi({ title: 'Type' }),
+  })
+  .openapi({
+    required: ['id', 'first_name', 'last_name', 'full_name', 'email', 'type'],
+    title: 'TicketEventRequesterAuthorResponse',
+  })
+  .openapi('TicketEventRequesterAuthorResponse')
+
+const TicketEventAIAgentAuthorResponseSchema = z
+  .object({
+    type: z.literal('ai_agent').default('ai_agent').openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+    name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Name' }),
+  })
+  .openapi({ required: ['type', 'id', 'name'], title: 'TicketEventAIAgentAuthorResponse' })
+  .openapi('TicketEventAIAgentAuthorResponse')
+
+const TicketEventHumanAgentAuthorResponseSchema = z
+  .object({
+    type: z.literal('human_agent').default('human_agent').openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+    name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Name' }),
+    email: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Email' }),
+  })
+  .openapi({
+    required: ['type', 'id', 'name', 'email'],
+    title: 'TicketEventHumanAgentAuthorResponse',
+  })
+  .openapi('TicketEventHumanAgentAuthorResponse')
+
+const TicketMessageEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('message').default('message').openapi({ title: 'Type' }),
+    body: z.string().openapi({ title: 'Body' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'body'],
+    title: 'TicketMessageEventResponse',
+  })
+  .openapi('TicketMessageEventResponse')
+
+const CreateTicketMessageResponseSchema = z
+  .object({
+    ticket_id: z.string().openapi({ title: 'Ticket Id' }),
+    event: TicketMessageEventResponseSchema,
+  })
+  .openapi({ required: ['ticket_id', 'event'], title: 'CreateTicketMessageResponse' })
+  .openapi('CreateTicketMessageResponse')
+
+const TicketRequesterByUserIdRequestSchema = z
+  .object({
+    type: z.literal('user_id').default('user_id').exactOptional().openapi({ title: 'Type' }),
+    value: z.string().min(1).openapi({ title: 'Value' }),
+  })
+  .openapi({ required: ['value'], title: 'TicketRequesterByUserIdRequest' })
+  .openapi('TicketRequesterByUserIdRequest')
+
+const TicketRequesterByEmailRequestSchema = z
+  .object({
+    type: z.literal('email').default('email').exactOptional().openapi({ title: 'Type' }),
+    value: z.string().min(1).openapi({ title: 'Value' }),
+    full_name: z
+      .union([z.string().min(1), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Full Name' }),
+  })
+  .openapi({ required: ['value'], title: 'TicketRequesterByEmailRequest' })
+  .openapi('TicketRequesterByEmailRequest')
+
+const TicketRequesterBySlackRequestSchema = z
+  .object({
+    type: z.literal('slack').default('slack').exactOptional().openapi({ title: 'Type' }),
+    team_id: z.string().min(1).openapi({ title: 'Team Id' }),
+    user_id: z.string().min(1).openapi({ title: 'User Id' }),
+    full_name: z
+      .union([z.string().min(1), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Full Name' }),
+  })
+  .openapi({ required: ['team_id', 'user_id'], title: 'TicketRequesterBySlackRequest' })
+  .openapi('TicketRequesterBySlackRequest')
+
+const TicketPrioritySchema = z
+  .enum(['low', 'medium', 'high', 'urgent'])
+  .openapi({ title: 'TicketPriority' })
+  .openapi('TicketPriority')
+
+const TicketAIAgentAssigneeRequestSchema = z
+  .object({
+    type: z.literal('ai_agent').default('ai_agent').exactOptional().openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+  })
+  .openapi({ required: ['id'], title: 'TicketAIAgentAssigneeRequest' })
+  .openapi('TicketAIAgentAssigneeRequest')
+
+const TicketHumanAgentAssigneeRequestSchema = z
+  .object({
+    type: z
+      .literal('human_agent')
+      .default('human_agent')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+  })
+  .openapi({ required: ['id'], title: 'TicketHumanAgentAssigneeRequest' })
+  .openapi('TicketHumanAgentAssigneeRequest')
+
+const TicketSubscriberRequestSchema = z
+  .object({
+    type: z
+      .literal('human_agent')
+      .default('human_agent')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+  })
+  .openapi({ required: ['id'], title: 'TicketSubscriberRequest' })
+  .openapi('TicketSubscriberRequest')
+
+const CreateTicketRequestSchema = z
+  .object({
+    requester: z
+      .xor([
+        TicketRequesterByUserIdRequestSchema,
+        TicketRequesterByEmailRequestSchema,
+        TicketRequesterBySlackRequestSchema,
+      ])
+      .openapi({
+        title: 'Requester',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            email: '#/components/schemas/TicketRequesterByEmailRequest',
+            slack: '#/components/schemas/TicketRequesterBySlackRequest',
+            user_id: '#/components/schemas/TicketRequesterByUserIdRequest',
+          },
+        },
+      }),
+    author: z
+      .xor([TicketRequesterAuthorRequestSchema, TicketHumanAgentAuthorRequestSchema])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            human_agent: '#/components/schemas/TicketHumanAgentAuthorRequest',
+            requester: '#/components/schemas/TicketRequesterAuthorRequest',
+          },
+        },
+      }),
+    subject: z.string().openapi({ title: 'Subject' }),
+    description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Description' }),
+    priority: z.union([TicketPrioritySchema, z.null().nullable()]).exactOptional(),
+    deadline_at_unix_secs: z
+      .union([z.int(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Deadline At Unix Secs' }),
+    tag_ids: z.array(z.string()).exactOptional().openapi({ title: 'Tag Ids' }),
+    assignee: z
+      .union([
+        z
+          .xor([TicketAIAgentAssigneeRequestSchema, TicketHumanAgentAssigneeRequestSchema])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeRequest',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeRequest',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .exactOptional()
+      .openapi({ title: 'Assignee' }),
+    secondary_assignee: z
+      .union([
+        z
+          .xor([TicketAIAgentAssigneeRequestSchema, TicketHumanAgentAssigneeRequestSchema])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeRequest',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeRequest',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .exactOptional()
+      .openapi({ title: 'Secondary Assignee' }),
+    subscribers: z
+      .array(TicketSubscriberRequestSchema)
+      .exactOptional()
+      .openapi({ title: 'Subscribers' }),
+  })
+  .openapi({ required: ['requester', 'author', 'subject'], title: 'CreateTicketRequest' })
+  .openapi('CreateTicketRequest')
+
+const SLAMetricSchema = z
+  .enum(['first_response', 'resolution', 'next_response'])
+  .openapi({ title: 'SLAMetric' })
+  .openapi('SLAMetric')
+
+const TicketSLAPolicyTargetInputSchema = z
+  .object({
+    metric: SLAMetricSchema,
+    priority: z.union([TicketPrioritySchema, z.null().nullable()]).exactOptional(),
+    duration_secs: z.int().gt(0).openapi({ title: 'Duration Secs' }),
+  })
+  .openapi({ required: ['metric', 'duration_secs'], title: 'TicketSLAPolicyTarget' })
+  .openapi('TicketSLAPolicyTargetInput')
+
+const CreateTicketSLAPolicyRequestSchema = z
+  .object({
+    name: z.string().min(1).max(120).openapi({ title: 'Name' }),
+    description: z
+      .union([z.string().max(1000), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Description' }),
+    targets: z.array(TicketSLAPolicyTargetInputSchema).min(1).openapi({ title: 'Targets' }),
+  })
+  .openapi({ required: ['name', 'targets'], title: 'CreateTicketSLAPolicyRequest' })
+  .openapi('CreateTicketSLAPolicyRequest')
+
+const CreateTicketTagRequestSchema = z
+  .object({ name: z.string().min(1).max(120).openapi({ title: 'Name' }) })
+  .openapi({ required: ['name'], title: 'CreateTicketTagRequest' })
+  .openapi('CreateTicketTagRequest')
+
 const CreateToolCallUnitTestRequestSchema: z.ZodType<CreateToolCallUnitTestRequestType> = z
   .object({
     from_conversation_metadata: z
@@ -45263,6 +46503,37 @@ const CreateTwilioPhoneNumberRequestSchema = z
     title: 'CreateTwilioPhoneNumberRequest',
   })
   .openapi('CreateTwilioPhoneNumberRequest')
+
+const CreatifyAurora2RequestSchema = z
+  .strictObject({
+    webhook: z
+      .union([WebhookTargetSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          "Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.",
+        examples: [{ type: 'all' }, { ids: ['Q8mVr2LpXcT4nB6yJdKw'], type: 'ids' }],
+      }),
+    model_id: z
+      .literal('creatify-aurora-2')
+      .openapi({ title: 'Model Id', description: 'The model to use for the generation.' }),
+    image: ImageReferenceSchema.openapi({ description: 'The image of the character to animate.' }),
+    audio: AudioReferenceSchema.openapi({
+      description:
+        "The speech audio to drive the character's lip movements. At most 59.7 seconds, or 14.375 seconds at `2K`.",
+    }),
+    resolution: z
+      .enum(['480p', '720p', '1080p', '2K'])
+      .default('720p')
+      .exactOptional()
+      .openapi({ title: 'Resolution', description: 'The resolution of the output video.' }),
+  })
+  .openapi({
+    required: ['model_id', 'image', 'audio'],
+    title: 'CreatifyAurora2Request',
+    description: 'Request body for the Creatify Aurora 2.0 lipsync video model.',
+  })
+  .openapi('CreatifyAurora2Request')
 
 const CreatifyAuroraRequestSchema = z
   .strictObject({
@@ -47254,6 +48525,53 @@ const EnvironmentsListResponseSchema = z
   })
   .openapi('EnvironmentsListResponse')
 
+const EraseUserMemoryRequestModelSchema = z
+  .object({
+    user_id: z
+      .string()
+      .openapi({
+        title: 'User Id',
+        description:
+          'ID of the end user whose memory the agent is to erase. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.',
+      }),
+    opt_out: z
+      .union([z.boolean(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Opt Out',
+        description:
+          "True turns the agent's memory off for this user in future conversations, false turns it back on. Left out, the user's current setting is kept.",
+      }),
+  })
+  .openapi({
+    required: ['user_id'],
+    title: 'EraseUserMemoryRequestModel',
+    example: { opt_out: true, user_id: 'ausr_01k6m3w9xq4f2c8t7n5b0r1d2e' },
+  })
+  .openapi('EraseUserMemoryRequestModel')
+
+const EraseUserMemoryResponseModelSchema = z
+  .object({
+    erased_at_unix_secs: z
+      .int()
+      .openapi({
+        title: 'Erased At Unix Secs',
+        description: 'The agent remembers nothing about the user from before this time.',
+      }),
+    opted_out: z
+      .boolean()
+      .openapi({
+        title: 'Opted Out',
+        description: "Whether the agent's memory is off for this user in future conversations.",
+      }),
+  })
+  .openapi({
+    required: ['erased_at_unix_secs', 'opted_out'],
+    title: 'EraseUserMemoryResponseModel',
+    example: { erased_at_unix_secs: 1790000000, opted_out: true },
+  })
+  .openapi('EraseUserMemoryResponseModel')
+
 const EvaluationResultFilterSchema = z
   .enum(['success', 'failure', 'unknown', 'error'])
   .openapi({ title: 'EvaluationResultFilter' })
@@ -47306,6 +48624,163 @@ const ExperimentAssignmentSchema = z
     description: 'Experiment membership recorded on a conversation.',
   })
   .openapi('ExperimentAssignment')
+
+const ExportUserMemoryRequestModelSchema = z
+  .object({
+    user_id: z
+      .string()
+      .openapi({
+        title: 'User Id',
+        description:
+          'ID of the end user whose memory the agent is to export. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.',
+      }),
+  })
+  .openapi({
+    required: ['user_id'],
+    title: 'ExportUserMemoryRequestModel',
+    example: { user_id: 'ausr_01k6m3w9xq4f2c8t7n5b0r1d2e' },
+  })
+  .openapi('ExportUserMemoryRequestModel')
+
+const RenderedUserMemoryFactSchema = z
+  .object({
+    id: z
+      .string()
+      .openapi({ title: 'Id', description: 'ID of the fact, to delete it on its own.' }),
+    attribute: z
+      .string()
+      .openapi({ title: 'Attribute', description: 'What the fact is about, e.g. `diet`.' }),
+    text: z
+      .string()
+      .openapi({ title: 'Text', description: 'The fact itself, e.g. `Is vegetarian.`' }),
+    valid_from: z
+      .union([z.iso.date(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Valid From',
+        description: 'When it became true, or for an event when it happened.',
+      }),
+    valid_to: z
+      .union([z.iso.date(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Valid To', description: 'When it stopped being true.' }),
+    learned_at_unix_secs: z
+      .int()
+      .openapi({ title: 'Learned At Unix Secs', description: 'When agents learned it.' }),
+    invalidated_at_unix_secs: z
+      .union([z.int(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Invalidated At Unix Secs',
+        description: 'When agents stopped believing it. Unset while still believed.',
+      }),
+    reference_count: z
+      .int()
+      .openapi({ title: 'Reference Count', description: 'How many times the user has said it.' }),
+    last_seen_conversation_id: z
+      .string()
+      .openapi({
+        title: 'Last Seen Conversation Id',
+        description: 'The latest conversation in which the user said it.',
+      }),
+  })
+  .openapi({
+    required: [
+      'id',
+      'attribute',
+      'text',
+      'learned_at_unix_secs',
+      'reference_count',
+      'last_seen_conversation_id',
+    ],
+    title: 'RenderedUserMemoryFact',
+  })
+  .openapi('RenderedUserMemoryFact')
+
+const RenderedUserMemoryEntitySchema = z
+  .object({
+    id: z
+      .string()
+      .openapi({
+        title: 'Id',
+        description: 'ID of the entity, to delete it with everything known about it.',
+      }),
+    name: z
+      .string()
+      .openapi({ title: 'Name', description: 'e.g. `Piotr N`. The user themselves is `user`.' }),
+    type: z.string().openapi({ title: 'Type', description: 'e.g. `person`, `company`, `dog`.' }),
+    is_user: z
+      .boolean()
+      .openapi({ title: 'Is User', description: 'Whether this is the user themselves.' }),
+    relations: z
+      .array(RenderedUserMemoryFactSchema)
+      .openapi({
+        title: 'Relations',
+        description: 'How the user relates to it, e.g. `colleague`.',
+      }),
+    facts: z
+      .array(RenderedUserMemoryFactSchema)
+      .openapi({ title: 'Facts', description: 'What holds about it until something replaces it.' }),
+    events: z
+      .array(RenderedUserMemoryFactSchema)
+      .openapi({ title: 'Events', description: 'Things that happened once.' }),
+  })
+  .openapi({
+    required: ['id', 'name', 'type', 'is_user', 'relations', 'facts', 'events'],
+    title: 'RenderedUserMemoryEntity',
+  })
+  .openapi('RenderedUserMemoryEntity')
+
+const ExportUserMemoryResponseModelSchema = z
+  .object({
+    agent_id: z
+      .string()
+      .openapi({ title: 'Agent Id', description: 'ID of the agent whose memory was exported.' }),
+    user_id: z
+      .string()
+      .openapi({ title: 'User Id', description: 'ID of the end user the export is about.' }),
+    exported_at_unix_secs: z
+      .int()
+      .openapi({ title: 'Exported At Unix Secs', description: 'When the export was taken.' }),
+    entities: z
+      .array(RenderedUserMemoryEntitySchema)
+      .openapi({
+        title: 'Entities',
+        description:
+          'Everything the agent remembers about the user, by who or what it is about, the user first. Includes what is no longer believed.',
+      }),
+  })
+  .openapi({
+    required: ['agent_id', 'user_id', 'exported_at_unix_secs', 'entities'],
+    title: 'ExportUserMemoryResponseModel',
+    example: {
+      agent_id: 'agent_01k6m3w9xq4f2c8t7n5b0r1d2e',
+      entities: [
+        {
+          events: [],
+          facts: [
+            {
+              attribute: 'diet',
+              id: 'umfa_01k6m3w9xq4f2c8t7n5b0r1d2e',
+              last_seen_conversation_id: 'conv_01k6m3w9xq4f2c8t7n5b0r1d2e',
+              learned_at_unix_secs: 1789000000,
+              reference_count: 2,
+              text: 'Is vegetarian.',
+              valid_from: '2026-03-01',
+            },
+          ],
+          id: 'umen_01k6m3w9xq4f2c8t7n5b0r1d2e',
+          is_user: true,
+          name: 'user',
+          relations: [],
+          type: 'person',
+        },
+      ],
+      exported_at_unix_secs: 1790000000,
+      user_id: 'ausr_01k6m3w9xq4f2c8t7n5b0r1d2e',
+    },
+  })
+  .openapi('ExportUserMemoryResponseModel')
 
 const PriceSchema = z
   .object({
@@ -47733,7 +49208,7 @@ const ExtendedSubscriptionResponseModelSchema = z
   .openapi('ExtendedSubscriptionResponseModel')
 
 const ExternalSyncProviderSchema = z
-  .literal('google_drive')
+  .enum(['google_drive', 'sharepoint'])
   .openapi({ title: 'ExternalSyncProvider' })
   .openapi('ExternalSyncProvider')
 
@@ -47901,6 +49376,43 @@ const FileRefreshStatusSchema = z
     required: [],
   })
   .openapi('FileRefreshStatus')
+
+const FindAgentsUserByIdentityRequestModelSchema = z
+  .object({
+    namespace: z
+      .string()
+      .default('external')
+      .exactOptional()
+      .openapi({
+        title: 'Namespace',
+        description:
+          'Namespace of the identity, e.g. `external` for the `user_id` a conversation initiation webhook or API request gave, or `email`.',
+      }),
+    value: z.string().min(1).openapi({ title: 'Value', description: 'Value of the identity.' }),
+  })
+  .openapi({
+    required: ['value'],
+    title: 'FindAgentsUserByIdentityRequestModel',
+    example: { namespace: 'external', value: 'jane@example.com' },
+  })
+  .openapi('FindAgentsUserByIdentityRequestModel')
+
+const FindAgentsUserByIdentityResponseModelSchema = z
+  .object({
+    user_id: z
+      .string()
+      .openapi({ title: 'User Id', description: 'ID of the end user the identity belongs to.' }),
+    identity_id: z.string().openapi({ title: 'Identity Id', description: 'ID of the identity.' }),
+  })
+  .openapi({
+    required: ['user_id', 'identity_id'],
+    title: 'FindAgentsUserByIdentityResponseModel',
+    example: {
+      identity_id: 'auid_01k6m3w9xq4f2c8t7n5b0r1d2e',
+      user_id: 'ausr_01k6m3w9xq4f2c8t7n5b0r1d2e',
+    },
+  })
+  .openapi('FindAgentsUserByIdentityResponseModel')
 
 const FinetuneCreatedBySchema = z
   .enum(['self', 'workspace', 'elevenlabs'])
@@ -48144,9 +49656,6 @@ const GPTImage25FlareRequestSchema = z
       .default('high')
       .exactOptional()
       .openapi({ title: 'Quality', description: 'The quality of the output image.' }),
-    model_id: z
-      .literal('gpt-image-2.5-flare')
-      .openapi({ title: 'Model Id', description: 'The model to use for the generation.' }),
     aspect_ratio: z
       .enum([
         'auto',
@@ -48177,6 +49686,18 @@ const GPTImage25FlareRequestSchema = z
       .default('1K')
       .exactOptional()
       .openapi({ title: 'Resolution', description: 'The resolution of the output image.' }),
+    background: z
+      .enum(['transparent', 'opaque', 'auto'])
+      .default('auto')
+      .exactOptional()
+      .openapi({
+        title: 'Background',
+        description:
+          'The background of the output image. With `auto`, the model picks the background that suits the image.',
+      }),
+    model_id: z
+      .literal('gpt-image-2.5-flare')
+      .openapi({ title: 'Model Id', description: 'The model to use for the generation.' }),
   })
   .openapi({
     required: ['prompt', 'model_id'],
@@ -48221,9 +49742,6 @@ const GPTImage25SunburstRequestSchema = z
       .default('high')
       .exactOptional()
       .openapi({ title: 'Quality', description: 'The quality of the output image.' }),
-    model_id: z
-      .literal('gpt-image-2.5-sunburst')
-      .openapi({ title: 'Model Id', description: 'The model to use for the generation.' }),
     aspect_ratio: z
       .enum([
         'auto',
@@ -48254,6 +49772,18 @@ const GPTImage25SunburstRequestSchema = z
       .default('1K')
       .exactOptional()
       .openapi({ title: 'Resolution', description: 'The resolution of the output image.' }),
+    background: z
+      .enum(['transparent', 'opaque', 'auto'])
+      .default('auto')
+      .exactOptional()
+      .openapi({
+        title: 'Background',
+        description:
+          'The background of the output image. With `auto`, the model picks the background that suits the image.',
+      }),
+    model_id: z
+      .literal('gpt-image-2.5-sunburst')
+      .openapi({ title: 'Model Id', description: 'The model to use for the generation.' }),
   })
   .openapi({
     required: ['prompt', 'model_id'],
@@ -48942,6 +50472,12 @@ const WidgetConfigResponseModelSchema = z
         title: 'Transcript Speech Sync Enabled',
         description: 'Whether voice call transcripts are revealed as the agent speaks',
       }),
+    layout: WidgetLayoutSchema.default('default')
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether the widget floats over a corner of the page or opens as a full-height side panel',
+      }),
     language: z.string().openapi({ title: 'Language' }),
     supported_language_overrides: z
       .union([z.array(z.string()), z.null().nullable()])
@@ -49512,6 +51048,24 @@ const GetConvAIDashboardSettingsResponseModelSchema = z
   .openapi({ title: 'GetConvAIDashboardSettingsResponseModel', required: [] })
   .openapi('GetConvAIDashboardSettingsResponseModel')
 
+const WorkspaceUserMemorySettingsSchema = z
+  .object({
+    retention_days: z
+      .union([z.int().gt(0).max(3650), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Retention Days',
+        description:
+          "Days to retain a user's memories after their last conversation with an agent that has user memory on. None means the system default (365). A change applies to each user from their next such conversation. Unlimited retention is not expressible. Only a workspace admin can change it.",
+      }),
+  })
+  .openapi({
+    title: 'WorkspaceUserMemorySettings',
+    description: 'Workspace-wide user memory policy, applied to the memory of every agent in it.',
+    required: [],
+  })
+  .openapi('WorkspaceUserMemorySettings')
+
 const GetConvAISettingsResponseModelSchema = z
   .object({
     conversation_initiation_client_data_webhook: z
@@ -49542,6 +51096,10 @@ const GetConvAISettingsResponseModelSchema = z
           'Days to retain conversation embeddings. None means use the system default (30 days).',
       }),
     default_livekit_stack: LivekitStackTypeSchema.default('standard').exactOptional(),
+    user_memory: WorkspaceUserMemorySettingsSchema.exactOptional().openapi({
+      description:
+        'User memory policy applied to the memory of every agent in the workspace with user memories on.',
+    }),
   })
   .openapi({ title: 'GetConvAISettingsResponseModel', required: [] })
   .openapi('GetConvAISettingsResponseModel')
@@ -51886,6 +53444,571 @@ const GetTestsSummariesByIdsResponseModelSchema = z
   .openapi({ required: ['tests'], title: 'GetTestsSummariesByIdsResponseModel' })
   .openapi('GetTestsSummariesByIdsResponseModel')
 
+const TicketRequesterResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    first_name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'First Name' }),
+    last_name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Last Name' }),
+    full_name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Full Name' }),
+    email: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Email' }),
+  })
+  .openapi({
+    required: ['id', 'first_name', 'last_name', 'full_name', 'email'],
+    title: 'TicketRequesterResponse',
+  })
+  .openapi('TicketRequesterResponse')
+
+const TicketAIAgentAssigneeResponseSchema = z
+  .object({
+    type: z.literal('ai_agent').default('ai_agent').openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+    name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Name' }),
+  })
+  .openapi({ required: ['type', 'id', 'name'], title: 'TicketAIAgentAssigneeResponse' })
+  .openapi('TicketAIAgentAssigneeResponse')
+
+const TicketHumanAgentAssigneeResponseSchema = z
+  .object({
+    type: z.literal('human_agent').default('human_agent').openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+    name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Name' }),
+    email: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Email' }),
+  })
+  .openapi({ required: ['type', 'id', 'name', 'email'], title: 'TicketHumanAgentAssigneeResponse' })
+  .openapi('TicketHumanAgentAssigneeResponse')
+
+const TicketSubscriberResponseSchema = z
+  .object({
+    type: z.literal('human_agent').default('human_agent').openapi({ title: 'Type' }),
+    id: z.string().openapi({ title: 'Id' }),
+    name: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Name' }),
+    email: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Email' }),
+  })
+  .openapi({ required: ['type', 'id', 'name', 'email'], title: 'TicketSubscriberResponse' })
+  .openapi('TicketSubscriberResponse')
+
+const TicketSLASummaryResponseSchema = z
+  .object({
+    metric: SLAMetricSchema,
+    duration_secs: z.int().openapi({ title: 'Duration Secs' }),
+    started_at_unix_secs: z.int().openapi({ title: 'Started At Unix Secs' }),
+    due_at_unix_secs: z.int().openapi({ title: 'Due At Unix Secs' }),
+  })
+  .openapi({
+    required: ['metric', 'duration_secs', 'started_at_unix_secs', 'due_at_unix_secs'],
+    title: 'TicketSLASummaryResponse',
+  })
+  .openapi('TicketSLASummaryResponse')
+
+const TicketCreatedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('ticket_created').default('ticket_created').openapi({ title: 'Type' }),
+    priority: z.union([TicketPrioritySchema, z.null().nullable()]),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'priority'],
+    title: 'TicketCreatedEventResponse',
+  })
+  .openapi('TicketCreatedEventResponse')
+
+const TicketDeletedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('ticket_deleted').default('ticket_deleted').openapi({ title: 'Type' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type'],
+    title: 'TicketDeletedEventResponse',
+  })
+  .openapi('TicketDeletedEventResponse')
+
+const TicketAssigneeChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('assignee_changed').default('assignee_changed').openapi({ title: 'Type' }),
+    before: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'Before' }),
+    after: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'After' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketAssigneeChangedEventResponse',
+  })
+  .openapi('TicketAssigneeChangedEventResponse')
+
+const TicketSecondaryAssigneeChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z
+      .literal('secondary_assignee_changed')
+      .default('secondary_assignee_changed')
+      .openapi({ title: 'Type' }),
+    before: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'Before' }),
+    after: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'After' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketSecondaryAssigneeChangedEventResponse',
+  })
+  .openapi('TicketSecondaryAssigneeChangedEventResponse')
+
+const TicketSubscribersChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z
+      .literal('subscribers_changed')
+      .default('subscribers_changed')
+      .openapi({ title: 'Type' }),
+    before: z.array(TicketSubscriberResponseSchema).openapi({ title: 'Before' }),
+    after: z.array(TicketSubscriberResponseSchema).openapi({ title: 'After' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketSubscribersChangedEventResponse',
+  })
+  .openapi('TicketSubscribersChangedEventResponse')
+
+const TicketSubjectChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('subject_changed').default('subject_changed').openapi({ title: 'Type' }),
+    before: z.string().openapi({ title: 'Before' }),
+    after: z.string().openapi({ title: 'After' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketSubjectChangedEventResponse',
+  })
+  .openapi('TicketSubjectChangedEventResponse')
+
+const TicketPriorityChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('priority_changed').default('priority_changed').openapi({ title: 'Type' }),
+    before: z.union([TicketPrioritySchema, z.null().nullable()]),
+    after: z.union([TicketPrioritySchema, z.null().nullable()]),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketPriorityChangedEventResponse',
+  })
+  .openapi('TicketPriorityChangedEventResponse')
+
+const TicketStatusChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('status_changed').default('status_changed').openapi({ title: 'Type' }),
+    before: TicketStatusSchema,
+    after: TicketStatusSchema,
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketStatusChangedEventResponse',
+  })
+  .openapi('TicketStatusChangedEventResponse')
+
+const TicketDeadlineChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('deadline_changed').default('deadline_changed').openapi({ title: 'Type' }),
+    before: z.union([z.int(), z.null().nullable()]).openapi({ title: 'Before' }),
+    after: z.union([z.int(), z.null().nullable()]).openapi({ title: 'After' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketDeadlineChangedEventResponse',
+  })
+  .openapi('TicketDeadlineChangedEventResponse')
+
+const TicketTagIdsChangedEventResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    visibility: TicketEventVisibilitySchema,
+    author: z
+      .discriminatedUnion('type', [
+        TicketEventRequesterAuthorResponseSchema,
+        TicketEventAIAgentAuthorResponseSchema,
+        TicketEventHumanAgentAuthorResponseSchema,
+      ])
+      .openapi({
+        title: 'Author',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            ai_agent: '#/components/schemas/TicketEventAIAgentAuthorResponse',
+            human_agent: '#/components/schemas/TicketEventHumanAgentAuthorResponse',
+            requester: '#/components/schemas/TicketEventRequesterAuthorResponse',
+          },
+        },
+      }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    type: z.literal('tag_ids_changed').default('tag_ids_changed').openapi({ title: 'Type' }),
+    before: z.array(z.string()).openapi({ title: 'Before' }),
+    after: z.array(z.string()).openapi({ title: 'After' }),
+  })
+  .openapi({
+    required: ['id', 'visibility', 'author', 'created_at_unix_secs', 'type', 'before', 'after'],
+    title: 'TicketTagIdsChangedEventResponse',
+  })
+  .openapi('TicketTagIdsChangedEventResponse')
+
+const GetTicketResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    subject: z.string().openapi({ title: 'Subject' }),
+    description: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Description' }),
+    status: TicketStatusSchema,
+    priority: z.union([TicketPrioritySchema, z.null().nullable()]),
+    requester: TicketRequesterResponseSchema,
+    tag_ids: z.array(z.string()).openapi({ title: 'Tag Ids' }),
+    assignee: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'Assignee' }),
+    secondary_assignee: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'Secondary Assignee' }),
+    subscribers: z.array(TicketSubscriberResponseSchema).openapi({ title: 'Subscribers' }),
+    sla: z.union([TicketSLASummaryResponseSchema, z.null().nullable()]),
+    deadline_at_unix_secs: z
+      .union([z.int(), z.null().nullable()])
+      .openapi({ title: 'Deadline At Unix Secs' }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    updated_at_unix_secs: z.int().openapi({ title: 'Updated At Unix Secs' }),
+    events: z
+      .array(
+        z
+          .discriminatedUnion('type', [
+            TicketMessageEventResponseSchema,
+            TicketCreatedEventResponseSchema,
+            TicketDeletedEventResponseSchema,
+            TicketAssigneeChangedEventResponseSchema,
+            TicketSecondaryAssigneeChangedEventResponseSchema,
+            TicketSubscribersChangedEventResponseSchema,
+            TicketSubjectChangedEventResponseSchema,
+            TicketPriorityChangedEventResponseSchema,
+            TicketStatusChangedEventResponseSchema,
+            TicketDeadlineChangedEventResponseSchema,
+            TicketTagIdsChangedEventResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                assignee_changed: '#/components/schemas/TicketAssigneeChangedEventResponse',
+                deadline_changed: '#/components/schemas/TicketDeadlineChangedEventResponse',
+                message: '#/components/schemas/TicketMessageEventResponse',
+                priority_changed: '#/components/schemas/TicketPriorityChangedEventResponse',
+                secondary_assignee_changed:
+                  '#/components/schemas/TicketSecondaryAssigneeChangedEventResponse',
+                status_changed: '#/components/schemas/TicketStatusChangedEventResponse',
+                subject_changed: '#/components/schemas/TicketSubjectChangedEventResponse',
+                subscribers_changed: '#/components/schemas/TicketSubscribersChangedEventResponse',
+                tag_ids_changed: '#/components/schemas/TicketTagIdsChangedEventResponse',
+                ticket_created: '#/components/schemas/TicketCreatedEventResponse',
+                ticket_deleted: '#/components/schemas/TicketDeletedEventResponse',
+              },
+            },
+          }),
+      )
+      .openapi({ title: 'Events' }),
+  })
+  .openapi({
+    required: [
+      'id',
+      'subject',
+      'description',
+      'status',
+      'priority',
+      'requester',
+      'tag_ids',
+      'assignee',
+      'secondary_assignee',
+      'subscribers',
+      'sla',
+      'deadline_at_unix_secs',
+      'created_at_unix_secs',
+      'updated_at_unix_secs',
+      'events',
+    ],
+    title: 'GetTicketResponse',
+  })
+  .openapi('GetTicketResponse')
+
 const GetToolCallUnitTestResponseModelSchema: z.ZodType<GetToolCallUnitTestResponseModelType> = z
   .object({
     access_info: z
@@ -54180,9 +56303,7 @@ const ProcedureListItemResponseModelSchema = z
       .default('')
       .exactOptional()
       .openapi({ title: 'Name', description: 'Procedure name' }),
-    type: ProcedureTypeSchema.default('free_form')
-      .exactOptional()
-      .openapi({ description: 'Procedure type' }),
+    type: ProcedureTypeSchema.openapi({ description: 'Procedure type' }),
     trigger: z
       .string()
       .default('')
@@ -54191,13 +56312,6 @@ const ProcedureListItemResponseModelSchema = z
         title: 'Trigger',
         description:
           'When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.',
-      }),
-    has_draft: z
-      .boolean()
-      .openapi({
-        title: 'Has Draft',
-        description:
-          'True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.',
       }),
     referenced_tool_ids: z
       .array(z.string())
@@ -54241,9 +56355,23 @@ const ProcedureListItemResponseModelSchema = z
         title: 'Folder Parent Id',
         description: 'Procedure ID of the folder this procedure is placed in. None means root.',
       }),
+    visibility: z
+      .union([ProcedureVisibilityOutputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.',
+      }),
+    has_draft: z
+      .boolean()
+      .openapi({
+        title: 'Has Draft',
+        description:
+          'True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.',
+      }),
   })
   .openapi({
-    required: ['procedure_id', 'has_draft'],
+    required: ['procedure_id', 'type', 'has_draft'],
     title: 'ProcedureListItemResponseModel',
     example: {
       has_draft: false,
@@ -55844,6 +57972,14 @@ const SpeechToTextChunkResponseModelSchema = z
         description:
           'Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.',
       }),
+    speaker_names: z
+      .union([z.record(z.string(), z.string()), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Speaker Names',
+        description:
+          "Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.",
+      }),
   })
   .openapi({
     required: ['language_code', 'language_probability', 'text', 'words'],
@@ -56419,6 +58555,170 @@ const PaginatedResultAgentMergeProposalResponseSchema = z
   })
   .openapi('PaginatedResultAgentMergeProposalResponse')
 
+const TicketListItemResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    subject: z.string().openapi({ title: 'Subject' }),
+    status: TicketStatusSchema,
+    priority: z.union([TicketPrioritySchema, z.null().nullable()]),
+    requester: TicketRequesterResponseSchema,
+    assignee: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'Assignee' }),
+    secondary_assignee: z
+      .union([
+        z
+          .discriminatedUnion('type', [
+            TicketAIAgentAssigneeResponseSchema,
+            TicketHumanAgentAssigneeResponseSchema,
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeResponse',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeResponse',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .openapi({ title: 'Secondary Assignee' }),
+    subscribers: z.array(TicketSubscriberResponseSchema).openapi({ title: 'Subscribers' }),
+    tag_ids: z.array(z.string()).openapi({ title: 'Tag Ids' }),
+    sla: z.union([TicketSLASummaryResponseSchema, z.null().nullable()]),
+    deadline_at_unix_secs: z
+      .union([z.int(), z.null().nullable()])
+      .openapi({ title: 'Deadline At Unix Secs' }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    updated_at_unix_secs: z.int().openapi({ title: 'Updated At Unix Secs' }),
+  })
+  .openapi({
+    required: [
+      'id',
+      'subject',
+      'status',
+      'priority',
+      'requester',
+      'assignee',
+      'secondary_assignee',
+      'subscribers',
+      'tag_ids',
+      'sla',
+      'deadline_at_unix_secs',
+      'created_at_unix_secs',
+      'updated_at_unix_secs',
+    ],
+    title: 'TicketListItemResponse',
+  })
+  .openapi('TicketListItemResponse')
+
+const PaginatedResultTicketListItemResponseSchema = z
+  .object({
+    results: z.array(TicketListItemResponseSchema).openapi({ title: 'Results' }),
+    next_cursor: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Next Cursor' }),
+    has_more: z.boolean().openapi({ title: 'Has More', readOnly: true }),
+  })
+  .openapi({
+    required: ['results', 'next_cursor', 'has_more'],
+    title: 'PaginatedResult[TicketListItemResponse]',
+  })
+  .openapi('PaginatedResultTicketListItemResponse')
+
+const PaginatedResultTicketRequesterResponseSchema = z
+  .object({
+    results: z.array(TicketRequesterResponseSchema).openapi({ title: 'Results' }),
+    next_cursor: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Next Cursor' }),
+    has_more: z.boolean().openapi({ title: 'Has More', readOnly: true }),
+  })
+  .openapi({
+    required: ['results', 'next_cursor', 'has_more'],
+    title: 'PaginatedResult[TicketRequesterResponse]',
+  })
+  .openapi('PaginatedResultTicketRequesterResponse')
+
+const TicketSLAPolicyTargetOutputSchema = z
+  .object({
+    metric: SLAMetricSchema,
+    priority: z.union([TicketPrioritySchema, z.null().nullable()]),
+    duration_secs: z.int().gt(0).openapi({ title: 'Duration Secs' }),
+  })
+  .openapi({ required: ['metric', 'priority', 'duration_secs'], title: 'TicketSLAPolicyTarget' })
+  .openapi('TicketSLAPolicyTargetOutput')
+
+const TicketSLAPolicyResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    name: z.string().openapi({ title: 'Name' }),
+    description: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Description' }),
+    targets: z.array(TicketSLAPolicyTargetOutputSchema).openapi({ title: 'Targets' }),
+    archived: z.boolean().openapi({ title: 'Archived' }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    updated_at_unix_secs: z.int().openapi({ title: 'Updated At Unix Secs' }),
+  })
+  .openapi({
+    required: [
+      'id',
+      'name',
+      'description',
+      'targets',
+      'archived',
+      'created_at_unix_secs',
+      'updated_at_unix_secs',
+    ],
+    title: 'TicketSLAPolicyResponse',
+  })
+  .openapi('TicketSLAPolicyResponse')
+
+const PaginatedResultTicketSLAPolicyResponseSchema = z
+  .object({
+    results: z.array(TicketSLAPolicyResponseSchema).openapi({ title: 'Results' }),
+    next_cursor: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Next Cursor' }),
+    has_more: z.boolean().openapi({ title: 'Has More', readOnly: true }),
+  })
+  .openapi({
+    required: ['results', 'next_cursor', 'has_more'],
+    title: 'PaginatedResult[TicketSLAPolicyResponse]',
+  })
+  .openapi('PaginatedResultTicketSLAPolicyResponse')
+
+const TicketTagResponseSchema = z
+  .object({
+    id: z.string().openapi({ title: 'Id' }),
+    name: z.string().openapi({ title: 'Name' }),
+    archived: z.boolean().openapi({ title: 'Archived' }),
+  })
+  .openapi({ required: ['id', 'name', 'archived'], title: 'TicketTagResponse' })
+  .openapi('TicketTagResponse')
+
+const PaginatedResultTicketTagResponseSchema = z
+  .object({
+    results: z.array(TicketTagResponseSchema).openapi({ title: 'Results' }),
+    next_cursor: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Next Cursor' }),
+    has_more: z.boolean().openapi({ title: 'Has More', readOnly: true }),
+  })
+  .openapi({
+    required: ['results', 'next_cursor', 'has_more'],
+    title: 'PaginatedResult[TicketTagResponse]',
+  })
+  .openapi('PaginatedResultTicketTagResponse')
+
 const PatchAgentConversationTicketRequestModelSchema = z
   .object({
     title: z
@@ -56518,6 +58818,10 @@ const PatchConvAISettingsRequestSchema = z
           'Days to retain conversation embeddings. None means use the system default (30 days).',
       }),
     default_livekit_stack: LivekitStackTypeSchema.default('standard').exactOptional(),
+    user_memory: WorkspaceUserMemorySettingsSchema.exactOptional().openapi({
+      description:
+        'User memory policy applied to the memory of every agent in the workspace with user memories on.',
+    }),
   })
   .openapi({ title: 'PatchConvAISettingsRequest', required: [] })
   .openapi('PatchConvAISettingsRequest')
@@ -56713,9 +59017,7 @@ const ProcedureAtVersionResponseModelSchema = z
       }),
     name: z.string().max(200).openapi({ title: 'Name', description: 'Procedure name' }),
     content: z.string().max(50000).openapi({ title: 'Content', description: 'Procedure content' }),
-    type: ProcedureTypeSchema.default('free_form')
-      .exactOptional()
-      .openapi({ description: 'Procedure type' }),
+    type: ProcedureTypeSchema.openapi({ description: 'Procedure type' }),
     trigger: z
       .string()
       .default('')
@@ -56732,9 +59034,16 @@ const ProcedureAtVersionResponseModelSchema = z
         title: 'Folder Parent Id',
         description: 'Procedure ID of the folder this procedure is placed in. None means root.',
       }),
+    visibility: z
+      .union([ProcedureVisibilityOutputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.',
+      }),
   })
   .openapi({
-    required: ['procedure_id', 'name', 'content'],
+    required: ['procedure_id', 'name', 'content', 'type'],
     title: 'ProcedureAtVersionResponseModel',
     example: {
       content: '# Customer Support Procedure\n\n1. Greet the customer...',
@@ -56752,9 +59061,7 @@ const ProcedureDraftResponseModelSchema = z
     procedure_id: z.string().openapi({ title: 'Procedure Id', description: 'Procedure ID' }),
     name: z.string().max(200).openapi({ title: 'Name', description: 'Procedure name' }),
     content: z.string().max(50000).openapi({ title: 'Content', description: 'Procedure content' }),
-    type: ProcedureTypeSchema.default('free_form')
-      .exactOptional()
-      .openapi({ description: 'Procedure type' }),
+    type: ProcedureTypeSchema.openapi({ description: 'Procedure type' }),
     trigger: z
       .string()
       .default('')
@@ -56771,9 +59078,16 @@ const ProcedureDraftResponseModelSchema = z
         title: 'Folder Parent Id',
         description: 'Procedure ID of the folder this procedure is placed in. None means root.',
       }),
+    visibility: z
+      .union([ProcedureVisibilityOutputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.',
+      }),
   })
   .openapi({
-    required: ['procedure_id', 'name', 'content'],
+    required: ['procedure_id', 'name', 'content', 'type'],
     title: 'ProcedureDraftResponseModel',
     example: {
       content: '# Customer Support Procedure\n\n1. Greet the customer...',
@@ -57294,6 +59608,14 @@ const PronunciationDictionaryRulesResponseModelSchema = z
 const ResellerWorkspaceSubscriptionSchema = z
   .object({
     tier_id: z.string().openapi({ title: 'Tier Id' }),
+    subscription_price_usd: z
+      .union([z.number(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Subscription Price Usd',
+        description:
+          'Price frozen at grant for the current billing cadence, not the live catalog price.',
+      }),
     billing_period: z
       .union([z.enum(['monthly_period', 'annual_period']), z.null().nullable()])
       .openapi({
@@ -57368,7 +59690,16 @@ const ProvisionResellerWorkspaceResponseSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The reseller-managed subscription, when this workspace has one. None means nothing is sold here yet and a tier can be assigned.',
+          'The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).',
+      }),
+    charge_customer: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Charge Customer',
+        description:
+          "The workspace pays for its own subscription, so its tier can't be assigned or changed here.",
       }),
     has_payment_issue: z
       .boolean()
@@ -57379,6 +59710,14 @@ const ProvisionResellerWorkspaceResponseSchema = z
         description:
           'A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.',
       }),
+    owner_email: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Owner Email',
+        description:
+          "The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.",
+      }),
     onboarding_completed_at_unix: z
       .union([z.int(), z.null().nullable()])
       .exactOptional()
@@ -57387,6 +59726,11 @@ const ProvisionResellerWorkspaceResponseSchema = z
         description:
           "When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.",
       }),
+    metadata: z
+      .record(z.string(), z.string())
+      .default({})
+      .exactOptional()
+      .openapi({ title: 'Metadata', description: 'Your own key-value pairs for the workspace.' }),
     member_results: z
       .array(TeamInviteResultSchema)
       .default([])
@@ -59219,7 +61563,7 @@ const ReceptionCustomerFacingConfigOutputSchema = z
       .openapi({
         title: 'Enable Spam Protection',
         description:
-          'When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected.',
+          'When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected. Forwarded calls often fail verification, so a failed forwarded call is challenged instead of rejected.',
       }),
   })
   .openapi({ title: 'ReceptionCustomerFacingConfig', required: [] })
@@ -59487,7 +61831,7 @@ const ReceptionCustomerFacingConfigPatchSchema = z
       .openapi({
         title: 'Enable Spam Protection',
         description:
-          'When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected.',
+          'When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected. Forwarded calls often fail verification, so a failed forwarded call is challenged instead of rejected.',
       }),
   })
   .openapi({
@@ -60082,6 +62426,43 @@ const ReceptionProductSchema = z
   })
   .openapi('ReceptionProduct')
 
+const ReceptionPronunciationRuleSchema = z
+  .object({
+    word: StrippedStrSchema.openapi({
+      description:
+        'The word or phrase to rewrite, as the receptionist would spell it (e.g. "Frey Design").',
+    }),
+    pronunciation: StrippedStrSchema.openapi({
+      description: 'Spelled-out text the receptionist should say instead, e.g. "fry design".',
+    }),
+  })
+  .openapi({
+    required: ['word', 'pronunciation'],
+    title: 'ReceptionPronunciationRule',
+    description:
+      'How the receptionist should say one word (or phrase) on calls.\n\nThe rule rewrites only what the receptionist *says* — transcripts, messages\nand everything written keep the original spelling.',
+  })
+  .openapi('ReceptionPronunciationRule')
+
+const ReceptionPronunciationRulesResponseSchema = z
+  .object({
+    rules: z
+      .array(ReceptionPronunciationRuleSchema)
+      .max(100)
+      .exactOptional()
+      .openapi({
+        title: 'Rules',
+        description: 'The full list of pronunciation rules; sending it replaces the stored list.',
+      }),
+  })
+  .openapi({
+    title: 'ReceptionPronunciationRulesResponse',
+    description:
+      "The workspace's pronunciation rules, shared by every receptionist and the assistant.",
+    required: [],
+  })
+  .openapi('ReceptionPronunciationRulesResponse')
+
 const ReceptionVerticalSchema = z
   .enum([
     'salon_barbershop',
@@ -60137,6 +62518,15 @@ const ReceptionProvisionResellerWorkspaceRequestSchema = z
         description:
           "The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.",
       }),
+    charge_customer: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Charge Customer',
+        description:
+          "Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.",
+      }),
     subscription: z
       .union([ProvisionResellerWorkspaceSubscriptionSchema, z.null().nullable()])
       .exactOptional()
@@ -60170,6 +62560,16 @@ const ReceptionProvisionResellerWorkspaceRequestSchema = z
         title: 'Complete Onboarding',
         description:
           'Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.',
+      }),
+    metadata: z
+      .record(z.string(), z.string().max(500))
+      .refine((val) => Object.keys(val).length <= 20)
+      .default({})
+      .exactOptional()
+      .openapi({
+        title: 'Metadata',
+        description:
+          "Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.",
       }),
     idempotency_key: z
       .union([z.string().max(255), z.null().nullable()])
@@ -60441,6 +62841,23 @@ const ReceptionServiceUpdateResponseSchema = z
   })
   .openapi({ required: ['has_affected_events'], title: 'ReceptionServiceUpdateResponse' })
   .openapi('ReceptionServiceUpdateResponse')
+
+const ReceptionSetPronunciationRulesRequestSchema = z
+  .object({
+    rules: z
+      .array(ReceptionPronunciationRuleSchema)
+      .max(100)
+      .openapi({
+        title: 'Rules',
+        description: 'The full list of pronunciation rules; sending it replaces the stored list.',
+      }),
+  })
+  .openapi({
+    required: ['rules'],
+    title: 'ReceptionSetPronunciationRulesRequest',
+    description: "Request model for replacing the workspace's pronunciation rules.",
+  })
+  .openapi('ReceptionSetPronunciationRulesRequest')
 
 const ReceptionStaffResourceSchema = z
   .object({
@@ -61835,6 +64252,11 @@ const ResellerWorkspaceOnboardingResponseSchema = z
   })
   .openapi('ResellerWorkspaceOnboardingResponse')
 
+const ResellerWorkspaceSortSchema = z
+  .enum(['newest', 'oldest', 'name'])
+  .openapi({ title: 'ResellerWorkspaceSort' })
+  .openapi('ResellerWorkspaceSort')
+
 const ResellerWorkspaceSummarySchema = z
   .object({
     workspace_id: z.string().openapi({ title: 'Workspace Id' }),
@@ -61848,7 +64270,16 @@ const ResellerWorkspaceSummarySchema = z
       .exactOptional()
       .openapi({
         description:
-          'The reseller-managed subscription, when this workspace has one. None means nothing is sold here yet and a tier can be assigned.',
+          'The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).',
+      }),
+    charge_customer: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Charge Customer',
+        description:
+          "The workspace pays for its own subscription, so its tier can't be assigned or changed here.",
       }),
     has_payment_issue: z
       .boolean()
@@ -61859,6 +64290,14 @@ const ResellerWorkspaceSummarySchema = z
         description:
           'A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.',
       }),
+    owner_email: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Owner Email',
+        description:
+          "The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.",
+      }),
     onboarding_completed_at_unix: z
       .union([z.int(), z.null().nullable()])
       .exactOptional()
@@ -61867,6 +64306,11 @@ const ResellerWorkspaceSummarySchema = z
         description:
           "When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.",
       }),
+    metadata: z
+      .record(z.string(), z.string())
+      .default({})
+      .exactOptional()
+      .openapi({ title: 'Metadata', description: 'Your own key-value pairs for the workspace.' }),
   })
   .openapi({
     required: [
@@ -61884,13 +64328,19 @@ const ResellerWorkspaceSummarySchema = z
 const ResellerWorkspacesResponseSchema = z
   .object({
     workspaces: z.array(ResellerWorkspaceSummarySchema).openapi({ title: 'Workspaces' }),
+    total: z
+      .int()
+      .openapi({
+        title: 'Total',
+        description: 'Workspaces matching the search, across every page.',
+      }),
     next_cursor: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({ title: 'Next Cursor' }),
     has_more: z.boolean().default(false).exactOptional().openapi({ title: 'Has More' }),
   })
-  .openapi({ required: ['workspaces'], title: 'ResellerWorkspacesResponse' })
+  .openapi({ required: ['workspaces', 'total'], title: 'ResellerWorkspacesResponse' })
   .openapi('ResellerWorkspacesResponse')
 
 const ShareOptionResponseModelSchema = z
@@ -62703,6 +65153,26 @@ const StopAllCampaignsResponseSchema = z
   })
   .openapi('StopAllCampaignsResponse')
 
+const StopConversationTurnRequestSchema = z
+  .object({
+    turn_id: z
+      .union([
+        z
+          .string()
+          .regex(/^[1-9][0-9]*$/)
+          .max(20),
+        z.null().nullable(),
+      ])
+      .exactOptional()
+      .openapi({
+        title: 'Turn Id',
+        description:
+          'The turn to stop. If you omit it, the endpoint stops the latest turn of the conversation. Send it so that a late stop cannot stop a newer turn.',
+      }),
+  })
+  .openapi({ title: 'StopConversationTurnRequest', required: [] })
+  .openapi('StopConversationTurnRequest')
+
 const StreamEndedDataSchema = z
   .strictObject({
     status: AgentOutputStatusSchema,
@@ -63396,6 +65866,25 @@ const SuppressLeadResponseSchema = z
   })
   .openapi('SuppressLeadResponse')
 
+const SyncSlackRequestersRequestSchema = z
+  .object({
+    integration_connection_id: z.string().min(1).openapi({ title: 'Integration Connection Id' }),
+  })
+  .openapi({ required: ['integration_connection_id'], title: 'SyncSlackRequestersRequest' })
+  .openapi('SyncSlackRequestersRequest')
+
+const SyncSlackRequestersResponseSchema = z
+  .object({
+    created_count: z.int().openapi({ title: 'Created Count' }),
+    existing_count: z.int().openapi({ title: 'Existing Count' }),
+    skipped_count: z.int().openapi({ title: 'Skipped Count' }),
+  })
+  .openapi({
+    required: ['created_count', 'existing_count', 'skipped_count'],
+    title: 'SyncSlackRequestersResponse',
+  })
+  .openapi('SyncSlackRequestersResponse')
+
 const TemplateListResponseSchema: z.ZodType<TemplateListResponseType> = z
   .object({
     templates: z
@@ -63671,6 +66160,21 @@ const TextToSpeechGenerationRequestSchema = z
     },
   })
   .openapi('TextToSpeechGenerationRequest')
+
+const TicketDeadlineStatusSchema = z
+  .enum(['overdue', 'on_track'])
+  .openapi({ title: 'TicketDeadlineStatus' })
+  .openapi('TicketDeadlineStatus')
+
+const TicketSLAStatusSchema = z
+  .enum(['overdue', 'on_track'])
+  .openapi({ title: 'TicketSLAStatus' })
+  .openapi('TicketSLAStatus')
+
+const TicketSortBySchema = z
+  .literal('updated_at')
+  .openapi({ title: 'TicketSortBy' })
+  .openapi('TicketSortBy')
 
 const TokenResponseModelSchema = z
   .object({
@@ -64105,6 +66609,18 @@ const UpdateProcedureDraftRequestModelSchema = z
   .openapi({ required: ['name', 'content', 'type'], title: 'UpdateProcedureDraftRequestModel' })
   .openapi('UpdateProcedureDraftRequestModel')
 
+const UpdateProcedureVisibilityRequestModelSchema = z
+  .object({
+    visibility: z
+      .union([ProcedureVisibilityInputSchema, z.null().nullable()])
+      .openapi({
+        description:
+          'The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.',
+      }),
+  })
+  .openapi({ required: ['visibility'], title: 'UpdateProcedureVisibilityRequestModel' })
+  .openapi('UpdateProcedureVisibilityRequestModel')
+
 const UpdateRealtimeConversationGroupRequestModelSchema = z
   .object({
     title: z
@@ -64126,6 +66642,21 @@ const UpdateRealtimeConversationGroupRequestModelSchema = z
     required: [],
   })
   .openapi('UpdateRealtimeConversationGroupRequestModel')
+
+const UpdateResellerWorkspaceRequestSchema = z
+  .object({
+    metadata: z
+      .record(z.string(), z.string().max(500))
+      .refine((val) => Object.keys(val).length <= 20)
+      .exactOptional()
+      .openapi({
+        title: 'Metadata',
+        description:
+          "Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.",
+      }),
+  })
+  .openapi({ title: 'UpdateResellerWorkspaceRequest', required: [] })
+  .openapi('UpdateResellerWorkspaceRequest')
 
 const UpdateResponseUnitTestRequestSchema: z.ZodType<UpdateResponseUnitTestRequestType> = z
   .object({
@@ -64364,6 +66895,100 @@ const UpdateTestSuiteInvocationRequestModelSchema = z
   })
   .openapi({ required: ['name'], title: 'UpdateTestSuiteInvocationRequestModel' })
   .openapi('UpdateTestSuiteInvocationRequestModel')
+
+const UpdateTicketRequestSchema = z
+  .object({
+    subject: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Subject' }),
+    status: z.union([TicketStatusSchema, z.null().nullable()]).exactOptional(),
+    priority: z.union([TicketPrioritySchema, z.null().nullable()]).exactOptional(),
+    deadline_at_unix_secs: z
+      .union([z.int(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Deadline At Unix Secs' }),
+    tag_ids: z
+      .union([z.array(z.string()), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Tag Ids' }),
+    assignee: z
+      .union([
+        z
+          .xor([TicketAIAgentAssigneeRequestSchema, TicketHumanAgentAssigneeRequestSchema])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeRequest',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeRequest',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .exactOptional()
+      .openapi({ title: 'Assignee' }),
+    secondary_assignee: z
+      .union([
+        z
+          .xor([TicketAIAgentAssigneeRequestSchema, TicketHumanAgentAssigneeRequestSchema])
+          .openapi({
+            discriminator: {
+              propertyName: 'type',
+              mapping: {
+                ai_agent: '#/components/schemas/TicketAIAgentAssigneeRequest',
+                human_agent: '#/components/schemas/TicketHumanAgentAssigneeRequest',
+              },
+            },
+          }),
+        z.null().nullable(),
+      ])
+      .exactOptional()
+      .openapi({ title: 'Secondary Assignee' }),
+    subscribers: z
+      .union([z.array(TicketSubscriberRequestSchema), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Subscribers' }),
+  })
+  .openapi({ title: 'UpdateTicketRequest', required: [] })
+  .openapi('UpdateTicketRequest')
+
+const UpdateTicketSLAPolicyRequestSchema = z
+  .object({
+    name: z
+      .union([z.string().min(1).max(120), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Name' }),
+    description: z
+      .union([z.string().max(1000), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Description' }),
+    targets: z
+      .union([z.array(TicketSLAPolicyTargetInputSchema).min(1), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Targets' }),
+    archived: z
+      .union([z.boolean(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Archived' }),
+  })
+  .openapi({ title: 'UpdateTicketSLAPolicyRequest', required: [] })
+  .openapi('UpdateTicketSLAPolicyRequest')
+
+const UpdateTicketTagRequestSchema = z
+  .object({
+    name: z
+      .union([z.string().min(1).max(120), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Name' }),
+    archived: z
+      .union([z.boolean(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Archived' }),
+  })
+  .openapi({ title: 'UpdateTicketTagRequest', required: [] })
+  .openapi('UpdateTicketTagRequest')
 
 const UpdateToolCallUnitTestRequestSchema: z.ZodType<UpdateToolCallUnitTestRequestType> = z
   .object({
@@ -64913,6 +67538,7 @@ const VerifyPVCVoiceCaptchaResponseModelSchema = z
 const VideoGenerationRequestSchema = z
   .discriminatedUnion('model_id', [
     CreatifyAuroraRequestSchema,
+    CreatifyAurora2RequestSchema,
     Veo3_1RequestSchema,
     Veo3_1FastRequestSchema,
     BytedanceSeedance2RequestSchema,
@@ -64929,6 +67555,7 @@ const VideoGenerationRequestSchema = z
         'bytedance-seedance-v2-mini': '#/components/schemas/BytedanceSeedance2MiniRequest',
         'bytedance-seedance-v2.5': '#/components/schemas/BytedanceSeedance25Request',
         'creatify-aurora': '#/components/schemas/CreatifyAuroraRequest',
+        'creatify-aurora-2': '#/components/schemas/CreatifyAurora2Request',
         'veo-3.1-fast-generate-001': '#/components/schemas/Veo3_1FastRequest',
         'veo-3.1-generate-001': '#/components/schemas/Veo3_1Request',
       },
@@ -65473,6 +68100,7 @@ const WebhookUsageTypeSchema = z
     'ConvAI Alerting',
     'Flows',
     'Dubbing',
+    'Support Tickets',
   ])
   .openapi({ title: 'WebhookUsageType' })
   .openapi('WebhookUsageType')
@@ -66224,6 +68852,35 @@ export const getV1HistoryRoute = createRoute({
           examples: ['TTS'],
           title: 'Source',
         }),
+      sources: z
+        .union([
+          z.array(z.enum(['TTS', 'STS', 'Flows'])),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sources',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { enum: ['TTS', 'STS', 'Flows'], type: 'string' } },
+                { type: 'null' },
+              ],
+              description:
+                'Sources of the generated history items, matching any of them. Cannot be combined with source.',
+              examples: [['TTS', 'STS']],
+              title: 'Sources',
+            },
+            description:
+              'Sources of the generated history items, matching any of them. Cannot be combined with source.',
+          },
+          description:
+            'Sources of the generated history items, matching any of them. Cannot be combined with source.',
+          examples: [['TTS', 'STS']],
+          title: 'Sources',
+        }),
     }),
     headers: z.object({
       'xi-api-key': ((schema) =>
@@ -66565,8 +69222,81 @@ export const postV1SoundGenerationRoute = createRoute({
   operationId: 'sound_generation',
   request: {
     query: z.object({
-      output_format: z
-        .union([NonStreamingOutputFormatsSchema, AllowedOutputFormatsSchema])
+      output_format: (() => {
+        const Schema = z.union([NonStreamingOutputFormatsSchema, AllowedOutputFormatsSchema])
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              ![
+                'alaw_8000',
+                'mp3_22050_32',
+                'mp3_24000_48',
+                'mp3_44100_128',
+                'mp3_44100_192',
+                'mp3_44100_32',
+                'mp3_44100_64',
+                'mp3_44100_96',
+                'opus_48000_128',
+                'opus_48000_192',
+                'opus_48000_32',
+                'opus_48000_64',
+                'opus_48000_96',
+                'pcm_16000',
+                'pcm_22050',
+                'pcm_24000',
+                'pcm_32000',
+                'pcm_44100',
+                'pcm_48000',
+                'pcm_8000',
+                'ulaw_8000',
+                'wav_16000',
+                'wav_22050',
+                'wav_24000',
+                'wav_32000',
+                'wav_44100',
+                'wav_48000',
+                'wav_8000',
+              ].some((e) => JSON.stringify(e) === JSON.stringify(val))
+            ) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({
+          enum: [
+            'alaw_8000',
+            'mp3_22050_32',
+            'mp3_24000_48',
+            'mp3_44100_128',
+            'mp3_44100_192',
+            'mp3_44100_32',
+            'mp3_44100_64',
+            'mp3_44100_96',
+            'opus_48000_128',
+            'opus_48000_192',
+            'opus_48000_32',
+            'opus_48000_64',
+            'opus_48000_96',
+            'pcm_16000',
+            'pcm_22050',
+            'pcm_24000',
+            'pcm_32000',
+            'pcm_44100',
+            'pcm_48000',
+            'pcm_8000',
+            'ulaw_8000',
+            'wav_16000',
+            'wav_22050',
+            'wav_24000',
+            'wav_32000',
+            'wav_44100',
+            'wav_48000',
+            'wav_8000',
+          ],
+        })
         .default('mp3_44100_128')
         .exactOptional()
         .openapi({
@@ -68115,8 +70845,81 @@ export const postV1TextToDialogueRoute = createRoute({
   operationId: 'text_to_dialogue',
   request: {
     query: z.object({
-      output_format: z
-        .union([NonStreamingOutputFormatsSchema, AllowedOutputFormatsSchema])
+      output_format: (() => {
+        const Schema = z.union([NonStreamingOutputFormatsSchema, AllowedOutputFormatsSchema])
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              ![
+                'alaw_8000',
+                'mp3_22050_32',
+                'mp3_24000_48',
+                'mp3_44100_128',
+                'mp3_44100_192',
+                'mp3_44100_32',
+                'mp3_44100_64',
+                'mp3_44100_96',
+                'opus_48000_128',
+                'opus_48000_192',
+                'opus_48000_32',
+                'opus_48000_64',
+                'opus_48000_96',
+                'pcm_16000',
+                'pcm_22050',
+                'pcm_24000',
+                'pcm_32000',
+                'pcm_44100',
+                'pcm_48000',
+                'pcm_8000',
+                'ulaw_8000',
+                'wav_16000',
+                'wav_22050',
+                'wav_24000',
+                'wav_32000',
+                'wav_44100',
+                'wav_48000',
+                'wav_8000',
+              ].some((e) => JSON.stringify(e) === JSON.stringify(val))
+            ) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({
+          enum: [
+            'alaw_8000',
+            'mp3_22050_32',
+            'mp3_24000_48',
+            'mp3_44100_128',
+            'mp3_44100_192',
+            'mp3_44100_32',
+            'mp3_44100_64',
+            'mp3_44100_96',
+            'opus_48000_128',
+            'opus_48000_192',
+            'opus_48000_32',
+            'opus_48000_64',
+            'opus_48000_96',
+            'pcm_16000',
+            'pcm_22050',
+            'pcm_24000',
+            'pcm_32000',
+            'pcm_44100',
+            'pcm_48000',
+            'pcm_8000',
+            'ulaw_8000',
+            'wav_16000',
+            'wav_22050',
+            'wav_24000',
+            'wav_32000',
+            'wav_44100',
+            'wav_48000',
+            'wav_8000',
+          ],
+        })
         .default('mp3_44100_128')
         .exactOptional()
         .openapi({
@@ -68554,8 +71357,81 @@ export const postV1TextToDialogueWithTimestampsRoute = createRoute({
   operationId: 'text_to_dialogue_full_with_timestamps',
   request: {
     query: z.object({
-      output_format: z
-        .union([NonStreamingOutputFormatsSchema, AllowedOutputFormatsSchema])
+      output_format: (() => {
+        const Schema = z.union([NonStreamingOutputFormatsSchema, AllowedOutputFormatsSchema])
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              ![
+                'alaw_8000',
+                'mp3_22050_32',
+                'mp3_24000_48',
+                'mp3_44100_128',
+                'mp3_44100_192',
+                'mp3_44100_32',
+                'mp3_44100_64',
+                'mp3_44100_96',
+                'opus_48000_128',
+                'opus_48000_192',
+                'opus_48000_32',
+                'opus_48000_64',
+                'opus_48000_96',
+                'pcm_16000',
+                'pcm_22050',
+                'pcm_24000',
+                'pcm_32000',
+                'pcm_44100',
+                'pcm_48000',
+                'pcm_8000',
+                'ulaw_8000',
+                'wav_16000',
+                'wav_22050',
+                'wav_24000',
+                'wav_32000',
+                'wav_44100',
+                'wav_48000',
+                'wav_8000',
+              ].some((e) => JSON.stringify(e) === JSON.stringify(val))
+            ) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({
+          enum: [
+            'alaw_8000',
+            'mp3_22050_32',
+            'mp3_24000_48',
+            'mp3_44100_128',
+            'mp3_44100_192',
+            'mp3_44100_32',
+            'mp3_44100_64',
+            'mp3_44100_96',
+            'opus_48000_128',
+            'opus_48000_192',
+            'opus_48000_32',
+            'opus_48000_64',
+            'opus_48000_96',
+            'pcm_16000',
+            'pcm_22050',
+            'pcm_24000',
+            'pcm_32000',
+            'pcm_44100',
+            'pcm_48000',
+            'pcm_8000',
+            'ulaw_8000',
+            'wav_16000',
+            'wav_22050',
+            'wav_24000',
+            'wav_32000',
+            'wav_44100',
+            'wav_48000',
+            'wav_8000',
+          ],
+        })
         .default('mp3_44100_128')
         .exactOptional()
         .openapi({
@@ -78702,11 +81578,26 @@ export const postV1SimilarVoicesRoute = createRoute({
   operationId: 'get_similar_library_voices',
   request: {
     query: z.object({
-      category: z
-        .union([
+      category: (() => {
+        const Schema = z.union([
           z.string(),
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ])
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              !['professional', 'famous', 'high_quality'].some(
+                (e) => JSON.stringify(e) === JSON.stringify(val),
+              )
+            ) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ enum: ['professional', 'famous', 'high_quality'] })
         .exactOptional()
         .openapi({
           param: {
@@ -79053,11 +81944,26 @@ export const getV1SharedVoicesRoute = createRoute({
             'How many shared voices to return at maximum. Can not exceed 100, defaults to 30.',
           title: 'Page Size',
         }),
-      category: z
-        .union([
+      category: (() => {
+        const Schema = z.union([
           z.string(),
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ])
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              !['professional', 'famous', 'high_quality'].some(
+                (e) => JSON.stringify(e) === JSON.stringify(val),
+              )
+            ) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ enum: ['professional', 'famous', 'high_quality'] })
         .exactOptional()
         .openapi({
           param: {
@@ -79432,11 +82338,28 @@ export const getV1SharedVoicesRoute = createRoute({
           examples: ['7c9fab611d9a0e1fb2e7448a0c294a8804efc2bcc324b0a366a5d5232b7d1532'],
           title: 'Owner Id',
         }),
-      sort: z
-        .union([
+      sort: (() => {
+        const Schema = z.union([
           z.string(),
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ])
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              !['created_date', 'usage_character_count_1y', 'trending', 'cloned_by_count'].some(
+                (e) => JSON.stringify(e) === JSON.stringify(val),
+              )
+            ) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({
+          enum: ['created_date', 'usage_character_count_1y', 'trending', 'cloned_by_count'],
+        })
         .default('created_date')
         .exactOptional()
         .openapi({
@@ -84130,6 +87053,21 @@ export const postV1SpeechToTextRoute = createRoute({
                   description:
                     "Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.",
                 }),
+              infer_speaker_names: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .default(false)
+                .exactOptional()
+                .openapi({
+                  title: 'Infer Speaker Names',
+                  description:
+                    'Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.',
+                }),
               entity_redaction: z
                 .union([
                   z.string(),
@@ -84187,42 +87125,44 @@ export const postV1SpeechToTextRoute = createRoute({
               MultichannelSpeechToTextResponseModelSchema,
               SpeechToTextWebhookResponseModelSchema,
             ])
-            return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-              const reported = ctx.issues.length
-              try {
-                ;((ctx) => {
-                  const val = ctx.value
-                  if (
-                    (SpeechToTextChunkResponseModelSchema.safeParse(val).success ? 1 : 0) +
-                      (MultichannelSpeechToTextResponseModelSchema.safeParse(val).success
+            return z
+              .transform((val: z.input<typeof Schema>) => val)
+              .check((ctx: z.core.ParsePayload) => {
+                const reported = ctx.issues.length
+                try {
+                  return ((ctx) => {
+                    const val = ctx.value
+                    if (
+                      (SpeechToTextChunkResponseModelSchema.safeParse(val).success ? 1 : 0) +
+                        (MultichannelSpeechToTextResponseModelSchema.safeParse(val).success
+                          ? 1
+                          : 0) !==
+                      1
+                    ) {
+                      ctx.issues.push({ code: 'custom', input: val })
+                    }
+                  })(ctx)
+                } catch (error) {
+                  if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                  ctx.issues.length = reported
+                  return (async (ctx) => {
+                    const val = ctx.value
+                    if (
+                      ((await SpeechToTextChunkResponseModelSchema.safeParseAsync(val)).success
                         ? 1
-                        : 0) !==
-                    1
-                  ) {
-                    ctx.issues.push({ code: 'custom', input: val })
-                  }
-                })(ctx)
-              } catch (error) {
-                if (!(error instanceof z.core.$ZodAsyncError)) throw error
-                ctx.issues.length = reported
-                return (async (ctx) => {
-                  const val = ctx.value
-                  if (
-                    ((await SpeechToTextChunkResponseModelSchema.safeParseAsync(val)).success
-                      ? 1
-                      : 0) +
-                      ((await MultichannelSpeechToTextResponseModelSchema.safeParseAsync(val))
-                        .success
-                        ? 1
-                        : 0) !==
-                    1
-                  ) {
-                    ctx.issues.push({ code: 'custom', input: val })
-                  }
-                })(ctx).then(() => val)
-              }
-              return val
-            }, Schema)
+                        : 0) +
+                        ((await MultichannelSpeechToTextResponseModelSchema.safeParseAsync(val))
+                          .success
+                          ? 1
+                          : 0) !==
+                      1
+                    ) {
+                      ctx.issues.push({ code: 'custom', input: val })
+                    }
+                  })(ctx)
+                }
+              })
+              .pipe(Schema)
           })()
             .openapi({
               oneOf: [
@@ -84524,6 +87464,15 @@ export const postV1SpeechToTextRoute = createRoute({
                       title: 'Edited Transcript',
                       description:
                         'Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.',
+                    },
+                    speaker_names: {
+                      anyOf: [
+                        { additionalProperties: { type: 'string' }, type: 'object' },
+                        { type: 'null' },
+                      ],
+                      title: 'Speaker Names',
+                      description:
+                        "Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.",
                     },
                   },
                   type: 'object',
@@ -84869,6 +87818,15 @@ export const postV1SpeechToTextRoute = createRoute({
                             title: 'Edited Transcript',
                             description:
                               'Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.',
+                          },
+                          speaker_names: {
+                            anyOf: [
+                              { additionalProperties: { type: 'string' }, type: 'object' },
+                              { type: 'null' },
+                            ],
+                            title: 'Speaker Names',
+                            description:
+                              "Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.",
                           },
                         },
                         type: 'object',
@@ -85135,42 +88093,44 @@ export const getV1SpeechToTextTranscriptsTranscriptionIdRoute = createRoute({
               SpeechToTextChunkResponseModelSchema,
               MultichannelSpeechToTextResponseModelSchema,
             ])
-            return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-              const reported = ctx.issues.length
-              try {
-                ;((ctx) => {
-                  const val = ctx.value
-                  if (
-                    (SpeechToTextChunkResponseModelSchema.safeParse(val).success ? 1 : 0) +
-                      (MultichannelSpeechToTextResponseModelSchema.safeParse(val).success
+            return z
+              .transform((val: z.input<typeof Schema>) => val)
+              .check((ctx: z.core.ParsePayload) => {
+                const reported = ctx.issues.length
+                try {
+                  return ((ctx) => {
+                    const val = ctx.value
+                    if (
+                      (SpeechToTextChunkResponseModelSchema.safeParse(val).success ? 1 : 0) +
+                        (MultichannelSpeechToTextResponseModelSchema.safeParse(val).success
+                          ? 1
+                          : 0) !==
+                      1
+                    ) {
+                      ctx.issues.push({ code: 'custom', input: val })
+                    }
+                  })(ctx)
+                } catch (error) {
+                  if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                  ctx.issues.length = reported
+                  return (async (ctx) => {
+                    const val = ctx.value
+                    if (
+                      ((await SpeechToTextChunkResponseModelSchema.safeParseAsync(val)).success
                         ? 1
-                        : 0) !==
-                    1
-                  ) {
-                    ctx.issues.push({ code: 'custom', input: val })
-                  }
-                })(ctx)
-              } catch (error) {
-                if (!(error instanceof z.core.$ZodAsyncError)) throw error
-                ctx.issues.length = reported
-                return (async (ctx) => {
-                  const val = ctx.value
-                  if (
-                    ((await SpeechToTextChunkResponseModelSchema.safeParseAsync(val)).success
-                      ? 1
-                      : 0) +
-                      ((await MultichannelSpeechToTextResponseModelSchema.safeParseAsync(val))
-                        .success
-                        ? 1
-                        : 0) !==
-                    1
-                  ) {
-                    ctx.issues.push({ code: 'custom', input: val })
-                  }
-                })(ctx).then(() => val)
-              }
-              return val
-            }, Schema)
+                        : 0) +
+                        ((await MultichannelSpeechToTextResponseModelSchema.safeParseAsync(val))
+                          .success
+                          ? 1
+                          : 0) !==
+                      1
+                    ) {
+                      ctx.issues.push({ code: 'custom', input: val })
+                    }
+                  })(ctx)
+                }
+              })
+              .pipe(Schema)
           })()
             .openapi({
               oneOf: [
@@ -85472,6 +88432,15 @@ export const getV1SpeechToTextTranscriptsTranscriptionIdRoute = createRoute({
                       title: 'Edited Transcript',
                       description:
                         'Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.',
+                    },
+                    speaker_names: {
+                      anyOf: [
+                        { additionalProperties: { type: 'string' }, type: 'object' },
+                        { type: 'null' },
+                      ],
+                      title: 'Speaker Names',
+                      description:
+                        "Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.",
                     },
                   },
                   type: 'object',
@@ -85817,6 +88786,15 @@ export const getV1SpeechToTextTranscriptsTranscriptionIdRoute = createRoute({
                             title: 'Edited Transcript',
                             description:
                               'Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.',
+                          },
+                          speaker_names: {
+                            anyOf: [
+                              { additionalProperties: { type: 'string' }, type: 'object' },
+                              { type: 'null' },
+                            ],
+                            title: 'Speaker Names',
+                            description:
+                              "Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.",
                           },
                         },
                         type: 'object',
@@ -102614,6 +105592,29 @@ export const getV1ConvaiSecretsRoute = createRoute({
           description: 'If specified, returns only secrets whose names start with this string.',
           title: 'Search',
         }),
+      include_dependencies: z
+        .stringbool()
+        .default(true)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_dependencies',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'boolean',
+              description:
+                'Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.',
+              default: true,
+              title: 'Include Dependencies',
+            },
+            description:
+              'Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.',
+          },
+          description:
+            'Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.',
+          title: 'Include Dependencies',
+        }),
       cursor: ((schema) =>
         z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
         z.union([
@@ -105022,6 +108023,39 @@ export const getV1ConvaiAgentsAgentIdBranchesRoute = createRoute({
           description: 'How many results at most should be returned',
           title: 'Limit',
         }),
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(1000000),
+        )
+        .default(1)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 1000000,
+              minimum: 1,
+              description:
+                'Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.',
+              default: 1,
+              title: 'Page',
+            },
+            description:
+              'Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.',
+          },
+          description:
+            'Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.',
+          title: 'Page',
+        }),
       include_commit_status: z
         .stringbool()
         .default(false)
@@ -105034,15 +108068,15 @@ export const getV1ConvaiAgentsAgentIdBranchesRoute = createRoute({
             schema: {
               type: 'boolean',
               description:
-                'Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.',
+                'Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.',
               default: false,
               title: 'Include Commit Status',
             },
             description:
-              'Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.',
+              'Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.',
           },
           description:
-            'Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.',
+            'Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.',
           title: 'Include Commit Status',
         }),
     }),
@@ -105258,7 +108292,7 @@ export const patchV1ConvaiAgentsAgentIdBranchesBranchIdRoute = createRoute({
   tags: ['Agents Platform'],
   summary: 'Update Agent Branch',
   description:
-    'Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main',
+    'Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with',
   operationId: 'update_branch_route',
   request: {
     params: z.object({
@@ -105863,8 +108897,8 @@ export const postV1ConvaiAgentsAgentIdBranchesBranchIdRebaseRoute = createRoute(
   tags: ['Agents Platform'],
   summary: 'Rebase A Branch Onto Main',
   description:
-    'Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.',
-  operationId: 'rebase_branch_onto_main',
+    'Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).',
+  operationId: 'rebase_branch_route',
   request: {
     params: z.object({
       agent_id: z
@@ -106604,7 +109638,7 @@ export const postV1ConvaiAgentsAgentIdMergeProposalsRoute = createRoute({
   tags: ['Agents Platform'],
   summary: 'Create A Merge Proposal',
   description:
-    'Record a request to merge a source branch into a target branch. Anyone with edit access can open one; merging it later is gated on write access to the target branch, so this is how a change reaches a protected branch the author cannot merge into themselves.',
+    'Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.',
   operationId: 'create_merge_proposal_route',
   request: {
     params: z.object({
@@ -107411,12 +110445,15 @@ export const getV1ConvaiOutboundCampaignsCampaignsRoute = createRoute({
             required: false,
             schema: {
               anyOf: [{ type: 'string', maxLength: 256 }, { type: 'null' }],
-              description: 'Only campaigns whose name contains this text.',
+              description:
+                'Only campaigns whose name contains this text, or whose ID is exactly this text.',
               title: 'Search',
             },
-            description: 'Only campaigns whose name contains this text.',
+            description:
+              'Only campaigns whose name contains this text, or whose ID is exactly this text.',
           },
-          description: 'Only campaigns whose name contains this text.',
+          description:
+            'Only campaigns whose name contains this text, or whose ID is exactly this text.',
           title: 'Search',
         }),
       cursor: ((schema) =>
@@ -107638,131 +110675,6 @@ export const postV1ConvaiOutboundCampaignsCampaignsSubmitRoute = createRoute({
   },
 })
 
-export const getV1ConvaiOutboundCampaignsCampaignsCampaignIdRoute = createRoute({
-  method: 'get',
-  path: '/v1/convai/outbound-campaigns/campaigns/{campaign_id}',
-  tags: ['Agents Platform'],
-  summary: 'Get An Outbound Campaign',
-  description: 'Get an outbound campaign and its lead counts.',
-  operationId: 'get_campaign',
-  request: {
-    params: z.object({
-      campaign_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'campaign_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', title: 'Campaign Id' },
-          },
-          title: 'Campaign Id',
-        }),
-    }),
-    headers: z.object({
-      'xi-api-key': ((schema) =>
-        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
-        z.union([
-          z.string(),
-          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
-        ]),
-      )
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'xi-api-key',
-            in: 'header',
-            required: false,
-            schema: {
-              anyOf: [{ type: 'string' }, { type: 'null' }],
-              description:
-                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
-              title: 'Xi-Api-Key',
-            },
-            description:
-              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
-          },
-          description:
-            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
-          title: 'Xi-Api-Key',
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successful Response',
-      content: { 'application/json': { schema: CampaignResponseSchema } },
-    },
-    422: {
-      description: 'Validation Error',
-      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
-    },
-  },
-})
-
-export const getV1ConvaiOutboundCampaignsCampaignsCampaignIdProgressRoute = createRoute({
-  method: 'get',
-  path: '/v1/convai/outbound-campaigns/campaigns/{campaign_id}/progress',
-  tags: ['Agents Platform'],
-  summary: 'Get Outbound Campaign Progress',
-  description:
-    "Get where an outbound campaign's leads and calls stand, and when its next call is due.",
-  operationId: 'get_campaign_progress',
-  request: {
-    params: z.object({
-      campaign_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'campaign_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', title: 'Campaign Id' },
-          },
-          title: 'Campaign Id',
-        }),
-    }),
-    headers: z.object({
-      'xi-api-key': ((schema) =>
-        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
-        z.union([
-          z.string(),
-          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
-        ]),
-      )
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'xi-api-key',
-            in: 'header',
-            required: false,
-            schema: {
-              anyOf: [{ type: 'string' }, { type: 'null' }],
-              description:
-                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
-              title: 'Xi-Api-Key',
-            },
-            description:
-              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
-          },
-          description:
-            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
-          title: 'Xi-Api-Key',
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successful Response',
-      content: { 'application/json': { schema: CampaignProgressResponseSchema } },
-    },
-    422: {
-      description: 'Validation Error',
-      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
-    },
-  },
-})
-
 export const getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsRoute = createRoute({
   method: 'get',
   path: '/v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads',
@@ -107945,6 +110857,195 @@ export const getV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsRoute = createR
     200: {
       description: 'Successful Response',
       content: { 'application/json': { schema: CampaignLeadsResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiOutboundCampaignsCampaignsCampaignIdLeadsRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads',
+  tags: ['Agents Platform'],
+  summary: 'Add Leads To An Outbound Campaign',
+  description:
+    "Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.",
+  operationId: 'add_campaign_leads',
+  request: {
+    params: z.object({
+      campaign_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'campaign_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Campaign Id' },
+          },
+          title: 'Campaign Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: { content: { 'application/json': { schema: AddLeadsRequestSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AddLeadsResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1ConvaiOutboundCampaignsCampaignsCampaignIdRoute = createRoute({
+  method: 'get',
+  path: '/v1/convai/outbound-campaigns/campaigns/{campaign_id}',
+  tags: ['Agents Platform'],
+  summary: 'Get An Outbound Campaign',
+  description: 'Get an outbound campaign and its lead counts.',
+  operationId: 'get_campaign',
+  request: {
+    params: z.object({
+      campaign_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'campaign_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Campaign Id' },
+          },
+          title: 'Campaign Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: CampaignResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1ConvaiOutboundCampaignsCampaignsCampaignIdProgressRoute = createRoute({
+  method: 'get',
+  path: '/v1/convai/outbound-campaigns/campaigns/{campaign_id}/progress',
+  tags: ['Agents Platform'],
+  summary: 'Get Outbound Campaign Progress',
+  description:
+    "Get where an outbound campaign's leads and calls stand, and when its next call is due.",
+  operationId: 'get_campaign_progress',
+  request: {
+    params: z.object({
+      campaign_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'campaign_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Campaign Id' },
+          },
+          title: 'Campaign Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: CampaignProgressResponseSchema } },
     },
     422: {
       description: 'Validation Error',
@@ -109704,6 +112805,94 @@ export const getV1ConvaiConversationsConversationIdTurnsTurnIdRoute = createRout
   },
 })
 
+export const postV1ConvaiConversationsConversationIdStopRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/conversations/{conversation_id}/stop',
+  tags: ['Agents Platform'],
+  summary: 'Stop Conversation Turn',
+  description:
+    'Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.',
+  operationId: 'stop_conversation_turn_route',
+  request: {
+    params: z.object({
+      conversation_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'conversation_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'The Conversation ID',
+              title: 'Conversation Id',
+            },
+            description: 'The Conversation ID',
+          },
+          description: 'The Conversation ID',
+          title: 'Conversation Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .union([StopConversationTurnRequestSchema, z.null().nullable()])
+            .openapi({ title: 'Request' }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ConversationTurnSchema } },
+    },
+    202: {
+      description: 'The turn did not end in time.',
+      content: { 'application/json': { schema: ConversationTurnSchema } },
+      headers: z.object({
+        Location: z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'The path of the turn.', param: { required: false } }),
+      }),
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
 export const getV1ConvaiConversationsConversationIdTurnsTurnIdEventsRoute = createRoute({
   method: 'get',
   path: '/v1/convai/conversations/{conversation_id}/turns/{turn_id}/events',
@@ -110725,6 +113914,120 @@ export const patchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdDraf
     },
   })
 
+export const patchV1ConvaiAgentsAgentIdBranchesBranchIdProceduresProcedureIdVisibilityRoute =
+  createRoute({
+    method: 'patch',
+    path: '/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility',
+    tags: ['Agents Platform'],
+    summary: 'Update Procedure Visibility',
+    description:
+      'Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.',
+    operationId: 'update_procedure_visibility_route',
+    request: {
+      params: z.object({
+        agent_id: z
+          .string()
+          .openapi({
+            param: {
+              name: 'agent_id',
+              in: 'path',
+              required: true,
+              schema: {
+                type: 'string',
+                description: 'Agent ID to get the procedure draft from',
+                examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+                title: 'Agent Id',
+              },
+              description: 'Agent ID to get the procedure draft from',
+            },
+            description: 'Agent ID to get the procedure draft from',
+            examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+            title: 'Agent Id',
+          }),
+        branch_id: z
+          .string()
+          .openapi({
+            param: {
+              name: 'branch_id',
+              in: 'path',
+              required: true,
+              schema: {
+                type: 'string',
+                description: 'Branch ID to get the procedure draft from',
+                examples: ['agtbranch_0901k4aafjxxfxt93gd841r7tv5t'],
+                title: 'Branch Id',
+              },
+              description: 'Branch ID to get the procedure draft from',
+            },
+            description: 'Branch ID to get the procedure draft from',
+            examples: ['agtbranch_0901k4aafjxxfxt93gd841r7tv5t'],
+            title: 'Branch Id',
+          }),
+        procedure_id: z
+          .string()
+          .openapi({
+            param: {
+              name: 'procedure_id',
+              in: 'path',
+              required: true,
+              schema: {
+                type: 'string',
+                description: 'The procedure ID',
+                examples: ['agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3'],
+                title: 'Procedure Id',
+              },
+              description: 'The procedure ID',
+            },
+            description: 'The procedure ID',
+            examples: ['agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3'],
+            title: 'Procedure Id',
+          }),
+      }),
+      headers: z.object({
+        'xi-api-key': ((schema) =>
+          z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+          z.union([
+            z.string(),
+            z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+          ]),
+        )
+          .exactOptional()
+          .openapi({
+            param: {
+              name: 'xi-api-key',
+              in: 'header',
+              required: false,
+              schema: {
+                anyOf: [{ type: 'string' }, { type: 'null' }],
+                description:
+                  "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+                title: 'Xi-Api-Key',
+              },
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+            title: 'Xi-Api-Key',
+          }),
+      }),
+      body: {
+        content: { 'application/json': { schema: UpdateProcedureVisibilityRequestModelSchema } },
+        required: true,
+      },
+    },
+    responses: {
+      200: {
+        description: 'Successful Response',
+        content: { 'application/json': { schema: ProcedureDraftResponseModelSchema } },
+      },
+      422: {
+        description: 'Validation Error',
+        content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+      },
+    },
+  })
+
 export const postV1ConvaiConversationsConversationIdAnalysisRunRoute = createRoute({
   method: 'post',
   path: '/v1/convai/conversations/{conversation_id}/analysis/run',
@@ -110858,6 +114161,384 @@ export const postV1ConvaiConversationsConversationIdAnalysisEvaluationsRunRoute 
     200: {
       description: 'Successful Response',
       content: { 'application/json': { schema: GetConversationResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiAgentsAgentIdUserMemoryEraseRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/agents/{agent_id}/user-memory/erase',
+  tags: ['Agents Platform'],
+  summary: 'Erase User Memory',
+  description:
+    "Erase what this agent remembers about an end user: it stops drawing on their earlier conversations, and what it learned from them is deleted. With `opt_out`, it also stops remembering them in future ones. Other agents' memories of the user are kept. The conversations themselves are not deleted; use the Delete Conversation endpoint for that.",
+  operationId: 'erase_user_memory_route',
+  request: {
+    params: z.object({
+      agent_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'The id of an agent.',
+              examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+              title: 'Agent Id',
+            },
+            description: 'The id of an agent.',
+          },
+          description: 'The id of an agent.',
+          examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+          title: 'Agent Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: EraseUserMemoryRequestModelSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: EraseUserMemoryResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const deleteV1ConvaiAgentsAgentIdUserMemoryFactsFactIdRoute = createRoute({
+  method: 'delete',
+  path: '/v1/convai/agents/{agent_id}/user-memory/facts/{fact_id}',
+  tags: ['Agents Platform'],
+  summary: 'Delete User Memory Fact',
+  description:
+    "Delete one thing this agent remembers about an end user, e.g. because it is wrong. Earlier and later values of the same fact are kept and listed separately in Export User Memory. The agent still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.",
+  operationId: 'delete_user_memory_fact_route',
+  request: {
+    params: z.object({
+      agent_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'The id of an agent.',
+              examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+              title: 'Agent Id',
+            },
+            description: 'The id of an agent.',
+          },
+          description: 'The id of an agent.',
+          examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+          title: 'Agent Id',
+        }),
+      fact_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'fact_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'ID of the fact, as listed by Export User Memory.',
+              examples: ['umfa_01k6m3w9xq4f2c8t7n5b0r1d2e'],
+              title: 'Fact Id',
+            },
+            description: 'ID of the fact, as listed by Export User Memory.',
+          },
+          description: 'ID of the fact, as listed by Export User Memory.',
+          examples: ['umfa_01k6m3w9xq4f2c8t7n5b0r1d2e'],
+          title: 'Fact Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'Successful Response' },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const deleteV1ConvaiAgentsAgentIdUserMemoryEntitiesEntityIdRoute = createRoute({
+  method: 'delete',
+  path: '/v1/convai/agents/{agent_id}/user-memory/entities/{entity_id}',
+  tags: ['Agents Platform'],
+  summary: 'Delete User Memory Entity',
+  description:
+    "Delete a person, place or thing this agent remembers from an end user's conversations, together with everything it remembers about it. The agent may learn about it again from later conversations. It still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.",
+  operationId: 'delete_user_memory_entity_route',
+  request: {
+    params: z.object({
+      agent_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'The id of an agent.',
+              examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+              title: 'Agent Id',
+            },
+            description: 'The id of an agent.',
+          },
+          description: 'The id of an agent.',
+          examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+          title: 'Agent Id',
+        }),
+      entity_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'entity_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'ID of the entity, as listed by Export User Memory.',
+              examples: ['umen_01k6m3w9xq4f2c8t7n5b0r1d2e'],
+              title: 'Entity Id',
+            },
+            description: 'ID of the entity, as listed by Export User Memory.',
+          },
+          description: 'ID of the entity, as listed by Export User Memory.',
+          examples: ['umen_01k6m3w9xq4f2c8t7n5b0r1d2e'],
+          title: 'Entity Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'Successful Response' },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiAgentsAgentIdUserMemoryExportRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/agents/{agent_id}/user-memory/export',
+  tags: ['Agents Platform'],
+  summary: 'Export User Memory',
+  description:
+    'Get a copy of everything this agent remembers about an end user, to answer their request to access or take their data; each agent remembers its users separately. Conversations are not included; use the Get Conversation Details endpoint for those. Someone who reached you under identities that were never linked is a separate user for each.',
+  operationId: 'export_user_memory_route',
+  request: {
+    params: z.object({
+      agent_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'The id of an agent.',
+              examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+              title: 'Agent Id',
+            },
+            description: 'The id of an agent.',
+          },
+          description: 'The id of an agent.',
+          examples: ['agent_3701k3ttaq12ewp8b7qv5rfyszkz'],
+          title: 'Agent Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: ExportUserMemoryRequestModelSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ExportUserMemoryResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiUsersFindByIdentityRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/users/find-by-identity',
+  tags: ['Agents Platform'],
+  summary: 'Find Agents User By Identity',
+  description:
+    "The end user an active identity belongs to in the caller's workspace, e.g. the `user_id` your conversation initiation data sent for them. Use the returned `user_id` with Erase User Memory or Export User Memory. Never creates a user or identity.",
+  operationId: 'find_agents_user_by_identity_route',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: FindAgentsUserByIdentityRequestModelSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: FindAgentsUserByIdentityResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
@@ -111482,6 +115163,1376 @@ export const deleteV1ConvaiEnvironmentsEnvironmentRoute = createRoute({
     204: { description: 'Environment deleted' },
     400: { description: "'production' cannot be deleted" },
     404: { description: 'Environment not found' },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1SupportRequestersRoute = createRoute({
+  method: 'get',
+  path: '/v1/support/requesters',
+  tags: ['Customer Support'],
+  summary: 'List Support Requesters',
+  description:
+    'List active Agents Users for the workspace as support requesters. Requires support read permission.',
+  operationId: 'list_requesters',
+  request: {
+    query: z.object({
+      ids: z
+        .union([
+          z.array(z.string()),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'ids',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'array', items: { type: 'string' } }, { type: 'null' }],
+              description: 'Only return requesters with these IDs.',
+              title: 'Ids',
+            },
+            description: 'Only return requesters with these IDs.',
+          },
+          description: 'Only return requesters with these IDs.',
+          title: 'Ids',
+        }),
+      page_size: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(100)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_size',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 100,
+              minimum: 1,
+              description: 'Number of requesters to return.',
+              default: 100,
+              title: 'Page Size',
+            },
+            description: 'Number of requesters to return.',
+          },
+          description: 'Number of requesters to return.',
+          title: 'Page Size',
+        }),
+      cursor: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Used for fetching next page. Cursor is returned in the response.',
+              title: 'Cursor',
+            },
+            description: 'Used for fetching next page. Cursor is returned in the response.',
+          },
+          description: 'Used for fetching next page. Cursor is returned in the response.',
+          title: 'Cursor',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: PaginatedResultTicketRequesterResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1SupportRequestersSyncSlackRoute = createRoute({
+  method: 'post',
+  path: '/v1/support/requesters/sync/slack',
+  tags: ['Customer Support'],
+  summary: 'Sync Slack Requesters',
+  description:
+    'Import the members of a connected Slack workspace as support requesters. Requires support write permission.',
+  operationId: 'sync_slack_requesters',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: SyncSlackRequestersRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: SyncSlackRequestersResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1SupportTagsRoute = createRoute({
+  method: 'get',
+  path: '/v1/support/tags',
+  tags: ['Customer Support'],
+  summary: 'List Ticket Tags',
+  description:
+    'List active ticket tags for the workspace, newest first. Requires support read permission.',
+  operationId: 'list_ticket_tags',
+  request: {
+    query: z.object({
+      ids: z
+        .union([
+          z.array(z.string()),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'ids',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'array', items: { type: 'string' } }, { type: 'null' }],
+              description: 'Only return ticket tags with these IDs.',
+              title: 'Ids',
+            },
+            description: 'Only return ticket tags with these IDs.',
+          },
+          description: 'Only return ticket tags with these IDs.',
+          title: 'Ids',
+        }),
+      include_archived: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_archived',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'boolean',
+              description: 'Whether to include archived ticket tags.',
+              default: false,
+              title: 'Include Archived',
+            },
+            description: 'Whether to include archived ticket tags.',
+          },
+          description: 'Whether to include archived ticket tags.',
+          title: 'Include Archived',
+        }),
+      page_size: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(100)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_size',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 100,
+              minimum: 1,
+              description: 'Number of ticket tags to return.',
+              default: 100,
+              title: 'Page Size',
+            },
+            description: 'Number of ticket tags to return.',
+          },
+          description: 'Number of ticket tags to return.',
+          title: 'Page Size',
+        }),
+      cursor: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Used for fetching next page. Cursor is returned in the response.',
+              title: 'Cursor',
+            },
+            description: 'Used for fetching next page. Cursor is returned in the response.',
+          },
+          description: 'Used for fetching next page. Cursor is returned in the response.',
+          title: 'Cursor',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: PaginatedResultTicketTagResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1SupportTagsRoute = createRoute({
+  method: 'post',
+  path: '/v1/support/tags',
+  tags: ['Customer Support'],
+  summary: 'Create Ticket Tag',
+  description: 'Create a ticket tag for the workspace. Requires support write permission.',
+  operationId: 'create_ticket_tag',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: CreateTicketTagRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: TicketTagResponseSchema } },
+    },
+    409: { description: 'A ticket tag with this name already exists' },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const patchV1SupportTagsTagIdRoute = createRoute({
+  method: 'patch',
+  path: '/v1/support/tags/{tag_id}',
+  tags: ['Customer Support'],
+  summary: 'Update Ticket Tag',
+  description: 'Update a ticket tag. Requires support write permission.',
+  operationId: 'update_ticket_tag',
+  request: {
+    params: z.object({
+      tag_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'tag_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Tag Id' },
+          },
+          title: 'Tag Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: UpdateTicketTagRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: TicketTagResponseSchema } },
+    },
+    409: { description: 'A ticket tag with this name already exists' },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1SupportSlaPoliciesRoute = createRoute({
+  method: 'get',
+  path: '/v1/support/sla-policies',
+  tags: ['Customer Support'],
+  summary: 'List Ticket Sla Policies',
+  description: 'List ticket SLA policies for the workspace, newest first.',
+  operationId: 'list_ticket_sla_policies',
+  request: {
+    query: z.object({
+      include_archived: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_archived',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'boolean',
+              description: 'Whether to include archived SLA policies.',
+              default: false,
+              title: 'Include Archived',
+            },
+            description: 'Whether to include archived SLA policies.',
+          },
+          description: 'Whether to include archived SLA policies.',
+          title: 'Include Archived',
+        }),
+      page_size: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(100)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_size',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 100,
+              minimum: 1,
+              description: 'Number of ticket SLA policies to return.',
+              default: 100,
+              title: 'Page Size',
+            },
+            description: 'Number of ticket SLA policies to return.',
+          },
+          description: 'Number of ticket SLA policies to return.',
+          title: 'Page Size',
+        }),
+      cursor: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Used for fetching next page. Cursor is returned in the response.',
+              title: 'Cursor',
+            },
+            description: 'Used for fetching next page. Cursor is returned in the response.',
+          },
+          description: 'Used for fetching next page. Cursor is returned in the response.',
+          title: 'Cursor',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: PaginatedResultTicketSLAPolicyResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1SupportSlaPoliciesRoute = createRoute({
+  method: 'post',
+  path: '/v1/support/sla-policies',
+  tags: ['Customer Support'],
+  summary: 'Create Ticket Sla Policy',
+  description: 'Create a ticket SLA policy for the workspace. Requires support write permission.',
+  operationId: 'create_ticket_sla_policy',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: CreateTicketSLAPolicyRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: TicketSLAPolicyResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1SupportSlaPoliciesPolicyIdRoute = createRoute({
+  method: 'get',
+  path: '/v1/support/sla-policies/{policy_id}',
+  tags: ['Customer Support'],
+  summary: 'Get Ticket Sla Policy',
+  description: 'Get a ticket SLA policy for the workspace.',
+  operationId: 'get_ticket_sla_policy',
+  request: {
+    params: z.object({
+      policy_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'policy_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Policy Id' },
+          },
+          title: 'Policy Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: TicketSLAPolicyResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const patchV1SupportSlaPoliciesPolicyIdRoute = createRoute({
+  method: 'patch',
+  path: '/v1/support/sla-policies/{policy_id}',
+  tags: ['Customer Support'],
+  summary: 'Update Ticket Sla Policy',
+  description:
+    'Update a ticket SLA policy, including archiving or restoring it. Requires support write permission.',
+  operationId: 'update_ticket_sla_policy',
+  request: {
+    params: z.object({
+      policy_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'policy_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Policy Id' },
+          },
+          title: 'Policy Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: UpdateTicketSLAPolicyRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: TicketSLAPolicyResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1SupportTicketsRoute = createRoute({
+  method: 'get',
+  path: '/v1/support/tickets',
+  tags: ['Customer Support'],
+  summary: 'List Tickets',
+  description: 'List tickets',
+  operationId: 'list_tickets',
+  request: {
+    query: z.object({
+      page_size: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(30)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_size',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', maximum: 100, minimum: 1, default: 30, title: 'Page Size' },
+          },
+          title: 'Page Size',
+        }),
+      cursor: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Used for fetching next page. Cursor is returned in the response.',
+              title: 'Cursor',
+            },
+            description: 'Used for fetching next page. Cursor is returned in the response.',
+          },
+          description: 'Used for fetching next page. Cursor is returned in the response.',
+          title: 'Cursor',
+        }),
+      search: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string().min(1).max(200),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'search',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string', minLength: 1, maxLength: 200 }, { type: 'null' }],
+              title: 'Search',
+            },
+          },
+          title: 'Search',
+        }),
+      status: z
+        .union([
+          z.array(TicketStatusSchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'status',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/TicketStatus' } },
+                { type: 'null' },
+              ],
+              title: 'Status',
+            },
+          },
+          title: 'Status',
+        }),
+      priority: z
+        .union([
+          z.array(TicketPrioritySchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'priority',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/TicketPriority' } },
+                { type: 'null' },
+              ],
+              title: 'Priority',
+            },
+          },
+          title: 'Priority',
+        }),
+      sla_status: z
+        .union([
+          z.array(TicketSLAStatusSchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sla_status',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/TicketSLAStatus' } },
+                { type: 'null' },
+              ],
+              title: 'Sla Status',
+            },
+          },
+          title: 'Sla Status',
+        }),
+      deadline_status: z
+        .union([
+          z.array(TicketDeadlineStatusSchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'deadline_status',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/TicketDeadlineStatus' } },
+                { type: 'null' },
+              ],
+              title: 'Deadline Status',
+            },
+          },
+          title: 'Deadline Status',
+        }),
+      requester_user_id: z
+        .union([
+          z.array(z.string()),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'requester_user_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'array', items: { type: 'string' } }, { type: 'null' }],
+              title: 'Requester User Id',
+            },
+          },
+          title: 'Requester User Id',
+        }),
+      assignee_id: z
+        .union([
+          z.array(z.string()),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'assignee_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'array', items: { type: 'string' } }, { type: 'null' }],
+              title: 'Assignee Id',
+            },
+          },
+          title: 'Assignee Id',
+        }),
+      tag_ids: z
+        .union([
+          z.array(z.string()),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'tag_ids',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'array', items: { type: 'string' } }, { type: 'null' }],
+              description: 'Only return tickets with any of these tag IDs.',
+              title: 'Tag Ids',
+            },
+            description: 'Only return tickets with any of these tag IDs.',
+          },
+          description: 'Only return tickets with any of these tag IDs.',
+          title: 'Tag Ids',
+        }),
+      unassigned: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'unassigned',
+            in: 'query',
+            required: false,
+            schema: { type: 'boolean', default: false, title: 'Unassigned' },
+          },
+          title: 'Unassigned',
+        }),
+      sort_by: z
+        .literal('updated_at')
+        .default('updated_at')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sort_by',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'string',
+              enum: ['updated_at'],
+              title: 'TicketSortBy',
+              description: 'The field to sort the results by',
+              default: 'updated_at',
+            },
+            description: 'The field to sort the results by',
+          },
+          title: 'TicketSortBy',
+          description: 'The field to sort the results by',
+        }),
+      sort_direction: z
+        .enum(['asc', 'desc'])
+        .default('desc')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sort_direction',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'string',
+              enum: ['asc', 'desc'],
+              title: 'SortDirection',
+              description: 'The direction to sort the results',
+              default: 'desc',
+            },
+            description: 'The direction to sort the results',
+          },
+          title: 'SortDirection',
+          description: 'The direction to sort the results',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: PaginatedResultTicketListItemResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1SupportTicketsRoute = createRoute({
+  method: 'post',
+  path: '/v1/support/tickets',
+  tags: ['Customer Support'],
+  summary: 'Create Ticket',
+  description: 'Create ticket',
+  operationId: 'create_ticket',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: CreateTicketRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: GetTicketResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1SupportTicketsTicketIdMessagesRoute = createRoute({
+  method: 'post',
+  path: '/v1/support/tickets/{ticket_id}/messages',
+  tags: ['Customer Support'],
+  summary: 'Create Ticket Message',
+  description: 'Create ticket message',
+  operationId: 'create_ticket_message',
+  request: {
+    params: z.object({
+      ticket_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'ticket_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Ticket Id' },
+          },
+          title: 'Ticket Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: CreateTicketMessageRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: CreateTicketMessageResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1SupportTicketsTicketIdRoute = createRoute({
+  method: 'get',
+  path: '/v1/support/tickets/{ticket_id}',
+  tags: ['Customer Support'],
+  summary: 'Get Ticket',
+  description: 'Get ticket',
+  operationId: 'get_ticket',
+  request: {
+    params: z.object({
+      ticket_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'ticket_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Ticket Id' },
+          },
+          title: 'Ticket Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: GetTicketResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const deleteV1SupportTicketsTicketIdRoute = createRoute({
+  method: 'delete',
+  path: '/v1/support/tickets/{ticket_id}',
+  tags: ['Customer Support'],
+  summary: 'Delete Ticket',
+  description: 'Delete ticket',
+  operationId: 'delete_ticket',
+  request: {
+    params: z.object({
+      ticket_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'ticket_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Ticket Id' },
+          },
+          title: 'Ticket Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'Successful Response' },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const patchV1SupportTicketsTicketIdRoute = createRoute({
+  method: 'patch',
+  path: '/v1/support/tickets/{ticket_id}',
+  tags: ['Customer Support'],
+  summary: 'Update Ticket',
+  description: 'Update ticket',
+  operationId: 'update_ticket',
+  request: {
+    params: z.object({
+      ticket_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'ticket_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Ticket Id' },
+          },
+          title: 'Ticket Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: UpdateTicketRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: GetTicketResponseSchema } },
+    },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
@@ -117487,7 +122538,7 @@ export const postV1WorkspaceAnalyticsUsageRoute = createRoute({
   tags: ['access:all'],
   summary: 'Get Workspace Cost Usage',
   description:
-    "Returns the cost of the workspace's usage over time, for workspaces billed by cost. Usage is bucketed by UTC day. The response is a tabular structure with columns, column_types, column_units, and rows, with one row per group and bucket. `total_cost` is the cost in the workspace's currency and `total_charge_count` the billed quantity. Usage can be grouped or filtered by at most two of `user_id`, `hashed_xi_api_key`, `region`, `reporting_workspace_id`, `billing_group_id`, `product_type`, `surface` and `actor`, and grouping by two of them requires an `eq` or `in` filter on one. `model`, `request_source`, `fiat_charge_type` and `fiat_currency` can always be added. Some id columns also get a display-name column, such as user_label, appended after the existing columns. Workspaces billed in credits should use /v1/workspace/analytics/query/usage-by-product-over-time.",
+    "Returns the base cost of the workspace's usage over time, bucketed by UTC day. The response is a tabular structure with columns, column_types, column_units, and rows, with one row per group and bucket. `total_cost` is the base cost in the workspace's currency (excluding overage surcharges) and `total_charge_count` is the billed quantity. Usage can be grouped or filtered by at most two of `user_id`, `hashed_xi_api_key`, `region`, `reporting_workspace_id`, `billing_group_id`, `product_type`, `surface` and `actor`, and grouping by two of them requires an `eq` or `in` filter on one. `model`, `request_source`, `fiat_charge_type` and `fiat_currency` can always be added. Some id columns also get a display-name column, such as user_label, appended after the existing columns.",
   operationId: 'workspace_usage',
   request: {
     headers: z.object({
@@ -121235,6 +126286,143 @@ export const deleteV1ReceptionCustomerFacingAgentsAgentIdTransferRulesRuleIdRout
   },
 })
 
+export const getV1ReceptionPronunciationRulesRoute = createRoute({
+  method: 'get',
+  path: '/v1/reception/pronunciation-rules',
+  tags: ['smb', 'SMB', 'reception'],
+  summary: 'Get Pronunciation Rules',
+  description: "Get how the receptionists say this business's words on calls.",
+  operationId: 'smb_get_pronunciation_rules',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+      'xi-workspace-id': z
+        .string()
+        .openapi({
+          param: {
+            name: 'xi-workspace-id',
+            in: 'header',
+            required: true,
+            schema: {
+              type: 'string',
+              description: "The customer workspace a reseller's API key acts on.",
+              title: 'Xi-Workspace-Id',
+            },
+            description: "The customer workspace a reseller's API key acts on.",
+          },
+          description: "The customer workspace a reseller's API key acts on.",
+          title: 'Xi-Workspace-Id',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ReceptionPronunciationRulesResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const putV1ReceptionPronunciationRulesRoute = createRoute({
+  method: 'put',
+  path: '/v1/reception/pronunciation-rules',
+  tags: ['smb', 'SMB', 'reception'],
+  summary: 'Set Pronunciation Rules',
+  description:
+    "Replace how the receptionists say this business's words on calls. Send the full list; an empty list clears the rules.",
+  operationId: 'smb_set_pronunciation_rules',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+      'xi-workspace-id': z
+        .string()
+        .openapi({
+          param: {
+            name: 'xi-workspace-id',
+            in: 'header',
+            required: true,
+            schema: {
+              type: 'string',
+              description: "The customer workspace a reseller's API key acts on.",
+              title: 'Xi-Workspace-Id',
+            },
+            description: "The customer workspace a reseller's API key acts on.",
+          },
+          description: "The customer workspace a reseller's API key acts on.",
+          title: 'Xi-Workspace-Id',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: ReceptionSetPronunciationRulesRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ReceptionPronunciationRulesResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
 export const getV1ReceptionPhoneNumbersAssignmentsRoute = createRoute({
   method: 'get',
   path: '/v1/reception/phone-numbers/assignments',
@@ -123129,6 +128317,50 @@ export const getV1ReceptionResellerWorkspacesRoute = createRoute({
           description: 'Number of workspaces per page',
           title: 'Page Size',
         }),
+      search: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string().max(100),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'search',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string', maxLength: 100 }, { type: 'null' }],
+              description: 'Case-insensitive substring of the business name',
+              title: 'Search',
+            },
+            description: 'Case-insensitive substring of the business name',
+          },
+          description: 'Case-insensitive substring of the business name',
+          title: 'Search',
+        }),
+      sort: z
+        .enum(['newest', 'oldest', 'name'])
+        .default('newest')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sort',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'string',
+              enum: ['newest', 'oldest', 'name'],
+              title: 'ResellerWorkspaceSort',
+              description: 'Order of the workspaces, newest first by default',
+              default: 'newest',
+            },
+            description: 'Order of the workspaces, newest first by default',
+          },
+          title: 'ResellerWorkspaceSort',
+          description: 'Order of the workspaces, newest first by default',
+        }),
     }),
     headers: z.object({
       'xi-api-key': ((schema) =>
@@ -123217,6 +128449,83 @@ export const postV1ReceptionResellerWorkspacesRoute = createRoute({
     200: {
       description: 'Successful Response',
       content: { 'application/json': { schema: ProvisionResellerWorkspaceResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const patchV1ReceptionResellerWorkspacesWorkspaceIdRoute = createRoute({
+  method: 'patch',
+  path: '/v1/reception/reseller/workspaces/{workspace_id}',
+  tags: ['smb', 'reception'],
+  summary: 'Update Reseller Workspace',
+  description: 'Update a customer workspace. Only the fields sent are changed.',
+  operationId: 'smb_reseller_update_workspace',
+  request: {
+    params: z.object({
+      workspace_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description:
+                'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+              examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+              title: 'Workspace Id',
+            },
+            description:
+              'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          },
+          description:
+            'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+          title: 'Workspace Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: UpdateResellerWorkspaceRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ResellerWorkspaceSummarySchema } },
     },
     422: {
       description: 'Validation Error',

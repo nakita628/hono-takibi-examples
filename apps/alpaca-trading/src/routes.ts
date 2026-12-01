@@ -146,7 +146,7 @@ const AccountSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Buying power multiplier that represents account margin classification; valid values 1 (standard limited margin account with 1x buying power), 2 (reg T margin account with 2x intraday and overnight buying power; this is the default for all non-PDT accounts with $2,000 or more equity), 4 (PDT account with 4x intraday buying power and 2x reg T overnight buying power)',
+          'Buying power multiplier that represents account margin classification; valid values 1 (standard limited margin account with 1x buying power), 2 (reg T margin account with 2x intraday and overnight buying power; this is the default for all non-PDT accounts with $2,000 or more equity), 4 (PDT account with 4x intraday buying power and 2x reg T overnight buying power). Returned as a decimal string; other decimal values set by Alpaca may also be returned.',
       }),
     non_marginable_buying_power: z
       .string()
@@ -283,7 +283,10 @@ const AccountConfigurationsSchema = z
     max_margin_multiplier: z
       .string()
       .exactOptional()
-      .openapi({ description: 'Can be "1", "2", or "4"' }),
+      .openapi({
+        description:
+          'Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.',
+      }),
     max_options_trading_level: z
       .union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
       .exactOptional()
@@ -307,7 +310,7 @@ const AccountConfigurationsSchema = z
       .exactOptional()
       .openapi({ description: 'If true, new orders are blocked.' }),
     trade_confirm_email: z
-      .string()
+      .enum(['all', 'none'])
       .exactOptional()
       .openapi({ description: 'all or none. If none, emails for order fills are not sent.' }),
   })
@@ -2108,7 +2111,6 @@ const AssetsSchema = z
       {
         borrow_status: 'easy_to_borrow',
         class: 'us_equity',
-        easy_to_borrow: true,
         exchange: 'NASDAQ',
         fractionable: true,
         id: 'b0b6dd9d-8b9b-48a9-ba46-b9d54906e415',
@@ -3397,6 +3399,7 @@ const OrderStatusSchema = z
     'accepted',
     'pending_new',
     'accepted_for_bidding',
+    'pending_review',
     'stopped',
     'rejected',
     'suspended',
@@ -3405,7 +3408,7 @@ const OrderStatusSchema = z
   ])
   .openapi({
     description:
-      "An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:\n\n- new\n  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.\n\n- partially_filled\n  The order has been partially filled.\n\n- filled\n  The order has been filled, and no further updates will occur for the order.\n\n- done_for_day\n  The order is done executing for the day, and will not receive further updates until the next trading day.\n\n- canceled\n  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.\n\n- expired\n  The order has expired, and no further updates will occur for the order.\n\n- replaced\n  The order was replaced by another order, or was updated due to a market event such as corporate action.\n\n- pending_cancel\n  The order is waiting to be canceled.\n\n- pending_replace\n  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.\n\nLess common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:\n\n- accepted\n  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.\n\n- pending_new\n  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.\n\n- accepted_for_bidding\n  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.\n\n- stopped\n  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.\n\n- rejected\n  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.\n\n- suspended\n  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.\n\n- calculated\n  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.\n\n\nAn order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.",
+      "An order executed through Alpaca can experience several status changes during its lifecycle. The most common statuses are described in detail below:\n\n- new\n  The order has been received by Alpaca, and routed to exchanges for execution. This is the usual initial state of an order.\n\n- partially_filled\n  The order has been partially filled.\n\n- filled\n  The order has been filled, and no further updates will occur for the order.\n\n- done_for_day\n  The order is done executing for the day, and will not receive further updates until the next trading day.\n\n- canceled\n  The order has been canceled, and no further updates will occur for the order. This can be either due to a cancel request by the user, or the order has been canceled by the exchanges due to its time-in-force.\n\n- expired\n  The order has expired, and no further updates will occur for the order.\n\n- replaced\n  The order was replaced by another order, or was updated due to a market event such as corporate action.\n\n- pending_cancel\n  The order is waiting to be canceled.\n\n- pending_replace\n  The order is waiting to be replaced by another order. The order will reject cancel request while in this state.\n\nLess common states are described below. Note that these states only occur on very rare occasions, and most users will likely never see their orders reach these states:\n\n- accepted\n  The order has been received by Alpaca, but hasn't yet been routed to the execution venue. This could be seen often out side of trading session hours.\n\n- pending_new\n  The order has been received by Alpaca, and routed to the exchanges, but has not yet been accepted for execution. This state only occurs on rare occasions.\n\n- accepted_for_bidding\n  The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.\n\n- pending_review\n  The order is waiting for review. Once approved, it can move to accepted, new, or a fill state. This state only occurs on rare occasions.\n\n- stopped\n  The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.\n\n- rejected\n  The order has been rejected, and no further updates will occur for the order. This state occurs on rare occasions and may occur based on various conditions decided by the exchanges.\n\n- suspended\n  The order has been suspended, and is not eligible for trading. This state only occurs on rare occasions.\n\n- calculated\n  The order has been completed for the day (either filled or done for day), but remaining settlement calculations are still pending. This state only occurs on rare occasions.\n\n\nAn order may be canceled through the API up until the point it reaches a state of either filled, canceled, or expired.",
     example: 'new',
     title: 'OrderStatus',
   })
@@ -3479,7 +3482,7 @@ const OrderLegSchema = z
     order_type: z
       .string()
       .exactOptional()
-      .openapi({ deprecated: true, description: 'Deprecated in favour of the field "type" ' }),
+      .openapi({ deprecated: true, description: 'Deprecated in favour of the field "type".' }),
     position_intent: PositionIntentSchema.exactOptional(),
     qty: z
       .string()
@@ -3599,7 +3602,7 @@ const OrderSchema = z
     order_type: z
       .string()
       .exactOptional()
-      .openapi({ deprecated: true, description: 'Deprecated in favour of the field "type" ' }),
+      .openapi({ deprecated: true, description: 'Deprecated in favour of the field "type".' }),
     position_intent: PositionIntentSchema.exactOptional(),
     qty: z
       .string()
@@ -4248,6 +4251,20 @@ const TokenizationRequestTypeSchema = z
 
 const TokenizationRequestSchema = z
   .object({
+    account: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          '**Deprecation notice:**\nUse `client_account_id` instead.\n\nSince: 2026-07-15\nSunset: 2027-02-28\n\n---\n\nAlpaca account ID associated with this tokenization request.',
+        example: '06b9d76e-1733-460c-844e-48d1ae0f10c3',
+        'x-deprecation': {
+          reason: 'Use `client_account_id` instead.',
+          since: '2026-07-15',
+          sunset: '2027-02-28',
+        },
+      }),
     client_account_id: z
       .uuid()
       .exactOptional()
@@ -4279,6 +4296,20 @@ const TokenizationRequestSchema = z
       .exactOptional()
       .openapi({ description: 'Fees charged for this tokenization request', example: null }),
     issuer: TokenizationIssuerSchema,
+    issuer_account: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          "**Deprecation notice:**\nUse `client_external_account_id` instead.\n\nSince: 2026-07-15\nSunset: 2027-02-28\n\n---\n\nIssuer's account ID associated with this tokenization request.",
+        example: 'AP-EXT-001',
+        'x-deprecation': {
+          reason: 'Use `client_external_account_id` instead.',
+          since: '2026-07-15',
+          sunset: '2027-02-28',
+        },
+      }),
     issuer_request_id: z
       .string()
       .nullable()
@@ -4380,7 +4411,12 @@ const TradingActivitiesSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'The number of shares involved in the trade execution.' }),
-    side: z.string().exactOptional().openapi({ description: 'buy or sell' }),
+    side: z
+      .enum(['buy', 'sell', 'sell_short'])
+      .exactOptional()
+      .openapi({
+        description: 'Side of the fill. Includes `sell_short` when the fill short-sells.',
+      }),
     symbol: z
       .string()
       .exactOptional()
@@ -4618,8 +4654,8 @@ const WatchlistSchema = z
         account_id: 'abe25343-a7ba-4255-bdeb-f7e013e9ee5d',
         assets: [
           {
+            borrow_status: 'easy_to_borrow',
             class: 'us_equity',
-            easy_to_borrow: true,
             exchange: 'NASDAQ',
             fractionable: true,
             id: '8ccae427-5dd0-45b3-b5fe-7ba5e422c766',

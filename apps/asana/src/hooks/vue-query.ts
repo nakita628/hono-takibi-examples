@@ -36,6 +36,10 @@ export function getBudgetsKey() {
   return ['budgets'] as const
 }
 
+export function getCommandKey() {
+  return ['command'] as const
+}
+
 export function getCustomFieldsKey() {
   return ['custom_fields'] as const
 }
@@ -2047,6 +2051,2438 @@ export function useDeleteBudgetsBudgetGid<TError = DefaultError, TOnMutateResult
   const mutationDefaults = getDeleteBudgetsBudgetGidMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandCodingAgentSessionsMutationKey() {
+  return ['command', '/command/coding_agent_sessions', 'POST'] as const
+}
+
+export function getPostCommandCodingAgentSessionsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agent_sessions.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.command.coding_agent_sessions.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandCodingAgentSessionsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.command.coding_agent_sessions.$post>) {
+      return parseResponse(client.command.coding_agent_sessions.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandCodingAgentSessions<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client.command.coding_agent_sessions.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.command.coding_agent_sessions.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandCodingAgentSessionsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandCodingAgentSessionsSessionGidQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+  >,
+) {
+  return ['command', '/command/coding_agent_sessions/:session_gid', toValue(args)] as const
+}
+
+export function getCommandCodingAgentSessionsSessionGidQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandCodingAgentSessionsSessionGidQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.coding_agent_sessions[':session_gid'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandCodingAgentSessionsSessionGid<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getCommandCodingAgentSessionsSessionGidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.coding_agent_sessions)[':session_gid']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandCodingAgentSessionsSessionGidQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandCodingAgentSessionsSessionGidQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.coding_agent_sessions[':session_gid'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getCommandCodingAgentsQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.coding_agents.$get>>,
+) {
+  return ['command', '/command/coding_agents', toValue(args)] as const
+}
+
+export function getCommandCodingAgentsQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.coding_agents.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandCodingAgentsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.coding_agents.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandCodingAgents<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.coding_agents.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>
+            >
+          >,
+          ReturnType<typeof getCommandCodingAgentsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.command.coding_agents.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandCodingAgentsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandCodingAgentsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.coding_agents.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandLabelsMutationKey() {
+  return ['command', '/command/labels', 'POST'] as const
+}
+
+export function getPostCommandLabelsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.labels.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.command.labels.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandLabelsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.command.labels.$post>) {
+      return parseResponse(client.command.labels.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandLabels<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.labels.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.command.labels.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandLabelsMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCommandLabelsLabelGidMutationKey() {
+  return ['command', '/command/labels/:label_gid', 'DELETE'] as const
+}
+
+export function getDeleteCommandLabelsLabelGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.labels)[':label_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.labels)[':label_gid']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCommandLabelsLabelGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.labels)[':label_gid']['$delete']>,
+    ) {
+      return parseResponse(client.command.labels[':label_gid'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteCommandLabelsLabelGid<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.labels)[':label_gid']['$delete']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.labels)[':label_gid']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteCommandLabelsLabelGidMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandReleasesQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.releases.$get>>,
+) {
+  return ['command', '/command/releases', toValue(args)] as const
+}
+
+export function getCommandReleasesQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.releases.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandReleasesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.releases.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandReleases<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.releases.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>
+            >
+          >,
+          ReturnType<typeof getCommandReleasesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandReleasesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandReleasesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.releases.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandReleasesMutationKey() {
+  return ['command', '/command/releases', 'POST'] as const
+}
+
+export function getPostCommandReleasesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.command.releases.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandReleasesMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.command.releases.$post>) {
+      return parseResponse(client.command.releases.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandReleases<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.releases.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.command.releases.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandReleasesMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandReleasesReleaseGidQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.releases)[':release_gid']['$get']>
+  >,
+) {
+  return ['command', '/command/releases/:release_gid', toValue(args)] as const
+}
+
+export function getCommandReleasesReleaseGidQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.releases)[':release_gid']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandReleasesReleaseGidQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.releases[':release_gid'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandReleasesReleaseGid<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.releases)[':release_gid']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getCommandReleasesReleaseGidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandReleasesReleaseGidQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandReleasesReleaseGidQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.releases[':release_gid'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutCommandReleasesReleaseGidMutationKey() {
+  return ['command', '/command/releases/:release_gid', 'PUT'] as const
+}
+
+export function getPutCommandReleasesReleaseGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutCommandReleasesReleaseGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.releases)[':release_gid']['$put']>,
+    ) {
+      return parseResponse(client.command.releases[':release_gid'].$put(args, options))
+    },
+  })
+}
+
+export function usePutCommandReleasesReleaseGid<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$put']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.releases)[':release_gid']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutCommandReleasesReleaseGidMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCommandReleasesReleaseGidMutationKey() {
+  return ['command', '/command/releases/:release_gid', 'DELETE'] as const
+}
+
+export function getDeleteCommandReleasesReleaseGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCommandReleasesReleaseGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.releases)[':release_gid']['$delete']>,
+    ) {
+      return parseResponse(client.command.releases[':release_gid'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteCommandReleasesReleaseGid<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['$delete']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.releases)[':release_gid']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteCommandReleasesReleaseGidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandReleasesReleaseGidTicketsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>
+  >,
+) {
+  return ['command', '/command/releases/:release_gid/tickets', toValue(args)] as const
+}
+
+export function getCommandReleasesReleaseGidTicketsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandReleasesReleaseGidTicketsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.releases[':release_gid'].tickets.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandReleasesReleaseGidTickets<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getCommandReleasesReleaseGidTicketsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandReleasesReleaseGidTicketsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandReleasesReleaseGidTicketsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.releases[':release_gid'].tickets.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandReleasesReleaseGidTicketsAddMutationKey() {
+  return ['command', '/command/releases/:release_gid/tickets/add', 'POST'] as const
+}
+
+export function getPostCommandReleasesReleaseGidTicketsAddMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.command.releases)[':release_gid']['tickets']['add']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.releases)[':release_gid']['tickets']['add']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandReleasesReleaseGidTicketsAddMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.command.releases)[':release_gid']['tickets']['add']['$post']
+      >,
+    ) {
+      return parseResponse(client.command.releases[':release_gid'].tickets.add.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandReleasesReleaseGidTicketsAdd<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.releases)[':release_gid']['tickets']['add']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.command.releases)[':release_gid']['tickets']['add']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandReleasesReleaseGidTicketsAddMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandReleasesReleaseGidTicketsRemoveMutationKey() {
+  return ['command', '/command/releases/:release_gid/tickets/remove', 'POST'] as const
+}
+
+export function getPostCommandReleasesReleaseGidTicketsRemoveMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandReleasesReleaseGidTicketsRemoveMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.command.releases[':release_gid'].tickets.remove.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostCommandReleasesReleaseGidTicketsRemove<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.command.releases)[':release_gid']['tickets']['remove']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandReleasesReleaseGidTicketsRemoveMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandReleasesReleaseGidTeamspacesAddMutationKey() {
+  return ['command', '/command/releases/:release_gid/teamspaces/add', 'POST'] as const
+}
+
+export function getPostCommandReleasesReleaseGidTeamspacesAddMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandReleasesReleaseGidTeamspacesAddMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.command.releases[':release_gid'].teamspaces.add.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostCommandReleasesReleaseGidTeamspacesAdd<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.command.releases)[':release_gid']['teamspaces']['add']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandReleasesReleaseGidTeamspacesAddMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandReleasesReleaseGidTeamspacesRemoveMutationKey() {
+  return ['command', '/command/releases/:release_gid/teamspaces/remove', 'POST'] as const
+}
+
+export function getPostCommandReleasesReleaseGidTeamspacesRemoveMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandReleasesReleaseGidTeamspacesRemoveMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.command.releases[':release_gid'].teamspaces.remove.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostCommandReleasesReleaseGidTeamspacesRemove<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.command.releases)[':release_gid']['teamspaces']['remove']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandReleasesReleaseGidTeamspacesRemoveMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandTeamspacesQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.teamspaces.$get>>,
+) {
+  return ['command', '/command/teamspaces', toValue(args)] as const
+}
+
+export function getCommandTeamspacesQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.teamspaces.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandTeamspacesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.teamspaces.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandTeamspaces<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.command.teamspaces.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>
+            >
+          >,
+          ReturnType<typeof getCommandTeamspacesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandTeamspacesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandTeamspacesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.teamspaces.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandTeamspacesMutationKey() {
+  return ['command', '/command/teamspaces', 'POST'] as const
+}
+
+export function getPostCommandTeamspacesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.command.teamspaces.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandTeamspacesMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.command.teamspaces.$post>) {
+      return parseResponse(client.command.teamspaces.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandTeamspaces<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.teamspaces.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.command.teamspaces.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandTeamspacesMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandTeamspacesTeamspaceGidQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>
+  >,
+) {
+  return ['command', '/command/teamspaces/:teamspace_gid', toValue(args)] as const
+}
+
+export function getCommandTeamspacesTeamspaceGidQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandTeamspacesTeamspaceGidQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.teamspaces[':teamspace_gid'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandTeamspacesTeamspaceGid<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getCommandTeamspacesTeamspaceGidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandTeamspacesTeamspaceGidQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandTeamspacesTeamspaceGidQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.teamspaces[':teamspace_gid'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutCommandTeamspacesTeamspaceGidMutationKey() {
+  return ['command', '/command/teamspaces/:teamspace_gid', 'PUT'] as const
+}
+
+export function getPutCommandTeamspacesTeamspaceGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutCommandTeamspacesTeamspaceGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>,
+    ) {
+      return parseResponse(client.command.teamspaces[':teamspace_gid'].$put(args, options))
+    },
+  })
+}
+
+export function usePutCommandTeamspacesTeamspaceGid<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutCommandTeamspacesTeamspaceGidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCommandTeamspacesTeamspaceGidMutationKey() {
+  return ['command', '/command/teamspaces/:teamspace_gid', 'DELETE'] as const
+}
+
+export function getDeleteCommandTeamspacesTeamspaceGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCommandTeamspacesTeamspaceGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>,
+    ) {
+      return parseResponse(client.command.teamspaces[':teamspace_gid'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteCommandTeamspacesTeamspaceGid<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteCommandTeamspacesTeamspaceGidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandTeamspacesTeamspaceGidTicketsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+  >,
+) {
+  return ['command', '/command/teamspaces/:teamspace_gid/tickets', toValue(args)] as const
+}
+
+export function getCommandTeamspacesTeamspaceGidTicketsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandTeamspacesTeamspaceGidTicketsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.teamspaces[':teamspace_gid'].tickets.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandTeamspacesTeamspaceGidTickets<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getCommandTeamspacesTeamspaceGidTicketsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.command.teamspaces)[':teamspace_gid']['tickets']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandTeamspacesTeamspaceGidTicketsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandTeamspacesTeamspaceGidTicketsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.teamspaces[':teamspace_gid'].tickets.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandTicketsMutationKey() {
+  return ['command', '/command/tickets', 'POST'] as const
+}
+
+export function getPostCommandTicketsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.command.tickets.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.command.tickets.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandTicketsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.command.tickets.$post>) {
+      return parseResponse(client.command.tickets.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandTickets<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.command.tickets.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.command.tickets.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandTicketsMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandTicketsTicketGidQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$get']>>,
+) {
+  return ['command', '/command/tickets/:ticket_gid', toValue(args)] as const
+}
+
+export function getCommandTicketsTicketGidQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$get']>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandTicketsTicketGidQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.tickets[':ticket_gid'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandTicketsTicketGid<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$get']>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getCommandTicketsTicketGidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandTicketsTicketGidQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandTicketsTicketGidQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.tickets[':ticket_gid'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutCommandTicketsTicketGidMutationKey() {
+  return ['command', '/command/tickets/:ticket_gid', 'PUT'] as const
+}
+
+export function getPutCommandTicketsTicketGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutCommandTicketsTicketGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$put']>,
+    ) {
+      return parseResponse(client.command.tickets[':ticket_gid'].$put(args, options))
+    },
+  })
+}
+
+export function usePutCommandTicketsTicketGid<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$put']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutCommandTicketsTicketGidMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCommandTicketsTicketGidMutationKey() {
+  return ['command', '/command/tickets/:ticket_gid', 'DELETE'] as const
+}
+
+export function getDeleteCommandTicketsTicketGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCommandTicketsTicketGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$delete']>,
+    ) {
+      return parseResponse(client.command.tickets[':ticket_gid'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteCommandTicketsTicketGid<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['$delete']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.tickets)[':ticket_gid']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteCommandTicketsTicketGidMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandTicketsTicketGidLabelsAddMutationKey() {
+  return ['command', '/command/tickets/:ticket_gid/labels/add', 'POST'] as const
+}
+
+export function getPostCommandTicketsTicketGidLabelsAddMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandTicketsTicketGidLabelsAddMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']
+      >,
+    ) {
+      return parseResponse(client.command.tickets[':ticket_gid'].labels.add.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandTicketsTicketGidLabelsAdd<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.command.tickets)[':ticket_gid']['labels']['add']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandTicketsTicketGidLabelsAddMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandTicketsTicketGidLabelsRemoveMutationKey() {
+  return ['command', '/command/tickets/:ticket_gid/labels/remove', 'POST'] as const
+}
+
+export function getPostCommandTicketsTicketGidLabelsRemoveMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandTicketsTicketGidLabelsRemoveMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']
+      >,
+    ) {
+      return parseResponse(client.command.tickets[':ticket_gid'].labels.remove.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandTicketsTicketGidLabelsRemove<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.command.tickets)[':ticket_gid']['labels']['remove']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandTicketsTicketGidLabelsRemoveMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getCommandTodosTodoGidQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.command.todos)[':todo_gid']['$get']>>,
+) {
+  return ['command', '/command/todos/:todo_gid', toValue(args)] as const
+}
+
+export function getCommandTodosTodoGidQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.command.todos)[':todo_gid']['$get']>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCommandTodosTodoGidQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.command.todos[':todo_gid'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCommandTodosTodoGid<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.command.todos)[':todo_gid']['$get']>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getCommandTodosTodoGidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCommandTodosTodoGidQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCommandTodosTodoGidQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.command.todos[':todo_gid'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutCommandTodosTodoGidMutationKey() {
+  return ['command', '/command/todos/:todo_gid', 'PUT'] as const
+}
+
+export function getPutCommandTodosTodoGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.todos)[':todo_gid']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutCommandTodosTodoGidMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$put']>) {
+      return parseResponse(client.command.todos[':todo_gid'].$put(args, options))
+    },
+  })
+}
+
+export function usePutCommandTodosTodoGid<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$put']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.todos)[':todo_gid']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutCommandTodosTodoGidMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteCommandTodosTodoGidMutationKey() {
+  return ['command', '/command/todos/:todo_gid', 'DELETE'] as const
+}
+
+export function getDeleteCommandTodosTodoGidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.todos)[':todo_gid']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteCommandTodosTodoGidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.todos)[':todo_gid']['$delete']>,
+    ) {
+      return parseResponse(client.command.todos[':todo_gid'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteCommandTodosTodoGid<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.command.todos)[':todo_gid']['$delete']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.todos)[':todo_gid']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteCommandTodosTodoGidMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostCommandTicketsTicketGidTodosMutationKey() {
+  return ['command', '/command/tickets/:ticket_gid/todos', 'POST'] as const
+}
+
+export function getPostCommandTicketsTicketGidTodosMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostCommandTicketsTicketGidTodosMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>,
+    ) {
+      return parseResponse(client.command.tickets[':ticket_gid'].todos.$post(args, options))
+    },
+  })
+}
+
+export function usePostCommandTicketsTicketGidTodos<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.command.tickets)[':ticket_gid']['todos']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostCommandTicketsTicketGidTodosMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,

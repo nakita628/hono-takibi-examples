@@ -490,50 +490,64 @@ const FullTransferSchema = z
   .object({ type: z.literal('FULL') })
   .openapi({ required: ['type'] })
   .and(
-    z
-      .looseObject({})
-      .refine(
-        (val) =>
-          !z
-            .object({ cash: z.array(z.any()).min(1) })
-            .openapi({ required: ['cash'] })
-            .safeParse(val).success,
-      )
-      .openapi({
-        not: {
-          properties: { cash: { minItems: 1, type: 'array' } },
-          required: ['cash'],
-          type: 'object',
-        },
-      }),
+    (() => {
+      const Schema = z.looseObject({})
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .object({ cash: z.array(z.any()).min(1) })
+              .openapi({ required: ['cash'] })
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      not: {
+        properties: { cash: { minItems: 1, type: 'array' } },
+        required: ['cash'],
+        type: 'object',
+      },
+    }),
   )
   .and(
-    z
-      .looseObject({})
-      .refine(
-        (val) =>
-          !z
-            .object({
-              securities: z
-                .object({ equities: z.array(z.any()).min(1) })
-                .openapi({ required: ['equities'] }),
-            })
-            .openapi({ required: ['securities'] })
-            .safeParse(val).success,
-      )
-      .openapi({
-        not: {
-          properties: {
-            securities: {
-              properties: { equities: { minItems: 1, type: 'array' } },
-              required: ['equities'],
-              type: 'object',
-            },
+    (() => {
+      const Schema = z.looseObject({})
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .object({
+                securities: z
+                  .object({ equities: z.array(z.any()).min(1) })
+                  .openapi({ required: ['equities'] }),
+              })
+              .openapi({ required: ['securities'] })
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      not: {
+        properties: {
+          securities: {
+            properties: { equities: { minItems: 1, type: 'array' } },
+            required: ['equities'],
+            type: 'object',
           },
-          required: ['securities'],
-          type: 'object',
         },
-      }),
+        required: ['securities'],
+        type: 'object',
+      },
+    }),
   )
   .openapi({
     description:
@@ -548,7 +562,7 @@ const AcatsSecuritiesSchema = z
   .openapi('AcatsSecurities')
 
 const PartialTransferSchema = z
-  .object({
+  .looseObject({
     cash: z
       .array(AcatsCashBalanceSchema)
       .exactOptional()
@@ -557,22 +571,29 @@ const PartialTransferSchema = z
     type: z.literal('PARTIAL'),
   })
   .superRefine((o, ctx) => {
-    const If = z
-      .looseObject({})
-      .refine(
-        (val) =>
-          !z
-            .object({ cash: z.array(z.any()).min(1) })
-            .openapi({ required: ['cash'] })
-            .safeParse(val).success,
-      )
-      .openapi({
-        not: {
-          properties: { cash: { minItems: 1, type: 'array' } },
-          required: ['cash'],
-          type: 'object',
-        },
-      })
+    const If = (() => {
+      const Schema = z.looseObject({})
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .object({ cash: z.array(z.any()).min(1) })
+              .openapi({ required: ['cash'] })
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      not: {
+        properties: { cash: { minItems: 1, type: 'array' } },
+        required: ['cash'],
+        type: 'object',
+      },
+    })
     const ifOk = If.safeParse(o).success
     const Branch = ifOk
       ? z
@@ -1062,7 +1083,7 @@ const AccountCashInterestProgramSchema = z
         example: 'gold',
       }),
     status: z
-      .string()
+      .enum(['ACTIVE', 'INACTIVE', 'PENDING_CHANGE'])
       .exactOptional()
       .openapi({
         description:
@@ -1375,7 +1396,7 @@ const EnabledAssetClassSchema = z
 const AccountFPSLItemSchema = z
   .object({
     status: z
-      .string()
+      .enum(['ACTIVE', 'INACTIVE'])
       .exactOptional()
       .openapi({
         description:
@@ -1913,88 +1934,110 @@ const IdentitySchema = z
   })
   .openapi('Identity')
 
-const TrustedContactSchema = z
-  .union([
-    z
-      .unknown()
-      .superRefine((val, ctx) => {
-        if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-          if (!Object.hasOwn(val, 'email_address')) {
-            ctx.addIssue({ code: 'custom' })
+const TrustedContactSchema = (() => {
+  const Schema = z
+    .union([
+      z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+            if (!Object.hasOwn(val, 'email_address')) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .openapi({ required: ['email_address'] }),
+      z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+            if (!Object.hasOwn(val, 'phone_number')) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .openapi({ required: ['phone_number'] }),
+      z
+        .unknown()
+        .superRefine((val, ctx) => {
+          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+            if (!Object.hasOwn(val, 'street_address')) {
+              ctx.addIssue({ code: 'custom' })
+            }
+          }
+        })
+        .openapi({ required: ['street_address'] }),
+    ])
+    .and(
+      z
+        .object({
+          city: z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Required if `street_address` is set.' }),
+          country: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description:
+                'The country in [ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html) format. Required if `street_address` is set.',
+            }),
+          email_address: z
+            .email()
+            .exactOptional()
+            .openapi({
+              description:
+                'At least one of `email_address`, `phone_number`, or `street_address` is required.',
+              example: 'jane.doe@example.com',
+            }),
+          family_name: z.string().openapi({ example: 'Doe' }),
+          given_name: z.string().openapi({ example: 'Jane' }),
+          phone_number: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description:
+                'At least one of `email_address`, `phone_number`, or `street_address` is required.',
+            }),
+          postal_code: z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Required if `street_address` is set.' }),
+          state: z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Required if `street_address` is set.' }),
+          street_address: z
+            .array(z.string())
+            .exactOptional()
+            .openapi({
+              description:
+                'At least one of `email_address`, `phone_number`, or `street_address` is required.',
+            }),
+        })
+        .openapi({ required: ['given_name', 'family_name'] }),
+    )
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.hasOwn(val, 'street_address')) {
+          if (
+            !(
+              Object.hasOwn(val, 'city') &&
+              Object.hasOwn(val, 'state') &&
+              Object.hasOwn(val, 'postal_code') &&
+              Object.hasOwn(val, 'country')
+            )
+          ) {
+            ctx.issues.push({ ...{ code: 'custom' }, input: val })
           }
         }
-      })
-      .openapi({ required: ['email_address'] }),
-    z
-      .unknown()
-      .superRefine((val, ctx) => {
-        if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-          if (!Object.hasOwn(val, 'phone_number')) {
-            ctx.addIssue({ code: 'custom' })
-          }
-        }
-      })
-      .openapi({ required: ['phone_number'] }),
-    z
-      .unknown()
-      .superRefine((val, ctx) => {
-        if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-          if (!Object.hasOwn(val, 'street_address')) {
-            ctx.addIssue({ code: 'custom' })
-          }
-        }
-      })
-      .openapi({ required: ['street_address'] }),
-  ])
-  .and(
-    z
-      .object({
-        city: z
-          .string()
-          .exactOptional()
-          .openapi({ description: 'Required if `street_address` is set.' }),
-        country: z
-          .string()
-          .exactOptional()
-          .openapi({
-            description:
-              'The country in [ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html) format. Required if `street_address` is set.',
-          }),
-        email_address: z
-          .email()
-          .exactOptional()
-          .openapi({
-            description:
-              'At least one of `email_address`, `phone_number`, or `street_address` is required.',
-            example: 'jane.doe@example.com',
-          }),
-        family_name: z.string().openapi({ example: 'Doe' }),
-        given_name: z.string().openapi({ example: 'Jane' }),
-        phone_number: z
-          .string()
-          .exactOptional()
-          .openapi({
-            description:
-              'At least one of `email_address`, `phone_number`, or `street_address` is required.',
-          }),
-        postal_code: z
-          .string()
-          .exactOptional()
-          .openapi({ description: 'Required if `street_address` is set.' }),
-        state: z
-          .string()
-          .exactOptional()
-          .openapi({ description: 'Required if `street_address` is set.' }),
-        street_address: z
-          .array(z.string())
-          .exactOptional()
-          .openapi({
-            description:
-              'At least one of `email_address`, `phone_number`, or `street_address` is required.',
-          }),
-      })
-      .openapi({ required: ['given_name', 'family_name'] }),
-  )
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'This model input is optional. However, the client should make a reasonable effort to obtain the trusted contact information. See [FINRA Notice 17-11](https://www.finra.org/sites/default/files/Regulatory-Notice-17-11.pdf) for more details.\n\nAt least one of the following is required:\n- `email_address`\n- `phone_number`\n- `street_address`\n',
@@ -2145,7 +2188,13 @@ const AccountConfigurationsSchema = z
       .boolean()
       .exactOptional()
       .openapi({ description: 'If true, account is able to participate in fractional trading' }),
-    max_margin_multiplier: z.string().exactOptional().openapi({ description: 'Can be "1" or "2"' }),
+    max_margin_multiplier: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.',
+      }),
     max_options_trading_level: z
       .union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
       .exactOptional()
@@ -2411,7 +2460,7 @@ const OwnerDocumentUploadRequestSchema = z
       }),
     document_type: OwnerDocumentTypeSchema,
     mime_type: z
-      .string()
+      .enum(['application/pdf', 'image/png', 'image/jpeg', 'application/json'])
       .exactOptional()
       .openapi({
         description:
@@ -2656,10 +2705,10 @@ const AccountDocumentSchema = z
   .openapi('AccountDocument')
 
 const CustodialAccountTypeSchema = z
-  .string()
+  .enum(['UTMA', 'UGMA'])
   .openapi({
     description:
-      'Represents the type of custodial account based on the state where the beneficiary resides.\nThis value is returned only when the `country_of_tax_residence` is `USA`. For other countries, this property is not included in the response.\n\n**Possible Return Values**\n\n`CustodianTypeUTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.\n`CustodianTypeUGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.',
+      'Represents the type of custodial account based on the state where the beneficiary resides.\nThis value is returned only when the `country_of_tax_residence` is `USA`. For other countries, this property is not included in the response.\n\n**Possible Return Values**\n\n`UTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.\n`UGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.',
     title: 'CustodialAccountType',
   })
   .openapi('CustodialAccountType')
@@ -2688,7 +2737,7 @@ const KYCResultsSchema = z
     indeterminate: KYCResultTypeSetSchema.exactOptional(),
     reject: KYCResultTypeSetSchema.exactOptional(),
     summary: z
-      .string()
+      .enum(['pass', 'fail'])
       .exactOptional()
       .openapi({
         description:
@@ -5492,7 +5541,7 @@ const AdminConfigurationsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The max margin multiplier set by admin for this account. Can be "1", "2", or "4".',
+          'The max margin multiplier set by admin for this account, as a decimal string. Public configuration values are "1", "2", and "4"; other decimal values set by Alpaca may also be returned.',
       }),
     max_options_trading_level: z
       .union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
@@ -6575,7 +6624,7 @@ const BatchJournalResponseSchema = z
   .openapi('BatchJournalResponse')
 
 const CIPResultSchema = z
-  .string()
+  .enum(['clear', 'consider'])
   .openapi({
     description: 'The result of the check. Either `clear` or `consider`.',
     title: 'CIPResult',
@@ -6583,7 +6632,7 @@ const CIPResultSchema = z
   .openapi('CIPResult')
 
 const CIPStatusSchema = z
-  .string()
+  .enum(['complete', 'withdrawn'])
   .openapi({
     description: 'An enum representing the status of the CIPInfo\n\n"complete"\n\n"withdrawn"',
     title: 'CIPStatus',
@@ -6895,7 +6944,7 @@ const CIPProviderSchema = z
   .string()
   .openapi({
     description:
-      '"alloy"   - ALLOY\n"trulioo" - TRULIOO\n"onfido"  - ONFIDO\n"veriff"  - VERIFF\n"jumio"   - JUMIO\n"getmati" - GETMATI',
+      'KYC provider name. Examples:\n\n"alloy"   - ALLOY\n"trulioo" - TRULIOO\n"onfido"  - ONFIDO\n"veriff"  - VERIFF\n"jumio"   - JUMIO\n"getmati" - GETMATI',
     title: 'CIPProvider',
   })
   .openapi('CIPProvider')
@@ -7743,7 +7792,7 @@ const TransferDirectionSchema = z
   .openapi('TransferDirection')
 
 const FeePaymentMethodSchema = z
-  .string()
+  .enum(['user', 'invoice'])
   .openapi({
     description:
       'Only outgoing wire fees are currently supported for automated processing.\n\n\n**user**\tThe end user will pay any applicable fees\n**invoice**\tAny applicable fees will be billed to the client in the following monthly invoice',
@@ -9333,7 +9382,7 @@ const OathClientResponseSchema = z
   .openapi('OathClientResponse')
 
 const OnfidoSDKOutcomeSchema = z
-  .string()
+  .enum(['NOT_STARTED', 'USER_EXITED', 'SDK_ERROR', 'USER_COMPLETED'])
   .openapi({
     description:
       '"NOT_STARTED"\tThe user has not started the SDK flow yet. outcome is set to this default value upon token generation\n"USER_EXITED"\tThe user exited the SDK flow\n"SDK_ERROR"\tAn error occurred in the SDK flow\n"USER_COMPLETED"\tThe user completed the SDK flow',
@@ -10179,6 +10228,47 @@ const PartyErrorResponseSchema = z
   })
   .openapi('PartyErrorResponse')
 
+const RebalancingConditionsResponseSchema = z
+  .object({
+    day: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'Calendar day. For weekly: monday-friday. For monthly and quarterly: a day of the month from 1 to 31. For annually: MM-DD. null when the condition is not a calendar. Always present.',
+        example: '1',
+      }),
+    percent: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'Drift band threshold as a decimal string, up to two decimal places. null when the condition is not a drift band. Always present.',
+        example: '5',
+      }),
+    sub_type: z
+      .string()
+      .openapi({
+        description:
+          'For drift_band: absolute or relative. For calendar: weekly, monthly, quarterly, or annually. Empty string for on_portfolio_update, which has no sub-type. Always present.',
+        example: 'absolute',
+      }),
+    type: z
+      .enum(['drift_band', 'calendar', 'on_portfolio_update'])
+      .openapi({
+        description: 'Condition that triggers automatic rebalancing.',
+        example: 'drift_band',
+      }),
+  })
+  .openapi({
+    description:
+      'A rebalancing condition as returned on a portfolio. type, sub_type, percent, and day are always present. percent and day are null when they do not apply.',
+    example: { day: null, percent: '5', sub_type: 'absolute', type: 'drift_band' },
+    required: ['type', 'sub_type', 'percent', 'day'],
+    title: 'RebalancingConditionsResponse',
+  })
+  .openapi('RebalancingConditionsResponse')
+
 const PortfolioWeightsSchema = z
   .object({
     percent: z
@@ -10207,10 +10297,13 @@ const PortfolioSchema = z
     description: z.string().exactOptional().openapi({ description: 'Text to describe portfolio' }),
     id: z.string().exactOptional().openapi({ description: 'Portfolio ID' }),
     name: z.string().exactOptional().openapi({ description: 'Name of portfolio' }),
-    rebalancing_conditions: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Rebalancing conditions for portfolio' }),
+    rebalance_conditions: z
+      .array(RebalancingConditionsResponseSchema)
+      .openapi({
+        description:
+          'Conditions that trigger automatic rebalancing. Always returned as an array; an empty array means the portfolio has no conditions.',
+        example: [],
+      }),
     status: z
       .enum(['active', 'inactive', 'needs_adjustment'])
       .exactOptional()
@@ -10224,7 +10317,7 @@ const PortfolioSchema = z
           'Weight configuration to portfolio. Sum of "percent" values in the weights array must be 100.00',
       }),
   })
-  .openapi({ required: ['cooldown_days'], title: 'Portfolio' })
+  .openapi({ required: ['cooldown_days', 'rebalance_conditions'], title: 'Portfolio' })
   .openapi('Portfolio')
 
 const PortfolioHistoryTimeframeSchema = z
@@ -10324,7 +10417,7 @@ const SkippedOrderSchema = z
       .string()
       .openapi({ description: 'Formatted error message with the cause of the skip' }),
     side: z
-      .string()
+      .enum(['buy', 'sell', 'sell_short'])
       .exactOptional()
       .openapi({ description: 'Side of the order (buy, sell, sell_short)' }),
     symbol: z.string().openapi({ description: 'Symbol for which the adjustment was skipped' }),
@@ -10939,14 +11032,14 @@ const RebalancingConditionsSchema = z
           'Must be a positive value, up to two decimal places. Only permitted and required for type = drift_band. This is the max allowable drift percent from any target weight (+/-)',
       }),
     sub_type: z
-      .string()
+      .enum(['absolute', 'relative', 'weekly', 'monthly', 'quarterly', 'annually'])
       .exactOptional()
       .openapi({
         description:
           'For type = drift_band: absolute or relative. For type = calendar: weekly,monthly, quarterly or annually. For type = on_portfolio_update: there is no subtype',
       }),
     type: z
-      .string()
+      .enum(['drift_band', 'calendar', 'on_portfolio_update'])
       .exactOptional()
       .openapi({ description: 'Possible values of drift_band, calendar or on_portfolio_update' }),
   })
@@ -11443,6 +11536,19 @@ const TokenizationMintCallbackSchema = z
         description:
           "Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided, matching the identifier used on the original mint request. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.",
       }),
+    client_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          "**Deprecation notice:**\nUse `client_external_account_id` instead.\n\nSince: 2026-07-15\nSunset: 2027-02-28\n\n---\n\nCustomer's client identifier on the issuer's platform.",
+        'x-deprecation': {
+          reason: 'Use `client_external_account_id` instead.',
+          since: '2026-07-15',
+          sunset: '2027-02-28',
+        },
+      }),
     network: TokenizationNetworkSchema.exactOptional(),
     tokenization_request_id: z
       .uuid()
@@ -11551,6 +11657,19 @@ const TokenizationRedeemRequestSchema = z
         description:
           "Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided to identify the Authorized Participant whose account will receive the underlying asset. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.",
       }),
+    client_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          "**Deprecation notice:**\nUse `client_external_account_id` instead.\n\nSince: 2026-07-15\nSunset: 2027-02-28\n\n---\n\nCustomer's client identifier on the issuer's platform.",
+        'x-deprecation': {
+          reason: 'Use `client_external_account_id` instead.',
+          since: '2026-07-15',
+          sunset: '2027-02-28',
+        },
+      }),
     issuer_request_id: z
       .string()
       .openapi({ description: 'Unique identifier of the redemption request set by the issuer' }),
@@ -11650,6 +11769,19 @@ const TokenizationTransferStatusSchema = z
 
 const TokenizationRequestSchema = z
   .object({
+    account: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          '**Deprecation notice:**\nUse `client_account_id` instead.\n\nSince: 2026-07-15\nSunset: 2027-02-28\n\n---\n\nAlpaca account ID associated with this tokenization request.',
+        'x-deprecation': {
+          reason: 'Use `client_account_id` instead.',
+          since: '2026-07-15',
+          sunset: '2027-02-28',
+        },
+      }),
     client_account_id: z
       .uuid()
       .exactOptional()
@@ -11678,6 +11810,19 @@ const TokenizationRequestSchema = z
       .exactOptional()
       .openapi({ description: 'Fees charged for this tokenization request' }),
     issuer: TokenizationIssuerSchema,
+    issuer_account: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          "**Deprecation notice:**\nUse `client_external_account_id` instead.\n\nSince: 2026-07-15\nSunset: 2027-02-28\n\n---\n\nIssuer's account ID associated with this tokenization request.",
+        'x-deprecation': {
+          reason: 'Use `client_external_account_id` instead.',
+          since: '2026-07-15',
+          sunset: '2027-02-28',
+        },
+      }),
     issuer_request_id: z
       .string()
       .nullable()
@@ -11878,7 +12023,13 @@ const TradeAccountSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'Outstanding memopost value', example: '100' }),
-    multiplier: z.string().openapi({ description: '"1", "2", "3", or "4"', example: '2' }),
+    multiplier: z
+      .string()
+      .openapi({
+        description:
+          'Effective buying power multiplier for the account, as a decimal string. Public configuration values are "1", "2", and "4"; other decimal values set by Alpaca may also be returned.',
+        example: '2',
+      }),
     non_marginable_buying_power: z
       .string()
       .openapi({
@@ -13763,6 +13914,21 @@ const DocumentIDParamsSchema = z
     },
   })
 
+const IdempotencyKeyParamsSchema = z
+  .string()
+  .max(36)
+  .exactOptional()
+  .openapi({
+    param: {
+      description:
+        'Optional client-generated key for safe retries and duplicate request detection.\nAlways provide this header in production when an endpoint supports idempotency so\ntimeouts, network errors, or 5xx responses can be retried without duplicate side\neffects. Strongly recommend a unique UUIDv7 or UUIDv4 value (36 characters including\nhyphens) for each logical operation. Do not reuse a key across operations.\n',
+      in: 'header',
+      name: 'Idempotency-Key',
+      required: false,
+      schema: { maxLength: 36, type: 'string' },
+    },
+  })
+
 const LegacyIdempotencyKeyParamsSchema = z
   .string()
   .max(128)
@@ -15497,6 +15663,16 @@ const DeprecatedParamsHeaderSchema = z
     description:
       'Present when the request includes one or more deprecated query parameters or deprecated\nparameter values. Lists every deprecated item the client sent, encoded as an RFC 9651\nStructured Field List of sf-strings:\n\n- Whole-parameter deprecation: the bare parameter name (`"deprecatedParam"`).\n- Value-level deprecation: `<param>=<value>`, with `<value>` in its canonical form (`"sort=legacy"`).\n\nOmitted when the request carries no deprecated parameters.\n',
     example: '"deprecatedParam", "sort=legacy"',
+    param: { required: false },
+  })
+
+const IdempotencyReplayedHeaderSchema = z
+  .boolean()
+  .exactOptional()
+  .openapi({
+    description:
+      'Set to `true` when the response replays a previously completed request with the same idempotency key and payload.',
+    example: true,
     param: { required: false },
   })
 
@@ -18085,7 +18261,7 @@ export const postV1AccountsAccountIdTransfersRoute = createRoute({
   tags: ['Funding', 'Accounts'],
   summary: 'Request a New Transfer',
   description:
-    'Create a new transfer to deposit money into or withdraw money from an account.\n\nTwo `transfer_type` values are accepted, and both are available in sandbox and production:\n\n- **`ach`** — supports both `INCOMING` (deposit) and `OUTGOING` (withdrawal) directions. A `relationship_id` from a previously created [ACH Relationship](https://docs.alpaca.markets/reference/createachrelationshipforaccount) is required.\n- **`wire`** — supports the `OUTGOING` (withdrawal) direction only. Incoming wires cannot be initiated through this endpoint; they are pushed in by the sending bank and recorded automatically. A `bank_id` from a previously created [Bank Relationship](https://docs.alpaca.markets/reference/createrecipientbank) is required, and the bank must be in `APPROVED` status before the transfer will progress past `QUEUED`.\n\nIn the sandbox environment, ACH deposits and withdrawals settle instantly against virtual funds. Outgoing wire withdrawals are accepted and simulated end-to-end — no funds are transmitted to a bank, but the transfer progresses to `COMPLETE` and the account is debited against virtual funds. Sandbox wire withdrawals are asynchronous (not instant) and auto-complete on weekdays only; transfers submitted on a weekend will not progress until Monday. To fund an account with an incoming wire in sandbox, use [Simulate an Incoming Wire Transfer](https://docs.alpaca.markets/reference/createincomingwire) (`POST /v1/testing/incoming_wires`). For more on funding accounts in sandbox, see [this tutorial](https://alpaca.markets/learn/fund-broker-api/).',
+    'Create a new transfer to deposit money into or withdraw money from an account.\n\nTwo `transfer_type` values are accepted, and both are available in sandbox and production:\n\n- **`ach`** — supports both `INCOMING` (deposit) and `OUTGOING` (withdrawal) directions. A `relationship_id` from a previously created [ACH Relationship](https://docs.alpaca.markets/reference/createachrelationshipforaccount) is required.\n- **`wire`** — supports the `OUTGOING` (withdrawal) direction only. Incoming wires cannot be initiated through this endpoint; they are pushed in by the sending bank and recorded automatically. A `bank_id` from a previously created [Bank Relationship](https://docs.alpaca.markets/reference/createrecipientbank) is required, and the bank must be in `APPROVED` status before the transfer will progress past `QUEUED`.\n\nIn the sandbox environment, ACH deposits and withdrawals settle instantly against virtual funds. Outgoing wire withdrawals are accepted and simulated end-to-end — no funds are transmitted to a bank, but the transfer progresses to `COMPLETE` and the account is debited against virtual funds. Sandbox wire withdrawals are asynchronous (not instant) and auto-complete on weekdays only; transfers submitted on a weekend will not progress until Monday. To fund an account with an incoming wire in sandbox, use [Simulate an Incoming Wire Transfer](https://docs.alpaca.markets/reference/createincomingwire) (`POST /v1/testing/incoming_wires`). For more on funding accounts in sandbox, see [this tutorial](https://alpaca.markets/learn/fund-broker-api/).\n\n**Idempotency**: When the `Idempotency-Key` header is supplied, this endpoint is\nidempotent. Multiple requests for the same account with the same key and an identical\nrequest create only one transfer. A subsequent request returns `200` with the\npreviously created transfer, showing its current `status`, and the\n`Idempotency-Replayed: true` response header (no duplicate is created). If the same\nkey is used for the same account with a different request, the API returns\n`422 Unprocessable Entity`.\n\n- **Key**: at most 36 characters; an empty key, a longer one or one that is not\n  valid UTF-8 returns `400 Bad Request`. Send the bare value, without quotes: the\n  key is compared exactly as sent and is case-sensitive.\n- **Identical request**: requests are compared on `transfer_type`, `direction`,\n  `amount`, `relationship_id` / `bank_id`, `fee_payment_method`,\n  `additional_information` and `ira`. Fields are compared as sent: an\n  omitted field does not match the same field sent with its default value (for\n  example `fee_payment_method` or `ira.tax_year`). `amount` and the withholding\n  percentages are compared by value, so `100` matches `100.00`.\n- **Scope**: keys are scoped to the account in the path. The same key used for another\n  account is independent and creates a separate transfer.\n- **Concurrent requests**: two requests for the same account with the same key never\n  create two transfers. If they run at the same time, one creates the transfer and the\n  other returns it, or returns `422` if its request differs. Rarely, it can fail a\n  check while the first is still in progress; retry it with the same key.\n- **Failed requests**: a key is stored only when a transfer is created. If a request\n  fails (for example with a `4xx` or `5xx` response) and no transfer was created, a\n  retry with the same key, including one with a corrected request, is processed as a\n  new request.\n\n**Recommended for production**: Always supply `Idempotency-Key` when creating\ntransfers. This allows safe retries on timeouts, network errors, or 5xx responses\nwithout risking duplicate transfers. Use a unique client-generated UUIDv7 or UUIDv4\nvalue for each transfer.',
   operationId: 'createTransferForAccount',
   request: {
     params: z.object({
@@ -18100,6 +18276,7 @@ export const postV1AccountsAccountIdTransfersRoute = createRoute({
           },
         }),
     }),
+    headers: z.object({ 'Idempotency-Key': IdempotencyKeyParamsSchema }),
     body: {
       content: { 'application/json': { schema: CreateTransferRequestSchema } },
       required: true,
@@ -18109,10 +18286,41 @@ export const postV1AccountsAccountIdTransfersRoute = createRoute({
     200: {
       description: 'Successfully requested a transfer.',
       content: { 'application/json': { schema: TransferSchema } },
+      headers: z.object({ 'Idempotency-Replayed': IdempotencyReplayedHeaderSchema }),
     },
     400: {
-      description: 'The request body is malformed (e.g. invalid JSON).',
-      content: { 'application/json': { schema: ErrorSchema } },
+      description:
+        'The request is malformed. Reasons include:\n\n- The request body is malformed (e.g. invalid JSON).\n- `idempotency key must be less than or equal to 36 characters` — the `Idempotency-Key` header is longer than 36 characters.\n- `idempotency key must be less than or equal to 36 characters; send the key without quotes` — the `Idempotency-Key` header is longer than 36 characters and wrapped in double quotes.\n- `idempotency key must not be empty` — the `Idempotency-Key` header is present but empty.\n- `idempotency key must be valid UTF-8` — the `Idempotency-Key` header is not valid UTF-8.\n',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            idempotencyKeyEmpty: {
+              summary: 'Empty Idempotency-Key',
+              value: { code: 40010001, message: 'idempotency key must not be empty' },
+            },
+            idempotencyKeyNotUTF8: {
+              summary: 'Idempotency-Key that is not valid UTF-8',
+              value: { code: 40010001, message: 'idempotency key must be valid UTF-8' },
+            },
+            idempotencyKeyQuoted: {
+              summary: 'Quoted Idempotency-Key longer than 36 characters',
+              value: {
+                code: 40010001,
+                message:
+                  'idempotency key must be less than or equal to 36 characters; send the key without quotes',
+              },
+            },
+            idempotencyKeyTooLong: {
+              summary: 'Idempotency-Key longer than 36 characters',
+              value: {
+                code: 40010001,
+                message: 'idempotency key must be less than or equal to 36 characters',
+              },
+            },
+          },
+        },
+      },
     },
     403: {
       description:
@@ -18121,11 +18329,18 @@ export const postV1AccountsAccountIdTransfersRoute = createRoute({
     },
     422: {
       description:
-        'The request was rejected by validation. Common reasons include:\n\n- `cannot submit incoming wire transfer using this API` — sent `transfer_type: wire` with `direction: INCOMING`. Incoming wires cannot be initiated through this endpoint.\n- `invalid relationship_id` / `bank_id required for wire transfer` — missing the required relationship/bank identifier for the chosen `transfer_type`.\n- `bank_id should be empty for ach transfer` / `relationship_id should be empty for wire transfer` — provided the wrong identifier for the chosen `transfer_type`.\n- `only wire transfer type can provide additional information for the transfer` — `additional_information` was supplied on a non-wire request.\n- `amount must be greater than 0.00` / `deposit amount must be greater than or equal to <min>` / `withdrawal amount must be greater than <min>` — amount fails the minimum-amount checks.\n- `transfer_type must be either ach or wire` / `direction must be either incoming or outgoing` — invalid enum values.\n',
+        'The request was rejected by validation. Common reasons include:\n\n- `cannot submit incoming wire transfer using this API` — sent `transfer_type: wire` with `direction: INCOMING`. Incoming wires cannot be initiated through this endpoint.\n- `invalid relationship_id` / `bank_id required for wire transfer` — missing the required relationship/bank identifier for the chosen `transfer_type`.\n- `bank_id should be empty for ach transfer` / `relationship_id should be empty for wire transfer` — provided the wrong identifier for the chosen `transfer_type`.\n- `only wire transfer type can provide additional information for the transfer` — `additional_information` was supplied on a non-wire request.\n- `amount must be greater than 0.00` / `deposit amount must be greater than or equal to <min>` / `withdrawal amount must be greater than <min>` — amount fails the minimum-amount checks.\n- `transfer_type must be either ach or wire` / `direction must be either incoming or outgoing` — invalid enum values.\n- `idempotency key was already used with a different request` — the `Idempotency-Key` was already used for this account with a request that differs in a compared field (see **Idempotency** above).\n',
       content: {
         'application/json': {
           schema: ErrorSchema,
           examples: {
+            idempotencyKeyReused: {
+              summary: 'Idempotency-Key reused with a different request',
+              value: {
+                code: 42210000,
+                message: 'idempotency key was already used with a different request',
+              },
+            },
             wireIncomingRejected: {
               summary: 'Wire transfer with direction = INCOMING',
               value: {
@@ -20746,7 +20961,7 @@ export const getV1InstantFundingReportsRoute = createRoute({
   request: {
     query: z.object({
       report_type: z
-        .string()
+        .enum(['summary', 'detail'])
         .exactOptional()
         .openapi({
           param: {
@@ -20755,7 +20970,7 @@ export const getV1InstantFundingReportsRoute = createRoute({
             in: 'query',
             name: 'report_type',
             required: false,
-            schema: { type: 'string' },
+            schema: { enum: ['summary', 'detail'], type: 'string' },
           },
         }),
       system_date: z.iso
@@ -22248,7 +22463,7 @@ export const patchV1RebalancingPortfoliosPortfolioIdRoute = createRoute({
   tags: ['Rebalancing'],
   summary: 'Update Portfolio by ID',
   description:
-    'Updates a portfolio. If weights or conditions are changed, all subscribed accounts will be evaluated for rebalancing at the next opportunity (normal market hours). If a cooldown is active on the portfolio, the rebalancing will occur after the cooldown expired.',
+    "Updates a portfolio. Only the fields provided are changed, and at least one of name, description, cooldown_days, weights, or rebalance_conditions is required. Omitting rebalance_conditions leaves the existing conditions unchanged; sending an empty array removes every condition. Updating a portfolio does not rebalance subscribed accounts by itself: each account is rebalanced the next time one of the portfolio's rebalance conditions is met during normal market hours, using the updated weights, and not while that account's cooldown is active. A portfolio with no rebalance conditions is rebalanced only when triggered manually.",
   operationId: 'patch-v1-rebalancing-portfolios-portfolio_id',
   request: {
     params: z.object({
@@ -22271,6 +22486,7 @@ export const patchV1RebalancingPortfoliosPortfolioIdRoute = createRoute({
             .object({
               cooldown_days: z
                 .int()
+                .exactOptional()
                 .openapi({ description: 'Used to update portfolio cooldown days.' }),
               description: z
                 .string()
@@ -22280,16 +22496,20 @@ export const patchV1RebalancingPortfoliosPortfolioIdRoute = createRoute({
                 .string()
                 .exactOptional()
                 .openapi({ description: 'Used to update portfolio name.' }),
-              rebalancing_conditions: z
+              rebalance_conditions: z
                 .array(RebalancingConditionsSchema)
                 .exactOptional()
-                .openapi({ description: 'Used to update portfolio conditions.' }),
+                .openapi({
+                  description:
+                    "Conditions that replace the portfolio's current rebalance conditions. Omit this field to leave the current conditions unchanged. An empty array removes every condition.",
+                }),
               weights: z
                 .array(PortfolioWeightRequestSchema)
                 .exactOptional()
                 .openapi({ description: 'Used to update portfolio weights.' }),
             })
-            .openapi({ required: ['cooldown_days'] }),
+            .refine((val) => Object.keys(val).length >= 1)
+            .openapi({ required: [] }),
         },
       },
     },
@@ -23492,7 +23712,7 @@ export const getV1ReportingEodCashInterestRoute = createRoute({
           },
         }),
       direction: z
-        .string()
+        .enum(['asc', 'desc'])
         .exactOptional()
         .openapi({
           param: {
@@ -23501,7 +23721,7 @@ export const getV1ReportingEodCashInterestRoute = createRoute({
             in: 'query',
             name: 'direction',
             required: false,
-            schema: { type: 'string' },
+            schema: { enum: ['asc', 'desc'], type: 'string' },
           },
         }),
       page_size: z

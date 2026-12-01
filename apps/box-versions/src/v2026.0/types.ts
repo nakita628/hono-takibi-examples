@@ -1,27 +1,24 @@
-type AutomateWorkflowReference = { id: string; type: 'workflow'; name?: string | undefined }
+type UserBase = { id: string; type: 'user' }
+type UserMini = UserBase & { name?: string; login?: string }
+type AutomateWorkflowReference = { id: string; type: 'workflow'; name?: string }
 type AutomateWorkflowAction = {
   id: string
   type: 'workflow_action'
   action_type: 'run_workflow'
-  description?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  updated_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
+  description?: string
+  created_at?: string
+  updated_at?: string
+  created_by?: UserMini
+  updated_by?: UserMini
   workflow: AutomateWorkflowReference
 }
-type AutomateWorkflows = {
-  entries?: AutomateWorkflowAction[] | undefined
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
+type AutomateWorkflows = { entries?: AutomateWorkflowAction[] } & {
+  limit?: bigint
+  next_marker?: string | null
 }
 type ClientError = {
-  type?: 'error' | undefined
-  status?: number | undefined
+  type?: 'error'
+  status?: number
   code?:
     | 'created'
     | 'accepted'
@@ -40,11 +37,10 @@ type ClientError = {
     | 'unavailable'
     | 'item_name_invalid'
     | 'insufficient_scope'
-    | undefined
-  message?: string | undefined
-  context_info?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
-  help_url?: string | undefined
-  request_id?: string | undefined
+  message?: string
+  context_info?: { [key: string]: any } | null
+  help_url?: string
+  request_id?: string
 }
 type AutomateWorkflowStartRequest = { workflow_action_id: string; file_ids: string[] }
 type FolderReference = { type: 'folder'; id: string }
@@ -58,7 +54,7 @@ type NotesConvertResponse = { type: 'file'; id: string }
 type DocumentSplitPageRange = { start: number; end: number }
 type DocumentSplitCreateRequestManual = {
   split_type: 'manual'
-  version?: 'v_1' | undefined
+  version?: 'v_1'
   split_definition: DocumentSplitPageRange[]
 }
 type DocumentSplitPageSelectionSinglePage = { type: 'single_page'; page: number }
@@ -67,13 +63,13 @@ type DocumentSplitPageSelectionSegment =
   | DocumentSplitPageSelectionSinglePage
   | DocumentSplitPageSelectionPageRange
 type DocumentSplitPageSelectionItem = {
-  name?: string | undefined
+  name?: string
   segments: DocumentSplitPageSelectionSegment[]
 }
 type DocumentSplitPageSelection = DocumentSplitPageSelectionItem[]
 type DocumentSplitCreateRequestPageSelection = {
   split_type: 'page_selection'
-  version?: 'v_2' | undefined
+  version?: 'v_2'
   page_selection: DocumentSplitPageSelection
 }
 type DocumentSplitCreateRequestSmart = { split_type: 'smart'; prompt: string }
@@ -86,53 +82,52 @@ type DocumentSplitCreateRequest = {
   destination_folder_id: string
   input_source: 'api' | 'box' | 'relay' | 'salesforce'
   split_input: DocumentSplitCreateRequestType
-  external_id?: string | undefined
+  external_id?: string
 }
 type DocumentSplitCreateResponse = { type: 'document_split'; id: string }
 type FileReference = { type: 'file'; id: string }
 type DocumentSplitOutput = {
-  generated_files?: FileReference[] | undefined
-  split_definition?: (DocumentSplitPageRange[] | null) | undefined
+  generated_files?: FileReference[]
+  split_definition?: DocumentSplitPageRange[] | null
 }
-type DocumentSplitFailures = { errors: string[]; warnings: string[] }
+type EnterpriseReference = { id: string; type: 'enterprise' }
+type DocumentFailures = { errors: string[]; warnings: string[] }
+type DocumentSplitFailures = DocumentFailures
 type DocumentSplit = {
   id: string
   type: 'document_split'
-  source_file: { type: 'file'; id: string }
+  source_file: FileReference
   status: 'submitted' | 'completed' | 'failed' | 'completed_with_error'
-  split_input: {}
-  output?: DocumentSplitOutput | ({} | null) | undefined
-  destination_folder: { type: 'folder'; id: string }
+  split_input: DocumentSplitCreateRequestType
+  output?: DocumentSplitOutput | ({} | null)
+  destination_folder: FolderReference
   input_source: 'api' | 'box' | 'relay' | 'salesforce'
-  created_at?: string | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  enterprise?: { id: string; type: 'enterprise' } | undefined
-  failures?: DocumentSplitFailures | ({} | null) | undefined
-  external_id?: string | undefined
+  created_at?: string
+  created_by?: UserMini
+  enterprise?: EnterpriseReference
+  failures?: DocumentSplitFailures | ({} | null)
+  external_id?: string
 }
-type DocumentSplits = {
-  entries?: DocumentSplit[] | undefined
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
+type DocumentSplits = { entries?: DocumentSplit[] } & {
+  limit?: bigint
+  next_marker?: string | null
 }
 type QueryAncestorReference = { id: string; type: string }
 type QueryOrderBy = { field_key: string; direction: 'asc' | 'desc' }
 type QueryRequestBody = {
   query: {
     predicate: string
-    params?: { [x: string]: { [x: string]: unknown } } | undefined
-    ancestors?: QueryAncestorReference[] | undefined
+    params?: { [key: string]: any }
+    ancestors?: QueryAncestorReference[]
   }
-  order_by?: QueryOrderBy[] | undefined
-  limit?: number | undefined
-  fields?: string[] | undefined
-  marker?: string | undefined
+  order_by?: QueryOrderBy[]
+  limit?: number
+  fields?: string[]
+  marker?: string
 }
 type QueryResultEntry = { id: string; type: string }
 type QueryResults = { entries: QueryResultEntry[]; next_marker: string | null; limit: number }
-type QueryInsightsGroupBy = { field: string; bucket_limit?: number | undefined }
+type QueryInsightsGroupBy = { field: string; bucket_limit?: number }
 type QueryInsightsMetricDefinition = {
   type: 'sum' | 'avg' | 'min' | 'max' | 'count'
   field: string
@@ -140,17 +135,17 @@ type QueryInsightsMetricDefinition = {
 type QueryInsightsRequestBody = {
   query: {
     predicate: string
-    params?: { [x: string]: { [x: string]: unknown } } | undefined
-    ancestors?: QueryAncestorReference[] | undefined
-    group_by?: QueryInsightsGroupBy[] | undefined
+    params?: { [key: string]: any }
+    ancestors?: QueryAncestorReference[]
+    group_by?: QueryInsightsGroupBy[]
   }
-  metrics: { [x: string]: QueryInsightsMetricDefinition }
+  metrics: { [key: string]: QueryInsightsMetricDefinition }
 }
-type QueryInsightMetricResult = { type: string; values: { [x: string]: number } }
+type QueryInsightMetricResult = { type: string; values: { [key: string]: number } }
 type QueryInsightEntry = {
   key: string[]
   type: 'group' | 'overall' | 'other'
-  metrics: { [x: string]: QueryInsightMetricResult }
+  metrics: { [key: string]: QueryInsightMetricResult }
 }
 type QueryInsights = { insights: QueryInsightEntry[] }
 type ShuttleSystem = {
@@ -158,17 +153,16 @@ type ShuttleSystem = {
   type: 'shuttle_system'
   name: string
   system_type: string
-  label?: string | undefined
+  label?: string
   state: 'connected' | 'disconnected' | 'unknown'
 }
-type ShuttleSystems = {
-  entries: ShuttleSystem[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleSystems = { entries: ShuttleSystem[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleSystemCreateRequest = { name: string; system_type: 'windows' }
-type ShuttleSystemUpdateRequest = { name?: string | undefined }
+type ShuttleSystemUpdateRequest = { name?: string }
 type ShuttleAgentCredentials = { registration_token: string; expires_at: string }
 type ShuttleJobPermissionConflictStrategy =
   | 'preserve_structure_restrict_sharing'
@@ -179,130 +173,104 @@ type ShuttleJob = {
   id: string
   type: 'shuttle_job'
   name: string
-  comment?: (string | null) | undefined
+  comment?: string | null
   job_type: 'transfer' | 'analysis'
   state: string
   mapping_state: string
   source_system: { type: 'shuttle_system'; id: string; name: string }
-  account_mapping?:
-    | {
-        is_enabled: boolean
-        permission_conflict_strategy?:
-          | ShuttleJobPermissionConflictStrategy
-          | ({} | null)
-          | undefined
-        are_external_shares_mapped?: boolean | undefined
-        are_permissions_mapped?: boolean | undefined
-      }
-    | undefined
-  tags?: string[] | undefined
-  settings?:
-    | {
-        bandwidth_limit_bytes_per_sec?: (bigint | null) | undefined
-        are_deletions_mirrored?: boolean | undefined
-        are_file_versions_synced?: boolean | undefined
-        max_file_versions?: (number | null) | undefined
-        is_overwrite_enabled?: boolean | undefined
-        are_completed_mappings_skipped_on_rerun?: boolean | undefined
-        is_content_scanning_enabled?: boolean | undefined
-        include_shared_source_folders?: boolean | undefined
-        include_shared_destination_folders?: boolean | undefined
-      }
-    | undefined
+  account_mapping?: {
+    is_enabled: boolean
+    permission_conflict_strategy?: ShuttleJobPermissionConflictStrategy | ({} | null)
+    are_external_shares_mapped?: boolean
+    are_permissions_mapped?: boolean
+  }
+  tags?: string[]
+  settings?: {
+    bandwidth_limit_bytes_per_sec?: bigint | null
+    are_deletions_mirrored?: boolean
+    are_file_versions_synced?: boolean
+    max_file_versions?: number | null
+    is_overwrite_enabled?: boolean
+    are_completed_mappings_skipped_on_rerun?: boolean
+    is_content_scanning_enabled?: boolean
+    include_shared_source_folders?: boolean
+    include_shared_destination_folders?: boolean
+  }
 }
-type ShuttleJobs = {
-  entries: ShuttleJob[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleJobs = { entries: ShuttleJob[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleJobCreateRequest = {
   name: string
   job_type: 'transfer' | 'analysis'
   source_system_id: string
-  comment?: string | undefined
-  tags?: string[] | undefined
-  account_mapping?:
-    | {
-        is_enabled?: boolean | undefined
-        permission_conflict_strategy?:
-          | ShuttleJobPermissionConflictStrategy
-          | ({} | null)
-          | undefined
-        are_external_shares_mapped?: boolean | undefined
-        are_permissions_mapped?: boolean | undefined
-      }
-    | undefined
-  settings?:
-    | {
-        bandwidth_limit_bytes_per_sec?: (bigint | null) | undefined
-        are_deletions_mirrored?: boolean | undefined
-        are_file_versions_synced?: boolean | undefined
-        max_file_versions?: (number | null) | undefined
-        is_overwrite_enabled?: boolean | undefined
-        are_completed_mappings_skipped_on_rerun?: boolean | undefined
-        is_content_scanning_enabled?: boolean | undefined
-        include_shared_source_folders?: boolean | undefined
-        include_shared_destination_folders?: boolean | undefined
-      }
-    | undefined
+  comment?: string
+  tags?: string[]
+  account_mapping?: {
+    is_enabled?: boolean
+    permission_conflict_strategy?: ShuttleJobPermissionConflictStrategy | ({} | null)
+    are_external_shares_mapped?: boolean
+    are_permissions_mapped?: boolean
+  }
+  settings?: {
+    bandwidth_limit_bytes_per_sec?: bigint | null
+    are_deletions_mirrored?: boolean
+    are_file_versions_synced?: boolean
+    max_file_versions?: number | null
+    is_overwrite_enabled?: boolean
+    are_completed_mappings_skipped_on_rerun?: boolean
+    is_content_scanning_enabled?: boolean
+    include_shared_source_folders?: boolean
+    include_shared_destination_folders?: boolean
+  }
 }
 type ShuttleJobUpdateRequest = {
-  name?: string | undefined
-  comment?: (string | null) | undefined
-  tags?: string[] | undefined
-  account_mapping?:
-    | {
-        is_enabled?: boolean | undefined
-        permission_conflict_strategy?:
-          | ShuttleJobPermissionConflictStrategy
-          | ({} | null)
-          | undefined
-        are_external_shares_mapped?: boolean | undefined
-        are_permissions_mapped?: boolean | undefined
-      }
-    | undefined
-  settings?:
-    | {
-        bandwidth_limit_bytes_per_sec?: (bigint | null) | undefined
-        are_deletions_mirrored?: boolean | undefined
-        are_file_versions_synced?: boolean | undefined
-        max_file_versions?: (number | null) | undefined
-        is_overwrite_enabled?: boolean | undefined
-        are_completed_mappings_skipped_on_rerun?: boolean | undefined
-        is_content_scanning_enabled?: boolean | undefined
-        include_shared_source_folders?: boolean | undefined
-        include_shared_destination_folders?: boolean | undefined
-      }
-    | undefined
+  name?: string
+  comment?: string | null
+  tags?: string[]
+  account_mapping?: {
+    is_enabled?: boolean
+    permission_conflict_strategy?: ShuttleJobPermissionConflictStrategy | ({} | null)
+    are_external_shares_mapped?: boolean
+    are_permissions_mapped?: boolean
+  }
+  settings?: {
+    bandwidth_limit_bytes_per_sec?: bigint | null
+    are_deletions_mirrored?: boolean
+    are_file_versions_synced?: boolean
+    max_file_versions?: number | null
+    is_overwrite_enabled?: boolean
+    are_completed_mappings_skipped_on_rerun?: boolean
+    is_content_scanning_enabled?: boolean
+    include_shared_source_folders?: boolean
+    include_shared_destination_folders?: boolean
+  }
 }
-type ShuttleJobStartRequest = { mode?: 'transfer' | 'simulation' | 'scan' | 'analysis' | undefined }
-type UserBase = { id: string; type: 'user' }
+type ShuttleJobStartRequest = { mode?: 'transfer' | 'simulation' | 'scan' | 'analysis' }
 type ShuttleRun = {
   id: string
   type: 'shuttle_run'
   job_id: string
   run_mode: string
   state: string
-  started_at?: string | undefined
-  ended_at?: (string | null) | undefined
-  duration_seconds?: (bigint | null) | undefined
-  stats?:
-    | {
-        bytes_sent?: bigint | undefined
-        files_sent?: bigint | undefined
-        folders_created?: bigint | undefined
-        is_estimated?: boolean | undefined
-      }
-    | undefined
-  created_by?: UserBase | ({} | null) | undefined
-  available_report_sections?: string[] | undefined
+  started_at?: string
+  ended_at?: string | null
+  duration_seconds?: bigint | null
+  stats?: {
+    bytes_sent?: bigint
+    files_sent?: bigint
+    folders_created?: bigint
+    is_estimated?: boolean
+  }
+  created_by?: UserBase | ({} | null)
+  available_report_sections?: string[]
 }
-type ShuttleRuns = {
-  entries: ShuttleRun[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleRuns = { entries: ShuttleRun[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleJobScheduleTriggerByTime = {
   type: 'by_time'
@@ -322,48 +290,42 @@ type ShuttleJobSchedule = {
   job_id: string
   state: 'enabled' | 'paused'
   run_mode: 'transfer' | 'simulation' | 'analysis'
-  description?: (string | null) | undefined
-  last_attempt_at?: (string | null) | undefined
+  description?: string | null
+  last_attempt_at?: string | null
   trigger: ShuttleJobScheduleTrigger
 }
-type ShuttleJobSchedules = {
-  entries: ShuttleJobSchedule[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleJobSchedules = { entries: ShuttleJobSchedule[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleJobScheduleCreateRequest = {
   job_id: string
   run_mode: 'transfer' | 'simulation' | 'analysis'
-  state?: 'enabled' | 'paused' | undefined
-  description?: (string | null) | undefined
+  state?: 'enabled' | 'paused'
+  description?: string | null
   trigger: ShuttleJobScheduleTrigger
 }
 type ShuttleJobScheduleUpdateRequest = {
-  state?: 'enabled' | 'paused' | undefined
-  run_mode?: 'transfer' | 'simulation' | 'analysis' | undefined
-  description?: (string | null) | undefined
-  trigger?: ShuttleJobScheduleTrigger | undefined
+  state?: 'enabled' | 'paused'
+  run_mode?: 'transfer' | 'simulation' | 'analysis'
+  description?: string | null
+  trigger?: ShuttleJobScheduleTrigger
 }
+type ShuttlePathMappingAccount = { id?: string | null; email?: string | null; name?: string | null }
 type ShuttlePathMappingAccountLocation = {
   type: 'account'
   path: string
-  path_id?: (string | null) | undefined
-  account?:
-    | {
-        id?: (string | null) | undefined
-        email?: (string | null) | undefined
-        name?: (string | null) | undefined
-      }
-    | undefined
-  is_directory?: (boolean | null) | undefined
+  path_id?: string | null
+  account?: ShuttlePathMappingAccount
+  is_directory?: boolean | null
 }
 type ShuttlePathMappingSharedSpaceLocation = {
   type: 'shared_space'
-  space?: (string | null) | undefined
+  space?: string | null
   path: string
-  path_id?: (string | null) | undefined
-  is_directory?: (boolean | null) | undefined
+  path_id?: string | null
+  is_directory?: boolean | null
 }
 type ShuttlePathMappingLocation =
   | ShuttlePathMappingAccountLocation
@@ -373,40 +335,57 @@ type ShuttlePathMapping = {
   type: 'shuttle_path_mapping'
   job_id: string
   is_path_skipped: boolean
-  source: {}
-  target?: ShuttlePathMappingLocation | ({} | null) | undefined
+  source: ShuttlePathMappingLocation
+  target?: ShuttlePathMappingLocation | ({} | null)
 }
-type ShuttlePathMappings = {
-  entries: ShuttlePathMapping[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttlePathMappings = { entries: ShuttlePathMapping[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
+type ShuttlePathMappingAccountInput = { id?: string; email?: string }
+type ShuttlePathMappingAccountLocationInput = {
+  type: 'account'
+  path: string
+  path_id?: string
+  account: ShuttlePathMappingAccountInput
+  is_directory?: boolean
+}
+type ShuttlePathMappingSharedSpaceLocationInput = {
+  type: 'shared_space'
+  space?: string
+  path: string
+  path_id?: string
+  is_directory?: boolean
+}
+type ShuttlePathMappingLocationInput =
+  | ShuttlePathMappingAccountLocationInput
+  | ShuttlePathMappingSharedSpaceLocationInput
 type ShuttlePathMappingAccountLocationTargetInput = {
   type: 'account'
   path: string
-  path_id?: string | undefined
-  account: { id?: string | undefined; email?: string | undefined }
+  path_id?: string
+  account: ShuttlePathMappingAccountInput
 }
 type ShuttlePathMappingSharedSpaceLocationTargetInput = {
   type: 'shared_space'
-  space?: string | undefined
+  space?: string
   path: string
-  path_id?: string | undefined
+  path_id?: string
 }
 type ShuttlePathMappingTargetLocationInput =
   | ShuttlePathMappingAccountLocationTargetInput
   | ShuttlePathMappingSharedSpaceLocationTargetInput
 type ShuttlePathMappingCreateRequest = {
   job_id: string
-  is_path_skipped?: boolean | undefined
-  source: {}
-  target?: ShuttlePathMappingTargetLocationInput | ({} | null) | undefined
+  is_path_skipped?: boolean
+  source: ShuttlePathMappingLocationInput
+  target?: ShuttlePathMappingTargetLocationInput | ({} | null)
 }
 type ShuttlePathMappingUpdateRequest = {
-  is_path_skipped?: boolean | undefined
-  source?: {} | undefined
-  target?: ShuttlePathMappingTargetLocationInput | ({} | null) | undefined
+  is_path_skipped?: boolean
+  source?: ShuttlePathMappingLocationInput
+  target?: ShuttlePathMappingTargetLocationInput | ({} | null)
 }
 type ShuttlePathMappingImportCreateRequest = { job_id: string; file_id: string }
 type ShuttleSubjectMappingImportCreateRequest = { job_id: string; file_id: string }
@@ -418,82 +397,82 @@ type ShuttleSubjectRole =
   | 'sharee'
   | 'account_holder'
   | 'unknown'
+type ShuttleSubject = {
+  type: 'user' | 'group'
+  id?: string | null
+  email?: string | null
+  name?: string | null
+  roles?: ShuttleSubjectRole[] | null
+}
 type ShuttleTargetSubject = {
   type: 'user' | 'group'
-  id?: (string | null) | undefined
-  email?: (string | null) | undefined
-  name?: (string | null) | undefined
+  id?: string | null
+  email?: string | null
+  name?: string | null
 }
 type ShuttleSubjectMapping = {
   id: string
   type: 'shuttle_subject_mapping'
   job_id: string
-  discovered_subject_id?: (string | null) | undefined
-  revision?: (number | null) | undefined
+  discovered_subject_id?: string | null
+  revision?: number | null
   is_subject_skipped: boolean
-  source: {
-    type: 'user' | 'group'
-    id?: (string | null) | undefined
-    email?: (string | null) | undefined
-    name?: (string | null) | undefined
-    roles?: (ShuttleSubjectRole[] | null) | undefined
-  }
-  target?: ShuttleTargetSubject | ({} | null) | undefined
+  source: ShuttleSubject
+  target?: ShuttleTargetSubject | ({} | null)
 }
-type ShuttleSubjectMappings = {
-  entries: ShuttleSubjectMapping[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleSubjectMappings = { entries: ShuttleSubjectMapping[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleTargetSubjectInput = { type: 'user' | 'group'; id: string }
 type ShuttleSubjectMappingCreateRequest = {
   job_id: string
   discovered_subject_id: string
-  revision?: number | undefined
-  is_subject_skipped?: boolean | undefined
-  target?: ShuttleTargetSubjectInput | ({} | null) | undefined
+  revision?: number
+  is_subject_skipped?: boolean
+  target?: ShuttleTargetSubjectInput | ({} | null)
 }
 type ShuttleSubjectMappingUpdateRequest = {
-  is_subject_skipped?: boolean | undefined
-  target?: ShuttleTargetSubjectInput | ({} | null) | undefined
+  is_subject_skipped?: boolean
+  target?: ShuttleTargetSubjectInput | ({} | null)
 }
 type ShuttleDiscoveredSubject = {
   id: string
   type: 'shuttle_discovered_subject'
   job_id: string
   revision: number
-  source: {
-    type: 'user' | 'group'
-    id?: (string | null) | undefined
-    email?: (string | null) | undefined
-    name?: (string | null) | undefined
-    roles?: (ShuttleSubjectRole[] | null) | undefined
-  }
-  suggested_target?: ShuttleTargetSubject | ({} | null) | undefined
+  source: ShuttleSubject
+  suggested_target?: ShuttleTargetSubject | ({} | null)
 }
-type ShuttleDiscoveredSubjects = {
-  entries: ShuttleDiscoveredSubject[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleDiscoveredSubjects = { entries: ShuttleDiscoveredSubject[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
+type ShuttlePathEntryAccountScope = {
+  type: 'account'
+  id?: string | null
+  email?: string | null
+  name?: string | null
+}
+type ShuttlePathEntrySharedSpaceScope = { type: 'shared_space'; space?: string | null }
+type ShuttlePathEntryScope = ShuttlePathEntryAccountScope | ShuttlePathEntrySharedSpaceScope
 type ShuttlePathEntry = {
   id: string
   type: 'shuttle_path_entry'
   name: string
   path: string
-  path_id?: (string | null) | undefined
-  parent_path?: (string | null) | undefined
-  scope: {}
+  path_id?: string | null
+  parent_path?: string | null
+  scope: ShuttlePathEntryScope
   is_directory: boolean
   can_map: boolean
 }
-type ShuttlePathEntries = {
-  entries: ShuttlePathEntry[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttlePathEntries = { entries: ShuttlePathEntry[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleMappingError = {
   id: string
@@ -504,11 +483,10 @@ type ShuttleMappingError = {
   path: string
   messages: string[]
 }
-type ShuttleMappingErrors = {
-  entries: ShuttleMappingError[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleMappingErrors = { entries: ShuttleMappingError[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleReportOutput = { id: string; type: 'file' | 'folder' }
 type ShuttleReport = {
@@ -517,23 +495,22 @@ type ShuttleReport = {
   run_id: string
   status: string
   format: 'xlsx' | 'csv'
-  sections?: string[] | undefined
-  users_scope?: 'migrated' | 'all' | undefined
+  sections?: string[]
+  users_scope?: 'migrated' | 'all'
   output: ShuttleReportOutput | ({} | null)
-  created_at?: string | undefined
+  created_at?: string
   completed_at: string | null
 }
-type ShuttleReports = {
-  entries: ShuttleReport[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
+type ShuttleReports = { entries: ShuttleReport[] } & {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
 }
 type ShuttleReportCreateRequest = {
   run_id: string
   format: 'xlsx' | 'csv'
   sections: string[]
-  users_scope?: 'migrated' | 'all' | undefined
+  users_scope?: 'migrated' | 'all'
 }
 type AiSession = {
   type: 'ai_session'
@@ -541,33 +518,29 @@ type AiSession = {
   name: string | null
   source: 'api'
   client_id: string | null
-  created_by: { id: string; type: 'user' }
-  updated_by: { id: string; type: 'user' }
+  created_by: UserBase
+  updated_by: UserBase
   created_at: string
   updated_at: string
 }
-type AiSessions = {
-  entries: AiSession[]
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-}
+type AiSessions = { entries: AiSession[] } & { limit?: bigint; next_marker?: string | null }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
     '/automate_workflows': {
       $get:
         | {
-            input: {
-              query: { folder_id: string; limit?: bigint | undefined; marker?: string | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { folder_id: string; limit?: unknown; marker?: string } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: AutomateWorkflows
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { folder_id: string; limit?: bigint | undefined; marker?: string | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { folder_id: string; limit?: unknown; marker?: string } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -710,7 +683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: DocumentSplits
@@ -718,7 +691,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -726,7 +699,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -734,7 +707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -742,7 +715,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -750,7 +723,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 429
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -918,7 +891,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_systems': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ShuttleSystems
@@ -926,7 +899,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -934,7 +907,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -942,7 +915,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -950,7 +923,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -958,7 +931,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 429
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -1217,7 +1190,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_jobs': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ShuttleJobs
@@ -1225,7 +1198,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -1233,7 +1206,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -1241,7 +1214,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -1249,7 +1222,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -1257,7 +1230,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 429
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } } & {
+            input: { query: { marker?: string; limit?: unknown } } & {
               header: { 'box-version': '2026.0' }
             }
             output: ClientError
@@ -1606,57 +1579,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_runs': {
       $get:
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ShuttleRuns
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -1706,57 +1679,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_job_schedules': {
       $get:
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ShuttleJobSchedules
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -1981,57 +1954,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_path_mappings': {
       $get:
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ShuttlePathMappings
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -2392,57 +2365,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_subject_mappings': {
       $get:
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ShuttleSubjectMappings
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -2675,57 +2648,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_discovered_subjects': {
       $get:
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ShuttleDiscoveredSubjects
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -2739,11 +2712,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 job_id: string
                 side: 'source' | 'target'
-                path?: string | undefined
-                path_id?: string | undefined
-                account_email?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                path?: string
+                path_id?: string
+                account_email?: string
+                marker?: string
+                limit?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ShuttlePathEntries
@@ -2755,11 +2728,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 job_id: string
                 side: 'source' | 'target'
-                path?: string | undefined
-                path_id?: string | undefined
-                account_email?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                path?: string
+                path_id?: string
+                account_email?: string
+                marker?: string
+                limit?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -2771,11 +2744,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 job_id: string
                 side: 'source' | 'target'
-                path?: string | undefined
-                path_id?: string | undefined
-                account_email?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                path?: string
+                path_id?: string
+                account_email?: string
+                marker?: string
+                limit?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -2787,11 +2760,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 job_id: string
                 side: 'source' | 'target'
-                path?: string | undefined
-                path_id?: string | undefined
-                account_email?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                path?: string
+                path_id?: string
+                account_email?: string
+                marker?: string
+                limit?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -2803,11 +2776,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 job_id: string
                 side: 'source' | 'target'
-                path?: string | undefined
-                path_id?: string | undefined
-                account_email?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                path?: string
+                path_id?: string
+                account_email?: string
+                marker?: string
+                limit?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -2819,11 +2792,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 job_id: string
                 side: 'source' | 'target'
-                path?: string | undefined
-                path_id?: string | undefined
-                account_email?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                path?: string
+                path_id?: string
+                account_email?: string
+                marker?: string
+                limit?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -2835,11 +2808,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 job_id: string
                 side: 'source' | 'target'
-                path?: string | undefined
-                path_id?: string | undefined
-                account_email?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                path?: string
+                path_id?: string
+                account_email?: string
+                marker?: string
+                limit?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -2851,57 +2824,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_mapping_errors': {
       $get:
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ShuttleMappingErrors
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { job_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { job_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -2911,57 +2884,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shuttle_reports': {
       $get:
         | {
-            input: {
-              query: { run_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { run_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ShuttleReports
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { run_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { run_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { run_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { run_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: { run_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { run_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { run_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { run_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { run_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { run_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: {
-              query: { run_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            } & { header: { 'box-version': '2026.0' } }
+            input: { query: { run_id: string; marker?: string; limit?: unknown } } & {
+              header: { 'box-version': '2026.0' }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -3075,11 +3048,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 source: 'api'
-                marker?: string | undefined
-                sort?: 'created_at' | 'updated_at' | 'name' | undefined
-                direction?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                client_ids?: string[] | undefined
+                marker?: string
+                sort?: 'created_at' | 'updated_at' | 'name'
+                direction?: 'asc' | 'desc'
+                limit?: unknown
+                client_ids?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: AiSessions
@@ -3090,11 +3063,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 source: 'api'
-                marker?: string | undefined
-                sort?: 'created_at' | 'updated_at' | 'name' | undefined
-                direction?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                client_ids?: string[] | undefined
+                marker?: string
+                sort?: 'created_at' | 'updated_at' | 'name'
+                direction?: 'asc' | 'desc'
+                limit?: unknown
+                client_ids?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -3105,11 +3078,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 source: 'api'
-                marker?: string | undefined
-                sort?: 'created_at' | 'updated_at' | 'name' | undefined
-                direction?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                client_ids?: string[] | undefined
+                marker?: string
+                sort?: 'created_at' | 'updated_at' | 'name'
+                direction?: 'asc' | 'desc'
+                limit?: unknown
+                client_ids?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -3120,11 +3093,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 source: 'api'
-                marker?: string | undefined
-                sort?: 'created_at' | 'updated_at' | 'name' | undefined
-                direction?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                client_ids?: string[] | undefined
+                marker?: string
+                sort?: 'created_at' | 'updated_at' | 'name'
+                direction?: 'asc' | 'desc'
+                limit?: unknown
+                client_ids?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -3135,11 +3108,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 source: 'api'
-                marker?: string | undefined
-                sort?: 'created_at' | 'updated_at' | 'name' | undefined
-                direction?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                client_ids?: string[] | undefined
+                marker?: string
+                sort?: 'created_at' | 'updated_at' | 'name'
+                direction?: 'asc' | 'desc'
+                limit?: unknown
+                client_ids?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError
@@ -3150,11 +3123,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 source: 'api'
-                marker?: string | undefined
-                sort?: 'created_at' | 'updated_at' | 'name' | undefined
-                direction?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                client_ids?: string[] | undefined
+                marker?: string
+                sort?: 'created_at' | 'updated_at' | 'name'
+                direction?: 'asc' | 'desc'
+                limit?: unknown
+                client_ids?: unknown
               }
             } & { header: { 'box-version': '2026.0' } }
             output: ClientError

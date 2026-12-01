@@ -5,37 +5,34 @@ type PostOAuth2Token = {
     | 'client_credentials'
     | 'urn:ietf:params:oauth:grant-type:jwt-bearer'
     | 'urn:ietf:params:oauth:grant-type:token-exchange'
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  code?: string | undefined
-  refresh_token?: string | undefined
-  assertion?: string | undefined
-  subject_token?: string | undefined
-  subject_token_type?: 'urn:ietf:params:oauth:token-type:access_token' | undefined
-  actor_token?: string | undefined
-  actor_token_type?: 'urn:ietf:params:oauth:token-type:id_token' | undefined
-  scope?: string | undefined
-  resource?: string | undefined
-  box_subject_type?: 'enterprise' | 'user' | undefined
-  box_subject_id?: string | undefined
-  box_shared_link?: string | undefined
+  client_id?: string
+  client_secret?: string
+  code?: string
+  refresh_token?: string
+  assertion?: string
+  subject_token?: string
+  subject_token_type?: 'urn:ietf:params:oauth:token-type:access_token'
+  actor_token?: string
+  actor_token_type?: 'urn:ietf:params:oauth:token-type:id_token'
+  scope?: string
+  resource?: string
+  box_subject_type?: 'enterprise' | 'user'
+  box_subject_id?: string
+  box_shared_link?: string
 }
-type FolderMini = {
-  id: string
-  etag?: (string | null) | undefined
-  type: 'folder'
-  sequence_id?: {} | undefined
-  name?: string | undefined
-}
-type FileMini = {
-  id: string
-  etag?: (string | null) | undefined
-  type: 'file'
-  sequence_id?: {} | undefined
-  name?: string | undefined
-  sha1?: string | undefined
-  file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-}
+type FolderBase = { id: string; etag?: string | null; type: 'folder' }
+type FolderMini = FolderBase & { sequence_id?: string | null; name?: string }
+type FileBase = { id: string; etag?: string | null; type: 'file' } | null
+type FileVersionBase = { id: string; type: 'file_version' }
+type FileVersionMini = FileVersionBase & { sha1?: string }
+type FileMini =
+  | (FileBase & {
+      sequence_id?: string | null
+      name?: string
+      sha1?: string
+      file_version?: FileVersionMini
+    })
+  | null
 type Resource = FolderMini | FileMini
 type ResourceScope = {
   scope?:
@@ -53,200 +50,156 @@ type ResourceScope = {
     | 'item_share'
     | 'item_upload'
     | 'item_read'
-    | undefined
-  object?: Resource | undefined
+  object?: Resource
 }
 type AccessToken = {
-  access_token?: string | undefined
-  expires_in?: bigint | undefined
-  token_type?: 'bearer' | undefined
-  restricted_to?: ResourceScope[] | undefined
-  refresh_token?: string | undefined
-  issued_token_type?: 'urn:ietf:params:oauth:token-type:access_token' | undefined
+  access_token?: string
+  expires_in?: bigint
+  token_type?: 'bearer'
+  restricted_to?: ResourceScope[]
+  refresh_token?: string
+  issued_token_type?: 'urn:ietf:params:oauth:token-type:access_token'
 }
-type OAuth2Error = { error?: string | undefined; error_description?: string | undefined }
+type OAuth2Error = { error?: string; error_description?: string }
 type PostOAuth2TokenRefreshAccessToken = {
   grant_type: 'refresh_token'
   client_id: string
   client_secret: string
   refresh_token: string
 }
-type PostOAuth2Revoke = {
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  token?: string | undefined
-}
+type PostOAuth2Revoke = { client_id?: string; client_secret?: string; token?: string }
+type UserBase = { id: string; type: 'user' }
+type UserMini = UserBase & { name?: string; login?: string }
 type SharedLinkOtpAllowlistEntry = {
   type: 'email' | 'domain'
   value: string
   created_at: string
-  created_by: { id: string; type: 'user' }
+  created_by: UserBase
 }
+type File2 = FileMini & {
+  description?: string
+  size?: number
+  path_collection?: { total_count: bigint; entries: FolderMini[] }
+  created_at?: string
+  modified_at?: string
+  trashed_at?: string | null
+  purged_at?: string | null
+  content_created_at?: string | null
+  content_modified_at?: string | null
+  created_by?: UserMini
+  modified_by?: UserMini
+  owned_by?: UserMini
+  shared_link?: {
+    url: string
+    download_url?: string | null
+    vanity_url?: string | null
+    vanity_name?: string | null
+    access?: 'open' | 'company' | 'collaborators'
+    effective_access: 'open' | 'company' | 'collaborators'
+    effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
+    unshared_at?: string | null
+    is_password_enabled: boolean
+    permissions?: { can_download: boolean; can_preview: boolean; can_edit: boolean }
+    download_count: number
+    preview_count: number
+    one_time_passcode: { mode: string; allowlist?: SharedLinkOtpAllowlistEntry[] }
+  } | null
+  parent?: FolderMini | null
+  item_status?: 'active' | 'trashed' | 'deleted'
+}
+type MetadataBase = { $parent?: string; $template?: string; $scope?: string; $version?: number }
+type Metadata = MetadataBase
+type MetadataFull = Metadata & {
+  $canEdit?: boolean
+  $id?: string
+  $type?: string
+  $typeVersion?: number
+} & { [key: string]: any }
 type Collection = {
-  id?: string | undefined
-  type?: 'collection' | undefined
-  name?: 'Favorites' | undefined
-  collection_type?: 'favorites' | undefined
+  id?: string
+  type?: 'collection'
+  name?: 'Favorites'
+  collection_type?: 'favorites'
 }
-type FileFull = {
-  id: string
-  etag?: (string | null) | undefined
-  type: 'file'
-  sequence_id?: {} | undefined
-  name?: string | undefined
-  sha1?: string | undefined
-  file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-  description?: string | undefined
-  size?: number | undefined
-  path_collection?: { total_count: bigint; entries: FolderMini[] } | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  content_created_at?: (string | null) | undefined
-  content_modified_at?: (string | null) | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  owned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  shared_link?:
-    | {
-        url: string
-        download_url?: (string | null) | undefined
-        vanity_url?: (string | null) | undefined
-        vanity_name?: (string | null) | undefined
-        access?: 'open' | 'company' | 'collaborators' | undefined
-        effective_access: 'open' | 'company' | 'collaborators'
-        effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
-        unshared_at?: (string | null) | undefined
-        is_password_enabled: boolean
-        permissions?: { can_download: boolean; can_preview: boolean; can_edit: boolean } | undefined
-        download_count: number
-        preview_count: number
-        one_time_passcode: { mode: string; allowlist?: SharedLinkOtpAllowlistEntry[] | undefined }
-      }
-    | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  item_status?: 'active' | 'trashed' | 'deleted' | undefined
-  version_number?: string | undefined
-  comment_count?: number | undefined
-  permissions?:
-    | {
-        can_delete: boolean
-        can_download: boolean
-        can_invite_collaborator: boolean
-        can_rename: boolean
-        can_set_share_access: boolean
-        can_share: boolean
-        can_annotate?: boolean | undefined
-        can_comment?: boolean | undefined
-        can_preview?: boolean | undefined
-        can_upload?: boolean | undefined
-        can_view_annotations_all?: boolean | undefined
-        can_view_annotations_self?: boolean | undefined
-        can_apply_watermark?: boolean | undefined
-      }
-    | undefined
-  tags?: {} | undefined
-  lock?:
-    | {
-        id?: string | undefined
-        type?: 'lock' | undefined
-        created_by?:
-          | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-          | undefined
-        created_at?: string | undefined
-        expired_at?: string | undefined
-        is_download_prevented?: boolean | undefined
-        app_type?: 'gsuite' | 'office_wopi' | 'office_wopiplus' | 'other' | undefined
-      }
-    | undefined
-  extension?: string | undefined
-  is_package?: boolean | undefined
-  expiring_embed_link?:
-    | {
-        access_token?: string | undefined
-        expires_in?: bigint | undefined
-        token_type?: 'bearer' | undefined
-        restricted_to?: ResourceScope[] | undefined
-        url?: string | undefined
-      }
-    | undefined
-  watermark_info?:
-    | {
-        is_watermarked?: boolean | undefined
-        is_watermark_inherited?: boolean | undefined
-        is_watermarked_by_access_policy?: boolean | undefined
-      }
-    | undefined
-  is_accessible_via_shared_link?: boolean | undefined
-  allowed_invitee_roles?:
-    | (
-        | 'editor'
-        | 'viewer'
-        | 'previewer'
-        | 'uploader'
-        | 'previewer uploader'
-        | 'viewer uploader'
-        | 'co-owner'
-      )[]
-    | undefined
-  is_externally_owned?: boolean | undefined
-  has_collaborations?: boolean | undefined
-  metadata?: {} | undefined
-  expires_at?: (string | null) | undefined
-  representations?:
-    | {
-        entries?:
-          | {
-              content?: { url_template?: string | undefined } | undefined
-              info?: { url?: string | undefined } | undefined
-              properties?:
-                | {
-                    dimensions?: string | undefined
-                    paged?: string | undefined
-                    thumb?: string | undefined
-                  }
-                | undefined
-              representation?: string | undefined
-              status?:
-                | { state?: 'success' | 'viewable' | 'pending' | 'none' | undefined }
-                | undefined
-            }[]
-          | undefined
-      }
-    | undefined
-  classification?:
-    | { name?: string | undefined; definition?: string | undefined; color?: string | undefined }
-    | undefined
-  uploader_display_name?: {} | undefined
-  disposition_at?: (string | null) | undefined
-  shared_link_permission_options?:
-    | (('can_preview' | 'can_download' | 'can_edit')[] | null)
-    | undefined
-  is_associated_with_app_item?: boolean | undefined
-  collections?: Collection[] | undefined
-  is_download_available?: boolean | undefined
-  download_url?: string | undefined
-  authenticated_download_url?: string | undefined
-  allowed_shared_link_access_levels?: ('open' | 'company' | 'collaborators')[] | undefined
+type FileFull = File2 & {
+  version_number?: string
+  comment_count?: number
+  permissions?: {
+    can_delete: boolean
+    can_download: boolean
+    can_invite_collaborator: boolean
+    can_rename: boolean
+    can_set_share_access: boolean
+    can_share: boolean
+  } & {
+    can_annotate?: boolean
+    can_comment?: boolean
+    can_preview?: boolean
+    can_upload?: boolean
+    can_view_annotations_all?: boolean
+    can_view_annotations_self?: boolean
+    can_apply_watermark?: boolean
+  }
+  tags?: string[]
+  lock?: {
+    id?: string
+    type?: 'lock'
+    created_by?: UserMini
+    created_at?: string
+    expired_at?: string
+    is_download_prevented?: boolean
+    app_type?: 'gsuite' | 'office_wopi' | 'office_wopiplus' | 'other' | null
+  } | null
+  extension?: string
+  is_package?: boolean
+  expiring_embed_link?: {
+    access_token?: string
+    expires_in?: bigint
+    token_type?: 'bearer'
+    restricted_to?: ResourceScope[]
+  } & { url?: string }
+  watermark_info?: {
+    is_watermarked?: boolean
+    is_watermark_inherited?: boolean
+    is_watermarked_by_access_policy?: boolean
+  }
+  is_accessible_via_shared_link?: boolean
+  allowed_invitee_roles?: (
+    | 'editor'
+    | 'viewer'
+    | 'previewer'
+    | 'uploader'
+    | 'previewer uploader'
+    | 'viewer uploader'
+    | 'co-owner'
+  )[]
+  is_externally_owned?: boolean
+  has_collaborations?: boolean
+  metadata?: { [key: string]: { [key: string]: MetadataFull } }
+  expires_at?: string | null
+  representations?: {
+    entries?: {
+      content?: { url_template?: string }
+      info?: { url?: string }
+      properties?: { dimensions?: string; paged?: string; thumb?: string }
+      representation?: string
+      status?: { state?: 'success' | 'viewable' | 'pending' | 'none' }
+    }[]
+  }
+  classification?: { name?: string; definition?: string; color?: string } | null
+  uploader_display_name?: string
+  disposition_at?: string | null
+  shared_link_permission_options?: ('can_preview' | 'can_download' | 'can_edit')[] | null
+  is_associated_with_app_item?: boolean
+  collections?: Collection[]
+  is_download_available?: boolean
+  download_url?: string
+  authenticated_download_url?: string
+  allowed_shared_link_access_levels?: ('open' | 'company' | 'collaborators')[]
 }
 type ClientError = {
-  type?: 'error' | undefined
-  status?: number | undefined
+  type?: 'error'
+  status?: number
   code?:
     | 'created'
     | 'accepted'
@@ -266,136 +219,90 @@ type ClientError = {
     | 'unavailable'
     | 'item_name_invalid'
     | 'insufficient_scope'
-    | undefined
-  message?: string | undefined
-  context_info?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
-  help_url?: string | undefined
-  request_id?: string | undefined
+  message?: string
+  context_info?: { [key: string]: any } | null
+  help_url?: string
+  request_id?: string
 }
 type TrashFileRestored = {
   id: string
-  etag?: (string | null) | undefined
+  etag?: string | null
   type: 'file'
-  sequence_id: {}
-  name?: string | undefined
+  sequence_id: string | null
+  name?: string
   sha1: string
-  file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
+  file_version?: FileVersionMini
   description: string
   size: number
   path_collection: { total_count: bigint; entries: FolderMini[] }
   created_at: string
   modified_at: string
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  content_created_at?: (string | null) | undefined
-  content_modified_at?: (string | null) | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by: { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-  owned_by: { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-  shared_link?: (string | null) | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
+  trashed_at?: string | null
+  purged_at?: string | null
+  content_created_at?: string | null
+  content_modified_at?: string | null
+  created_by?: UserMini
+  modified_by: UserMini
+  owned_by: UserMini
+  shared_link?: string | null
+  parent?: FolderMini | null
   item_status: 'active' | 'trashed' | 'deleted'
 }
-type FileBase = { id: string; etag?: (string | null) | undefined; type: 'file' } | null
-type FolderBase = { id: string; etag?: (string | null) | undefined; type: 'folder' }
-type WebLinkBase = { id: string; type: 'web_link'; etag?: string | undefined }
+type SharedLinkOtpWritableNone = { mode: 'none' }
+type SharedLinkOtpWritableOpen = { mode: 'open' }
+type SharedLinkOtpAllowlistEntryWritable = { type: 'email' | 'domain'; value: string }
+type SharedLinkOtpWritableAllowlist = {
+  mode: 'allowlist'
+  allowlist: SharedLinkOtpAllowlistEntryWritable[]
+}
+type SharedLinkOtpWritable =
+  | SharedLinkOtpWritableNone
+  | SharedLinkOtpWritableOpen
+  | SharedLinkOtpWritableAllowlist
+type AppItem = { id: string; type: 'app_item'; application_type: string }
+type WebLinkBase = { id: string; type: 'web_link'; etag?: string }
 type AppItemAssociatedItem = FileBase | FolderBase | WebLinkBase
 type AppItemAssociation = {
   id: string
   type: 'app_item_association'
-  app_item: { id: string; type: 'app_item'; application_type: string }
+  app_item: AppItem
   item: AppItemAssociatedItem
 }
 type AppItemAssociations = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: AppItemAssociation[] | undefined
-}
-type Files = { total_count?: bigint | undefined; entries?: FileFull[] | undefined }
-type UploadUrl = { upload_url?: string | undefined; upload_token?: string | undefined }
-type FileVersionMini = { id: string; type: 'file_version'; sha1?: string | undefined }
-type FileConflict = {
-  id: string
-  etag?: (string | null) | undefined
-  type: 'file'
-  sequence_id?: {} | undefined
-  name?: string | undefined
-  sha1?: string | undefined
-  file_version?: FileVersionMini | undefined
-}
-type ConflictError = {
-  type?: 'error' | undefined
-  status?: number | undefined
-  code?:
-    | 'created'
-    | 'accepted'
-    | 'no_content'
-    | 'redirect'
-    | 'not_modified'
-    | 'bad_request'
-    | 'unauthorized'
-    | 'forbidden'
-    | 'not_found'
-    | 'method_not_allowed'
-    | 'conflict'
-    | 'precondition_failed'
-    | 'unprocessable_entity'
-    | 'too_many_requests'
-    | 'internal_server_error'
-    | 'unavailable'
-    | 'item_name_invalid'
-    | 'insufficient_scope'
-    | undefined
-  message?: string | undefined
-  context_info?: { conflicts?: FileConflict[] | undefined } | undefined
-  help_url?: string | undefined
-  request_id?: string | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: AppItemAssociation[] }
+type Files = { total_count?: bigint; entries?: FileFull[] }
+type UploadUrl = { upload_url?: string; upload_token?: string }
+type FileConflict = FileMini & { sha1?: string; file_version?: FileVersionMini }
+type ConflictError = ClientError & { context_info?: { conflicts?: FileConflict[] } }
 type UploadSession = {
-  id?: string | undefined
-  type?: 'upload_session' | undefined
-  session_expires_at?: string | undefined
-  part_size?: bigint | undefined
-  total_parts?: number | undefined
-  num_parts_processed?: number | undefined
-  session_endpoints?:
-    | {
-        plan?: string | undefined
-        upload_part?: string | undefined
-        commit?: string | undefined
-        abort?: string | undefined
-        list_parts?: string | undefined
-        status?: string | undefined
-        log_event?: string | undefined
-      }
-    | undefined
+  id?: string
+  type?: 'upload_session'
+  session_expires_at?: string
+  part_size?: bigint
+  total_parts?: number
+  num_parts_processed?: number
+  session_endpoints?: {
+    plan?: string
+    upload_part?: string
+    commit?: string
+    abort?: string
+    list_parts?: string
+    status?: string
+    log_event?: string
+  }
 }
-type UploadPart = {
-  part_id?: string | undefined
-  offset?: bigint | undefined
-  size?: bigint | undefined
-  sha1?: string | undefined
-  sha512?: string | undefined
-}
-type UploadedPart = { part?: UploadPart | undefined }
+type UploadPartMini = { part_id?: string; offset?: bigint; size?: bigint }
+type UploadPart = UploadPartMini & { sha1?: string; sha512?: string }
+type UploadedPart = { part?: UploadPart }
 type UploadParts = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: UploadPart[] | undefined
-}
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: UploadPart[] }
 type UploadPartPlan = { offset: bigint; size: bigint; sha512: string }
 type UploadSessionPlanRequest = { parts: UploadPartPlan[] }
 type UploadPartPlanHit = { offset: bigint; size: bigint; sha512: string; part_id: string }
@@ -404,27 +311,20 @@ type UploadSessionPlanResponse = {
   hits: UploadPartPlanHit[]
   misses: UploadPartPlan[]
 }
-type UserCollaborations = {
-  id: string
-  type: 'user'
-  name?: string | undefined
-  login?: string | undefined
-  is_active?: boolean | undefined
-}
-type GroupMini = {
-  id: string
-  type: 'group'
-  name?: string | undefined
-  group_type?: 'managed_group' | 'all_users_group' | undefined
-}
+type WebLinkMini = WebLinkBase & { url?: string; sequence_id?: string | null; name?: string }
+type CollaborationItem = FileMini | FolderMini | WebLinkMini
+type UserCollaborations = UserBase & { name?: string; login?: string; is_active?: boolean }
+type GroupBase = { id: string; type: 'group' }
+type GroupMini = GroupBase & { name?: string; group_type?: 'managed_group' | 'all_users_group' }
 type CollaborationAccessGrantee = UserCollaborations | GroupMini
+type TermsOfServiceBase = { id: string; type: 'terms_of_service' }
 type Collaboration = {
   id: string
   type: 'collaboration'
-  item?: {} | undefined
-  app_item?: { id: string; type: 'app_item'; application_type: string } | undefined
-  accessible_by?: CollaborationAccessGrantee | undefined
-  invite_email?: (string | null) | undefined
+  item?: CollaborationItem | null
+  app_item?: AppItem | null
+  accessible_by?: CollaborationAccessGrantee
+  invite_email?: string | null
   role?:
     | 'editor'
     | 'viewer'
@@ -434,1515 +334,1290 @@ type Collaboration = {
     | 'viewer uploader'
     | 'co-owner'
     | 'owner'
-    | undefined
-  expires_at?: (string | null) | undefined
-  is_access_only?: boolean | undefined
-  status?: 'accepted' | 'pending' | 'rejected' | undefined
-  acknowledged_at?: string | undefined
-  created_by?:
-    | {
-        id: string
-        type: 'user'
-        name?: string | undefined
-        login?: string | undefined
-        is_active?: boolean | undefined
-      }
-    | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  acceptance_requirements_status?:
-    | {
-        terms_of_service_requirement?:
-          | {
-              is_accepted?: (boolean | null) | undefined
-              terms_of_service?: { id: string; type: 'terms_of_service' } | undefined
-            }
-          | undefined
-        strong_password_requirement?:
-          | {
-              enterprise_has_strong_password_required_for_external_users?: boolean | undefined
-              user_has_strong_password?: (boolean | null) | undefined
-            }
-          | undefined
-        two_factor_authentication_requirement?:
-          | {
-              enterprise_has_two_factor_auth_enabled?: boolean | undefined
-              user_has_two_factor_authentication_enabled?: (boolean | null) | undefined
-            }
-          | undefined
-      }
-    | undefined
+  expires_at?: string | null
+  is_access_only?: boolean
+  status?: 'accepted' | 'pending' | 'rejected'
+  acknowledged_at?: string
+  created_by?: UserCollaborations
+  created_at?: string
+  modified_at?: string
+  acceptance_requirements_status?: {
+    terms_of_service_requirement?: {
+      is_accepted?: boolean | null
+      terms_of_service?: TermsOfServiceBase
+    }
+    strong_password_requirement?: {
+      enterprise_has_strong_password_required_for_external_users?: boolean
+      user_has_strong_password?: boolean | null
+    }
+    two_factor_authentication_requirement?: {
+      enterprise_has_two_factor_auth_enabled?: boolean
+      user_has_two_factor_authentication_enabled?: boolean | null
+    }
+  }
 }
 type Collaborations = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: Collaboration[] | undefined
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: Collaboration[] }
+type CommentBase = { id?: string; type?: 'comment' }
+type Comment = CommentBase & {
+  is_reply_comment?: boolean
+  message?: string
+  created_by?: UserMini
+  created_at?: string
+  modified_at?: string
+  item?: { id?: string; type?: string }
 }
-type CommentFull = {
-  id?: string | undefined
-  type?: 'comment' | undefined
-  is_reply_comment?: boolean | undefined
-  message?: string | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  item?: { id?: string | undefined; type?: string | undefined } | undefined
-  tagged_message?: string | undefined
-}
+type CommentFull = Comment & { tagged_message?: string }
 type Comments = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: CommentFull[] | undefined
-}
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: CommentFull[] }
 type TaskAssignment = {
-  id?: string | undefined
-  type?: 'task_assignment' | undefined
-  item?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'file'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-        sha1?: string | undefined
-        file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-      }
-    | undefined
-  assigned_to?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  message?: string | undefined
-  completed_at?: string | undefined
-  assigned_at?: string | undefined
-  reminded_at?: string | undefined
-  resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected' | undefined
-  assigned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
+  id?: string
+  type?: 'task_assignment'
+  item?: FileMini
+  assigned_to?: UserMini
+  message?: string
+  completed_at?: string
+  assigned_at?: string
+  reminded_at?: string
+  resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected'
+  assigned_by?: UserMini
 }
+type TaskAssignments = { total_count?: bigint; entries?: TaskAssignment[] }
 type Task = {
-  id?: string | undefined
-  type?: 'task' | undefined
-  item?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'file'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-        sha1?: string | undefined
-        file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-      }
-    | undefined
-  due_at?: string | undefined
-  action?: 'review' | 'complete' | undefined
-  message?: string | undefined
-  task_assignment_collection?:
-    | { total_count?: bigint | undefined; entries?: TaskAssignment[] | undefined }
-    | undefined
-  is_completed?: boolean | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  created_at?: string | undefined
-  completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+  id?: string
+  type?: 'task'
+  item?: FileMini
+  due_at?: string
+  action?: 'review' | 'complete'
+  message?: string
+  task_assignment_collection?: TaskAssignments
+  is_completed?: boolean
+  created_by?: UserMini
+  created_at?: string
+  completion_rule?: 'all_assignees' | 'any_assignee'
 }
-type Tasks = { total_count?: bigint | undefined; entries?: Task[] | undefined }
+type Tasks = { total_count?: bigint; entries?: Task[] }
 type TrashFile = {
   id: string
-  etag?: (string | null) | undefined
+  etag?: string | null
   type: 'file'
-  sequence_id: {}
-  name?: string | undefined
+  sequence_id: string | null
+  name?: string
   sha1: string
-  file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
+  file_version?: FileVersionMini
   description: string
   size: number
   path_collection: {
     total_count: bigint
     entries: {
-      type?: 'folder' | undefined
-      id?: string | undefined
-      sequence_id?: (string | null) | undefined
-      etag?: (string | null) | undefined
-      name?: string | undefined
+      type?: 'folder'
+      id?: string
+      sequence_id?: string | null
+      etag?: string | null
+      name?: string
     }[]
   }
   created_at: string
   modified_at: string
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  content_created_at?: (string | null) | undefined
-  content_modified_at?: (string | null) | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by: { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-  owned_by: { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-  shared_link?: (string | null) | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
+  trashed_at?: string | null
+  purged_at?: string | null
+  content_created_at?: string | null
+  content_modified_at?: string | null
+  created_by?: UserMini
+  modified_by: UserMini
+  owned_by: UserMini
+  shared_link?: string | null
+  parent?: FolderMini | null
   item_status: 'active' | 'trashed' | 'deleted'
 }
-type FileVersionFull = {
-  id: string
-  type: 'file_version'
-  sha1?: string | undefined
-  name?: string | undefined
-  size?: bigint | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  trashed_at?: (string | null) | undefined
-  trashed_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  restored_at?: (string | null) | undefined
-  restored_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  purged_at?: (string | null) | undefined
-  uploader_display_name?: {} | undefined
-  version_number?: string | undefined
+type FileVersion = FileVersionMini & {
+  name?: string
+  size?: bigint
+  created_at?: string
+  modified_at?: string
+  modified_by?: UserMini
+  trashed_at?: string | null
+  trashed_by?: UserMini
+  restored_at?: string | null
+  restored_by?: UserMini
+  purged_at?: string | null
+  uploader_display_name?: string
 }
+type FileVersionFull = FileVersion & { version_number?: string }
 type FileVersions = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: FileVersionFull[] | undefined
-}
-type Metadata = {
-  $parent?: string | undefined
-  $template?: string | undefined
-  $scope?: string | undefined
-  $version?: number | undefined
-}
-type Metadatas = { entries?: Metadata[] | undefined; limit?: number | undefined }
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: FileVersionFull[] }
+type Metadatas = { entries?: Metadata[]; limit?: number }
 type Classification = {
-  Box__Security__Classification__Key?: string | undefined
-  $parent?: string | undefined
-  $template?: 'securityClassification-6VMVochwUWo' | undefined
-  $scope?: string | undefined
-  $version?: number | undefined
-  $type?: string | undefined
-  $typeVersion?: number | undefined
-  $canEdit?: boolean | undefined
+  Box__Security__Classification__Key?: string
+  $parent?: string
+  $template?: 'securityClassification-6VMVochwUWo'
+  $scope?: string
+  $version?: number
+  $type?: string
+  $typeVersion?: number
+  $canEdit?: boolean
 }
-type MetadataFull = {
-  $parent?: string | undefined
-  $template?: string | undefined
-  $scope?: string | undefined
-  $version?: number | undefined
-  $canEdit?: boolean | undefined
-  $id?: string | undefined
-  $type?: string | undefined
-  $typeVersion?: number | undefined
-}
-type MetadataError = {
-  code?: string | undefined
-  message?: string | undefined
-  request_id?: string | undefined
-}
+type MetadataError = { code?: string; message?: string; request_id?: string }
 type MetadataInstanceValue = string | number | number | string[]
 type KeywordSkillCard = {
-  created_at?: string | undefined
+  created_at?: string
   type: 'skill_card'
   skill_card_type: 'keyword'
-  skill_card_title?: { code?: string | undefined; message: string } | undefined
+  skill_card_title?: { code?: string; message: string }
   skill: { type: 'service'; id: string }
   invocation: { type: 'skill_invocation'; id: string }
-  entries: { text?: string | undefined }[]
+  entries: { text?: string }[]
 }
 type TimelineSkillCard = {
-  created_at?: string | undefined
+  created_at?: string
   type: 'skill_card'
   skill_card_type: 'timeline'
-  skill_card_title?: { code?: string | undefined; message: string } | undefined
+  skill_card_title?: { code?: string; message: string }
   skill: { type: 'service'; id: string }
   invocation: { type: 'skill_invocation'; id: string }
-  duration?: number | undefined
-  entries: {
-    text?: string | undefined
-    appears?: { start?: number | undefined; end?: number | undefined }[] | undefined
-    image_url?: string | undefined
-  }[]
+  duration?: number
+  entries: { text?: string; appears?: { start?: number; end?: number }[]; image_url?: string }[]
 }
 type TranscriptSkillCard = {
-  created_at?: string | undefined
+  created_at?: string
   type: 'skill_card'
   skill_card_type: 'transcript'
-  skill_card_title?: { code?: string | undefined; message: string } | undefined
+  skill_card_title?: { code?: string; message: string }
   skill: { type: 'service'; id: string }
   invocation: { type: 'skill_invocation'; id: string }
-  duration?: number | undefined
-  entries: { text?: string | undefined; appears?: { start?: number | undefined }[] | undefined }[]
+  duration?: number
+  entries: { text?: string; appears?: { start?: number }[] }[]
 }
 type StatusSkillCard = {
-  created_at?: string | undefined
+  created_at?: string
   type: 'skill_card'
   skill_card_type: 'status'
-  skill_card_title?: { code?: string | undefined; message: string } | undefined
+  skill_card_title?: { code?: string; message: string }
   status: {
     code: 'invoked' | 'processing' | 'success' | 'transient_failure' | 'permanent_failure'
-    message?: string | undefined
+    message?: string
   }
   skill: { type: 'service'; id: string }
   invocation: { type: 'skill_invocation'; id: string }
 }
 type SkillCard = KeywordSkillCard | TimelineSkillCard | TranscriptSkillCard | StatusSkillCard
 type SkillCardsMetadata = {
-  $canEdit?: boolean | undefined
-  $id?: string | undefined
-  $parent?: string | undefined
-  $scope?: string | undefined
-  $template?: string | undefined
-  $type?: string | undefined
-  $typeVersion?: number | undefined
-  $version?: number | undefined
-  cards?: SkillCard[] | undefined
+  $canEdit?: boolean
+  $id?: string
+  $parent?: string
+  $scope?: string
+  $template?: string
+  $type?: string
+  $typeVersion?: number
+  $version?: number
+  cards?: SkillCard[]
 }
-type Watermark = {
-  watermark?: { created_at?: string | undefined; modified_at?: string | undefined } | undefined
-}
+type Watermark = { watermark?: { created_at?: string; modified_at?: string } }
 type FileRequest = {
   id: string
   type: 'file_request'
-  title?: string | undefined
-  description?: (string | null) | undefined
-  status?: 'active' | 'inactive' | undefined
-  is_email_required?: boolean | undefined
-  is_description_required?: boolean | undefined
-  expires_at?: string | undefined
-  folder: {
-    id: string
-    etag?: (string | null) | undefined
-    type: 'folder'
-    sequence_id?: {} | undefined
-    name?: string | undefined
-  }
-  url?: string | undefined
-  etag?: (string | null) | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
+  title?: string
+  description?: string | null
+  status?: 'active' | 'inactive'
+  is_email_required?: boolean
+  is_description_required?: boolean
+  expires_at?: string
+  folder: FolderMini
+  url?: string
+  etag?: string | null
+  created_by?: UserMini
   created_at: string
-  updated_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
+  updated_by?: UserMini
   updated_at: string
 }
 type FileRequestUpdateRequest = {
-  title?: string | undefined
-  description?: string | undefined
-  status?: 'active' | 'inactive' | undefined
-  is_email_required?: boolean | undefined
-  is_description_required?: boolean | undefined
-  expires_at?: string | undefined
+  title?: string
+  description?: string
+  status?: 'active' | 'inactive'
+  is_email_required?: boolean
+  is_description_required?: boolean
+  expires_at?: string
 }
-type FileRequestCopyRequest = {
-  title?: string | undefined
-  description?: string | undefined
-  status?: 'active' | 'inactive' | undefined
-  is_email_required?: boolean | undefined
-  is_description_required?: boolean | undefined
-  expires_at?: string | undefined
-  folder?: { type?: 'folder' | undefined; id: string } | undefined
+type FileRequestCopyRequest = FileRequestUpdateRequest & {
+  folder?: { type?: 'folder'; id: string }
 }
-type WebLink = {
-  id: string
-  type: 'web_link'
-  etag?: string | undefined
-  url?: string | undefined
-  sequence_id?: {} | undefined
-  name?: string | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  description?: string | undefined
-  path_collection?: { total_count: bigint; entries: FolderMini[] } | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  owned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  shared_link?:
-    | {
-        url: string
-        download_url?: (string | null) | undefined
-        vanity_url?: (string | null) | undefined
-        vanity_name?: (string | null) | undefined
-        access?: 'open' | 'company' | 'collaborators' | undefined
-        effective_access: 'open' | 'company' | 'collaborators'
-        effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
-        unshared_at?: (string | null) | undefined
-        is_password_enabled: boolean
-        permissions?: { can_download: boolean; can_preview: boolean; can_edit: boolean } | undefined
-        download_count: number
-        preview_count: number
-        one_time_passcode: { mode: string; allowlist?: SharedLinkOtpAllowlistEntry[] | undefined }
-      }
-    | undefined
-  item_status?: 'active' | 'trashed' | 'deleted' | undefined
-  collections?: Collection[] | undefined
-  allowed_shared_link_access_levels?: ('open' | 'company' | 'collaborators')[] | undefined
+type WebLink = WebLinkMini & {
+  parent?: FolderMini
+  description?: string
+  path_collection?: { total_count: bigint; entries: FolderMini[] }
+  created_at?: string
+  modified_at?: string
+  trashed_at?: string | null
+  purged_at?: string | null
+  created_by?: UserMini
+  modified_by?: UserMini
+  owned_by?: UserMini
+  shared_link?: {
+    url: string
+    download_url?: string | null
+    vanity_url?: string | null
+    vanity_name?: string | null
+    access?: 'open' | 'company' | 'collaborators'
+    effective_access: 'open' | 'company' | 'collaborators'
+    effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
+    unshared_at?: string | null
+    is_password_enabled: boolean
+    permissions?: { can_download: boolean; can_preview: boolean; can_edit: boolean }
+    download_count: number
+    preview_count: number
+    one_time_passcode: { mode: string; allowlist?: SharedLinkOtpAllowlistEntry[] }
+  } | null
+  item_status?: 'active' | 'trashed' | 'deleted'
+  collections?: Collection[]
+  allowed_shared_link_access_levels?: ('open' | 'company' | 'collaborators')[]
 }
 type Item = FileFull | FolderMini | WebLink
-type FolderFull = {
-  id: string
-  etag?: (string | null) | undefined
-  type: 'folder'
-  sequence_id?: {} | undefined
-  name?: string | undefined
-  created_at?: (string | null) | undefined
-  modified_at?: (string | null) | undefined
-  description?: {} | undefined
-  size?: bigint | undefined
-  path_collection?: { total_count: bigint; entries: FolderMini[] } | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  content_created_at?: (string | null) | undefined
-  content_modified_at?: (string | null) | undefined
-  owned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  shared_link?:
-    | {
-        url: string
-        download_url?: (string | null) | undefined
-        vanity_url?: (string | null) | undefined
-        vanity_name?: (string | null) | undefined
-        access?: 'open' | 'company' | 'collaborators' | undefined
-        effective_access: 'open' | 'company' | 'collaborators'
-        effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
-        unshared_at?: (string | null) | undefined
-        is_password_enabled: boolean
-        permissions?: { can_download: boolean; can_preview: boolean; can_edit: boolean } | undefined
-        download_count: number
-        preview_count: number
-        one_time_passcode: { mode: string; allowlist?: SharedLinkOtpAllowlistEntry[] | undefined }
-      }
-    | undefined
-  folder_upload_email?:
-    | ({ access?: 'open' | 'collaborators' | undefined; email?: string | undefined } | null)
-    | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  item_status?: 'active' | 'trashed' | 'deleted' | undefined
-  item_collection?:
-    | {
-        limit?: bigint | undefined
-        next_marker?: (string | null) | undefined
-        prev_marker?: (string | null) | undefined
-        total_count?: bigint | undefined
-        offset?: bigint | undefined
-        order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-        entries?: Item[] | undefined
-      }
-    | undefined
-  sync_state?: {} | undefined
-  has_collaborations?: boolean | undefined
-  permissions?:
-    | {
-        can_delete: boolean
-        can_download: boolean
-        can_invite_collaborator: boolean
-        can_rename: boolean
-        can_set_share_access: boolean
-        can_share: boolean
-        can_upload?: boolean | undefined
-        can_apply_watermark?: boolean | undefined
-      }
-    | undefined
-  tags?: {} | undefined
-  can_non_owners_invite?: {} | undefined
-  is_externally_owned?: boolean | undefined
-  metadata?: {} | undefined
-  is_collaboration_restricted_to_enterprise?: {} | undefined
-  allowed_shared_link_access_levels?: ('open' | 'company' | 'collaborators')[] | undefined
-  allowed_invitee_roles?:
-    | (
-        | 'editor'
-        | 'viewer'
-        | 'previewer'
-        | 'uploader'
-        | 'previewer uploader'
-        | 'viewer uploader'
-        | 'co-owner'
-      )[]
-    | undefined
-  watermark_info?:
-    | {
-        is_watermarked?: boolean | undefined
-        is_watermark_inherited?: boolean | undefined
-        is_watermarked_by_access_policy?: boolean | undefined
-      }
-    | undefined
-  is_accessible_via_shared_link?: boolean | undefined
-  can_non_owners_view_collaborators?: boolean | undefined
-  classification?:
-    | { name?: string | undefined; definition?: string | undefined; color?: string | undefined }
-    | undefined
-  is_associated_with_app_item?: boolean | undefined
-  collections?: Collection[] | undefined
+type Items = { limit?: bigint; next_marker?: string | null; prev_marker?: string | null } & {
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: Item[] }
+type Folder = FolderMini & {
+  created_at?: string | null
+  modified_at?: string | null
+  description?: string
+  size?: bigint
+  path_collection?: { total_count: bigint; entries: FolderMini[] }
+  created_by?: UserMini
+  modified_by?: UserMini
+  trashed_at?: string | null
+  purged_at?: string | null
+  content_created_at?: string | null
+  content_modified_at?: string | null
+  owned_by?: UserMini
+  shared_link?: {
+    url: string
+    download_url?: string | null
+    vanity_url?: string | null
+    vanity_name?: string | null
+    access?: 'open' | 'company' | 'collaborators'
+    effective_access: 'open' | 'company' | 'collaborators'
+    effective_permission: 'can_edit' | 'can_download' | 'can_preview' | 'no_access'
+    unshared_at?: string | null
+    is_password_enabled: boolean
+    permissions?: { can_download: boolean; can_preview: boolean; can_edit: boolean }
+    download_count: number
+    preview_count: number
+    one_time_passcode: { mode: string; allowlist?: SharedLinkOtpAllowlistEntry[] }
+  } | null
+  folder_upload_email?: { access?: 'open' | 'collaborators'; email?: string } | null
+  parent?: FolderMini | null
+  item_status?: 'active' | 'trashed' | 'deleted'
+  item_collection?: Items
+}
+type FolderFull = Folder & {
+  sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+  has_collaborations?: boolean
+  permissions?: {
+    can_delete: boolean
+    can_download: boolean
+    can_invite_collaborator: boolean
+    can_rename: boolean
+    can_set_share_access: boolean
+    can_share: boolean
+  } & { can_upload?: boolean; can_apply_watermark?: boolean }
+  tags?: string[]
+  can_non_owners_invite?: boolean
+  is_externally_owned?: boolean
+  metadata?: { [key: string]: { [key: string]: MetadataFull } }
+  is_collaboration_restricted_to_enterprise?: boolean
+  allowed_shared_link_access_levels?: ('open' | 'company' | 'collaborators')[]
+  allowed_invitee_roles?: (
+    | 'editor'
+    | 'viewer'
+    | 'previewer'
+    | 'uploader'
+    | 'previewer uploader'
+    | 'viewer uploader'
+    | 'co-owner'
+  )[]
+  watermark_info?: {
+    is_watermarked?: boolean
+    is_watermark_inherited?: boolean
+    is_watermarked_by_access_policy?: boolean
+  }
+  is_accessible_via_shared_link?: boolean
+  can_non_owners_view_collaborators?: boolean
+  classification?: { name?: string; definition?: string; color?: string } | null
+  is_associated_with_app_item?: boolean
+  collections?: Collection[]
 }
 type TrashFolderRestored = {
-  id?: string | undefined
-  etag?: (string | null) | undefined
-  type?: 'folder' | undefined
-  sequence_id?: {} | undefined
-  name?: string | undefined
-  created_at?: (string | null) | undefined
-  modified_at?: (string | null) | undefined
-  description?: {} | undefined
-  size?: bigint | undefined
-  path_collection?: { total_count: bigint; entries: FolderMini[] } | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  content_created_at?: (string | null) | undefined
-  content_modified_at?: (string | null) | undefined
-  owned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  shared_link?: (string | null) | undefined
-  folder_upload_email?: (string | null) | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  item_status?: 'active' | 'trashed' | 'deleted' | undefined
-}
-type Items = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  total_count?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: Item[] | undefined
+  id?: string
+  etag?: string | null
+  type?: 'folder'
+  sequence_id?: string | null
+  name?: string
+  created_at?: string | null
+  modified_at?: string | null
+  description?: string
+  size?: bigint
+  path_collection?: { total_count: bigint; entries: FolderMini[] }
+  created_by?: UserMini
+  modified_by?: UserMini
+  trashed_at?: string | null
+  purged_at?: string | null
+  content_created_at?: string | null
+  content_modified_at?: string | null
+  owned_by?: UserMini
+  shared_link?: string | null
+  folder_upload_email?: string | null
+  parent?: FolderMini | null
+  item_status?: 'active' | 'trashed' | 'deleted'
 }
 type TrashFolder = {
   id: string
-  etag?: (string | null) | undefined
+  etag?: string | null
   type: 'folder'
-  sequence_id?: {} | undefined
+  sequence_id?: string | null
   name: string
-  created_at?: (string | null) | undefined
-  modified_at?: (string | null) | undefined
-  description: {}
+  created_at?: string | null
+  modified_at?: string | null
+  description: string
   size: bigint
   path_collection: {
     total_count: bigint
     entries: {
-      type?: 'folder' | undefined
-      id?: string | undefined
-      sequence_id?: (string | null) | undefined
-      etag?: (string | null) | undefined
-      name?: string | undefined
+      type?: 'folder'
+      id?: string
+      sequence_id?: string | null
+      etag?: string | null
+      name?: string
     }[]
   }
-  created_by: { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-  modified_by: { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  content_created_at?: (string | null) | undefined
-  content_modified_at?: (string | null) | undefined
-  owned_by: { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-  shared_link?: (string | null) | undefined
-  folder_upload_email?: (string | null) | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
+  created_by: UserMini
+  modified_by: UserMini
+  trashed_at?: string | null
+  purged_at?: string | null
+  content_created_at?: string | null
+  content_modified_at?: string | null
+  owned_by: UserMini
+  shared_link?: string | null
+  folder_upload_email?: string | null
+  parent?: FolderMini | null
   item_status: 'active' | 'trashed' | 'deleted'
 }
 type FolderLock = {
-  folder?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  id?: string | undefined
-  type?: string | undefined
-  created_by?: { id: string; type: 'user' } | undefined
-  created_at?: string | undefined
-  locked_operations?: { move: boolean; delete: boolean } | undefined
-  lock_type?: string | undefined
+  folder?: FolderMini
+  id?: string
+  type?: string
+  created_by?: UserBase
+  created_at?: string
+  locked_operations?: { move: boolean; delete: boolean }
+  lock_type?: string
 }
-type FolderLocks = {
-  entries?: FolderLock[] | undefined
-  limit?: string | undefined
-  next_marker?: (string | null) | undefined
-}
+type FolderLocks = { entries?: FolderLock[]; limit?: string; next_marker?: string | null }
 type MetadataTemplate = {
   id: string
   type: 'metadata_template'
-  scope?: string | undefined
-  templateKey?: string | undefined
-  displayName?: string | undefined
-  hidden?: boolean | undefined
-  fields?:
-    | {
-        type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy' | 'integer'
-        key: string
-        displayName: string
-        description?: string | undefined
-        hidden?: boolean | undefined
-        options?: { key: string; id?: string | undefined }[] | undefined
-        taxonomyKey?: string | undefined
-        taxonomyId?: string | undefined
-        namespace?: string | undefined
-        optionsRules?:
-          | { multiSelect?: boolean | undefined; selectableLevels?: number[] | undefined }
-          | undefined
-        id?: string | undefined
-      }[]
-    | undefined
-  copyInstanceOnItemCopy?: boolean | undefined
+  scope?: string
+  templateKey?: string
+  displayName?: string
+  hidden?: boolean
+  fields?: ({
+    type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy' | 'integer'
+    key: string
+    displayName: string
+    description?: string
+    hidden?: boolean
+    options?: { key: string }[]
+    taxonomyKey?: string
+    taxonomyId?: string
+    namespace?: string
+    optionsRules?: { multiSelect?: boolean; selectableLevels?: number[] }
+  } & { id?: string; options?: ({ key: string } & { id?: string })[] })[]
+  copyInstanceOnItemCopy?: boolean
 }
 type MetadataTemplates = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: MetadataTemplate[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: MetadataTemplate[] }
 type ClassificationTemplate = {
   id: string
   type: 'metadata_template'
   scope: string
   templateKey: 'securityClassification-6VMVochwUWo'
   displayName: 'Classification'
-  hidden?: boolean | undefined
-  copyInstanceOnItemCopy?: boolean | undefined
+  hidden?: boolean
+  copyInstanceOnItemCopy?: boolean
   fields: {
     id: string
     type: 'enum'
     key: 'Box__Security__Classification__Key'
     displayName: 'Classification'
-    hidden?: boolean | undefined
+    hidden?: boolean
     options: {
       id: string
       key: string
-      staticConfig?:
-        | {
-            classification?:
-              | { classificationDefinition?: string | undefined; colorID?: bigint | undefined }
-              | undefined
-          }
-        | undefined
+      staticConfig?: { classification?: { classificationDefinition?: string; colorID?: bigint } }
     }[]
   }[]
 }
 type MetadataCascadePolicy = {
   id: string
   type: 'metadata_cascade_policy'
-  owner_enterprise?: { type?: 'enterprise' | undefined; id?: string | undefined } | undefined
-  parent?: { type?: 'folder' | undefined; id?: string | undefined } | undefined
-  scope?: string | undefined
-  templateKey?: string | undefined
+  owner_enterprise?: { type?: 'enterprise'; id?: string }
+  parent?: { type?: 'folder'; id?: string }
+  scope?: string
+  templateKey?: string
 }
 type MetadataCascadePolicies = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: MetadataCascadePolicy[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: MetadataCascadePolicy[] }
 type MetadataQuery = {
   from: string
-  query?: string | undefined
-  query_params?: { [x: string]: {} } | undefined
+  query?: string
+  query_params?: { [key: string]: any }
   ancestor_folder_id: string
-  order_by?:
-    | { field_key?: string | undefined; direction?: 'ASC' | 'DESC' | 'asc' | 'desc' | undefined }[]
-    | undefined
-  limit?: number | undefined
-  marker?: string | undefined
-  fields?: string[] | undefined
+  order_by?: { field_key?: string; direction?: 'ASC' | 'DESC' | 'asc' | 'desc' }[]
+  limit?: number
+  marker?: string
+  fields?: string[]
 }
 type MetadataQueryResultItem = FileFull | FolderFull
 type MetadataQueryResults = {
-  entries?: MetadataQueryResultItem[] | undefined
-  limit?: bigint | undefined
-  next_marker?: string | undefined
+  entries?: MetadataQueryResultItem[]
+  limit?: bigint
+  next_marker?: string
 }
-type CollaborationsOffsetPaginated = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  entries?: Collaboration[] | undefined
-}
-type MetadataFilter = {
-  scope?: 'global' | 'enterprise' | 'enterprise_{enterprise_id}' | undefined
-  templateKey?: string | undefined
-  filters?: { [x: string]: {} } | undefined
+type CollaborationsOffsetPaginated = { total_count?: bigint; limit?: bigint; offset?: bigint } & {
+  entries?: Collaboration[]
 }
 type SearchResultItem = FileFull | FolderFull | WebLink
-type SearchResults = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  type?: 'search_results_items' | undefined
-  entries?: SearchResultItem[] | undefined
+type SearchResults = { total_count?: bigint; limit?: bigint; offset?: bigint } & {
+  type?: 'search_results_items'
+  entries?: SearchResultItem[]
 }
+type SearchResultWithSharedLinkItem = FileFull | FolderFull | WebLink
 type SearchResultWithSharedLink = {
-  accessible_via_shared_link?: string | undefined
-  item?: {} | undefined
-  type?: string | undefined
+  accessible_via_shared_link?: string
+  item?: SearchResultWithSharedLinkItem
+  type?: string
 }
-type SearchResultsWithSharedLinks = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  type?: 'search_results_with_shared_links' | undefined
-  entries?: SearchResultWithSharedLink[] | undefined
+type SearchResultsWithSharedLinks = { total_count?: bigint; limit?: bigint; offset?: bigint } & {
+  type?: 'search_results_with_shared_links'
+  entries?: SearchResultWithSharedLink[]
 }
 type SearchResultsResponse = SearchResults | SearchResultsWithSharedLinks
-type TaskAssignments = { total_count?: bigint | undefined; entries?: TaskAssignment[] | undefined }
 type TrashWebLinkRestored = {
-  type?: 'web_link' | undefined
-  id?: string | undefined
-  sequence_id: {}
-  etag?: string | undefined
-  name?: string | undefined
-  url?: string | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  description?: string | undefined
+  type?: 'web_link'
+  id?: string
+  sequence_id: string | null
+  etag?: string
+  name?: string
+  url?: string
+  parent?: FolderMini
+  description?: string
   path_collection: { total_count: bigint; entries: FolderMini[] }
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  owned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  shared_link?: (string | null) | undefined
-  item_status?: 'active' | 'trashed' | 'deleted' | undefined
+  created_at?: string
+  modified_at?: string
+  trashed_at?: string | null
+  purged_at?: string | null
+  created_by?: UserMini
+  modified_by?: UserMini
+  owned_by?: UserMini
+  shared_link?: string | null
+  item_status?: 'active' | 'trashed' | 'deleted'
 }
 type TrashWebLink = {
-  type?: 'web_link' | undefined
-  id?: string | undefined
-  sequence_id?: {} | undefined
-  etag?: string | undefined
-  name?: string | undefined
-  url?: string | undefined
-  parent?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  description?: string | undefined
-  path_collection?:
-    | {
-        total_count: bigint
-        entries: {
-          type?: 'folder' | undefined
-          id?: string | undefined
-          sequence_id?: (string | null) | undefined
-          etag?: (string | null) | undefined
-          name?: string | undefined
-        }[]
-      }
-    | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  trashed_at?: (string | null) | undefined
-  purged_at?: (string | null) | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  owned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  shared_link?: (string | null) | undefined
-  item_status?: 'active' | 'trashed' | 'deleted' | undefined
+  type?: 'web_link'
+  id?: string
+  sequence_id?: string | null
+  etag?: string
+  name?: string
+  url?: string
+  parent?: FolderMini
+  description?: string
+  path_collection?: {
+    total_count: bigint
+    entries: {
+      type?: 'folder'
+      id?: string
+      sequence_id?: string | null
+      etag?: string | null
+      name?: string
+    }[]
+  }
+  created_at?: string
+  modified_at?: string
+  trashed_at?: string | null
+  purged_at?: string | null
+  created_by?: UserMini
+  modified_by?: UserMini
+  owned_by?: UserMini
+  shared_link?: string | null
+  item_status?: 'active' | 'trashed' | 'deleted'
 }
-type AppItem = { id: string; type: 'app_item'; application_type: string }
-type TrackingCode = {
-  type?: 'tracking_code' | undefined
-  name?: string | undefined
-  value?: string | undefined
+type User = UserMini & {
+  created_at?: string
+  modified_at?: string
+  language?: string
+  timezone?: string
+  space_amount?: bigint
+  space_used?: bigint
+  max_upload_size?: bigint
+  status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload'
+  job_title?: string
+  phone?: string
+  address?: string
+  avatar_url?: string
+  notification_email?: { email?: string; is_confirmed?: boolean } | null
 }
-type UserFull = {
-  id: string
-  type: 'user'
-  name?: string | undefined
-  login?: string | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  language?: string | undefined
-  timezone?: string | undefined
-  space_amount?: bigint | undefined
-  space_used?: bigint | undefined
-  max_upload_size?: bigint | undefined
-  status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload' | undefined
-  job_title?: string | undefined
-  phone?: string | undefined
-  address?: string | undefined
-  avatar_url?: string | undefined
-  notification_email?:
-    | ({ email?: string | undefined; is_confirmed?: boolean | undefined } | null)
-    | undefined
-  role?: 'admin' | 'coadmin' | 'user' | undefined
-  tracking_codes?: TrackingCode[] | undefined
-  can_see_managed_users?: boolean | undefined
-  is_sync_enabled?: boolean | undefined
-  is_external_collab_restricted?: boolean | undefined
-  is_exempt_from_device_limits?: boolean | undefined
-  is_exempt_from_login_verification?: boolean | undefined
-  is_collaborated_content_available_when_owner_inactive?: boolean | undefined
-  enterprise?:
-    | { id?: string | undefined; type?: 'enterprise' | undefined; name?: string | undefined }
-    | undefined
-  my_tags?: string[] | undefined
-  hostname?: string | undefined
-  is_platform_access_only?: boolean | undefined
-  external_app_user_id?: string | undefined
+type TrackingCode = { type?: 'tracking_code'; name?: string; value?: string }
+type UserFull = User & {
+  role?: 'admin' | 'coadmin' | 'user'
+  tracking_codes?: TrackingCode[]
+  can_see_managed_users?: boolean
+  is_sync_enabled?: boolean
+  is_external_collab_restricted?: boolean
+  is_exempt_from_device_limits?: boolean
+  is_exempt_from_login_verification?: boolean
+  is_collaborated_content_available_when_owner_inactive?: boolean
+  enterprise?: { id?: string; type?: 'enterprise'; name?: string }
+  my_tags?: string[]
+  hostname?: string
+  is_platform_access_only?: boolean
+  external_app_user_id?: string
 }
-type Users = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  total_count?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: UserFull[] | undefined
-}
-type SessionTerminationMessage = { message?: string | undefined }
-type UserAvatar = {
-  pic_urls?:
-    | { small?: string | undefined; large?: string | undefined; preview?: string | undefined }
-    | undefined
-}
-type EmailAlias = {
-  id?: string | undefined
-  type?: 'email_alias' | undefined
-  email?: string | undefined
-  is_confirmed?: boolean | undefined
-}
-type EmailAliases = { total_count?: bigint | undefined; entries?: EmailAlias[] | undefined }
+type Users = { limit?: bigint; next_marker?: string | null; prev_marker?: string | null } & {
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: UserFull[] }
+type SessionTerminationMessage = { message?: string }
+type UserAvatar = { pic_urls?: { small?: string; large?: string; preview?: string } }
+type EmailAlias = { id?: string; type?: 'email_alias'; email?: string; is_confirmed?: boolean }
+type EmailAliases = { total_count?: bigint; entries?: EmailAlias[] }
 type GroupMembership = {
-  id?: string | undefined
-  type?: 'group_membership' | undefined
-  user?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  group?:
-    | {
-        id: string
-        type: 'group'
-        name?: string | undefined
-        group_type?: 'managed_group' | 'all_users_group' | undefined
-      }
-    | undefined
-  role?: 'member' | 'admin' | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
+  id?: string
+  type?: 'group_membership'
+  user?: UserMini
+  group?: GroupMini
+  role?: 'member' | 'admin'
+  created_at?: string
+  modified_at?: string
 }
 type GroupMemberships = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: GroupMembership[] | undefined
-}
-type UserMini = { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: GroupMembership[] }
 type Invite = {
   id: string
   type: 'invite'
-  invited_to?:
-    | { id?: string | undefined; type?: 'enterprise' | undefined; name?: string | undefined }
-    | undefined
-  actionable_by?: UserMini | undefined
-  invited_by?: UserMini | undefined
-  status?: string | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  auto_roll_in_at?: (string | null) | undefined
-  is_auto_roll_in?: boolean | undefined
+  invited_to?: { id?: string; type?: 'enterprise'; name?: string }
+  actionable_by?: UserMini
+  invited_by?: UserMini
+  status?: string
+  created_at?: string
+  modified_at?: string
+  auto_roll_in_at?: string | null
+  is_auto_roll_in?: boolean
 }
-type GroupFull = {
-  id: string
-  type: 'group'
-  name?: string | undefined
-  group_type?: 'managed_group' | 'all_users_group' | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  provenance?: string | undefined
-  external_sync_identifier?: string | undefined
-  description?: string | undefined
-  invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users' | undefined
-  member_viewability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users' | undefined
-  permissions?: { can_invite_as_collaborator?: boolean | undefined } | undefined
+type Group = GroupMini & { created_at?: string; modified_at?: string }
+type GroupFull = Group & {
+  provenance?: string
+  external_sync_identifier?: string
+  description?: string
+  invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
+  member_viewability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
+  permissions?: { can_invite_as_collaborator?: boolean }
 }
 type Groups = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: GroupFull[] | undefined
-}
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: GroupFull[] }
 type WebhookMini = {
-  id?: string | undefined
-  type?: 'webhook' | undefined
-  target?: { id?: string | undefined; type?: 'file' | 'folder' | undefined } | undefined
+  id?: string
+  type?: 'webhook'
+  target?: { id?: string; type?: 'file' | 'folder' }
 }
-type Webhooks = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: WebhookMini[] | undefined
+type Webhooks = { limit?: bigint; next_marker?: string | null; prev_marker?: string | null } & {
+  entries?: WebhookMini[]
 }
-type Webhook = {
-  id?: string | undefined
-  type?: 'webhook' | undefined
-  target?: { id?: string | undefined; type?: 'file' | 'folder' | undefined } | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  created_at?: string | undefined
-  address?: string | undefined
-  triggers?:
-    | (
-        | 'FILE.UPLOADED'
-        | 'FILE.PREVIEWED'
-        | 'FILE.DOWNLOADED'
-        | 'FILE.TRASHED'
-        | 'FILE.DELETED'
-        | 'FILE.RESTORED'
-        | 'FILE.COPIED'
-        | 'FILE.MOVED'
-        | 'FILE.LOCKED'
-        | 'FILE.UNLOCKED'
-        | 'FILE.RENAMED'
-        | 'COMMENT.CREATED'
-        | 'COMMENT.UPDATED'
-        | 'COMMENT.DELETED'
-        | 'TASK_ASSIGNMENT.CREATED'
-        | 'TASK_ASSIGNMENT.UPDATED'
-        | 'METADATA_INSTANCE.CREATED'
-        | 'METADATA_INSTANCE.UPDATED'
-        | 'METADATA_INSTANCE.DELETED'
-        | 'FOLDER.CREATED'
-        | 'FOLDER.RENAMED'
-        | 'FOLDER.DOWNLOADED'
-        | 'FOLDER.RESTORED'
-        | 'FOLDER.DELETED'
-        | 'FOLDER.COPIED'
-        | 'FOLDER.MOVED'
-        | 'FOLDER.TRASHED'
-        | 'WEBHOOK.DELETED'
-        | 'COLLABORATION.CREATED'
-        | 'COLLABORATION.ACCEPTED'
-        | 'COLLABORATION.REJECTED'
-        | 'COLLABORATION.REMOVED'
-        | 'COLLABORATION.UPDATED'
-        | 'SHARED_LINK.DELETED'
-        | 'SHARED_LINK.CREATED'
-        | 'SHARED_LINK.UPDATED'
-        | 'SIGN_REQUEST.COMPLETED'
-        | 'SIGN_REQUEST.DECLINED'
-        | 'SIGN_REQUEST.EXPIRED'
-        | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
-        | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
-        | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
-        | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
-      )[]
-    | undefined
+type Webhook = WebhookMini & {
+  created_by?: UserMini
+  created_at?: string
+  address?: string
+  triggers?: (
+    | 'FILE.UPLOADED'
+    | 'FILE.PREVIEWED'
+    | 'FILE.DOWNLOADED'
+    | 'FILE.TRASHED'
+    | 'FILE.DELETED'
+    | 'FILE.RESTORED'
+    | 'FILE.COPIED'
+    | 'FILE.MOVED'
+    | 'FILE.LOCKED'
+    | 'FILE.UNLOCKED'
+    | 'FILE.RENAMED'
+    | 'COMMENT.CREATED'
+    | 'COMMENT.UPDATED'
+    | 'COMMENT.DELETED'
+    | 'TASK_ASSIGNMENT.CREATED'
+    | 'TASK_ASSIGNMENT.UPDATED'
+    | 'METADATA_INSTANCE.CREATED'
+    | 'METADATA_INSTANCE.UPDATED'
+    | 'METADATA_INSTANCE.DELETED'
+    | 'FOLDER.CREATED'
+    | 'FOLDER.RENAMED'
+    | 'FOLDER.DOWNLOADED'
+    | 'FOLDER.RESTORED'
+    | 'FOLDER.DELETED'
+    | 'FOLDER.COPIED'
+    | 'FOLDER.MOVED'
+    | 'FOLDER.TRASHED'
+    | 'WEBHOOK.DELETED'
+    | 'COLLABORATION.CREATED'
+    | 'COLLABORATION.ACCEPTED'
+    | 'COLLABORATION.REJECTED'
+    | 'COLLABORATION.REMOVED'
+    | 'COLLABORATION.UPDATED'
+    | 'SHARED_LINK.DELETED'
+    | 'SHARED_LINK.CREATED'
+    | 'SHARED_LINK.UPDATED'
+    | 'SIGN_REQUEST.COMPLETED'
+    | 'SIGN_REQUEST.DECLINED'
+    | 'SIGN_REQUEST.EXPIRED'
+    | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
+    | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
+    | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
+    | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
+  )[]
 }
 type RealtimeServer = {
-  type?: string | undefined
-  url?: string | undefined
-  ttl?: string | undefined
-  max_retries?: string | undefined
-  retry_timeout?: number | undefined
+  type?: string
+  url?: string
+  ttl?: string
+  max_retries?: string
+  retry_timeout?: number
 }
-type RealtimeServers = { chunk_size?: bigint | undefined; entries?: RealtimeServer[] | undefined }
-type Event = {
-  type?: string | undefined
-  created_at?: string | undefined
-  recorded_at?: string | undefined
-  event_id?: string | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  event_type?: {} | undefined
-  session_id?: string | undefined
-  source?: {} | undefined
-  additional_details?: { [x: string]: { [x: string]: unknown } } | undefined
+type RealtimeServers = { chunk_size?: bigint; entries?: RealtimeServer[] }
+type EventSource = {
+  item_type: 'file' | 'folder'
+  item_id: string
+  item_name: string
+  classification?: { name?: string }
+  parent?: FolderMini | null
+  owned_by?: UserMini
 }
-type Events = {
-  chunk_size?: bigint | undefined
-  next_stream_position?: string | bigint | undefined
-  entries?: Event[] | undefined
-}
-type Collections = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: Collection[] | undefined
-}
-type ItemsOffsetPaginated = {
-  total_count?: bigint | undefined
-  limit?: bigint | undefined
-  offset?: bigint | undefined
-  order?: { by?: string | undefined; direction?: 'ASC' | 'DESC' | undefined }[] | undefined
-  entries?: Item[] | undefined
-}
-type RecentItem = {
-  type?: string | undefined
-  item?: {} | undefined
-  interaction_type?:
-    | 'item_preview'
-    | 'item_upload'
-    | 'item_comment'
-    | 'item_open'
-    | 'item_modify'
-    | undefined
-  interacted_at?: string | undefined
-  interaction_shared_link?: string | undefined
-}
-type RecentItems = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: RecentItem[] | undefined
-}
-type RetentionPolicyMaxExtensionLengthResponse = 'none' | string
-type RetentionPolicy = {
+type GenericSource = { [key: string]: any }
+type AppItemEventSource = {
   id: string
-  type: 'retention_policy'
-  policy_name?: string | undefined
-  retention_length?: string | undefined
-  disposition_action?: 'permanently_delete' | 'remove_retention' | undefined
-  max_extension_length?: RetentionPolicyMaxExtensionLengthResponse | undefined
-  description?: string | undefined
-  policy_type?: 'finite' | 'indefinite' | undefined
-  retention_type?: 'modifiable' | 'non_modifiable' | undefined
-  status?: 'active' | 'retired' | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  can_owner_extend_retention?: boolean | undefined
-  are_owners_notified?: boolean | undefined
-  custom_notification_recipients?: UserMini[] | undefined
-  assignment_counts?:
-    | {
-        enterprise?: bigint | undefined
-        folder?: bigint | undefined
-        metadata_template?: bigint | undefined
-      }
-    | undefined
+  type: 'app_item'
+  app_item_type: string
+  user?: UserMini
+  group?: GroupMini
 }
-type RetentionPolicies = {
-  entries?: RetentionPolicy[] | undefined
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
+type EventSourceResource = User | EventSource | File2 | Folder | GenericSource | AppItemEventSource
+type Event = {
+  type?: string
+  created_at?: string
+  recorded_at?: string
+  event_id?: string
+  created_by?: UserMini
+  event_type?:
+    | 'ACCESS_GRANTED'
+    | 'ACCESS_REVOKED'
+    | 'ADD_DEVICE_ASSOCIATION'
+    | 'ADD_LOGIN_ACTIVITY_DEVICE'
+    | 'ADMIN_LOGIN'
+    | 'ADVANCED_FOLDER_SETTINGS_UPDATE'
+    | 'AI_SECURITY_DETECTION'
+    | 'ANNOTATIONV2_CREATE'
+    | 'ANNOTATIONV2_DELETE'
+    | 'ANNOTATIONV2_EDIT'
+    | 'APPLICATION_CREATED'
+    | 'APPLICATION_PUBLIC_KEY_ADDED'
+    | 'APPLICATION_PUBLIC_KEY_DELETED'
+    | 'BOX_AI_USER_FAILED_REQUEST'
+    | 'BOX_AI_USER_REQUEST'
+    | 'CHANGE_ADMIN_ROLE'
+    | 'CHANGE_FOLDER_PERMISSION'
+    | 'COLLABORATION_ACCEPT'
+    | 'COLLABORATION_EXPIRATION'
+    | 'COLLABORATION_INVITE'
+    | 'COLLABORATION_REMOVE'
+    | 'COLLABORATION_ROLE_CHANGE'
+    | 'COLLAB_ADD_COLLABORATOR'
+    | 'COLLAB_INVITE_COLLABORATOR'
+    | 'COLLAB_REMOVE_COLLABORATOR'
+    | 'COLLAB_ROLE_CHANGE'
+    | 'COLLECTION_CREATE'
+    | 'COLLECTION_DELETE'
+    | 'COLLECTION_ITEM_CREATE'
+    | 'COLLECTION_ITEM_DELETE'
+    | 'COLLECTION_ITEM_UPDATE'
+    | 'COLLECTION_UPDATE'
+    | 'COMMENT_CREATE'
+    | 'COMMENT_DELETE'
+    | 'COMMENT_EDIT'
+    | 'CONTENT_ACCESS'
+    | 'CONTENT_RECOVERY_REPORT_CREATE'
+    | 'CONTENT_RECOVERY_REPORT_DELETE'
+    | 'CONTENT_RECOVERY_REPORT_INITIATE'
+    | 'CONTENT_WORKFLOW_ABNORMAL_DOWNLOAD_ACTIVITY'
+    | 'CONTENT_WORKFLOW_AUTOMATION_ADD'
+    | 'CONTENT_WORKFLOW_AUTOMATION_DELETE'
+    | 'CONTENT_WORKFLOW_POLICY_ADD'
+    | 'CONTENT_WORKFLOW_SHARING_POLICY_VIOLATION'
+    | 'CONTENT_WORKFLOW_UPLOAD_POLICY_VIOLATION'
+    | 'COPY'
+    | 'DATA_RETENTION_CREATE_RETENTION'
+    | 'DATA_RETENTION_REMOVE_RETENTION'
+    | 'DELETE'
+    | 'DELETE_USER'
+    | 'DEVICE_TRUST_CHECK_FAILED'
+    | 'DISABLE_MULTI_FACTOR_AUTH'
+    | 'DOWNLOAD'
+    | 'EDIT'
+    | 'EDIT_USER'
+    | 'EDR_CROWDSTRIKE_ACCESS_ALLOWED_NO_CROWDSTRIKE_DEVICE'
+    | 'EDR_CROWDSTRIKE_ACCESS_REVOKED'
+    | 'EDR_CROWDSTRIKE_BOX_TOOLS_OUTDATED'
+    | 'EDR_CROWDSTRIKE_DEVICE_DETECTED'
+    | 'EDR_CROWDSTRIKE_DRIVE_OUTDATED'
+    | 'EDR_CROWDSTRIKE_NO_BOX_TOOLS'
+    | 'EMAIL_ALIAS_CONFIRM'
+    | 'EMAIL_ALIAS_PRIMARY'
+    | 'EMAIL_ALIAS_REMOVE'
+    | 'EMAIL_UPLOAD_DISABLED'
+    | 'EMAIL_UPLOAD_ENABLED'
+    | 'ENABLE_MULTI_FACTOR_AUTH'
+    | 'ENABLE_TWO_FACTOR_AUTH'
+    | 'ENTERPRISE_APP_AUTHORIZATION_UPDATE'
+    | 'EXTERNAL_COLLAB_SECURITY_SETTINGS'
+    | 'FAILED_LOGIN'
+    | 'FAVORITE'
+    | 'FILE_MARKED_MALICIOUS'
+    | 'FILE_REQUEST_CREATE'
+    | 'FILE_REQUEST_DELETE'
+    | 'FILE_REQUEST_UPDATE'
+    | 'FILE_VERSION_RESTORE'
+    | 'FILE_WATERMARKED_DOWNLOAD'
+    | 'GROUP_ADD_ITEM'
+    | 'GROUP_ADD_USER'
+    | 'GROUP_ADMIN_CREATED'
+    | 'GROUP_ADMIN_DELETED'
+    | 'GROUP_ADMIN_PERMISSIONS_UPDATED'
+    | 'GROUP_CREATION'
+    | 'GROUP_DELETION'
+    | 'GROUP_EDITED'
+    | 'GROUP_REMOVE_ITEM'
+    | 'GROUP_REMOVE_USER'
+    | 'ILLEGAL_ITEM_OWNERSHIP_TRANSFER_BY_USER'
+    | 'ITEM_ASSOCIATION_CREATED'
+    | 'ITEM_ASSOCIATION_DELETED'
+    | 'ITEM_ASSOCIATION_UPDATED'
+    | 'ITEM_COPY'
+    | 'ITEM_CREATE'
+    | 'ITEM_DOWNLOAD'
+    | 'ITEM_EMAIL_SEND'
+    | 'ITEM_MAKE_CURRENT_VERSION'
+    | 'ITEM_MODIFY'
+    | 'ITEM_MOVE'
+    | 'ITEM_OPEN'
+    | 'ITEM_PREVIEW'
+    | 'ITEM_RENAME'
+    | 'ITEM_SHARED'
+    | 'ITEM_SHARED_CREATE'
+    | 'ITEM_SHARED_UNSHARE'
+    | 'ITEM_SHARED_UPDATE'
+    | 'ITEM_SYNC'
+    | 'ITEM_TRASH'
+    | 'ITEM_UNDELETE_VIA_TRASH'
+    | 'ITEM_UNSYNC'
+    | 'ITEM_UPLOAD'
+    | 'LEGAL_HOLD_ASSIGNMENT_CREATE'
+    | 'LEGAL_HOLD_ASSIGNMENT_DELETE'
+    | 'LEGAL_HOLD_POLICY_CREATE'
+    | 'LEGAL_HOLD_POLICY_DELETE'
+    | 'LEGAL_HOLD_POLICY_UPDATE'
+    | 'LOCK'
+    | 'LOCK_CREATE'
+    | 'LOCK_DESTROY'
+    | 'LOGIN'
+    | 'MASTER_INVITE_ACCEPT'
+    | 'MASTER_INVITE_REJECT'
+    | 'METADATA_CASCADE_POLICY_APPLY'
+    | 'METADATA_CASCADE_POLICY_CREATE'
+    | 'METADATA_INSTANCE_COPY'
+    | 'METADATA_INSTANCE_CREATE'
+    | 'METADATA_INSTANCE_DELETE'
+    | 'METADATA_INSTANCE_UPDATE'
+    | 'METADATA_TEMPLATE_CREATE'
+    | 'METADATA_TEMPLATE_DELETE'
+    | 'METADATA_TEMPLATE_UPDATE'
+    | 'MOVE'
+    | 'NEW_USER'
+    | 'OAUTH2_ACCESS_TOKEN_REVOKE'
+    | 'OAUTH2_REFRESH_TOKEN_REVOKE'
+    | 'PREVIEW'
+    | 'REMOVE_DEVICE_ASSOCIATION'
+    | 'REMOVE_LOGIN_ACTIVITY_DEVICE'
+    | 'RENAME'
+    | 'RETENTION_POLICY_ASSIGNMENT_ADD'
+    | 'SHARE'
+    | 'SHARED_LINK_ONE_TIME_PASSCODE_ACCESS'
+    | 'SHARED_LINK_ONE_TIME_PASSCODE_CHALLENGE'
+    | 'SHARED_LINK_REDIRECT_OUT_OF_SHARED_CONTEXT'
+    | 'SHARED_LINK_SEND'
+    | 'SHARE_EXPIRATION'
+    | 'SHIELD_ACCESS_POLICY_CREATED'
+    | 'SHIELD_ACCESS_POLICY_DELETED'
+    | 'SHIELD_ACCESS_POLICY_UPDATED'
+    | 'SHIELD_ALERT'
+    | 'SHIELD_DOWNLOAD_BLOCKED'
+    | 'SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED'
+    | 'SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED_MISSING_JUSTIFICATION'
+    | 'SHIELD_EXTERNAL_COLLAB_ACCESS_JUSTIFIED'
+    | 'SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED'
+    | 'SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED_MISSING_JUSTIFICATION'
+    | 'SHIELD_EXTERNAL_COLLAB_INVITE_JUSTIFIED'
+    | 'SHIELD_INFORMATION_BARRIER_COLLAB_BLOCKED'
+    | 'SHIELD_INFORMATION_BARRIER_DISABLED'
+    | 'SHIELD_INFORMATION_BARRIER_ENABLED'
+    | 'SHIELD_INFORMATION_BARRIER_GROUP_ADD_USER_BLOCKED'
+    | 'SHIELD_INFORMATION_BARRIER_ITEM_COPY_BLOCKED'
+    | 'SHIELD_INFORMATION_BARRIER_ITEM_MOVE_BLOCKED'
+    | 'SHIELD_INFORMATION_BARRIER_ITEM_OWNER_TRANSFER_BLOCKED'
+    | 'SHIELD_INFORMATION_BARRIER_PENDING'
+    | 'SHIELD_INFORMATION_BARRIER_SHARED_ITEM_ACCESS_BLOCKED'
+    | 'SHIELD_JUSTIFICATION_APPROVAL'
+    | 'SHIELD_PREVIEW_BLOCKED'
+    | 'SHIELD_SHARED_LINK_ACCESS_BLOCKED'
+    | 'SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_CREATE'
+    | 'SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_UPDATE'
+    | 'SIGN_DOCUMENT_ASSIGNED'
+    | 'SIGN_DOCUMENT_CANCELLED'
+    | 'SIGN_DOCUMENT_COMPLETED'
+    | 'SIGN_DOCUMENT_CONVERTED'
+    | 'SIGN_DOCUMENT_CREATED'
+    | 'SIGN_DOCUMENT_DECLINED'
+    | 'SIGN_DOCUMENT_EXPIRED'
+    | 'SIGN_DOCUMENT_SIGNED'
+    | 'SIGN_DOCUMENT_VIEWED_BY_SIGNED'
+    | 'SIGN_DOCUMENT_VIEWED_BY_SIGNER'
+    | 'SIGNER_DOWNLOADED'
+    | 'SIGNER_FORWARDED'
+    | 'STORAGE_EXPIRATION'
+    | 'TAG_ITEM_CREATE'
+    | 'TASK_ASSIGNMENT_CREATE'
+    | 'TASK_ASSIGNMENT_DELETE'
+    | 'TASK_ASSIGNMENT_UPDATE'
+    | 'TASK_CREATE'
+    | 'TASK_UPDATE'
+    | 'TERMS_OF_SERVICE_ACCEPT'
+    | 'TERMS_OF_SERVICE_REJECT'
+    | 'UNDELETE'
+    | 'UNFAVORITE'
+    | 'UNLOCK'
+    | 'UNSHARE'
+    | 'UPDATE_COLLABORATION_EXPIRATION'
+    | 'UPDATE_SHARE_EXPIRATION'
+    | 'UPLOAD'
+    | 'USER_AUTHENTICATE_OAUTH2_ACCESS_TOKEN_CREATE'
+    | 'WATERMARK_LABEL_CREATE'
+    | 'WATERMARK_LABEL_DELETE'
+    | 'WORKFLOW_AUTOMATION_CREATE'
+    | 'WORKFLOW_AUTOMATION_DELETE'
+    | 'WORKFLOW_AUTOMATION_UPDATE'
+  session_id?: string
+  source?: EventSourceResource
+  additional_details?: { [key: string]: any }
+}
+type Events = { chunk_size?: bigint; next_stream_position?: string | bigint; entries?: Event[] }
+type Collections = {
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: Collection[] }
+type ItemsOffsetPaginated = {
+  total_count?: bigint
+  limit?: bigint
+  offset?: bigint
+  order?: { by?: string; direction?: 'ASC' | 'DESC' }[]
+} & { entries?: Item[] }
+type RecentItemResource = FileFull | FolderFull | WebLink
+type RecentItem = {
+  type?: string
+  item?: RecentItemResource
+  interaction_type?: 'item_preview' | 'item_upload' | 'item_comment' | 'item_open' | 'item_modify'
+  interacted_at?: string
+  interaction_shared_link?: string
+}
+type RecentItems = { limit?: bigint; next_marker?: string | null; prev_marker?: string | null } & {
+  entries?: RecentItem[]
+}
+type RetentionPolicyBase = { id: string; type: 'retention_policy' }
+type RetentionPolicyMaxExtensionLengthResponse = 'none' | string
+type RetentionPolicyMini = RetentionPolicyBase & {
+  policy_name?: string
+  retention_length?: string
+  disposition_action?: 'permanently_delete' | 'remove_retention'
+  max_extension_length?: RetentionPolicyMaxExtensionLengthResponse
+}
+type RetentionPolicy = RetentionPolicyMini & {
+  description?: string
+  policy_type?: 'finite' | 'indefinite'
+  retention_type?: 'modifiable' | 'non_modifiable'
+  status?: 'active' | 'retired'
+  created_by?: UserMini
+  created_at?: string
+  modified_at?: string
+  can_owner_extend_retention?: boolean
+  are_owners_notified?: boolean
+  custom_notification_recipients?: UserMini[]
+  assignment_counts?: { enterprise?: bigint; folder?: bigint; metadata_template?: bigint }
+}
+type RetentionPolicies = { entries?: RetentionPolicy[] } & {
+  limit?: bigint
+  next_marker?: string | null
 }
 type RetentionPolicyMaxExtensionLengthRequest = 'none' | string | number
-type UserBase = { id: string; type: 'user' }
 type RetentionPolicyAssignment = {
   id: string
   type: 'retention_policy_assignment'
-  retention_policy?:
-    | {
-        id: string
-        type: 'retention_policy'
-        policy_name?: string | undefined
-        retention_length?: string | undefined
-        disposition_action?: 'permanently_delete' | 'remove_retention' | undefined
-        max_extension_length?: RetentionPolicyMaxExtensionLengthResponse | undefined
-      }
-    | undefined
-  assigned_to?:
-    | {
-        id?: (string | null) | undefined
-        type?: 'folder' | 'enterprise' | 'metadata_template' | undefined
-      }
-    | undefined
-  filter_fields?:
-    | (
-        | ({ field?: (string | null) | undefined; value?: (string | null) | undefined } | null)[]
-        | null
-      )
-    | undefined
-  assigned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  assigned_at?: string | undefined
-  start_date_field?: string | undefined
+  retention_policy?: RetentionPolicyMini
+  assigned_to?: { id?: string | null; type?: 'folder' | 'enterprise' | 'metadata_template' }
+  filter_fields?: ({ field?: string | null; value?: string | null } | null)[] | null
+  assigned_by?: UserMini
+  assigned_at?: string
+  start_date_field?: string
 }
-type RetentionPolicyAssignments = {
-  entries?: RetentionPolicyAssignment[] | undefined
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
+type RetentionPolicyAssignments = { entries?: RetentionPolicyAssignment[] } & {
+  limit?: bigint
+  next_marker?: string | null
 }
 type FilesUnderRetention = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: FileMini[] | undefined
-}
-type LegalHoldPolicy = {
-  id: string
-  type: 'legal_hold_policy'
-  policy_name?: string | undefined
-  description?: string | undefined
-  status?: 'active' | 'applying' | 'releasing' | 'released' | undefined
-  assignment_counts?:
-    | {
-        user?: bigint | undefined
-        folder?: bigint | undefined
-        file?: bigint | undefined
-        file_version?: bigint | undefined
-        ownership?: bigint | undefined
-        interactions?: bigint | undefined
-        metadata_template?: bigint | undefined
-      }
-    | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  deleted_at?: string | undefined
-  filter_started_at?: string | undefined
-  filter_ended_at?: string | undefined
-  release_notes?: string | undefined
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: FileMini[] }
+type LegalHoldPolicyMini = { id: string; type: 'legal_hold_policy' }
+type LegalHoldPolicy = LegalHoldPolicyMini & {
+  policy_name?: string
+  description?: string
+  status?: 'active' | 'applying' | 'releasing' | 'released'
+  assignment_counts?: {
+    user?: bigint
+    folder?: bigint
+    file?: bigint
+    file_version?: bigint
+    ownership?: bigint
+    interactions?: bigint
+    metadata_template?: bigint
+  }
+  created_by?: UserMini
+  created_at?: string
+  modified_at?: string
+  deleted_at?: string
+  filter_started_at?: string
+  filter_ended_at?: string
+  release_notes?: string
 }
 type LegalHoldPolicies = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: LegalHoldPolicy[] | undefined
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: LegalHoldPolicy[] }
+type LegalHoldPolicyAssignmentBase = { id?: string; type?: 'legal_hold_policy_assignment' }
+type LegalHoldPolicyAssignedItem = {
+  type:
+    | 'file'
+    | 'file_version'
+    | 'folder'
+    | 'user'
+    | 'ownership'
+    | 'interactions'
+    | 'metadata_template'
+  id: string
 }
 type LegalHoldPolicyAssignmentFilterField = { field: string; value: string }
-type LegalHoldPolicyAssignment = {
-  id?: string | undefined
-  type?: 'legal_hold_policy_assignment' | undefined
-  legal_hold_policy?: { id: string; type: 'legal_hold_policy' } | undefined
-  assigned_to?:
-    | {
-        type:
-          | 'file'
-          | 'file_version'
-          | 'folder'
-          | 'user'
-          | 'ownership'
-          | 'interactions'
-          | 'metadata_template'
-        id: string
-      }
-    | undefined
-  assigned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  assigned_at?: string | undefined
-  deleted_at?: string | undefined
-  filter_fields?: LegalHoldPolicyAssignmentFilterField[] | undefined
+type LegalHoldPolicyAssignment = LegalHoldPolicyAssignmentBase & {
+  legal_hold_policy?: LegalHoldPolicyMini
+  assigned_to?: LegalHoldPolicyAssignedItem
+  assigned_by?: UserMini
+  assigned_at?: string
+  deleted_at?: string
+  filter_fields?: LegalHoldPolicyAssignmentFilterField[]
 }
 type LegalHoldPolicyAssignments = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: LegalHoldPolicyAssignment[] | undefined
-}
-type FilesOnHold = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: FileMini[] | undefined
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: LegalHoldPolicyAssignment[] }
+type FilesOnHold = { limit?: bigint; next_marker?: string | null; prev_marker?: string | null } & {
+  entries?: FileMini[]
 }
 type FileVersionRetention = {
-  id?: string | undefined
-  type?: 'file_version_retention' | undefined
-  file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-  file?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'file'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-        sha1?: string | undefined
-        file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-      }
-    | undefined
-  applied_at?: string | undefined
-  disposition_at?: string | undefined
-  winning_retention_policy?:
-    | {
-        id: string
-        type: 'retention_policy'
-        policy_name?: string | undefined
-        retention_length?: string | undefined
-        disposition_action?: 'permanently_delete' | 'remove_retention' | undefined
-        max_extension_length?: RetentionPolicyMaxExtensionLengthResponse | undefined
-      }
-    | undefined
+  id?: string
+  type?: 'file_version_retention'
+  file_version?: FileVersionMini
+  file?: FileMini
+  applied_at?: string
+  disposition_at?: string
+  winning_retention_policy?: RetentionPolicyMini
 }
 type FileVersionRetentions = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: FileVersionRetention[] | undefined
-}
-type FileVersion = {
-  id: string
-  type: 'file_version'
-  sha1?: string | undefined
-  name?: string | undefined
-  size?: bigint | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  trashed_at?: (string | null) | undefined
-  trashed_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  restored_at?: (string | null) | undefined
-  restored_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  purged_at?: (string | null) | undefined
-  uploader_display_name?: {} | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: FileVersionRetention[] }
 type FileVersionsOnHold = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: FileVersion[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: FileVersion[] }
 type FileVersionLegalHold = {
-  id?: string | undefined
-  type?: 'file_version_legal_hold' | undefined
-  file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-  file?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'file'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-        sha1?: string | undefined
-        file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-      }
-    | undefined
-  legal_hold_policy_assignments?: LegalHoldPolicyAssignment[] | undefined
-  deleted_at?: string | undefined
+  id?: string
+  type?: 'file_version_legal_hold'
+  file_version?: FileVersionMini
+  file?: FileMini
+  legal_hold_policy_assignments?: LegalHoldPolicyAssignment[]
+  deleted_at?: string
 }
 type FileVersionLegalHolds = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: FileVersionLegalHold[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: FileVersionLegalHold[] }
+type EnterpriseBase = { id?: string; type?: 'enterprise' }
 type ShieldInformationBarrier = {
-  id?: string | undefined
-  type?: 'shield_information_barrier' | undefined
-  enterprise?: { id?: string | undefined; type?: 'enterprise' | undefined } | undefined
-  status?: 'draft' | 'pending' | 'disabled' | 'enabled' | 'invalid' | undefined
-  created_at?: string | undefined
-  created_by?: { id: string; type: 'user' } | undefined
-  updated_at?: string | undefined
-  updated_by?: { id: string; type: 'user' } | undefined
-  enabled_at?: string | undefined
-  enabled_by?: { id: string; type: 'user' } | undefined
+  id?: string
+  type?: 'shield_information_barrier'
+  enterprise?: EnterpriseBase
+  status?: 'draft' | 'pending' | 'disabled' | 'enabled' | 'invalid'
+  created_at?: string
+  created_by?: UserBase
+  updated_at?: string
+  updated_by?: UserBase
+  enabled_at?: string
+  enabled_by?: UserBase
 }
-type ShieldInformationBarriers = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  entries?: ShieldInformationBarrier[] | undefined
+type ShieldInformationBarriers = { limit?: bigint; next_marker?: string | null } & {
+  entries?: ShieldInformationBarrier[]
 }
-type ShieldInformationBarrierBase = {
-  id?: string | undefined
-  type?: 'shield_information_barrier' | undefined
+type ShieldInformationBarrierReportBase = {
+  id?: string
+  type?: 'shield_information_barrier_report'
 }
-type ShieldInformationBarrierReport = {
-  id?: string | undefined
-  type?: 'shield_information_barrier_report' | undefined
-  shield_information_barrier?:
-    | { shield_information_barrier?: ShieldInformationBarrierBase | undefined }
-    | undefined
-  status?: 'pending' | 'error' | 'done' | 'cancelled' | undefined
-  details?: { details?: { folder_id?: string | undefined } | undefined } | undefined
-  created_at?: string | undefined
-  created_by?: { id: string; type: 'user' } | undefined
-  updated_at?: string | undefined
-}
-type ShieldInformationBarrierReports = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  entries?: ShieldInformationBarrierReport[] | undefined
-}
+type ShieldInformationBarrierBase = { id?: string; type?: 'shield_information_barrier' }
 type ShieldInformationBarrierReference = {
-  shield_information_barrier?: ShieldInformationBarrierBase | undefined
+  shield_information_barrier?: ShieldInformationBarrierBase
+}
+type ShieldInformationBarrierReportDetails = { details?: { folder_id?: string } }
+type ShieldInformationBarrierReport = ShieldInformationBarrierReportBase & {
+  shield_information_barrier?: ShieldInformationBarrierReference
+  status?: 'pending' | 'error' | 'done' | 'cancelled'
+  details?: ShieldInformationBarrierReportDetails
+  created_at?: string
+  created_by?: UserBase
+  updated_at?: string
+}
+type ShieldInformationBarrierReports = { limit?: bigint; next_marker?: string | null } & {
+  entries?: ShieldInformationBarrierReport[]
 }
 type ShieldInformationBarrierSegment = {
-  id?: string | undefined
-  type?: 'shield_information_barrier_segment' | undefined
-  shield_information_barrier?: ShieldInformationBarrierBase | undefined
-  name?: string | undefined
-  description?: string | undefined
-  created_at?: string | undefined
-  created_by?: { id: string; type: 'user' } | undefined
-  updated_at?: string | undefined
-  updated_by?: { id: string; type: 'user' } | undefined
+  id?: string
+  type?: 'shield_information_barrier_segment'
+  shield_information_barrier?: ShieldInformationBarrierBase
+  name?: string
+  description?: string
+  created_at?: string
+  created_by?: UserBase
+  updated_at?: string
+  updated_by?: UserBase
 }
-type ShieldInformationBarrierSegments = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  entries?: ShieldInformationBarrierSegment[] | undefined
+type ShieldInformationBarrierSegments = { limit?: bigint; next_marker?: string | null } & {
+  entries?: ShieldInformationBarrierSegment[]
 }
-type ShieldInformationBarrierSegmentMember = {
-  id?: string | undefined
-  type?: 'shield_information_barrier_segment_member' | undefined
-  user?: { id: string; type: 'user' } | undefined
-  shield_information_barrier?: ShieldInformationBarrierBase | undefined
-  shield_information_barrier_segment?:
-    | { id?: string | undefined; type?: 'shield_information_barrier_segment' | undefined }
-    | undefined
-  created_at?: string | undefined
-  created_by?: { id: string; type: 'user' } | undefined
-  updated_at?: string | undefined
-  updated_by?: { id: string; type: 'user' } | undefined
+type ShieldInformationBarrierSegmentMemberBase = {
+  id?: string
+  type?: 'shield_information_barrier_segment_member'
 }
-type ShieldInformationBarrierSegmentMembers = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  entries?: ShieldInformationBarrierSegmentMember[] | undefined
+type ShieldInformationBarrierSegmentMemberMini = ShieldInformationBarrierSegmentMemberBase & {
+  user?: UserBase
 }
-type ShieldInformationBarrierSegmentRestriction = {
-  type?: 'shield_information_barrier_segment_restriction' | undefined
-  id?: string | undefined
-  shield_information_barrier_segment?:
-    | { id?: string | undefined; type?: 'shield_information_barrier_segment' | undefined }
-    | undefined
-  restricted_segment?:
-    | { id?: string | undefined; type?: 'shield_information_barrier_segment' | undefined }
-    | undefined
-  shield_information_barrier?: ShieldInformationBarrierBase | undefined
-  created_at?: string | undefined
-  created_by?: { id: string; type: 'user' } | undefined
-  updated_at?: string | undefined
-  updated_by?: { id: string; type: 'user' } | undefined
+type ShieldInformationBarrierSegmentMember = ShieldInformationBarrierSegmentMemberMini & {
+  shield_information_barrier?: ShieldInformationBarrierBase
+  shield_information_barrier_segment?: { id?: string; type?: 'shield_information_barrier_segment' }
+  user?: UserBase
+  created_at?: string
+  created_by?: UserBase
+  updated_at?: string
+  updated_by?: UserBase
+}
+type ShieldInformationBarrierSegmentMembers = { limit?: bigint; next_marker?: string | null } & {
+  entries?: ShieldInformationBarrierSegmentMember[]
+}
+type ShieldInformationBarrierSegmentRestrictionBase = {
+  type?: 'shield_information_barrier_segment_restriction'
+  id?: string
+}
+type ShieldInformationBarrierSegmentRestrictionMini =
+  ShieldInformationBarrierSegmentRestrictionBase & {
+    shield_information_barrier_segment?: {
+      id?: string
+      type?: 'shield_information_barrier_segment'
+    }
+    restricted_segment?: { id?: string; type?: 'shield_information_barrier_segment' }
+  }
+type ShieldInformationBarrierSegmentRestriction = ShieldInformationBarrierSegmentRestrictionMini & {
+  shield_information_barrier?: ShieldInformationBarrierBase
+  created_at?: string
+  created_by?: UserBase
+  updated_at?: string
+  updated_by?: UserBase
 }
 type ShieldInformationBarrierSegmentRestrictions = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  entries?: ShieldInformationBarrierSegmentRestriction[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+} & { entries?: ShieldInformationBarrierSegmentRestriction[] }
 type DevicePinner = {
-  id?: string | undefined
-  type?: 'device_pinner' | undefined
-  owned_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  product_name?: string | undefined
+  id?: string
+  type?: 'device_pinner'
+  owned_by?: UserMini
+  product_name?: string
 }
 type DevicePinners = {
-  entries?: DevicePinner[] | undefined
-  limit?: bigint | undefined
-  next_marker?: bigint | undefined
-  order?: { by?: 'id' | undefined; direction?: 'asc' | 'desc' | undefined }[] | undefined
+  entries?: DevicePinner[]
+  limit?: bigint
+  next_marker?: bigint
+  order?: { by?: 'id'; direction?: 'asc' | 'desc' }[]
 }
-type TermsOfService = {
-  id: string
-  type: 'terms_of_service'
-  status?: 'enabled' | 'disabled' | undefined
-  enterprise?:
-    | { id?: string | undefined; type?: 'enterprise' | undefined; name?: string | undefined }
-    | undefined
-  tos_type?: 'managed' | 'external' | undefined
-  text?: string | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
+type TermsOfService = TermsOfServiceBase & {
+  status?: 'enabled' | 'disabled'
+  enterprise?: { id?: string; type?: 'enterprise'; name?: string }
+  tos_type?: 'managed' | 'external'
+  text?: string
+  created_at?: string
+  modified_at?: string
 }
-type TermsOfServices = { total_count?: bigint | undefined; entries?: TermsOfService[] | undefined }
+type TermsOfServices = { total_count?: bigint; entries?: TermsOfService[] }
 type TermsOfServiceUserStatus = {
   id: string
   type: 'terms_of_service_user_status'
-  tos?: { id: string; type: 'terms_of_service' } | undefined
-  user?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  is_accepted?: boolean | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
+  tos?: TermsOfServiceBase
+  user?: UserMini
+  is_accepted?: boolean
+  created_at?: string
+  modified_at?: string
 }
-type TermsOfServiceUserStatuses = {
-  total_count?: bigint | undefined
-  entries?: TermsOfServiceUserStatus[] | undefined
-}
+type TermsOfServiceUserStatuses = { total_count?: bigint; entries?: TermsOfServiceUserStatus[] }
 type CollaborationAllowlistEntry = {
-  id?: string | undefined
-  type?: 'collaboration_whitelist_entry' | undefined
-  domain?: string | undefined
-  direction?: 'inbound' | 'outbound' | 'both' | undefined
-  enterprise?:
-    | { id?: string | undefined; type?: 'enterprise' | undefined; name?: string | undefined }
-    | undefined
-  created_at?: string | undefined
+  id?: string
+  type?: 'collaboration_whitelist_entry'
+  domain?: string
+  direction?: 'inbound' | 'outbound' | 'both'
+  enterprise?: { id?: string; type?: 'enterprise'; name?: string }
+  created_at?: string
 }
 type CollaborationAllowlistEntries = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: CollaborationAllowlistEntry[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: CollaborationAllowlistEntry[] }
 type CollaborationAllowlistExemptTarget = {
-  id?: string | undefined
-  type?: 'collaboration_whitelist_exempt_target' | undefined
-  enterprise?:
-    | { id?: string | undefined; type?: 'enterprise' | undefined; name?: string | undefined }
-    | undefined
-  user?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
+  id?: string
+  type?: 'collaboration_whitelist_exempt_target'
+  enterprise?: { id?: string; type?: 'enterprise'; name?: string }
+  user?: UserMini
+  created_at?: string
+  modified_at?: string
 }
 type CollaborationAllowlistExemptTargets = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: CollaborationAllowlistExemptTarget[] | undefined
-}
-type StoragePolicy = { id: string; type: 'storage_policy'; name?: string | undefined }
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: CollaborationAllowlistExemptTarget[] }
+type StoragePolicyMini = { id: string; type: 'storage_policy' }
+type StoragePolicy = StoragePolicyMini & { name?: string }
 type StoragePolicies = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: StoragePolicy[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: StoragePolicy[] }
 type StoragePolicyAssignment = {
   id: string
   type: 'storage_policy_assignment'
-  storage_policy?: { id: string; type: 'storage_policy' } | undefined
-  assigned_to?: { id?: string | undefined; type?: string | undefined } | undefined
+  storage_policy?: StoragePolicyMini
+  assigned_to?: { id?: string; type?: string }
 }
 type StoragePolicyAssignments = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: StoragePolicyAssignment[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: StoragePolicyAssignment[] }
 type ZipDownloadRequest = {
   items: { type: 'file' | 'folder'; id: string }[]
-  download_file_name?: string | undefined
+  download_file_name?: string
 }
 type ZipDownload = {
-  download_url?: string | undefined
-  status_url?: string | undefined
-  expires_at?: string | undefined
-  name_conflicts?:
-    | {
-        id?: string | undefined
-        type?: 'file' | 'folder' | undefined
-        original_name?: string | undefined
-        download_name?: string | undefined
-      }[][]
-    | undefined
+  download_url?: string
+  status_url?: string
+  expires_at?: string
+  name_conflicts?: {
+    id?: string
+    type?: 'file' | 'folder'
+    original_name?: string
+    download_name?: string
+  }[][]
 }
 type ZipDownloadStatus = {
-  total_file_count?: number | undefined
-  downloaded_file_count?: number | undefined
-  skipped_file_count?: number | undefined
-  skipped_folder_count?: number | undefined
-  state?: 'in_progress' | 'failed' | 'succeeded' | undefined
+  total_file_count?: number
+  downloaded_file_count?: number
+  skipped_file_count?: number
+  skipped_folder_count?: number
+  state?: 'in_progress' | 'failed' | 'succeeded'
 }
-type SignRequestCancelRequest = { reason?: string | undefined }
+type SignRequestCancelRequest = { reason?: string }
 type SignRequestPrefillTag = {
-  document_tag_id?: (string | null) | undefined
-  text_value?: (string | null) | undefined
-  checkbox_value?: (boolean | null) | undefined
-  date_value?: (string | null) | undefined
+  document_tag_id?: string | null
+  text_value?: string | null
+  checkbox_value?: boolean | null
+  date_value?: string | null
+}
+type SignRequestBase = {
+  is_document_preparation_needed?: boolean
+  redirect_url?: string | null
+  declined_redirect_url?: string | null
+  are_text_signatures_enabled?: boolean
+  email_subject?: string | null
+  email_message?: string | null
+  are_reminders_enabled?: boolean
+  name?: string
+  prefill_tags?: SignRequestPrefillTag[]
+  days_valid?: number | null
+  external_id?: string | null
+  template_id?: string | null
+  external_system_name?: string | null
+  request_flow?: string | null
 }
 type SignRequestSignerVerificationMethodLogin = { type: 'login' }
 type SignRequestSignerVerificationMethodPhoneSMS = { type: 'phone'; phone_number: string }
@@ -1951,6 +1626,22 @@ type SignRequestSignerVerificationMethod =
   | SignRequestSignerVerificationMethodLogin
   | SignRequestSignerVerificationMethodPhoneSMS
   | SignRequestSignerVerificationMethodCacPiv
+type SignRequestCreateSigner = {
+  email?: string | null
+  role?: 'signer' | 'approver' | 'final_copy_reader'
+  is_in_person?: boolean
+  order?: number
+  embed_url_external_user_id?: string | null
+  redirect_url?: string | null
+  declined_redirect_url?: string | null
+  login_required?: boolean | null
+  verification_phone_number?: string | null
+  password?: string | null
+  signer_group_id?: string | null
+  suppress_notifications?: boolean | null
+  language?: string | null
+  verification_method?: SignRequestSignerVerificationMethod | ({} | null)
+}
 type SignRequestSignerInputEmailValidation = { validation_type: 'email' }
 type SignRequestSignerInputCustomValidation = {
   validation_type: 'custom'
@@ -1961,16 +1652,12 @@ type SignRequestSignerInputZIPValidation = { validation_type: 'zip' }
 type SignRequestSignerInputZIP4Validation = { validation_type: 'zip_4' }
 type SignRequestSignerInputZIPJPValidation = { validation_type: 'zip_jp' }
 type SignRequestSignerInputSSNValidation = { validation_type: 'ssn' }
-type SignRequestSignerInputNumberWithPeriodValidation = {
-  validation_type?: 'number_with_period' | undefined
-}
-type SignRequestSignerInputNumberWithCommaValidation = {
-  validation_type?: 'number_with_comma' | undefined
-}
-type SignRequestSignerInputDateISOValidation = { validation_type?: 'date_iso' | undefined }
-type SignRequestSignerInputDateUSValidation = { validation_type?: 'date_us' | undefined }
-type SignRequestSignerInputDateEUValidation = { validation_type?: 'date_eu' | undefined }
-type SignRequestSignerInputDateAsiaValidation = { validation_type?: 'date_asia' | undefined }
+type SignRequestSignerInputNumberWithPeriodValidation = { validation_type?: 'number_with_period' }
+type SignRequestSignerInputNumberWithCommaValidation = { validation_type?: 'number_with_comma' }
+type SignRequestSignerInputDateISOValidation = { validation_type?: 'date_iso' }
+type SignRequestSignerInputDateUSValidation = { validation_type?: 'date_us' }
+type SignRequestSignerInputDateEUValidation = { validation_type?: 'date_eu' }
+type SignRequestSignerInputDateAsiaValidation = { validation_type?: 'date_asia' }
 type SignRequestSignerInputValidation =
   | SignRequestSignerInputEmailValidation
   | SignRequestSignerInputCustomValidation
@@ -1984,12 +1671,8 @@ type SignRequestSignerInputValidation =
   | SignRequestSignerInputDateUSValidation
   | SignRequestSignerInputDateEUValidation
   | SignRequestSignerInputDateAsiaValidation
-type SignRequestSignerInput = {
-  document_tag_id?: (string | null) | undefined
-  text_value?: (string | null) | undefined
-  checkbox_value?: (boolean | null) | undefined
-  date_value?: (string | null) | undefined
-  type?: 'signature' | 'date' | 'text' | 'checkbox' | 'radio' | 'dropdown' | undefined
+type SignRequestSignerInput = SignRequestPrefillTag & {
+  type?: 'signature' | 'date' | 'text' | 'checkbox' | 'radio' | 'dropdown'
   content_type?:
     | 'signature'
     | 'initial'
@@ -2006,77 +1689,33 @@ type SignRequestSignerInput = {
     | 'attachment'
     | 'radio'
     | 'dropdown'
-    | undefined
-  page_index?: number | undefined
-  read_only?: boolean | undefined
-  validation?: SignRequestSignerInputValidation | ({} | null) | undefined
-  reason?: (string | null) | undefined
-  is_validated?: (boolean | null) | undefined
+  page_index?: number
+  read_only?: boolean
+  validation?: SignRequestSignerInputValidation | ({} | null)
+  reason?: string | null
+  is_validated?: boolean | null
 }
-type SignRequestSignerAttachment = {
-  id?: (string | null) | undefined
-  name?: (string | null) | undefined
+type SignRequestSignerAttachment = { id?: string | null; name?: string | null }
+type SignRequestSigner = SignRequestCreateSigner & {
+  has_viewed_document?: boolean
+  signer_decision?: {
+    type?: 'signed' | 'declined'
+    finalized_at?: string
+    additional_info?: string | null
+  } | null
+  inputs?: SignRequestSignerInput[]
+  embed_url?: string | null
+  iframeable_embed_url?: string | null
+  attachments?: SignRequestSignerAttachment[] | null
 }
-type SignRequestSigner = {
-  email?: (string | null) | undefined
-  role?: 'signer' | 'approver' | 'final_copy_reader' | undefined
-  is_in_person?: boolean | undefined
-  order?: number | undefined
-  embed_url_external_user_id?: (string | null) | undefined
-  redirect_url?: (string | null) | undefined
-  declined_redirect_url?: (string | null) | undefined
-  login_required?: (boolean | null) | undefined
-  verification_phone_number?: (string | null) | undefined
-  password?: (string | null) | undefined
-  signer_group_id?: (string | null) | undefined
-  suppress_notifications?: (boolean | null) | undefined
-  language?: (string | null) | undefined
-  verification_method?: SignRequestSignerVerificationMethod | ({} | null) | undefined
-  has_viewed_document?: boolean | undefined
-  signer_decision?:
-    | ({
-        type?: 'signed' | 'declined' | undefined
-        finalized_at?: string | undefined
-        additional_info?: (string | null) | undefined
-      } | null)
-    | undefined
-  inputs?: SignRequestSignerInput[] | undefined
-  embed_url?: (string | null) | undefined
-  iframeable_embed_url?: (string | null) | undefined
-  attachments?: (SignRequestSignerAttachment[] | null) | undefined
-}
-type SignRequest = {
-  is_document_preparation_needed?: boolean | undefined
-  redirect_url?: (string | null) | undefined
-  declined_redirect_url?: (string | null) | undefined
-  are_text_signatures_enabled?: boolean | undefined
-  email_subject?: (string | null) | undefined
-  email_message?: (string | null) | undefined
-  are_reminders_enabled?: boolean | undefined
-  name?: string | undefined
-  prefill_tags?: SignRequestPrefillTag[] | undefined
-  days_valid?: (number | null) | undefined
-  external_id?: (string | null) | undefined
-  template_id?: (string | null) | undefined
-  external_system_name?: (string | null) | undefined
-  request_flow?: (string | null) | undefined
-  type?: 'sign-request' | undefined
-  source_files?: FileBase[] | undefined
-  signers?: SignRequestSigner[] | undefined
-  signature_color?: (string | null) | undefined
-  id?: string | undefined
-  prepare_url?: (string | null) | undefined
-  signing_log?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'file'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-        sha1?: string | undefined
-        file_version?: { id: string; type: 'file_version'; sha1?: string | undefined } | undefined
-      }
-    | undefined
+type SignRequest = SignRequestBase & {
+  type?: 'sign-request'
+  source_files?: FileBase[]
+  signers?: SignRequestSigner[]
+  signature_color?: string | null
+  id?: string
+  prepare_url?: string | null
+  signing_log?: FileMini
   status?:
     | 'converting'
     | 'created'
@@ -2091,154 +1730,137 @@ type SignRequest = {
     | 'expired'
     | 'finalizing'
     | 'error_finalizing'
-    | undefined
-  sign_files?:
-    | { files?: FileMini[] | undefined; is_ready_for_download?: boolean | undefined }
-    | undefined
-  auto_expire_at?: (string | null) | undefined
-  parent_folder?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  collaborator_level?: (string | null) | undefined
-  short_id?: string | undefined
-  created_at?: string | undefined
-  finished_at?: (string | null) | undefined
-  error_code?: (string | null) | undefined
-  sender_email?: (string | null) | undefined
-  sender_id?: (number | null) | undefined
+  sign_files?: { files?: FileMini[]; is_ready_for_download?: boolean }
+  auto_expire_at?: string | null
+  parent_folder?: FolderMini
+  collaborator_level?: string | null
+  short_id?: string
+  created_at?: string
+  finished_at?: string | null
+  error_code?: string | null
+  sender_email?: string | null
+  sender_id?: number | null
 }
-type SignRequests = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  entries?: SignRequest[] | undefined
+type SignRequests = { limit?: bigint; next_marker?: string | null } & { entries?: SignRequest[] }
+type SignRequestCreateRequest = SignRequestBase & {
+  source_files?: FileBase[] | null
+  signature_color?: 'blue' | 'black' | 'red' | null
+  signers?: SignRequestCreateSigner[]
+  parent_folder?: FolderMini
 }
-type SignRequestCreateSigner = {
-  email?: (string | null) | undefined
-  role?: 'signer' | 'approver' | 'final_copy_reader' | undefined
-  is_in_person?: boolean | undefined
-  order?: number | undefined
-  embed_url_external_user_id?: (string | null) | undefined
-  redirect_url?: (string | null) | undefined
-  declined_redirect_url?: (string | null) | undefined
-  login_required?: (boolean | null) | undefined
-  verification_phone_number?: (string | null) | undefined
-  password?: (string | null) | undefined
-  signer_group_id?: (string | null) | undefined
-  suppress_notifications?: (boolean | null) | undefined
-  language?: (string | null) | undefined
-  verification_method?: SignRequestSignerVerificationMethod | ({} | null) | undefined
+type WorkflowMini = {
+  id?: string
+  type?: 'workflow'
+  name?: string
+  description?: string
+  is_enabled?: boolean
 }
-type SignRequestCreateRequest = {
-  is_document_preparation_needed?: boolean | undefined
-  redirect_url?: (string | null) | undefined
-  declined_redirect_url?: (string | null) | undefined
-  are_text_signatures_enabled?: boolean | undefined
-  email_subject?: (string | null) | undefined
-  email_message?: (string | null) | undefined
-  are_reminders_enabled?: boolean | undefined
-  name?: string | undefined
-  prefill_tags?: SignRequestPrefillTag[] | undefined
-  days_valid?: (number | null) | undefined
-  external_id?: (string | null) | undefined
-  template_id?: (string | null) | undefined
-  external_system_name?: (string | null) | undefined
-  request_flow?: (string | null) | undefined
-  source_files?: (FileBase[] | null) | undefined
-  signature_color?: 'blue' | 'black' | 'red' | undefined
-  signers?: SignRequestCreateSigner[] | undefined
-  parent_folder?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-}
-type Workflow = {
-  id?: string | undefined
-  type?: 'workflow' | undefined
-  name?: string | undefined
-  description?: string | undefined
-  is_enabled?: boolean | undefined
-  flows?:
-    | {
-        id?: string | undefined
-        type?: 'flow' | undefined
-        trigger?:
-          | {
-              type?: 'trigger' | undefined
-              trigger_type?: 'WORKFLOW_MANUAL_START' | undefined
-              scope?:
-                | {
-                    type?: 'trigger_scope' | undefined
-                    ref?: string | undefined
-                    object?: { type?: 'folder' | undefined; id?: string | undefined } | undefined
-                  }[]
-                | undefined
-            }
-          | undefined
-        outcomes?: {} | undefined
-        created_at?: string | undefined
-        created_by?: { id: string; type: 'user' } | undefined
+type Workflow = WorkflowMini & {
+  flows?: {
+    id?: string
+    type?: 'flow'
+    trigger?: {
+      type?: 'trigger'
+      trigger_type?: 'WORKFLOW_MANUAL_START'
+      scope?: { type?: 'trigger_scope'; ref?: string; object?: { type?: 'folder'; id?: string } }[]
+    }
+    outcomes?: {
+      id?: string
+      type?: 'outcome'
+      name?: string
+      action_type?:
+        | 'add_metadata'
+        | 'assign_task'
+        | 'copy_file'
+        | 'copy_folder'
+        | 'create_folder'
+        | 'delete_file'
+        | 'delete_folder'
+        | 'lock_file'
+        | 'move_file'
+        | 'move_folder'
+        | 'remove_watermark_file'
+        | 'rename_folder'
+        | 'restore_folder'
+        | 'share_file'
+        | 'share_folder'
+        | 'unlock_file'
+        | 'upload_file'
+        | 'wait_for_task'
+        | 'watermark_file'
+        | 'go_back_to_step'
+        | 'apply_file_classification'
+        | 'apply_folder_classification'
+        | 'send_notification'
+      if_rejected?: {
+        id?: string
+        type?: 'outcome'
+        name?: string
+        action_type?:
+          | 'add_metadata'
+          | 'assign_task'
+          | 'copy_file'
+          | 'copy_folder'
+          | 'create_folder'
+          | 'delete_file'
+          | 'delete_folder'
+          | 'lock_file'
+          | 'move_file'
+          | 'move_folder'
+          | 'remove_watermark_file'
+          | 'rename_folder'
+          | 'restore_folder'
+          | 'share_file'
+          | 'share_folder'
+          | 'unlock_file'
+          | 'upload_file'
+          | 'wait_for_task'
+          | 'watermark_file'
+          | 'go_back_to_step'
+          | 'apply_file_classification'
+          | 'apply_folder_classification'
+          | 'send_notification'
       }[]
-    | undefined
+    }[]
+    created_at?: string
+    created_by?: UserBase
+  }[]
 }
-type Workflows = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: Workflow[] | undefined
+type Workflows = { limit?: bigint; next_marker?: string | null; prev_marker?: string | null } & {
+  entries?: Workflow[]
+}
+type CollaboratorVariable = {
+  type: 'variable'
+  variable_type: 'user_list'
+  variable_value: { type: 'user'; id: string }[]
+}
+type CompletionRuleVariable = {
+  type: 'variable'
+  variable_type: 'task_completion_rule'
+  variable_value: 'all_assignees' | 'any_assignees'
+}
+type RoleVariable = {
+  type: 'variable'
+  variable_type: 'collaborator_role'
+  variable_value:
+    | 'editor'
+    | 'viewer'
+    | 'previewer'
+    | 'uploader'
+    | 'previewer uploader'
+    | 'viewer uploader'
+    | 'co-owner'
 }
 type Outcome = {
   id: string
-  collaborators?:
-    | {
-        type: 'variable'
-        variable_type: 'user_list'
-        variable_value: { type: 'user'; id: string }[]
-      }
-    | undefined
-  completion_rule?:
-    | {
-        type: 'variable'
-        variable_type: 'task_completion_rule'
-        variable_value: 'all_assignees' | 'any_assignees'
-      }
-    | undefined
-  file_collaborator_role?:
-    | { type: 'variable'; variable_type: 'collaborator_role'; variable_value: {} }
-    | undefined
-  task_collaborators?:
-    | {
-        type: 'variable'
-        variable_type: 'user_list'
-        variable_value: { type: 'user'; id: string }[]
-      }
-    | undefined
-  role?: { type: 'variable'; variable_type: 'collaborator_role'; variable_value: {} } | undefined
+  collaborators?: CollaboratorVariable
+  completion_rule?: CompletionRuleVariable
+  file_collaborator_role?: RoleVariable
+  task_collaborators?: CollaboratorVariable
+  role?: RoleVariable
 }
-type TemplateSignerInput = {
-  document_tag_id?: (string | null) | undefined
-  text_value?: (string | null) | undefined
-  checkbox_value?: (boolean | null) | undefined
-  date_value?: (string | null) | undefined
-  type?:
-    | 'signature'
-    | 'date'
-    | 'text'
-    | 'checkbox'
-    | 'attachment'
-    | 'radio'
-    | 'dropdown'
-    | undefined
+type TemplateSignerInput = SignRequestPrefillTag & {
+  type?: 'signature' | 'date' | 'text' | 'checkbox' | 'attachment' | 'radio' | 'dropdown'
   content_type?:
     | 'signature'
     | 'initial'
@@ -2255,17 +1877,16 @@ type TemplateSignerInput = {
     | 'attachment'
     | 'radio'
     | 'dropdown'
-    | undefined
-  is_required?: boolean | undefined
-  page_index?: number | undefined
-  document_id?: (string | null) | undefined
-  dropdown_choices?: (string[] | null) | undefined
-  group_id?: (string | null) | undefined
-  coordinates?: { x?: number | undefined; y?: number | undefined } | undefined
-  dimensions?: { width?: number | undefined; height?: number | undefined } | undefined
-  label?: (string | null) | undefined
-  read_only?: boolean | undefined
-  validation?: SignRequestSignerInputValidation | ({} | null) | undefined
+  is_required?: boolean
+  page_index?: number
+  document_id?: string | null
+  dropdown_choices?: string[] | null
+  group_id?: string | null
+  coordinates?: { x?: number; y?: number }
+  dimensions?: { width?: number; height?: number }
+  label?: string | null
+  read_only?: boolean
+  validation?: SignRequestSignerInputValidation | ({} | null)
 }
 type TemplateSignerVerificationMethodLogin = { type: 'login' }
 type TemplateSignerVerificationMethodPhoneSMS = { type: 'phone' }
@@ -2275,582 +1896,410 @@ type TemplateSignerVerificationMethod =
   | TemplateSignerVerificationMethodPhoneSMS
   | TemplateSignerVerificationMethodCacPiv
 type TemplateSigner = {
-  inputs?: TemplateSignerInput[] | undefined
-  email?: (string | null) | undefined
-  role?: 'signer' | 'approver' | 'final_copy_reader' | undefined
-  is_in_person?: boolean | undefined
-  order?: number | undefined
-  signer_group_id?: (string | null) | undefined
-  label?: (string | null) | undefined
-  public_id?: string | undefined
-  is_password_required?: (boolean | null) | undefined
-  is_phone_number_required?: (boolean | null) | undefined
-  login_required?: (boolean | null) | undefined
-  verification_method?: TemplateSignerVerificationMethod | ({} | null) | undefined
+  inputs?: TemplateSignerInput[]
+  email?: string | null
+  role?: 'signer' | 'approver' | 'final_copy_reader'
+  is_in_person?: boolean
+  order?: number
+  signer_group_id?: string | null
+  label?: string | null
+  public_id?: string
+  is_password_required?: boolean | null
+  is_phone_number_required?: boolean | null
+  login_required?: boolean | null
+  verification_method?: TemplateSignerVerificationMethod | ({} | null)
 }
 type SignTemplate = {
-  type?: 'sign-template' | undefined
-  id?: string | undefined
-  name?: (string | null) | undefined
-  email_subject?: (string | null) | undefined
-  email_message?: (string | null) | undefined
-  days_valid?: (number | null) | undefined
-  parent_folder?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  source_files?: FileMini[] | undefined
-  are_fields_locked?: boolean | undefined
-  are_options_locked?: boolean | undefined
-  are_recipients_locked?: boolean | undefined
-  are_email_settings_locked?: boolean | undefined
-  are_files_locked?: boolean | undefined
-  signers?: TemplateSigner[] | undefined
-  additional_info?:
-    | {
-        non_editable?:
-          | (
-              | 'email_subject'
-              | 'email_message'
-              | 'name'
-              | 'days_valid'
-              | 'signers'
-              | 'source_files'
-            )[]
-          | undefined
-        required?: { signers?: 'email'[][] | undefined } | undefined
-      }
-    | undefined
-  ready_sign_link?:
-    | ({
-        url?: string | undefined
-        name?: (string | null) | undefined
-        instructions?: (string | null) | undefined
-        folder_id?: (string | null) | undefined
-        is_notification_disabled?: boolean | undefined
-        is_active?: boolean | undefined
-      } | null)
-    | undefined
-  custom_branding?:
-    | ({
-        company_name?: (string | null) | undefined
-        logo_uri?: (string | null) | undefined
-        branding_color?: (string | null) | undefined
-        email_footer_text?: (string | null) | undefined
-      } | null)
-    | undefined
-  request_flow?: (string | null) | undefined
+  type?: 'sign-template'
+  id?: string
+  name?: string | null
+  email_subject?: string | null
+  email_message?: string | null
+  days_valid?: number | null
+  parent_folder?: FolderMini
+  source_files?: FileMini[]
+  are_fields_locked?: boolean
+  are_options_locked?: boolean
+  are_recipients_locked?: boolean
+  are_email_settings_locked?: boolean
+  are_files_locked?: boolean
+  signers?: TemplateSigner[]
+  additional_info?: {
+    non_editable?: (
+      | 'email_subject'
+      | 'email_message'
+      | 'name'
+      | 'days_valid'
+      | 'signers'
+      | 'source_files'
+    )[]
+    required?: { signers?: 'email'[][] }
+  }
+  ready_sign_link?: {
+    url?: string
+    name?: string | null
+    instructions?: string | null
+    folder_id?: string | null
+    is_notification_disabled?: boolean
+    is_active?: boolean
+  } | null
+  custom_branding?: {
+    company_name?: string | null
+    logo_uri?: string | null
+    branding_color?: string | null
+    email_footer_text?: string | null
+  } | null
+  request_flow?: string | null
 }
 type SignTemplates = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: SignTemplate[] | undefined
-}
-type IntegrationMapping = {
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: SignTemplate[] }
+type IntegrationMappingBase = { id: string; type: 'integration_mapping' }
+type IntegrationMappingSlackOptions = { is_access_management_disabled?: boolean }
+type UserIntegrationMappings = UserBase & { name?: string; login?: string }
+type IntegrationMappingPartnerItemSlack = {
+  type: 'channel'
   id: string
-  type: 'integration_mapping'
-  integration_type?: 'slack' | undefined
-  is_manually_created?: boolean | undefined
-  options?: { is_access_management_disabled?: boolean | undefined } | undefined
-  created_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  modified_by?:
-    | { id: string; type: 'user'; name?: string | undefined; login?: string | undefined }
-    | undefined
-  partner_item?:
-    | {
-        type: 'channel'
-        id: string
-        slack_workspace_id?: (string | null) | undefined
-        slack_org_id?: (string | null) | undefined
-      }
-    | undefined
-  box_item?:
-    | {
-        id: string
-        etag?: (string | null) | undefined
-        type: 'folder'
-        sequence_id?: {} | undefined
-        name?: string | undefined
-      }
-    | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
+  slack_workspace_id?: string | null
+  slack_org_id?: string | null
 }
-type IntegrationMappings = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  entries?: IntegrationMapping[] | undefined
+type IntegrationMapping = IntegrationMappingBase & {
+  integration_type?: 'slack'
+  is_manually_created?: boolean
+  options?: IntegrationMappingSlackOptions
+  created_by?: UserIntegrationMappings
+  modified_by?: UserIntegrationMappings
+  partner_item?: IntegrationMappingPartnerItemSlack
+  box_item?: FolderMini
+  created_at?: string
+  modified_at?: string
 }
+type IntegrationMappings = { limit?: bigint; next_marker?: string | null } & {
+  entries?: IntegrationMapping[]
+}
+type IntegrationMappingBoxItemSlack = { type: 'folder'; id: string }
 type IntegrationMappingSlackCreateRequest = {
-  partner_item: {
-    type: 'channel'
-    id: string
-    slack_workspace_id?: (string | null) | undefined
-    slack_org_id?: (string | null) | undefined
-  }
-  box_item: { type: 'folder'; id: string }
-  options?: { is_access_management_disabled?: boolean | undefined } | undefined
+  partner_item: IntegrationMappingPartnerItemSlack
+  box_item: IntegrationMappingBoxItemSlack
+  options?: IntegrationMappingSlackOptions
 }
-type IntegrationMappingTeams = {
+type IntegrationMappingPartnerItemTeams = {
+  type: 'channel' | 'team'
   id: string
-  type: 'integration_mapping'
-  integration_type?: 'teams' | undefined
-  is_overridden_by_manual_mapping?: boolean | undefined
-  partner_item?: { type: 'channel' | 'team'; id: string; tenant_id: string } | undefined
-  box_item?: { type: 'folder'; id: string } | undefined
-  created_at?: string | undefined
-  modified_at?: string | undefined
+  tenant_id: string
 }
-type IntegrationMappingsTeams = { entries?: IntegrationMappingTeams[] | undefined }
+type FolderReference = { type: 'folder'; id: string }
+type IntegrationMappingTeams = IntegrationMappingBase & {
+  integration_type?: 'teams'
+  is_overridden_by_manual_mapping?: boolean
+  partner_item?: IntegrationMappingPartnerItemTeams
+  box_item?: FolderReference
+  created_at?: string
+  modified_at?: string
+}
+type IntegrationMappingsTeams = { entries?: IntegrationMappingTeams[] }
+type IntegrationMappingPartnerItemTeamsCreateRequest = {
+  type: 'channel' | 'team'
+  id: string
+  tenant_id: string
+  team_id: string
+}
 type IntegrationMappingTeamsCreateRequest = {
-  partner_item: { type: 'channel' | 'team'; id: string; tenant_id: string; team_id: string }
-  box_item: { type: 'folder'; id: string }
+  partner_item: IntegrationMappingPartnerItemTeamsCreateRequest
+  box_item: FolderReference
 }
-type AiItemAsk = { id: string; type: 'file' | 'hubs'; content?: string | undefined }
-type AiDialogueHistory = {
-  prompt?: string | undefined
-  answer?: string | undefined
-  created_at?: string | undefined
-}
-type AiAsk = {
-  mode: 'multiple_item_qa' | 'single_item_qa'
-  prompt: string
-  items: AiItemAsk[]
-  dialogue_history?: AiDialogueHistory[] | undefined
-  include_citations?: boolean | undefined
-  ai_agent?: {} | undefined
-}
-type AiAgentInfo = {
-  models?:
-    | {
-        name?: string | undefined
-        provider?: string | undefined
-        supported_purpose?: string | undefined
-      }[]
-    | undefined
-  processor?: string | undefined
-}
-type AiCitation = {
-  content?: string | undefined
-  id?: string | undefined
-  type?: 'file' | undefined
-  name?: string | undefined
-}
-type AiResponseFull = {
-  answer: string
-  created_at: string
-  completion_reason?: string | undefined
-  ai_agent_info?: AiAgentInfo | undefined
-  citations?: AiCitation[] | undefined
-}
-type AiTextGen = {
-  prompt: string
-  items: { id: string; type: 'file'; content?: string | undefined }[]
-  dialogue_history?: AiDialogueHistory[] | undefined
-  ai_agent?: {} | undefined
-}
-type AiResponse = {
-  answer: string
-  created_at: string
-  completion_reason?: string | undefined
-  ai_agent_info?: AiAgentInfo | undefined
-}
+type AiItemAsk = { id: string; type: 'file' | 'hubs'; content?: string }
+type AiDialogueHistory = { prompt?: string; answer?: string; created_at?: string }
+type AiAgentReference = { type: 'ai_agent_id'; id: string }
 type AiLlmEndpointParamsOpenAi = {
   type: 'openai_params'
-  temperature?: (number | null) | undefined
-  top_p?: (number | null) | undefined
-  frequency_penalty?: (number | null) | undefined
-  presence_penalty?: (number | null) | undefined
-  stop?: (string | null) | undefined
+  temperature?: number | null
+  top_p?: number | null
+  frequency_penalty?: number | null
+  presence_penalty?: number | null
+  stop?: string | null
 }
 type AiLlmEndpointParamsGoogle = {
   type: 'google_params'
-  temperature?: (number | null) | undefined
-  top_p?: (number | null) | undefined
-  top_k?: (number | null) | undefined
+  temperature?: number | null
+  top_p?: number | null
+  top_k?: number | null
 }
 type AiLlmEndpointParamsAWS = {
   type: 'aws_params'
-  temperature?: (number | null) | undefined
-  top_p?: (number | null) | undefined
+  temperature?: number | null
+  top_p?: number | null
 }
 type AiLlmEndpointParamsIBM = {
   type: 'ibm_params'
-  temperature?: (number | null) | undefined
-  top_p?: (number | null) | undefined
-  top_k?: (number | null) | undefined
+  temperature?: number | null
+  top_p?: number | null
+  top_k?: number | null
 }
 type AiLlmEndpointParams =
   | AiLlmEndpointParamsOpenAi
   | AiLlmEndpointParamsGoogle
   | AiLlmEndpointParamsAWS
   | AiLlmEndpointParamsIBM
-type AiAgentLongTextTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  embeddings?:
-    | {
-        model?: string | undefined
-        strategy?:
-          | { id?: string | undefined; num_tokens_per_chunk?: number | undefined }
-          | undefined
-      }
-    | undefined
+type AiAgentBasicTextToolBase = {
+  model?: string
+  num_tokens_for_completion?: number
+  llm_endpoint_params?: AiLlmEndpointParams
 }
-type AiAgentBasicTextTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
+type AiAgentBasicTextTool = AiAgentBasicTextToolBase & {
+  system_message?: string
+  prompt_template?: string
+}
+type AiAgentLongTextTool = AiAgentBasicTextTool & {
+  embeddings?: { model?: string; strategy?: { id?: string; num_tokens_per_chunk?: number } }
 }
 type AiAgentSpreadsheetTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
+  model?: string
+  num_tokens_for_completion?: number
+  llm_endpoint_params?: AiLlmEndpointParams
 }
 type AiAgentAsk = {
   type: 'ai_agent_ask'
-  long_text?: AiAgentLongTextTool | undefined
-  basic_text?: AiAgentBasicTextTool | undefined
-  spreadsheet?: AiAgentSpreadsheetTool | undefined
-  long_text_multi?: AiAgentLongTextTool | undefined
-  basic_text_multi?: AiAgentBasicTextTool | undefined
-  basic_image?: AiAgentBasicTextTool | undefined
-  basic_image_multi?: AiAgentBasicTextTool | undefined
+  long_text?: AiAgentLongTextTool
+  basic_text?: AiAgentBasicTextTool
+  spreadsheet?: AiAgentSpreadsheetTool
+  long_text_multi?: AiAgentLongTextTool
+  basic_text_multi?: AiAgentBasicTextTool
+  basic_image?: AiAgentBasicTextTool
+  basic_image_multi?: AiAgentBasicTextTool
 }
-type AiAgentBasicGenTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  embeddings?:
-    | {
-        model?: string | undefined
-        strategy?:
-          | { id?: string | undefined; num_tokens_per_chunk?: number | undefined }
-          | undefined
-      }
-    | undefined
-  content_template?: string | undefined
+type AiAskAgent = AiAgentReference | AiAgentAsk
+type AiAsk = {
+  mode: 'multiple_item_qa' | 'single_item_qa'
+  prompt: string
+  items: AiItemAsk[]
+  dialogue_history?: AiDialogueHistory[]
+  include_citations?: boolean
+  ai_agent?: AiAskAgent
 }
-type AiAgentTextGen = { type: 'ai_agent_text_gen'; basic_gen?: AiAgentBasicGenTool | undefined }
+type AiAgentInfo = {
+  models?: { name?: string; provider?: string; supported_purpose?: string }[]
+  processor?: string
+}
+type AiResponse = {
+  answer: string
+  created_at: string
+  completion_reason?: string
+  ai_agent_info?: AiAgentInfo
+}
+type AiCitation = { content?: string; id?: string; type?: 'file'; name?: string }
+type AiResponseFull = AiResponse & { citations?: AiCitation[] }
+type AiAgentBasicTextToolTextGen = AiAgentBasicTextToolBase & {
+  system_message?: string
+  prompt_template?: string
+}
+type AiAgentLongTextToolTextGen = AiAgentBasicTextToolTextGen & {
+  embeddings?: { model?: string; strategy?: { id?: string; num_tokens_per_chunk?: number } }
+}
+type AiAgentBasicGenTool = AiAgentLongTextToolTextGen & { content_template?: string }
+type AiAgentTextGen = { type: 'ai_agent_text_gen'; basic_gen?: AiAgentBasicGenTool }
+type AiTextGenAgent = AiAgentReference | AiAgentTextGen
+type AiTextGen = {
+  prompt: string
+  items: { id: string; type: 'file'; content?: string }[]
+  dialogue_history?: AiDialogueHistory[]
+  ai_agent?: AiTextGenAgent
+}
 type AiAgentExtract = {
   type: 'ai_agent_extract'
-  long_text?: AiAgentLongTextTool | undefined
-  basic_text?: AiAgentBasicTextTool | undefined
-  basic_image?: AiAgentBasicTextTool | undefined
+  long_text?: AiAgentLongTextTool
+  basic_text?: AiAgentBasicTextTool
+  basic_image?: AiAgentBasicTextTool
 }
 type AiAgentExtractStructured = {
   type: 'ai_agent_extract_structured'
-  long_text?: AiAgentLongTextTool | undefined
-  basic_text?: AiAgentBasicTextTool | undefined
-  basic_image?: AiAgentBasicTextTool | undefined
+  long_text?: AiAgentLongTextTool
+  basic_text?: AiAgentBasicTextTool
+  basic_image?: AiAgentBasicTextTool
 }
 type AiAgent = AiAgentAsk | AiAgentTextGen | AiAgentExtract | AiAgentExtractStructured
-type AiItemBase = { id: string; type: 'file'; content?: string | undefined }
-type AiExtract = { prompt: string; items: AiItemBase[]; ai_agent?: {} | undefined }
+type AiItemBase = { id: string; type: 'file'; content?: string }
+type AiExtractAgent = AiAgentReference | AiAgentExtract
+type AiExtract = { prompt: string; items: AiItemBase[]; ai_agent?: AiExtractAgent }
 type AiExtractFieldOption = { key: string }
 type AiExtractSubField = {
   key: string
-  description?: string | undefined
-  displayName?: string | undefined
-  prompt?: string | undefined
-  type?: string | undefined
-  options?: AiExtractFieldOption[] | undefined
+  description?: string
+  displayName?: string
+  prompt?: string
+  type?: string
+  options?: AiExtractFieldOption[]
 }
-type AiTaxonomyReference = {
-  type?: 'taxonomy' | undefined
-  taxonomy_key?: string | undefined
-  namespace?: string | undefined
-}
-type AiTaxonomyFileReference = {
-  type?: 'file' | undefined
-  taxonomy_key?: string | undefined
-  id?: string | undefined
-}
+type AiOptionsRules = { multi_select?: boolean; selectable_levels?: number[] }
+type AiExtractStructuredAgent = AiAgentReference | AiAgentExtractStructured
+type AiTaxonomyReference = { type?: 'taxonomy'; taxonomy_key?: string; namespace?: string }
+type AiTaxonomyFileReference = { type?: 'file'; taxonomy_key?: string; id?: string }
 type AiTaxonomySource = AiTaxonomyReference | AiTaxonomyFileReference
 type AiExtractStructured = {
   items: AiItemBase[]
-  metadata_template?:
-    | {
-        template_key?: string | undefined
-        type?: 'metadata_template' | undefined
-        scope?: string | undefined
-      }
-    | undefined
-  fields?:
-    | {
-        key: string
-        description?: string | undefined
-        displayName?: string | undefined
-        prompt?: string | undefined
-        type?: string | undefined
-        options?: { key: string }[] | undefined
-        fields?: AiExtractSubField[] | undefined
-        taxonomy_key?: string | undefined
-        namespace?: string | undefined
-        options_rules?:
-          | { multi_select?: boolean | undefined; selectable_levels?: number[] | undefined }
-          | undefined
-      }[]
-    | undefined
-  ai_agent?: {} | undefined
-  include_confidence_score?: boolean | undefined
-  include_reference?: boolean | undefined
-  taxonomy_sources?: AiTaxonomySource[] | undefined
+  metadata_template?: { template_key?: string; type?: 'metadata_template'; scope?: string }
+  fields?: {
+    key: string
+    description?: string
+    displayName?: string
+    prompt?: string
+    type?: string
+    options?: { key: string }[]
+    fields?: AiExtractSubField[]
+    taxonomy_key?: string
+    namespace?: string
+    options_rules?: AiOptionsRules
+  }[]
+  ai_agent?: AiExtractStructuredAgent
+  include_confidence_score?: boolean
+  include_reference?: boolean
+  taxonomy_sources?: AiTaxonomySource[]
 }
-type AiExtractResponse = { [x: string]: { [x: string]: unknown } }
+type AiExtractResponse = { [key: string]: any }
 type AiExtractStructuredResponse = {
   answer: AiExtractResponse
   created_at: string
-  completion_reason?: string | undefined
-  confidence_score?: { [x: string]: { [x: string]: unknown } } | undefined
-  reference?: { [x: string]: { [x: string]: unknown } } | undefined
-  ai_agent_info?: AiAgentInfo | undefined
+  completion_reason?: string
+  confidence_score?: { [key: string]: any }
+  reference?: { [key: string]: any }
+  ai_agent_info?: AiAgentInfo
 }
-type GroupBase = { id: string; type: 'group' }
 type AiAgentAllowedEntity = UserBase | GroupBase
-type AiStudioAgentLongTextToolResponse = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  embeddings?:
-    | {
-        model?: string | undefined
-        strategy?:
-          | { id?: string | undefined; num_tokens_per_chunk?: number | undefined }
-          | undefined
-      }
-    | undefined
-  is_custom_instructions_included?: boolean | undefined
-  warnings?: string[] | undefined
+type AiSingleAgentResponse = {
+  id: string
+  type?: 'ai_agent'
+  origin: string
+  name: string
+  access_state: string
+  created_by?: UserBase
+  created_at?: string
+  modified_by?: UserBase
+  modified_at?: string
+  icon_reference?: string
+  allowed_entities?: AiAgentAllowedEntity[]
 }
-type AiStudioAgentBasicTextToolResponse = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  is_custom_instructions_included?: boolean | undefined
-  warnings?: string[] | undefined
+type AiStudioAgentLongTextTool = AiAgentLongTextTool & { is_custom_instructions_included?: boolean }
+type AiStudioAgentLongTextToolResponse = AiStudioAgentLongTextTool & { warnings?: string[] }
+type AiStudioAgentBasicTextTool = AiAgentBasicTextTool & {
+  is_custom_instructions_included?: boolean
 }
-type AiStudioAgentSpreadsheetToolResponse = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  warnings?: string[] | undefined
-}
+type AiStudioAgentBasicTextToolResponse = AiStudioAgentBasicTextTool & { warnings?: string[] }
+type AiStudioAgentSpreadsheetTool = AiAgentSpreadsheetTool & { [key: string]: unknown }
+type AiStudioAgentSpreadsheetToolResponse = AiStudioAgentSpreadsheetTool & { warnings?: string[] }
 type AiStudioAgentAskResponse = {
   type: 'ai_agent_ask'
   access_state: string
   description: string
-  custom_instructions?: (string | null) | undefined
-  suggested_questions?: string[] | undefined
-  long_text?: AiStudioAgentLongTextToolResponse | undefined
-  basic_text?: AiStudioAgentBasicTextToolResponse | undefined
-  basic_image?: AiStudioAgentBasicTextToolResponse | undefined
-  spreadsheet?: AiStudioAgentSpreadsheetToolResponse | undefined
-  long_text_multi?: AiStudioAgentLongTextToolResponse | undefined
-  basic_text_multi?: AiStudioAgentBasicTextToolResponse | undefined
-  basic_image_multi?: AiStudioAgentBasicTextToolResponse | undefined
+  custom_instructions?: string | null
+  suggested_questions?: string[]
+  long_text?: AiStudioAgentLongTextToolResponse
+  basic_text?: AiStudioAgentBasicTextToolResponse
+  basic_image?: AiStudioAgentBasicTextToolResponse
+  spreadsheet?: AiStudioAgentSpreadsheetToolResponse
+  long_text_multi?: AiStudioAgentLongTextToolResponse
+  basic_text_multi?: AiStudioAgentBasicTextToolResponse
+  basic_image_multi?: AiStudioAgentBasicTextToolResponse
 }
-type AiStudioAgentBasicGenToolResponse = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  embeddings?:
-    | {
-        model?: string | undefined
-        strategy?:
-          | { id?: string | undefined; num_tokens_per_chunk?: number | undefined }
-          | undefined
-      }
-    | undefined
-  content_template?: string | undefined
-  is_custom_instructions_included?: boolean | undefined
-  warnings?: string[] | undefined
-}
+type AiStudioAgentBasicGenTool = AiAgentBasicGenTool & { is_custom_instructions_included?: boolean }
+type AiStudioAgentBasicGenToolResponse = AiStudioAgentBasicGenTool & { warnings?: string[] }
 type AiStudioAgentTextGenResponse = {
   type: 'ai_agent_text_gen'
   access_state: string
   description: string
-  custom_instructions?: (string | null) | undefined
-  suggested_questions?: string[] | undefined
-  basic_gen?: AiStudioAgentBasicGenToolResponse | undefined
+  custom_instructions?: string | null
+  suggested_questions?: string[]
+  basic_gen?: AiStudioAgentBasicGenToolResponse
 }
 type AiStudioAgentExtractResponse = {
   type: 'ai_agent_extract'
   access_state: string
   description: string
-  custom_instructions?: (string | null) | undefined
-  long_text?: AiStudioAgentLongTextToolResponse | undefined
-  basic_text?: AiStudioAgentBasicTextToolResponse | undefined
-  basic_image?: AiStudioAgentBasicTextToolResponse | undefined
+  custom_instructions?: string | null
+  long_text?: AiStudioAgentLongTextToolResponse
+  basic_text?: AiStudioAgentBasicTextToolResponse
+  basic_image?: AiStudioAgentBasicTextToolResponse
 }
-type AiSingleAgentResponseFull = {
-  id: string
-  type?: 'ai_agent' | undefined
-  origin: string
-  name: string
-  access_state: string
-  created_by?: { id: string; type: 'user' } | undefined
-  created_at?: string | undefined
-  modified_by?: { id: string; type: 'user' } | undefined
-  modified_at?: string | undefined
-  icon_reference?: string | undefined
-  allowed_entities?: AiAgentAllowedEntity[] | undefined
-  ask?: AiStudioAgentAskResponse | undefined
-  text_gen?: AiStudioAgentTextGenResponse | undefined
-  extract?: AiStudioAgentExtractResponse | undefined
+type AiSingleAgentResponseFull = AiSingleAgentResponse & {
+  ask?: AiStudioAgentAskResponse
+  text_gen?: AiStudioAgentTextGenResponse
+  extract?: AiStudioAgentExtractResponse
 }
 type AiMultipleAgentResponse = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: AiSingleAgentResponseFull[] | undefined
-}
-type AiStudioAgentLongTextTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  embeddings?:
-    | {
-        model?: string | undefined
-        strategy?:
-          | { id?: string | undefined; num_tokens_per_chunk?: number | undefined }
-          | undefined
-      }
-    | undefined
-  is_custom_instructions_included?: boolean | undefined
-}
-type AiStudioAgentBasicTextTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  is_custom_instructions_included?: boolean | undefined
-}
-type AiStudioAgentSpreadsheetTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: AiSingleAgentResponseFull[] }
 type AiStudioAgentAsk = {
   type: 'ai_agent_ask'
   access_state: string
   description: string
-  custom_instructions?: (string | null) | undefined
-  suggested_questions?: string[] | undefined
-  long_text?: AiStudioAgentLongTextTool | undefined
-  basic_text?: AiStudioAgentBasicTextTool | undefined
-  basic_image?: AiStudioAgentBasicTextTool | undefined
-  spreadsheet?: AiStudioAgentSpreadsheetTool | undefined
-  long_text_multi?: AiStudioAgentLongTextTool | undefined
-  basic_text_multi?: AiStudioAgentBasicTextTool | undefined
-  basic_image_multi?: AiStudioAgentBasicTextTool | undefined
-}
-type AiStudioAgentBasicGenTool = {
-  model?: string | undefined
-  num_tokens_for_completion?: number | undefined
-  llm_endpoint_params?: AiLlmEndpointParams | undefined
-  system_message?: string | undefined
-  prompt_template?: string | undefined
-  embeddings?:
-    | {
-        model?: string | undefined
-        strategy?:
-          | { id?: string | undefined; num_tokens_per_chunk?: number | undefined }
-          | undefined
-      }
-    | undefined
-  content_template?: string | undefined
-  is_custom_instructions_included?: boolean | undefined
+  custom_instructions?: string | null
+  suggested_questions?: string[]
+  long_text?: AiStudioAgentLongTextTool
+  basic_text?: AiStudioAgentBasicTextTool
+  basic_image?: AiStudioAgentBasicTextTool
+  spreadsheet?: AiStudioAgentSpreadsheetTool
+  long_text_multi?: AiStudioAgentLongTextTool
+  basic_text_multi?: AiStudioAgentBasicTextTool
+  basic_image_multi?: AiStudioAgentBasicTextTool
 }
 type AiStudioAgentTextGen = {
   type: 'ai_agent_text_gen'
   access_state: string
   description: string
-  custom_instructions?: (string | null) | undefined
-  suggested_questions?: string[] | undefined
-  basic_gen?: AiStudioAgentBasicGenTool | undefined
+  custom_instructions?: string | null
+  suggested_questions?: string[]
+  basic_gen?: AiStudioAgentBasicGenTool
 }
 type AiStudioAgentExtract = {
   type: 'ai_agent_extract'
   access_state: string
   description: string
-  custom_instructions?: (string | null) | undefined
-  long_text?: AiStudioAgentLongTextTool | undefined
-  basic_text?: AiStudioAgentBasicTextTool | undefined
-  basic_image?: AiStudioAgentBasicTextTool | undefined
+  custom_instructions?: string | null
+  long_text?: AiStudioAgentLongTextTool
+  basic_text?: AiStudioAgentBasicTextTool
+  basic_image?: AiStudioAgentBasicTextTool
 }
 type CreateAiAgent = {
   type: 'ai_agent'
   name: string
   access_state: string
-  icon_reference?: string | undefined
-  allowed_entities?: AiAgentAllowedEntity[] | undefined
-  ask?: AiStudioAgentAsk | undefined
-  text_gen?: AiStudioAgentTextGen | undefined
-  extract?: AiStudioAgentExtract | undefined
+  icon_reference?: string
+  allowed_entities?: AiAgentAllowedEntity[]
+  ask?: AiStudioAgentAsk
+  text_gen?: AiStudioAgentTextGen
+  extract?: AiStudioAgentExtract
 }
-type MetadataTaxonomyLevel = {
-  displayName?: string | undefined
-  description?: string | undefined
-  level?: number | undefined
-}
+type MetadataTaxonomyLevel = { displayName?: string; description?: string; level?: number }
 type MetadataTaxonomy = {
   id: string
-  key?: string | undefined
+  key?: string
   displayName: string
   namespace: string
-  levels?: MetadataTaxonomyLevel[] | undefined
+  levels?: MetadataTaxonomyLevel[]
 }
 type MetadataTaxonomies = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: MetadataTaxonomy[] | undefined
-}
-type MetadataTaxonomyLevels = { entries?: MetadataTaxonomyLevel[] | undefined }
-type MetadataTaxonomyAncestor = {
-  id?: string | undefined
-  displayName?: string | undefined
-  level?: number | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: MetadataTaxonomy[] }
+type MetadataTaxonomyLevels = { entries?: MetadataTaxonomyLevel[] }
+type MetadataTaxonomyAncestor = { id?: string; displayName?: string; level?: number }
 type MetadataTaxonomyNode = {
   id: string
   displayName: string
   level: number
-  parentId?: string | undefined
-  nodePath?: string[] | undefined
-  ancestors?: MetadataTaxonomyAncestor[] | undefined
+  parentId?: string
+  nodePath?: string[]
+  ancestors?: MetadataTaxonomyAncestor[]
 }
 type MetadataTaxonomyNodes = {
-  limit?: bigint | undefined
-  next_marker?: (string | null) | undefined
-  prev_marker?: (string | null) | undefined
-  entries?: MetadataTaxonomyNode[] | undefined
-}
+  limit?: bigint
+  next_marker?: string | null
+  prev_marker?: string | null
+} & { entries?: MetadataTaxonomyNode[] }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -2861,13 +2310,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 response_type: 'code'
                 client_id: string
-                redirect_uri?: string | undefined
-                state?: string | undefined
-                scope?: string | undefined
+                redirect_uri?: string
+                state?: string
+                scope?: string
               }
             }
-            output: string
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -2875,13 +2324,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 response_type: 'code'
                 client_id: string
-                redirect_uri?: string | undefined
-                state?: string | undefined
-                scope?: string | undefined
+                redirect_uri?: string
+                state?: string
+                scope?: string
               }
             }
-            output: string
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -2889,19 +2338,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oauth2/token': {
       $post:
         | {
-            input: { json: PostOAuth2Token } & { form: PostOAuth2Token }
+            input: { form: PostOAuth2Token }
             output: AccessToken
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: PostOAuth2Token } & { form: PostOAuth2Token }
+            input: { form: PostOAuth2Token }
             output: OAuth2Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: PostOAuth2Token } & { form: PostOAuth2Token }
+            input: { form: PostOAuth2Token }
             output: OAuth2Error
             outputFormat: 'json'
             status: 200
@@ -2911,25 +2360,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oauth2/token#refresh': {
       $post:
         | {
-            input: { json: PostOAuth2TokenRefreshAccessToken } & {
-              form: PostOAuth2TokenRefreshAccessToken
-            }
+            input: { form: PostOAuth2TokenRefreshAccessToken }
             output: AccessToken
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: PostOAuth2TokenRefreshAccessToken } & {
-              form: PostOAuth2TokenRefreshAccessToken
-            }
+            input: { form: PostOAuth2TokenRefreshAccessToken }
             output: OAuth2Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: PostOAuth2TokenRefreshAccessToken } & {
-              form: PostOAuth2TokenRefreshAccessToken
-            }
+            input: { form: PostOAuth2TokenRefreshAccessToken }
             output: OAuth2Error
             outputFormat: 'json'
             status: 200
@@ -2938,20 +2381,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/oauth2/revoke': {
       $post:
+        | { input: { form: PostOAuth2Revoke }; output: {}; outputFormat: string; status: 200 }
         | {
-            input: { json: PostOAuth2Revoke } & { form: PostOAuth2Revoke }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { json: PostOAuth2Revoke } & { form: PostOAuth2Revoke }
+            input: { form: PostOAuth2Revoke }
             output: OAuth2Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: PostOAuth2Revoke } & { form: PostOAuth2Revoke }
+            input: { form: PostOAuth2Revoke }
             output: OAuth2Error
             outputFormat: 'json'
             status: 200
@@ -2961,84 +2399,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/files/:file_id': {
       $get:
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: {
-                'if-none-match'?: string | undefined
-                boxapi?: string | undefined
-                'x-rep-hints'?: (string | null) | undefined
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi?: string; 'x-rep-hints'?: string | null }
             }
             output: FileFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: {
-                'if-none-match'?: string | undefined
-                boxapi?: string | undefined
-                'x-rep-hints'?: (string | null) | undefined
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi?: string; 'x-rep-hints'?: string | null }
             }
             output: {}
             outputFormat: string
             status: 304
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: {
-                'if-none-match'?: string | undefined
-                boxapi?: string | undefined
-                'x-rep-hints'?: (string | null) | undefined
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi?: string; 'x-rep-hints'?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: {
-                'if-none-match'?: string | undefined
-                boxapi?: string | undefined
-                'x-rep-hints'?: (string | null) | undefined
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi?: string; 'x-rep-hints'?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: {
-                'if-none-match'?: string | undefined
-                boxapi?: string | undefined
-                'x-rep-hints'?: (string | null) | undefined
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi?: string; 'x-rep-hints'?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: {
-                'if-none-match'?: string | undefined
-                boxapi?: string | undefined
-                'x-rep-hints'?: (string | null) | undefined
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi?: string; 'x-rep-hints'?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
             status: 415
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: {
-                'if-none-match'?: string | undefined
-                boxapi?: string | undefined
-                'x-rep-hints'?: (string | null) | undefined
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi?: string; 'x-rep-hints'?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -3046,40 +2456,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: TrashFileRestored
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
@@ -3087,36 +2497,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: FileFull
@@ -3124,36 +2528,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: ClientError
@@ -3161,36 +2559,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: ClientError
@@ -3198,36 +2590,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: ClientError
@@ -3235,36 +2621,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: ClientError
@@ -3272,36 +2652,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: ClientError
@@ -3309,36 +2683,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 405
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: ClientError
@@ -3346,36 +2714,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 412
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
             } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                lock?:
-                  | ({
-                      access?: 'lock' | undefined
-                      expires_at?: string | undefined
-                      is_download_prevented?: boolean | undefined
-                    } | null)
-                  | undefined
-                disposition_at?: string | undefined
-                permissions?: { can_download?: 'open' | 'company' | undefined } | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                tags?: string[] | undefined
+                name?: string
+                description?: string
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                } | null
+                lock?: {
+                  access?: 'lock'
+                  expires_at?: string
+                  is_download_prevented?: boolean
+                } | null
+                disposition_at?: string
+                permissions?: { can_download?: 'open' | 'company' }
+                collections?: { id?: string; type?: string }[] | null
+                tags?: string[]
               }
             }
             output: ClientError
@@ -3384,37 +2746,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { file_id: string } } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { file_id: string } } & { header: { 'if-match'?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { file_id: string } } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { file_id: string } } & { header: { 'if-match'?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { file_id: string } } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { file_id: string } } & { header: { 'if-match'?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { file_id: string } } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { file_id: string } } & { header: { 'if-match'?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { param: { file_id: string } } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { file_id: string } } & { header: { 'if-match'?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 412
           }
         | {
-            input: { param: { file_id: string } } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { file_id: string } } & { header: { 'if-match'?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -3425,11 +2787,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                limit?: bigint | undefined
-                marker?: string | undefined
-                application_type?: string | undefined
-              }
+              query: { limit?: unknown; marker?: string; application_type?: string }
             }
             output: AppItemAssociations
             outputFormat: 'json'
@@ -3437,11 +2795,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                limit?: bigint | undefined
-                marker?: string | undefined
-                application_type?: string | undefined
-              }
+              query: { limit?: unknown; marker?: string; application_type?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -3449,11 +2803,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                limit?: bigint | undefined
-                marker?: string | undefined
-                application_type?: string | undefined
-              }
+              query: { limit?: unknown; marker?: string; application_type?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -3465,72 +2815,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_id: string } } & {
-              query: { version?: string | undefined; access_token?: string | undefined }
-            } & { header: { range?: string | undefined; boxapi?: string | undefined } }
-            output: File
-            outputFormat: 'text'
+              query: { version?: string; access_token?: string }
+            } & { header: { range?: string; boxapi?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { file_id: string } } & {
-              query: { version?: string | undefined; access_token?: string | undefined }
-            } & { header: { range?: string | undefined; boxapi?: string | undefined } }
+              query: { version?: string; access_token?: string }
+            } & { header: { range?: string; boxapi?: string } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
             input: { param: { file_id: string } } & {
-              query: { version?: string | undefined; access_token?: string | undefined }
-            } & { header: { range?: string | undefined; boxapi?: string | undefined } }
+              query: { version?: string; access_token?: string }
+            } & { header: { range?: string; boxapi?: string } }
             output: {}
             outputFormat: string
             status: 302
           }
         | {
             input: { param: { file_id: string } } & {
-              query: { version?: string | undefined; access_token?: string | undefined }
-            } & { header: { range?: string | undefined; boxapi?: string | undefined } }
+              query: { version?: string; access_token?: string }
+            } & { header: { range?: string; boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $post:
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined; 'content-md5'?: string | undefined }
-            } & {
-              form: {
-                attributes: { name: string; content_modified_at?: string | undefined }
-                file: File
-              }
-            }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string; 'content-md5'?: string }
+            } & { form: { attributes: { name: string; content_modified_at?: string }; file: File } }
             output: Files
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined; 'content-md5'?: string | undefined }
-            } & {
-              form: {
-                attributes: { name: string; content_modified_at?: string | undefined }
-                file: File
-              }
-            }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string; 'content-md5'?: string }
+            } & { form: { attributes: { name: string; content_modified_at?: string }; file: File } }
             output: ClientError
             outputFormat: 'json'
             status: 412
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              header: { 'if-match'?: string | undefined; 'content-md5'?: string | undefined }
-            } & {
-              form: {
-                attributes: { name: string; content_modified_at?: string | undefined }
-                file: File
-              }
-            }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string; 'content-md5'?: string }
+            } & { form: { attributes: { name: string; content_modified_at?: string }; file: File } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -3540,52 +2875,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/files/content': {
       $options:
         | {
-            input: {
-              json: {
-                name?: string | undefined
-                size?: number | undefined
-                parent?: { id?: string | undefined } | undefined
-              }
-            }
+            input: { json: { name?: string; size?: number; parent?: { id?: string } } }
             output: UploadUrl
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              json: {
-                name?: string | undefined
-                size?: number | undefined
-                parent?: { id?: string | undefined } | undefined
-              }
-            }
+            input: { json: { name?: string; size?: number; parent?: { id?: string } } }
             output: ConflictError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: {
-              json: {
-                name?: string | undefined
-                size?: number | undefined
-                parent?: { id?: string | undefined } | undefined
-              }
-            }
+            input: { json: { name?: string; size?: number; parent?: { id?: string } } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $post:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'content-md5'?: string | undefined }
-            } & {
+            input: { query: { fields?: unknown } } & { header: { 'content-md5'?: string } } & {
               form: {
                 attributes: {
                   name: string
                   parent: { id: string }
-                  content_created_at?: string | undefined
-                  content_modified_at?: string | undefined
+                  content_created_at?: string
+                  content_modified_at?: string
                 }
                 file: File
               }
@@ -3595,15 +2910,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'content-md5'?: string | undefined }
-            } & {
+            input: { query: { fields?: unknown } } & { header: { 'content-md5'?: string } } & {
               form: {
                 attributes: {
                   name: string
                   parent: { id: string }
-                  content_created_at?: string | undefined
-                  content_modified_at?: string | undefined
+                  content_created_at?: string
+                  content_modified_at?: string
                 }
                 file: File
               }
@@ -3613,15 +2926,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'content-md5'?: string | undefined }
-            } & {
+            input: { query: { fields?: unknown } } & { header: { 'content-md5'?: string } } & {
               form: {
                 attributes: {
                   name: string
                   parent: { id: string }
-                  content_created_at?: string | undefined
-                  content_modified_at?: string | undefined
+                  content_created_at?: string
+                  content_modified_at?: string
                 }
                 file: File
               }
@@ -3631,15 +2942,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'content-md5'?: string | undefined }
-            } & {
+            input: { query: { fields?: unknown } } & { header: { 'content-md5'?: string } } & {
               form: {
                 attributes: {
                   name: string
                   parent: { id: string }
-                  content_created_at?: string | undefined
-                  content_modified_at?: string | undefined
+                  content_created_at?: string
+                  content_modified_at?: string
                 }
                 file: File
               }
@@ -3649,15 +2958,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'content-md5'?: string | undefined }
-            } & {
+            input: { query: { fields?: unknown } } & { header: { 'content-md5'?: string } } & {
               form: {
                 attributes: {
                   name: string
                   parent: { id: string }
-                  content_created_at?: string | undefined
-                  content_modified_at?: string | undefined
+                  content_created_at?: string
+                  content_modified_at?: string
                 }
                 file: File
               }
@@ -3712,7 +3019,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { file_id: string } } & {
-              json: { file_size: bigint; file_name?: string | undefined }
+              json: { file_size: bigint; file_name?: string }
             }
             output: UploadSession
             outputFormat: 'json'
@@ -3720,7 +3027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: { file_size: bigint; file_name?: string | undefined }
+              json: { file_size: bigint; file_name?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -3728,7 +3035,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: { file_size: bigint; file_name?: string | undefined }
+              json: { file_size: bigint; file_name?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -3754,7 +3061,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { upload_session_id: string } } & {
               header: { digest: string; 'content-range': string }
-            } & { json: File }
+            }
             output: UploadedPart
             outputFormat: 'json'
             status: 200
@@ -3762,7 +3069,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { upload_session_id: string } } & {
               header: { digest: string; 'content-range': string }
-            } & { json: File }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 409
@@ -3770,7 +3077,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { upload_session_id: string } } & {
               header: { digest: string; 'content-range': string }
-            } & { json: File }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 412
@@ -3778,7 +3085,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { upload_session_id: string } } & {
               header: { digest: string; 'content-range': string }
-            } & { json: File }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 416
@@ -3786,7 +3093,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { upload_session_id: string } } & {
               header: { digest: string; 'content-range': string }
-            } & { json: File }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -3810,7 +3117,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { upload_session_id: string } } & {
-              query: { offset?: bigint | undefined; limit?: bigint | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: UploadParts
             outputFormat: 'json'
@@ -3818,7 +3125,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { upload_session_id: string } } & {
-              query: { offset?: bigint | undefined; limit?: bigint | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -3852,11 +3159,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { upload_session_id: string } } & {
-              header: {
-                digest: string
-                'if-match'?: string | undefined
-                'if-none-match'?: string | undefined
-              }
+              header: { digest: string; 'if-match'?: string; 'if-none-match'?: string }
             } & { json: { parts: UploadPart[] } }
             output: Files
             outputFormat: 'json'
@@ -3864,11 +3167,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { upload_session_id: string } } & {
-              header: {
-                digest: string
-                'if-match'?: string | undefined
-                'if-none-match'?: string | undefined
-              }
+              header: { digest: string; 'if-match'?: string; 'if-none-match'?: string }
             } & { json: { parts: UploadPart[] } }
             output: {}
             outputFormat: string
@@ -3876,11 +3175,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { upload_session_id: string } } & {
-              header: {
-                digest: string
-                'if-match'?: string | undefined
-                'if-none-match'?: string | undefined
-              }
+              header: { digest: string; 'if-match'?: string; 'if-none-match'?: string }
             } & { json: { parts: UploadPart[] } }
             output: ClientError
             outputFormat: 'json'
@@ -3888,11 +3183,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { upload_session_id: string } } & {
-              header: {
-                digest: string
-                'if-match'?: string | undefined
-                'if-none-match'?: string | undefined
-              }
+              header: { digest: string; 'if-match'?: string; 'if-none-match'?: string }
             } & { json: { parts: UploadPart[] } }
             output: ClientError
             outputFormat: 'json'
@@ -3900,11 +3191,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { upload_session_id: string } } & {
-              header: {
-                digest: string
-                'if-match'?: string | undefined
-                'if-none-match'?: string | undefined
-              }
+              header: { digest: string; 'if-match'?: string; 'if-none-match'?: string }
             } & { json: { parts: UploadPart[] } }
             output: ClientError
             outputFormat: 'json'
@@ -3912,11 +3199,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { upload_session_id: string } } & {
-              header: {
-                digest: string
-                'if-match'?: string | undefined
-                'if-none-match'?: string | undefined
-              }
+              header: { digest: string; 'if-match'?: string; 'if-none-match'?: string }
             } & { json: { parts: UploadPart[] } }
             output: ClientError
             outputFormat: 'json'
@@ -3927,84 +3210,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/files/:file_id/copy': {
       $post:
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: {
-                name?: string | undefined
-                version?: string | undefined
-                parent: { id: string }
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; version?: string; parent: { id: string } }
             }
             output: FileFull
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: {
-                name?: string | undefined
-                version?: string | undefined
-                parent: { id: string }
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; version?: string; parent: { id: string } }
             }
             output: {}
             outputFormat: string
             status: 304
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: {
-                name?: string | undefined
-                version?: string | undefined
-                parent: { id: string }
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; version?: string; parent: { id: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: {
-                name?: string | undefined
-                version?: string | undefined
-                parent: { id: string }
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; version?: string; parent: { id: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: {
-                name?: string | undefined
-                version?: string | undefined
-                parent: { id: string }
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; version?: string; parent: { id: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: {
-                name?: string | undefined
-                version?: string | undefined
-                parent: { id: string }
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; version?: string; parent: { id: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: {
-                name?: string | undefined
-                version?: string | undefined
-                parent: { id: string }
-              }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; version?: string; parent: { id: string } }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4017,36 +3272,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
               query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
+                min_height?: unknown
+                min_width?: unknown
+                max_height?: unknown
+                max_width?: unknown
               }
             }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
               query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
-              }
-            }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
-              query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
+                min_height?: unknown
+                min_width?: unknown
+                max_height?: unknown
+                max_width?: unknown
               }
             }
             output: {}
@@ -4056,10 +3298,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
               query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
+                min_height?: unknown
+                min_width?: unknown
+                max_height?: unknown
+                max_width?: unknown
               }
             }
             output: {}
@@ -4069,10 +3311,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
               query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
+                min_height?: unknown
+                min_width?: unknown
+                max_height?: unknown
+                max_width?: unknown
               }
             }
             output: ClientError
@@ -4082,10 +3324,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
               query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
+                min_height?: unknown
+                min_width?: unknown
+                max_height?: unknown
+                max_width?: unknown
               }
             }
             output: ClientError
@@ -4095,10 +3337,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
               query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
+                min_height?: unknown
+                min_width?: unknown
+                max_height?: unknown
+                max_width?: unknown
               }
             }
             output: ClientError
@@ -4108,10 +3350,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string; extension: 'png' | 'jpg' } } & {
               query: {
-                min_height?: number | undefined
-                min_width?: number | undefined
-                max_height?: number | undefined
-                max_width?: number | undefined
+                min_height?: unknown
+                min_width?: unknown
+                max_height?: unknown
+                max_width?: unknown
               }
             }
             output: ClientError
@@ -4124,11 +3366,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; marker?: string }
             }
             output: Collaborations
             outputFormat: 'json'
@@ -4136,11 +3374,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; marker?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4152,11 +3386,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; offset?: unknown }
             }
             output: Comments
             outputFormat: 'json'
@@ -4164,11 +3394,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; offset?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4213,19 +3439,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/files/:file_id/trash': {
       $get:
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } }
             output: TrashFile
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -4250,11 +3476,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; offset?: unknown }
             }
             output: FileVersions
             outputFormat: 'json'
@@ -4262,11 +3484,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; offset?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4278,7 +3496,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_id: string; file_version_id: string } } & {
-              query: { fields?: string[] | undefined }
+              query: { fields?: unknown }
             }
             output: FileVersionFull
             outputFormat: 'json'
@@ -4286,7 +3504,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string; file_version_id: string } } & {
-              query: { fields?: string[] | undefined }
+              query: { fields?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4295,7 +3513,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { file_id: string; file_version_id: string } } & {
-              header: { 'if-match'?: string | undefined }
+              header: { 'if-match'?: string }
             }
             output: {}
             outputFormat: string
@@ -4303,7 +3521,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string; file_version_id: string } } & {
-              header: { 'if-match'?: string | undefined }
+              header: { 'if-match'?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4312,7 +3530,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { file_id: string; file_version_id: string } } & {
-              json: { trashed_at?: (string | null) | undefined }
+              json: { trashed_at?: string | null }
             }
             output: FileVersionFull
             outputFormat: 'json'
@@ -4320,7 +3538,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string; file_version_id: string } } & {
-              json: { trashed_at?: (string | null) | undefined }
+              json: { trashed_at?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4331,16 +3549,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/files/:file_id/versions/current': {
       $post:
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: { id?: string | undefined; type?: 'file_version' | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { id?: string; type?: 'file_version' }
             }
             output: FileVersionFull
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { file_id: string } } & { query: { fields?: string[] | undefined } } & {
-              json: { id?: string | undefined; type?: 'file_version' | undefined }
+            input: { param: { file_id: string } } & { query: { fields?: unknown } } & {
+              json: { id?: string; type?: 'file_version' }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4351,25 +3569,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/files/:file_id/metadata': {
       $get:
         | {
-            input: { param: { file_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { file_id: string } } & { query: { view?: string } }
             output: Metadatas
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { file_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { file_id: string } } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { file_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { file_id: string } } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { file_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { file_id: string } } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -4411,7 +3629,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { file_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: Classification
             outputFormat: 'json'
@@ -4419,7 +3637,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4427,7 +3645,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4435,7 +3653,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4443,7 +3661,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -4515,7 +3733,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { query: { view?: string | undefined } }
+            } & { query: { view?: string } }
             output: MetadataFull
             outputFormat: 'json'
             status: 201
@@ -4523,7 +3741,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { query: { view?: string | undefined } }
+            } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 400
@@ -4531,7 +3749,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { query: { view?: string | undefined } }
+            } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 404
@@ -4539,7 +3757,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { query: { view?: string | undefined } }
+            } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 405
@@ -4547,7 +3765,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { query: { view?: string | undefined } }
+            } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -4556,7 +3774,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: MetadataFull
             outputFormat: 'json'
             status: 201
@@ -4564,7 +3782,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: MetadataError
             outputFormat: 'json'
             status: 400
@@ -4572,7 +3790,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: ClientError
             outputFormat: 'json'
             status: 404
@@ -4580,7 +3798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: MetadataError
             outputFormat: 'json'
             status: 409
@@ -4588,7 +3806,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -4599,10 +3817,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: MetadataFull
@@ -4614,10 +3832,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: ClientError
@@ -4629,10 +3847,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: ClientError
@@ -4644,10 +3862,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { file_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: ClientError
@@ -4745,11 +3963,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { file_id: string } } & {
-              json: {
-                op?: 'replace' | undefined
-                path?: string | undefined
-                value?: {} | undefined
-              }[]
+              json: { op?: 'replace'; path?: string; value?: SkillCard }[]
             }
             output: SkillCardsMetadata
             outputFormat: 'json'
@@ -4757,11 +3971,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: {
-                op?: 'replace' | undefined
-                path?: string | undefined
-                value?: {} | undefined
-              }[]
+              json: { op?: 'replace'; path?: string; value?: SkillCard }[]
             }
             output: ClientError
             outputFormat: 'json'
@@ -4769,11 +3979,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & {
-              json: {
-                op?: 'replace' | undefined
-                path?: string | undefined
-                value?: {} | undefined
-              }[]
+              json: { op?: 'replace'; path?: string; value?: SkillCard }[]
             }
             output: ClientError
             outputFormat: 'json'
@@ -4890,57 +4096,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { file_request_id: string } } & {
-              header: { 'if-match'?: string | undefined }
-            } & { json: FileRequestUpdateRequest }
+            input: { param: { file_request_id: string } } & { header: { 'if-match'?: string } } & {
+              json: FileRequestUpdateRequest
+            }
             output: FileRequest
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { file_request_id: string } } & {
-              header: { 'if-match'?: string | undefined }
-            } & { json: FileRequestUpdateRequest }
+            input: { param: { file_request_id: string } } & { header: { 'if-match'?: string } } & {
+              json: FileRequestUpdateRequest
+            }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { file_request_id: string } } & {
-              header: { 'if-match'?: string | undefined }
-            } & { json: FileRequestUpdateRequest }
+            input: { param: { file_request_id: string } } & { header: { 'if-match'?: string } } & {
+              json: FileRequestUpdateRequest
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { file_request_id: string } } & {
-              header: { 'if-match'?: string | undefined }
-            } & { json: FileRequestUpdateRequest }
+            input: { param: { file_request_id: string } } & { header: { 'if-match'?: string } } & {
+              json: FileRequestUpdateRequest
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { file_request_id: string } } & {
-              header: { 'if-match'?: string | undefined }
-            } & { json: FileRequestUpdateRequest }
+            input: { param: { file_request_id: string } } & { header: { 'if-match'?: string } } & {
+              json: FileRequestUpdateRequest
+            }
             output: ClientError
             outputFormat: 'json'
             status: 405
           }
         | {
-            input: { param: { file_request_id: string } } & {
-              header: { 'if-match'?: string | undefined }
-            } & { json: FileRequestUpdateRequest }
+            input: { param: { file_request_id: string } } & { header: { 'if-match'?: string } } & {
+              json: FileRequestUpdateRequest
+            }
             output: ClientError
             outputFormat: 'json'
             status: 412
           }
         | {
-            input: { param: { file_request_id: string } } & {
-              header: { 'if-match'?: string | undefined }
-            } & { json: FileRequestUpdateRequest }
+            input: { param: { file_request_id: string } } & { header: { 'if-match'?: string } } & {
+              json: FileRequestUpdateRequest
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -5023,13 +4229,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                fields?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
+                offset?: unknown
+                limit?: unknown
               }
-            } & { header: { 'if-none-match'?: string | undefined; boxapi?: string | undefined } }
+            } & { header: { 'if-none-match'?: string; boxapi?: string } }
             output: FolderFull
             outputFormat: 'json'
             status: 200
@@ -5037,13 +4243,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                fields?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
+                offset?: unknown
+                limit?: unknown
               }
-            } & { header: { 'if-none-match'?: string | undefined; boxapi?: string | undefined } }
+            } & { header: { 'if-none-match'?: string; boxapi?: string } }
             output: {}
             outputFormat: string
             status: 304
@@ -5051,13 +4257,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                fields?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
+                offset?: unknown
+                limit?: unknown
               }
-            } & { header: { 'if-none-match'?: string | undefined; boxapi?: string | undefined } }
+            } & { header: { 'if-none-match'?: string; boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 403
@@ -5065,13 +4271,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                fields?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
+                offset?: unknown
+                limit?: unknown
               }
-            } & { header: { 'if-none-match'?: string | undefined; boxapi?: string | undefined } }
+            } & { header: { 'if-none-match'?: string; boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 404
@@ -5079,13 +4285,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                fields?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
+                offset?: unknown
+                limit?: unknown
               }
-            } & { header: { 'if-none-match'?: string | undefined; boxapi?: string | undefined } }
+            } & { header: { 'if-none-match'?: string; boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 405
@@ -5093,63 +4299,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
+                fields?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
+                offset?: unknown
+                limit?: unknown
               }
-            } & { header: { 'if-none-match'?: string | undefined; boxapi?: string | undefined } }
+            } & { header: { 'if-none-match'?: string; boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $post:
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: TrashFolderRestored
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
@@ -5157,32 +4353,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: FolderFull
@@ -5190,32 +4382,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: ClientError
@@ -5223,32 +4411,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: ClientError
@@ -5256,32 +4440,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: ClientError
@@ -5289,32 +4469,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: ClientError
@@ -5322,32 +4498,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: ClientError
@@ -5355,32 +4527,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 412
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: ClientError
@@ -5388,32 +4556,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 503
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { header: { 'if-match'?: string | undefined } } & {
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              header: { 'if-match'?: string }
+            } & {
               json: {
-                name?: string | undefined
-                description?: string | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
-                can_non_owners_invite?: boolean | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?: { can_download?: boolean | undefined } | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                tags?: string[] | undefined
-                is_collaboration_restricted_to_enterprise?: boolean | undefined
-                collections?:
-                  | ({ id?: string | undefined; type?: string | undefined }[] | null)
-                  | undefined
-                can_non_owners_view_collaborators?: boolean | undefined
+                name?: string
+                description?: string
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
+                can_non_owners_invite?: boolean
+                parent?: { id?: string; user_id?: string }
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: { can_download?: boolean }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
+                folder_upload_email?: { access?: 'open' | 'collaborators' } | null
+                tags?: string[]
+                is_collaboration_restricted_to_enterprise?: boolean
+                collections?: { id?: string; type?: string }[] | null
+                can_non_owners_view_collaborators?: boolean
               }
             }
             output: ClientError
@@ -5422,65 +4586,65 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 412
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 503
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { recursive?: boolean | undefined }
-            } & { header: { 'if-match'?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { recursive?: string } } & {
+              header: { 'if-match'?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -5491,11 +4655,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { folder_id: string } } & {
-              query: {
-                limit?: bigint | undefined
-                marker?: string | undefined
-                application_type?: string | undefined
-              }
+              query: { limit?: unknown; marker?: string; application_type?: string }
             }
             output: AppItemAssociations
             outputFormat: 'json'
@@ -5503,11 +4663,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & {
-              query: {
-                limit?: bigint | undefined
-                marker?: string | undefined
-                application_type?: string | undefined
-              }
+              query: { limit?: unknown; marker?: string; application_type?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -5515,11 +4671,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & {
-              query: {
-                limit?: bigint | undefined
-                marker?: string | undefined
-                application_type?: string | undefined
-              }
+              query: { limit?: unknown; marker?: string; application_type?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -5532,15 +4684,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
+                fields?: unknown
+                usemarker?: string
+                marker?: string
+                offset?: unknown
+                limit?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
               }
-            } & { header: { boxapi?: string | undefined } }
+            } & { header: { boxapi?: string } }
             output: Items
             outputFormat: 'json'
             status: 200
@@ -5548,15 +4700,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
+                fields?: unknown
+                usemarker?: string
+                marker?: string
+                offset?: unknown
+                limit?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
               }
-            } & { header: { boxapi?: string | undefined } }
+            } & { header: { boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 403
@@ -5564,15 +4716,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
+                fields?: unknown
+                usemarker?: string
+                marker?: string
+                offset?: unknown
+                limit?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
               }
-            } & { header: { boxapi?: string | undefined } }
+            } & { header: { boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 404
@@ -5580,15 +4732,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
+                fields?: unknown
+                usemarker?: string
+                marker?: string
+                offset?: unknown
+                limit?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
               }
-            } & { header: { boxapi?: string | undefined } }
+            } & { header: { boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 405
@@ -5596,15 +4748,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & {
               query: {
-                fields?: string[] | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: 'id' | 'name' | 'date' | 'size' | undefined
-                direction?: 'ASC' | 'DESC' | undefined
+                fields?: unknown
+                usemarker?: string
+                marker?: string
+                offset?: unknown
+                limit?: unknown
+                sort?: 'id' | 'name' | 'date' | 'size'
+                direction?: 'ASC' | 'DESC'
               }
-            } & { header: { boxapi?: string | undefined } }
+            } & { header: { boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -5614,12 +4766,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/folders': {
       $post:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
                 parent: { id: string }
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
+                folder_upload_email?: { access?: 'open' | 'collaborators' }
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
               }
             }
             output: FolderFull
@@ -5627,12 +4779,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
                 parent: { id: string }
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
+                folder_upload_email?: { access?: 'open' | 'collaborators' }
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
               }
             }
             output: ClientError
@@ -5640,12 +4792,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
                 parent: { id: string }
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
+                folder_upload_email?: { access?: 'open' | 'collaborators' }
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
               }
             }
             output: ClientError
@@ -5653,12 +4805,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
                 parent: { id: string }
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
+                folder_upload_email?: { access?: 'open' | 'collaborators' }
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
               }
             }
             output: ClientError
@@ -5666,12 +4818,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
                 parent: { id: string }
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
+                folder_upload_email?: { access?: 'open' | 'collaborators' }
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
               }
             }
             output: ClientError
@@ -5679,12 +4831,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
                 parent: { id: string }
-                folder_upload_email?: { access?: 'open' | 'collaborators' | undefined } | undefined
-                sync_state?: 'synced' | 'not_synced' | 'partially_synced' | undefined
+                folder_upload_email?: { access?: 'open' | 'collaborators' }
+                sync_state?: 'synced' | 'not_synced' | 'partially_synced'
               }
             }
             output: ClientError
@@ -5696,65 +4848,65 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/folders/:folder_id/copy': {
       $post:
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: FolderFull
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: {}
             outputFormat: string
             status: 304
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { folder_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { name?: string | undefined; parent: { id: string } } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent: { id: string } }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -5765,11 +4917,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { folder_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; marker?: string }
             }
             output: Collaborations
             outputFormat: 'json'
@@ -5777,11 +4925,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { fields?: unknown; limit?: unknown; marker?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -5792,19 +4936,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/folders/:folder_id/trash': {
       $get:
         | {
-            input: { param: { folder_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } }
             output: TrashFolder
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { folder_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { folder_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { folder_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -5828,25 +4972,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/folders/:folder_id/metadata': {
       $get:
         | {
-            input: { param: { folder_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { view?: string } }
             output: Metadatas
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { folder_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { folder_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { folder_id: string } } & { query: { view?: string | undefined } }
+            input: { param: { folder_id: string } } & { query: { view?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -5888,7 +5032,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { folder_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: Classification
             outputFormat: 'json'
@@ -5896,7 +5040,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -5904,7 +5048,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -5912,7 +5056,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -5920,7 +5064,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & {
-              json: { Box__Security__Classification__Key?: string | undefined }
+              json: { Box__Security__Classification__Key?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -6033,7 +5177,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: MetadataFull
             outputFormat: 'json'
             status: 201
@@ -6041,7 +5185,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: MetadataError
             outputFormat: 'json'
             status: 400
@@ -6049,7 +5193,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: ClientError
             outputFormat: 'json'
             status: 404
@@ -6057,7 +5201,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: MetadataError
             outputFormat: 'json'
             status: 409
@@ -6065,7 +5209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
-            } & { json: { [x: string]: {} } }
+            } & { json: { [key: string]: any } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -6076,10 +5220,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: MetadataFull
@@ -6091,10 +5235,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: ClientError
@@ -6106,10 +5250,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: ClientError
@@ -6121,10 +5265,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               param: { folder_id: string; scope: 'global' | 'enterprise'; template_key: string }
             } & {
               json: {
-                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy' | undefined
-                path?: string | undefined
-                value?: MetadataInstanceValue | undefined
-                from?: string | undefined
+                op?: 'add' | 'replace' | 'remove' | 'test' | 'move' | 'copy'
+                path?: string
+                value?: MetadataInstanceValue
+                from?: string
               }[]
             }
             output: ClientError
@@ -6179,13 +5323,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                sort?: 'name' | 'date' | 'size' | undefined
+                fields?: unknown
+                limit?: unknown
+                offset?: unknown
+                usemarker?: string
+                marker?: string
+                direction?: 'ASC' | 'DESC'
+                sort?: 'name' | 'date' | 'size'
               }
             }
             output: Items
@@ -6195,13 +5339,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                sort?: 'name' | 'date' | 'size' | undefined
+                fields?: unknown
+                limit?: unknown
+                offset?: unknown
+                usemarker?: string
+                marker?: string
+                direction?: 'ASC' | 'DESC'
+                sort?: 'name' | 'date' | 'size'
               }
             }
             output: ClientError
@@ -6211,13 +5355,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-                sort?: 'name' | 'date' | 'size' | undefined
+                fields?: unknown
+                limit?: unknown
+                offset?: unknown
+                usemarker?: string
+                marker?: string
+                direction?: 'ASC' | 'DESC'
+                sort?: 'name' | 'date' | 'size'
               }
             }
             output: ClientError
@@ -6323,7 +5467,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                locked_operations?: { move: boolean; delete: boolean } | undefined
+                locked_operations?: { move: boolean; delete: boolean }
                 folder: { type: string; id: string }
               }
             }
@@ -6334,7 +5478,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                locked_operations?: { move: boolean; delete: boolean } | undefined
+                locked_operations?: { move: boolean; delete: boolean }
                 folder: { type: string; id: string }
               }
             }
@@ -6345,7 +5489,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                locked_operations?: { move: boolean; delete: boolean } | undefined
+                locked_operations?: { move: boolean; delete: boolean }
                 folder: { type: string; id: string }
               }
             }
@@ -6356,7 +5500,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                locked_operations?: { move: boolean; delete: boolean } | undefined
+                locked_operations?: { move: boolean; delete: boolean }
                 folder: { type: string; id: string }
               }
             }
@@ -6397,37 +5541,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/metadata_templates': {
       $get:
         | {
-            input: {
-              query: {
-                metadata_instance_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
-            }
+            input: { query: { metadata_instance_id: string; marker?: string; limit?: unknown } }
             output: MetadataTemplates
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                metadata_instance_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
-            }
+            input: { query: { metadata_instance_id: string; marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                metadata_instance_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
-            }
+            input: { query: { metadata_instance_id: string; marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -6451,16 +5577,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fieldKey: 'Box__Security__Classification__Key'
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6475,16 +5594,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fieldKey: 'Box__Security__Classification__Key'
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6499,16 +5611,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fieldKey: 'Box__Security__Classification__Key'
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6523,16 +5628,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 fieldKey: 'Box__Security__Classification__Key'
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6552,16 +5650,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 enumOptionKey: string
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6577,16 +5668,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 enumOptionKey: string
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6602,16 +5686,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 enumOptionKey: string
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6627,16 +5704,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 enumOptionKey: string
                 data: {
                   key: string
-                  staticConfig?:
-                    | {
-                        classification?:
-                          | {
-                              classificationDefinition?: string | undefined
-                              colorID?: bigint | undefined
-                            }
-                          | undefined
-                      }
-                    | undefined
+                  staticConfig?: {
+                    classification?: { classificationDefinition?: string; colorID?: bigint }
+                  }
                 }
               }[]
             }
@@ -6690,13 +5760,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'removeEnumOption'
                   | 'editMultiSelectOption'
                   | 'removeMultiSelectOption'
-                data?: { [x: string]: {} } | undefined
-                fieldKey?: string | undefined
-                fieldKeys?: string[] | undefined
-                enumOptionKey?: string | undefined
-                enumOptionKeys?: string[] | undefined
-                multiSelectOptionKey?: string | undefined
-                multiSelectOptionKeys?: string[] | undefined
+                data?: { [key: string]: any }
+                fieldKey?: string
+                fieldKeys?: string[]
+                enumOptionKey?: string
+                enumOptionKeys?: string[]
+                multiSelectOptionKey?: string
+                multiSelectOptionKeys?: string[]
               }[]
             }
             output: MetadataTemplate
@@ -6720,13 +5790,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'removeEnumOption'
                   | 'editMultiSelectOption'
                   | 'removeMultiSelectOption'
-                data?: { [x: string]: {} } | undefined
-                fieldKey?: string | undefined
-                fieldKeys?: string[] | undefined
-                enumOptionKey?: string | undefined
-                enumOptionKeys?: string[] | undefined
-                multiSelectOptionKey?: string | undefined
-                multiSelectOptionKeys?: string[] | undefined
+                data?: { [key: string]: any }
+                fieldKey?: string
+                fieldKeys?: string[]
+                enumOptionKey?: string
+                enumOptionKeys?: string[]
+                multiSelectOptionKey?: string
+                multiSelectOptionKeys?: string[]
               }[]
             }
             output: ClientError
@@ -6750,13 +5820,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'removeEnumOption'
                   | 'editMultiSelectOption'
                   | 'removeMultiSelectOption'
-                data?: { [x: string]: {} } | undefined
-                fieldKey?: string | undefined
-                fieldKeys?: string[] | undefined
-                enumOptionKey?: string | undefined
-                enumOptionKeys?: string[] | undefined
-                multiSelectOptionKey?: string | undefined
-                multiSelectOptionKeys?: string[] | undefined
+                data?: { [key: string]: any }
+                fieldKey?: string
+                fieldKeys?: string[]
+                enumOptionKey?: string
+                enumOptionKeys?: string[]
+                multiSelectOptionKey?: string
+                multiSelectOptionKeys?: string[]
               }[]
             }
             output: ClientError
@@ -6780,13 +5850,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'removeEnumOption'
                   | 'editMultiSelectOption'
                   | 'removeMultiSelectOption'
-                data?: { [x: string]: {} } | undefined
-                fieldKey?: string | undefined
-                fieldKeys?: string[] | undefined
-                enumOptionKey?: string | undefined
-                enumOptionKeys?: string[] | undefined
-                multiSelectOptionKey?: string | undefined
-                multiSelectOptionKeys?: string[] | undefined
+                data?: { [key: string]: any }
+                fieldKey?: string
+                fieldKeys?: string[]
+                enumOptionKey?: string
+                enumOptionKeys?: string[]
+                multiSelectOptionKey?: string
+                multiSelectOptionKeys?: string[]
               }[]
             }
             output: ClientError
@@ -6810,13 +5880,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'removeEnumOption'
                   | 'editMultiSelectOption'
                   | 'removeMultiSelectOption'
-                data?: { [x: string]: {} } | undefined
-                fieldKey?: string | undefined
-                fieldKeys?: string[] | undefined
-                enumOptionKey?: string | undefined
-                enumOptionKeys?: string[] | undefined
-                multiSelectOptionKey?: string | undefined
-                multiSelectOptionKeys?: string[] | undefined
+                data?: { [key: string]: any }
+                fieldKey?: string
+                fieldKeys?: string[]
+                enumOptionKey?: string
+                enumOptionKeys?: string[]
+                multiSelectOptionKey?: string
+                multiSelectOptionKeys?: string[]
               }[]
             }
             output: ClientError
@@ -6875,19 +5945,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/metadata_templates/global': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: MetadataTemplates
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -6897,19 +5967,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/metadata_templates/enterprise': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: MetadataTemplates
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -6922,29 +5992,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 scope: string
-                templateKey?: string | undefined
+                templateKey?: string
                 displayName: string
-                hidden?: boolean | undefined
-                fields?:
-                  | {
-                      type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
-                      key: string
-                      displayName: string
-                      description?: string | undefined
-                      hidden?: boolean | undefined
-                      options?: { key: string }[] | undefined
-                      taxonomyKey?: string | undefined
-                      taxonomyId?: string | undefined
-                      namespace?: string | undefined
-                      optionsRules?:
-                        | {
-                            multiSelect?: boolean | undefined
-                            selectableLevels?: number[] | undefined
-                          }
-                        | undefined
-                    }[]
-                  | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                fields?: {
+                  type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
+                  key: string
+                  displayName: string
+                  description?: string
+                  hidden?: boolean
+                  options?: { key: string }[]
+                  taxonomyKey?: string
+                  taxonomyId?: string
+                  namespace?: string
+                  optionsRules?: { multiSelect?: boolean; selectableLevels?: number[] }
+                }[]
+                copyInstanceOnItemCopy?: boolean
               }
             }
             output: MetadataTemplate
@@ -6955,29 +6018,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 scope: string
-                templateKey?: string | undefined
+                templateKey?: string
                 displayName: string
-                hidden?: boolean | undefined
-                fields?:
-                  | {
-                      type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
-                      key: string
-                      displayName: string
-                      description?: string | undefined
-                      hidden?: boolean | undefined
-                      options?: { key: string }[] | undefined
-                      taxonomyKey?: string | undefined
-                      taxonomyId?: string | undefined
-                      namespace?: string | undefined
-                      optionsRules?:
-                        | {
-                            multiSelect?: boolean | undefined
-                            selectableLevels?: number[] | undefined
-                          }
-                        | undefined
-                    }[]
-                  | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                fields?: {
+                  type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
+                  key: string
+                  displayName: string
+                  description?: string
+                  hidden?: boolean
+                  options?: { key: string }[]
+                  taxonomyKey?: string
+                  taxonomyId?: string
+                  namespace?: string
+                  optionsRules?: { multiSelect?: boolean; selectableLevels?: number[] }
+                }[]
+                copyInstanceOnItemCopy?: boolean
               }
             }
             output: ClientError
@@ -6988,29 +6044,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 scope: string
-                templateKey?: string | undefined
+                templateKey?: string
                 displayName: string
-                hidden?: boolean | undefined
-                fields?:
-                  | {
-                      type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
-                      key: string
-                      displayName: string
-                      description?: string | undefined
-                      hidden?: boolean | undefined
-                      options?: { key: string }[] | undefined
-                      taxonomyKey?: string | undefined
-                      taxonomyId?: string | undefined
-                      namespace?: string | undefined
-                      optionsRules?:
-                        | {
-                            multiSelect?: boolean | undefined
-                            selectableLevels?: number[] | undefined
-                          }
-                        | undefined
-                    }[]
-                  | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                fields?: {
+                  type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
+                  key: string
+                  displayName: string
+                  description?: string
+                  hidden?: boolean
+                  options?: { key: string }[]
+                  taxonomyKey?: string
+                  taxonomyId?: string
+                  namespace?: string
+                  optionsRules?: { multiSelect?: boolean; selectableLevels?: number[] }
+                }[]
+                copyInstanceOnItemCopy?: boolean
               }
             }
             output: ClientError
@@ -7021,29 +6070,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 scope: string
-                templateKey?: string | undefined
+                templateKey?: string
                 displayName: string
-                hidden?: boolean | undefined
-                fields?:
-                  | {
-                      type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
-                      key: string
-                      displayName: string
-                      description?: string | undefined
-                      hidden?: boolean | undefined
-                      options?: { key: string }[] | undefined
-                      taxonomyKey?: string | undefined
-                      taxonomyId?: string | undefined
-                      namespace?: string | undefined
-                      optionsRules?:
-                        | {
-                            multiSelect?: boolean | undefined
-                            selectableLevels?: number[] | undefined
-                          }
-                        | undefined
-                    }[]
-                  | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                fields?: {
+                  type: 'string' | 'float' | 'date' | 'enum' | 'multiSelect' | 'taxonomy'
+                  key: string
+                  displayName: string
+                  description?: string
+                  hidden?: boolean
+                  options?: { key: string }[]
+                  taxonomyKey?: string
+                  taxonomyId?: string
+                  namespace?: string
+                  optionsRules?: { multiSelect?: boolean; selectableLevels?: number[] }
+                }[]
+                copyInstanceOnItemCopy?: boolean
               }
             }
             output: ClientError
@@ -7060,25 +6102,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 scope: 'enterprise'
                 templateKey: 'securityClassification-6VMVochwUWo'
                 displayName: 'Classification'
-                hidden?: boolean | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                copyInstanceOnItemCopy?: boolean
                 fields: {
                   type: 'enum'
                   key: 'Box__Security__Classification__Key'
                   displayName: 'Classification'
-                  hidden?: boolean | undefined
+                  hidden?: boolean
                   options: {
                     key: string
-                    staticConfig?:
-                      | {
-                          classification?:
-                            | {
-                                classificationDefinition?: string | undefined
-                                colorID?: bigint | undefined
-                              }
-                            | undefined
-                        }
-                      | undefined
+                    staticConfig?: {
+                      classification?: { classificationDefinition?: string; colorID?: bigint }
+                    }
                   }[]
                 }[]
               }
@@ -7093,25 +6128,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 scope: 'enterprise'
                 templateKey: 'securityClassification-6VMVochwUWo'
                 displayName: 'Classification'
-                hidden?: boolean | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                copyInstanceOnItemCopy?: boolean
                 fields: {
                   type: 'enum'
                   key: 'Box__Security__Classification__Key'
                   displayName: 'Classification'
-                  hidden?: boolean | undefined
+                  hidden?: boolean
                   options: {
                     key: string
-                    staticConfig?:
-                      | {
-                          classification?:
-                            | {
-                                classificationDefinition?: string | undefined
-                                colorID?: bigint | undefined
-                              }
-                            | undefined
-                        }
-                      | undefined
+                    staticConfig?: {
+                      classification?: { classificationDefinition?: string; colorID?: bigint }
+                    }
                   }[]
                 }[]
               }
@@ -7126,25 +6154,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 scope: 'enterprise'
                 templateKey: 'securityClassification-6VMVochwUWo'
                 displayName: 'Classification'
-                hidden?: boolean | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                copyInstanceOnItemCopy?: boolean
                 fields: {
                   type: 'enum'
                   key: 'Box__Security__Classification__Key'
                   displayName: 'Classification'
-                  hidden?: boolean | undefined
+                  hidden?: boolean
                   options: {
                     key: string
-                    staticConfig?:
-                      | {
-                          classification?:
-                            | {
-                                classificationDefinition?: string | undefined
-                                colorID?: bigint | undefined
-                              }
-                            | undefined
-                        }
-                      | undefined
+                    staticConfig?: {
+                      classification?: { classificationDefinition?: string; colorID?: bigint }
+                    }
                   }[]
                 }[]
               }
@@ -7159,25 +6180,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 scope: 'enterprise'
                 templateKey: 'securityClassification-6VMVochwUWo'
                 displayName: 'Classification'
-                hidden?: boolean | undefined
-                copyInstanceOnItemCopy?: boolean | undefined
+                hidden?: boolean
+                copyInstanceOnItemCopy?: boolean
                 fields: {
                   type: 'enum'
                   key: 'Box__Security__Classification__Key'
                   displayName: 'Classification'
-                  hidden?: boolean | undefined
+                  hidden?: boolean
                   options: {
                     key: string
-                    staticConfig?:
-                      | {
-                          classification?:
-                            | {
-                                classificationDefinition?: string | undefined
-                                colorID?: bigint | undefined
-                              }
-                            | undefined
-                        }
-                      | undefined
+                    staticConfig?: {
+                      classification?: { classificationDefinition?: string; colorID?: bigint }
+                    }
                   }[]
                 }[]
               }
@@ -7194,9 +6208,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 folder_id: string
-                owner_enterprise_id?: string | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
+                owner_enterprise_id?: string
+                marker?: string
+                offset?: unknown
               }
             }
             output: MetadataCascadePolicies
@@ -7207,9 +6221,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 folder_id: string
-                owner_enterprise_id?: string | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
+                owner_enterprise_id?: string
+                marker?: string
+                offset?: unknown
               }
             }
             output: ClientError
@@ -7220,9 +6234,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 folder_id: string
-                owner_enterprise_id?: string | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
+                owner_enterprise_id?: string
+                marker?: string
+                offset?: unknown
               }
             }
             output: ClientError
@@ -7233,9 +6247,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 folder_id: string
-                owner_enterprise_id?: string | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
+                owner_enterprise_id?: string
+                marker?: string
+                offset?: unknown
               }
             }
             output: ClientError
@@ -7246,9 +6260,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 folder_id: string
-                owner_enterprise_id?: string | undefined
-                marker?: string | undefined
-                offset?: bigint | undefined
+                owner_enterprise_id?: string
+                marker?: string
+                offset?: unknown
               }
             }
             output: ClientError
@@ -7391,30 +6405,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/comments/:comment_id': {
       $get:
         | {
-            input: { param: { comment_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { comment_id: string } } & { query: { fields?: unknown } }
             output: CommentFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { comment_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { comment_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $put:
         | {
-            input: { param: { comment_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { message?: string | undefined } }
+            input: { param: { comment_id: string } } & { query: { fields?: unknown } } & {
+              json: { message?: string }
+            }
             output: CommentFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { comment_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & { json: { message?: string | undefined } }
+            input: { param: { comment_id: string } } & { query: { fields?: unknown } } & {
+              json: { message?: string }
+            }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -7437,10 +6451,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/comments': {
       $post:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 message: string
-                tagged_message?: string | undefined
+                tagged_message?: string
                 item: { id: string; type: 'file' | 'comment' }
               }
             }
@@ -7449,10 +6463,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 message: string
-                tagged_message?: string | undefined
+                tagged_message?: string
                 item: { id: string; type: 'file' | 'comment' }
               }
             }
@@ -7465,17 +6479,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collaborations/:collaboration_id': {
       $get:
         | {
-            input: { param: { collaboration_id: string } } & {
-              query: { fields?: string[] | undefined }
-            }
+            input: { param: { collaboration_id: string } } & { query: { fields?: unknown } }
             output: Collaboration
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { collaboration_id: string } } & {
-              query: { fields?: string[] | undefined }
-            }
+            input: { param: { collaboration_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -7493,10 +6503,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'viewer uploader'
                   | 'co-owner'
                   | 'owner'
-                  | undefined
-                status?: 'pending' | 'accepted' | 'rejected' | undefined
-                expires_at?: string | undefined
-                can_view_path?: boolean | undefined
+                status?: 'pending' | 'accepted' | 'rejected'
+                expires_at?: string
+                can_view_path?: boolean
               }
             }
             output: Collaboration
@@ -7515,10 +6524,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'viewer uploader'
                   | 'co-owner'
                   | 'owner'
-                  | undefined
-                status?: 'pending' | 'accepted' | 'rejected' | undefined
-                expires_at?: string | undefined
-                can_view_path?: boolean | undefined
+                status?: 'pending' | 'accepted' | 'rejected'
+                expires_at?: string
+                can_view_path?: boolean
               }
             }
             output: {}
@@ -7537,10 +6545,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'viewer uploader'
                   | 'co-owner'
                   | 'owner'
-                  | undefined
-                status?: 'pending' | 'accepted' | 'rejected' | undefined
-                expires_at?: string | undefined
-                can_view_path?: boolean | undefined
+                status?: 'pending' | 'accepted' | 'rejected'
+                expires_at?: string
+                can_view_path?: boolean
               }
             }
             output: ClientError
@@ -7559,10 +6566,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'viewer uploader'
                   | 'co-owner'
                   | 'owner'
-                  | undefined
-                status?: 'pending' | 'accepted' | 'rejected' | undefined
-                expires_at?: string | undefined
-                can_view_path?: boolean | undefined
+                status?: 'pending' | 'accepted' | 'rejected'
+                expires_at?: string
+                can_view_path?: boolean
               }
             }
             output: ClientError
@@ -7588,12 +6594,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                status: 'pending'
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { status: 'pending'; fields?: unknown; offset?: unknown; limit?: unknown }
             }
             output: CollaborationsOffsetPaginated
             outputFormat: 'json'
@@ -7601,12 +6602,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                status: 'pending'
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { status: 'pending'; fields?: unknown; offset?: unknown; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -7614,14 +6610,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { fields?: string[] | undefined; notify?: boolean | undefined } } & {
+            input: { query: { fields?: unknown; notify?: string } } & {
               json: {
-                item: { type?: 'file' | 'folder' | undefined; id?: string | undefined }
-                accessible_by: {
-                  type: 'user' | 'group'
-                  id?: string | undefined
-                  login?: string | undefined
-                }
+                item: { type?: 'file' | 'folder'; id?: string }
+                accessible_by: { type: 'user' | 'group'; id?: string; login?: string }
                 role:
                   | 'editor'
                   | 'viewer'
@@ -7630,9 +6622,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'previewer uploader'
                   | 'viewer uploader'
                   | 'co-owner'
-                is_access_only?: boolean | undefined
-                can_view_path?: boolean | undefined
-                expires_at?: string | undefined
+                is_access_only?: boolean
+                can_view_path?: boolean
+                expires_at?: string
               }
             }
             output: Collaboration
@@ -7640,14 +6632,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { query: { fields?: string[] | undefined; notify?: boolean | undefined } } & {
+            input: { query: { fields?: unknown; notify?: string } } & {
               json: {
-                item: { type?: 'file' | 'folder' | undefined; id?: string | undefined }
-                accessible_by: {
-                  type: 'user' | 'group'
-                  id?: string | undefined
-                  login?: string | undefined
-                }
+                item: { type?: 'file' | 'folder'; id?: string }
+                accessible_by: { type: 'user' | 'group'; id?: string; login?: string }
                 role:
                   | 'editor'
                   | 'viewer'
@@ -7656,9 +6644,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'previewer uploader'
                   | 'viewer uploader'
                   | 'co-owner'
-                is_access_only?: boolean | undefined
-                can_view_path?: boolean | undefined
-                expires_at?: string | undefined
+                is_access_only?: boolean
+                can_view_path?: boolean
+                expires_at?: string
               }
             }
             output: ClientError
@@ -7666,14 +6654,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { query: { fields?: string[] | undefined; notify?: boolean | undefined } } & {
+            input: { query: { fields?: unknown; notify?: string } } & {
               json: {
-                item: { type?: 'file' | 'folder' | undefined; id?: string | undefined }
-                accessible_by: {
-                  type: 'user' | 'group'
-                  id?: string | undefined
-                  login?: string | undefined
-                }
+                item: { type?: 'file' | 'folder'; id?: string }
+                accessible_by: { type: 'user' | 'group'; id?: string; login?: string }
                 role:
                   | 'editor'
                   | 'viewer'
@@ -7682,9 +6666,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'previewer uploader'
                   | 'viewer uploader'
                   | 'co-owner'
-                is_access_only?: boolean | undefined
-                can_view_path?: boolean | undefined
-                expires_at?: string | undefined
+                is_access_only?: boolean
+                can_view_path?: boolean
+                expires_at?: string
               }
             }
             output: ClientError
@@ -7698,29 +6682,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                scope?: 'user_content' | 'enterprise_content' | undefined
-                file_extensions?: string[] | undefined
-                created_at_range?: string[] | undefined
-                updated_at_range?: string[] | undefined
-                size_range?: number[] | undefined
-                owner_user_ids?: string[] | undefined
-                recent_updater_user_ids?: string[] | undefined
-                ancestor_folder_ids?: string[] | undefined
-                content_types?:
-                  | ('name' | 'description' | 'file_content' | 'comments' | 'tags')[]
-                  | undefined
-                type?: 'file' | 'folder' | 'web_link' | undefined
-                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items' | undefined
-                mdfilters?: MetadataFilter[] | undefined
-                sort?: 'modified_at' | 'relevance' | undefined
-                direction?: 'DESC' | 'ASC' | undefined
-                limit?: bigint | undefined
-                include_recent_shared_links?: boolean | undefined
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                deleted_user_ids?: string[] | undefined
-                deleted_at_range?: string[] | undefined
+                query?: string
+                scope?: 'user_content' | 'enterprise_content'
+                file_extensions?: unknown
+                created_at_range?: unknown
+                updated_at_range?: unknown
+                size_range?: unknown
+                owner_user_ids?: unknown
+                recent_updater_user_ids?: unknown
+                ancestor_folder_ids?: unknown
+                content_types?: unknown
+                type?: 'file' | 'folder' | 'web_link'
+                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items'
+                mdfilters?: unknown
+                sort?: 'modified_at' | 'relevance'
+                direction?: 'DESC' | 'ASC'
+                limit?: unknown
+                include_recent_shared_links?: string
+                fields?: unknown
+                offset?: unknown
+                deleter_user_ids?: unknown
+                deleted_at_range?: unknown
               }
             }
             output: SearchResultsResponse
@@ -7730,29 +6712,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                scope?: 'user_content' | 'enterprise_content' | undefined
-                file_extensions?: string[] | undefined
-                created_at_range?: string[] | undefined
-                updated_at_range?: string[] | undefined
-                size_range?: number[] | undefined
-                owner_user_ids?: string[] | undefined
-                recent_updater_user_ids?: string[] | undefined
-                ancestor_folder_ids?: string[] | undefined
-                content_types?:
-                  | ('name' | 'description' | 'file_content' | 'comments' | 'tags')[]
-                  | undefined
-                type?: 'file' | 'folder' | 'web_link' | undefined
-                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items' | undefined
-                mdfilters?: MetadataFilter[] | undefined
-                sort?: 'modified_at' | 'relevance' | undefined
-                direction?: 'DESC' | 'ASC' | undefined
-                limit?: bigint | undefined
-                include_recent_shared_links?: boolean | undefined
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                deleted_user_ids?: string[] | undefined
-                deleted_at_range?: string[] | undefined
+                query?: string
+                scope?: 'user_content' | 'enterprise_content'
+                file_extensions?: unknown
+                created_at_range?: unknown
+                updated_at_range?: unknown
+                size_range?: unknown
+                owner_user_ids?: unknown
+                recent_updater_user_ids?: unknown
+                ancestor_folder_ids?: unknown
+                content_types?: unknown
+                type?: 'file' | 'folder' | 'web_link'
+                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items'
+                mdfilters?: unknown
+                sort?: 'modified_at' | 'relevance'
+                direction?: 'DESC' | 'ASC'
+                limit?: unknown
+                include_recent_shared_links?: string
+                fields?: unknown
+                offset?: unknown
+                deleter_user_ids?: unknown
+                deleted_at_range?: unknown
               }
             }
             output: ClientError
@@ -7762,29 +6742,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                scope?: 'user_content' | 'enterprise_content' | undefined
-                file_extensions?: string[] | undefined
-                created_at_range?: string[] | undefined
-                updated_at_range?: string[] | undefined
-                size_range?: number[] | undefined
-                owner_user_ids?: string[] | undefined
-                recent_updater_user_ids?: string[] | undefined
-                ancestor_folder_ids?: string[] | undefined
-                content_types?:
-                  | ('name' | 'description' | 'file_content' | 'comments' | 'tags')[]
-                  | undefined
-                type?: 'file' | 'folder' | 'web_link' | undefined
-                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items' | undefined
-                mdfilters?: MetadataFilter[] | undefined
-                sort?: 'modified_at' | 'relevance' | undefined
-                direction?: 'DESC' | 'ASC' | undefined
-                limit?: bigint | undefined
-                include_recent_shared_links?: boolean | undefined
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                deleted_user_ids?: string[] | undefined
-                deleted_at_range?: string[] | undefined
+                query?: string
+                scope?: 'user_content' | 'enterprise_content'
+                file_extensions?: unknown
+                created_at_range?: unknown
+                updated_at_range?: unknown
+                size_range?: unknown
+                owner_user_ids?: unknown
+                recent_updater_user_ids?: unknown
+                ancestor_folder_ids?: unknown
+                content_types?: unknown
+                type?: 'file' | 'folder' | 'web_link'
+                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items'
+                mdfilters?: unknown
+                sort?: 'modified_at' | 'relevance'
+                direction?: 'DESC' | 'ASC'
+                limit?: unknown
+                include_recent_shared_links?: string
+                fields?: unknown
+                offset?: unknown
+                deleter_user_ids?: unknown
+                deleted_at_range?: unknown
               }
             }
             output: ClientError
@@ -7794,29 +6772,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                scope?: 'user_content' | 'enterprise_content' | undefined
-                file_extensions?: string[] | undefined
-                created_at_range?: string[] | undefined
-                updated_at_range?: string[] | undefined
-                size_range?: number[] | undefined
-                owner_user_ids?: string[] | undefined
-                recent_updater_user_ids?: string[] | undefined
-                ancestor_folder_ids?: string[] | undefined
-                content_types?:
-                  | ('name' | 'description' | 'file_content' | 'comments' | 'tags')[]
-                  | undefined
-                type?: 'file' | 'folder' | 'web_link' | undefined
-                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items' | undefined
-                mdfilters?: MetadataFilter[] | undefined
-                sort?: 'modified_at' | 'relevance' | undefined
-                direction?: 'DESC' | 'ASC' | undefined
-                limit?: bigint | undefined
-                include_recent_shared_links?: boolean | undefined
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                deleted_user_ids?: string[] | undefined
-                deleted_at_range?: string[] | undefined
+                query?: string
+                scope?: 'user_content' | 'enterprise_content'
+                file_extensions?: unknown
+                created_at_range?: unknown
+                updated_at_range?: unknown
+                size_range?: unknown
+                owner_user_ids?: unknown
+                recent_updater_user_ids?: unknown
+                ancestor_folder_ids?: unknown
+                content_types?: unknown
+                type?: 'file' | 'folder' | 'web_link'
+                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items'
+                mdfilters?: unknown
+                sort?: 'modified_at' | 'relevance'
+                direction?: 'DESC' | 'ASC'
+                limit?: unknown
+                include_recent_shared_links?: string
+                fields?: unknown
+                offset?: unknown
+                deleter_user_ids?: unknown
+                deleted_at_range?: unknown
               }
             }
             output: ClientError
@@ -7826,29 +6802,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                scope?: 'user_content' | 'enterprise_content' | undefined
-                file_extensions?: string[] | undefined
-                created_at_range?: string[] | undefined
-                updated_at_range?: string[] | undefined
-                size_range?: number[] | undefined
-                owner_user_ids?: string[] | undefined
-                recent_updater_user_ids?: string[] | undefined
-                ancestor_folder_ids?: string[] | undefined
-                content_types?:
-                  | ('name' | 'description' | 'file_content' | 'comments' | 'tags')[]
-                  | undefined
-                type?: 'file' | 'folder' | 'web_link' | undefined
-                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items' | undefined
-                mdfilters?: MetadataFilter[] | undefined
-                sort?: 'modified_at' | 'relevance' | undefined
-                direction?: 'DESC' | 'ASC' | undefined
-                limit?: bigint | undefined
-                include_recent_shared_links?: boolean | undefined
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                deleted_user_ids?: string[] | undefined
-                deleted_at_range?: string[] | undefined
+                query?: string
+                scope?: 'user_content' | 'enterprise_content'
+                file_extensions?: unknown
+                created_at_range?: unknown
+                updated_at_range?: unknown
+                size_range?: unknown
+                owner_user_ids?: unknown
+                recent_updater_user_ids?: unknown
+                ancestor_folder_ids?: unknown
+                content_types?: unknown
+                type?: 'file' | 'folder' | 'web_link'
+                trash_content?: 'non_trashed_only' | 'trashed_only' | 'all_items'
+                mdfilters?: unknown
+                sort?: 'modified_at' | 'relevance'
+                direction?: 'DESC' | 'ASC'
+                limit?: unknown
+                include_recent_shared_links?: string
+                fields?: unknown
+                offset?: unknown
+                deleter_user_ids?: unknown
+                deleted_at_range?: unknown
               }
             }
             output: ClientError
@@ -7862,11 +6836,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                item: { id?: string | undefined; type?: 'file' | undefined }
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                item: { id?: string; type?: 'file' }
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: Task
@@ -7876,11 +6850,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                item: { id?: string | undefined; type?: 'file' | undefined }
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                item: { id?: string; type?: 'file' }
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -7890,11 +6864,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                item: { id?: string | undefined; type?: 'file' | undefined }
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                item: { id?: string; type?: 'file' }
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -7904,11 +6878,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                item: { id?: string | undefined; type?: 'file' | undefined }
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                item: { id?: string; type?: 'file' }
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -7918,11 +6892,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                item: { id?: string | undefined; type?: 'file' | undefined }
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                item: { id?: string; type?: 'file' }
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -7950,10 +6924,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_id: string } } & {
               json: {
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: Task
@@ -7963,10 +6937,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_id: string } } & {
               json: {
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -7976,10 +6950,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_id: string } } & {
               json: {
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -7989,10 +6963,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_id: string } } & {
               json: {
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -8002,10 +6976,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_id: string } } & {
               json: {
-                action?: 'review' | 'complete' | undefined
-                message?: string | undefined
-                due_at?: string | undefined
-                completion_rule?: 'all_assignees' | 'any_assignee' | undefined
+                action?: 'review' | 'complete'
+                message?: string
+                due_at?: string
+                completion_rule?: 'all_assignees' | 'any_assignee'
               }
             }
             output: ClientError
@@ -8062,7 +7036,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 task: { id: string; type: 'task' }
-                assign_to: { id?: string | undefined; login?: string | undefined }
+                assign_to: { id?: string; login?: string }
               }
             }
             output: TaskAssignment
@@ -8073,7 +7047,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 task: { id: string; type: 'task' }
-                assign_to: { id?: string | undefined; login?: string | undefined }
+                assign_to: { id?: string; login?: string }
               }
             }
             output: ClientError
@@ -8084,7 +7058,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 task: { id: string; type: 'task' }
-                assign_to: { id?: string | undefined; login?: string | undefined }
+                assign_to: { id?: string; login?: string }
               }
             }
             output: ClientError
@@ -8095,7 +7069,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 task: { id: string; type: 'task' }
-                assign_to: { id?: string | undefined; login?: string | undefined }
+                assign_to: { id?: string; login?: string }
               }
             }
             output: ClientError
@@ -8106,7 +7080,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 task: { id: string; type: 'task' }
-                assign_to: { id?: string | undefined; login?: string | undefined }
+                assign_to: { id?: string; login?: string }
               }
             }
             output: ClientError
@@ -8139,8 +7113,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_assignment_id: string } } & {
               json: {
-                message?: string | undefined
-                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected' | undefined
+                message?: string
+                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected'
               }
             }
             output: TaskAssignment
@@ -8150,8 +7124,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_assignment_id: string } } & {
               json: {
-                message?: string | undefined
-                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected' | undefined
+                message?: string
+                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected'
               }
             }
             output: ClientError
@@ -8161,8 +7135,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_assignment_id: string } } & {
               json: {
-                message?: string | undefined
-                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected' | undefined
+                message?: string
+                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected'
               }
             }
             output: ClientError
@@ -8172,8 +7146,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { task_assignment_id: string } } & {
               json: {
-                message?: string | undefined
-                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected' | undefined
+                message?: string
+                resolution_state?: 'completed' | 'incomplete' | 'approved' | 'rejected'
               }
             }
             output: ClientError
@@ -8204,24 +7178,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shared_items': {
       $get:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: FileFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: {}
             outputFormat: string
             status: 304
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8268,22 +7242,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: FileFull
@@ -8293,22 +7263,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8318,22 +7284,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8343,22 +7305,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8368,22 +7326,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8393,22 +7347,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8418,22 +7368,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8443,22 +7389,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8472,22 +7414,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: FileFull
@@ -8497,22 +7435,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8522,22 +7456,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8547,22 +7477,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8572,22 +7498,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8597,22 +7519,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8622,22 +7540,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8647,22 +7561,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8675,7 +7585,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: FileFull
             outputFormat: 'json'
@@ -8683,7 +7593,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8691,7 +7601,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8699,7 +7609,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8707,7 +7617,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8715,7 +7625,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8723,7 +7633,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { file_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8734,24 +7644,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shared_items#folders': {
       $get:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: FolderFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: {}
             outputFormat: string
             status: 304
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -8798,22 +7708,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: FolderFull
@@ -8823,22 +7729,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8848,22 +7750,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8873,22 +7771,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8898,22 +7792,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8923,22 +7813,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8948,22 +7834,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -8973,22 +7855,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9002,22 +7880,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: FolderFull
@@ -9027,22 +7901,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9052,22 +7922,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9077,22 +7943,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9102,22 +7964,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9127,22 +7985,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9152,22 +8006,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9177,22 +8027,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: string | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9205,7 +8051,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: FolderFull
             outputFormat: 'json'
@@ -9213,7 +8059,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9221,7 +8067,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9229,7 +8075,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9237,7 +8083,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9245,7 +8091,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9253,7 +8099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { folder_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9265,12 +8111,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: {
-              json: {
-                url: string
-                parent: { id: string }
-                name?: string | undefined
-                description?: string | undefined
-              }
+              json: { url: string; parent: { id: string }; name?: string; description?: string }
             }
             output: WebLink
             outputFormat: 'json'
@@ -9278,12 +8119,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                url: string
-                parent: { id: string }
-                name?: string | undefined
-                description?: string | undefined
-              }
+              json: { url: string; parent: { id: string }; name?: string; description?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9294,63 +8130,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/web_links/:web_link_id': {
       $get:
         | {
-            input: { param: { web_link_id: string } } & { header: { boxapi?: string | undefined } }
+            input: { param: { web_link_id: string } } & { header: { boxapi?: string } }
             output: WebLink
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { web_link_id: string } } & { header: { boxapi?: string | undefined } }
+            input: { param: { web_link_id: string } } & { header: { boxapi?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $post:
         | {
-            input: { param: { web_link_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: TrashWebLinkRestored
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { web_link_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { web_link_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { web_link_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { web_link_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
-              json: { name?: string | undefined; parent?: { id?: string | undefined } | undefined }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } } & {
+              json: { name?: string; parent?: { id?: string } }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9360,19 +8186,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & {
               json: {
-                url?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                name?: string | undefined
-                description?: string | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                url?: string
+                parent?: { id?: string; user_id?: string }
+                name?: string
+                description?: string
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: WebLink
@@ -9382,19 +8206,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & {
               json: {
-                url?: string | undefined
-                parent?: { id?: string | undefined; user_id?: string | undefined } | undefined
-                name?: string | undefined
-                description?: string | undefined
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                url?: string
+                parent?: { id?: string; user_id?: string }
+                name?: string
+                description?: string
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9419,19 +8241,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/web_links/:web_link_id/trash': {
       $get:
         | {
-            input: { param: { web_link_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } }
             output: TrashWebLink
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { web_link_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { web_link_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { web_link_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -9460,24 +8282,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shared_items#web_links': {
       $get:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: WebLink
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: {}
             outputFormat: string
             status: 304
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
-              header: { 'if-none-match'?: string | undefined; boxapi: string }
+            input: { query: { fields?: unknown } } & {
+              header: { 'if-none-match'?: string; boxapi: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9524,22 +8346,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: WebLink
@@ -9549,22 +8367,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9574,22 +8388,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9599,22 +8409,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9624,22 +8430,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9649,22 +8451,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9674,22 +8472,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9699,22 +8493,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9728,22 +8518,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: WebLink
@@ -9753,22 +8539,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9778,22 +8560,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9803,22 +8581,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9828,22 +8602,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9853,22 +8623,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9878,22 +8644,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9903,22 +8665,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
               json: {
-                shared_link?:
-                  | {
-                      access?: 'open' | 'company' | 'collaborators' | undefined
-                      password?: (string | null) | undefined
-                      vanity_name?: string | undefined
-                      unshared_at?: string | undefined
-                      permissions?:
-                        | {
-                            can_download?: boolean | undefined
-                            can_preview?: boolean | undefined
-                            can_edit?: boolean | undefined
-                          }
-                        | undefined
-                      one_time_passcode?: {} | undefined
-                    }
-                  | undefined
+                shared_link?: {
+                  access?: 'open' | 'company' | 'collaborators'
+                  password?: string | null
+                  vanity_name?: string
+                  unshared_at?: string
+                  permissions?: {
+                    can_download?: boolean
+                    can_preview?: boolean
+                    can_edit?: boolean
+                  }
+                  one_time_passcode?: SharedLinkOtpWritable
+                }
               }
             }
             output: ClientError
@@ -9931,7 +8689,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: WebLink
             outputFormat: 'json'
@@ -9939,7 +8697,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9947,7 +8705,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9955,7 +8713,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9963,7 +8721,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9971,7 +8729,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -9979,7 +8737,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { web_link_id: string } } & { query: { fields: string } } & {
-              json: { shared_link?: ({ [x: string]: unknown } | null) | undefined }
+              json: { shared_link?: { [key: string]: unknown } | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -10008,14 +8766,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                filter_term?: string | undefined
-                user_type?: 'all' | 'managed' | 'external' | undefined
-                external_app_user_id?: string | undefined
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
+                filter_term?: string
+                user_type?: 'all' | 'managed' | 'external'
+                external_app_user_id?: string
+                fields?: unknown
+                offset?: unknown
+                limit?: unknown
+                usemarker?: string
+                marker?: string
               }
             }
             output: Users
@@ -10025,14 +8783,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                filter_term?: string | undefined
-                user_type?: 'all' | 'managed' | 'external' | undefined
-                external_app_user_id?: string | undefined
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-                usemarker?: boolean | undefined
-                marker?: string | undefined
+                filter_term?: string
+                user_type?: 'all' | 'managed' | 'external'
+                external_app_user_id?: string
+                fields?: unknown
+                offset?: unknown
+                limit?: unknown
+                usemarker?: string
+                marker?: string
               }
             }
             output: ClientError
@@ -10041,31 +8799,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
-                login?: string | undefined
-                is_platform_access_only?: boolean | undefined
-                role?: 'coadmin' | 'user' | undefined
-                language?: string | undefined
-                is_sync_enabled?: boolean | undefined
-                job_title?: string | undefined
-                phone?: string | undefined
-                address?: string | undefined
-                space_amount?: bigint | undefined
-                tracking_codes?: TrackingCode[] | undefined
-                can_see_managed_users?: boolean | undefined
-                timezone?: string | undefined
-                is_external_collab_restricted?: boolean | undefined
-                is_exempt_from_device_limits?: boolean | undefined
-                is_exempt_from_login_verification?: boolean | undefined
-                status?:
-                  | 'active'
-                  | 'inactive'
-                  | 'cannot_delete_edit'
-                  | 'cannot_delete_edit_upload'
-                  | undefined
-                external_app_user_id?: string | undefined
+                login?: string
+                is_platform_access_only?: boolean
+                role?: 'coadmin' | 'user'
+                language?: string
+                is_sync_enabled?: boolean
+                job_title?: string
+                phone?: string
+                address?: string
+                space_amount?: bigint
+                tracking_codes?: TrackingCode[]
+                can_see_managed_users?: boolean
+                timezone?: string
+                is_external_collab_restricted?: boolean
+                is_exempt_from_device_limits?: boolean
+                is_exempt_from_login_verification?: boolean
+                status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload'
+                external_app_user_id?: string
               }
             }
             output: UserFull
@@ -10073,31 +8826,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
-                login?: string | undefined
-                is_platform_access_only?: boolean | undefined
-                role?: 'coadmin' | 'user' | undefined
-                language?: string | undefined
-                is_sync_enabled?: boolean | undefined
-                job_title?: string | undefined
-                phone?: string | undefined
-                address?: string | undefined
-                space_amount?: bigint | undefined
-                tracking_codes?: TrackingCode[] | undefined
-                can_see_managed_users?: boolean | undefined
-                timezone?: string | undefined
-                is_external_collab_restricted?: boolean | undefined
-                is_exempt_from_device_limits?: boolean | undefined
-                is_exempt_from_login_verification?: boolean | undefined
-                status?:
-                  | 'active'
-                  | 'inactive'
-                  | 'cannot_delete_edit'
-                  | 'cannot_delete_edit_upload'
-                  | undefined
-                external_app_user_id?: string | undefined
+                login?: string
+                is_platform_access_only?: boolean
+                role?: 'coadmin' | 'user'
+                language?: string
+                is_sync_enabled?: boolean
+                job_title?: string
+                phone?: string
+                address?: string
+                space_amount?: bigint
+                tracking_codes?: TrackingCode[]
+                can_see_managed_users?: boolean
+                timezone?: string
+                is_external_collab_restricted?: boolean
+                is_exempt_from_device_limits?: boolean
+                is_exempt_from_login_verification?: boolean
+                status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload'
+                external_app_user_id?: string
               }
             }
             output: ClientError
@@ -10109,13 +8857,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/users/me': {
       $get:
         | {
-            input: { query: { fields?: string[] | undefined } }
+            input: { query: { fields?: unknown } }
             output: UserFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { fields?: string[] | undefined } }
+            input: { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -10177,48 +8925,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/users/:user_id': {
       $get:
         | {
-            input: { param: { user_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { user_id: string } } & { query: { fields?: unknown } }
             output: UserFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { user_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $put:
         | {
-            input: { param: { user_id: string } } & { query: { fields?: string[] | undefined } } & {
+            input: { param: { user_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                enterprise?: (string | null) | undefined
-                notify?: boolean | undefined
-                name?: string | undefined
-                login?: string | undefined
-                role?: 'coadmin' | 'user' | undefined
-                language?: string | undefined
-                is_sync_enabled?: boolean | undefined
-                job_title?: string | undefined
-                phone?: string | undefined
-                address?: string | undefined
-                tracking_codes?: TrackingCode[] | undefined
-                can_see_managed_users?: boolean | undefined
-                timezone?: string | undefined
-                is_external_collab_restricted?: boolean | undefined
-                is_exempt_from_device_limits?: boolean | undefined
-                is_exempt_from_login_verification?: boolean | undefined
-                is_password_reset_required?: boolean | undefined
-                is_collaborated_content_available_when_owner_inactive?: boolean | undefined
-                status?:
-                  | 'active'
-                  | 'inactive'
-                  | 'cannot_delete_edit'
-                  | 'cannot_delete_edit_upload'
-                  | undefined
-                space_amount?: bigint | undefined
-                notification_email?: ({ email?: string | undefined } | null) | undefined
-                external_app_user_id?: string | undefined
+                enterprise?: string | null
+                notify?: boolean
+                name?: string
+                login?: string
+                role?: 'coadmin' | 'user'
+                language?: string
+                is_sync_enabled?: boolean
+                job_title?: string
+                phone?: string
+                address?: string
+                tracking_codes?: TrackingCode[]
+                can_see_managed_users?: boolean
+                timezone?: string
+                is_external_collab_restricted?: boolean
+                is_exempt_from_device_limits?: boolean
+                is_exempt_from_login_verification?: boolean
+                is_password_reset_required?: boolean
+                is_collaborated_content_available_when_owner_inactive?: boolean
+                status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload'
+                space_amount?: bigint
+                notification_email?: { email?: string } | null
+                external_app_user_id?: string
               }
             }
             output: UserFull
@@ -10226,35 +8969,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { user_id: string } } & { query: { fields?: string[] | undefined } } & {
+            input: { param: { user_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                enterprise?: (string | null) | undefined
-                notify?: boolean | undefined
-                name?: string | undefined
-                login?: string | undefined
-                role?: 'coadmin' | 'user' | undefined
-                language?: string | undefined
-                is_sync_enabled?: boolean | undefined
-                job_title?: string | undefined
-                phone?: string | undefined
-                address?: string | undefined
-                tracking_codes?: TrackingCode[] | undefined
-                can_see_managed_users?: boolean | undefined
-                timezone?: string | undefined
-                is_external_collab_restricted?: boolean | undefined
-                is_exempt_from_device_limits?: boolean | undefined
-                is_exempt_from_login_verification?: boolean | undefined
-                is_password_reset_required?: boolean | undefined
-                is_collaborated_content_available_when_owner_inactive?: boolean | undefined
-                status?:
-                  | 'active'
-                  | 'inactive'
-                  | 'cannot_delete_edit'
-                  | 'cannot_delete_edit_upload'
-                  | undefined
-                space_amount?: bigint | undefined
-                notification_email?: ({ email?: string | undefined } | null) | undefined
-                external_app_user_id?: string | undefined
+                enterprise?: string | null
+                notify?: boolean
+                name?: string
+                login?: string
+                role?: 'coadmin' | 'user'
+                language?: string
+                is_sync_enabled?: boolean
+                job_title?: string
+                phone?: string
+                address?: string
+                tracking_codes?: TrackingCode[]
+                can_see_managed_users?: boolean
+                timezone?: string
+                is_external_collab_restricted?: boolean
+                is_exempt_from_device_limits?: boolean
+                is_exempt_from_login_verification?: boolean
+                is_password_reset_required?: boolean
+                is_collaborated_content_available_when_owner_inactive?: boolean
+                status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload'
+                space_amount?: bigint
+                notification_email?: { email?: string } | null
+                external_app_user_id?: string
               }
             }
             output: ClientError
@@ -10262,35 +9000,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { user_id: string } } & { query: { fields?: string[] | undefined } } & {
+            input: { param: { user_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                enterprise?: (string | null) | undefined
-                notify?: boolean | undefined
-                name?: string | undefined
-                login?: string | undefined
-                role?: 'coadmin' | 'user' | undefined
-                language?: string | undefined
-                is_sync_enabled?: boolean | undefined
-                job_title?: string | undefined
-                phone?: string | undefined
-                address?: string | undefined
-                tracking_codes?: TrackingCode[] | undefined
-                can_see_managed_users?: boolean | undefined
-                timezone?: string | undefined
-                is_external_collab_restricted?: boolean | undefined
-                is_exempt_from_device_limits?: boolean | undefined
-                is_exempt_from_login_verification?: boolean | undefined
-                is_password_reset_required?: boolean | undefined
-                is_collaborated_content_available_when_owner_inactive?: boolean | undefined
-                status?:
-                  | 'active'
-                  | 'inactive'
-                  | 'cannot_delete_edit'
-                  | 'cannot_delete_edit_upload'
-                  | undefined
-                space_amount?: bigint | undefined
-                notification_email?: ({ email?: string | undefined } | null) | undefined
-                external_app_user_id?: string | undefined
+                enterprise?: string | null
+                notify?: boolean
+                name?: string
+                login?: string
+                role?: 'coadmin' | 'user'
+                language?: string
+                is_sync_enabled?: boolean
+                job_title?: string
+                phone?: string
+                address?: string
+                tracking_codes?: TrackingCode[]
+                can_see_managed_users?: boolean
+                timezone?: string
+                is_external_collab_restricted?: boolean
+                is_exempt_from_device_limits?: boolean
+                is_exempt_from_login_verification?: boolean
+                is_password_reset_required?: boolean
+                is_collaborated_content_available_when_owner_inactive?: boolean
+                status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload'
+                space_amount?: bigint
+                notification_email?: { email?: string } | null
+                external_app_user_id?: string
               }
             }
             output: ClientError
@@ -10298,35 +9031,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { user_id: string } } & { query: { fields?: string[] | undefined } } & {
+            input: { param: { user_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                enterprise?: (string | null) | undefined
-                notify?: boolean | undefined
-                name?: string | undefined
-                login?: string | undefined
-                role?: 'coadmin' | 'user' | undefined
-                language?: string | undefined
-                is_sync_enabled?: boolean | undefined
-                job_title?: string | undefined
-                phone?: string | undefined
-                address?: string | undefined
-                tracking_codes?: TrackingCode[] | undefined
-                can_see_managed_users?: boolean | undefined
-                timezone?: string | undefined
-                is_external_collab_restricted?: boolean | undefined
-                is_exempt_from_device_limits?: boolean | undefined
-                is_exempt_from_login_verification?: boolean | undefined
-                is_password_reset_required?: boolean | undefined
-                is_collaborated_content_available_when_owner_inactive?: boolean | undefined
-                status?:
-                  | 'active'
-                  | 'inactive'
-                  | 'cannot_delete_edit'
-                  | 'cannot_delete_edit_upload'
-                  | undefined
-                space_amount?: bigint | undefined
-                notification_email?: ({ email?: string | undefined } | null) | undefined
-                external_app_user_id?: string | undefined
+                enterprise?: string | null
+                notify?: boolean
+                name?: string
+                login?: string
+                role?: 'coadmin' | 'user'
+                language?: string
+                is_sync_enabled?: boolean
+                job_title?: string
+                phone?: string
+                address?: string
+                tracking_codes?: TrackingCode[]
+                can_see_managed_users?: boolean
+                timezone?: string
+                is_external_collab_restricted?: boolean
+                is_exempt_from_device_limits?: boolean
+                is_exempt_from_login_verification?: boolean
+                is_password_reset_required?: boolean
+                is_collaborated_content_available_when_owner_inactive?: boolean
+                status?: 'active' | 'inactive' | 'cannot_delete_edit' | 'cannot_delete_edit_upload'
+                space_amount?: bigint
+                notification_email?: { email?: string } | null
+                external_app_user_id?: string
               }
             }
             output: ClientError
@@ -10335,25 +9063,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { user_id: string } } & {
-              query: { notify?: boolean | undefined; force?: boolean | undefined }
-            }
+            input: { param: { user_id: string } } & { query: { notify?: string; force?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { user_id: string } } & {
-              query: { notify?: boolean | undefined; force?: boolean | undefined }
-            }
+            input: { param: { user_id: string } } & { query: { notify?: string; force?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: string } } & {
-              query: { notify?: boolean | undefined; force?: boolean | undefined }
-            }
+            input: { param: { user_id: string } } & { query: { notify?: string; force?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -10362,7 +9084,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/users/:user_id/avatar': {
       $get:
-        | { input: { param: { user_id: string } }; output: File; outputFormat: 'text'; status: 200 }
+        | { input: { param: { user_id: string } }; output: {}; outputFormat: string; status: 200 }
         | {
             input: { param: { user_id: string } }
             output: ClientError
@@ -10432,7 +9154,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { user_id: string } } & {
-              query: { fields?: string[] | undefined; notify?: boolean | undefined }
+              query: { fields?: unknown; notify?: string }
             } & { json: { owned_by: { id: string } } }
             output: FolderFull
             outputFormat: 'json'
@@ -10440,7 +9162,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user_id: string } } & {
-              query: { fields?: string[] | undefined; notify?: boolean | undefined }
+              query: { fields?: unknown; notify?: string }
             } & { json: { owned_by: { id: string } } }
             output: ClientError
             outputFormat: 'json'
@@ -10448,7 +9170,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user_id: string } } & {
-              query: { fields?: string[] | undefined; notify?: boolean | undefined }
+              query: { fields?: unknown; notify?: string }
             } & { json: { owned_by: { id: string } } }
             output: ClientError
             outputFormat: 'json'
@@ -10504,17 +9226,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/users/:user_id/memberships': {
       $get:
         | {
-            input: { param: { user_id: string } } & {
-              query: { limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { param: { user_id: string } } & { query: { limit?: unknown; offset?: unknown } }
             output: GroupMemberships
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: string } } & {
-              query: { limit?: bigint | undefined; offset?: bigint | undefined }
-            }
+            input: { param: { user_id: string } } & { query: { limit?: unknown; offset?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -10524,11 +9242,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/invites': {
       $post:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 enterprise: { id: string }
-                actionable_by: { login?: string | undefined }
-                is_auto_roll_in_enabled?: boolean | undefined
+                actionable_by: { login?: string }
+                is_auto_roll_in_enabled?: boolean
               }
             }
             output: Invite
@@ -10536,11 +9254,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 enterprise: { id: string }
-                actionable_by: { login?: string | undefined }
-                is_auto_roll_in_enabled?: boolean | undefined
+                actionable_by: { login?: string }
+                is_auto_roll_in_enabled?: boolean
               }
             }
             output: ClientError
@@ -10548,11 +9266,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 enterprise: { id: string }
-                actionable_by: { login?: string | undefined }
-                is_auto_roll_in_enabled?: boolean | undefined
+                actionable_by: { login?: string }
+                is_auto_roll_in_enabled?: boolean
               }
             }
             output: ClientError
@@ -10560,11 +9278,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 enterprise: { id: string }
-                actionable_by: { login?: string | undefined }
-                is_auto_roll_in_enabled?: boolean | undefined
+                actionable_by: { login?: string }
+                is_auto_roll_in_enabled?: boolean
               }
             }
             output: ClientError
@@ -10576,13 +9294,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/invites/:invite_id': {
       $get:
         | {
-            input: { param: { invite_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { invite_id: string } } & { query: { fields?: unknown } }
             output: Invite
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { invite_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { invite_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -10593,12 +9311,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                filter_term?: string | undefined
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-              }
+              query: { filter_term?: string; fields?: unknown; limit?: unknown; offset?: unknown }
             }
             output: Groups
             outputFormat: 'json'
@@ -10606,12 +9319,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                filter_term?: string | undefined
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                offset?: bigint | undefined
-              }
+              query: { filter_term?: string; fields?: unknown; limit?: unknown; offset?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -10619,22 +9327,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
-                provenance?: string | undefined
-                external_sync_identifier?: string | undefined
-                description?: string | undefined
-                invitability_level?:
-                  | 'admins_only'
-                  | 'admins_and_members'
-                  | 'all_managed_users'
-                  | undefined
+                provenance?: string
+                external_sync_identifier?: string
+                description?: string
+                invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
                 member_viewability_level?:
                   | 'admins_only'
                   | 'admins_and_members'
                   | 'all_managed_users'
-                  | undefined
               }
             }
             output: GroupFull
@@ -10642,22 +9345,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
-                provenance?: string | undefined
-                external_sync_identifier?: string | undefined
-                description?: string | undefined
-                invitability_level?:
-                  | 'admins_only'
-                  | 'admins_and_members'
-                  | 'all_managed_users'
-                  | undefined
+                provenance?: string
+                external_sync_identifier?: string
+                description?: string
+                invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
                 member_viewability_level?:
                   | 'admins_only'
                   | 'admins_and_members'
                   | 'all_managed_users'
-                  | undefined
               }
             }
             output: ClientError
@@ -10665,22 +9363,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 name: string
-                provenance?: string | undefined
-                external_sync_identifier?: string | undefined
-                description?: string | undefined
-                invitability_level?:
-                  | 'admins_only'
-                  | 'admins_and_members'
-                  | 'all_managed_users'
-                  | undefined
+                provenance?: string
+                external_sync_identifier?: string
+                description?: string
+                invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
                 member_viewability_level?:
                   | 'admins_only'
                   | 'admins_and_members'
                   | 'all_managed_users'
-                  | undefined
               }
             }
             output: ClientError
@@ -10744,37 +9437,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/groups/:group_id': {
       $get:
         | {
-            input: { param: { group_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { group_id: string } } & { query: { fields?: unknown } }
             output: GroupFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { group_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { group_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $put:
         | {
-            input: { param: { group_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
+            input: { param: { group_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                name?: string | undefined
-                provenance?: string | undefined
-                external_sync_identifier?: string | undefined
-                description?: string | undefined
-                invitability_level?:
-                  | 'admins_only'
-                  | 'admins_and_members'
-                  | 'all_managed_users'
-                  | undefined
+                name?: string
+                provenance?: string
+                external_sync_identifier?: string
+                description?: string
+                invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
                 member_viewability_level?:
                   | 'admins_only'
                   | 'admins_and_members'
                   | 'all_managed_users'
-                  | undefined
               }
             }
             output: GroupFull
@@ -10782,24 +9468,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { group_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
+            input: { param: { group_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                name?: string | undefined
-                provenance?: string | undefined
-                external_sync_identifier?: string | undefined
-                description?: string | undefined
-                invitability_level?:
-                  | 'admins_only'
-                  | 'admins_and_members'
-                  | 'all_managed_users'
-                  | undefined
+                name?: string
+                provenance?: string
+                external_sync_identifier?: string
+                description?: string
+                invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
                 member_viewability_level?:
                   | 'admins_only'
                   | 'admins_and_members'
                   | 'all_managed_users'
-                  | undefined
               }
             }
             output: ClientError
@@ -10807,24 +9486,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
         | {
-            input: { param: { group_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
+            input: { param: { group_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                name?: string | undefined
-                provenance?: string | undefined
-                external_sync_identifier?: string | undefined
-                description?: string | undefined
-                invitability_level?:
-                  | 'admins_only'
-                  | 'admins_and_members'
-                  | 'all_managed_users'
-                  | undefined
+                name?: string
+                provenance?: string
+                external_sync_identifier?: string
+                description?: string
+                invitability_level?: 'admins_only' | 'admins_and_members' | 'all_managed_users'
                 member_viewability_level?:
                   | 'admins_only'
                   | 'admins_and_members'
                   | 'all_managed_users'
-                  | undefined
               }
             }
             output: ClientError
@@ -10845,7 +9517,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: bigint | undefined; offset?: bigint | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
             output: GroupMemberships
             outputFormat: 'json'
@@ -10853,7 +9525,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: bigint | undefined; offset?: bigint | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -10865,7 +9537,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: bigint | undefined; offset?: bigint | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
             output: CollaborationsOffsetPaginated
             outputFormat: 'json'
@@ -10873,7 +9545,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: bigint | undefined; offset?: bigint | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -10884,12 +9556,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/group_memberships': {
       $post:
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 user: { id: string }
                 group: { id: string }
-                role?: 'member' | 'admin' | undefined
-                configurable_permissions?: ({ [x: string]: boolean } | null) | undefined
+                role?: 'member' | 'admin'
+                configurable_permissions?: { [key: string]: boolean } | null
               }
             }
             output: GroupMembership
@@ -10897,12 +9569,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 user: { id: string }
                 group: { id: string }
-                role?: 'member' | 'admin' | undefined
-                configurable_permissions?: ({ [x: string]: boolean } | null) | undefined
+                role?: 'member' | 'admin'
+                configurable_permissions?: { [key: string]: boolean } | null
               }
             }
             output: ClientError
@@ -10910,12 +9582,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { query: { fields?: string[] | undefined } } & {
+            input: { query: { fields?: unknown } } & {
               json: {
                 user: { id: string }
                 group: { id: string }
-                role?: 'member' | 'admin' | undefined
-                configurable_permissions?: ({ [x: string]: boolean } | null) | undefined
+                role?: 'member' | 'admin'
+                configurable_permissions?: { [key: string]: boolean } | null
               }
             }
             output: ClientError
@@ -10927,29 +9599,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/group_memberships/:group_membership_id': {
       $get:
         | {
-            input: { param: { group_membership_id: string } } & {
-              query: { fields?: string[] | undefined }
-            }
+            input: { param: { group_membership_id: string } } & { query: { fields?: unknown } }
             output: GroupMembership
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { group_membership_id: string } } & {
-              query: { fields?: string[] | undefined }
-            }
+            input: { param: { group_membership_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $put:
         | {
-            input: { param: { group_membership_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
+            input: { param: { group_membership_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                role?: 'member' | 'admin' | undefined
-                configurable_permissions?: ({ [x: string]: boolean } | null) | undefined
+                role?: 'member' | 'admin'
+                configurable_permissions?: { [key: string]: boolean } | null
               }
             }
             output: GroupMembership
@@ -10957,12 +9623,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { group_membership_id: string } } & {
-              query: { fields?: string[] | undefined }
-            } & {
+            input: { param: { group_membership_id: string } } & { query: { fields?: unknown } } & {
               json: {
-                role?: 'member' | 'admin' | undefined
-                configurable_permissions?: ({ [x: string]: boolean } | null) | undefined
+                role?: 'member' | 'admin'
+                configurable_permissions?: { [key: string]: boolean } | null
               }
             }
             output: ClientError
@@ -10987,19 +9651,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/webhooks': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: Webhooks
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -11008,7 +9672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                target: { id?: string | undefined; type?: 'file' | 'folder' | undefined }
+                target: { id?: string; type?: 'file' | 'folder' }
                 address: string
                 triggers: (
                   | 'FILE.UPLOADED'
@@ -11064,7 +9728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                target: { id?: string | undefined; type?: 'file' | 'folder' | undefined }
+                target: { id?: string; type?: 'file' | 'folder' }
                 address: string
                 triggers: (
                   | 'FILE.UPLOADED'
@@ -11120,7 +9784,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                target: { id?: string | undefined; type?: 'file' | 'folder' | undefined }
+                target: { id?: string; type?: 'file' | 'folder' }
                 address: string
                 triggers: (
                   | 'FILE.UPLOADED'
@@ -11176,7 +9840,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                target: { id?: string | undefined; type?: 'file' | 'folder' | undefined }
+                target: { id?: string; type?: 'file' | 'folder' }
                 address: string
                 triggers: (
                   | 'FILE.UPLOADED'
@@ -11232,7 +9896,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                target: { id?: string | undefined; type?: 'file' | 'folder' | undefined }
+                target: { id?: string; type?: 'file' | 'folder' }
                 address: string
                 triggers: (
                   | 'FILE.UPLOADED'
@@ -11288,7 +9952,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                target: { id?: string | undefined; type?: 'file' | 'folder' | undefined }
+                target: { id?: string; type?: 'file' | 'folder' }
                 address: string
                 triggers: (
                   | 'FILE.UPLOADED'
@@ -11373,57 +10037,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_id: string } } & {
               json: {
-                target?:
-                  | { id?: string | undefined; type?: 'file' | 'folder' | undefined }
-                  | undefined
-                address?: string | undefined
-                triggers?:
-                  | (
-                      | 'FILE.UPLOADED'
-                      | 'FILE.PREVIEWED'
-                      | 'FILE.DOWNLOADED'
-                      | 'FILE.TRASHED'
-                      | 'FILE.DELETED'
-                      | 'FILE.RESTORED'
-                      | 'FILE.COPIED'
-                      | 'FILE.MOVED'
-                      | 'FILE.LOCKED'
-                      | 'FILE.UNLOCKED'
-                      | 'FILE.RENAMED'
-                      | 'COMMENT.CREATED'
-                      | 'COMMENT.UPDATED'
-                      | 'COMMENT.DELETED'
-                      | 'TASK_ASSIGNMENT.CREATED'
-                      | 'TASK_ASSIGNMENT.UPDATED'
-                      | 'METADATA_INSTANCE.CREATED'
-                      | 'METADATA_INSTANCE.UPDATED'
-                      | 'METADATA_INSTANCE.DELETED'
-                      | 'FOLDER.CREATED'
-                      | 'FOLDER.RENAMED'
-                      | 'FOLDER.DOWNLOADED'
-                      | 'FOLDER.RESTORED'
-                      | 'FOLDER.DELETED'
-                      | 'FOLDER.COPIED'
-                      | 'FOLDER.MOVED'
-                      | 'FOLDER.TRASHED'
-                      | 'WEBHOOK.DELETED'
-                      | 'COLLABORATION.CREATED'
-                      | 'COLLABORATION.ACCEPTED'
-                      | 'COLLABORATION.REJECTED'
-                      | 'COLLABORATION.REMOVED'
-                      | 'COLLABORATION.UPDATED'
-                      | 'SHARED_LINK.DELETED'
-                      | 'SHARED_LINK.CREATED'
-                      | 'SHARED_LINK.UPDATED'
-                      | 'SIGN_REQUEST.COMPLETED'
-                      | 'SIGN_REQUEST.DECLINED'
-                      | 'SIGN_REQUEST.EXPIRED'
-                      | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
-                      | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
-                      | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
-                    )[]
-                  | undefined
+                target?: { id?: string; type?: 'file' | 'folder' }
+                address?: string
+                triggers?: (
+                  | 'FILE.UPLOADED'
+                  | 'FILE.PREVIEWED'
+                  | 'FILE.DOWNLOADED'
+                  | 'FILE.TRASHED'
+                  | 'FILE.DELETED'
+                  | 'FILE.RESTORED'
+                  | 'FILE.COPIED'
+                  | 'FILE.MOVED'
+                  | 'FILE.LOCKED'
+                  | 'FILE.UNLOCKED'
+                  | 'FILE.RENAMED'
+                  | 'COMMENT.CREATED'
+                  | 'COMMENT.UPDATED'
+                  | 'COMMENT.DELETED'
+                  | 'TASK_ASSIGNMENT.CREATED'
+                  | 'TASK_ASSIGNMENT.UPDATED'
+                  | 'METADATA_INSTANCE.CREATED'
+                  | 'METADATA_INSTANCE.UPDATED'
+                  | 'METADATA_INSTANCE.DELETED'
+                  | 'FOLDER.CREATED'
+                  | 'FOLDER.RENAMED'
+                  | 'FOLDER.DOWNLOADED'
+                  | 'FOLDER.RESTORED'
+                  | 'FOLDER.DELETED'
+                  | 'FOLDER.COPIED'
+                  | 'FOLDER.MOVED'
+                  | 'FOLDER.TRASHED'
+                  | 'WEBHOOK.DELETED'
+                  | 'COLLABORATION.CREATED'
+                  | 'COLLABORATION.ACCEPTED'
+                  | 'COLLABORATION.REJECTED'
+                  | 'COLLABORATION.REMOVED'
+                  | 'COLLABORATION.UPDATED'
+                  | 'SHARED_LINK.DELETED'
+                  | 'SHARED_LINK.CREATED'
+                  | 'SHARED_LINK.UPDATED'
+                  | 'SIGN_REQUEST.COMPLETED'
+                  | 'SIGN_REQUEST.DECLINED'
+                  | 'SIGN_REQUEST.EXPIRED'
+                  | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
+                  | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
+                  | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
+                  | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
+                )[]
               }
             }
             output: Webhook
@@ -11433,57 +10093,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_id: string } } & {
               json: {
-                target?:
-                  | { id?: string | undefined; type?: 'file' | 'folder' | undefined }
-                  | undefined
-                address?: string | undefined
-                triggers?:
-                  | (
-                      | 'FILE.UPLOADED'
-                      | 'FILE.PREVIEWED'
-                      | 'FILE.DOWNLOADED'
-                      | 'FILE.TRASHED'
-                      | 'FILE.DELETED'
-                      | 'FILE.RESTORED'
-                      | 'FILE.COPIED'
-                      | 'FILE.MOVED'
-                      | 'FILE.LOCKED'
-                      | 'FILE.UNLOCKED'
-                      | 'FILE.RENAMED'
-                      | 'COMMENT.CREATED'
-                      | 'COMMENT.UPDATED'
-                      | 'COMMENT.DELETED'
-                      | 'TASK_ASSIGNMENT.CREATED'
-                      | 'TASK_ASSIGNMENT.UPDATED'
-                      | 'METADATA_INSTANCE.CREATED'
-                      | 'METADATA_INSTANCE.UPDATED'
-                      | 'METADATA_INSTANCE.DELETED'
-                      | 'FOLDER.CREATED'
-                      | 'FOLDER.RENAMED'
-                      | 'FOLDER.DOWNLOADED'
-                      | 'FOLDER.RESTORED'
-                      | 'FOLDER.DELETED'
-                      | 'FOLDER.COPIED'
-                      | 'FOLDER.MOVED'
-                      | 'FOLDER.TRASHED'
-                      | 'WEBHOOK.DELETED'
-                      | 'COLLABORATION.CREATED'
-                      | 'COLLABORATION.ACCEPTED'
-                      | 'COLLABORATION.REJECTED'
-                      | 'COLLABORATION.REMOVED'
-                      | 'COLLABORATION.UPDATED'
-                      | 'SHARED_LINK.DELETED'
-                      | 'SHARED_LINK.CREATED'
-                      | 'SHARED_LINK.UPDATED'
-                      | 'SIGN_REQUEST.COMPLETED'
-                      | 'SIGN_REQUEST.DECLINED'
-                      | 'SIGN_REQUEST.EXPIRED'
-                      | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
-                      | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
-                      | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
-                    )[]
-                  | undefined
+                target?: { id?: string; type?: 'file' | 'folder' }
+                address?: string
+                triggers?: (
+                  | 'FILE.UPLOADED'
+                  | 'FILE.PREVIEWED'
+                  | 'FILE.DOWNLOADED'
+                  | 'FILE.TRASHED'
+                  | 'FILE.DELETED'
+                  | 'FILE.RESTORED'
+                  | 'FILE.COPIED'
+                  | 'FILE.MOVED'
+                  | 'FILE.LOCKED'
+                  | 'FILE.UNLOCKED'
+                  | 'FILE.RENAMED'
+                  | 'COMMENT.CREATED'
+                  | 'COMMENT.UPDATED'
+                  | 'COMMENT.DELETED'
+                  | 'TASK_ASSIGNMENT.CREATED'
+                  | 'TASK_ASSIGNMENT.UPDATED'
+                  | 'METADATA_INSTANCE.CREATED'
+                  | 'METADATA_INSTANCE.UPDATED'
+                  | 'METADATA_INSTANCE.DELETED'
+                  | 'FOLDER.CREATED'
+                  | 'FOLDER.RENAMED'
+                  | 'FOLDER.DOWNLOADED'
+                  | 'FOLDER.RESTORED'
+                  | 'FOLDER.DELETED'
+                  | 'FOLDER.COPIED'
+                  | 'FOLDER.MOVED'
+                  | 'FOLDER.TRASHED'
+                  | 'WEBHOOK.DELETED'
+                  | 'COLLABORATION.CREATED'
+                  | 'COLLABORATION.ACCEPTED'
+                  | 'COLLABORATION.REJECTED'
+                  | 'COLLABORATION.REMOVED'
+                  | 'COLLABORATION.UPDATED'
+                  | 'SHARED_LINK.DELETED'
+                  | 'SHARED_LINK.CREATED'
+                  | 'SHARED_LINK.UPDATED'
+                  | 'SIGN_REQUEST.COMPLETED'
+                  | 'SIGN_REQUEST.DECLINED'
+                  | 'SIGN_REQUEST.EXPIRED'
+                  | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
+                  | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
+                  | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
+                  | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
+                )[]
               }
             }
             output: ClientError
@@ -11493,57 +10149,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_id: string } } & {
               json: {
-                target?:
-                  | { id?: string | undefined; type?: 'file' | 'folder' | undefined }
-                  | undefined
-                address?: string | undefined
-                triggers?:
-                  | (
-                      | 'FILE.UPLOADED'
-                      | 'FILE.PREVIEWED'
-                      | 'FILE.DOWNLOADED'
-                      | 'FILE.TRASHED'
-                      | 'FILE.DELETED'
-                      | 'FILE.RESTORED'
-                      | 'FILE.COPIED'
-                      | 'FILE.MOVED'
-                      | 'FILE.LOCKED'
-                      | 'FILE.UNLOCKED'
-                      | 'FILE.RENAMED'
-                      | 'COMMENT.CREATED'
-                      | 'COMMENT.UPDATED'
-                      | 'COMMENT.DELETED'
-                      | 'TASK_ASSIGNMENT.CREATED'
-                      | 'TASK_ASSIGNMENT.UPDATED'
-                      | 'METADATA_INSTANCE.CREATED'
-                      | 'METADATA_INSTANCE.UPDATED'
-                      | 'METADATA_INSTANCE.DELETED'
-                      | 'FOLDER.CREATED'
-                      | 'FOLDER.RENAMED'
-                      | 'FOLDER.DOWNLOADED'
-                      | 'FOLDER.RESTORED'
-                      | 'FOLDER.DELETED'
-                      | 'FOLDER.COPIED'
-                      | 'FOLDER.MOVED'
-                      | 'FOLDER.TRASHED'
-                      | 'WEBHOOK.DELETED'
-                      | 'COLLABORATION.CREATED'
-                      | 'COLLABORATION.ACCEPTED'
-                      | 'COLLABORATION.REJECTED'
-                      | 'COLLABORATION.REMOVED'
-                      | 'COLLABORATION.UPDATED'
-                      | 'SHARED_LINK.DELETED'
-                      | 'SHARED_LINK.CREATED'
-                      | 'SHARED_LINK.UPDATED'
-                      | 'SIGN_REQUEST.COMPLETED'
-                      | 'SIGN_REQUEST.DECLINED'
-                      | 'SIGN_REQUEST.EXPIRED'
-                      | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
-                      | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
-                      | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
-                    )[]
-                  | undefined
+                target?: { id?: string; type?: 'file' | 'folder' }
+                address?: string
+                triggers?: (
+                  | 'FILE.UPLOADED'
+                  | 'FILE.PREVIEWED'
+                  | 'FILE.DOWNLOADED'
+                  | 'FILE.TRASHED'
+                  | 'FILE.DELETED'
+                  | 'FILE.RESTORED'
+                  | 'FILE.COPIED'
+                  | 'FILE.MOVED'
+                  | 'FILE.LOCKED'
+                  | 'FILE.UNLOCKED'
+                  | 'FILE.RENAMED'
+                  | 'COMMENT.CREATED'
+                  | 'COMMENT.UPDATED'
+                  | 'COMMENT.DELETED'
+                  | 'TASK_ASSIGNMENT.CREATED'
+                  | 'TASK_ASSIGNMENT.UPDATED'
+                  | 'METADATA_INSTANCE.CREATED'
+                  | 'METADATA_INSTANCE.UPDATED'
+                  | 'METADATA_INSTANCE.DELETED'
+                  | 'FOLDER.CREATED'
+                  | 'FOLDER.RENAMED'
+                  | 'FOLDER.DOWNLOADED'
+                  | 'FOLDER.RESTORED'
+                  | 'FOLDER.DELETED'
+                  | 'FOLDER.COPIED'
+                  | 'FOLDER.MOVED'
+                  | 'FOLDER.TRASHED'
+                  | 'WEBHOOK.DELETED'
+                  | 'COLLABORATION.CREATED'
+                  | 'COLLABORATION.ACCEPTED'
+                  | 'COLLABORATION.REJECTED'
+                  | 'COLLABORATION.REMOVED'
+                  | 'COLLABORATION.UPDATED'
+                  | 'SHARED_LINK.DELETED'
+                  | 'SHARED_LINK.CREATED'
+                  | 'SHARED_LINK.UPDATED'
+                  | 'SIGN_REQUEST.COMPLETED'
+                  | 'SIGN_REQUEST.DECLINED'
+                  | 'SIGN_REQUEST.EXPIRED'
+                  | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
+                  | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
+                  | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
+                  | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
+                )[]
               }
             }
             output: ClientError
@@ -11553,57 +10205,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_id: string } } & {
               json: {
-                target?:
-                  | { id?: string | undefined; type?: 'file' | 'folder' | undefined }
-                  | undefined
-                address?: string | undefined
-                triggers?:
-                  | (
-                      | 'FILE.UPLOADED'
-                      | 'FILE.PREVIEWED'
-                      | 'FILE.DOWNLOADED'
-                      | 'FILE.TRASHED'
-                      | 'FILE.DELETED'
-                      | 'FILE.RESTORED'
-                      | 'FILE.COPIED'
-                      | 'FILE.MOVED'
-                      | 'FILE.LOCKED'
-                      | 'FILE.UNLOCKED'
-                      | 'FILE.RENAMED'
-                      | 'COMMENT.CREATED'
-                      | 'COMMENT.UPDATED'
-                      | 'COMMENT.DELETED'
-                      | 'TASK_ASSIGNMENT.CREATED'
-                      | 'TASK_ASSIGNMENT.UPDATED'
-                      | 'METADATA_INSTANCE.CREATED'
-                      | 'METADATA_INSTANCE.UPDATED'
-                      | 'METADATA_INSTANCE.DELETED'
-                      | 'FOLDER.CREATED'
-                      | 'FOLDER.RENAMED'
-                      | 'FOLDER.DOWNLOADED'
-                      | 'FOLDER.RESTORED'
-                      | 'FOLDER.DELETED'
-                      | 'FOLDER.COPIED'
-                      | 'FOLDER.MOVED'
-                      | 'FOLDER.TRASHED'
-                      | 'WEBHOOK.DELETED'
-                      | 'COLLABORATION.CREATED'
-                      | 'COLLABORATION.ACCEPTED'
-                      | 'COLLABORATION.REJECTED'
-                      | 'COLLABORATION.REMOVED'
-                      | 'COLLABORATION.UPDATED'
-                      | 'SHARED_LINK.DELETED'
-                      | 'SHARED_LINK.CREATED'
-                      | 'SHARED_LINK.UPDATED'
-                      | 'SIGN_REQUEST.COMPLETED'
-                      | 'SIGN_REQUEST.DECLINED'
-                      | 'SIGN_REQUEST.EXPIRED'
-                      | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
-                      | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
-                      | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
-                    )[]
-                  | undefined
+                target?: { id?: string; type?: 'file' | 'folder' }
+                address?: string
+                triggers?: (
+                  | 'FILE.UPLOADED'
+                  | 'FILE.PREVIEWED'
+                  | 'FILE.DOWNLOADED'
+                  | 'FILE.TRASHED'
+                  | 'FILE.DELETED'
+                  | 'FILE.RESTORED'
+                  | 'FILE.COPIED'
+                  | 'FILE.MOVED'
+                  | 'FILE.LOCKED'
+                  | 'FILE.UNLOCKED'
+                  | 'FILE.RENAMED'
+                  | 'COMMENT.CREATED'
+                  | 'COMMENT.UPDATED'
+                  | 'COMMENT.DELETED'
+                  | 'TASK_ASSIGNMENT.CREATED'
+                  | 'TASK_ASSIGNMENT.UPDATED'
+                  | 'METADATA_INSTANCE.CREATED'
+                  | 'METADATA_INSTANCE.UPDATED'
+                  | 'METADATA_INSTANCE.DELETED'
+                  | 'FOLDER.CREATED'
+                  | 'FOLDER.RENAMED'
+                  | 'FOLDER.DOWNLOADED'
+                  | 'FOLDER.RESTORED'
+                  | 'FOLDER.DELETED'
+                  | 'FOLDER.COPIED'
+                  | 'FOLDER.MOVED'
+                  | 'FOLDER.TRASHED'
+                  | 'WEBHOOK.DELETED'
+                  | 'COLLABORATION.CREATED'
+                  | 'COLLABORATION.ACCEPTED'
+                  | 'COLLABORATION.REJECTED'
+                  | 'COLLABORATION.REMOVED'
+                  | 'COLLABORATION.UPDATED'
+                  | 'SHARED_LINK.DELETED'
+                  | 'SHARED_LINK.CREATED'
+                  | 'SHARED_LINK.UPDATED'
+                  | 'SIGN_REQUEST.COMPLETED'
+                  | 'SIGN_REQUEST.DECLINED'
+                  | 'SIGN_REQUEST.EXPIRED'
+                  | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
+                  | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
+                  | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
+                  | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
+                )[]
               }
             }
             output: ClientError
@@ -11613,57 +10261,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_id: string } } & {
               json: {
-                target?:
-                  | { id?: string | undefined; type?: 'file' | 'folder' | undefined }
-                  | undefined
-                address?: string | undefined
-                triggers?:
-                  | (
-                      | 'FILE.UPLOADED'
-                      | 'FILE.PREVIEWED'
-                      | 'FILE.DOWNLOADED'
-                      | 'FILE.TRASHED'
-                      | 'FILE.DELETED'
-                      | 'FILE.RESTORED'
-                      | 'FILE.COPIED'
-                      | 'FILE.MOVED'
-                      | 'FILE.LOCKED'
-                      | 'FILE.UNLOCKED'
-                      | 'FILE.RENAMED'
-                      | 'COMMENT.CREATED'
-                      | 'COMMENT.UPDATED'
-                      | 'COMMENT.DELETED'
-                      | 'TASK_ASSIGNMENT.CREATED'
-                      | 'TASK_ASSIGNMENT.UPDATED'
-                      | 'METADATA_INSTANCE.CREATED'
-                      | 'METADATA_INSTANCE.UPDATED'
-                      | 'METADATA_INSTANCE.DELETED'
-                      | 'FOLDER.CREATED'
-                      | 'FOLDER.RENAMED'
-                      | 'FOLDER.DOWNLOADED'
-                      | 'FOLDER.RESTORED'
-                      | 'FOLDER.DELETED'
-                      | 'FOLDER.COPIED'
-                      | 'FOLDER.MOVED'
-                      | 'FOLDER.TRASHED'
-                      | 'WEBHOOK.DELETED'
-                      | 'COLLABORATION.CREATED'
-                      | 'COLLABORATION.ACCEPTED'
-                      | 'COLLABORATION.REJECTED'
-                      | 'COLLABORATION.REMOVED'
-                      | 'COLLABORATION.UPDATED'
-                      | 'SHARED_LINK.DELETED'
-                      | 'SHARED_LINK.CREATED'
-                      | 'SHARED_LINK.UPDATED'
-                      | 'SIGN_REQUEST.COMPLETED'
-                      | 'SIGN_REQUEST.DECLINED'
-                      | 'SIGN_REQUEST.EXPIRED'
-                      | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
-                      | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
-                      | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
-                    )[]
-                  | undefined
+                target?: { id?: string; type?: 'file' | 'folder' }
+                address?: string
+                triggers?: (
+                  | 'FILE.UPLOADED'
+                  | 'FILE.PREVIEWED'
+                  | 'FILE.DOWNLOADED'
+                  | 'FILE.TRASHED'
+                  | 'FILE.DELETED'
+                  | 'FILE.RESTORED'
+                  | 'FILE.COPIED'
+                  | 'FILE.MOVED'
+                  | 'FILE.LOCKED'
+                  | 'FILE.UNLOCKED'
+                  | 'FILE.RENAMED'
+                  | 'COMMENT.CREATED'
+                  | 'COMMENT.UPDATED'
+                  | 'COMMENT.DELETED'
+                  | 'TASK_ASSIGNMENT.CREATED'
+                  | 'TASK_ASSIGNMENT.UPDATED'
+                  | 'METADATA_INSTANCE.CREATED'
+                  | 'METADATA_INSTANCE.UPDATED'
+                  | 'METADATA_INSTANCE.DELETED'
+                  | 'FOLDER.CREATED'
+                  | 'FOLDER.RENAMED'
+                  | 'FOLDER.DOWNLOADED'
+                  | 'FOLDER.RESTORED'
+                  | 'FOLDER.DELETED'
+                  | 'FOLDER.COPIED'
+                  | 'FOLDER.MOVED'
+                  | 'FOLDER.TRASHED'
+                  | 'WEBHOOK.DELETED'
+                  | 'COLLABORATION.CREATED'
+                  | 'COLLABORATION.ACCEPTED'
+                  | 'COLLABORATION.REJECTED'
+                  | 'COLLABORATION.REMOVED'
+                  | 'COLLABORATION.UPDATED'
+                  | 'SHARED_LINK.DELETED'
+                  | 'SHARED_LINK.CREATED'
+                  | 'SHARED_LINK.UPDATED'
+                  | 'SIGN_REQUEST.COMPLETED'
+                  | 'SIGN_REQUEST.DECLINED'
+                  | 'SIGN_REQUEST.EXPIRED'
+                  | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
+                  | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
+                  | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
+                  | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
+                )[]
               }
             }
             output: ClientError
@@ -11673,57 +10317,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { webhook_id: string } } & {
               json: {
-                target?:
-                  | { id?: string | undefined; type?: 'file' | 'folder' | undefined }
-                  | undefined
-                address?: string | undefined
-                triggers?:
-                  | (
-                      | 'FILE.UPLOADED'
-                      | 'FILE.PREVIEWED'
-                      | 'FILE.DOWNLOADED'
-                      | 'FILE.TRASHED'
-                      | 'FILE.DELETED'
-                      | 'FILE.RESTORED'
-                      | 'FILE.COPIED'
-                      | 'FILE.MOVED'
-                      | 'FILE.LOCKED'
-                      | 'FILE.UNLOCKED'
-                      | 'FILE.RENAMED'
-                      | 'COMMENT.CREATED'
-                      | 'COMMENT.UPDATED'
-                      | 'COMMENT.DELETED'
-                      | 'TASK_ASSIGNMENT.CREATED'
-                      | 'TASK_ASSIGNMENT.UPDATED'
-                      | 'METADATA_INSTANCE.CREATED'
-                      | 'METADATA_INSTANCE.UPDATED'
-                      | 'METADATA_INSTANCE.DELETED'
-                      | 'FOLDER.CREATED'
-                      | 'FOLDER.RENAMED'
-                      | 'FOLDER.DOWNLOADED'
-                      | 'FOLDER.RESTORED'
-                      | 'FOLDER.DELETED'
-                      | 'FOLDER.COPIED'
-                      | 'FOLDER.MOVED'
-                      | 'FOLDER.TRASHED'
-                      | 'WEBHOOK.DELETED'
-                      | 'COLLABORATION.CREATED'
-                      | 'COLLABORATION.ACCEPTED'
-                      | 'COLLABORATION.REJECTED'
-                      | 'COLLABORATION.REMOVED'
-                      | 'COLLABORATION.UPDATED'
-                      | 'SHARED_LINK.DELETED'
-                      | 'SHARED_LINK.CREATED'
-                      | 'SHARED_LINK.UPDATED'
-                      | 'SIGN_REQUEST.COMPLETED'
-                      | 'SIGN_REQUEST.DECLINED'
-                      | 'SIGN_REQUEST.EXPIRED'
-                      | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
-                      | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
-                      | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
-                    )[]
-                  | undefined
+                target?: { id?: string; type?: 'file' | 'folder' }
+                address?: string
+                triggers?: (
+                  | 'FILE.UPLOADED'
+                  | 'FILE.PREVIEWED'
+                  | 'FILE.DOWNLOADED'
+                  | 'FILE.TRASHED'
+                  | 'FILE.DELETED'
+                  | 'FILE.RESTORED'
+                  | 'FILE.COPIED'
+                  | 'FILE.MOVED'
+                  | 'FILE.LOCKED'
+                  | 'FILE.UNLOCKED'
+                  | 'FILE.RENAMED'
+                  | 'COMMENT.CREATED'
+                  | 'COMMENT.UPDATED'
+                  | 'COMMENT.DELETED'
+                  | 'TASK_ASSIGNMENT.CREATED'
+                  | 'TASK_ASSIGNMENT.UPDATED'
+                  | 'METADATA_INSTANCE.CREATED'
+                  | 'METADATA_INSTANCE.UPDATED'
+                  | 'METADATA_INSTANCE.DELETED'
+                  | 'FOLDER.CREATED'
+                  | 'FOLDER.RENAMED'
+                  | 'FOLDER.DOWNLOADED'
+                  | 'FOLDER.RESTORED'
+                  | 'FOLDER.DELETED'
+                  | 'FOLDER.COPIED'
+                  | 'FOLDER.MOVED'
+                  | 'FOLDER.TRASHED'
+                  | 'WEBHOOK.DELETED'
+                  | 'COLLABORATION.CREATED'
+                  | 'COLLABORATION.ACCEPTED'
+                  | 'COLLABORATION.REJECTED'
+                  | 'COLLABORATION.REMOVED'
+                  | 'COLLABORATION.UPDATED'
+                  | 'SHARED_LINK.DELETED'
+                  | 'SHARED_LINK.CREATED'
+                  | 'SHARED_LINK.UPDATED'
+                  | 'SIGN_REQUEST.COMPLETED'
+                  | 'SIGN_REQUEST.DECLINED'
+                  | 'SIGN_REQUEST.EXPIRED'
+                  | 'SIGN_REQUEST.SIGNER_EMAIL_BOUNCED'
+                  | 'SIGN_REQUEST.SIGN_SIGNER_SIGNED'
+                  | 'SIGN_REQUEST.SIGN_DOCUMENT_CREATED'
+                  | 'SIGN_REQUEST.SIGN_ERROR_FINALIZING'
+                )[]
               }
             }
             output: ClientError
@@ -11768,12 +10408,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'success'
                   | 'transient_failure'
                   | 'permanent_failure'
-                metadata: { cards?: SkillCard[] | undefined }
-                file: { type?: 'file' | undefined; id?: string | undefined }
-                file_version?:
-                  | { type?: 'file_version' | undefined; id?: string | undefined }
-                  | undefined
-                usage?: { unit?: string | undefined; value?: number | undefined } | undefined
+                metadata: { cards?: SkillCard[] }
+                file: { type?: 'file'; id?: string }
+                file_version?: { type?: 'file_version'; id?: string }
+                usage?: { unit?: string; value?: number }
               }
             }
             output: {}
@@ -11789,12 +10427,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'success'
                   | 'transient_failure'
                   | 'permanent_failure'
-                metadata: { cards?: SkillCard[] | undefined }
-                file: { type?: 'file' | undefined; id?: string | undefined }
-                file_version?:
-                  | { type?: 'file_version' | undefined; id?: string | undefined }
-                  | undefined
-                usage?: { unit?: string | undefined; value?: number | undefined } | undefined
+                metadata: { cards?: SkillCard[] }
+                file: { type?: 'file'; id?: string }
+                file_version?: { type?: 'file_version'; id?: string }
+                usage?: { unit?: string; value?: number }
               }
             }
             output: ClientError
@@ -11810,12 +10446,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'success'
                   | 'transient_failure'
                   | 'permanent_failure'
-                metadata: { cards?: SkillCard[] | undefined }
-                file: { type?: 'file' | undefined; id?: string | undefined }
-                file_version?:
-                  | { type?: 'file_version' | undefined; id?: string | undefined }
-                  | undefined
-                usage?: { unit?: string | undefined; value?: number | undefined } | undefined
+                metadata: { cards?: SkillCard[] }
+                file: { type?: 'file'; id?: string }
+                file_version?: { type?: 'file_version'; id?: string }
+                usage?: { unit?: string; value?: number }
               }
             }
             output: ClientError
@@ -11831,12 +10465,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'success'
                   | 'transient_failure'
                   | 'permanent_failure'
-                metadata: { cards?: SkillCard[] | undefined }
-                file: { type?: 'file' | undefined; id?: string | undefined }
-                file_version?:
-                  | { type?: 'file_version' | undefined; id?: string | undefined }
-                  | undefined
-                usage?: { unit?: string | undefined; value?: number | undefined } | undefined
+                metadata: { cards?: SkillCard[] }
+                file: { type?: 'file'; id?: string }
+                file_version?: { type?: 'file_version'; id?: string }
+                usage?: { unit?: string; value?: number }
               }
             }
             output: ClientError
@@ -11853,159 +10485,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                stream_type?:
-                  | 'all'
-                  | 'changes'
-                  | 'sync'
-                  | 'admin_logs'
-                  | 'admin_logs_streaming'
-                  | undefined
-                stream_position?: string | undefined
-                limit?: bigint | undefined
-                event_type?:
-                  | (
-                      | 'ACCESS_GRANTED'
-                      | 'ACCESS_REVOKED'
-                      | 'ADD_DEVICE_ASSOCIATION'
-                      | 'ADD_LOGIN_ACTIVITY_DEVICE'
-                      | 'ADMIN_LOGIN'
-                      | 'ADVANCED_FOLDER_SETTINGS_UPDATE'
-                      | 'APPLICATION_CREATED'
-                      | 'APPLICATION_PUBLIC_KEY_ADDED'
-                      | 'APPLICATION_PUBLIC_KEY_DELETED'
-                      | 'CHANGE_ADMIN_ROLE'
-                      | 'CHANGE_FOLDER_PERMISSION'
-                      | 'COLLABORATION_ACCEPT'
-                      | 'COLLABORATION_EXPIRATION'
-                      | 'COLLABORATION_INVITE'
-                      | 'COLLABORATION_REMOVE'
-                      | 'COLLABORATION_ROLE_CHANGE'
-                      | 'COMMENT_CREATE'
-                      | 'COMMENT_DELETE'
-                      | 'COMMENT_EDIT'
-                      | 'CONTENT_WORKFLOW_ABNORMAL_DOWNLOAD_ACTIVITY'
-                      | 'CONTENT_WORKFLOW_AUTOMATION_ADD'
-                      | 'CONTENT_WORKFLOW_AUTOMATION_DELETE'
-                      | 'CONTENT_WORKFLOW_POLICY_ADD'
-                      | 'CONTENT_WORKFLOW_SHARING_POLICY_VIOLATION'
-                      | 'CONTENT_WORKFLOW_UPLOAD_POLICY_VIOLATION'
-                      | 'COPY'
-                      | 'DATA_RETENTION_CREATE_RETENTION'
-                      | 'DATA_RETENTION_REMOVE_RETENTION'
-                      | 'DELETE'
-                      | 'DELETE_USER'
-                      | 'DEVICE_TRUST_CHECK_FAILED'
-                      | 'DOWNLOAD'
-                      | 'EDIT'
-                      | 'EDIT_USER'
-                      | 'EMAIL_ALIAS_CONFIRM'
-                      | 'EMAIL_ALIAS_PRIMARY'
-                      | 'EMAIL_ALIAS_REMOVE'
-                      | 'EMAIL_UPLOAD_DISABLED'
-                      | 'EMAIL_UPLOAD_ENABLED'
-                      | 'ENTERPRISE_APP_AUTHORIZATION_UPDATE'
-                      | 'EXTERNAL_COLLAB_SECURITY_SETTINGS'
-                      | 'FAILED_LOGIN'
-                      | 'FAVORITE'
-                      | 'FILE_MARKED_MALICIOUS'
-                      | 'FILE_REQUEST_CREATE'
-                      | 'FILE_REQUEST_DELETE'
-                      | 'FILE_REQUEST_UPDATE'
-                      | 'FILE_VERSION_RESTORE'
-                      | 'FILE_WATERMARKED_DOWNLOAD'
-                      | 'GROUP_ADD_ITEM'
-                      | 'GROUP_ADD_USER'
-                      | 'GROUP_CREATION'
-                      | 'GROUP_DELETION'
-                      | 'GROUP_EDITED'
-                      | 'GROUP_REMOVE_ITEM'
-                      | 'GROUP_REMOVE_USER'
-                      | 'ILLEGAL_ITEM_OWNERSHIP_TRANSFER_BY_USER'
-                      | 'ITEM_EMAIL_SEND'
-                      | 'ITEM_MODIFY'
-                      | 'ITEM_OPEN'
-                      | 'ITEM_SHARED_UPDATE'
-                      | 'ITEM_SYNC'
-                      | 'ITEM_UNSYNC'
-                      | 'LEGAL_HOLD_ASSIGNMENT_CREATE'
-                      | 'LEGAL_HOLD_ASSIGNMENT_DELETE'
-                      | 'LEGAL_HOLD_POLICY_CREATE'
-                      | 'LEGAL_HOLD_POLICY_DELETE'
-                      | 'LEGAL_HOLD_POLICY_UPDATE'
-                      | 'LOCK'
-                      | 'LOGIN'
-                      | 'METADATA_CASCADE_POLICY_APPLY'
-                      | 'METADATA_CASCADE_POLICY_CREATE'
-                      | 'METADATA_INSTANCE_COPY'
-                      | 'METADATA_INSTANCE_CREATE'
-                      | 'METADATA_INSTANCE_DELETE'
-                      | 'METADATA_INSTANCE_UPDATE'
-                      | 'METADATA_TEMPLATE_CREATE'
-                      | 'METADATA_TEMPLATE_DELETE'
-                      | 'METADATA_TEMPLATE_UPDATE'
-                      | 'MOVE'
-                      | 'NEW_USER'
-                      | 'OAUTH2_ACCESS_TOKEN_REVOKE'
-                      | 'OAUTH2_REFRESH_TOKEN_REVOKE'
-                      | 'PREVIEW'
-                      | 'REMOVE_DEVICE_ASSOCIATION'
-                      | 'REMOVE_LOGIN_ACTIVITY_DEVICE'
-                      | 'RENAME'
-                      | 'RETENTION_POLICY_ASSIGNMENT_ADD'
-                      | 'SHARE'
-                      | 'SHARED_LINK_ONE_TIME_PASSCODE_ACCESS'
-                      | 'SHARED_LINK_ONE_TIME_PASSCODE_CHALLENGE'
-                      | 'SHARED_LINK_SEND'
-                      | 'SHARE_EXPIRATION'
-                      | 'SHIELD_ALERT'
-                      | 'SHIELD_DOWNLOAD_BLOCKED'
-                      | 'SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED'
-                      | 'SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED_MISSING_JUSTIFICATION'
-                      | 'SHIELD_EXTERNAL_COLLAB_ACCESS_JUSTIFIED'
-                      | 'SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED'
-                      | 'SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED_MISSING_JUSTIFICATION'
-                      | 'SHIELD_EXTERNAL_COLLAB_INVITE_JUSTIFIED'
-                      | 'SHIELD_JUSTIFICATION_APPROVAL'
-                      | 'SHIELD_PREVIEW_BLOCKED'
-                      | 'SHIELD_SHARED_LINK_ACCESS_BLOCKED'
-                      | 'SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_CREATE'
-                      | 'SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_UPDATE'
-                      | 'SIGN_DOCUMENT_ASSIGNED'
-                      | 'SIGN_DOCUMENT_CANCELLED'
-                      | 'SIGN_DOCUMENT_COMPLETED'
-                      | 'SIGN_DOCUMENT_CONVERTED'
-                      | 'SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_DOCUMENT_DECLINED'
-                      | 'SIGN_DOCUMENT_EXPIRED'
-                      | 'SIGN_DOCUMENT_SIGNED'
-                      | 'SIGN_DOCUMENT_VIEWED_BY_SIGNED'
-                      | 'SIGNER_DOWNLOADED'
-                      | 'SIGNER_FORWARDED'
-                      | 'STORAGE_EXPIRATION'
-                      | 'TASK_ASSIGNMENT_CREATE'
-                      | 'TASK_ASSIGNMENT_DELETE'
-                      | 'TASK_ASSIGNMENT_UPDATE'
-                      | 'TASK_CREATE'
-                      | 'TASK_UPDATE'
-                      | 'TERMS_OF_SERVICE_ACCEPT'
-                      | 'TERMS_OF_SERVICE_REJECT'
-                      | 'UNDELETE'
-                      | 'UNFAVORITE'
-                      | 'UNLOCK'
-                      | 'UNSHARE'
-                      | 'UPDATE_COLLABORATION_EXPIRATION'
-                      | 'UPDATE_SHARE_EXPIRATION'
-                      | 'UPLOAD'
-                      | 'USER_AUTHENTICATE_OAUTH2_ACCESS_TOKEN_CREATE'
-                      | 'WATERMARK_LABEL_CREATE'
-                      | 'WATERMARK_LABEL_DELETE'
-                      | 'WORKFLOW_AUTOMATION_CREATE'
-                      | 'WORKFLOW_AUTOMATION_DELETE'
-                      | 'WORKFLOW_AUTOMATION_UPDATE'
-                    )[]
-                  | undefined
-                created_after?: string | undefined
-                created_before?: string | undefined
+                stream_type?: 'all' | 'changes' | 'sync' | 'admin_logs' | 'admin_logs_streaming'
+                stream_position?: string
+                limit?: unknown
+                event_type?: unknown
+                created_after?: string
+                created_before?: string
               }
             }
             output: Events
@@ -12015,159 +10500,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                stream_type?:
-                  | 'all'
-                  | 'changes'
-                  | 'sync'
-                  | 'admin_logs'
-                  | 'admin_logs_streaming'
-                  | undefined
-                stream_position?: string | undefined
-                limit?: bigint | undefined
-                event_type?:
-                  | (
-                      | 'ACCESS_GRANTED'
-                      | 'ACCESS_REVOKED'
-                      | 'ADD_DEVICE_ASSOCIATION'
-                      | 'ADD_LOGIN_ACTIVITY_DEVICE'
-                      | 'ADMIN_LOGIN'
-                      | 'ADVANCED_FOLDER_SETTINGS_UPDATE'
-                      | 'APPLICATION_CREATED'
-                      | 'APPLICATION_PUBLIC_KEY_ADDED'
-                      | 'APPLICATION_PUBLIC_KEY_DELETED'
-                      | 'CHANGE_ADMIN_ROLE'
-                      | 'CHANGE_FOLDER_PERMISSION'
-                      | 'COLLABORATION_ACCEPT'
-                      | 'COLLABORATION_EXPIRATION'
-                      | 'COLLABORATION_INVITE'
-                      | 'COLLABORATION_REMOVE'
-                      | 'COLLABORATION_ROLE_CHANGE'
-                      | 'COMMENT_CREATE'
-                      | 'COMMENT_DELETE'
-                      | 'COMMENT_EDIT'
-                      | 'CONTENT_WORKFLOW_ABNORMAL_DOWNLOAD_ACTIVITY'
-                      | 'CONTENT_WORKFLOW_AUTOMATION_ADD'
-                      | 'CONTENT_WORKFLOW_AUTOMATION_DELETE'
-                      | 'CONTENT_WORKFLOW_POLICY_ADD'
-                      | 'CONTENT_WORKFLOW_SHARING_POLICY_VIOLATION'
-                      | 'CONTENT_WORKFLOW_UPLOAD_POLICY_VIOLATION'
-                      | 'COPY'
-                      | 'DATA_RETENTION_CREATE_RETENTION'
-                      | 'DATA_RETENTION_REMOVE_RETENTION'
-                      | 'DELETE'
-                      | 'DELETE_USER'
-                      | 'DEVICE_TRUST_CHECK_FAILED'
-                      | 'DOWNLOAD'
-                      | 'EDIT'
-                      | 'EDIT_USER'
-                      | 'EMAIL_ALIAS_CONFIRM'
-                      | 'EMAIL_ALIAS_PRIMARY'
-                      | 'EMAIL_ALIAS_REMOVE'
-                      | 'EMAIL_UPLOAD_DISABLED'
-                      | 'EMAIL_UPLOAD_ENABLED'
-                      | 'ENTERPRISE_APP_AUTHORIZATION_UPDATE'
-                      | 'EXTERNAL_COLLAB_SECURITY_SETTINGS'
-                      | 'FAILED_LOGIN'
-                      | 'FAVORITE'
-                      | 'FILE_MARKED_MALICIOUS'
-                      | 'FILE_REQUEST_CREATE'
-                      | 'FILE_REQUEST_DELETE'
-                      | 'FILE_REQUEST_UPDATE'
-                      | 'FILE_VERSION_RESTORE'
-                      | 'FILE_WATERMARKED_DOWNLOAD'
-                      | 'GROUP_ADD_ITEM'
-                      | 'GROUP_ADD_USER'
-                      | 'GROUP_CREATION'
-                      | 'GROUP_DELETION'
-                      | 'GROUP_EDITED'
-                      | 'GROUP_REMOVE_ITEM'
-                      | 'GROUP_REMOVE_USER'
-                      | 'ILLEGAL_ITEM_OWNERSHIP_TRANSFER_BY_USER'
-                      | 'ITEM_EMAIL_SEND'
-                      | 'ITEM_MODIFY'
-                      | 'ITEM_OPEN'
-                      | 'ITEM_SHARED_UPDATE'
-                      | 'ITEM_SYNC'
-                      | 'ITEM_UNSYNC'
-                      | 'LEGAL_HOLD_ASSIGNMENT_CREATE'
-                      | 'LEGAL_HOLD_ASSIGNMENT_DELETE'
-                      | 'LEGAL_HOLD_POLICY_CREATE'
-                      | 'LEGAL_HOLD_POLICY_DELETE'
-                      | 'LEGAL_HOLD_POLICY_UPDATE'
-                      | 'LOCK'
-                      | 'LOGIN'
-                      | 'METADATA_CASCADE_POLICY_APPLY'
-                      | 'METADATA_CASCADE_POLICY_CREATE'
-                      | 'METADATA_INSTANCE_COPY'
-                      | 'METADATA_INSTANCE_CREATE'
-                      | 'METADATA_INSTANCE_DELETE'
-                      | 'METADATA_INSTANCE_UPDATE'
-                      | 'METADATA_TEMPLATE_CREATE'
-                      | 'METADATA_TEMPLATE_DELETE'
-                      | 'METADATA_TEMPLATE_UPDATE'
-                      | 'MOVE'
-                      | 'NEW_USER'
-                      | 'OAUTH2_ACCESS_TOKEN_REVOKE'
-                      | 'OAUTH2_REFRESH_TOKEN_REVOKE'
-                      | 'PREVIEW'
-                      | 'REMOVE_DEVICE_ASSOCIATION'
-                      | 'REMOVE_LOGIN_ACTIVITY_DEVICE'
-                      | 'RENAME'
-                      | 'RETENTION_POLICY_ASSIGNMENT_ADD'
-                      | 'SHARE'
-                      | 'SHARED_LINK_ONE_TIME_PASSCODE_ACCESS'
-                      | 'SHARED_LINK_ONE_TIME_PASSCODE_CHALLENGE'
-                      | 'SHARED_LINK_SEND'
-                      | 'SHARE_EXPIRATION'
-                      | 'SHIELD_ALERT'
-                      | 'SHIELD_DOWNLOAD_BLOCKED'
-                      | 'SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED'
-                      | 'SHIELD_EXTERNAL_COLLAB_ACCESS_BLOCKED_MISSING_JUSTIFICATION'
-                      | 'SHIELD_EXTERNAL_COLLAB_ACCESS_JUSTIFIED'
-                      | 'SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED'
-                      | 'SHIELD_EXTERNAL_COLLAB_INVITE_BLOCKED_MISSING_JUSTIFICATION'
-                      | 'SHIELD_EXTERNAL_COLLAB_INVITE_JUSTIFIED'
-                      | 'SHIELD_JUSTIFICATION_APPROVAL'
-                      | 'SHIELD_PREVIEW_BLOCKED'
-                      | 'SHIELD_SHARED_LINK_ACCESS_BLOCKED'
-                      | 'SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_CREATE'
-                      | 'SHIELD_SHARED_LINK_STATUS_RESTRICTED_ON_UPDATE'
-                      | 'SIGN_DOCUMENT_ASSIGNED'
-                      | 'SIGN_DOCUMENT_CANCELLED'
-                      | 'SIGN_DOCUMENT_COMPLETED'
-                      | 'SIGN_DOCUMENT_CONVERTED'
-                      | 'SIGN_DOCUMENT_CREATED'
-                      | 'SIGN_DOCUMENT_DECLINED'
-                      | 'SIGN_DOCUMENT_EXPIRED'
-                      | 'SIGN_DOCUMENT_SIGNED'
-                      | 'SIGN_DOCUMENT_VIEWED_BY_SIGNED'
-                      | 'SIGNER_DOWNLOADED'
-                      | 'SIGNER_FORWARDED'
-                      | 'STORAGE_EXPIRATION'
-                      | 'TASK_ASSIGNMENT_CREATE'
-                      | 'TASK_ASSIGNMENT_DELETE'
-                      | 'TASK_ASSIGNMENT_UPDATE'
-                      | 'TASK_CREATE'
-                      | 'TASK_UPDATE'
-                      | 'TERMS_OF_SERVICE_ACCEPT'
-                      | 'TERMS_OF_SERVICE_REJECT'
-                      | 'UNDELETE'
-                      | 'UNFAVORITE'
-                      | 'UNLOCK'
-                      | 'UNSHARE'
-                      | 'UPDATE_COLLABORATION_EXPIRATION'
-                      | 'UPDATE_SHARE_EXPIRATION'
-                      | 'UPLOAD'
-                      | 'USER_AUTHENTICATE_OAUTH2_ACCESS_TOKEN_CREATE'
-                      | 'WATERMARK_LABEL_CREATE'
-                      | 'WATERMARK_LABEL_DELETE'
-                      | 'WORKFLOW_AUTOMATION_CREATE'
-                      | 'WORKFLOW_AUTOMATION_DELETE'
-                      | 'WORKFLOW_AUTOMATION_UPDATE'
-                    )[]
-                  | undefined
-                created_after?: string | undefined
-                created_before?: string | undefined
+                stream_type?: 'all' | 'changes' | 'sync' | 'admin_logs' | 'admin_logs_streaming'
+                stream_position?: string
+                limit?: unknown
+                event_type?: unknown
+                created_after?: string
+                created_before?: string
               }
             }
             output: ClientError
@@ -12179,25 +10517,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collections': {
       $get:
         | {
-            input: {
-              query: {
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
-            }
+            input: { query: { fields?: unknown; offset?: unknown; limit?: unknown } }
             output: Collections
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
-            }
+            input: { query: { fields?: unknown; offset?: unknown; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -12208,11 +10534,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { collection_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { fields?: unknown; offset?: unknown; limit?: unknown }
             }
             output: ItemsOffsetPaginated
             outputFormat: 'json'
@@ -12220,11 +10542,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { collection_id: string } } & {
-              query: {
-                fields?: string[] | undefined
-                offset?: bigint | undefined
-                limit?: bigint | undefined
-              }
+              query: { fields?: unknown; offset?: unknown; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12251,25 +10569,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/recent_items': {
       $get:
         | {
-            input: {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
-            }
+            input: { query: { fields?: unknown; limit?: unknown; marker?: string } }
             output: RecentItems
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
-            }
+            input: { query: { fields?: unknown; limit?: unknown; marker?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -12281,12 +10587,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                policy_name?: string | undefined
-                policy_type?: 'finite' | 'indefinite' | undefined
-                created_by_user_id?: string | undefined
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
+                policy_name?: string
+                policy_type?: 'finite' | 'indefinite'
+                created_by_user_id?: string
+                fields?: unknown
+                limit?: unknown
+                marker?: string
               }
             }
             output: RetentionPolicies
@@ -12296,12 +10602,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                policy_name?: string | undefined
-                policy_type?: 'finite' | 'indefinite' | undefined
-                created_by_user_id?: string | undefined
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
+                policy_name?: string
+                policy_type?: 'finite' | 'indefinite'
+                created_by_user_id?: string
+                fields?: unknown
+                limit?: unknown
+                marker?: string
               }
             }
             output: ClientError
@@ -12311,12 +10617,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                policy_name?: string | undefined
-                policy_type?: 'finite' | 'indefinite' | undefined
-                created_by_user_id?: string | undefined
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
+                policy_name?: string
+                policy_type?: 'finite' | 'indefinite'
+                created_by_user_id?: string
+                fields?: unknown
+                limit?: unknown
+                marker?: string
               }
             }
             output: ClientError
@@ -12326,12 +10632,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                policy_name?: string | undefined
-                policy_type?: 'finite' | 'indefinite' | undefined
-                created_by_user_id?: string | undefined
-                fields?: string[] | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
+                policy_name?: string
+                policy_type?: 'finite' | 'indefinite'
+                created_by_user_id?: string
+                fields?: unknown
+                limit?: unknown
+                marker?: string
               }
             }
             output: ClientError
@@ -12343,15 +10649,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
+                description?: string
                 policy_type: 'finite' | 'indefinite'
                 disposition_action: 'permanently_delete' | 'remove_retention'
-                retention_length?: (string | null) | number | undefined
-                retention_type?: 'modifiable' | 'non_modifiable' | undefined
-                can_owner_extend_retention?: boolean | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: boolean | undefined
-                custom_notification_recipients?: UserMini[] | undefined
+                retention_length?: (string | null) | number
+                retention_type?: 'modifiable' | 'non_modifiable'
+                can_owner_extend_retention?: boolean
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean
+                custom_notification_recipients?: UserMini[]
               }
             }
             output: RetentionPolicy
@@ -12362,15 +10668,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
+                description?: string
                 policy_type: 'finite' | 'indefinite'
                 disposition_action: 'permanently_delete' | 'remove_retention'
-                retention_length?: (string | null) | number | undefined
-                retention_type?: 'modifiable' | 'non_modifiable' | undefined
-                can_owner_extend_retention?: boolean | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: boolean | undefined
-                custom_notification_recipients?: UserMini[] | undefined
+                retention_length?: (string | null) | number
+                retention_type?: 'modifiable' | 'non_modifiable'
+                can_owner_extend_retention?: boolean
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean
+                custom_notification_recipients?: UserMini[]
               }
             }
             output: ClientError
@@ -12381,15 +10687,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
+                description?: string
                 policy_type: 'finite' | 'indefinite'
                 disposition_action: 'permanently_delete' | 'remove_retention'
-                retention_length?: (string | null) | number | undefined
-                retention_type?: 'modifiable' | 'non_modifiable' | undefined
-                can_owner_extend_retention?: boolean | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: boolean | undefined
-                custom_notification_recipients?: UserMini[] | undefined
+                retention_length?: (string | null) | number
+                retention_type?: 'modifiable' | 'non_modifiable'
+                can_owner_extend_retention?: boolean
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean
+                custom_notification_recipients?: UserMini[]
               }
             }
             output: ClientError
@@ -12400,15 +10706,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
+                description?: string
                 policy_type: 'finite' | 'indefinite'
                 disposition_action: 'permanently_delete' | 'remove_retention'
-                retention_length?: (string | null) | number | undefined
-                retention_type?: 'modifiable' | 'non_modifiable' | undefined
-                can_owner_extend_retention?: boolean | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: boolean | undefined
-                custom_notification_recipients?: UserMini[] | undefined
+                retention_length?: (string | null) | number
+                retention_type?: 'modifiable' | 'non_modifiable'
+                can_owner_extend_retention?: boolean
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean
+                custom_notification_recipients?: UserMini[]
               }
             }
             output: ClientError
@@ -12419,15 +10725,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
+                description?: string
                 policy_type: 'finite' | 'indefinite'
                 disposition_action: 'permanently_delete' | 'remove_retention'
-                retention_length?: (string | null) | number | undefined
-                retention_type?: 'modifiable' | 'non_modifiable' | undefined
-                can_owner_extend_retention?: boolean | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: boolean | undefined
-                custom_notification_recipients?: UserMini[] | undefined
+                retention_length?: (string | null) | number
+                retention_type?: 'modifiable' | 'non_modifiable'
+                can_owner_extend_retention?: boolean
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean
+                custom_notification_recipients?: UserMini[]
               }
             }
             output: ClientError
@@ -12439,17 +10745,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/retention_policies/:retention_policy_id': {
       $get:
         | {
-            input: { param: { retention_policy_id: string } } & {
-              query: { fields?: string[] | undefined }
-            }
+            input: { param: { retention_policy_id: string } } & { query: { fields?: unknown } }
             output: RetentionPolicy
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { retention_policy_id: string } } & {
-              query: { fields?: string[] | undefined }
-            }
+            input: { param: { retention_policy_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -12458,20 +10760,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               json: {
-                policy_name?: (string | null) | undefined
-                description?: (string | null) | undefined
-                disposition_action?:
-                  | 'permanently_delete'
-                  | 'remove_retention'
-                  | (string | null)
-                  | undefined
-                retention_type?: (string | null) | undefined
-                retention_length?: (string | null) | number | undefined
-                status?: (string | null) | undefined
-                can_owner_extend_retention?: (boolean | null) | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: (boolean | null) | undefined
-                custom_notification_recipients?: (UserBase[] | null) | undefined
+                policy_name?: string | null
+                description?: string | null
+                disposition_action?: 'permanently_delete' | 'remove_retention' | (string | null)
+                retention_type?: string | null
+                retention_length?: (string | null) | number
+                status?: string | null
+                can_owner_extend_retention?: boolean | null
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean | null
+                custom_notification_recipients?: UserBase[] | null
               }
             }
             output: RetentionPolicy
@@ -12481,20 +10779,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               json: {
-                policy_name?: (string | null) | undefined
-                description?: (string | null) | undefined
-                disposition_action?:
-                  | 'permanently_delete'
-                  | 'remove_retention'
-                  | (string | null)
-                  | undefined
-                retention_type?: (string | null) | undefined
-                retention_length?: (string | null) | number | undefined
-                status?: (string | null) | undefined
-                can_owner_extend_retention?: (boolean | null) | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: (boolean | null) | undefined
-                custom_notification_recipients?: (UserBase[] | null) | undefined
+                policy_name?: string | null
+                description?: string | null
+                disposition_action?: 'permanently_delete' | 'remove_retention' | (string | null)
+                retention_type?: string | null
+                retention_length?: (string | null) | number
+                status?: string | null
+                can_owner_extend_retention?: boolean | null
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean | null
+                custom_notification_recipients?: UserBase[] | null
               }
             }
             output: ClientError
@@ -12504,20 +10798,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               json: {
-                policy_name?: (string | null) | undefined
-                description?: (string | null) | undefined
-                disposition_action?:
-                  | 'permanently_delete'
-                  | 'remove_retention'
-                  | (string | null)
-                  | undefined
-                retention_type?: (string | null) | undefined
-                retention_length?: (string | null) | number | undefined
-                status?: (string | null) | undefined
-                can_owner_extend_retention?: (boolean | null) | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: (boolean | null) | undefined
-                custom_notification_recipients?: (UserBase[] | null) | undefined
+                policy_name?: string | null
+                description?: string | null
+                disposition_action?: 'permanently_delete' | 'remove_retention' | (string | null)
+                retention_type?: string | null
+                retention_length?: (string | null) | number
+                status?: string | null
+                can_owner_extend_retention?: boolean | null
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean | null
+                custom_notification_recipients?: UserBase[] | null
               }
             }
             output: ClientError
@@ -12527,20 +10817,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               json: {
-                policy_name?: (string | null) | undefined
-                description?: (string | null) | undefined
-                disposition_action?:
-                  | 'permanently_delete'
-                  | 'remove_retention'
-                  | (string | null)
-                  | undefined
-                retention_type?: (string | null) | undefined
-                retention_length?: (string | null) | number | undefined
-                status?: (string | null) | undefined
-                can_owner_extend_retention?: (boolean | null) | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: (boolean | null) | undefined
-                custom_notification_recipients?: (UserBase[] | null) | undefined
+                policy_name?: string | null
+                description?: string | null
+                disposition_action?: 'permanently_delete' | 'remove_retention' | (string | null)
+                retention_type?: string | null
+                retention_length?: (string | null) | number
+                status?: string | null
+                can_owner_extend_retention?: boolean | null
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean | null
+                custom_notification_recipients?: UserBase[] | null
               }
             }
             output: ClientError
@@ -12550,20 +10836,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               json: {
-                policy_name?: (string | null) | undefined
-                description?: (string | null) | undefined
-                disposition_action?:
-                  | 'permanently_delete'
-                  | 'remove_retention'
-                  | (string | null)
-                  | undefined
-                retention_type?: (string | null) | undefined
-                retention_length?: (string | null) | number | undefined
-                status?: (string | null) | undefined
-                can_owner_extend_retention?: (boolean | null) | undefined
-                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest | undefined
-                are_owners_notified?: (boolean | null) | undefined
-                custom_notification_recipients?: (UserBase[] | null) | undefined
+                policy_name?: string | null
+                description?: string | null
+                disposition_action?: 'permanently_delete' | 'remove_retention' | (string | null)
+                retention_type?: string | null
+                retention_length?: (string | null) | number
+                status?: string | null
+                can_owner_extend_retention?: boolean | null
+                max_extension_length?: RetentionPolicyMaxExtensionLengthRequest
+                are_owners_notified?: boolean | null
+                custom_notification_recipients?: UserBase[] | null
               }
             }
             output: ClientError
@@ -12602,10 +10884,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               query: {
-                type?: 'folder' | 'enterprise' | 'metadata_template' | undefined
-                fields?: string[] | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                type?: 'folder' | 'enterprise' | 'metadata_template'
+                fields?: unknown
+                marker?: string
+                limit?: unknown
               }
             }
             output: RetentionPolicyAssignments
@@ -12615,10 +10897,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               query: {
-                type?: 'folder' | 'enterprise' | 'metadata_template' | undefined
-                fields?: string[] | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                type?: 'folder' | 'enterprise' | 'metadata_template'
+                fields?: unknown
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -12628,10 +10910,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { retention_policy_id: string } } & {
               query: {
-                type?: 'folder' | 'enterprise' | 'metadata_template' | undefined
-                fields?: string[] | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                type?: 'folder' | 'enterprise' | 'metadata_template'
+                fields?: unknown
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -12648,12 +10930,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 policy_id: string
                 assign_to: {
                   type: 'enterprise' | 'folder' | 'metadata_template'
-                  id?: (string | null) | undefined
+                  id?: string | null
                 }
-                filter_fields?:
-                  | { field?: string | undefined; value?: string | undefined }[]
-                  | undefined
-                start_date_field?: string | undefined
+                filter_fields?: { field?: string; value?: string }[]
+                start_date_field?: string
               }
             }
             output: RetentionPolicyAssignment
@@ -12666,12 +10946,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 policy_id: string
                 assign_to: {
                   type: 'enterprise' | 'folder' | 'metadata_template'
-                  id?: (string | null) | undefined
+                  id?: string | null
                 }
-                filter_fields?:
-                  | { field?: string | undefined; value?: string | undefined }[]
-                  | undefined
-                start_date_field?: string | undefined
+                filter_fields?: { field?: string; value?: string }[]
+                start_date_field?: string
               }
             }
             output: ClientError
@@ -12684,12 +10962,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 policy_id: string
                 assign_to: {
                   type: 'enterprise' | 'folder' | 'metadata_template'
-                  id?: (string | null) | undefined
+                  id?: string | null
                 }
-                filter_fields?:
-                  | { field?: string | undefined; value?: string | undefined }[]
-                  | undefined
-                start_date_field?: string | undefined
+                filter_fields?: { field?: string; value?: string }[]
+                start_date_field?: string
               }
             }
             output: ClientError
@@ -12702,12 +10978,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 policy_id: string
                 assign_to: {
                   type: 'enterprise' | 'folder' | 'metadata_template'
-                  id?: (string | null) | undefined
+                  id?: string | null
                 }
-                filter_fields?:
-                  | { field?: string | undefined; value?: string | undefined }[]
-                  | undefined
-                start_date_field?: string | undefined
+                filter_fields?: { field?: string; value?: string }[]
+                start_date_field?: string
               }
             }
             output: ClientError
@@ -12720,12 +10994,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 policy_id: string
                 assign_to: {
                   type: 'enterprise' | 'folder' | 'metadata_template'
-                  id?: (string | null) | undefined
+                  id?: string | null
                 }
-                filter_fields?:
-                  | { field?: string | undefined; value?: string | undefined }[]
-                  | undefined
-                start_date_field?: string | undefined
+                filter_fields?: { field?: string; value?: string }[]
+                start_date_field?: string
               }
             }
             output: ClientError
@@ -12738,7 +11010,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { fields?: string[] | undefined }
+              query: { fields?: unknown }
             }
             output: RetentionPolicyAssignment
             outputFormat: 'json'
@@ -12746,7 +11018,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { fields?: string[] | undefined }
+              query: { fields?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12783,7 +11055,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: FilesUnderRetention
             outputFormat: 'json'
@@ -12791,7 +11063,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12799,7 +11071,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12811,7 +11083,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: FilesUnderRetention
             outputFormat: 'json'
@@ -12819,7 +11091,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12827,7 +11099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { retention_policy_assignment_id: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12839,12 +11111,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                policy_name?: string | undefined
-                fields?: string[] | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { policy_name?: string; fields?: unknown; marker?: string; limit?: unknown }
             }
             output: LegalHoldPolicies
             outputFormat: 'json'
@@ -12852,12 +11119,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                policy_name?: string | undefined
-                fields?: string[] | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { policy_name?: string; fields?: unknown; marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12868,10 +11130,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
-                filter_started_at?: string | undefined
-                filter_ended_at?: string | undefined
-                is_ongoing?: boolean | undefined
+                description?: string
+                filter_started_at?: string
+                filter_ended_at?: string
+                is_ongoing?: boolean
               }
             }
             output: LegalHoldPolicy
@@ -12882,10 +11144,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
-                filter_started_at?: string | undefined
-                filter_ended_at?: string | undefined
-                is_ongoing?: boolean | undefined
+                description?: string
+                filter_started_at?: string
+                filter_ended_at?: string
+                is_ongoing?: boolean
               }
             }
             output: ClientError
@@ -12896,10 +11158,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
-                filter_started_at?: string | undefined
-                filter_ended_at?: string | undefined
-                is_ongoing?: boolean | undefined
+                description?: string
+                filter_started_at?: string
+                filter_ended_at?: string
+                is_ongoing?: boolean
               }
             }
             output: ClientError
@@ -12910,10 +11172,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 policy_name: string
-                description?: string | undefined
-                filter_started_at?: string | undefined
-                filter_ended_at?: string | undefined
-                is_ongoing?: boolean | undefined
+                description?: string
+                filter_started_at?: string
+                filter_ended_at?: string
+                is_ongoing?: boolean
               }
             }
             output: ClientError
@@ -12939,11 +11201,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { legal_hold_policy_id: string } } & {
-              json: {
-                policy_name?: string | undefined
-                description?: string | undefined
-                release_notes?: string | undefined
-              }
+              json: { policy_name?: string; description?: string; release_notes?: string }
             }
             output: LegalHoldPolicy
             outputFormat: 'json'
@@ -12951,11 +11209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { legal_hold_policy_id: string } } & {
-              json: {
-                policy_name?: string | undefined
-                description?: string | undefined
-                release_notes?: string | undefined
-              }
+              json: { policy_name?: string; description?: string; release_notes?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -12963,11 +11217,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { legal_hold_policy_id: string } } & {
-              json: {
-                policy_name?: string | undefined
-                description?: string | undefined
-                release_notes?: string | undefined
-              }
+              json: { policy_name?: string; description?: string; release_notes?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13002,11 +11252,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ownership'
                   | 'interactions'
                   | 'metadata_template'
-                  | undefined
-                assign_to_id?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
-                fields?: string[] | undefined
+                assign_to_id?: string
+                marker?: string
+                limit?: unknown
+                fields?: unknown
               }
             }
             output: LegalHoldPolicyAssignments
@@ -13025,11 +11274,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ownership'
                   | 'interactions'
                   | 'metadata_template'
-                  | undefined
-                assign_to_id?: string | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
-                fields?: string[] | undefined
+                assign_to_id?: string
+                marker?: string
+                limit?: unknown
+                fields?: unknown
               }
             }
             output: ClientError
@@ -13052,7 +11300,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'metadata_template'
                   id: string
                 }
-                filter_fields?: LegalHoldPolicyAssignmentFilterField[] | undefined
+                filter_fields?: LegalHoldPolicyAssignmentFilterField[]
               }
             }
             output: LegalHoldPolicyAssignment
@@ -13074,7 +11322,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'metadata_template'
                   id: string
                 }
-                filter_fields?: LegalHoldPolicyAssignmentFilterField[] | undefined
+                filter_fields?: LegalHoldPolicyAssignmentFilterField[]
               }
             }
             output: ClientError
@@ -13116,11 +11364,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { legal_hold_policy_assignment_id: string } } & {
-              query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                fields?: string[] | undefined
-              }
+              query: { marker?: string; limit?: unknown; fields?: unknown }
             }
             output: FilesOnHold
             outputFormat: 'json'
@@ -13128,11 +11372,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { legal_hold_policy_assignment_id: string } } & {
-              query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                fields?: string[] | undefined
-              }
+              query: { marker?: string; limit?: unknown; fields?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13145,14 +11385,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                file_id?: string | undefined
-                file_version_id?: string | undefined
-                policy_id?: string | undefined
-                disposition_action?: 'permanently_delete' | 'remove_retention' | undefined
-                disposition_before?: string | undefined
-                disposition_after?: string | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
+                file_id?: string
+                file_version_id?: string
+                policy_id?: string
+                disposition_action?: 'permanently_delete' | 'remove_retention'
+                disposition_before?: string
+                disposition_after?: string
+                limit?: unknown
+                marker?: string
               }
             }
             output: FileVersionRetentions
@@ -13162,14 +11402,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                file_id?: string | undefined
-                file_version_id?: string | undefined
-                policy_id?: string | undefined
-                disposition_action?: 'permanently_delete' | 'remove_retention' | undefined
-                disposition_before?: string | undefined
-                disposition_after?: string | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
+                file_id?: string
+                file_version_id?: string
+                policy_id?: string
+                disposition_action?: 'permanently_delete' | 'remove_retention'
+                disposition_before?: string
+                disposition_after?: string
+                limit?: unknown
+                marker?: string
               }
             }
             output: ClientError
@@ -13182,11 +11422,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { legal_hold_policy_assignment_id: string } } & {
-              query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                fields?: string[] | undefined
-              }
+              query: { marker?: string; limit?: unknown; fields?: unknown }
             }
             output: FileVersionsOnHold
             outputFormat: 'json'
@@ -13194,11 +11430,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { legal_hold_policy_assignment_id: string } } & {
-              query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                fields?: string[] | undefined
-              }
+              query: { marker?: string; limit?: unknown; fields?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13241,17 +11473,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/file_version_legal_holds': {
       $get:
         | {
-            input: {
-              query: { policy_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            }
+            input: { query: { policy_id: string; marker?: string; limit?: unknown } }
             output: FileVersionLegalHolds
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { policy_id: string; marker?: string | undefined; limit?: bigint | undefined }
-            }
+            input: { query: { policy_id: string; marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -13311,52 +11539,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/shield_information_barriers': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ShieldInformationBarriers
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
           }
       $post:
         | {
-            input: {
-              json: { enterprise: { id?: string | undefined; type?: 'enterprise' | undefined } }
-            }
+            input: { json: { enterprise: EnterpriseBase } }
             output: ShieldInformationBarrier
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              json: { enterprise: { id?: string | undefined; type?: 'enterprise' | undefined } }
-            }
+            input: { json: { enterprise: EnterpriseBase } }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              json: { enterprise: { id?: string | undefined; type?: 'enterprise' | undefined } }
-            }
+            input: { json: { enterprise: EnterpriseBase } }
             output: ClientError
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              json: { enterprise: { id?: string | undefined; type?: 'enterprise' | undefined } }
-            }
+            input: { json: { enterprise: EnterpriseBase } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -13367,11 +11587,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                shield_information_barrier_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { shield_information_barrier_id: string; marker?: string; limit?: unknown }
             }
             output: ShieldInformationBarrierReports
             outputFormat: 'json'
@@ -13379,11 +11595,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                shield_information_barrier_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { shield_information_barrier_id: string; marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13391,11 +11603,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                shield_information_barrier_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { shield_information_barrier_id: string; marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13492,7 +11700,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { shield_information_barrier_segment_id: string } } & {
-              json: { name?: string | undefined; description?: (string | null) | undefined }
+              json: { name?: string; description?: string | null }
             }
             output: ShieldInformationBarrierSegment
             outputFormat: 'json'
@@ -13500,7 +11708,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { shield_information_barrier_segment_id: string } } & {
-              json: { name?: string | undefined; description?: (string | null) | undefined }
+              json: { name?: string; description?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13508,7 +11716,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { shield_information_barrier_segment_id: string } } & {
-              json: { name?: string | undefined; description?: (string | null) | undefined }
+              json: { name?: string; description?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13516,7 +11724,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { shield_information_barrier_segment_id: string } } & {
-              json: { name?: string | undefined; description?: (string | null) | undefined }
+              json: { name?: string; description?: string | null }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13528,11 +11736,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                shield_information_barrier_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { shield_information_barrier_id: string; marker?: string; limit?: unknown }
             }
             output: ShieldInformationBarrierSegments
             outputFormat: 'json'
@@ -13540,11 +11744,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                shield_information_barrier_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { shield_information_barrier_id: string; marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13552,11 +11752,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                shield_information_barrier_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
+              query: { shield_information_barrier_id: string; marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13568,7 +11764,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 shield_information_barrier: ShieldInformationBarrierBase
                 name: string
-                description?: string | undefined
+                description?: string
               }
             }
             output: ShieldInformationBarrierSegment
@@ -13580,7 +11776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 shield_information_barrier: ShieldInformationBarrierBase
                 name: string
-                description?: string | undefined
+                description?: string
               }
             }
             output: ClientError
@@ -13592,7 +11788,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 shield_information_barrier: ShieldInformationBarrierBase
                 name: string
-                description?: string | undefined
+                description?: string
               }
             }
             output: ClientError
@@ -13604,7 +11800,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 shield_information_barrier: ShieldInformationBarrierBase
                 name: string
-                description?: string | undefined
+                description?: string
               }
             }
             output: ClientError
@@ -13660,8 +11856,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 shield_information_barrier_segment_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
+                marker?: string
+                limit?: unknown
               }
             }
             output: ShieldInformationBarrierSegmentMembers
@@ -13672,8 +11868,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 shield_information_barrier_segment_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -13684,13 +11880,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                type?: 'shield_information_barrier_segment_member' | undefined
-                shield_information_barrier?: ShieldInformationBarrierBase | undefined
+                type?: 'shield_information_barrier_segment_member'
+                shield_information_barrier?: ShieldInformationBarrierBase
                 shield_information_barrier_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
+                  id?: string
+                  type?: 'shield_information_barrier_segment'
                 }
-                user: { id: string; type: 'user' }
+                user: UserBase
               }
             }
             output: ShieldInformationBarrierSegmentMember
@@ -13700,13 +11896,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                type?: 'shield_information_barrier_segment_member' | undefined
-                shield_information_barrier?: ShieldInformationBarrierBase | undefined
+                type?: 'shield_information_barrier_segment_member'
+                shield_information_barrier?: ShieldInformationBarrierBase
                 shield_information_barrier_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
+                  id?: string
+                  type?: 'shield_information_barrier_segment'
                 }
-                user: { id: string; type: 'user' }
+                user: UserBase
               }
             }
             output: ClientError
@@ -13716,13 +11912,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                type?: 'shield_information_barrier_segment_member' | undefined
-                shield_information_barrier?: ShieldInformationBarrierBase | undefined
+                type?: 'shield_information_barrier_segment_member'
+                shield_information_barrier?: ShieldInformationBarrierBase
                 shield_information_barrier_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
+                  id?: string
+                  type?: 'shield_information_barrier_segment'
                 }
-                user: { id: string; type: 'user' }
+                user: UserBase
               }
             }
             output: ClientError
@@ -13778,8 +11974,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 shield_information_barrier_segment_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
+                marker?: string
+                limit?: unknown
               }
             }
             output: ShieldInformationBarrierSegmentRestrictions
@@ -13790,8 +11986,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 shield_information_barrier_segment_id: string
-                marker?: string | undefined
-                limit?: bigint | undefined
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -13803,15 +11999,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'shield_information_barrier_segment_restriction'
-                shield_information_barrier?: ShieldInformationBarrierBase | undefined
+                shield_information_barrier?: ShieldInformationBarrierBase
                 shield_information_barrier_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
+                  id?: string
+                  type?: 'shield_information_barrier_segment'
                 }
-                restricted_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
-                }
+                restricted_segment: { id?: string; type?: 'shield_information_barrier_segment' }
               }
             }
             output: ShieldInformationBarrierSegmentRestriction
@@ -13822,15 +12015,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'shield_information_barrier_segment_restriction'
-                shield_information_barrier?: ShieldInformationBarrierBase | undefined
+                shield_information_barrier?: ShieldInformationBarrierBase
                 shield_information_barrier_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
+                  id?: string
+                  type?: 'shield_information_barrier_segment'
                 }
-                restricted_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
-                }
+                restricted_segment: { id?: string; type?: 'shield_information_barrier_segment' }
               }
             }
             output: ClientError
@@ -13841,15 +12031,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'shield_information_barrier_segment_restriction'
-                shield_information_barrier?: ShieldInformationBarrierBase | undefined
+                shield_information_barrier?: ShieldInformationBarrierBase
                 shield_information_barrier_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
+                  id?: string
+                  type?: 'shield_information_barrier_segment'
                 }
-                restricted_segment: {
-                  id?: string | undefined
-                  type?: 'shield_information_barrier_segment' | undefined
-                }
+                restricted_segment: { id?: string; type?: 'shield_information_barrier_segment' }
               }
             }
             output: ClientError
@@ -13891,11 +12078,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { enterprise_id: string } } & {
-              query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-              }
+              query: { marker?: string; limit?: unknown; direction?: 'ASC' | 'DESC' }
             }
             output: DevicePinners
             outputFormat: 'json'
@@ -13903,11 +12086,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { enterprise_id: string } } & {
-              query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                direction?: 'ASC' | 'DESC' | undefined
-              }
+              query: { marker?: string; limit?: unknown; direction?: 'ASC' | 'DESC' }
             }
             output: ClientError
             outputFormat: 'json'
@@ -13918,13 +12097,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/terms_of_services': {
       $get:
         | {
-            input: { query: { tos_type?: 'external' | 'managed' | undefined } }
+            input: { query: { tos_type?: 'external' | 'managed' } }
             output: TermsOfServices
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { tos_type?: 'external' | 'managed' | undefined } }
+            input: { query: { tos_type?: 'external' | 'managed' } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -13934,7 +12113,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 status: 'enabled' | 'disabled'
-                tos_type?: 'external' | 'managed' | undefined
+                tos_type?: 'external' | 'managed'
                 text: string
               }
             }
@@ -13946,7 +12125,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 status: 'enabled' | 'disabled'
-                tos_type?: 'external' | 'managed' | undefined
+                tos_type?: 'external' | 'managed'
                 text: string
               }
             }
@@ -13992,13 +12171,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/terms_of_service_user_statuses': {
       $get:
         | {
-            input: { query: { tos_id: string; user_id?: string | undefined } }
+            input: { query: { tos_id: string; user_id?: string } }
             output: TermsOfServiceUserStatuses
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { tos_id: string; user_id?: string | undefined } }
+            input: { query: { tos_id: string; user_id?: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -14053,13 +12232,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collaboration_whitelist_entries': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: CollaborationAllowlistEntries
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -14111,13 +12290,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collaboration_whitelist_exempt_targets': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: CollaborationAllowlistExemptTargets
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -14169,25 +12348,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/storage_policies': {
       $get:
         | {
-            input: {
-              query: {
-                fields?: string[] | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
-            }
+            input: { query: { fields?: unknown; marker?: string; limit?: unknown } }
             output: StoragePolicies
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                fields?: string[] | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
-              }
-            }
+            input: { query: { fields?: unknown; marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -14215,7 +12382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
+                marker?: string
                 resolved_for_type: 'user' | 'enterprise'
                 resolved_for_id: string
               }
@@ -14227,7 +12394,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
+                marker?: string
                 resolved_for_type: 'user' | 'enterprise'
                 resolved_for_id: string
               }
@@ -14345,8 +12512,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { zip_download_id: string } }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -14474,10 +12641,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                senders?: string[] | undefined
-                shared_requests?: boolean | undefined
+                marker?: string
+                limit?: unknown
+                senders?: unknown
+                shared_requests?: string
               }
             }
             output: SignRequests
@@ -14487,10 +12654,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                senders?: string[] | undefined
-                shared_requests?: boolean | undefined
+                marker?: string
+                limit?: unknown
+                senders?: unknown
+                shared_requests?: string
               }
             }
             output: ClientError
@@ -14516,12 +12683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                folder_id: string
-                trigger_type?: string | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { folder_id: string; trigger_type?: string; limit?: unknown; marker?: string }
             }
             output: Workflows
             outputFormat: 'json'
@@ -14529,12 +12691,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                folder_id: string
-                trigger_type?: string | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { folder_id: string; trigger_type?: string; limit?: unknown; marker?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -14542,12 +12699,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                folder_id: string
-                trigger_type?: string | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { folder_id: string; trigger_type?: string; limit?: unknown; marker?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -14555,12 +12707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                folder_id: string
-                trigger_type?: string | undefined
-                limit?: bigint | undefined
-                marker?: string | undefined
-              }
+              query: { folder_id: string; trigger_type?: string; limit?: unknown; marker?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -14573,11 +12720,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflow_id: string } } & {
               json: {
-                type?: 'workflow_parameters' | undefined
-                flow: { type?: string | undefined; id?: string | undefined }
-                files: { type?: 'file' | undefined; id?: string | undefined }[]
-                folder: { type?: 'folder' | undefined; id?: string | undefined }
-                outcomes?: Outcome[] | undefined
+                type?: 'workflow_parameters'
+                flow: { type?: string; id?: string }
+                files: { type?: 'file'; id?: string }[]
+                folder: { type?: 'folder'; id?: string }
+                outcomes?: Outcome[]
               }
             }
             output: {}
@@ -14587,11 +12734,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflow_id: string } } & {
               json: {
-                type?: 'workflow_parameters' | undefined
-                flow: { type?: string | undefined; id?: string | undefined }
-                files: { type?: 'file' | undefined; id?: string | undefined }[]
-                folder: { type?: 'folder' | undefined; id?: string | undefined }
-                outcomes?: Outcome[] | undefined
+                type?: 'workflow_parameters'
+                flow: { type?: string; id?: string }
+                files: { type?: 'file'; id?: string }[]
+                folder: { type?: 'folder'; id?: string }
+                outcomes?: Outcome[]
               }
             }
             output: ClientError
@@ -14601,11 +12748,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflow_id: string } } & {
               json: {
-                type?: 'workflow_parameters' | undefined
-                flow: { type?: string | undefined; id?: string | undefined }
-                files: { type?: 'file' | undefined; id?: string | undefined }[]
-                folder: { type?: 'folder' | undefined; id?: string | undefined }
-                outcomes?: Outcome[] | undefined
+                type?: 'workflow_parameters'
+                flow: { type?: string; id?: string }
+                files: { type?: 'file'; id?: string }[]
+                folder: { type?: 'folder'; id?: string }
+                outcomes?: Outcome[]
               }
             }
             output: ClientError
@@ -14615,11 +12762,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflow_id: string } } & {
               json: {
-                type?: 'workflow_parameters' | undefined
-                flow: { type?: string | undefined; id?: string | undefined }
-                files: { type?: 'file' | undefined; id?: string | undefined }[]
-                folder: { type?: 'folder' | undefined; id?: string | undefined }
-                outcomes?: Outcome[] | undefined
+                type?: 'workflow_parameters'
+                flow: { type?: string; id?: string }
+                files: { type?: 'file'; id?: string }[]
+                folder: { type?: 'folder'; id?: string }
+                outcomes?: Outcome[]
               }
             }
             output: ClientError
@@ -14629,11 +12776,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflow_id: string } } & {
               json: {
-                type?: 'workflow_parameters' | undefined
-                flow: { type?: string | undefined; id?: string | undefined }
-                files: { type?: 'file' | undefined; id?: string | undefined }[]
-                folder: { type?: 'folder' | undefined; id?: string | undefined }
-                outcomes?: Outcome[] | undefined
+                type?: 'workflow_parameters'
+                flow: { type?: string; id?: string }
+                files: { type?: 'file'; id?: string }[]
+                folder: { type?: 'folder'; id?: string }
+                outcomes?: Outcome[]
               }
             }
             output: ClientError
@@ -14645,19 +12792,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sign_templates': {
       $get:
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: SignTemplates
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { marker?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { marker?: string; limit?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -14697,13 +12844,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                partner_item_type?: 'channel' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
-                is_manually_created?: boolean | undefined
+                marker?: string
+                limit?: unknown
+                partner_item_type?: 'channel'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
+                is_manually_created?: string
               }
             }
             output: IntegrationMappings
@@ -14713,13 +12860,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                partner_item_type?: 'channel' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
-                is_manually_created?: boolean | undefined
+                marker?: string
+                limit?: unknown
+                partner_item_type?: 'channel'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
+                is_manually_created?: string
               }
             }
             output: ClientError
@@ -14729,13 +12876,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                partner_item_type?: 'channel' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
-                is_manually_created?: boolean | undefined
+                marker?: string
+                limit?: unknown
+                partner_item_type?: 'channel'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
+                is_manually_created?: string
               }
             }
             output: ClientError
@@ -14745,13 +12892,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                marker?: string | undefined
-                limit?: bigint | undefined
-                partner_item_type?: 'channel' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
-                is_manually_created?: boolean | undefined
+                marker?: string
+                limit?: unknown
+                partner_item_type?: 'channel'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
+                is_manually_created?: string
               }
             }
             output: ClientError
@@ -14790,8 +12937,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { integration_mapping_id: string } } & {
               json: {
-                box_item?: { type: 'folder'; id: string } | undefined
-                options?: { is_access_management_disabled?: boolean | undefined } | undefined
+                box_item?: IntegrationMappingBoxItemSlack
+                options?: IntegrationMappingSlackOptions
               }
             }
             output: IntegrationMapping
@@ -14801,8 +12948,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { integration_mapping_id: string } } & {
               json: {
-                box_item?: { type: 'folder'; id: string } | undefined
-                options?: { is_access_management_disabled?: boolean | undefined } | undefined
+                box_item?: IntegrationMappingBoxItemSlack
+                options?: IntegrationMappingSlackOptions
               }
             }
             output: ClientError
@@ -14812,8 +12959,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { integration_mapping_id: string } } & {
               json: {
-                box_item?: { type: 'folder'; id: string } | undefined
-                options?: { is_access_management_disabled?: boolean | undefined } | undefined
+                box_item?: IntegrationMappingBoxItemSlack
+                options?: IntegrationMappingSlackOptions
               }
             }
             output: ClientError
@@ -14823,8 +12970,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { integration_mapping_id: string } } & {
               json: {
-                box_item?: { type: 'folder'; id: string } | undefined
-                options?: { is_access_management_disabled?: boolean | undefined } | undefined
+                box_item?: IntegrationMappingBoxItemSlack
+                options?: IntegrationMappingSlackOptions
               }
             }
             output: ClientError
@@ -14857,10 +13004,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                partner_item_type?: 'channel' | 'team' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
+                partner_item_type?: 'channel' | 'team'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
               }
             }
             output: IntegrationMappingsTeams
@@ -14870,10 +13017,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                partner_item_type?: 'channel' | 'team' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
+                partner_item_type?: 'channel' | 'team'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
               }
             }
             output: ClientError
@@ -14883,10 +13030,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                partner_item_type?: 'channel' | 'team' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
+                partner_item_type?: 'channel' | 'team'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
               }
             }
             output: ClientError
@@ -14896,10 +13043,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                partner_item_type?: 'channel' | 'team' | undefined
-                partner_item_id?: string | undefined
-                box_item_id?: string | undefined
-                box_item_type?: 'folder' | undefined
+                partner_item_type?: 'channel' | 'team'
+                partner_item_id?: string
+                box_item_id?: string
+                box_item_type?: 'folder'
               }
             }
             output: ClientError
@@ -14937,7 +13084,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { integration_mapping_id: string } } & {
-              json: { box_item?: { type: 'folder'; id: string } | undefined }
+              json: { box_item?: FolderReference }
             }
             output: IntegrationMappingTeams
             outputFormat: 'json'
@@ -14945,7 +13092,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { integration_mapping_id: string } } & {
-              json: { box_item?: { type: 'folder'; id: string } | undefined }
+              json: { box_item?: FolderReference }
             }
             output: ClientError
             outputFormat: 'json'
@@ -14953,7 +13100,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { integration_mapping_id: string } } & {
-              json: { box_item?: { type: 'folder'; id: string } | undefined }
+              json: { box_item?: FolderReference }
             }
             output: ClientError
             outputFormat: 'json'
@@ -14961,7 +13108,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { integration_mapping_id: string } } & {
-              json: { box_item?: { type: 'folder'; id: string } | undefined }
+              json: { box_item?: FolderReference }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15009,8 +13156,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 mode: 'ask' | 'text_gen' | 'extract' | 'extract_structured'
-                language?: string | undefined
-                model?: string | undefined
+                language?: string
+                model?: string
               }
             }
             output: AiAgent
@@ -15021,8 +13168,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 mode: 'ask' | 'text_gen' | 'extract' | 'extract_structured'
-                language?: string | undefined
-                model?: string | undefined
+                language?: string
+                model?: string
               }
             }
             output: ClientError
@@ -15033,8 +13180,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 mode: 'ask' | 'text_gen' | 'extract' | 'extract_structured'
-                language?: string | undefined
-                model?: string | undefined
+                language?: string
+                model?: string
               }
             }
             output: ClientError
@@ -15084,12 +13231,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                mode?: string[] | undefined
-                fields?: string[] | undefined
-                agent_state?: string[] | undefined
-                include_box_default?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                mode?: unknown
+                fields?: unknown
+                agent_state?: unknown
+                include_box_default?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: AiMultipleAgentResponse
@@ -15099,12 +13246,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                mode?: string[] | undefined
-                fields?: string[] | undefined
-                agent_state?: string[] | undefined
-                include_box_default?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                mode?: unknown
+                fields?: unknown
+                agent_state?: unknown
+                include_box_default?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -15114,12 +13261,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                mode?: string[] | undefined
-                fields?: string[] | undefined
-                agent_state?: string[] | undefined
-                include_box_default?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                mode?: unknown
+                fields?: unknown
+                agent_state?: unknown
+                include_box_default?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -15159,19 +13306,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { agent_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { agent_id: string } } & { query: { fields?: unknown } }
             output: AiSingleAgentResponseFull
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { agent_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { agent_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { agent_id: string } } & { query: { fields?: string[] | undefined } }
+            input: { param: { agent_id: string } } & { query: { fields?: unknown } }
             output: ClientError
             outputFormat: 'json'
             status: 500
@@ -15201,25 +13348,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/metadata_taxonomies': {
       $post:
         | {
-            input: { json: { key?: string | undefined; displayName: string; namespace: string } }
+            input: { json: { key?: string; displayName: string; namespace: string } }
             output: MetadataTaxonomy
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: { key?: string | undefined; displayName: string; namespace: string } }
+            input: { json: { key?: string; displayName: string; namespace: string } }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: { key?: string | undefined; displayName: string; namespace: string } }
+            input: { json: { key?: string; displayName: string; namespace: string } }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: { key?: string | undefined; displayName: string; namespace: string } }
+            input: { json: { key?: string; displayName: string; namespace: string } }
             output: ClientError
             outputFormat: 'json'
             status: 200
@@ -15230,7 +13377,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { namespace: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: MetadataTaxonomies
             outputFormat: 'json'
@@ -15238,7 +13385,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15246,7 +13393,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string } } & {
-              query: { marker?: string | undefined; limit?: bigint | undefined }
+              query: { marker?: string; limit?: unknown }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15385,32 +13532,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/metadata_taxonomies/:namespace/:taxonomy_key/levels/:level_index': {
       $patch:
         | {
-            input: { param: { namespace: string; taxonomy_key: string; level_index: number } } & {
-              json: { displayName: string; description?: string | undefined }
+            input: { param: { namespace: string; taxonomy_key: string; level_index: unknown } } & {
+              json: { displayName: string; description?: string }
             }
             output: MetadataTaxonomyLevel
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { namespace: string; taxonomy_key: string; level_index: number } } & {
-              json: { displayName: string; description?: string | undefined }
+            input: { param: { namespace: string; taxonomy_key: string; level_index: unknown } } & {
+              json: { displayName: string; description?: string }
             }
             output: ClientError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { namespace: string; taxonomy_key: string; level_index: number } } & {
-              json: { displayName: string; description?: string | undefined }
+            input: { param: { namespace: string; taxonomy_key: string; level_index: unknown } } & {
+              json: { displayName: string; description?: string }
             }
             output: ClientError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { namespace: string; taxonomy_key: string; level_index: number } } & {
-              json: { displayName: string; description?: string | undefined }
+            input: { param: { namespace: string; taxonomy_key: string; level_index: unknown } } & {
+              json: { displayName: string; description?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15422,7 +13569,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; description?: string | undefined }
+              json: { displayName: string; description?: string }
             }
             output: MetadataTaxonomyLevels
             outputFormat: 'json'
@@ -15430,7 +13577,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; description?: string | undefined }
+              json: { displayName: string; description?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15438,7 +13585,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; description?: string | undefined }
+              json: { displayName: string; description?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15446,7 +13593,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; description?: string | undefined }
+              json: { displayName: string; description?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15487,13 +13634,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
               query: {
-                level?: number[] | undefined
-                parent?: string[] | undefined
-                ancestor?: string[] | undefined
-                query?: string | undefined
-                'include-total-result-count'?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                level?: unknown
+                parent?: unknown
+                ancestor?: unknown
+                query?: string
+                'include-total-result-count'?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: MetadataTaxonomyNodes
@@ -15503,13 +13650,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
               query: {
-                level?: number[] | undefined
-                parent?: string[] | undefined
-                ancestor?: string[] | undefined
-                query?: string | undefined
-                'include-total-result-count'?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                level?: unknown
+                parent?: unknown
+                ancestor?: unknown
+                query?: string
+                'include-total-result-count'?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -15519,13 +13666,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
               query: {
-                level?: number[] | undefined
-                parent?: string[] | undefined
-                ancestor?: string[] | undefined
-                query?: string | undefined
-                'include-total-result-count'?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                level?: unknown
+                parent?: unknown
+                ancestor?: unknown
+                query?: string
+                'include-total-result-count'?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -15535,7 +13682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; level: number; parentId?: string | undefined }
+              json: { displayName: string; level: number; parentId?: string }
             }
             output: MetadataTaxonomyNode
             outputFormat: 'json'
@@ -15543,7 +13690,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; level: number; parentId?: string | undefined }
+              json: { displayName: string; level: number; parentId?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15551,7 +13698,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; level: number; parentId?: string | undefined }
+              json: { displayName: string; level: number; parentId?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15559,7 +13706,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string } } & {
-              json: { displayName: string; level: number; parentId?: string | undefined }
+              json: { displayName: string; level: number; parentId?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15596,7 +13743,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { namespace: string; taxonomy_key: string; node_id: string } } & {
-              json: { displayName?: string | undefined }
+              json: { displayName?: string }
             }
             output: MetadataTaxonomyNode
             outputFormat: 'json'
@@ -15604,7 +13751,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string; node_id: string } } & {
-              json: { displayName?: string | undefined }
+              json: { displayName?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15612,7 +13759,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string; node_id: string } } & {
-              json: { displayName?: string | undefined }
+              json: { displayName?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15620,7 +13767,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { namespace: string; taxonomy_key: string; node_id: string } } & {
-              json: { displayName?: string | undefined }
+              json: { displayName?: string }
             }
             output: ClientError
             outputFormat: 'json'
@@ -15664,14 +13811,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { namespace: string; template_key: string; field_key: string } } & {
               query: {
-                level?: number[] | undefined
-                parent?: string[] | undefined
-                ancestor?: string[] | undefined
-                query?: string | undefined
-                'include-total-result-count'?: boolean | undefined
-                'only-selectable-options'?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                level?: unknown
+                parent?: unknown
+                ancestor?: unknown
+                query?: string
+                'include-total-result-count'?: string
+                'only-selectable-options'?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: MetadataTaxonomyNodes
@@ -15681,14 +13828,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { namespace: string; template_key: string; field_key: string } } & {
               query: {
-                level?: number[] | undefined
-                parent?: string[] | undefined
-                ancestor?: string[] | undefined
-                query?: string | undefined
-                'include-total-result-count'?: boolean | undefined
-                'only-selectable-options'?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                level?: unknown
+                parent?: unknown
+                ancestor?: unknown
+                query?: string
+                'include-total-result-count'?: string
+                'only-selectable-options'?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError
@@ -15698,14 +13845,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { namespace: string; template_key: string; field_key: string } } & {
               query: {
-                level?: number[] | undefined
-                parent?: string[] | undefined
-                ancestor?: string[] | undefined
-                query?: string | undefined
-                'include-total-result-count'?: boolean | undefined
-                'only-selectable-options'?: boolean | undefined
-                marker?: string | undefined
-                limit?: bigint | undefined
+                level?: unknown
+                parent?: unknown
+                ancestor?: unknown
+                query?: string
+                'include-total-result-count'?: string
+                'only-selectable-options'?: string
+                marker?: string
+                limit?: unknown
               }
             }
             output: ClientError

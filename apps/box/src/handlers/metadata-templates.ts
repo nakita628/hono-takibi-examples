@@ -1,18 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteMetadataTemplatesScopeTemplateKeySchemaRoute,
-  getMetadataTemplatesEnterpriseRoute,
-  getMetadataTemplatesEnterpriseSecurityClassification6VMVochwUWoSchemaRoute,
-  getMetadataTemplatesGlobalRoute,
-  getMetadataTemplatesNamespaceTemplateKeyFieldsFieldKeyOptionsRoute,
   getMetadataTemplatesRoute,
-  getMetadataTemplatesScopeTemplateKeySchemaRoute,
-  getMetadataTemplatesTemplateIdRoute,
-  postMetadataTemplatesSchemaClassificationsRoute,
-  postMetadataTemplatesSchemaRoute,
+  getMetadataTemplatesEnterpriseSecurityClassification6VMVochwUWoSchemaRoute,
   putMetadataTemplatesEnterpriseSecurityClassification6VMVochwUWoSchemaAddRoute,
   putMetadataTemplatesEnterpriseSecurityClassification6VMVochwUWoSchemaUpdateRoute,
+  getMetadataTemplatesScopeTemplateKeySchemaRoute,
   putMetadataTemplatesScopeTemplateKeySchemaRoute,
+  deleteMetadataTemplatesScopeTemplateKeySchemaRoute,
+  getMetadataTemplatesTemplateIdRoute,
+  getMetadataTemplatesGlobalRoute,
+  getMetadataTemplatesEnterpriseRoute,
+  postMetadataTemplatesSchemaRoute,
+  postMetadataTemplatesSchemaClassificationsRoute,
+  getMetadataTemplatesNamespaceTemplateKeyFieldsFieldKeyOptionsRoute,
 } from '../routes'
 
 export const getMetadataTemplatesRouteHandler: RouteHandler<

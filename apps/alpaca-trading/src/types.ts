@@ -2,16 +2,16 @@ type LocateStatus = 'active' | 'expired' | 'rejected'
 type Locate = {
   all_or_none: boolean
   created_at: string
-  expires_at?: (string | null) | undefined
+  expires_at?: string | null
   id: string
-  limit_price?: (string | null) | undefined
-  located_price?: (string | null) | undefined
-  located_qty?: (bigint | null) | undefined
-  rejection_reason?: (string | null) | undefined
+  limit_price?: string | null
+  located_price?: string | null
+  located_qty?: bigint | null
+  rejection_reason?: string | null
   requested_qty: bigint
   status: LocateStatus
   symbol: string
-  total_fee?: (string | null) | undefined
+  total_fee?: string | null
 }
 type ListLocatesResponse = { locates: Locate[]; next_page_token: string | null }
 type LocateError = {
@@ -27,13 +27,12 @@ type LocateError = {
     | 'threshold_security'
     | 'idempotency_key_conflict'
     | 'quote_unavailable'
-    | undefined
   message: string
 }
-type ErrorResponse = { message?: string | undefined }
+type ErrorResponse = { message?: string }
 type CreateLocateRequest = {
-  all_or_none?: boolean | undefined
-  limit_price?: (string | null) | undefined
+  all_or_none?: boolean
+  limit_price?: string | null
   qty: bigint
   symbol: string
 }
@@ -47,715 +46,8 @@ type LocateQuoteError = {
   message: string
   symbol: string
 }
-type LocateQuote = {
-  available_qty: bigint
-  price?: string | undefined
-  quoted_at: string
-  symbol: string
-}
-type ListLocateQuotesResponse = { errors?: LocateQuoteError[] | undefined; quotes: LocateQuote[] }
-type ActivityEventV2Asset = {
-  cusip?: string | undefined
-  id?: string | undefined
-  isin?: string | undefined
-  symbol?: string | undefined
-}
-type ActivityV2DetailTRD = {
-  asset_id: string
-  client_order_id?: string | undefined
-  commission?: string | undefined
-  cum_qty: string
-  cusip?: string | undefined
-  execution_type: 'fill' | 'partial_fill' | 'trade_correct' | 'trade_bust'
-  leaves_qty: string
-  order_id: string
-  order_status: string
-  settlement_currency?: string | undefined
-  side: 'buy' | 'sell'
-  symbol: string
-}
-type DIVSPDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cash_payout: string
-  cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
-  entitled_qty: string
-  ex_date?: string | undefined
-  foreign: 'true' | 'false'
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  special: 'true' | 'false'
-  symbol: string
-}
-type CDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
-  ex_date?: string | undefined
-  foreign: 'true' | 'false'
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  special: 'true' | 'false'
-  symbol: string
-  cash_payout: string
-  entitled_qty: string
-}
-type SDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cusip: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  symbol: string
-  entitled_qty: string
-  new_qty: string
-  paid_qty: string
-}
-type CGDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cash_payout: string
-  cusip: string
-  entitled_qty: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  long_term_rate?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  short_term_rate?: string | undefined
-  symbol: string
-}
-type ForwardSplitActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  new_qty: string
-  old_qty: string
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type ReverseSplitActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  new_qty: string
-  old_qty: string
-  ex_date?: string | undefined
-  new_symbol?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type UnitSplitActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  new_qty: string
-  old_qty: string
-  alternate_cusip: string
-  alternate_isin?: string | undefined
-  alternate_qty: string
-  alternate_rate: string
-  alternate_symbol: string
-  effective_date: string
-  new_symbol: string
-  old_symbol: string
-}
-type SpinoffActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_price: string
-  new_rate: string
-  new_symbol: string
-  payable_date?: string | undefined
-  record_date?: string | undefined
-  source_cusip: string
-  source_isin?: string | undefined
-  source_price: string
-  source_rate: string
-  source_symbol: string
-  new_qty: string
-  source_qty: string
-}
-type MAActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  acquiree_cusip: string
-  acquiree_isin?: string | undefined
-  acquiree_rate?: string | undefined
-  acquiree_symbol: string
-  acquirer_cusip?: string | undefined
-  acquirer_isin?: string | undefined
-  acquirer_rate?: string | undefined
-  acquirer_symbol?: string | undefined
-  effective_date: string
-  payable_date: string
-  acquiree_qty: string
-  acquirer_qty?: string | undefined
-  cash_payout?: string | undefined
-  cash_rate?: string | undefined
-}
-type NCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_symbol: string
-  old_cusip: string
-  old_symbol: string
-  position_qty: string
-}
-type FixedIncomeRedemptionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id: string
-  cash_payout: string
-  cusip: string
-  payment_date: string
-  qty: string
-}
-type FixedIncomeInterestType = 'coupon' | 'accrued'
-type FixedIncomeInterestActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  accrued_interest_rate?: string | undefined
-  cash_payout: string
-  cusip: string
-  entitled_qty: string
-  interest_type: FixedIncomeInterestType
-  isin?: string | undefined
-  order_id?: string | undefined
-  parent_id?: string | undefined
-  payment_date?: string | undefined
-  price?: string | undefined
-  rate?: string | undefined
-  record_date?: string | undefined
-}
-type REOActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cash_payout?: string | undefined
-  cash_rate?: string | undefined
-  cusip?: string | undefined
-  effective_date?: string | undefined
-  isin?: string | undefined
-  new_rate?: string | undefined
-  payable_date: string
-  qty?: string | undefined
-  removed_qty?: string | undefined
-  source_cusip: string
-  source_isin?: string | undefined
-  source_qty?: string | undefined
-  source_rate?: string | undefined
-  source_symbol: string
-  symbol?: string | undefined
-}
-type RightsDistributionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  ex_date?: string | undefined
-  expiration_date?: string | undefined
-  new_cusip: string
-  new_qty: string
-  new_symbol: string
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  source_cusip: string
-  source_qty: string
-  source_symbol: string
-}
-type RightsSubscriptionElectionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type TenderOfferActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type ExchangeOfferActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type WarrantExerciseElectionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type WRMActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cusip: string
-  isin?: string | undefined
-  removed_qty: string
-  symbol: string
-}
-type OpcaCDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
-  ex_date?: string | undefined
-  foreign: 'true' | 'false'
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  special: 'true' | 'false'
-  symbol: string
-}
-type OpcaSDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  cusip: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  symbol: string
-}
-type OpcaMAActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  acquiree_cusip: string
-  acquiree_isin?: string | undefined
-  acquiree_rate?: string | undefined
-  acquiree_symbol: string
-  acquirer_cusip?: string | undefined
-  acquirer_isin?: string | undefined
-  acquirer_rate?: string | undefined
-  acquirer_symbol?: string | undefined
-  effective_date: string
-  payable_date: string
-}
-type OpcaNCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_symbol: string
-  old_cusip: string
-  old_symbol: string
-}
-type OpcaSPINActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_price: string
-  new_rate: string
-  new_symbol: string
-  payable_date?: string | undefined
-  record_date?: string | undefined
-  source_cusip: string
-  source_isin?: string | undefined
-  source_price: string
-  source_rate: string
-  source_symbol: string
-}
-type OpcaFSPLITActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type OpcaUSPLITActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  alternate_cusip: string
-  alternate_rate: string
-  alternate_symbol: string
-  effective_date: string
-  new_symbol: string
-  old_symbol: string
-}
-type OpcaRSPLITActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  ex_date?: string | undefined
-  new_symbol?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type OpcaCGDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  cusip: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  long_term_rate?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  short_term_rate?: string | undefined
-  symbol: string
-}
-type OPASNActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPEXCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPEXPActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPTRDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPCSHActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type AcatsActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  external_id: string
-  hold_date?: string | undefined
-  request_id: string
-  symbol: string
-}
-type AcatcActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  external_id: string
-  hold_date?: string | undefined
-  request_id: string
-}
-type FOPTActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contra: string
-  external_id: string
-  symbol: string
-}
-type DIVNRAActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  cusip: string
-  parent_id: string
-  symbol: string
-  tax_country?: string | undefined
-  tax_rate?: string | undefined
-}
-type DIVWHActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  cusip: string
-  isin?: string | undefined
-  parent_id: string
-  symbol: string
-}
-type JNLSActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  journal_id?: string | undefined
-  issuer?: string | undefined
-  symbol: string
-}
-type JNLCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  journal_id?: string | undefined
-}
-type CSWActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  bank_transaction_id?: string | undefined
-}
-type FEEActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  execution_id?: string | undefined
-  order_id?: string | undefined
-  parent_id?: string | undefined
-  swap_rate?: string | undefined
-}
-type MEMActivityV2 = { group_id?: string | undefined; system_date: string; transfer_id: string }
-type OCTActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  symbol: string
-  transfer_id: string
-}
-type FXTRDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  order_id?: string | undefined
-  swap_rate?: string | undefined
-}
-type ActivityV2DetailNTA =
-  | DIVSPDActivityV2
-  | CDIVActivityV2
-  | SDIVActivityV2
-  | CGDActivityV2
-  | ForwardSplitActivityV2
-  | ReverseSplitActivityV2
-  | UnitSplitActivityV2
-  | SpinoffActivityV2
-  | MAActivityV2
-  | NCActivityV2
-  | FixedIncomeRedemptionActivityV2
-  | FixedIncomeInterestActivityV2
-  | REOActivityV2
-  | RightsDistributionActivityV2
-  | RightsSubscriptionElectionActivityV2
-  | TenderOfferActivityV2
-  | ExchangeOfferActivityV2
-  | WarrantExerciseElectionActivityV2
-  | WRMActivityV2
-  | OpcaCDIVActivityV2
-  | OpcaSDIVActivityV2
-  | OpcaMAActivityV2
-  | OpcaNCActivityV2
-  | OpcaSPINActivityV2
-  | OpcaFSPLITActivityV2
-  | OpcaUSPLITActivityV2
-  | OpcaRSPLITActivityV2
-  | OpcaCGDActivityV2
-  | OPASNActivityV2
-  | OPEXCActivityV2
-  | OPEXPActivityV2
-  | OPTRDActivityV2
-  | OPCSHActivityV2
-  | AcatsActivityV2
-  | AcatcActivityV2
-  | FOPTActivityV2
-  | DIVNRAActivityV2
-  | DIVWHActivityV2
-  | JNLSActivityV2
-  | JNLCActivityV2
-  | CSWActivityV2
-  | FEEActivityV2
-  | MEMActivityV2
-  | OCTActivityV2
-  | FXTRDActivityV2
-type ActivityEventV2 = {
-  activity_subtype?: string | undefined
-  activity_type: string
-  asset?: ActivityEventV2Asset | undefined
-  at: string
-  currency: string
-  event_id: string
-  executed_at: string
-  net_amount?: string | undefined
-  previous_id?: string | undefined
-  price?: string | undefined
-  qty?: string | undefined
-  ref_id: string
-  settle_date: string
-  status: string
-  swap_fee_bps?: string | undefined
-  swap_rate?: string | undefined
-  details: ActivityV2DetailTRD | ActivityV2DetailNTA
-}
+type LocateQuote = { available_qty: bigint; price?: string; quoted_at: string; symbol: string }
+type ListLocateQuotesResponse = { errors?: LocateQuoteError[]; quotes: LocateQuote[] }
 type AccountStatus =
   | 'INACTIVE'
   | 'PAPER_ONLY'
@@ -772,101 +64,41 @@ type AccountStatus =
   | 'ACTION_REQUIRED'
   | 'LIMITED'
 type Account = {
-  account_blocked?: boolean | undefined
-  account_number?: (string | null) | undefined
-  accrued_fees?: string | undefined
-  balance_asof?: string | undefined
-  buying_power?: string | undefined
-  cash?: string | undefined
-  created_at?: string | undefined
-  crypto_status?: AccountStatus | undefined
-  currency?: string | undefined
-  equity?: string | undefined
+  account_blocked?: boolean
+  account_number?: string | null
+  accrued_fees?: string
+  balance_asof?: string
+  buying_power?: string
+  cash?: string
+  created_at?: string
+  crypto_status?: AccountStatus
+  currency?: string
+  equity?: string
   id: string
-  initial_margin?: string | undefined
-  intraday_adjustments?: string | undefined
-  last_equity?: string | undefined
-  last_maintenance_margin?: string | undefined
-  long_market_value?: string | undefined
-  maintenance_margin?: string | undefined
-  multiplier?: string | undefined
-  non_marginable_buying_power?: string | undefined
-  options_approved_level?: 0 | 1 | 2 | 3 | undefined
-  options_buying_power?: string | undefined
-  options_trading_level?: 0 | 1 | 2 | 3 | undefined
-  pending_reg_taf_fees?: string | undefined
-  pending_transfer_in?: string | undefined
-  pending_transfer_out?: string | undefined
-  portfolio_value?: string | undefined
-  regt_buying_power?: string | undefined
-  short_market_value?: string | undefined
-  shorting_enabled?: boolean | undefined
-  sma?: string | undefined
+  initial_margin?: string
+  intraday_adjustments?: string
+  last_equity?: string
+  last_maintenance_margin?: string
+  long_market_value?: string
+  maintenance_margin?: string
+  multiplier?: string
+  non_marginable_buying_power?: string
+  options_approved_level?: 0 | 1 | 2 | 3
+  options_buying_power?: string
+  options_trading_level?: 0 | 1 | 2 | 3
+  pending_reg_taf_fees?: string
+  pending_transfer_in?: string
+  pending_transfer_out?: string
+  portfolio_value?: string
+  regt_buying_power?: string
+  short_market_value?: string
+  shorting_enabled?: boolean
+  sma?: string
   status: AccountStatus
-  trade_suspended_by_user?: boolean | undefined
-  trading_blocked?: boolean | undefined
-  transfers_blocked?: boolean | undefined
+  trade_suspended_by_user?: boolean
+  trading_blocked?: boolean
+  transfers_blocked?: boolean
 }
-type ActivityTypeFilter =
-  | 'ACATC'
-  | 'ACATS'
-  | 'ALLOC'
-  | 'CFEE'
-  | 'CGD'
-  | 'CIL'
-  | 'CSD'
-  | 'CSR'
-  | 'CSW'
-  | 'DIV'
-  | 'DIVCGL'
-  | 'DIVCGS'
-  | 'DIVFEE'
-  | 'DIVFT'
-  | 'DIVNRA'
-  | 'DIVROC'
-  | 'DIVTW'
-  | 'DIVTXEX'
-  | 'DIVWH'
-  | 'DVF'
-  | 'ECEXP'
-  | 'EXTRD'
-  | 'FEE'
-  | 'FIMAT'
-  | 'FXCNV'
-  | 'FXTRD'
-  | 'INT'
-  | 'INTNRA'
-  | 'INTTW'
-  | 'INVPNL'
-  | 'JNL'
-  | 'JNLC'
-  | 'JNLS'
-  | 'MA'
-  | 'MEM'
-  | 'NC'
-  | 'OCT'
-  | 'OPASN'
-  | 'OPCA'
-  | 'OPCSH'
-  | 'OPEXC'
-  | 'OPEXP'
-  | 'OPTRD'
-  | 'PTC'
-  | 'PTR'
-  | 'REO'
-  | 'REORG'
-  | 'SC'
-  | 'SPIN'
-  | 'SPLIT'
-  | 'SUB'
-  | 'SWP'
-  | 'TRD'
-  | 'VOF'
-  | 'WH'
-  | 'FOPT'
-  | 'FILL'
-  | 'MISC'
-  | 'TRANS'
 type ActivityType =
   | 'FILL'
   | 'ACATC'
@@ -941,56 +173,117 @@ type OrderStatus =
   | 'accepted'
   | 'pending_new'
   | 'accepted_for_bidding'
+  | 'pending_review'
   | 'stopped'
   | 'rejected'
   | 'suspended'
   | 'calculated'
   | 'held'
 type TradingActivities = {
-  activity_type?: ActivityType | undefined
-  cum_qty?: string | undefined
-  id?: string | undefined
-  leaves_qty?: string | undefined
-  order_id?: string | undefined
-  order_status?: OrderStatus | undefined
-  price?: string | undefined
-  qty?: string | undefined
-  side?: string | undefined
-  symbol?: string | undefined
-  transaction_time?: string | undefined
-  type?: 'fill' | 'partial_fill' | undefined
+  activity_type?: ActivityType
+  cum_qty?: string
+  id?: string
+  leaves_qty?: string
+  order_id?: string
+  order_status?: OrderStatus
+  price?: string
+  qty?: string
+  side?: 'buy' | 'sell' | 'sell_short'
+  symbol?: string
+  transaction_time?: string
+  type?: 'fill' | 'partial_fill'
 }
 type ActivitySubType = string
 type NonTradeActivities = {
-  activity_sub_type?: ActivitySubType | undefined
-  activity_type?: ActivityType | undefined
-  created_at?: string | undefined
-  currency?: string | undefined
-  cusip?: string | undefined
-  date?: string | undefined
-  group_id?: string | undefined
-  id?: string | undefined
-  net_amount?: string | undefined
-  per_share_amount?: string | undefined
-  qty?: string | undefined
-  status?: 'executed' | 'correct' | 'canceled' | undefined
-  symbol?: string | undefined
+  activity_sub_type?: ActivitySubType
+  activity_type?: ActivityType
+  created_at?: string
+  currency?: string
+  cusip?: string
+  date?: string
+  group_id?: string
+  id?: string
+  net_amount?: string
+  per_share_amount?: string
+  qty?: string
+  status?: 'executed' | 'correct' | 'canceled'
+  symbol?: string
 }
+type ActivityTypeFilter =
+  | 'ACATC'
+  | 'ACATS'
+  | 'ALLOC'
+  | 'CFEE'
+  | 'CGD'
+  | 'CIL'
+  | 'CSD'
+  | 'CSR'
+  | 'CSW'
+  | 'DIV'
+  | 'DIVCGL'
+  | 'DIVCGS'
+  | 'DIVFEE'
+  | 'DIVFT'
+  | 'DIVNRA'
+  | 'DIVROC'
+  | 'DIVTW'
+  | 'DIVTXEX'
+  | 'DIVWH'
+  | 'DVF'
+  | 'ECEXP'
+  | 'EXTRD'
+  | 'FEE'
+  | 'FIMAT'
+  | 'FXCNV'
+  | 'FXTRD'
+  | 'INT'
+  | 'INTNRA'
+  | 'INTTW'
+  | 'INVPNL'
+  | 'JNL'
+  | 'JNLC'
+  | 'JNLS'
+  | 'MA'
+  | 'MEM'
+  | 'NC'
+  | 'OCT'
+  | 'OPASN'
+  | 'OPCA'
+  | 'OPCSH'
+  | 'OPEXC'
+  | 'OPEXP'
+  | 'OPTRD'
+  | 'PTC'
+  | 'PTR'
+  | 'REO'
+  | 'REORG'
+  | 'SC'
+  | 'SPIN'
+  | 'SPLIT'
+  | 'SUB'
+  | 'SWP'
+  | 'TRD'
+  | 'VOF'
+  | 'WH'
+  | 'FOPT'
+  | 'FILL'
+  | 'MISC'
+  | 'TRANS'
 type AccountConfigurations = {
-  disable_overnight_trading?: boolean | undefined
-  fractional_trading?: boolean | undefined
-  max_margin_multiplier?: string | undefined
-  max_options_trading_level?: 0 | 1 | 2 | 3 | undefined
-  no_shorting?: boolean | undefined
-  ptp_no_exception_entry?: boolean | undefined
-  suspend_trade?: boolean | undefined
-  trade_confirm_email?: string | undefined
+  disable_overnight_trading?: boolean
+  fractional_trading?: boolean
+  max_margin_multiplier?: string
+  max_options_trading_level?: 0 | 1 | 2 | 3
+  no_shorting?: boolean
+  ptp_no_exception_entry?: boolean
+  suspend_trade?: boolean
+  trade_confirm_email?: 'all' | 'none'
 }
 type PortfolioHistoryTimeframe = '1D' | '1H' | '15Min' | '5Min' | '1Min'
 type PortfolioHistory = {
   base_value: number | null
-  base_value_asof?: string | undefined
-  cashflow?: { [x: string]: number[] } | undefined
+  base_value_asof?: string
+  cashflow?: { [key: string]: number[] }
   equity: (number | null)[]
   profit_loss: (number | null)[]
   profit_loss_pct: (number | null)[]
@@ -1033,21 +326,21 @@ type Exchange =
   | 'ASCX'
   | 'INDEX'
 type Assets = {
-  attributes?: AssetAttribute[] | undefined
-  borrow_status?: 'easy_to_borrow' | 'hard_to_borrow' | undefined
+  attributes?: AssetAttribute[]
+  borrow_status?: 'easy_to_borrow' | 'hard_to_borrow'
   class: AssetClass
-  cusip?: (string | null) | undefined
+  cusip?: string | null
   exchange: Exchange
   fractionable: boolean
   id: string
-  maintenance_margin_requirement?: number | undefined
-  margin_requirement_long?: string | undefined
-  margin_requirement_short?: string | undefined
+  maintenance_margin_requirement?: number
+  margin_requirement_long?: string
+  margin_requirement_short?: string
   marginable: boolean
-  min_order_size?: string | undefined
-  min_trade_increment?: string | undefined
+  min_order_size?: string
+  min_trade_increment?: string
   name: string
-  price_increment?: string | undefined
+  price_increment?: string
   shortable: boolean
   status: 'active' | 'inactive'
   symbol: string
@@ -1065,22 +358,22 @@ type LegacyPublicCalendarResp = LegacyCalendarDay[]
 type LegacyClock = { is_open: boolean; next_close: string; next_open: string; timestamp: string }
 type CorporateActionCaType = 'Spinoff' | 'Merger' | 'Split' | 'Reorg' | 'Dividend'
 type CorporateAnnouncement = {
-  ca_sub_type?: string | undefined
-  ca_type?: CorporateActionCaType | undefined
-  cash?: string | undefined
-  corporate_action_id?: string | undefined
-  declaration_date?: string | undefined
-  effective_date?: string | undefined
-  ex_date?: string | undefined
-  id?: string | undefined
-  initiating_original_cusip?: string | undefined
-  initiating_symbol?: string | undefined
-  new_rate?: string | undefined
-  old_rate?: string | undefined
-  payable_date?: string | undefined
-  record_date?: string | undefined
-  target_original_cusip?: string | undefined
-  target_symbol?: string | undefined
+  ca_sub_type?: string
+  ca_type?: CorporateActionCaType
+  cash?: string
+  corporate_action_id?: string
+  declaration_date?: string
+  effective_date?: string
+  ex_date?: string
+  id?: string
+  initiating_original_cusip?: string
+  initiating_symbol?: string
+  new_rate?: string
+  old_rate?: string
+  payable_date?: string
+  record_date?: string
+  target_original_cusip?: string
+  target_symbol?: string
 }
 type OptionContractType = 'call' | 'put'
 type OptionContractStyle = 'american' | 'european'
@@ -1088,7 +381,7 @@ type NextPageToken = string | null
 type OptionDeliverable = {
   allocation_percentage: string
   amount: string
-  asset_id?: string | undefined
+  asset_id?: string
   delayed_settlement: boolean
   settlement_method: 'BTOB' | 'CADF' | 'CAFX' | 'CCC'
   settlement_type: 'T+0' | 'T+1' | 'T+2' | 'T+3' | 'T+4' | 'T+5'
@@ -1096,17 +389,17 @@ type OptionDeliverable = {
   type: 'cash' | 'equity'
 }
 type OptionContract = {
-  close_price?: string | undefined
-  close_price_date?: string | undefined
-  deliverables?: OptionDeliverable[] | undefined
+  close_price?: string
+  close_price_date?: string
+  deliverables?: OptionDeliverable[]
   expiration_date: string
   id: string
   multiplier: string
   name: string
-  open_interest?: string | undefined
-  open_interest_date?: string | undefined
+  open_interest?: string
+  open_interest_date?: string
   ppind: boolean
-  root_symbol?: string | undefined
+  root_symbol?: string
   size: string
   status: 'active' | 'inactive'
   strike_price: string
@@ -1118,11 +411,11 @@ type OptionContract = {
   underlying_symbol: string
 }
 type OptionContractsResponse = {
-  next_page_token?: NextPageToken | undefined
+  next_page_token?: NextPageToken
   option_contracts: OptionContract[]
 }
 type Error = { code: number; message: string }
-type CanceledOrderResponse = { id?: string | undefined; status?: number | undefined }
+type CanceledOrderResponse = { id?: string; status?: number }
 type OrderGroupRole = 'entry' | 'take_profit' | 'stop_loss'
 type OrderClass = 'simple' | 'bracket' | 'oco' | 'oto' | 'mleg' | ''
 type PositionIntent = 'buy_to_open' | 'buy_to_close' | 'sell_to_open' | 'sell_to_close'
@@ -1130,139 +423,135 @@ type OrderSide = 'buy' | 'sell'
 type TimeInForce = 'day' | 'gtc' | 'opg' | 'cls' | 'ioc' | 'fok'
 type OrderType = 'market' | 'limit' | 'stop' | 'stop_limit' | 'trailing_stop'
 type OrderLeg = {
-  asset_class?: AssetClass | undefined
-  asset_id?: string | undefined
-  canceled_at?: (string | null) | undefined
-  client_order_id?: string | undefined
-  created_at?: string | undefined
-  expired_at?: (string | null) | undefined
-  extended_hours?: boolean | undefined
-  failed_at?: (string | null) | undefined
-  filled_at?: (string | null) | undefined
-  filled_avg_price?: (string | null) | undefined
-  filled_qty?: string | undefined
-  group_id?: string | undefined
-  group_role?: OrderGroupRole | undefined
-  hwm?: (string | null) | undefined
-  id?: string | undefined
-  legs?: ({ [x: string]: unknown }[] | null) | undefined
-  limit_price?: (string | null) | undefined
+  asset_class?: AssetClass
+  asset_id?: string
+  canceled_at?: string | null
+  client_order_id?: string
+  created_at?: string
+  expired_at?: string | null
+  extended_hours?: boolean
+  failed_at?: string | null
+  filled_at?: string | null
+  filled_avg_price?: string | null
+  filled_qty?: string
+  group_id?: string
+  group_role?: OrderGroupRole
+  hwm?: string | null
+  id?: string
+  legs?: { [key: string]: unknown }[] | null
+  limit_price?: string | null
   notional: string | null
-  order_class?: OrderClass | undefined
-  order_type?: string | undefined
-  position_intent?: PositionIntent | undefined
+  order_class?: OrderClass
+  order_type?: string
+  position_intent?: PositionIntent
   qty: string | null
-  replaced_at?: (string | null) | undefined
-  replaced_by?: (string | null) | undefined
-  replaces?: (string | null) | undefined
+  replaced_at?: string | null
+  replaced_by?: string | null
+  replaces?: string | null
   side: OrderSide
-  status?: OrderStatus | undefined
-  stop_price?: (string | null) | undefined
-  submitted_at?: string | undefined
+  status?: OrderStatus
+  stop_price?: string | null
+  submitted_at?: string
   symbol: string
   time_in_force: TimeInForce
-  trail_percent?: (string | null) | undefined
-  trail_price?: (string | null) | undefined
+  trail_percent?: string | null
+  trail_price?: string | null
   type: OrderType
-  updated_at?: string | undefined
+  updated_at?: string
 }
 type Order = {
-  asset_class?: AssetClass | undefined
-  asset_id?: string | undefined
-  canceled_at?: (string | null) | undefined
-  client_order_id?: string | undefined
-  created_at?: string | undefined
-  expired_at?: (string | null) | undefined
-  expires_at?: string | undefined
-  extended_hours?: boolean | undefined
-  failed_at?: (string | null) | undefined
-  filled_at?: (string | null) | undefined
-  filled_avg_price?: (string | null) | undefined
-  filled_qty?: string | undefined
-  group_id?: string | undefined
-  group_role?: OrderGroupRole | undefined
-  hwm?: (string | null) | undefined
-  id?: string | undefined
-  legs?: (OrderLeg[] | null) | undefined
-  limit_price?: (string | null) | undefined
+  asset_class?: AssetClass
+  asset_id?: string
+  canceled_at?: string | null
+  client_order_id?: string
+  created_at?: string
+  expired_at?: string | null
+  expires_at?: string
+  extended_hours?: boolean
+  failed_at?: string | null
+  filled_at?: string | null
+  filled_avg_price?: string | null
+  filled_qty?: string
+  group_id?: string
+  group_role?: OrderGroupRole
+  hwm?: string | null
+  id?: string
+  legs?: OrderLeg[] | null
+  limit_price?: string | null
   notional: string | null
-  order_class?: OrderClass | undefined
-  order_type?: string | undefined
-  position_intent?: PositionIntent | undefined
-  qty?: (string | null) | undefined
-  ratio_qty?: (string | null) | undefined
-  replaced_at?: (string | null) | undefined
-  replaced_by?: (string | null) | undefined
-  replaces?: (string | null) | undefined
-  side?: OrderSide | undefined
-  status?: OrderStatus | undefined
-  stop_price?: (string | null) | undefined
-  submitted_at?: string | undefined
-  symbol?: string | undefined
+  order_class?: OrderClass
+  order_type?: string
+  position_intent?: PositionIntent
+  qty?: string | null
+  ratio_qty?: string | null
+  replaced_at?: string | null
+  replaced_by?: string | null
+  replaces?: string | null
+  side?: OrderSide
+  status?: OrderStatus
+  stop_price?: string | null
+  submitted_at?: string
+  symbol?: string
   time_in_force: TimeInForce
-  trail_percent?: (string | null) | undefined
-  trail_price?: (string | null) | undefined
+  trail_percent?: string | null
+  trail_price?: string | null
   type: OrderType
-  updated_at?: string | undefined
+  updated_at?: string
 }
 type AdvancedInstructions = {
-  algorithm?: 'DMA' | 'TWAP' | 'VWAP' | undefined
-  destination?: 'NYSE' | 'NASDAQ' | 'ARCA' | 'IEX' | 'MEMX' | undefined
-  display_qty?: string | undefined
-  end_time?: string | undefined
-  max_percentage?: string | undefined
-  start_time?: string | undefined
+  algorithm?: 'DMA' | 'TWAP' | 'VWAP'
+  destination?: 'NYSE' | 'NASDAQ' | 'ARCA' | 'IEX' | 'MEMX'
+  display_qty?: string
+  end_time?: string
+  max_percentage?: string
+  start_time?: string
 }
 type MLegOrderLeg = {
-  position_intent?: PositionIntent | undefined
+  position_intent?: PositionIntent
   ratio_qty: string
-  side?: OrderSide | undefined
+  side?: OrderSide
   symbol: string
 }
 type CreateOrderRequest = {
-  advanced_instructions?: AdvancedInstructions | undefined
-  client_order_id?: string | undefined
-  extended_hours?: boolean | undefined
-  legs?: MLegOrderLeg[] | undefined
-  limit_price?: string | undefined
-  notional?: string | undefined
-  order_class?: OrderClass | undefined
-  position_intent?: PositionIntent | undefined
-  qty?: string | undefined
-  side?: OrderSide | undefined
-  stop_loss?: { limit_price?: string | undefined; stop_price?: string | undefined } | undefined
-  stop_price?: string | undefined
-  symbol?: string | undefined
-  take_profit?: { limit_price?: string | undefined } | undefined
+  advanced_instructions?: AdvancedInstructions
+  client_order_id?: string
+  extended_hours?: boolean
+  legs?: MLegOrderLeg[]
+  limit_price?: string
+  notional?: string
+  order_class?: OrderClass
+  position_intent?: PositionIntent
+  qty?: string
+  side?: OrderSide
+  stop_loss?: { limit_price?: string; stop_price?: string }
+  stop_price?: string
+  symbol?: string
+  take_profit?: { limit_price?: string }
   time_in_force: TimeInForce
-  trail_percent?: string | undefined
-  trail_price?: string | undefined
+  trail_percent?: string
+  trail_price?: string
   type: OrderType
 }
 type PatchOrderRequest = {
-  advanced_instructions?: AdvancedInstructions | undefined
-  client_order_id?: string | undefined
-  limit_price?: string | undefined
-  notional?: string | undefined
-  qty?: string | undefined
-  stop_price?: string | undefined
-  time_in_force?: TimeInForce | undefined
-  trail?: string | undefined
+  advanced_instructions?: AdvancedInstructions
+  client_order_id?: string
+  limit_price?: string
+  notional?: string
+  qty?: string
+  stop_price?: string
+  time_in_force?: TimeInForce
+  trail?: string
 }
 type ClosePositionError = {
-  available?: string | undefined
+  available?: string
   code: number
-  existing_qty?: string | undefined
-  held_for_options?: string | undefined
-  held_for_orders?: string | undefined
+  existing_qty?: string
+  held_for_options?: string
+  held_for_orders?: string
   message: string
-  symbol?: string | undefined
+  symbol?: string
 }
-type PositionClosedResponse = {
-  body?: Order | ClosePositionError | undefined
-  status: number
-  symbol: string
-}
+type PositionClosedResponse = { body?: Order | ClosePositionError; status: number; symbol: string }
 type ExchangeForPosition =
   | 'AMEX'
   | 'ARCA'
@@ -1280,39 +569,39 @@ type ExchangeForPosition =
   | ''
 type USDPositionValues = {
   avg_entry_price: string
-  change_today?: string | undefined
+  change_today?: string
   cost_basis: string
-  current_price?: string | undefined
-  lastday_price?: string | undefined
-  market_value?: string | undefined
-  unrealized_intraday_pl?: string | undefined
-  unrealized_intraday_plpc?: string | undefined
-  unrealized_pl?: string | undefined
-  unrealized_plpc?: string | undefined
+  current_price?: string
+  lastday_price?: string
+  market_value?: string
+  unrealized_intraday_pl?: string
+  unrealized_intraday_plpc?: string
+  unrealized_pl?: string
+  unrealized_plpc?: string
 }
 type Position = {
   asset_class: AssetClass
   asset_id: string
   asset_marginable: boolean
   avg_entry_price: string
-  avg_entry_swap_rate?: string | undefined
+  avg_entry_swap_rate?: string
   change_today: string
   cost_basis: string
   current_price: string
   exchange: ExchangeForPosition
   lastday_price: string
   market_value: string
-  prev_swap_rate?: string | undefined
+  prev_swap_rate?: string
   qty: string
-  qty_available?: string | undefined
+  qty_available?: string
   side: 'long' | 'short'
-  swap_rate?: string | undefined
+  swap_rate?: string
   symbol: string
   unrealized_intraday_pl: string
   unrealized_intraday_plpc: string
   unrealized_pl: string
   unrealized_plpc: string
-  usd?: USDPositionValues | undefined
+  usd?: USDPositionValues
 }
 type TokenizationIssuer =
   | 'binance'
@@ -1336,7 +625,7 @@ type TokenizationNetwork =
   | 'ton'
   | 'tron'
 type TokenizationMintRequest = {
-  client_request_id?: string | undefined
+  client_request_id?: string
   issuer: TokenizationIssuer
   network: TokenizationNetwork
   qty: string
@@ -1345,7 +634,7 @@ type TokenizationMintRequest = {
 }
 type TokenizationRequestStatus = 'pending' | 'rejected' | 'completed'
 type TokenizationMintResponse = {
-  client_request_id?: string | undefined
+  client_request_id?: string
   created_at: string
   issuer: TokenizationIssuer
   network: TokenizationNetwork
@@ -1358,111 +647,89 @@ type TokenizationMintResponse = {
 type TokenizationRequestType = 'mint' | 'redeem'
 type TokenizationTransferStatus = 'pending' | 'completed' | 'rejected'
 type TokenizationRequest = {
-  client_account_id?: string | undefined
-  client_external_account_id?: string | undefined
-  client_request_id?: string | undefined
+  account?: string
+  client_account_id?: string
+  client_external_account_id?: string
+  client_request_id?: string
   created_at: string
-  fees?: (string | null) | undefined
+  fees?: string | null
   issuer: TokenizationIssuer
-  issuer_request_id?: (string | null) | undefined
+  issuer_account?: string
+  issuer_request_id?: string | null
   network: TokenizationNetwork
   qty: string
   status: TokenizationRequestStatus
   token_symbol: string
   tokenization_request_id: string
-  transfer_status?: TokenizationTransferStatus | undefined
-  tx_hash?: (string | null) | undefined
+  transfer_status?: TokenizationTransferStatus
+  tx_hash?: string | null
   type: TokenizationRequestType
   underlying_symbol: string
-  updated_at?: (string | null) | undefined
+  updated_at?: string | null
   wallet_address: string
 }
 type CryptoChain = 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB'
-type CryptoWallet = {
-  address?: string | undefined
-  chain?: string | undefined
-  created_at?: string | undefined
-}
-type WalletFeeEstimateResponse = { fee?: string | undefined; network_fee?: string | undefined }
+type CryptoWallet = { address?: string; chain?: string; created_at?: string }
+type WalletFeeEstimateResponse = { fee?: string; network_fee?: string }
 type TransferDirection = 'INCOMING' | 'OUTGOING'
 type CryptoTransferStatus = 'PROCESSING' | 'FAILED' | 'COMPLETE'
 type CryptoTransfer = {
-  amount?: string | undefined
-  asset?: string | undefined
-  chain?: string | undefined
-  created_at?: string | undefined
-  direction?: TransferDirection | undefined
-  fees?: string | undefined
-  from_address?: string | undefined
-  id?: string | undefined
-  network_fee?: string | undefined
-  status?: CryptoTransferStatus | undefined
-  to_address?: string | undefined
-  tx_hash?: string | undefined
-  usd_value?: string | undefined
+  amount?: string
+  asset?: string
+  chain?: string
+  created_at?: string
+  direction?: TransferDirection
+  fees?: string
+  from_address?: string
+  id?: string
+  network_fee?: string
+  status?: CryptoTransferStatus
+  to_address?: string
+  tx_hash?: string
+  usd_value?: string
 }
 type VASP = {
-  address?: string | undefined
-  city?: string | undefined
-  country?: string | undefined
-  did?: string | undefined
-  emailDomain?: string | undefined
+  address?: string
+  city?: string
+  country?: string
+  did?: string
+  emailDomain?: string
   id: string
   name: string
-  postalCode?: string | undefined
-  state?: string | undefined
-  website?: string | undefined
+  postalCode?: string
+  state?: string
+  website?: string
 }
-type SearchVASPsResponse = {
-  page?: number | undefined
-  pages?: number | undefined
-  total?: number | undefined
-  vasps: VASP[]
-}
+type SearchVASPsResponse = { page?: number; pages?: number; total?: number; vasps: VASP[] }
 type TravelRuleManualEntry = { vasp_name: string; vasp_website: string }
-type WhitelistedAddress = {
-  address?: string | undefined
-  asset?: string | undefined
-  chain?: string | undefined
-  created_at?: string | undefined
-  id?: string | undefined
-  status?: 'APPROVED' | 'PENDING' | undefined
-  travel_rule_info?:
-    | {
-        beneficiary_country_of_residence?: string | undefined
-        beneficiary_entity_name?: string | undefined
-        beneficiary_family_name?: string | undefined
-        beneficiary_geographic_address_building_number?: string | undefined
-        beneficiary_geographic_address_country?: string | undefined
-        beneficiary_geographic_address_post_code?: string | undefined
-        beneficiary_geographic_address_street_name?: string | undefined
-        beneficiary_geographic_address_town_name?: string | undefined
-        beneficiary_given_name?: string | undefined
-        beneficiary_is_self_hosted?: boolean | undefined
-        beneficiary_manual_entry?: TravelRuleManualEntry | undefined
-        beneficiary_vasp_id?: string | undefined
-      }
-    | undefined
-}
 type TravelRuleInfo = {
-  beneficiary_country_of_residence?: string | undefined
-  beneficiary_entity_name?: string | undefined
-  beneficiary_family_name?: string | undefined
-  beneficiary_geographic_address_building_number?: string | undefined
-  beneficiary_geographic_address_country?: string | undefined
-  beneficiary_geographic_address_post_code?: string | undefined
-  beneficiary_geographic_address_street_name?: string | undefined
-  beneficiary_geographic_address_town_name?: string | undefined
-  beneficiary_given_name?: string | undefined
-  beneficiary_is_self_hosted?: boolean | undefined
-  beneficiary_manual_entry?: TravelRuleManualEntry | undefined
-  beneficiary_vasp_id?: string | undefined
+  beneficiary_country_of_residence?: string
+  beneficiary_entity_name?: string
+  beneficiary_family_name?: string
+  beneficiary_geographic_address_building_number?: string
+  beneficiary_geographic_address_country?: string
+  beneficiary_geographic_address_post_code?: string
+  beneficiary_geographic_address_street_name?: string
+  beneficiary_geographic_address_town_name?: string
+  beneficiary_given_name?: string
+  beneficiary_is_self_hosted?: boolean
+  beneficiary_manual_entry?: TravelRuleManualEntry
+  beneficiary_vasp_id?: string
+}
+type WhitelistedAddress = {
+  address?: string
+  asset?: string
+  chain?: string
+  created_at?: string
+  id?: string
+  status?: 'APPROVED' | 'PENDING'
+  travel_rule_info?: TravelRuleInfo
 }
 type CreateWhitelistedAddressRequest = {
-  address?: string | undefined
-  asset?: string | undefined
-  chain?: CryptoChain | undefined
-  travel_rule_info?: TravelRuleInfo | undefined
+  address?: string
+  asset?: string
+  chain?: CryptoChain
+  travel_rule_info?: TravelRuleInfo
 }
 type TravelRuleValidationErrorCode =
   | 'INVALID_DATA'
@@ -1474,13 +741,13 @@ type TravelRuleFieldOption = { description: string; value: string }
 type TravelRuleRequiredField = {
   description: string
   field: string
-  options?: (TravelRuleFieldOption[] | null) | undefined
+  options?: TravelRuleFieldOption[] | null
   value_type: 'string' | 'bool'
 }
 type TravelRuleNextAction = {
   description: string
   name: string
-  required_fields?: TravelRuleRequiredField[] | undefined
+  required_fields?: TravelRuleRequiredField[]
   type: 'REQUIRED' | 'ONE_OF'
 }
 type TravelRuleValidationError = {
@@ -1498,17 +765,17 @@ type WatchlistWithoutAsset = {
   name: string
   updated_at: string
 }
-type CreateWatchlistRequest = { name: string; symbols?: string[] | undefined }
+type CreateWatchlistRequest = { name: string; symbols?: string[] }
 type Watchlist = {
   account_id: string
-  assets?: Assets[] | undefined
+  assets?: Assets[]
   created_at: string
   id: string
   name: string
   updated_at: string
 }
-type AddAssetToWatchlistRequest = { symbol?: string | undefined }
-type UpdateWatchlistRequest = { [x: string]: unknown } | { [x: string]: unknown }
+type AddAssetToWatchlistRequest = { symbol?: string }
+type UpdateWatchlistRequest = unknown | unknown
 type Market =
   | 'BMO'
   | 'BNYM'
@@ -1546,13 +813,13 @@ type CalendarDay = {
   core_end: string
   core_start: string
   date: string
-  lunch_end?: string | undefined
-  lunch_start?: string | undefined
-  post_end?: string | undefined
-  post_start?: string | undefined
-  pre_end?: string | undefined
-  pre_start?: string | undefined
-  settlement_date?: string | undefined
+  lunch_end?: string
+  lunch_start?: string
+  post_end?: string
+  post_start?: string
+  pre_end?: string
+  pre_start?: string
+  settlement_date?: string
 }
 type MarketAcronym = string
 type Bic = string
@@ -1561,8 +828,8 @@ type MarketName = string
 type MarketTimezone = string
 type PublicMarket = {
   acronym: MarketAcronym
-  bic?: Bic | undefined
-  mic?: Mic | undefined
+  bic?: Bic
+  mic?: Mic
   name: MarketName
   timezone: MarketTimezone
 }
@@ -1586,12 +853,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page_token?: string | undefined
-                limit?: number | undefined
-                status?: LocateStatus | undefined
-                symbol?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
+                page_token?: string
+                limit?: unknown
+                status?: LocateStatus
+                symbol?: string
+                start?: string
+                end?: string
               }
             }
             output: ListLocatesResponse
@@ -1601,12 +868,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page_token?: string | undefined
-                limit?: number | undefined
-                status?: LocateStatus | undefined
-                symbol?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
+                page_token?: string
+                limit?: unknown
+                status?: LocateStatus
+                symbol?: string
+                start?: string
+                end?: string
               }
             }
             output: LocateError
@@ -1616,12 +883,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page_token?: string | undefined
-                limit?: number | undefined
-                status?: LocateStatus | undefined
-                symbol?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
+                page_token?: string
+                limit?: unknown
+                status?: LocateStatus
+                symbol?: string
+                start?: string
+                end?: string
               }
             }
             output: ErrorResponse
@@ -1631,12 +898,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page_token?: string | undefined
-                limit?: number | undefined
-                status?: LocateStatus | undefined
-                symbol?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
+                page_token?: string
+                limit?: unknown
+                status?: LocateStatus
+                symbol?: string
+                start?: string
+                end?: string
               }
             }
             output: ErrorResponse
@@ -1646,12 +913,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page_token?: string | undefined
-                limit?: number | undefined
-                status?: LocateStatus | undefined
-                symbol?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
+                page_token?: string
+                limit?: unknown
+                status?: LocateStatus
+                symbol?: string
+                start?: string
+                end?: string
               }
             }
             output: ErrorResponse
@@ -1660,49 +927,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateLocateRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateLocateRequest }
             output: Locate
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateLocateRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateLocateRequest }
             output: LocateError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateLocateRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateLocateRequest }
             output: ErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateLocateRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateLocateRequest }
             output: ErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateLocateRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateLocateRequest }
             output: LocateError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateLocateRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateLocateRequest }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -1785,16 +1040,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v2beta1/events/activities': {
       $get: {
-        input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        }
-        output: ActivityEventV2[]
-        outputFormat: 'text'
+        input: { query: { since?: string; until?: string; since_id?: string; until_id?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -1805,15 +1053,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            activity_types?: ActivityTypeFilter[] | undefined
-            category?: 'trade_activity' | 'non_trade_activity' | undefined
-            order_id?: string | undefined
-            date?: string | undefined
-            until?: string | undefined
-            after?: string | undefined
-            direction?: 'asc' | 'desc' | undefined
-            page_size?: number | undefined
-            page_token?: string | undefined
+            activity_types?: unknown
+            category?: 'trade_activity' | 'non_trade_activity'
+            order_id?: string
+            date?: string
+            until?: string
+            after?: string
+            direction?: 'asc' | 'desc'
+            page_size?: unknown
+            page_token?: string
           }
         }
         output: (TradingActivities | NonTradeActivities)[]
@@ -1826,13 +1074,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { activity_type: ActivityTypeFilter } } & {
           query: {
-            order_id?: string | undefined
-            date?: string | undefined
-            until?: string | undefined
-            after?: string | undefined
-            direction?: 'asc' | 'desc' | undefined
-            page_size?: number | undefined
-            page_token?: string | undefined
+            order_id?: string
+            date?: string
+            until?: string
+            after?: string
+            direction?: 'asc' | 'desc'
+            page_size?: unknown
+            page_token?: string
           }
         }
         output: (TradingActivities | NonTradeActivities)[]
@@ -1856,14 +1104,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistory
@@ -1873,14 +1121,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -1890,14 +1138,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -1907,14 +1155,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -1924,14 +1172,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -1941,14 +1189,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -1958,14 +1206,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -1975,14 +1223,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -1994,12 +1242,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/assets': {
       $get: {
         input: {
-          query: {
-            status?: string | undefined
-            asset_class?: string | undefined
-            exchange?: string | undefined
-            attributes?: AssetAttribute[] | undefined
-          }
+          query: { status?: string; asset_class?: string; exchange?: string; attributes?: unknown }
         }
         output: Assets[]
         outputFormat: 'json'
@@ -2026,49 +1269,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/calendar': {
       $get:
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: LegacyPublicCalendarResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: {}
             outputFormat: string
             status: 500
@@ -2086,12 +1305,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            ca_types: CorporateActionCaType[]
+            ca_types: unknown
             since: string
             until: string
-            symbol?: string | undefined
-            cusip?: string | undefined
-            date_type?: 'declaration_date' | 'ex_date' | 'record_date' | 'payable_date' | undefined
+            symbol?: string
+            cusip?: string
+            date_type?: 'declaration_date' | 'ex_date' | 'record_date' | 'payable_date'
           }
         }
         output: CorporateAnnouncement[]
@@ -2113,20 +1332,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            underlying_symbols?: string | undefined
-            show_deliverables?: boolean | undefined
-            status?: 'active' | 'inactive' | undefined
-            expiration_date?: string | undefined
-            expiration_date_gte?: string | undefined
-            expiration_date_lte?: string | undefined
-            root_symbol?: string | undefined
-            type?: OptionContractType | undefined
-            style?: OptionContractStyle | undefined
-            strike_price_gte?: number | undefined
-            strike_price_lte?: number | undefined
-            page_token?: string | undefined
-            limit?: number | undefined
-            ppind?: boolean | undefined
+            underlying_symbols?: string
+            show_deliverables?: string
+            status?: 'active' | 'inactive'
+            expiration_date?: string
+            expiration_date_gte?: string
+            expiration_date_lte?: string
+            root_symbol?: string
+            type?: OptionContractType
+            style?: OptionContractStyle
+            strike_price_gte?: unknown
+            strike_price_lte?: unknown
+            page_token?: string
+            limit?: unknown
+            ppind?: string
           }
         }
         output: OptionContractsResponse
@@ -2158,31 +1377,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            status?: 'open' | 'closed' | 'all' | undefined
-            limit?: number | undefined
-            after?: string | undefined
-            until?: string | undefined
-            direction?: 'asc' | 'desc' | undefined
-            nested?: boolean | undefined
-            symbols?: string | undefined
-            side?: string | undefined
-            asset_class?:
-              | (
-                  | 'us_equity'
-                  | 'us_option'
-                  | 'crypto'
-                  | 'crypto_perp'
-                  | 'treasury'
-                  | 'corporate'
-                  | 'global_equity'
-                  | 'us_index'
-                  | 'us_equity_chain'
-                  | 'ipo'
-                  | 'all'
-                )[]
-              | undefined
-            before_order_id?: string | undefined
-            after_order_id?: string | undefined
+            status?: 'open' | 'closed' | 'all'
+            limit?: unknown
+            after?: string
+            until?: string
+            direction?: 'asc' | 'desc'
+            nested?: string
+            symbols?: string
+            side?: string
+            asset_class?: unknown
+            before_order_id?: string
+            after_order_id?: string
           }
         }
         output: Order[]
@@ -2200,7 +1405,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { order_id: string } }; output: {}; outputFormat: string; status: 204 }
         | { input: { param: { order_id: string } }; output: {}; outputFormat: string; status: 422 }
       $get: {
-        input: { param: { order_id: string } } & { query: { nested?: boolean | undefined } }
+        input: { param: { order_id: string } } & { query: { nested?: string } }
         output: Order
         outputFormat: 'json'
         status: 200
@@ -2225,19 +1430,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/positions': {
       $delete:
         | {
-            input: { query: { cancel_orders?: boolean | undefined } }
+            input: { query: { cancel_orders?: string } }
             output: PositionClosedResponse[]
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { query: { cancel_orders?: boolean | undefined } }
+            input: { query: { cancel_orders?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { query: { cancel_orders?: boolean | undefined } }
+            input: { query: { cancel_orders?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -2248,7 +1453,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/positions/:symbol_or_asset_id': {
       $delete: {
         input: { param: { symbol_or_asset_id: string } } & {
-          query: { qty?: number | undefined; percentage?: number | undefined }
+          query: { qty?: unknown; percentage?: unknown }
         }
         output: Order
         outputFormat: 'json'
@@ -2309,41 +1514,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/tokenization/mint': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: TokenizationMintRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: TokenizationMintRequest }
             output: TokenizationMintResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: TokenizationMintRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: TokenizationMintRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: TokenizationMintRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: TokenizationMintRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
             status: 422
@@ -2355,13 +1550,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: TokenizationRequestType | undefined
-                status?: TokenizationRequestStatus | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: TokenizationRequestType
+                status?: TokenizationRequestStatus
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: TokenizationRequest[]
@@ -2371,13 +1566,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: TokenizationRequestType | undefined
-                status?: TokenizationRequestStatus | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: TokenizationRequestType
+                status?: TokenizationRequestStatus
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: Error
@@ -2387,13 +1582,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: TokenizationRequestType | undefined
-                status?: TokenizationRequestStatus | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: TokenizationRequestType
+                status?: TokenizationRequestStatus
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: Error
@@ -2403,13 +1598,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: TokenizationRequestType | undefined
-                status?: TokenizationRequestStatus | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: TokenizationRequestType
+                status?: TokenizationRequestStatus
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: Error
@@ -2488,13 +1683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v2/wallets': {
       $get: {
-        input: {
-          query: {
-            asset?: string | undefined
-            chain?: CryptoChain | undefined
-            network?: 'ethereum' | 'solana' | undefined
-          }
-        }
+        input: { query: { asset?: string; chain?: CryptoChain; network?: 'ethereum' | 'solana' } }
         output: CryptoWallet
         outputFormat: 'json'
         status: 200
@@ -2504,12 +1693,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/wallets/fees/estimate': {
       $get: {
         input: {
-          query: {
-            asset?: string | undefined
-            from_address?: string | undefined
-            to_address?: string | undefined
-            amount?: string | undefined
-          }
+          query: { asset?: string; from_address?: string; to_address?: string; amount?: string }
         }
         output: WalletFeeEstimateResponse
         outputFormat: 'json'
@@ -2534,14 +1718,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            q?: string | undefined
-            emailDomain?: string | undefined
-            chainalysisName?: string | undefined
-            fields?: string | undefined
-            page?: number | undefined
-            per_page?: number | undefined
-            order?: string | undefined
-            includeSubsidiaryVASPs?: boolean | undefined
+            q?: string
+            emailDomain?: string
+            chainalysisName?: string
+            fields?: string
+            page?: unknown
+            per_page?: unknown
+            order?: string
+            includeSubsidiaryVASPs?: string
           }
         }
         output: SearchVASPsResponse
@@ -2675,11 +1859,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: PublicCalendarResp
             outputFormat: 'json'
@@ -2687,11 +1867,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: {}
             outputFormat: string
@@ -2699,11 +1875,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: {}
             outputFormat: string
@@ -2711,11 +1883,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: {}
             outputFormat: string
@@ -2726,25 +1894,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v3/clock': {
       $get:
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: ClockResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: {}
             outputFormat: string
             status: 500

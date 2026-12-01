@@ -4,98 +4,84 @@ type ApplePaySessionRequest = {
   merchantIdentifier: string
 }
 type ApplePaySessionResponse = { data: string }
-type CommonField = { name?: string | undefined; version?: string | undefined }
-type ExternalPlatform = {
-  integrator?: string | undefined
-  name?: string | undefined
-  version?: string | undefined
-}
-type MerchantDevice = {
-  os?: string | undefined
-  osVersion?: string | undefined
-  reference?: string | undefined
-}
-type ShopperInteractionDevice = {
-  locale?: string | undefined
-  os?: string | undefined
-  osVersion?: string | undefined
-}
+type CommonField = { name?: string; version?: string }
+type ExternalPlatform = { integrator?: string; name?: string; version?: string }
+type MerchantDevice = { os?: string; osVersion?: string; reference?: string }
+type ShopperInteractionDevice = { locale?: string; os?: string; osVersion?: string }
 type ApplicationInfo = {
-  adyenLibrary?: CommonField | undefined
-  adyenPaymentSource?: CommonField | undefined
-  externalPlatform?: ExternalPlatform | undefined
-  merchantApplication?: CommonField | undefined
-  merchantDevice?: MerchantDevice | undefined
-  shopperInteractionDevice?: ShopperInteractionDevice | undefined
+  adyenLibrary?: CommonField
+  adyenPaymentSource?: CommonField
+  externalPlatform?: ExternalPlatform
+  merchantApplication?: CommonField
+  merchantDevice?: MerchantDevice
+  shopperInteractionDevice?: ShopperInteractionDevice
 }
 type StandalonePaymentCancelRequest = {
-  applicationInfo?: ApplicationInfo | undefined
+  applicationInfo?: ApplicationInfo
   merchantAccount: string
   paymentReference: string
-  reference?: string | undefined
+  reference?: string
 }
 type StandalonePaymentCancelResponse = {
   merchantAccount: string
   paymentReference: string
   pspReference: string
-  reference?: string | undefined
+  reference?: string
   status: 'received'
 }
 type ServiceError = {
-  additionalData?: { [x: string]: string } | undefined
-  errorCode?: string | undefined
-  errorType?: string | undefined
-  message?: string | undefined
-  pspReference?: string | undefined
-  status?: number | undefined
+  additionalData?: { [key: string]: string }
+  errorCode?: string
+  errorType?: string
+  message?: string
+  pspReference?: string
+  status?: number
 }
 type CardDetailsRequest = {
-  cardNumber?: string | undefined
-  countryCode?: string | undefined
-  encryptedCardNumber?: string | undefined
+  cardNumber?: string
+  countryCode?: string
+  encryptedCardNumber?: string
   merchantAccount: string
-  supportedBrands?: string[] | undefined
+  shopperReference?: string
+  storedPaymentMethodId?: string
+  supportedBrands?: string[]
 }
-type CardBrandDetails = {
-  healthcare?: boolean | undefined
-  supported?: boolean | undefined
-  type?: string | undefined
-}
+type CardBrandDetails = { healthcare?: boolean; supported?: boolean; type?: string }
 type CardDetailsResponse = {
-  brands?: CardBrandDetails[] | undefined
-  fundingSource?: string | undefined
-  isCardCommercial?: boolean | undefined
-  issuingCountryCode?: string | undefined
+  brands?: CardBrandDetails[]
+  fundingSource?: string
+  isCardCommercial?: boolean
+  issuingCountryCode?: string
 }
 type DonationCampaignsRequest = {
   currency: string
-  label?: string | undefined
-  locale?: string | undefined
+  label?: string
+  locale?: string
   merchantAccount: string
-  store?: string | undefined
+  store?: string
 }
 type Amounts = { currency: string; values: bigint[] }
 type Donation = {
   currency: string
-  donationType?: string | undefined
-  maxRoundupAmount?: bigint | undefined
+  donationType?: string
+  maxRoundupAmount?: bigint
   type: string
-  values?: bigint[] | undefined
+  values?: bigint[]
 }
 type DonationCampaign = {
-  amounts?: Amounts | undefined
-  bannerUrl?: string | undefined
-  campaignName?: string | undefined
-  causeName?: string | undefined
-  donation?: Donation | undefined
-  id?: string | undefined
-  logoUrl?: string | undefined
-  nonprofitDescription?: string | undefined
-  nonprofitName?: string | undefined
-  nonprofitUrl?: string | undefined
-  termsAndConditionsUrl?: string | undefined
+  amounts?: Amounts
+  bannerUrl?: string
+  campaignName?: string
+  causeName?: string
+  donation?: Donation
+  id?: string
+  logoUrl?: string
+  nonprofitDescription?: string
+  nonprofitName?: string
+  nonprofitUrl?: string
+  termsAndConditionsUrl?: string
 }
-type DonationCampaignsResponse = { donationCampaigns?: DonationCampaign[] | undefined }
+type DonationCampaignsResponse = { donationCampaigns?: DonationCampaign[] }
 type AccountInfo = {
   accountAgeIndicator?:
     | 'notApplicable'
@@ -103,73 +89,68 @@ type AccountInfo = {
     | 'lessThan30Days'
     | 'from30To60Days'
     | 'moreThan60Days'
-    | undefined
-  accountChangeDate?: string | undefined
+  accountChangeDate?: string
   accountChangeIndicator?:
     | 'thisTransaction'
     | 'lessThan30Days'
     | 'from30To60Days'
     | 'moreThan60Days'
-    | undefined
-  accountCreationDate?: string | undefined
-  accountType?: 'notApplicable' | 'credit' | 'debit' | undefined
-  addCardAttemptsDay?: number | undefined
-  deliveryAddressUsageDate?: string | undefined
+  accountCreationDate?: string
+  accountType?: 'notApplicable' | 'credit' | 'debit'
+  addCardAttemptsDay?: number
+  deliveryAddressUsageDate?: string
   deliveryAddressUsageIndicator?:
     | 'thisTransaction'
     | 'lessThan30Days'
     | 'from30To60Days'
     | 'moreThan60Days'
-    | undefined
-  homePhone?: string | undefined
-  mobilePhone?: string | undefined
-  passwordChangeDate?: string | undefined
+  homePhone?: string
+  mobilePhone?: string
+  passwordChangeDate?: string
   passwordChangeIndicator?:
     | 'notApplicable'
     | 'thisTransaction'
     | 'lessThan30Days'
     | 'from30To60Days'
     | 'moreThan60Days'
-    | undefined
-  pastTransactionsDay?: number | undefined
-  pastTransactionsYear?: number | undefined
-  paymentAccountAge?: string | undefined
+  pastTransactionsDay?: number
+  pastTransactionsYear?: number
+  paymentAccountAge?: string
   paymentAccountIndicator?:
     | 'notApplicable'
     | 'thisTransaction'
     | 'lessThan30Days'
     | 'from30To60Days'
     | 'moreThan60Days'
-    | undefined
-  purchasesLast6Months?: number | undefined
-  suspiciousActivity?: boolean | undefined
-  workPhone?: string | undefined
+  purchasesLast6Months?: number
+  suspiciousActivity?: boolean
+  workPhone?: string
 }
 type Amount = { currency: string; value: bigint }
 type ThreeDSRequestData = {
-  challengeWindowSize?: '01' | '02' | '03' | '04' | '05' | undefined
-  dataOnly?: 'false' | 'true' | undefined
-  nativeThreeDS?: 'preferred' | 'disabled' | undefined
-  threeDSVersion?: '2.1.0' | '2.2.0' | undefined
+  challengeWindowSize?: '01' | '02' | '03' | '04' | '05'
+  dataOnly?: 'false' | 'true'
+  nativeThreeDS?: 'preferred' | 'disabled'
+  threeDSVersion?: '2.1.0' | '2.2.0'
 }
 type AuthenticationData = {
-  attemptAuthentication?: 'always' | 'never' | undefined
-  authenticationOnly?: boolean | undefined
-  threeDSRequestData?: ThreeDSRequestData | undefined
+  attemptAuthentication?: 'always' | 'never'
+  authenticationOnly?: boolean
+  threeDSRequestData?: ThreeDSRequestData
 }
 type BillingAddress = {
   city: string
   country: string
   houseNumberOrName: string
   postalCode: string
-  stateOrProvince?: string | undefined
+  stateOrProvince?: string
   street: string
 }
 type BrowserInfo = {
   acceptHeader: string
   colorDepth: number
   javaEnabled: boolean
-  javaScriptEnabled?: boolean | undefined
+  javaScriptEnabled?: boolean
   language: string
   screenHeight: number
   screenWidth: number
@@ -179,43 +160,43 @@ type BrowserInfo = {
 type DeliveryAddress = {
   city: string
   country: string
-  firstName?: string | undefined
+  firstName?: string
   houseNumberOrName: string
-  lastName?: string | undefined
+  lastName?: string
   postalCode: string
-  stateOrProvince?: string | undefined
+  stateOrProvince?: string
   street: string
 }
 type LineItem = {
-  amountExcludingTax?: bigint | undefined
-  amountIncludingTax?: bigint | undefined
-  brand?: string | undefined
-  color?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  imageUrl?: string | undefined
-  itemCategory?: string | undefined
-  manufacturer?: string | undefined
-  marketplaceSellerId?: string | undefined
-  productUrl?: string | undefined
-  quantity?: bigint | undefined
-  receiverEmail?: string | undefined
-  returnShippingCompany?: string | undefined
-  returnTrackingNumber?: string | undefined
-  returnTrackingUri?: string | undefined
-  riskCategory?: string | undefined
-  shippingCompany?: string | undefined
-  shippingMethod?: string | undefined
-  size?: string | undefined
-  sku?: string | undefined
-  taxAmount?: bigint | undefined
-  taxPercentage?: bigint | undefined
-  trackingNumber?: string | undefined
-  trackingUri?: string | undefined
-  upc?: string | undefined
+  amountExcludingTax?: bigint
+  amountIncludingTax?: bigint
+  brand?: string
+  color?: string
+  description?: string
+  id?: string
+  imageUrl?: string
+  itemCategory?: string
+  manufacturer?: string
+  marketplaceSellerId?: string
+  productUrl?: string
+  quantity?: bigint
+  receiverEmail?: string
+  returnShippingCompany?: string
+  returnTrackingNumber?: string
+  returnTrackingUri?: string
+  riskCategory?: string
+  shippingCompany?: string
+  shippingMethod?: string
+  size?: string
+  sku?: string
+  taxAmount?: bigint
+  taxPercentage?: bigint
+  trackingNumber?: string
+  trackingUri?: string
+  upc?: string
 }
 type MerchantRiskIndicator = {
-  addressMatch?: boolean | undefined
+  addressMatch?: boolean
   deliveryAddressIndicator?:
     | 'shipToBillingAddress'
     | 'shipToVerifiedAddress'
@@ -224,228 +205,219 @@ type MerchantRiskIndicator = {
     | 'digitalGoods'
     | 'goodsNotShipped'
     | 'other'
-    | undefined
-  deliveryEmail?: string | undefined
-  deliveryEmailAddress?: string | undefined
+  deliveryEmail?: string
+  deliveryEmailAddress?: string
   deliveryTimeframe?:
     | 'electronicDelivery'
     | 'sameDayShipping'
     | 'overnightShipping'
     | 'twoOrMoreDaysShipping'
-    | undefined
-  giftCardAmount?: Amount | undefined
-  giftCardCount?: number | undefined
-  giftCardCurr?: string | undefined
-  preOrderDate?: string | undefined
-  preOrderPurchase?: boolean | undefined
-  preOrderPurchaseInd?: string | undefined
-  reorderItems?: boolean | undefined
-  reorderItemsInd?: string | undefined
-  shipIndicator?: string | undefined
+  giftCardAmount?: Amount
+  giftCardCount?: number
+  giftCardCurr?: string
+  preOrderDate?: string
+  preOrderPurchase?: boolean
+  preOrderPurchaseInd?: string
+  reorderItems?: boolean
+  reorderItemsInd?: string
+  shipIndicator?: string
 }
 type ThreeDSecureData = {
-  authenticationResponse?: 'Y' | 'N' | 'U' | 'A' | undefined
-  cavv?: string | undefined
-  cavvAlgorithm?: string | undefined
-  challengeCancel?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | undefined
-  directoryResponse?: 'A' | 'C' | 'D' | 'I' | 'N' | 'R' | 'U' | 'Y' | undefined
-  dsTransID?: string | undefined
-  eci?: string | undefined
-  riskScore?: string | undefined
-  threeDSVersion?: string | undefined
-  tokenAuthenticationVerificationValue?: string | undefined
-  transStatusReason?: string | undefined
-  xid?: string | undefined
+  authenticationResponse?: 'Y' | 'N' | 'U' | 'A'
+  cavv?: string
+  cavvAlgorithm?: string
+  challengeCancel?: '01' | '02' | '03' | '04' | '05' | '06' | '07'
+  directoryResponse?: 'A' | 'C' | 'D' | 'I' | 'N' | 'R' | 'U' | 'Y'
+  dsTransID?: string
+  eci?: string
+  riskScore?: string
+  threeDSVersion?: string
+  tokenAuthenticationVerificationValue?: string
+  transStatusReason?: string
+  xid?: string
 }
 type ApplePayDonations = {
   applePayToken: string
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'applepay' | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'applepay'
 }
 type CardDonations = {
-  billingSequenceNumber?: string | undefined
-  brand?: string | undefined
-  checkoutAttemptId?: string | undefined
-  'cupsecureplus.smscode'?: string | undefined
-  cvc?: string | undefined
-  encryptedCard?: string | undefined
-  encryptedCardNumber?: string | undefined
-  encryptedExpiryMonth?: string | undefined
-  encryptedExpiryYear?: string | undefined
-  encryptedPassword?: string | undefined
-  encryptedSecurityCode?: string | undefined
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  fastlaneData?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  holderName?: string | undefined
-  networkPaymentReference?: string | undefined
-  number?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  shopperNotificationReference?: string | undefined
-  srcCorrelationId?: string | undefined
-  srcDigitalCardId?: string | undefined
-  srcScheme?: string | undefined
-  srcTokenReference?: string | undefined
-  storeClickToPayProfile?: boolean | undefined
-  storedPaymentMethodId?: string | undefined
-  threeDS2SdkVersion?: string | undefined
-  type?: 'bcmc' | 'scheme' | 'networkToken' | 'giftcard' | 'card' | 'clicktopay' | undefined
+  billingSequenceNumber?: string
+  brand?: string
+  checkoutAttemptId?: string
+  'cupsecureplus.smscode'?: string
+  cvc?: string
+  encryptedCard?: string
+  encryptedCardNumber?: string
+  encryptedExpiryMonth?: string
+  encryptedExpiryYear?: string
+  encryptedPassword?: string
+  encryptedSecurityCode?: string
+  expiryMonth?: string
+  expiryYear?: string
+  fastlaneData?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  holderName?: string
+  networkPaymentReference?: string
+  number?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  shopperNotificationReference?: string
+  srcCorrelationId?: string
+  srcDigitalCardId?: string
+  srcScheme?: string
+  srcTokenReference?: string
+  storeClickToPayProfile?: boolean
+  storedPaymentMethodId?: string
+  threeDS2SdkVersion?: string
+  type?: 'bcmc' | 'scheme' | 'networkToken' | 'giftcard' | 'card' | 'clicktopay'
 }
 type GooglePayDonations = {
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  googlePayCardNetwork?: string | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  googlePayCardNetwork?: string
   googlePayToken: string
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  threeDS2SdkVersion?: string | undefined
-  type?: 'googlepay' | undefined
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  threeDS2SdkVersion?: string
+  type?: 'googlepay'
 }
 type IdealDonations = {
-  checkoutAttemptId?: string | undefined
-  issuer?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'ideal' | undefined
+  checkoutAttemptId?: string
+  issuer?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'ideal'
 }
 type PayWithGoogleDonations = {
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
   googlePayToken: string
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  threeDS2SdkVersion?: string | undefined
-  type?: 'paywithgoogle' | undefined
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  threeDS2SdkVersion?: string
+  type?: 'paywithgoogle'
 }
 type SepaDirectDebitDonations = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'sepadirectdebit' | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'sepadirectdebit'
 }
 type ShopperName = { firstName: string; lastName: string }
 type AcctInfo = {
-  chAccAgeInd?: '01' | '02' | '03' | '04' | '05' | undefined
-  chAccChange?: string | undefined
-  chAccChangeInd?: '01' | '02' | '03' | '04' | undefined
-  chAccPwChange?: string | undefined
-  chAccPwChangeInd?: '01' | '02' | '03' | '04' | '05' | undefined
-  chAccString?: string | undefined
-  nbPurchaseAccount?: string | undefined
-  paymentAccAge?: string | undefined
-  paymentAccInd?: '01' | '02' | '03' | '04' | '05' | undefined
-  provisionAttemptsDay?: string | undefined
-  shipAddressUsage?: string | undefined
-  shipAddressUsageInd?: '01' | '02' | '03' | '04' | undefined
-  shipNameIndicator?: '01' | '02' | undefined
-  suspiciousAccActivity?: '01' | '02' | undefined
-  txnActivityDay?: string | undefined
-  txnActivityYear?: string | undefined
+  chAccAgeInd?: '01' | '02' | '03' | '04' | '05'
+  chAccChange?: string
+  chAccChangeInd?: '01' | '02' | '03' | '04'
+  chAccPwChange?: string
+  chAccPwChangeInd?: '01' | '02' | '03' | '04' | '05'
+  chAccString?: string
+  nbPurchaseAccount?: string
+  paymentAccAge?: string
+  paymentAccInd?: '01' | '02' | '03' | '04' | '05'
+  provisionAttemptsDay?: string
+  shipAddressUsage?: string
+  shipAddressUsageInd?: '01' | '02' | '03' | '04'
+  shipNameIndicator?: '01' | '02'
+  suspiciousAccActivity?: '01' | '02'
+  txnActivityDay?: string
+  txnActivityYear?: string
 }
 type DeviceRenderOptions = {
-  sdkInterface?: 'native' | 'html' | 'both' | undefined
-  sdkUiType?: ('multiSelect' | 'otherHtml' | 'outOfBand' | 'singleSelect' | 'text')[] | undefined
+  sdkInterface?: 'native' | 'html' | 'both'
+  sdkUiType?: ('multiSelect' | 'otherHtml' | 'outOfBand' | 'singleSelect' | 'text')[]
 }
-type Phone = { cc?: string | undefined; subscriber?: string | undefined }
-type SDKEphemPubKey = {
-  crv?: string | undefined
-  kty?: string | undefined
-  x?: string | undefined
-  y?: string | undefined
-}
+type Phone = { cc?: string; subscriber?: string }
+type SDKEphemPubKey = { crv?: string; kty?: string; x?: string; y?: string }
 type ThreeDSRequestorAuthenticationInfo = {
-  threeDSReqAuthData?: string | undefined
-  threeDSReqAuthMethod?: '01' | '02' | '03' | '04' | '05' | '06' | undefined
-  threeDSReqAuthTimestamp?: string | undefined
+  threeDSReqAuthData?: string
+  threeDSReqAuthMethod?: '01' | '02' | '03' | '04' | '05' | '06'
+  threeDSReqAuthTimestamp?: string
 }
 type ThreeDSRequestorPriorAuthenticationInfo = {
-  threeDSReqPriorAuthData?: string | undefined
-  threeDSReqPriorAuthMethod?: '01' | '02' | '03' | '04' | undefined
-  threeDSReqPriorAuthTimestamp?: string | undefined
-  threeDSReqPriorRef?: string | undefined
+  threeDSReqPriorAuthData?: string
+  threeDSReqPriorAuthMethod?: '01' | '02' | '03' | '04'
+  threeDSReqPriorAuthTimestamp?: string
+  threeDSReqPriorRef?: string
 }
 type ThreeDS2RequestFields = {
-  acctInfo?: AcctInfo | undefined
-  acctType?: '01' | '02' | '03' | undefined
-  acquirerBIN?: string | undefined
-  acquirerMerchantID?: string | undefined
-  addrMatch?: 'Y' | 'N' | undefined
-  authenticationOnly?: boolean | undefined
+  acctInfo?: AcctInfo
+  acctType?: '01' | '02' | '03'
+  acquirerBIN?: string
+  acquirerMerchantID?: string
+  addrMatch?: 'Y' | 'N'
+  authenticationOnly?: boolean
   challengeIndicator?:
     | 'noPreference'
     | 'requestNoChallenge'
     | 'requestChallenge'
     | 'requestChallengeAsMandate'
-    | undefined
-  deviceRenderOptions?: DeviceRenderOptions | undefined
-  homePhone?: Phone | undefined
-  mcc?: string | undefined
-  merchantName?: string | undefined
-  messageVersion?: string | undefined
-  mobilePhone?: Phone | undefined
-  notificationURL?: string | undefined
-  payTokenInd?: boolean | undefined
-  paymentAuthenticationUseCase?: string | undefined
-  purchaseInstalData?: string | undefined
-  recurringExpiry?: string | undefined
-  recurringFrequency?: string | undefined
-  sdkAppID?: string | undefined
-  sdkEphemPubKey?: SDKEphemPubKey | undefined
-  sdkMaxTimeout?: number | undefined
-  sdkReferenceNumber?: string | undefined
-  sdkTransID?: string | undefined
-  threeDSCompInd?: string | undefined
-  threeDSRequestorAuthenticationInd?: string | undefined
-  threeDSRequestorAuthenticationInfo?: ThreeDSRequestorAuthenticationInfo | undefined
-  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06' | undefined
-  threeDSRequestorID?: string | undefined
-  threeDSRequestorName?: string | undefined
-  threeDSRequestorPriorAuthenticationInfo?: ThreeDSRequestorPriorAuthenticationInfo | undefined
-  threeDSRequestorURL?: string | undefined
-  transType?: '01' | '03' | '10' | '11' | '28' | undefined
+  deviceRenderOptions?: DeviceRenderOptions
+  homePhone?: Phone
+  mcc?: string
+  merchantName?: string
+  messageVersion?: string
+  mobilePhone?: Phone
+  notificationURL?: string
+  payTokenInd?: boolean
+  paymentAuthenticationUseCase?: string
+  purchaseInstalData?: string
+  recurringExpiry?: string
+  recurringFrequency?: string
+  sdkAppID?: string
+  sdkEphemPubKey?: SDKEphemPubKey
+  sdkMaxTimeout?: number
+  sdkReferenceNumber?: string
+  sdkTransID?: string
+  threeDSCompInd?: string
+  threeDSRequestorAuthenticationInd?: string
+  threeDSRequestorAuthenticationInfo?: ThreeDSRequestorAuthenticationInfo
+  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06'
+  threeDSRequestorID?: string
+  threeDSRequestorName?: string
+  threeDSRequestorPriorAuthenticationInfo?: ThreeDSRequestorPriorAuthenticationInfo
+  threeDSRequestorURL?: string
+  transType?: '01' | '03' | '10' | '11' | '28'
   transactionType?:
     | 'goodsOrServicePurchase'
     | 'checkAcceptance'
     | 'accountFunding'
     | 'quasiCashTransaction'
     | 'prepaidActivationAndLoad'
-    | undefined
-  whiteListStatus?: string | undefined
-  workPhone?: Phone | undefined
+  whiteListStatus?: string
+  workPhone?: Phone
 }
 type DonationPaymentRequest = {
-  accountInfo?: AccountInfo | undefined
+  accountInfo?: AccountInfo
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  authenticationData?: AuthenticationData | undefined
-  billingAddress?: BillingAddress | undefined
-  browserInfo?: BrowserInfo | undefined
-  channel?: 'iOS' | 'Android' | 'Web' | undefined
-  checkoutAttemptId?: string | undefined
-  countryCode?: string | undefined
-  dateOfBirth?: string | undefined
-  deliveryAddress?: DeliveryAddress | undefined
-  deviceFingerprint?: string | undefined
-  donationAccount?: string | undefined
-  donationCampaignId?: string | undefined
-  donationOriginalPspReference?: string | undefined
-  donationToken?: string | undefined
-  lineItems?: LineItem[] | undefined
+  applicationInfo?: ApplicationInfo
+  authenticationData?: AuthenticationData
+  billingAddress?: BillingAddress
+  browserInfo?: BrowserInfo
+  channel?: 'iOS' | 'Android' | 'Web'
+  checkoutAttemptId?: string
+  countryCode?: string
+  dateOfBirth?: string
+  deliveryAddress?: DeliveryAddress
+  deviceFingerprint?: string
+  donationAccount?: string
+  donationCampaignId?: string
+  donationOriginalPspReference?: string
+  donationToken?: string
+  lineItems?: LineItem[]
   merchantAccount: string
-  merchantRiskIndicator?: MerchantRiskIndicator | undefined
-  metadata?: { [x: string]: string } | undefined
-  mpiData?: ThreeDSecureData | undefined
-  origin?: string | undefined
+  merchantRiskIndicator?: MerchantRiskIndicator
+  metadata?: { [key: string]: string }
+  mpiData?: ThreeDSecureData
+  origin?: string
   paymentMethod?:
     | ApplePayDonations
     | CardDonations
@@ -453,189 +425,187 @@ type DonationPaymentRequest = {
     | IdealDonations
     | PayWithGoogleDonations
     | SepaDirectDebitDonations
-    | undefined
-  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile' | undefined
-  redirectFromIssuerMethod?: string | undefined
-  redirectToIssuerMethod?: string | undefined
+  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
+  redirectFromIssuerMethod?: string
+  redirectToIssuerMethod?: string
   reference: string
   returnUrl: string
-  sessionValidity?: string | undefined
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
-  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS' | undefined
-  shopperLocale?: string | undefined
-  shopperName?: ShopperName | undefined
-  shopperReference?: string | undefined
-  socialSecurityNumber?: string | undefined
-  store?: string | undefined
-  telephoneNumber?: string | undefined
-  threeDS2RequestData?: ThreeDS2RequestFields | undefined
+  sessionValidity?: string
+  shopperEmail?: string
+  shopperIP?: string
+  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS'
+  shopperLocale?: string
+  shopperName?: ShopperName
+  shopperReference?: string
+  socialSecurityNumber?: string
+  store?: string
+  telephoneNumber?: string
+  threeDS2RequestData?: ThreeDS2RequestFields
 }
 type CheckoutAwaitAction = {
-  paymentData?: string | undefined
-  paymentMethodType?: string | undefined
+  paymentData?: string
+  paymentMethodType?: string
   type: 'await'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutBankTransferAction = {
-  accountNumber?: string | undefined
-  bankCode?: string | undefined
-  beneficiary?: string | undefined
-  bic?: string | undefined
-  branchCode?: string | undefined
-  downloadUrl?: string | undefined
-  iban?: string | undefined
-  paymentMethodType?: string | undefined
-  reference?: string | undefined
-  routingNumber?: string | undefined
-  shopperEmail?: string | undefined
-  sortCode?: string | undefined
-  totalAmount?: Amount | undefined
+  accountNumber?: string
+  bankCode?: string
+  beneficiary?: string
+  bic?: string
+  branchCode?: string
+  downloadUrl?: string
+  iban?: string
+  paymentMethodType?: string
+  reference?: string
+  routingNumber?: string
+  shopperEmail?: string
+  sortCode?: string
+  totalAmount?: Amount
   type: 'bankTransfer'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutDelegatedAuthenticationAction = {
-  authorisationToken?: string | undefined
-  paymentData?: string | undefined
-  paymentMethodType?: string | undefined
-  token?: string | undefined
+  authorisationToken?: string
+  paymentData?: string
+  paymentMethodType?: string
+  token?: string
   type: 'delegatedAuthentication'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutNativeRedirectAction = {
-  data?: { [x: string]: string } | undefined
-  method?: string | undefined
-  nativeRedirectData?: string | undefined
-  paymentMethodType?: string | undefined
+  data?: { [key: string]: string }
+  method?: string
+  nativeRedirectData?: string
+  paymentMethodType?: string
   type: 'nativeRedirect'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutQrCodeAction = {
-  expiresAt?: string | undefined
-  paymentData?: string | undefined
-  paymentMethodType?: string | undefined
-  qrCodeData?: string | undefined
+  expiresAt?: string
+  paymentData?: string
+  paymentMethodType?: string
+  qrCodeData?: string
   type: 'qrCode'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutRedirectAction = {
-  data?: { [x: string]: string } | undefined
-  method?: string | undefined
-  paymentMethodType?: string | undefined
+  data?: { [key: string]: string }
+  method?: string
+  paymentMethodType?: string
   type: 'redirect'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutSDKAction = {
-  paymentData?: string | undefined
-  paymentMethodType?: string | undefined
-  sdkData?: { [x: string]: string } | undefined
+  paymentData?: string
+  paymentMethodType?: string
+  sdkData?: { [key: string]: string }
   type: 'sdk' | 'wechatpaySDK'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutThreeDS2Action = {
-  authorisationToken?: string | undefined
-  paymentData?: string | undefined
-  paymentMethodType?: string | undefined
-  subtype?: string | undefined
-  token?: string | undefined
+  authorisationToken?: string
+  paymentData?: string
+  paymentMethodType?: string
+  subtype?: string
+  token?: string
   type: 'threeDS2'
-  url?: string | undefined
+  url?: string
 }
 type CheckoutVoucherAction = {
-  alternativeReference?: string | undefined
-  collectionInstitutionNumber?: string | undefined
-  downloadUrl?: string | undefined
-  entity?: string | undefined
-  expiresAt?: string | undefined
-  initialAmount?: Amount | undefined
-  instructionsUrl?: string | undefined
-  issuer?: string | undefined
-  maskedTelephoneNumber?: string | undefined
-  merchantName?: string | undefined
-  merchantReference?: string | undefined
-  passCreationToken?: string | undefined
-  paymentData?: string | undefined
-  paymentMethodType?: string | undefined
-  reference?: string | undefined
-  shopperEmail?: string | undefined
-  shopperName?: string | undefined
-  surcharge?: Amount | undefined
-  totalAmount?: Amount | undefined
+  alternativeReference?: string
+  collectionInstitutionNumber?: string
+  downloadUrl?: string
+  entity?: string
+  expiresAt?: string
+  initialAmount?: Amount
+  instructionsUrl?: string
+  issuer?: string
+  maskedTelephoneNumber?: string
+  merchantName?: string
+  merchantReference?: string
+  passCreationToken?: string
+  paymentData?: string
+  paymentMethodType?: string
+  reference?: string
+  shopperEmail?: string
+  shopperName?: string
+  surcharge?: Amount
+  totalAmount?: Amount
   type: 'voucher'
-  url?: string | undefined
+  url?: string
 }
 type FraudCheckResult = { accountScore: number; checkId: number; name: string }
-type FraudResult = { accountScore: number; results?: FraudCheckResult[] | undefined }
-type OpiResponse = { issuerId?: string | undefined; transToken?: string | undefined }
+type FraudResult = { accountScore: number; results?: FraudCheckResult[] }
+type OpiResponse = { issuerId?: string; transToken?: string }
 type CheckoutOrderResponse = {
-  amount?: Amount | undefined
-  expiresAt?: string | undefined
-  orderData?: string | undefined
+  amount?: Amount
+  expiresAt?: string
+  orderData?: string
   pspReference: string
-  reference?: string | undefined
-  remainingAmount?: Amount | undefined
+  reference?: string
+  remainingAmount?: Amount
 }
-type ResponsePaymentMethod = { brand?: string | undefined; type?: string | undefined }
+type ResponsePaymentMethod = { brand?: string; type?: string }
 type PaymentValidationsNameResultRawResponse = {
-  firstName?: string | undefined
-  fullName?: string | undefined
-  lastName?: string | undefined
-  middleName?: string | undefined
-  status?: string | undefined
+  firstName?: string
+  fullName?: string
+  lastName?: string
+  middleName?: string
+  status?: string
 }
 type PaymentValidationsNameResultResponse = {
-  firstName?: string | undefined
-  fullName?: string | undefined
-  lastName?: string | undefined
-  middleName?: string | undefined
+  firstName?: string
+  fullName?: string
+  lastName?: string
+  middleName?: string
 }
 type PaymentValidationsNameResponse = {
-  rawResponse?: PaymentValidationsNameResultRawResponse | undefined
-  result?: PaymentValidationsNameResultResponse | undefined
-  status?: 'notPerformed' | 'notSupported' | 'performed' | undefined
+  rawResponse?: PaymentValidationsNameResultRawResponse
+  result?: PaymentValidationsNameResultResponse
+  status?: 'notPerformed' | 'notSupported' | 'performed'
 }
-type PaymentValidationsResponse = { name?: PaymentValidationsNameResponse | undefined }
+type PaymentValidationsResponse = { name?: PaymentValidationsNameResponse }
 type ThreeDS2ResponseData = {
-  acsChallengeMandated?: string | undefined
-  acsOperatorID?: string | undefined
-  acsReferenceNumber?: string | undefined
-  acsSignedContent?: string | undefined
-  acsTransID?: string | undefined
-  acsURL?: string | undefined
-  authenticationType?: string | undefined
-  cardHolderInfo?: string | undefined
-  cavvAlgorithm?: string | undefined
-  challengeIndicator?: string | undefined
-  dsReferenceNumber?: string | undefined
-  dsTransID?: string | undefined
-  exemptionIndicator?: string | undefined
-  messageVersion?: string | undefined
-  riskScore?: string | undefined
-  sdkEphemPubKey?: string | undefined
-  threeDSServerTransID?: string | undefined
-  transStatus?: string | undefined
-  transStatusReason?: string | undefined
+  acsChallengeMandated?: string
+  acsOperatorID?: string
+  acsReferenceNumber?: string
+  acsSignedContent?: string
+  acsTransID?: string
+  acsURL?: string
+  authenticationType?: string
+  cardHolderInfo?: string
+  cavvAlgorithm?: string
+  challengeIndicator?: string
+  dsReferenceNumber?: string
+  dsTransID?: string
+  exemptionIndicator?: string
+  messageVersion?: string
+  riskScore?: string
+  sdkEphemPubKey?: string
+  threeDSServerTransID?: string
+  transStatus?: string
+  transStatusReason?: string
 }
 type ThreeDS2Result = {
-  authenticationValue?: string | undefined
-  cavvAlgorithm?: string | undefined
-  challengeCancel?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | undefined
-  dsTransID?: string | undefined
-  eci?: string | undefined
+  authenticationValue?: string
+  cavvAlgorithm?: string
+  challengeCancel?: '01' | '02' | '03' | '04' | '05' | '06' | '07'
+  dsTransID?: string
+  eci?: string
   exemptionIndicator?:
     | 'lowValue'
     | 'secureCorporate'
     | 'trustedBeneficiary'
     | 'transactionRiskAnalysis'
-    | undefined
-  messageVersion?: string | undefined
-  riskScore?: string | undefined
-  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06' | undefined
-  threeDSServerTransID?: string | undefined
-  timestamp?: string | undefined
-  transStatus?: string | undefined
-  transStatusReason?: string | undefined
-  whiteListStatus?: string | undefined
+  messageVersion?: string
+  riskScore?: string
+  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06'
+  threeDSServerTransID?: string
+  timestamp?: string
+  transStatus?: string
+  transStatusReason?: string
+  whiteListStatus?: string
 }
 type PaymentResponse = {
   action?:
@@ -648,19 +618,18 @@ type PaymentResponse = {
     | CheckoutSDKAction
     | CheckoutThreeDS2Action
     | CheckoutVoucherAction
-    | undefined
-  additionalData?: { [x: string]: string } | undefined
-  amount?: Amount | undefined
-  donationToken?: string | undefined
-  fraudResult?: FraudResult | undefined
-  merchantReference?: string | undefined
-  opi?: OpiResponse | undefined
-  order?: CheckoutOrderResponse | undefined
-  paymentMethod?: ResponsePaymentMethod | undefined
-  paymentValidations?: PaymentValidationsResponse | undefined
-  pspReference?: string | undefined
-  refusalReason?: string | undefined
-  refusalReasonCode?: string | undefined
+  additionalData?: { [key: string]: string }
+  amount?: Amount
+  donationToken?: string
+  fraudResult?: FraudResult
+  merchantReference?: string
+  opi?: OpiResponse
+  order?: CheckoutOrderResponse
+  paymentMethod?: ResponsePaymentMethod
+  paymentValidations?: PaymentValidationsResponse
+  pspReference?: string
+  refusalReason?: string
+  refusalReasonCode?: string
   resultCode?:
     | 'AuthenticationFinished'
     | 'AuthenticationNotRequired'
@@ -676,61 +645,57 @@ type PaymentResponse = {
     | 'RedirectShopper'
     | 'Refused'
     | 'Success'
-    | undefined
-  threeDS2ResponseData?: ThreeDS2ResponseData | undefined
-  threeDS2Result?: ThreeDS2Result | undefined
-  threeDSPaymentData?: string | undefined
+  threeDS2ResponseData?: ThreeDS2ResponseData
+  threeDS2Result?: ThreeDS2Result
+  threeDSPaymentData?: string
 }
 type DonationPaymentResponse = {
-  amount?: Amount | undefined
-  donationAccount?: string | undefined
-  id?: string | undefined
-  merchantAccount?: string | undefined
-  payment?: PaymentResponse | undefined
-  reference?: string | undefined
-  status?: 'completed' | 'pending' | 'refused' | undefined
+  amount?: Amount
+  donationAccount?: string
+  id?: string
+  merchantAccount?: string
+  payment?: PaymentResponse
+  reference?: string
+  status?: 'completed' | 'pending' | 'refused'
 }
-type CheckoutNetworkTokenOption = {
-  includeCryptogram?: boolean | undefined
-  useNetworkToken?: boolean | undefined
-}
+type CheckoutNetworkTokenOption = { includeCryptogram?: boolean; useNetworkToken?: boolean }
 type CheckoutForwardRequestOptions = {
-  accountUpdate?: boolean | undefined
-  dryRun?: boolean | undefined
-  networkToken?: CheckoutNetworkTokenOption | undefined
-  networkTxReferencePaths?: string[] | undefined
-  tokenize?: boolean | undefined
-  transactionLinkIdPaths?: string[] | undefined
+  accountUpdate?: boolean
+  dryRun?: boolean
+  networkToken?: CheckoutNetworkTokenOption
+  networkTxReferencePaths?: string[]
+  tokenize?: boolean
+  transactionLinkIdPaths?: string[]
 }
 type CheckoutForwardRequestCard = {
-  cvc?: string | undefined
-  encryptedCardNumber?: string | undefined
-  encryptedExpiryMonth?: string | undefined
-  encryptedExpiryYear?: string | undefined
-  encryptedSecurityCode?: string | undefined
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  holderName?: string | undefined
-  number?: string | undefined
-  type?: 'scheme' | undefined
+  cvc?: string
+  encryptedCardNumber?: string
+  encryptedExpiryMonth?: string
+  encryptedExpiryYear?: string
+  encryptedSecurityCode?: string
+  expiryMonth?: string
+  expiryYear?: string
+  holderName?: string
+  number?: string
+  type?: 'scheme'
 }
 type CheckoutOutgoingForwardRequest = {
   body: string
-  credentials?: string | undefined
-  headers?: { [x: string]: string } | undefined
+  credentials?: string
+  headers?: { [key: string]: string }
   httpMethod: 'post' | 'put' | 'patch'
-  urlSuffix?: string | undefined
+  urlSuffix?: string
 }
 type CheckoutForwardRequest = {
-  amount?: Amount | undefined
+  amount?: Amount
   baseUrl: string
   merchantAccount: string
-  merchantReference?: string | undefined
-  options?: CheckoutForwardRequestOptions | undefined
-  paymentMethod?: CheckoutForwardRequestCard | undefined
+  merchantReference?: string
+  options?: CheckoutForwardRequestOptions
+  paymentMethod?: CheckoutForwardRequestCard
   request: CheckoutOutgoingForwardRequest
-  shopperReference?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  shopperReference?: string
+  storedPaymentMethodId?: string
 }
 type CheckoutForwardAccountUpdateResult = {
   result?:
@@ -740,37 +705,36 @@ type CheckoutForwardAccountUpdateResult = {
     | 'ContactCardAccountHolder'
     | 'Error'
     | 'NoChange'
-    | undefined
 }
-type CheckoutForwardNetworkTokenResult = { swapped?: boolean | undefined }
+type CheckoutForwardNetworkTokenResult = { swapped?: boolean }
 type CheckoutForwardResponseFromUrl = {
-  body?: string | undefined
-  headers?: { [x: string]: string } | undefined
-  status?: number | undefined
+  body?: string
+  headers?: { [key: string]: string }
+  status?: number
 }
 type CheckoutForwardResponse = {
-  accountUpdate?: CheckoutForwardAccountUpdateResult | undefined
-  merchantReference?: string | undefined
-  networkToken?: CheckoutForwardNetworkTokenResult | undefined
-  pspReference?: string | undefined
+  accountUpdate?: CheckoutForwardAccountUpdateResult
+  merchantReference?: string
+  networkToken?: CheckoutForwardNetworkTokenResult
+  pspReference?: string
   response: CheckoutForwardResponseFromUrl
-  storedPaymentMethodId?: string | undefined
+  storedPaymentMethodId?: string
 }
 type CreateOrderRequest = {
   amount: Amount
-  expiresAt?: string | undefined
+  expiresAt?: string
   merchantAccount: string
   reference: string
 }
 type CreateOrderResponse = {
-  additionalData?: { [x: string]: string } | undefined
+  additionalData?: { [key: string]: string }
   amount: Amount
   expiresAt: string
-  fraudResult?: FraudResult | undefined
+  fraudResult?: FraudResult
   orderData: string
-  pspReference?: string | undefined
-  reference?: string | undefined
-  refusalReason?: string | undefined
+  pspReference?: string
+  reference?: string
+  refusalReason?: string
   remainingAmount: Amount
   resultCode: 'Success'
 }
@@ -778,121 +742,111 @@ type EncryptedOrderData = { orderData: string; pspReference: string }
 type CancelOrderRequest = { merchantAccount: string; order: EncryptedOrderData }
 type CancelOrderResponse = { pspReference: string; resultCode: 'Received' }
 type UtilityRequest = { originDomains: string[] }
-type UtilityResponse = { originKeys?: { [x: string]: string } | undefined }
+type UtilityResponse = { originKeys?: { [key: string]: string } }
 type Address = {
   city: string
   country: string
   houseNumberOrName: string
   postalCode: string
-  stateOrProvince?: string | undefined
+  stateOrProvince?: string
   street: string
 }
 type Name = { firstName: string; lastName: string }
 type FundOrigin = {
-  billingAddress?: Address | undefined
-  shopperEmail?: string | undefined
-  shopperName?: Name | undefined
-  telephoneNumber?: string | undefined
-  walletIdentifier?: string | undefined
+  billingAddress?: Address
+  shopperEmail?: string
+  shopperName?: Name
+  telephoneNumber?: string
+  walletIdentifier?: string
 }
 type CardDetails = {
-  billingSequenceNumber?: string | undefined
-  brand?: string | undefined
-  checkoutAttemptId?: string | undefined
-  'cupsecureplus.smscode'?: string | undefined
-  cvc?: string | undefined
-  encryptedCard?: string | undefined
-  encryptedCardNumber?: string | undefined
-  encryptedExpiryMonth?: string | undefined
-  encryptedExpiryYear?: string | undefined
-  encryptedPassword?: string | undefined
-  encryptedSecurityCode?: string | undefined
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  fastlaneData?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  holderName?: string | undefined
-  networkPaymentReference?: string | undefined
-  number?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  shopperNotificationReference?: string | undefined
-  srcCorrelationId?: string | undefined
-  srcDigitalCardId?: string | undefined
-  srcScheme?: string | undefined
-  srcTokenReference?: string | undefined
-  storeClickToPayProfile?: boolean | undefined
-  storedPaymentMethodId?: string | undefined
-  threeDS2SdkVersion?: string | undefined
-  type?: 'bcmc' | 'scheme' | 'networkToken' | 'giftcard' | 'card' | 'clicktopay' | undefined
+  billingSequenceNumber?: string
+  brand?: string
+  checkoutAttemptId?: string
+  'cupsecureplus.smscode'?: string
+  cvc?: string
+  encryptedCard?: string
+  encryptedCardNumber?: string
+  encryptedExpiryMonth?: string
+  encryptedExpiryYear?: string
+  encryptedPassword?: string
+  encryptedSecurityCode?: string
+  expiryMonth?: string
+  expiryYear?: string
+  fastlaneData?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  holderName?: string
+  networkPaymentReference?: string
+  number?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  shopperNotificationReference?: string
+  srcCorrelationId?: string
+  srcDigitalCardId?: string
+  srcScheme?: string
+  srcTokenReference?: string
+  storeClickToPayProfile?: boolean
+  storedPaymentMethodId?: string
+  threeDS2SdkVersion?: string
+  type?: 'bcmc' | 'scheme' | 'networkToken' | 'giftcard' | 'card' | 'clicktopay'
 }
-type SubMerchant = {
-  city?: string | undefined
-  country?: string | undefined
-  mcc?: string | undefined
-  name?: string | undefined
-  taxId?: string | undefined
-}
+type SubMerchant = { city?: string; country?: string; mcc?: string; name?: string; taxId?: string }
 type FundRecipient = {
-  IBAN?: string | undefined
-  billingAddress?: Address | undefined
-  paymentMethod?: CardDetails | undefined
-  shopperEmail?: string | undefined
-  shopperName?: Name | undefined
-  shopperReference?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  subMerchant?: SubMerchant | undefined
-  telephoneNumber?: string | undefined
-  walletIdentifier?: string | undefined
-  walletOwnerTaxId?: string | undefined
+  IBAN?: string
+  billingAddress?: Address
+  paymentMethod?: CardDetails
+  shopperEmail?: string
+  shopperName?: Name
+  shopperReference?: string
+  storedPaymentMethodId?: string
+  subMerchant?: SubMerchant
+  telephoneNumber?: string
+  walletIdentifier?: string
+  walletOwnerTaxId?: string
   walletPurpose?:
     | 'identifiedBoleto'
     | 'transferDifferentWallet'
     | 'transferOwnWallet'
     | 'transferSameWallet'
     | 'unidentifiedBoleto'
-    | undefined
 }
 type InstallmentOption = {
-  maxValue?: number | undefined
-  plans?:
-    | (
-        | 'bonus'
-        | 'buynow_paylater'
-        | 'interes_refund_prctg'
-        | 'interest_bonus'
-        | 'nointeres_refund_prctg'
-        | 'nointerest_bonus'
-        | 'refund_prctg'
-        | 'regular'
-        | 'revolving'
-        | 'with_interest'
-      )[]
-    | undefined
-  preselectedValue?: number | undefined
-  values?: number[] | undefined
+  maxValue?: number
+  plans?: (
+    | 'bonus'
+    | 'buynow_paylater'
+    | 'interes_refund_prctg'
+    | 'interest_bonus'
+    | 'nointeres_refund_prctg'
+    | 'nointerest_bonus'
+    | 'refund_prctg'
+    | 'regular'
+    | 'revolving'
+    | 'with_interest'
+  )[]
+  preselectedValue?: number
+  values?: number[]
 }
 type PlatformChargebackLogic = {
   behavior?:
     | 'deductFromOneBalanceAccount'
     | 'deductAccordingToSplitRatio'
     | 'deductFromLiableAccount'
-    | undefined
-  costAllocationAccount?: string | undefined
-  targetAccount?: string | undefined
+  costAllocationAccount?: string
+  targetAccount?: string
 }
 type RiskData = {
-  clientData?: string | undefined
-  customFields?: { [x: string]: string } | undefined
-  fraudOffset?: number | undefined
-  profileReference?: string | undefined
+  clientData?: string
+  customFields?: { [key: string]: string }
+  fraudOffset?: number
+  profileReference?: string
 }
-type SplitAmount = { currency?: string | undefined; value: bigint }
+type SplitAmount = { currency?: string; value: bigint }
 type Split = {
-  account?: string | undefined
-  amount?: SplitAmount | undefined
-  description?: string | undefined
-  reference?: string | undefined
+  account?: string
+  amount?: SplitAmount
+  description?: string
+  reference?: string
   type:
     | 'AcquiringFees'
     | 'AdyenCommission'
@@ -912,214 +866,214 @@ type Split = {
     | 'VAT'
 }
 type CheckoutSessionThreeDS2RequestData = {
-  homePhone?: Phone | undefined
-  mobilePhone?: Phone | undefined
-  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06' | undefined
-  workPhone?: Phone | undefined
+  homePhone?: Phone
+  mobilePhone?: Phone
+  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06'
+  workPhone?: Phone
 }
 type PaymentLinkRequest = {
-  allowedPaymentMethods?: string[] | undefined
+  allowedPaymentMethods?: string[]
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  billingAddress?: Address | undefined
-  blockedPaymentMethods?: string[] | undefined
-  captureDelayHours?: number | undefined
-  countryCode?: string | undefined
-  dateOfBirth?: string | undefined
-  deliverAt?: string | undefined
-  deliveryAddress?: Address | undefined
-  description?: string | undefined
-  expiresAt?: string | undefined
-  fundOrigin?: FundOrigin | undefined
-  fundRecipient?: FundRecipient | undefined
-  installmentOptions?: { [x: string]: InstallmentOption } | undefined
-  lineItems?: LineItem[] | undefined
-  manualCapture?: boolean | undefined
-  mcc?: string | undefined
+  applicationInfo?: ApplicationInfo
+  billingAddress?: Address
+  blockedPaymentMethods?: string[]
+  captureDelayHours?: number
+  countryCode?: string
+  dateOfBirth?: string
+  deliverAt?: string
+  deliveryAddress?: Address
+  description?: string
+  expiresAt?: string
+  fundOrigin?: FundOrigin
+  fundRecipient?: FundRecipient
+  installmentOptions?: { [key: string]: InstallmentOption }
+  lineItems?: LineItem[]
+  manualCapture?: boolean
+  mcc?: string
   merchantAccount: string
-  merchantOrderReference?: string | undefined
-  metadata?: { [x: string]: string } | undefined
-  platformChargebackLogic?: PlatformChargebackLogic | undefined
-  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile' | undefined
+  merchantOrderReference?: string
+  metadata?: { [key: string]: string }
+  platformChargebackLogic?: PlatformChargebackLogic
+  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
   reference: string
-  requiredShopperFields?:
-    | ('billingAddress' | 'deliveryAddress' | 'shopperEmail' | 'shopperName' | 'telephoneNumber')[]
-    | undefined
-  returnUrl?: string | undefined
-  reusable?: boolean | undefined
-  riskData?: RiskData | undefined
-  shopperEmail?: string | undefined
-  shopperLocale?: string | undefined
-  shopperName?: Name | undefined
-  shopperReference?: string | undefined
-  shopperStatement?: string | undefined
-  showRemovePaymentMethodButton?: boolean | undefined
-  socialSecurityNumber?: string | undefined
-  splitCardFundingSources?: boolean | undefined
-  splits?: Split[] | undefined
-  store?: string | undefined
-  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled' | undefined
-  telephoneNumber?: string | undefined
-  themeId?: string | undefined
-  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined
+  requiredShopperFields?: (
+    | 'billingAddress'
+    | 'deliveryAddress'
+    | 'shopperEmail'
+    | 'shopperName'
+    | 'telephoneNumber'
+  )[]
+  returnUrl?: string
+  reusable?: boolean
+  riskData?: RiskData
+  shopperEmail?: string
+  shopperLocale?: string
+  shopperName?: Name
+  shopperReference?: string
+  shopperStatement?: string
+  showRemovePaymentMethodButton?: boolean
+  socialSecurityNumber?: string
+  splitCardFundingSources?: boolean
+  splits?: Split[]
+  store?: string
+  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled'
+  telephoneNumber?: string
+  themeId?: string
+  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData
 }
 type PaymentLinkResponse = {
-  allowedPaymentMethods?: string[] | undefined
+  allowedPaymentMethods?: string[]
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  billingAddress?: Address | undefined
-  blockedPaymentMethods?: string[] | undefined
-  captureDelayHours?: number | undefined
-  countryCode?: string | undefined
-  dateOfBirth?: string | undefined
-  deliverAt?: string | undefined
-  deliveryAddress?: Address | undefined
-  description?: string | undefined
-  expiresAt?: string | undefined
-  fundOrigin?: FundOrigin | undefined
-  fundRecipient?: FundRecipient | undefined
+  applicationInfo?: ApplicationInfo
+  billingAddress?: Address
+  blockedPaymentMethods?: string[]
+  captureDelayHours?: number
+  countryCode?: string
+  dateOfBirth?: string
+  deliverAt?: string
+  deliveryAddress?: Address
+  description?: string
+  expiresAt?: string
+  fundOrigin?: FundOrigin
+  fundRecipient?: FundRecipient
   id: string
-  installmentOptions?: { [x: string]: InstallmentOption } | undefined
-  lineItems?: LineItem[] | undefined
-  manualCapture?: boolean | undefined
-  mcc?: string | undefined
+  installmentOptions?: { [key: string]: InstallmentOption }
+  lineItems?: LineItem[]
+  manualCapture?: boolean
+  mcc?: string
   merchantAccount: string
-  merchantOrderReference?: string | undefined
-  metadata?: { [x: string]: string } | undefined
-  platformChargebackLogic?: PlatformChargebackLogic | undefined
-  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile' | undefined
+  merchantOrderReference?: string
+  metadata?: { [key: string]: string }
+  platformChargebackLogic?: PlatformChargebackLogic
+  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
   reference: string
-  requiredShopperFields?:
-    | ('billingAddress' | 'deliveryAddress' | 'shopperEmail' | 'shopperName' | 'telephoneNumber')[]
-    | undefined
-  returnUrl?: string | undefined
-  reusable?: boolean | undefined
-  riskData?: RiskData | undefined
-  shopperEmail?: string | undefined
-  shopperLocale?: string | undefined
-  shopperName?: Name | undefined
-  shopperReference?: string | undefined
-  shopperStatement?: string | undefined
-  showRemovePaymentMethodButton?: boolean | undefined
-  socialSecurityNumber?: string | undefined
-  splitCardFundingSources?: boolean | undefined
-  splits?: Split[] | undefined
+  requiredShopperFields?: (
+    | 'billingAddress'
+    | 'deliveryAddress'
+    | 'shopperEmail'
+    | 'shopperName'
+    | 'telephoneNumber'
+  )[]
+  returnUrl?: string
+  reusable?: boolean
+  riskData?: RiskData
+  shopperEmail?: string
+  shopperLocale?: string
+  shopperName?: Name
+  shopperReference?: string
+  shopperStatement?: string
+  showRemovePaymentMethodButton?: boolean
+  socialSecurityNumber?: string
+  splitCardFundingSources?: boolean
+  splits?: Split[]
   status: 'active' | 'completed' | 'expired' | 'paid' | 'paymentPending'
-  store?: string | undefined
-  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled' | undefined
-  telephoneNumber?: string | undefined
-  themeId?: string | undefined
-  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined
-  updatedAt?: string | undefined
+  store?: string
+  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled'
+  telephoneNumber?: string
+  themeId?: string
+  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData
+  updatedAt?: string
   url: string
 }
 type UpdatePaymentLinkRequest = { status: 'expired' }
 type PaymentMethodsRequest = {
-  additionalData?: { [x: string]: string } | undefined
-  allowedPaymentMethods?: string[] | undefined
-  amount?: Amount | undefined
-  blockedPaymentMethods?: string[] | undefined
-  browserInfo?: BrowserInfo | undefined
-  channel?: 'iOS' | 'Android' | 'Web' | undefined
-  countryCode?: string | undefined
+  additionalData?: { [key: string]: string }
+  allowedPaymentMethods?: string[]
+  amount?: Amount
+  blockedPaymentMethods?: string[]
+  browserInfo?: BrowserInfo
+  channel?: 'iOS' | 'Android' | 'Web'
+  countryCode?: string
   merchantAccount: string
-  order?: EncryptedOrderData | undefined
-  shopperConversionId?: string | undefined
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
-  shopperLocale?: string | undefined
-  shopperReference?: string | undefined
-  splitCardFundingSources?: boolean | undefined
-  store?: string | undefined
-  storeFiltrationMode?: 'exclusive' | 'inclusive' | 'skipFilter' | undefined
-  telephoneNumber?: string | undefined
+  order?: EncryptedOrderData
+  shopperConversionId?: string
+  shopperEmail?: string
+  shopperIP?: string
+  shopperLocale?: string
+  shopperReference?: string
+  splitCardFundingSources?: boolean
+  store?: string
+  storeFiltrationMode?: 'exclusive' | 'inclusive' | 'skipFilter'
+  telephoneNumber?: string
 }
-type AppIdentifierInfo = { androidPackageId?: string | undefined; iosScheme?: string | undefined }
-type PaymentMethodUPIApps = {
-  appIdentifierInfo?: AppIdentifierInfo | undefined
-  id: string
-  name: string
-}
-type PaymentMethodGroup = {
-  name?: string | undefined
-  paymentMethodData?: string | undefined
-  type?: string | undefined
-}
-type Item = { id?: string | undefined; name?: string | undefined }
+type AppIdentifierInfo = { androidPackageId?: string; iosScheme?: string }
+type PaymentMethodUPIApps = { appIdentifierInfo?: AppIdentifierInfo; id: string; name: string }
+type PaymentMethodGroup = { name?: string; paymentMethodData?: string; type?: string }
+type Item = { id?: string; name?: string }
 type SubInputDetail = {
-  configuration?: { [x: string]: string } | undefined
-  items?: Item[] | undefined
-  key?: string | undefined
-  optional?: boolean | undefined
-  type?: string | undefined
-  value?: string | undefined
+  configuration?: { [key: string]: string }
+  items?: Item[]
+  key?: string
+  optional?: boolean
+  type?: string
+  value?: string
 }
 type InputDetail = {
-  configuration?: { [x: string]: string } | undefined
-  details?: SubInputDetail[] | undefined
-  inputDetails?: SubInputDetail[] | undefined
-  itemSearchUrl?: string | undefined
-  items?: Item[] | undefined
-  key?: string | undefined
-  optional?: boolean | undefined
-  type?: string | undefined
-  value?: string | undefined
+  configuration?: { [key: string]: string }
+  details?: SubInputDetail[]
+  inputDetails?: SubInputDetail[]
+  itemSearchUrl?: string
+  items?: Item[]
+  key?: string
+  optional?: boolean
+  type?: string
+  value?: string
 }
-type PaymentMethodIssuer = { disabled?: boolean | undefined; id: string; name: string }
+type PaymentMethodIssuer = { disabled?: boolean; id: string; name: string }
 type PaymentMethod = {
-  apps?: PaymentMethodUPIApps[] | undefined
-  brand?: string | undefined
-  brands?: string[] | undefined
-  configuration?: { [x: string]: string } | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  group?: PaymentMethodGroup | undefined
-  inputDetails?: InputDetail[] | undefined
-  issuers?: PaymentMethodIssuer[] | undefined
-  name?: string | undefined
-  promoted?: boolean | undefined
-  type?: string | undefined
+  apps?: PaymentMethodUPIApps[]
+  brand?: string
+  brands?: string[]
+  configuration?: { [key: string]: string }
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  group?: PaymentMethodGroup
+  inputDetails?: InputDetail[]
+  issuers?: PaymentMethodIssuer[]
+  name?: string
+  promoted?: boolean
+  type?: string
 }
 type StoredPaymentMethod = {
-  bankAccountNumber?: string | undefined
-  bankLocationId?: string | undefined
-  brand?: string | undefined
-  cashtag?: string | undefined
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  externalToken?: string | undefined
-  holderName?: string | undefined
-  iban?: string | undefined
-  id?: string | undefined
-  label?: string | undefined
-  lastFour?: string | undefined
-  name?: string | undefined
-  networkTxReference?: string | undefined
-  ownerName?: string | undefined
-  shopperEmail?: string | undefined
-  supportedRecurringProcessingModels?: string[] | undefined
-  supportedShopperInteractions?: string[] | undefined
-  type?: string | undefined
+  bankAccountNumber?: string
+  bankLocationId?: string
+  brand?: string
+  cashtag?: string
+  expiryMonth?: string
+  expiryYear?: string
+  externalToken?: string
+  holderName?: string
+  iban?: string
+  id?: string
+  label?: string
+  lastFour?: string
+  name?: string
+  networkTxReference?: string
+  ownerName?: string
+  shopperEmail?: string
+  supportedRecurringProcessingModels?: string[]
+  supportedShopperInteractions?: string[]
+  type?: string
 }
 type PaymentMethodsResponse = {
-  paymentMethods?: PaymentMethod[] | undefined
-  storedPaymentMethods?: StoredPaymentMethod[] | undefined
+  paymentMethods?: PaymentMethod[]
+  storedPaymentMethods?: StoredPaymentMethod[]
 }
 type ForexQuote = {
-  account?: string | undefined
-  accountType?: string | undefined
-  baseAmount?: Amount | undefined
+  account?: string
+  accountType?: string
+  baseAmount?: Amount
   basePoints: number
-  buy?: Amount | undefined
-  interbank?: Amount | undefined
-  reference?: string | undefined
-  sell?: Amount | undefined
-  signature?: string | undefined
-  source?: string | undefined
-  type?: string | undefined
+  buy?: Amount
+  interbank?: Amount
+  reference?: string
+  sell?: Amount
+  signature?: string
+  source?: string
+  type?: string
   validTill: string
 }
 type Installments = {
-  extra?: number | undefined
+  extra?: number
   plan?:
     | 'bonus'
     | 'buynow_paylater'
@@ -1131,301 +1085,268 @@ type Installments = {
     | 'regular'
     | 'revolving'
     | 'with_interest'
-    | undefined
   value: number
 }
 type Recurring = {
-  contract?: 'ONECLICK' | 'ONECLICK,RECURRING' | 'RECURRING' | 'PAYOUT' | 'EXTERNAL' | undefined
-  recurringDetailName?: string | undefined
-  recurringExpiry?: string | undefined
-  recurringFrequency?: string | undefined
-  tokenService?:
-    | 'VISATOKENSERVICE'
-    | 'MCTOKENSERVICE'
-    | 'AMEXTOKENSERVICE'
-    | 'TOKEN_SHARING'
-    | undefined
+  contract?: 'ONECLICK' | 'ONECLICK,RECURRING' | 'RECURRING' | 'PAYOUT' | 'EXTERNAL'
+  recurringDetailName?: string
+  recurringExpiry?: string
+  recurringFrequency?: string
+  tokenService?: 'VISATOKENSERVICE' | 'MCTOKENSERVICE' | 'AMEXTOKENSERVICE' | 'TOKEN_SHARING'
 }
 type ThreeDS2RequestData = {
-  acctInfo?: AcctInfo | undefined
-  acctType?: '01' | '02' | '03' | undefined
-  acquirerBIN?: string | undefined
-  acquirerMerchantID?: string | undefined
-  addrMatch?: 'Y' | 'N' | undefined
-  authenticationOnly?: boolean | undefined
+  acctInfo?: AcctInfo
+  acctType?: '01' | '02' | '03'
+  acquirerBIN?: string
+  acquirerMerchantID?: string
+  addrMatch?: 'Y' | 'N'
+  authenticationOnly?: boolean
   challengeIndicator?:
     | 'noPreference'
     | 'requestNoChallenge'
     | 'requestChallenge'
     | 'requestChallengeAsMandate'
-    | undefined
   deviceChannel: string
-  deviceRenderOptions?: DeviceRenderOptions | undefined
-  homePhone?: Phone | undefined
-  mcc?: string | undefined
-  merchantName?: string | undefined
-  messageVersion?: string | undefined
-  mobilePhone?: Phone | undefined
-  notificationURL?: string | undefined
-  payTokenInd?: boolean | undefined
-  paymentAuthenticationUseCase?: string | undefined
-  purchaseInstalData?: string | undefined
-  recurringExpiry?: string | undefined
-  recurringFrequency?: string | undefined
-  sdkAppID?: string | undefined
-  sdkEncData?: string | undefined
-  sdkEphemPubKey?: SDKEphemPubKey | undefined
-  sdkMaxTimeout?: number | undefined
-  sdkReferenceNumber?: string | undefined
-  sdkTransID?: string | undefined
-  sdkVersion?: string | undefined
-  threeDSCompInd?: string | undefined
-  threeDSRequestorAuthenticationInd?: string | undefined
-  threeDSRequestorAuthenticationInfo?: ThreeDSRequestorAuthenticationInfo | undefined
-  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06' | undefined
-  threeDSRequestorID?: string | undefined
-  threeDSRequestorName?: string | undefined
-  threeDSRequestorPriorAuthenticationInfo?: ThreeDSRequestorPriorAuthenticationInfo | undefined
-  threeDSRequestorURL?: string | undefined
-  transType?: '01' | '03' | '10' | '11' | '28' | undefined
+  deviceRenderOptions?: DeviceRenderOptions
+  homePhone?: Phone
+  mcc?: string
+  merchantName?: string
+  messageVersion?: string
+  mobilePhone?: Phone
+  notificationURL?: string
+  payTokenInd?: boolean
+  paymentAuthenticationUseCase?: string
+  purchaseInstalData?: string
+  recurringExpiry?: string
+  recurringFrequency?: string
+  sdkAppID?: string
+  sdkEncData?: string
+  sdkEphemPubKey?: SDKEphemPubKey
+  sdkMaxTimeout?: number
+  sdkReferenceNumber?: string
+  sdkTransID?: string
+  sdkVersion?: string
+  threeDSCompInd?: string
+  threeDSRequestorAuthenticationInd?: string
+  threeDSRequestorAuthenticationInfo?: ThreeDSRequestorAuthenticationInfo
+  threeDSRequestorChallengeInd?: '01' | '02' | '03' | '04' | '05' | '06'
+  threeDSRequestorID?: string
+  threeDSRequestorName?: string
+  threeDSRequestorPriorAuthenticationInfo?: ThreeDSRequestorPriorAuthenticationInfo
+  threeDSRequestorURL?: string
+  transType?: '01' | '03' | '10' | '11' | '28'
   transactionType?:
     | 'goodsOrServicePurchase'
     | 'checkAcceptance'
     | 'accountFunding'
     | 'quasiCashTransaction'
     | 'prepaidActivationAndLoad'
-    | undefined
-  whiteListStatus?: string | undefined
-  workPhone?: Phone | undefined
+  whiteListStatus?: string
+  workPhone?: Phone
 }
 type BalanceCheckRequest = {
-  accountInfo?: AccountInfo | undefined
-  additionalAmount?: Amount | undefined
-  additionalData?: { [x: string]: string } | undefined
+  accountInfo?: AccountInfo
+  additionalAmount?: Amount
+  additionalData?: { [key: string]: string }
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  billingAddress?: Address | undefined
-  browserInfo?: BrowserInfo | undefined
-  captureDelayHours?: number | undefined
-  dateOfBirth?: string | undefined
-  dccQuote?: ForexQuote | undefined
-  deliveryAddress?: Address | undefined
-  deliveryDate?: string | undefined
-  deviceFingerprint?: string | undefined
-  fraudOffset?: number | undefined
-  installments?: Installments | undefined
-  localizedShopperStatement?: { [x: string]: string } | undefined
-  mcc?: string | undefined
+  applicationInfo?: ApplicationInfo
+  billingAddress?: Address
+  browserInfo?: BrowserInfo
+  captureDelayHours?: number
+  dateOfBirth?: string
+  dccQuote?: ForexQuote
+  deliveryAddress?: Address
+  deliveryDate?: string
+  deviceFingerprint?: string
+  fraudOffset?: number
+  installments?: Installments
+  localizedShopperStatement?: { [key: string]: string }
+  mcc?: string
   merchantAccount: string
-  merchantOrderReference?: string | undefined
-  merchantRiskIndicator?: MerchantRiskIndicator | undefined
-  metadata?: { [x: string]: string } | undefined
-  orderReference?: string | undefined
-  paymentMethod: { [x: string]: string }
-  recurring?: Recurring | undefined
-  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile' | undefined
-  reference?: string | undefined
-  selectedBrand?: string | undefined
-  selectedRecurringDetailReference?: string | undefined
-  sessionId?: string | undefined
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
-  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS' | undefined
-  shopperLocale?: string | undefined
-  shopperName?: Name | undefined
-  shopperReference?: string | undefined
-  shopperStatement?: string | undefined
-  socialSecurityNumber?: string | undefined
-  splits?: Split[] | undefined
-  store?: string | undefined
-  telephoneNumber?: string | undefined
-  threeDS2RequestData?: ThreeDS2RequestData | undefined
-  threeDSAuthenticationOnly?: boolean | undefined
-  totalsGroup?: string | undefined
-  trustedShopper?: boolean | undefined
+  merchantOrderReference?: string
+  merchantRiskIndicator?: MerchantRiskIndicator
+  metadata?: { [key: string]: string }
+  orderReference?: string
+  paymentMethod: { [key: string]: string }
+  recurring?: Recurring
+  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
+  reference?: string
+  selectedBrand?: string
+  selectedRecurringDetailReference?: string
+  sessionId?: string
+  shopperEmail?: string
+  shopperIP?: string
+  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS'
+  shopperLocale?: string
+  shopperName?: Name
+  shopperReference?: string
+  shopperStatement?: string
+  socialSecurityNumber?: string
+  splits?: Split[]
+  store?: string
+  telephoneNumber?: string
+  threeDS2RequestData?: ThreeDS2RequestData
+  threeDSAuthenticationOnly?: boolean
+  totalsGroup?: string
+  trustedShopper?: boolean
 }
 type BalanceCheckResponse = {
-  additionalData?: { [x: string]: string } | undefined
+  additionalData?: { [key: string]: string }
   balance: Amount
-  fraudResult?: FraudResult | undefined
-  pspReference?: string | undefined
-  refusalReason?: string | undefined
+  fraudResult?: FraudResult
+  pspReference?: string
+  refusalReason?: string
   resultCode: 'Success' | 'NotEnoughBalance' | 'Failed'
-  transactionLimit?: Amount | undefined
+  transactionLimit?: Amount
 }
 type CheckoutBankAccount = {
-  accountType?:
-    | 'balance'
-    | 'checking'
-    | 'deposit'
-    | 'general'
-    | 'other'
-    | 'payment'
-    | 'savings'
-    | undefined
-  bankAccountNumber?: string | undefined
-  bankCity?: string | undefined
-  bankLocationId?: string | undefined
-  bankName?: string | undefined
-  bic?: string | undefined
-  countryCode?: string | undefined
-  iban?: string | undefined
-  ownerName?: string | undefined
-  taxId?: string | undefined
+  accountType?: 'balance' | 'checking' | 'deposit' | 'general' | 'other' | 'payment' | 'savings'
+  bankAccountNumber?: string
+  bankCity?: string
+  bankLocationId?: string
+  bankName?: string
+  bic?: string
+  countryCode?: string
+  iban?: string
+  ownerName?: string
+  taxId?: string
 }
 type Company = {
-  homepage?: string | undefined
-  name?: string | undefined
-  registrationNumber?: string | undefined
-  registryLocation?: string | undefined
-  taxId?: string | undefined
-  type?: string | undefined
+  homepage?: string
+  name?: string
+  registrationNumber?: string
+  registryLocation?: string
+  taxId?: string
+  type?: string
 }
-type Agency = { invoiceNumber?: string | undefined; planName?: string | undefined }
+type Agency = { invoiceNumber?: string; planName?: string }
 type Leg = {
-  carrierCode?: string | undefined
-  classOfTravel?: string | undefined
-  dateOfTravel?: string | undefined
-  departureAirportCode?: string | undefined
-  departureTax?: bigint | undefined
-  destinationAirportCode?: string | undefined
-  fareBasisCode?: string | undefined
-  flightNumber?: string | undefined
-  stopOverCode?: string | undefined
+  carrierCode?: string
+  classOfTravel?: string
+  dateOfTravel?: string
+  departureAirportCode?: string
+  departureTax?: bigint
+  destinationAirportCode?: string
+  fareBasisCode?: string
+  flightNumber?: string
+  stopOverCode?: string
 }
 type Passenger = {
-  dateOfBirth?: string | undefined
-  firstName?: string | undefined
-  lastName?: string | undefined
-  phoneNumber?: string | undefined
-  travellerType?: string | undefined
+  dateOfBirth?: string
+  firstName?: string
+  lastName?: string
+  phoneNumber?: string
+  travellerType?: string
 }
-type Ticket = {
-  issueAddress?: string | undefined
-  issueDate?: string | undefined
-  number?: string | undefined
-}
-type TravelAgency = { code?: string | undefined; name?: string | undefined }
+type Ticket = { issueAddress?: string; issueDate?: string; number?: string }
+type TravelAgency = { code?: string; name?: string }
 type Airline = {
-  agency?: Agency | undefined
-  boardingFee?: bigint | undefined
-  code?: string | undefined
-  computerizedReservationSystem?: string | undefined
-  customerReferenceNumber?: string | undefined
-  designatorCode?: string | undefined
-  documentType?: string | undefined
-  flightDate?: string | undefined
-  legs?: Leg[] | undefined
+  agency?: Agency
+  boardingFee?: bigint
+  code?: string
+  computerizedReservationSystem?: string
+  customerReferenceNumber?: string
+  designatorCode?: string
+  documentType?: string
+  flightDate?: string
+  legs?: Leg[]
   passengerName: string
-  passengers?: Passenger[] | undefined
-  ticket?: Ticket | undefined
-  travelAgency?: TravelAgency | undefined
+  passengers?: Passenger[]
+  ticket?: Ticket
+  travelAgency?: TravelAgency
 }
-type PickupInfo = {
-  city?: string | undefined
-  countryCode?: string | undefined
-  date?: string | undefined
-  stateOrProvince?: string | undefined
-}
-type RentalSurcharges = {
-  fuel?: bigint | undefined
-  insurance?: bigint | undefined
-  oneWayDropOff?: bigint | undefined
-}
+type PickupInfo = { city?: string; countryCode?: string; date?: string; stateOrProvince?: string }
+type RentalSurcharges = { fuel?: bigint; insurance?: bigint; oneWayDropOff?: bigint }
 type ReturnInfo = {
-  city?: string | undefined
-  countryCode?: string | undefined
-  date?: string | undefined
-  locationId?: string | undefined
-  stateOrProvince?: string | undefined
+  city?: string
+  countryCode?: string
+  date?: string
+  locationId?: string
+  stateOrProvince?: string
 }
 type CarRental = {
-  customerServicePhoneNumber?: string | undefined
-  noShow?: boolean | undefined
-  pickupInfo?: PickupInfo | undefined
-  rateType?: 'daily' | 'weekly' | undefined
-  rentalAgreementNumber?: string | undefined
-  rentalClassId?: string | undefined
-  rentalDays?: number | undefined
-  rentalRate?: bigint | undefined
-  rentalSurcharges?: RentalSurcharges | undefined
+  customerServicePhoneNumber?: string
+  noShow?: boolean
+  pickupInfo?: PickupInfo
+  rateType?: 'daily' | 'weekly'
+  rentalAgreementNumber?: string
+  rentalClassId?: string
+  rentalDays?: number
+  rentalRate?: bigint
+  rentalSurcharges?: RentalSurcharges
   renterName: string
-  returnInfo?: ReturnInfo | undefined
-  taxExempt?: boolean | undefined
+  returnInfo?: ReturnInfo
+  taxExempt?: boolean
 }
 type Healthcare = {
-  dentalValue?: bigint | undefined
-  otherMedicalValue?: bigint | undefined
-  prescriptionValue?: bigint | undefined
+  dentalValue?: bigint
+  otherMedicalValue?: bigint
+  prescriptionValue?: bigint
   totalHealthcareValue: bigint
-  visionPrescriptionValue?: bigint | undefined
+  visionPrescriptionValue?: bigint
 }
-type Destination = {
-  countryCode?: string | undefined
-  postalCode?: string | undefined
-  stateOrProvince?: string | undefined
-}
+type Destination = { countryCode?: string; postalCode?: string; stateOrProvince?: string }
 type ItemDetailLine = {
-  commodityCode?: string | undefined
-  description?: string | undefined
-  discountAmount?: bigint | undefined
-  productCode?: string | undefined
-  quantity?: bigint | undefined
-  totalAmount?: bigint | undefined
-  unitOfMeasure?: string | undefined
-  unitPrice?: bigint | undefined
+  commodityCode?: string
+  description?: string
+  discountAmount?: bigint
+  productCode?: string
+  quantity?: bigint
+  totalAmount?: bigint
+  unitOfMeasure?: string
+  unitPrice?: bigint
 }
 type LevelTwoThree = {
-  customerReferenceNumber?: string | undefined
-  destination?: Destination | undefined
-  dutyAmount?: bigint | undefined
-  freightAmount?: bigint | undefined
-  itemDetailLines?: ItemDetailLine[] | undefined
-  orderDate?: string | undefined
-  shipFromPostalCode?: string | undefined
-  totalTaxAmount?: bigint | undefined
+  customerReferenceNumber?: string
+  destination?: Destination
+  dutyAmount?: bigint
+  freightAmount?: bigint
+  itemDetailLines?: ItemDetailLine[]
+  orderDate?: string
+  shipFromPostalCode?: string
+  totalTaxAmount?: bigint
 }
-type Folio = { cashAdvances?: bigint | undefined; number?: string | undefined }
-type Room = { numberOfNights?: number | undefined; rate?: bigint | undefined }
+type Folio = { cashAdvances?: bigint; number?: string }
+type Room = { numberOfNights?: number; rate?: bigint }
 type Lodging = {
-  checkInDate?: string | undefined
-  checkOutDate?: string | undefined
-  customerServicePhoneNumber?: string | undefined
-  fireSafetyCompliance?: boolean | undefined
-  folio?: Folio | undefined
-  foodBeverageCharges?: bigint | undefined
-  lodgingChargeType?: 'advanceDeposit' | 'noShow' | 'stay' | undefined
-  noShow?: boolean | undefined
-  prepaidExpenses?: bigint | undefined
-  propertyPhoneNumber?: string | undefined
-  renterName?: string | undefined
-  rooms?: Room[] | undefined
-  totalRoomTax?: bigint | undefined
-  totalTax?: bigint | undefined
+  checkInDate?: string
+  checkOutDate?: string
+  customerServicePhoneNumber?: string
+  fireSafetyCompliance?: boolean
+  folio?: Folio
+  foodBeverageCharges?: bigint
+  lodgingChargeType?: 'advanceDeposit' | 'noShow' | 'stay'
+  noShow?: boolean
+  prepaidExpenses?: bigint
+  propertyPhoneNumber?: string
+  renterName?: string
+  rooms?: Room[]
+  totalRoomTax?: bigint
+  totalTax?: bigint
 }
 type TemporaryServices = {
-  employeeName?: string | undefined
-  endDate?: string | undefined
-  hourRate?: number | undefined
-  hoursWorked?: number | undefined
-  jobDescription?: string | undefined
-  serviceRequestor?: string | undefined
-  startDate?: string | undefined
+  employeeName?: string
+  endDate?: string
+  hourRate?: number
+  hoursWorked?: number
+  jobDescription?: string
+  serviceRequestor?: string
+  startDate?: string
 }
 type EnhancedSchemeData = {
-  airline?: Airline | undefined
-  carRental?: CarRental | undefined
-  healthcare?: Healthcare | undefined
-  levelTwoThree?: LevelTwoThree | undefined
-  lodging?: Lodging | undefined
-  temporaryServices?: TemporaryServices | undefined
+  airline?: Airline
+  carRental?: CarRental
+  healthcare?: Healthcare
+  levelTwoThree?: LevelTwoThree
+  lodging?: Lodging
+  temporaryServices?: TemporaryServices
 }
 type Mandate = {
   amount: string
-  amountRule?: 'max' | 'exact' | undefined
-  billingAttemptsRule?: 'on' | 'before' | 'after' | undefined
-  billingDay?: string | undefined
-  count?: string | undefined
+  amountRule?: 'max' | 'exact'
+  billingAttemptsRule?: 'on' | 'before' | 'after'
+  billingDay?: string
+  count?: string
   endsAt: string
   frequency:
     | 'adhoc'
@@ -1436,157 +1357,145 @@ type Mandate = {
     | 'quarterly'
     | 'halfYearly'
     | 'yearly'
-  remarks?: string | undefined
-  startsAt?: string | undefined
+  remarks?: string
+  startsAt?: string
 }
-type OpiRequest = { includeIssuerId?: boolean | undefined; includeTransToken?: boolean | undefined }
+type OpiRequest = { includeIssuerId?: boolean; includeTransToken?: boolean }
 type AchDetails = {
-  accountHolderType?: 'business' | 'personal' | undefined
-  bankAccountNumber?: string | undefined
-  bankAccountType?:
-    | 'balance'
-    | 'checking'
-    | 'deposit'
-    | 'general'
-    | 'other'
-    | 'payment'
-    | 'savings'
-    | undefined
-  bankLocationId?: string | undefined
-  checkoutAttemptId?: string | undefined
-  encryptedBankAccountNumber?: string | undefined
-  encryptedBankLocationId?: string | undefined
-  ownerName?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  transferInstrumentId?: string | undefined
-  type?: 'ach' | 'ach_plaid' | undefined
+  accountHolderType?: 'business' | 'personal'
+  bankAccountNumber?: string
+  bankAccountType?: 'balance' | 'checking' | 'deposit' | 'general' | 'other' | 'payment' | 'savings'
+  bankLocationId?: string
+  checkoutAttemptId?: string
+  encryptedBankAccountNumber?: string
+  encryptedBankLocationId?: string
+  ownerName?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  transferInstrumentId?: string
+  type?: 'ach' | 'ach_plaid'
 }
 type AffirmDetails = {
-  checkoutAttemptId?: string | undefined
-  financingProgram?: string | undefined
-  sdkData?: string | undefined
-  type?: 'affirm' | undefined
+  checkoutAttemptId?: string
+  financingProgram?: string
+  sdkData?: string
+  type?: 'affirm'
 }
 type AfterpayDetails = {
-  billingAddress?: string | undefined
-  checkoutAttemptId?: string | undefined
-  deliveryAddress?: string | undefined
-  personalDetails?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  billingAddress?: string
+  checkoutAttemptId?: string
+  deliveryAddress?: string
+  personalDetails?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   type: 'afterpay_default' | 'afterpaytouch' | 'afterpaytouch_US' | 'afterpay_b2b' | 'clearpay'
 }
 type AlmaDetails = {
-  checkoutAttemptId?: string | undefined
-  feeType?: 'merchantPays' | 'shopperPays' | undefined
-  sdkData?: string | undefined
-  type?: 'alma' | undefined
+  checkoutAttemptId?: string
+  feeType?: 'merchantPays' | 'shopperPays'
+  sdkData?: string
+  type?: 'alma'
 }
 type AmazonPayDetails = {
-  amazonPayToken?: string | undefined
-  checkoutAttemptId?: string | undefined
-  checkoutSessionId?: string | undefined
-  sdkData?: string | undefined
-  type?: 'amazonpay' | undefined
+  amazonPayToken?: string
+  checkoutAttemptId?: string
+  checkoutSessionId?: string
+  sdkData?: string
+  type?: 'amazonpay'
 }
 type AncvDetails = {
-  beneficiaryId?: string | undefined
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'ancv' | undefined
+  beneficiaryId?: string
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'ancv'
 }
-type AndroidPayDetails = {
-  checkoutAttemptId?: string | undefined
-  sdkData?: string | undefined
-  type?: 'androidpay' | undefined
-}
+type AndroidPayDetails = { checkoutAttemptId?: string; sdkData?: string; type?: 'androidpay' }
 type ApplePayDetails = {
   applePayToken: string
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'applepay' | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'applepay'
 }
 type AuPayDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'aupay' | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'aupay'
 }
 type BacsDirectDebitDetails = {
-  bankAccountNumber?: string | undefined
-  bankLocationId?: string | undefined
-  checkoutAttemptId?: string | undefined
-  holderName?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  transferInstrumentId?: string | undefined
-  type?: 'directdebit_GB' | undefined
+  bankAccountNumber?: string
+  bankLocationId?: string
+  checkoutAttemptId?: string
+  holderName?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  transferInstrumentId?: string
+  type?: 'directdebit_GB'
 }
 type BillDeskDetails = {
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   issuer: string
-  sdkData?: string | undefined
+  sdkData?: string
   type: 'billdesk_online' | 'billdesk_wallet'
 }
 type BlikDetails = {
-  blikCode?: string | undefined
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'blik' | undefined
+  blikCode?: string
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'blik'
 }
 type CashAppDetails = {
-  cashtag?: string | undefined
-  checkoutAttemptId?: string | undefined
-  customerId?: string | undefined
-  grantId?: string | undefined
-  onFileGrantId?: string | undefined
-  recurringDetailReference?: string | undefined
-  requestId?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  subtype?: string | undefined
-  type?: 'cashapp' | undefined
+  cashtag?: string
+  checkoutAttemptId?: string
+  customerId?: string
+  grantId?: string
+  onFileGrantId?: string
+  recurringDetailReference?: string
+  requestId?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  subtype?: string
+  type?: 'cashapp'
 }
 type CellulantDetails = {
-  checkoutAttemptId?: string | undefined
-  issuer?: string | undefined
-  sdkData?: string | undefined
-  type?: 'cellulant' | undefined
+  checkoutAttemptId?: string
+  issuer?: string
+  sdkData?: string
+  type?: 'cellulant'
 }
 type DBaraiDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'dbarai' | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'dbarai'
 }
 type DirectDebitAuDetails = {
-  bankAccountNumber?: string | undefined
-  bankBranchCode?: string | undefined
-  checkoutAttemptId?: string | undefined
+  bankAccountNumber?: string
+  bankBranchCode?: string
+  checkoutAttemptId?: string
   holderName: string
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'directdebit_AU' | undefined
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'directdebit_AU'
 }
 type DokuDetails = {
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   firstName: string
   lastName: string
-  sdkData?: string | undefined
+  sdkData?: string
   shopperEmail: string
   type:
     | 'doku_mandiri_va'
@@ -1602,10 +1511,10 @@ type DokuDetails = {
     | 'doku_ovo'
 }
 type DragonpayDetails = {
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   issuer: string
-  sdkData?: string | undefined
-  shopperEmail?: string | undefined
+  sdkData?: string
+  shopperEmail?: string
   type:
     | 'dragonpay_ebanking'
     | 'dragonpay_otc_banking'
@@ -1613,16 +1522,16 @@ type DragonpayDetails = {
     | 'dragonpay_otc_philippines'
 }
 type EBankingFinlandDetails = {
-  checkoutAttemptId?: string | undefined
-  issuer?: string | undefined
-  sdkData?: string | undefined
+  checkoutAttemptId?: string
+  issuer?: string
+  sdkData?: string
   type: 'ebanking_FI'
 }
 type EcontextVoucherDetails = {
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   firstName: string
   lastName: string
-  sdkData?: string | undefined
+  sdkData?: string
   shopperEmail: string
   telephoneNumber: string
   type:
@@ -1633,72 +1542,72 @@ type EcontextVoucherDetails = {
     | 'econtext_atm'
 }
 type EftDetails = {
-  bankAccountNumber?: string | undefined
-  bankCode?: string | undefined
-  bankLocationId?: string | undefined
-  checkoutAttemptId?: string | undefined
-  ownerName?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'eft_directdebit_CA' | undefined
+  bankAccountNumber?: string
+  bankCode?: string
+  bankLocationId?: string
+  checkoutAttemptId?: string
+  ownerName?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'eft_directdebit_CA'
 }
 type ExternalTokenDetails = {
-  checkoutAttemptId?: string | undefined
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  holderName?: string | undefined
-  number?: string | undefined
-  storeClickToPayProfile?: boolean | undefined
+  checkoutAttemptId?: string
+  expiryMonth?: string
+  expiryYear?: string
+  holderName?: string
+  number?: string
+  storeClickToPayProfile?: boolean
   storedPaymentMethodId: string
   subtype: 'hilton'
   type: 'externalToken'
 }
 type FastlaneDetails = {
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   fastlaneData: string
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   type: 'fastlane'
 }
 type GenericIssuerPaymentMethodDetails = {
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   issuer: string
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   type: 'onlineBanking_PL' | 'eps' | 'onlineBanking_SK' | 'onlineBanking_CZ' | 'onlinebanking_IN'
 }
 type GooglePayDetails = {
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  googlePayCardNetwork?: string | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  googlePayCardNetwork?: string
   googlePayToken: string
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  threeDS2SdkVersion?: string | undefined
-  type?: 'googlepay' | undefined
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  threeDS2SdkVersion?: string
+  type?: 'googlepay'
 }
 type IdealDetails = {
-  checkoutAttemptId?: string | undefined
-  issuer?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'ideal' | undefined
+  checkoutAttemptId?: string
+  issuer?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'ideal'
 }
 type KlarnaDetails = {
-  billingAddress?: string | undefined
-  checkoutAttemptId?: string | undefined
-  deliveryAddress?: string | undefined
-  merchantData?: string | undefined
-  personalDetails?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  subtype?: string | undefined
+  billingAddress?: string
+  checkoutAttemptId?: string
+  deliveryAddress?: string
+  merchantData?: string
+  personalDetails?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  subtype?: string
   type:
     | 'klarna'
     | 'klarnapayments'
@@ -1709,120 +1618,116 @@ type KlarnaDetails = {
     | 'klarna_b2b'
 }
 type KlarnaNetworkDetails = {
-  checkoutAttemptId?: string | undefined
-  klarnaNetworkData?: string | undefined
-  klarnaNetworkPaymentAccountId?: string | undefined
-  klarnaNetworkSessionToken?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  subtype?: 'redirect' | 'sdk' | undefined
+  checkoutAttemptId?: string
+  klarnaNetworkData?: string
+  klarnaNetworkPaymentAccountId?: string
+  klarnaNetworkSessionToken?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  subtype?: 'redirect' | 'sdk'
   type: 'klarna_network'
 }
 type MasterpassDetails = {
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
   masterpassTransactionId: string
-  sdkData?: string | undefined
-  type?: 'masterpass' | undefined
+  sdkData?: string
+  type?: 'masterpass'
 }
 type MbwayDetails = {
-  checkoutAttemptId?: string | undefined
-  sdkData?: string | undefined
+  checkoutAttemptId?: string
+  sdkData?: string
   shopperEmail: string
   telephoneNumber: string
-  type?: 'mbway' | undefined
+  type?: 'mbway'
 }
-type MobilePayDetails = {
-  checkoutAttemptId?: string | undefined
-  sdkData?: string | undefined
-  type?: 'mobilepay' | undefined
-}
+type MobilePayDetails = { checkoutAttemptId?: string; sdkData?: string; type?: 'mobilepay' }
 type MolPayDetails = {
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   issuer: string
-  sdkData?: string | undefined
+  sdkData?: string
   type: 'molpay_ebanking_fpx_MY' | 'molpay_ebanking_TH'
 }
 type OpenInvoiceDetails = {
-  billingAddress?: string | undefined
-  checkoutAttemptId?: string | undefined
-  deliveryAddress?: string | undefined
-  personalDetails?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'openinvoice' | 'afterpay_directdebit' | 'atome_pos' | undefined
+  billingAddress?: string
+  checkoutAttemptId?: string
+  deliveryAddress?: string
+  personalDetails?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'openinvoice' | 'afterpay_directdebit' | 'atome_pos'
 }
 type PayByBankAISDirectDebitDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   type: 'paybybank_AIS_DD'
 }
 type PayByBankCADirectDebitDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   type: 'paybybank_ca'
 }
 type PayByBankDetails = {
-  checkoutAttemptId?: string | undefined
-  issuer?: string | undefined
-  sdkData?: string | undefined
+  checkoutAttemptId?: string
+  issuer?: string
+  sdkData?: string
   type: 'paybybank'
 }
 type PayPalDetails = {
-  checkoutAttemptId?: string | undefined
-  orderID?: string | undefined
-  payeePreferred?: string | undefined
-  payerID?: string | undefined
-  payerSelected?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  subtype?: 'express' | 'redirect' | 'sdk' | undefined
+  checkoutAttemptId?: string
+  orderID?: string
+  payeePreferred?: string
+  payerID?: string
+  payerSelected?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  subtype?: 'express' | 'redirect' | 'sdk'
   type: 'paypal'
 }
 type PayPayDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'paypay' | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'paypay'
 }
 type PayToDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  shopperAccountIdentifier?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'payto' | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  shopperAccountIdentifier?: string
+  storedPaymentMethodId?: string
+  type?: 'payto'
 }
 type PayUUpiDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  shopperNotificationReference?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  shopperNotificationReference?: string
+  storedPaymentMethodId?: string
   type: 'payu_IN_upi'
-  virtualPaymentAddress?: string | undefined
+  virtualPaymentAddress?: string
 }
 type PayWithGoogleDetails = {
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
   googlePayToken: string
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  threeDS2SdkVersion?: string | undefined
-  type?: 'paywithgoogle' | undefined
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  threeDS2SdkVersion?: string
+  type?: 'paywithgoogle'
 }
 type PaymentDetails = {
-  checkoutAttemptId?: string | undefined
-  sdkData?: string | undefined
+  checkoutAttemptId?: string
+  sdkData?: string
   type?:
     | 'alipay'
     | 'multibanco'
@@ -1910,115 +1815,114 @@ type PaymentDetails = {
     | 'alipay_hk_wap'
     | 'alipay_wap'
     | 'balanceplatform'
-    | undefined
 }
 type PixRecurring = {
-  billingDate?: string | undefined
-  businessDayOnly?: boolean | undefined
-  endsAt?: string | undefined
-  frequency?: 'weekly' | 'monthly' | 'quarterly' | 'half-yearly' | 'yearly' | undefined
-  minAmount?: Amount | undefined
-  originalPspReference?: string | undefined
-  recurringAmount?: Amount | undefined
-  recurringStatement?: string | undefined
-  retryPolicy?: boolean | undefined
-  startsAt?: string | undefined
+  billingDate?: string
+  businessDayOnly?: boolean
+  endsAt?: string
+  frequency?: 'weekly' | 'monthly' | 'quarterly' | 'half-yearly' | 'yearly'
+  minAmount?: Amount
+  originalPspReference?: string
+  recurringAmount?: Amount
+  recurringStatement?: string
+  retryPolicy?: boolean
+  startsAt?: string
 }
 type PixDetails = {
-  checkoutAttemptId?: string | undefined
-  pixRecurring?: PixRecurring | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'pix' | undefined
+  checkoutAttemptId?: string
+  pixRecurring?: PixRecurring
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'pix'
 }
-type ConfidenceScore = { errors?: string[] | undefined; score?: number | undefined }
-type ScreenDimensions = { height?: number | undefined; width?: number | undefined }
+type ConfidenceScore = { errors?: string[]; score?: number }
+type ScreenDimensions = { height?: number; width?: number }
 type PixPayByBankRiskSignals = {
-  confidenceScore?: ConfidenceScore | undefined
-  elapsedTimeSinceBoot?: bigint | undefined
-  isRootedDevice?: boolean | undefined
-  language?: string | undefined
-  osVersion?: string | undefined
-  screenBrightness?: number | undefined
-  screenDimensions?: ScreenDimensions | undefined
-  userTimeZoneOffset?: number | undefined
+  confidenceScore?: ConfidenceScore
+  elapsedTimeSinceBoot?: bigint
+  isRootedDevice?: boolean
+  language?: string
+  osVersion?: string
+  screenBrightness?: number
+  screenDimensions?: ScreenDimensions
+  userTimeZoneOffset?: number
 }
 type PixPayByBankDetails = {
-  checkoutAttemptId?: string | undefined
-  deviceId?: string | undefined
-  issuer?: string | undefined
-  recurringDetailReference?: string | undefined
-  riskSignals?: PixPayByBankRiskSignals | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'paybybank_pix' | undefined
+  checkoutAttemptId?: string
+  deviceId?: string
+  issuer?: string
+  recurringDetailReference?: string
+  riskSignals?: PixPayByBankRiskSignals
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'paybybank_pix'
 }
 type PseDetails = {
   bank: string
-  checkoutAttemptId?: string | undefined
+  checkoutAttemptId?: string
   clientType: string
   identification: string
   identificationType: string
-  sdkData?: string | undefined
-  type?: 'pse_payulatam' | undefined
+  sdkData?: string
+  type?: 'pse_payulatam'
 }
 type RakutenPayDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'rakutenpay' | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'rakutenpay'
 }
 type RatepayDetails = {
-  billingAddress?: string | undefined
-  checkoutAttemptId?: string | undefined
-  deliveryAddress?: string | undefined
-  personalDetails?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  billingAddress?: string
+  checkoutAttemptId?: string
+  deliveryAddress?: string
+  personalDetails?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   type: 'ratepay' | 'ratepay_directdebit'
 }
 type RivertyDetails = {
-  billingAddress?: string | undefined
-  checkoutAttemptId?: string | undefined
-  deliveryAddress?: string | undefined
-  deviceFingerprint?: string | undefined
-  iban?: string | undefined
-  merchantData?: string | undefined
-  personalDetails?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  subtype?: string | undefined
+  billingAddress?: string
+  checkoutAttemptId?: string
+  deliveryAddress?: string
+  deviceFingerprint?: string
+  iban?: string
+  merchantData?: string
+  personalDetails?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  subtype?: string
   type: 'riverty' | 'riverty_account' | 'riverty_installments' | 'sepadirectdebit_riverty'
 }
 type SamsungPayDetails = {
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  recurringDetailReference?: string | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  recurringDetailReference?: string
   samsungPayToken: string
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'samsungpay' | undefined
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'samsungpay'
 }
 type SepaDirectDebitDetails = {
-  checkoutAttemptId?: string | undefined
-  dueDate?: string | undefined
-  iban?: string | undefined
-  ownerName?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  transferInstrumentId?: string | undefined
-  type?: 'sepadirectdebit' | 'sepadirectdebit_amazonpay' | undefined
+  checkoutAttemptId?: string
+  dueDate?: string
+  iban?: string
+  ownerName?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  transferInstrumentId?: string
+  type?: 'sepadirectdebit' | 'sepadirectdebit_amazonpay'
 }
 type StoredPaymentMethodDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   type?:
     | 'alipay_plus'
     | 'alipay_plus_alipay_cn'
@@ -2052,148 +1956,147 @@ type StoredPaymentMethodDetails = {
     | 'truemoney'
     | 'paysafecard'
     | 'gopay_wallet'
-    | undefined
 }
 type TwintDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  subtype?: string | undefined
-  type?: 'twint' | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  subtype?: string
+  type?: 'twint'
 }
 type UpiCollectDetails = {
-  billingSequenceNumber?: string | undefined
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  shopperNotificationReference?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  billingSequenceNumber?: string
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  shopperNotificationReference?: string
+  storedPaymentMethodId?: string
   type: 'upi_collect'
-  virtualPaymentAddress?: string | undefined
+  virtualPaymentAddress?: string
 }
 type UpiIntentDetails = {
-  appId?: string | undefined
-  billingSequenceNumber?: string | undefined
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  shopperNotificationReference?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  appId?: string
+  billingSequenceNumber?: string
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  shopperNotificationReference?: string
+  storedPaymentMethodId?: string
   type: 'upi_intent'
 }
 type UpiQrDetails = {
-  billingSequenceNumber?: string | undefined
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  shopperNotificationReference?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  billingSequenceNumber?: string
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  shopperNotificationReference?: string
+  storedPaymentMethodId?: string
   type: 'upi_qr'
 }
 type VippsDetails = {
-  checkoutAttemptId?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
+  checkoutAttemptId?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
   telephoneNumber: string
-  type?: 'vipps' | undefined
+  type?: 'vipps'
 }
 type VisaCheckoutDetails = {
-  checkoutAttemptId?: string | undefined
-  fundingSource?: 'credit' | 'debit' | 'prepaid' | undefined
-  sdkData?: string | undefined
-  type?: 'visacheckout' | undefined
+  checkoutAttemptId?: string
+  fundingSource?: 'credit' | 'debit' | 'prepaid'
+  sdkData?: string
+  type?: 'visacheckout'
   visaCheckoutCallId: string
 }
 type WeChatPayDetails = {
-  checkoutAttemptId?: string | undefined
-  sdkData?: string | undefined
-  type?: 'wechatpay' | 'wechatpay_pos' | undefined
+  checkoutAttemptId?: string
+  sdkData?: string
+  type?: 'wechatpay' | 'wechatpay_pos'
 }
 type WeChatPayMiniProgramDetails = {
-  appId?: string | undefined
-  checkoutAttemptId?: string | undefined
-  openid?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'wechatpayMiniProgram' | undefined
+  appId?: string
+  checkoutAttemptId?: string
+  openid?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'wechatpayMiniProgram'
 }
 type ZipDetails = {
-  checkoutAttemptId?: string | undefined
-  clickAndCollect?: string | undefined
-  recurringDetailReference?: string | undefined
-  sdkData?: string | undefined
-  storedPaymentMethodId?: string | undefined
-  type?: 'zip' | 'zip_pos' | undefined
+  checkoutAttemptId?: string
+  clickAndCollect?: string
+  recurringDetailReference?: string
+  sdkData?: string
+  storedPaymentMethodId?: string
+  type?: 'zip' | 'zip_pos'
 }
 type PaymentValidationsNameRequest = { status: string }
-type PaymentValidations = { name?: PaymentValidationsNameRequest | undefined }
+type PaymentValidations = { name?: PaymentValidationsNameRequest }
 type TokenizedShopperTaxIdentification = { verifiedShopperTaxIdentificationToken: string }
 type ShopperTaxInfo = { taxCountryCode: string; taxIdentificationNumber: string }
 type SubMerchantInfo = {
-  address?: BillingAddress | undefined
-  amount?: Amount | undefined
-  email?: string | undefined
-  id?: string | undefined
-  mcc?: string | undefined
-  name?: string | undefined
-  phoneNumber?: string | undefined
-  registeredSince?: string | undefined
-  taxId?: string | undefined
-  url?: string | undefined
+  address?: BillingAddress
+  amount?: Amount
+  email?: string
+  id?: string
+  mcc?: string
+  name?: string
+  phoneNumber?: string
+  registeredSince?: string
+  taxId?: string
+  url?: string
 }
 type Surcharge = { value: bigint }
 type TokenizedTaxCalculation = { taxCalculationToken: string }
 type ThirdPartyTokenRedundancyInfo = {
-  requestParameters?: { [x: string]: string } | undefined
+  requestParameters?: { [key: string]: string }
   requestTemplateCode: string
 }
 type PaymentRequest = {
-  accountInfo?: AccountInfo | undefined
-  additionalAmount?: Amount | undefined
-  additionalData?: { [x: string]: string } | undefined
+  accountInfo?: AccountInfo
+  additionalAmount?: Amount
+  additionalData?: { [key: string]: string }
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  authenticationData?: AuthenticationData | undefined
-  bankAccount?: CheckoutBankAccount | undefined
-  billingAddress?: BillingAddress | undefined
-  browserInfo?: BrowserInfo | undefined
-  captureDelayHours?: number | undefined
-  channel?: 'iOS' | 'Android' | 'Web' | undefined
-  checkoutAttemptId?: string | undefined
-  company?: Company | undefined
-  countryCode?: string | undefined
-  dateOfBirth?: string | undefined
-  dccQuote?: ForexQuote | undefined
-  deliverAt?: string | undefined
-  deliveryAddress?: DeliveryAddress | undefined
-  deliveryDate?: string | undefined
-  deviceFingerprint?: string | undefined
-  enableOneClick?: boolean | undefined
-  enablePayOut?: boolean | undefined
-  enableRecurring?: boolean | undefined
-  enhancedSchemeData?: EnhancedSchemeData | undefined
-  entityType?: 'NaturalPerson' | 'CompanyName' | undefined
-  fraudOffset?: number | undefined
-  fundOrigin?: FundOrigin | undefined
-  fundRecipient?: FundRecipient | undefined
-  industryUsage?: 'delayedCharge' | 'installment' | 'noShow' | undefined
-  installments?: Installments | undefined
-  lineItems?: LineItem[] | undefined
-  localizedShopperStatement?: { [x: string]: string } | undefined
-  mandate?: Mandate | undefined
-  mcc?: string | undefined
+  applicationInfo?: ApplicationInfo
+  authenticationData?: AuthenticationData
+  bankAccount?: CheckoutBankAccount
+  billingAddress?: BillingAddress
+  browserInfo?: BrowserInfo
+  captureDelayHours?: number
+  channel?: 'iOS' | 'Android' | 'Web'
+  checkoutAttemptId?: string
+  company?: Company
+  countryCode?: string
+  dateOfBirth?: string
+  dccQuote?: ForexQuote
+  deliverAt?: string
+  deliveryAddress?: DeliveryAddress
+  deliveryDate?: string
+  deviceFingerprint?: string
+  enableOneClick?: boolean
+  enablePayOut?: boolean
+  enableRecurring?: boolean
+  enhancedSchemeData?: EnhancedSchemeData
+  entityType?: 'NaturalPerson' | 'CompanyName'
+  fraudOffset?: number
+  fundOrigin?: FundOrigin
+  fundRecipient?: FundRecipient
+  industryUsage?: 'delayedCharge' | 'installment' | 'noShow'
+  installments?: Installments
+  lineItems?: LineItem[]
+  localizedShopperStatement?: { [key: string]: string }
+  mandate?: Mandate
+  mcc?: string
   merchantAccount: string
-  merchantOrderReference?: string | undefined
-  merchantRiskIndicator?: MerchantRiskIndicator | undefined
-  metadata?: { [x: string]: string } | undefined
-  mpiData?: ThreeDSecureData | undefined
-  opi?: OpiRequest | undefined
-  order?: EncryptedOrderData | undefined
-  orderReference?: string | undefined
-  origin?: string | undefined
+  merchantOrderReference?: string
+  merchantRiskIndicator?: MerchantRiskIndicator
+  metadata?: { [key: string]: string }
+  mpiData?: ThreeDSecureData
+  opi?: OpiRequest
+  order?: EncryptedOrderData
+  orderReference?: string
+  origin?: string
   paymentMethod:
     | AchDetails
     | AffirmDetails
@@ -2256,83 +2159,83 @@ type PaymentRequest = {
     | WeChatPayDetails
     | WeChatPayMiniProgramDetails
     | ZipDetails
-  paymentValidations?: PaymentValidations | undefined
-  platformChargebackLogic?: PlatformChargebackLogic | undefined
-  recurringExpiry?: string | undefined
-  recurringFrequency?: string | undefined
-  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile' | undefined
-  redirectFromIssuerMethod?: string | undefined
-  redirectToIssuerMethod?: string | undefined
+  paymentValidations?: PaymentValidations
+  platformChargebackLogic?: PlatformChargebackLogic
+  recurringExpiry?: string
+  recurringFrequency?: string
+  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
+  redirectFromIssuerMethod?: string
+  redirectToIssuerMethod?: string
   reference: string
   returnUrl: string
-  riskData?: RiskData | undefined
-  sessionValidity?: string | undefined
-  shopperConversionId?: string | undefined
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
-  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS' | undefined
-  shopperLocale?: string | undefined
-  shopperName?: ShopperName | undefined
-  shopperReference?: string | undefined
-  shopperStatement?: string | undefined
-  shopperTaxIdentification?: TokenizedShopperTaxIdentification | undefined
-  shopperTaxInfo?: ShopperTaxInfo | undefined
-  socialSecurityNumber?: string | undefined
-  splits?: Split[] | undefined
-  store?: string | undefined
-  storePaymentMethod?: boolean | undefined
-  subMerchants?: SubMerchantInfo[] | undefined
-  surcharge?: Surcharge | undefined
-  taxCalculation?: TokenizedTaxCalculation | undefined
-  telephoneNumber?: string | undefined
-  thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo | undefined
-  threeDS2RequestData?: ThreeDS2RequestFields | undefined
-  threeDSAuthenticationOnly?: boolean | undefined
-  trustedShopper?: boolean | undefined
+  riskData?: RiskData
+  sessionValidity?: string
+  shopperConversionId?: string
+  shopperEmail?: string
+  shopperIP?: string
+  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS'
+  shopperLocale?: string
+  shopperName?: ShopperName
+  shopperReference?: string
+  shopperStatement?: string
+  shopperTaxIdentification?: TokenizedShopperTaxIdentification
+  shopperTaxInfo?: ShopperTaxInfo
+  socialSecurityNumber?: string
+  splits?: Split[]
+  store?: string
+  storePaymentMethod?: boolean
+  subMerchants?: SubMerchantInfo[]
+  surcharge?: Surcharge
+  taxCalculation?: TokenizedTaxCalculation
+  telephoneNumber?: string
+  thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo
+  threeDS2RequestData?: ThreeDS2RequestFields
+  threeDSAuthenticationOnly?: boolean
+  trustedShopper?: boolean
 }
-type DetailsRequestAuthenticationData = { authenticationOnly?: boolean | undefined }
+type DetailsRequestAuthenticationData = { authenticationOnly?: boolean }
 type PaymentCompletionDetails = {
-  MD?: string | undefined
-  PaReq?: string | undefined
-  PaRes?: string | undefined
-  authorization_token?: string | undefined
-  billingToken?: string | undefined
-  'cupsecureplus.smscode'?: string | undefined
-  facilitatorAccessToken?: string | undefined
-  oneTimePasscode?: string | undefined
-  orderID?: string | undefined
-  payerID?: string | undefined
-  payload?: string | undefined
-  paymentID?: string | undefined
-  paymentStatus?: string | undefined
-  redirectResult?: string | undefined
-  resultCode?: string | undefined
-  returnUrlQueryString?: string | undefined
-  threeDSResult?: string | undefined
-  'threeds2.challengeResult'?: string | undefined
-  'threeds2.fingerprint'?: string | undefined
-  vaultToken?: string | undefined
+  MD?: string
+  PaReq?: string
+  PaRes?: string
+  authorization_token?: string
+  billingToken?: string
+  'cupsecureplus.smscode'?: string
+  facilitatorAccessToken?: string
+  oneTimePasscode?: string
+  orderID?: string
+  payerID?: string
+  payload?: string
+  paymentID?: string
+  paymentStatus?: string
+  redirectResult?: string
+  resultCode?: string
+  returnUrlQueryString?: string
+  threeDSResult?: string
+  'threeds2.challengeResult'?: string
+  'threeds2.fingerprint'?: string
+  vaultToken?: string
 }
 type PaymentDetailsRequest = {
-  authenticationData?: DetailsRequestAuthenticationData | undefined
+  authenticationData?: DetailsRequestAuthenticationData
   details: PaymentCompletionDetails
-  paymentData?: string | undefined
-  threeDSAuthenticationOnly?: boolean | undefined
+  paymentData?: string
+  threeDSAuthenticationOnly?: boolean
 }
 type PaymentDetailsResponse = {
-  action?: CheckoutThreeDS2Action | undefined
-  additionalData?: { [x: string]: string } | undefined
-  amount?: Amount | undefined
-  donationToken?: string | undefined
-  fraudResult?: FraudResult | undefined
-  merchantReference?: string | undefined
-  opi?: OpiResponse | undefined
-  order?: CheckoutOrderResponse | undefined
-  paymentMethod?: ResponsePaymentMethod | undefined
-  paymentValidations?: PaymentValidationsResponse | undefined
-  pspReference?: string | undefined
-  refusalReason?: string | undefined
-  refusalReasonCode?: string | undefined
+  action?: CheckoutThreeDS2Action
+  additionalData?: { [key: string]: string }
+  amount?: Amount
+  donationToken?: string
+  fraudResult?: FraudResult
+  merchantReference?: string
+  opi?: OpiResponse
+  order?: CheckoutOrderResponse
+  paymentMethod?: ResponsePaymentMethod
+  paymentValidations?: PaymentValidationsResponse
+  pspReference?: string
+  refusalReason?: string
+  refusalReasonCode?: string
   resultCode?:
     | 'AuthenticationFinished'
     | 'AuthenticationNotRequired'
@@ -2348,316 +2251,306 @@ type PaymentDetailsResponse = {
     | 'RedirectShopper'
     | 'Refused'
     | 'Success'
-    | undefined
-  shopperLocale?: string | undefined
-  threeDS2ResponseData?: ThreeDS2ResponseData | undefined
-  threeDS2Result?: ThreeDS2Result | undefined
-  threeDSPaymentData?: string | undefined
+  shopperLocale?: string
+  threeDS2ResponseData?: ThreeDS2ResponseData
+  threeDS2Result?: ThreeDS2Result
+  threeDSPaymentData?: string
 }
 type PaymentAmountUpdateRequest = {
-  adjustAuthType?: 'cardholderInitiatedTransaction' | 'merchantInitiatedTransaction' | undefined
-  adjustAuthorisationData?: string | undefined
+  adjustAuthType?: 'cardholderInitiatedTransaction' | 'merchantInitiatedTransaction'
+  adjustAuthorisationData?: string
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  industryUsage?: 'delayedCharge' | 'installment' | 'noShow' | undefined
-  lineItems?: LineItem[] | undefined
+  applicationInfo?: ApplicationInfo
+  industryUsage?: 'delayedCharge' | 'installment' | 'noShow'
+  lineItems?: LineItem[]
   merchantAccount: string
-  mpiData?: ThreeDSecureData | undefined
-  reference?: string | undefined
-  splits?: Split[] | undefined
+  mpiData?: ThreeDSecureData
+  reference?: string
+  splits?: Split[]
 }
 type PaymentAmountUpdateResponse = {
-  adjustAuthorisationData?: string | undefined
+  adjustAuthorisationData?: string
   amount: Amount
-  industryUsage?: 'delayedCharge' | 'installment' | 'noShow' | undefined
-  lineItems?: LineItem[] | undefined
+  industryUsage?: 'delayedCharge' | 'installment' | 'noShow'
+  lineItems?: LineItem[]
   merchantAccount: string
   paymentPspReference: string
   pspReference: string
   reference: string
-  splits?: Split[] | undefined
+  splits?: Split[]
   status: 'authorised' | 'received' | 'refused'
 }
 type PaymentCancelRequest = {
-  applicationInfo?: ApplicationInfo | undefined
+  applicationInfo?: ApplicationInfo
   merchantAccount: string
-  reference?: string | undefined
+  reference?: string
 }
 type PaymentCancelResponse = {
   merchantAccount: string
   paymentPspReference: string
   pspReference: string
-  reference?: string | undefined
+  reference?: string
   status: 'received'
 }
 type PaymentCaptureRequest = {
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  enhancedSchemeData?: EnhancedSchemeData | undefined
-  lineItems?: LineItem[] | undefined
+  applicationInfo?: ApplicationInfo
+  enhancedSchemeData?: EnhancedSchemeData
+  lineItems?: LineItem[]
   merchantAccount: string
-  platformChargebackLogic?: PlatformChargebackLogic | undefined
-  reference?: string | undefined
-  splits?: Split[] | undefined
-  subMerchants?: SubMerchantInfo[] | undefined
+  platformChargebackLogic?: PlatformChargebackLogic
+  reference?: string
+  splits?: Split[]
+  subMerchants?: SubMerchantInfo[]
 }
 type PaymentCaptureResponse = {
   amount: Amount
-  lineItems?: LineItem[] | undefined
+  lineItems?: LineItem[]
   merchantAccount: string
   paymentPspReference: string
-  platformChargebackLogic?: PlatformChargebackLogic | undefined
+  platformChargebackLogic?: PlatformChargebackLogic
   pspReference: string
-  reference?: string | undefined
-  splits?: Split[] | undefined
+  reference?: string
+  splits?: Split[]
   status: 'received'
-  subMerchants?: SubMerchantInfo[] | undefined
+  subMerchants?: SubMerchantInfo[]
 }
 type PaymentRefundRequest = {
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  capturePspReference?: string | undefined
-  enhancedSchemeData?: EnhancedSchemeData | undefined
-  lineItems?: LineItem[] | undefined
+  applicationInfo?: ApplicationInfo
+  capturePspReference?: string
+  enhancedSchemeData?: EnhancedSchemeData
+  lineItems?: LineItem[]
   merchantAccount: string
-  merchantRefundReason?: 'FRAUD' | 'CUSTOMER REQUEST' | 'RETURN' | 'DUPLICATE' | 'OTHER' | undefined
-  reference?: string | undefined
-  splits?: Split[] | undefined
-  store?: string | undefined
+  merchantRefundReason?: 'FRAUD' | 'CUSTOMER REQUEST' | 'RETURN' | 'DUPLICATE' | 'OTHER' | null
+  reference?: string
+  splits?: Split[]
+  store?: string
 }
 type PaymentRefundResponse = {
   amount: Amount
-  capturePspReference?: string | undefined
-  lineItems?: LineItem[] | undefined
+  capturePspReference?: string
+  lineItems?: LineItem[]
   merchantAccount: string
-  merchantRefundReason?: 'FRAUD' | 'CUSTOMER REQUEST' | 'RETURN' | 'DUPLICATE' | 'OTHER' | undefined
+  merchantRefundReason?: 'FRAUD' | 'CUSTOMER REQUEST' | 'RETURN' | 'DUPLICATE' | 'OTHER' | null
   paymentPspReference: string
   pspReference: string
-  reference?: string | undefined
-  splits?: Split[] | undefined
+  reference?: string
+  splits?: Split[]
   status: 'received'
-  store?: string | undefined
+  store?: string
 }
 type PaymentReversalRequest = {
-  applicationInfo?: ApplicationInfo | undefined
+  applicationInfo?: ApplicationInfo
   merchantAccount: string
-  reference?: string | undefined
+  reference?: string
 }
 type PaymentReversalResponse = {
   merchantAccount: string
   paymentPspReference: string
   pspReference: string
-  reference?: string | undefined
+  reference?: string
   status: 'received'
 }
 type DeliveryMethod = {
-  amount?: Amount | undefined
-  description?: string | undefined
-  reference?: string | undefined
-  selected?: boolean | undefined
-  type?: 'Shipping' | undefined
+  amount?: Amount
+  description?: string
+  reference?: string
+  selected?: boolean
+  type?: 'Shipping'
 }
-type TaxTotal = { amount?: Amount | undefined }
+type TaxTotal = { amount?: Amount }
 type PaypalUpdateOrderRequest = {
-  amount?: Amount | undefined
-  deliveryAddress?: DeliveryAddress | undefined
-  deliveryMethods?: DeliveryMethod[] | undefined
-  discountAmount?: Amount | undefined
-  paymentData?: string | undefined
-  pspReference?: string | undefined
-  sessionId?: string | undefined
-  shippingAmount?: Amount | undefined
-  taxTotal?: TaxTotal | undefined
+  amount?: Amount
+  deliveryAddress?: DeliveryAddress
+  deliveryMethods?: DeliveryMethod[]
+  discountAmount?: Amount
+  paymentData?: string
+  pspReference?: string
+  sessionId?: string
+  shippingAmount?: Amount
+  taxTotal?: TaxTotal
 }
 type PaypalUpdateOrderResponse = { paymentData: string; status: 'error' | 'success' }
 type CheckoutSessionInstallmentOption = {
-  plans?:
-    | (
-        | 'bonus'
-        | 'buynow_paylater'
-        | 'interes_refund_prctg'
-        | 'interest_bonus'
-        | 'nointeres_refund_prctg'
-        | 'nointerest_bonus'
-        | 'refund_prctg'
-        | 'regular'
-        | 'revolving'
-        | 'with_interest'
-      )[]
-    | undefined
-  preselectedValue?: number | undefined
-  values?: number[] | undefined
+  plans?: (
+    | 'bonus'
+    | 'buynow_paylater'
+    | 'interes_refund_prctg'
+    | 'interest_bonus'
+    | 'nointeres_refund_prctg'
+    | 'nointerest_bonus'
+    | 'refund_prctg'
+    | 'regular'
+    | 'revolving'
+    | 'with_interest'
+  )[]
+  preselectedValue?: number
+  values?: number[]
 }
 type CreateCheckoutSessionRequest = {
-  accountInfo?: AccountInfo | undefined
-  additionalAmount?: Amount | undefined
-  additionalData?: { [x: string]: string } | undefined
-  allowedPaymentMethods?: string[] | undefined
+  accountInfo?: AccountInfo
+  additionalAmount?: Amount
+  additionalData?: { [key: string]: string }
+  allowedPaymentMethods?: string[]
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  authenticationData?: AuthenticationData | undefined
-  billingAddress?: BillingAddress | undefined
-  blockedPaymentMethods?: string[] | undefined
-  captureDelayHours?: number | undefined
-  channel?: 'iOS' | 'Android' | 'Web' | undefined
-  company?: Company | undefined
-  countryCode?: string | undefined
-  dateOfBirth?: string | undefined
-  deliverAt?: string | undefined
-  deliveryAddress?: DeliveryAddress | undefined
-  enableOneClick?: boolean | undefined
-  enablePayOut?: boolean | undefined
-  enableRecurring?: boolean | undefined
-  enhancedSchemeData?: EnhancedSchemeData | undefined
-  expiresAt?: string | undefined
-  fundOrigin?: FundOrigin | undefined
-  fundRecipient?: FundRecipient | undefined
-  installmentOptions?: { [x: string]: CheckoutSessionInstallmentOption } | undefined
-  lineItems?: LineItem[] | undefined
-  mandate?: Mandate | undefined
-  mcc?: string | undefined
+  applicationInfo?: ApplicationInfo
+  authenticationData?: AuthenticationData
+  billingAddress?: BillingAddress
+  blockedPaymentMethods?: string[]
+  captureDelayHours?: number
+  channel?: 'iOS' | 'Android' | 'Web'
+  company?: Company
+  countryCode?: string
+  dateOfBirth?: string
+  deliverAt?: string
+  deliveryAddress?: DeliveryAddress
+  enableOneClick?: boolean
+  enablePayOut?: boolean
+  enableRecurring?: boolean
+  enhancedSchemeData?: EnhancedSchemeData
+  expiresAt?: string
+  fundOrigin?: FundOrigin
+  fundRecipient?: FundRecipient
+  installmentOptions?: { [key: string]: CheckoutSessionInstallmentOption }
+  lineItems?: LineItem[]
+  mandate?: Mandate
+  mcc?: string
   merchantAccount: string
-  merchantOrderReference?: string | undefined
-  metadata?: { [x: string]: string } | undefined
-  mode?: 'embedded' | 'hosted' | undefined
-  mpiData?: ThreeDSecureData | undefined
-  payable?: boolean | undefined
-  platformChargebackLogic?: PlatformChargebackLogic | undefined
-  recurringExpiry?: string | undefined
-  recurringFrequency?: string | undefined
-  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile' | undefined
-  redirectFromIssuerMethod?: string | undefined
-  redirectToIssuerMethod?: string | undefined
+  merchantOrderReference?: string
+  metadata?: { [key: string]: string }
+  mode?: 'embedded' | 'hosted'
+  mpiData?: ThreeDSecureData
+  payable?: boolean
+  platformChargebackLogic?: PlatformChargebackLogic
+  recurringExpiry?: string
+  recurringFrequency?: string
+  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
+  redirectFromIssuerMethod?: string
+  redirectToIssuerMethod?: string
   reference: string
   returnUrl: string
-  riskData?: RiskData | undefined
-  shopperConversionId?: string | undefined
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
-  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS' | undefined
-  shopperLocale?: string | undefined
-  shopperName?: ShopperName | undefined
-  shopperReference?: string | undefined
-  shopperStatement?: string | undefined
-  showInstallmentAmount?: boolean | undefined
-  showRemovePaymentMethodButton?: boolean | undefined
-  socialSecurityNumber?: string | undefined
-  splitCardFundingSources?: boolean | undefined
-  splits?: Split[] | undefined
-  store?: string | undefined
-  storeFiltrationMode?: 'exclusive' | 'inclusive' | 'skipFilter' | undefined
-  storePaymentMethod?: boolean | undefined
-  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled' | undefined
-  telephoneNumber?: string | undefined
-  themeId?: string | undefined
-  thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo | undefined
-  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined
-  threeDSAuthenticationOnly?: boolean | undefined
-  trustedShopper?: boolean | undefined
+  riskData?: RiskData
+  shopperConversionId?: string
+  shopperEmail?: string
+  shopperIP?: string
+  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS'
+  shopperLocale?: string
+  shopperName?: ShopperName
+  shopperReference?: string
+  shopperStatement?: string
+  showInstallmentAmount?: boolean
+  showRemovePaymentMethodButton?: boolean
+  socialSecurityNumber?: string
+  splitCardFundingSources?: boolean
+  splits?: Split[]
+  store?: string
+  storeFiltrationMode?: 'exclusive' | 'inclusive' | 'skipFilter'
+  storePaymentMethod?: boolean
+  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled'
+  telephoneNumber?: string
+  themeId?: string
+  thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo
+  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData
+  threeDSAuthenticationOnly?: boolean
+  trustedShopper?: boolean
 }
 type CreateCheckoutSessionResponse = {
-  accountInfo?: AccountInfo | undefined
-  additionalAmount?: Amount | undefined
-  additionalData?: { [x: string]: string } | undefined
-  allowedPaymentMethods?: string[] | undefined
+  accountInfo?: AccountInfo
+  additionalAmount?: Amount
+  additionalData?: { [key: string]: string }
+  allowedPaymentMethods?: string[]
   amount: Amount
-  applicationInfo?: ApplicationInfo | undefined
-  authenticationData?: AuthenticationData | undefined
-  billingAddress?: BillingAddress | undefined
-  blockedPaymentMethods?: string[] | undefined
-  captureDelayHours?: number | undefined
-  channel?: 'iOS' | 'Android' | 'Web' | undefined
-  company?: Company | undefined
-  countryCode?: string | undefined
-  dateOfBirth?: string | undefined
-  deliverAt?: string | undefined
-  deliveryAddress?: DeliveryAddress | undefined
-  enableOneClick?: boolean | undefined
-  enablePayOut?: boolean | undefined
-  enableRecurring?: boolean | undefined
-  enhancedSchemeData?: EnhancedSchemeData | undefined
+  applicationInfo?: ApplicationInfo
+  authenticationData?: AuthenticationData
+  billingAddress?: BillingAddress
+  blockedPaymentMethods?: string[]
+  captureDelayHours?: number
+  channel?: 'iOS' | 'Android' | 'Web'
+  company?: Company
+  countryCode?: string
+  dateOfBirth?: string
+  deliverAt?: string
+  deliveryAddress?: DeliveryAddress
+  enableOneClick?: boolean
+  enablePayOut?: boolean
+  enableRecurring?: boolean
+  enhancedSchemeData?: EnhancedSchemeData
   expiresAt: string
-  fundOrigin?: FundOrigin | undefined
-  fundRecipient?: FundRecipient | undefined
+  fundOrigin?: FundOrigin
+  fundRecipient?: FundRecipient
   id: string
-  installmentOptions?: { [x: string]: CheckoutSessionInstallmentOption } | undefined
-  lineItems?: LineItem[] | undefined
-  mandate?: Mandate | undefined
-  mcc?: string | undefined
+  installmentOptions?: { [key: string]: CheckoutSessionInstallmentOption }
+  lineItems?: LineItem[]
+  mandate?: Mandate
+  mcc?: string
   merchantAccount: string
-  merchantOrderReference?: string | undefined
-  metadata?: { [x: string]: string } | undefined
-  mode?: 'embedded' | 'hosted' | undefined
-  mpiData?: ThreeDSecureData | undefined
-  payable?: boolean | undefined
-  platformChargebackLogic?: PlatformChargebackLogic | undefined
-  recurringExpiry?: string | undefined
-  recurringFrequency?: string | undefined
-  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile' | undefined
-  redirectFromIssuerMethod?: string | undefined
-  redirectToIssuerMethod?: string | undefined
+  merchantOrderReference?: string
+  metadata?: { [key: string]: string }
+  mode?: 'embedded' | 'hosted'
+  mpiData?: ThreeDSecureData
+  payable?: boolean
+  platformChargebackLogic?: PlatformChargebackLogic
+  recurringExpiry?: string
+  recurringFrequency?: string
+  recurringProcessingModel?: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
+  redirectFromIssuerMethod?: string
+  redirectToIssuerMethod?: string
   reference: string
   returnUrl: string
-  riskData?: RiskData | undefined
-  sessionData?: string | undefined
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
-  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS' | undefined
-  shopperLocale?: string | undefined
-  shopperName?: ShopperName | undefined
-  shopperReference?: string | undefined
-  shopperStatement?: string | undefined
-  showInstallmentAmount?: boolean | undefined
-  showRemovePaymentMethodButton?: boolean | undefined
-  socialSecurityNumber?: string | undefined
-  splitCardFundingSources?: boolean | undefined
-  splits?: Split[] | undefined
-  store?: string | undefined
-  storeFiltrationMode?: 'exclusive' | 'inclusive' | 'skipFilter' | undefined
-  storePaymentMethod?: boolean | undefined
-  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled' | undefined
-  telephoneNumber?: string | undefined
-  themeId?: string | undefined
-  thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo | undefined
-  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined
-  threeDSAuthenticationOnly?: boolean | undefined
-  trustedShopper?: boolean | undefined
-  url?: string | undefined
+  riskData?: RiskData
+  sessionData?: string
+  shopperEmail?: string
+  shopperIP?: string
+  shopperInteraction?: 'Ecommerce' | 'ContAuth' | 'Moto' | 'POS'
+  shopperLocale?: string
+  shopperName?: ShopperName
+  shopperReference?: string
+  shopperStatement?: string
+  showInstallmentAmount?: boolean
+  showRemovePaymentMethodButton?: boolean
+  socialSecurityNumber?: string
+  splitCardFundingSources?: boolean
+  splits?: Split[]
+  store?: string
+  storeFiltrationMode?: 'exclusive' | 'inclusive' | 'skipFilter'
+  storePaymentMethod?: boolean
+  storePaymentMethodMode?: 'askForConsent' | 'disabled' | 'enabled'
+  telephoneNumber?: string
+  themeId?: string
+  thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo
+  threeDS2RequestData?: CheckoutSessionThreeDS2RequestData
+  threeDSAuthenticationOnly?: boolean
+  trustedShopper?: boolean
+  url?: string
 }
 type Payment = {
-  amount?: Amount | undefined
-  paymentMethod?: ResponsePaymentMethod | undefined
-  pspReference?: string | undefined
-  resultCode?: 'Authorised' | 'Received' | 'Pending' | undefined
+  amount?: Amount
+  paymentMethod?: ResponsePaymentMethod
+  pspReference?: string
+  resultCode?: 'Authorised' | 'Received' | 'Pending'
 }
 type SessionResultResponse = {
-  additionalData?: { [x: string]: string } | undefined
-  id?: string | undefined
-  payments?: Payment[] | undefined
-  reference?: string | undefined
-  status?:
-    | 'active'
-    | 'canceled'
-    | 'completed'
-    | 'expired'
-    | 'paymentPending'
-    | 'refused'
-    | undefined
+  additionalData?: { [key: string]: string }
+  id?: string
+  payments?: Payment[]
+  reference?: string
+  status?: 'active' | 'canceled' | 'completed' | 'expired' | 'paymentPending' | 'refused'
 }
 type SessionAmountUpdate = { currency: string; value: bigint }
 type CheckoutSessionPatchSessionRequest = {
   amount: SessionAmountUpdate
-  payable?: boolean | undefined
+  payable?: boolean
   sessionData: string
 }
-type CheckoutSessionPatchSessionResponse = { sessionData?: string | undefined }
+type CheckoutSessionPatchSessionResponse = { sessionData?: string }
 type TokenMandate = {
-  accountIdType?: string | undefined
+  accountIdType?: string
   amount: string
-  amountRule?: 'max' | 'exact' | undefined
-  billingAttemptsRule?: 'on' | 'before' | 'after' | undefined
-  billingDay?: string | undefined
-  count?: string | undefined
+  amountRule?: 'max' | 'exact'
+  billingAttemptsRule?: 'on' | 'before' | 'after'
+  billingDay?: string
+  count?: string
   currency: string
   endsAt: string
   frequency:
@@ -2670,77 +2563,77 @@ type TokenMandate = {
     | 'halfYearly'
     | 'yearly'
   mandateId: string
-  maskedAccountId?: string | undefined
-  minAmount?: string | undefined
-  previousMandateId?: string | undefined
+  maskedAccountId?: string
+  minAmount?: string
+  previousMandateId?: string
   providerId: string
-  purposeCode?: string | undefined
-  recurringAmount?: string | undefined
-  recurringStatement?: string | undefined
-  remarks?: string | undefined
-  retryPolicy?: 'true' | 'false' | undefined
-  startsAt?: string | undefined
+  purposeCode?: string
+  recurringAmount?: string
+  recurringStatement?: string
+  remarks?: string
+  retryPolicy?: 'true' | 'false'
+  startsAt?: string
   status: string
   txVariant: string
 }
 type StoredPaymentMethodResource = {
-  alias?: string | undefined
-  aliasType?: string | undefined
-  billingAddress?: Address | undefined
-  brand?: string | undefined
-  cardBin?: string | undefined
-  createdAt?: string | undefined
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  externalResponseCode?: string | undefined
-  externalTokenReference?: string | undefined
-  firstPspReference?: string | undefined
-  holderName?: string | undefined
-  iban?: string | undefined
-  id?: string | undefined
-  issuerName?: string | undefined
-  lastFour?: string | undefined
-  mandate?: TokenMandate | undefined
-  name?: string | undefined
-  networkTxReference?: string | undefined
-  opi?: OpiResponse | undefined
-  ownerName?: string | undefined
-  shopperEmail?: string | undefined
-  shopperReference?: string | undefined
-  supportedRecurringProcessingModels?: string[] | undefined
-  type?: string | undefined
+  alias?: string
+  aliasType?: string
+  billingAddress?: Address
+  brand?: string
+  cardBin?: string
+  createdAt?: string
+  expiryMonth?: string
+  expiryYear?: string
+  externalResponseCode?: string
+  externalTokenReference?: string
+  firstPspReference?: string
+  holderName?: string
+  iban?: string
+  id?: string
+  issuerName?: string
+  lastFour?: string
+  mandate?: TokenMandate
+  name?: string
+  networkTxReference?: string
+  opi?: OpiResponse
+  ownerName?: string
+  shopperEmail?: string
+  shopperReference?: string
+  supportedRecurringProcessingModels?: string[]
+  type?: string
 }
 type ListStoredPaymentMethodsResponse = {
-  merchantAccount?: string | undefined
-  shopperReference?: string | undefined
-  storedPaymentMethods?: StoredPaymentMethodResource[] | undefined
+  merchantAccount?: string
+  shopperReference?: string
+  storedPaymentMethods?: StoredPaymentMethodResource[]
 }
 type PaymentMethodToStore = {
-  brand?: string | undefined
-  cvc?: string | undefined
-  encryptedCard?: string | undefined
-  encryptedCardNumber?: string | undefined
-  encryptedExpiryMonth?: string | undefined
-  encryptedExpiryYear?: string | undefined
-  encryptedSecurityCode?: string | undefined
-  expiryMonth?: string | undefined
-  expiryYear?: string | undefined
-  holderName?: string | undefined
-  number?: string | undefined
-  type?: string | undefined
+  brand?: string
+  cvc?: string
+  encryptedCard?: string
+  encryptedCardNumber?: string
+  encryptedExpiryMonth?: string
+  encryptedExpiryYear?: string
+  encryptedSecurityCode?: string
+  expiryMonth?: string
+  expiryYear?: string
+  holderName?: string
+  number?: string
+  type?: string
 }
 type StoredPaymentMethodRequest = {
   merchantAccount: string
-  opi?: OpiRequest | undefined
+  opi?: OpiRequest
   paymentMethod: PaymentMethodToStore
   recurringProcessingModel: 'CardOnFile' | 'Subscription' | 'UnscheduledCardOnFile'
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
+  shopperEmail?: string
+  shopperIP?: string
   shopperReference: string
 }
-type CalculationType = 'LRS_TCS'
-type RemittancePurpose = 'TOUR_PROGRAMME' | 'TRAVEL_NON_TOUR' | 'EDUCATION' | 'DIGITAL'
-type SublimitStatus = 'EXCEEDED' | 'NOT_EXCEEDED'
+type CalculationType = 'lrsTcs'
+type RemittancePurpose = 'tourProgramme' | 'travelNonTour' | 'education' | 'digital'
+type SublimitStatus = 'exceeded' | 'notExceeded'
 type LrsContext = { remittancePurpose: RemittancePurpose; sublimitStatus: SublimitStatus }
 type TaxCalculationContext = {
   calculationType: CalculationType
@@ -2754,40 +2647,37 @@ type CalculateTaxRequest = {
   taxableAmount: TaxableAmount
 }
 type TaxAmount = { currency: string; value: bigint }
-type TaxCalculationComponent = {
-  taxAmount?: TaxAmount | undefined
-  type?: CalculationType | undefined
-}
+type TaxCalculationComponent = { taxAmount?: TaxAmount; type?: CalculationType }
 type TaxCalculation = {
-  merchantAccount?: string | undefined
-  taxCalculationContext?: TaxCalculationContext | undefined
-  taxCalculations?: TaxCalculationComponent[] | undefined
-  taxableAmount?: TaxAmount | undefined
-  totalAmount?: TaxAmount | undefined
-  totalTaxAmount?: TaxAmount | undefined
+  merchantAccount?: string
+  taxCalculationContext?: TaxCalculationContext
+  taxCalculations?: TaxCalculationComponent[]
+  taxableAmount?: TaxAmount
+  totalAmount?: TaxAmount
+  totalTaxAmount?: TaxAmount
 }
 type CalculateTaxResponse = {
-  taxCalculation?: TaxCalculation | undefined
-  taxCalculationReference?: string | undefined
-  taxCalculationToken?: string | undefined
+  taxCalculation?: TaxCalculation
+  taxCalculationReference?: string
+  taxCalculationToken?: string
 }
 type CheckoutErrorResponseEntity = {
   errorCode: string
   errorType: string
   message: string
-  pspReference?: string | undefined
-  status?: number | undefined
+  pspReference?: string
+  status?: number
 }
 type ShopperIdPaymentMethod = { type: string }
 type ValidateShopperIdRequest = {
   merchantAccount: string
   paymentMethod: ShopperIdPaymentMethod
-  shopperEmail?: string | undefined
-  shopperIP?: string | undefined
-  shopperReference?: string | undefined
+  shopperEmail?: string
+  shopperIP?: string
+  shopperReference?: string
 }
 type Result = 'VALID' | 'INVALID' | 'UNKNOWN' | 'NOT_REQUIRED'
-type ValidateShopperIdResponse = { reason?: string | undefined; result?: Result | undefined }
+type ValidateShopperIdResponse = { reason?: string; result?: Result }
 type TaxIdentificationType = 'PAN'
 type ShopperTaxIdentification = {
   taxCountryCode: string
@@ -2800,26 +2690,24 @@ type VerifyShopperTaxIdentificationRequest = {
   shopperTaxIdentification: ShopperTaxIdentification
 }
 type VerifiedShopperTaxIdentification = {
-  maskedName?: string | undefined
-  taxCountryCode?: string | undefined
-  taxIdentificationType?: TaxIdentificationType | undefined
+  maskedName?: string
+  taxCountryCode?: string
+  taxIdentificationType?: TaxIdentificationType
 }
 type VerifyShopperTaxIdentificationResponse = {
-  reason?: string | undefined
-  reasonCode?: string | undefined
-  result?: Result | undefined
-  taxVerificationReference?: string | undefined
-  verifiedShopperTaxIdentification?: VerifiedShopperTaxIdentification | undefined
-  verifiedShopperTaxIdentificationToken?: string | undefined
+  reason?: string
+  reasonCode?: string
+  result?: Result
+  taxVerificationReference?: string
+  verifiedShopperTaxIdentification?: VerifiedShopperTaxIdentification
+  verifiedShopperTaxIdentificationToken?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
     '/applePay/sessions': {
       $post: {
-        input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-          json: ApplePaySessionRequest
-        }
+        input: { header: { 'Idempotency-Key'?: string } } & { json: ApplePaySessionRequest }
         output: ApplePaySessionResponse
         outputFormat: 'json'
         status: 200
@@ -2829,7 +2717,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cancels': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'Idempotency-Key'?: string } } & {
               json: StandalonePaymentCancelRequest
             }
             output: StandalonePaymentCancelResponse
@@ -2837,7 +2725,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'Idempotency-Key'?: string } } & {
               json: StandalonePaymentCancelRequest
             }
             output: ServiceError
@@ -2845,7 +2733,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'Idempotency-Key'?: string } } & {
               json: StandalonePaymentCancelRequest
             }
             output: ServiceError
@@ -2853,7 +2741,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'Idempotency-Key'?: string } } & {
               json: StandalonePaymentCancelRequest
             }
             output: ServiceError
@@ -2861,7 +2749,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'Idempotency-Key'?: string } } & {
               json: StandalonePaymentCancelRequest
             }
             output: ServiceError
@@ -2869,7 +2757,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
+            input: { header: { 'Idempotency-Key'?: string } } & {
               json: StandalonePaymentCancelRequest
             }
             output: ServiceError
@@ -2880,7 +2768,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/cardDetails': {
       $post: {
-        input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: CardDetailsRequest }
+        input: { header: { 'Idempotency-Key'?: string } } & { json: CardDetailsRequest }
         output: CardDetailsResponse
         outputFormat: 'json'
         status: 200
@@ -2890,49 +2778,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/donationCampaigns': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationCampaignsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationCampaignsRequest }
             output: DonationCampaignsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationCampaignsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationCampaignsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationCampaignsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationCampaignsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationCampaignsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationCampaignsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationCampaignsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationCampaignsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationCampaignsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationCampaignsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -2942,49 +2818,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/donations': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationPaymentRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationPaymentRequest }
             output: DonationPaymentResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationPaymentRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationPaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationPaymentRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationPaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationPaymentRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationPaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationPaymentRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationPaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: DonationPaymentRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: DonationPaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -2993,9 +2857,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/forward': {
       $post: {
-        input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-          json: CheckoutForwardRequest
-        }
+        input: { header: { 'Idempotency-Key'?: string } } & { json: CheckoutForwardRequest }
         output: CheckoutForwardResponse
         outputFormat: 'json'
         status: 200
@@ -3005,49 +2867,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orders': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateOrderRequest }
             output: CreateOrderResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3057,49 +2907,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orders/cancel': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelOrderRequest }
             output: CancelOrderResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CancelOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CancelOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3109,37 +2947,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/originKeys': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: UtilityRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: UtilityRequest }
             output: UtilityResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: UtilityRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: UtilityRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: UtilityRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: UtilityRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: UtilityRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: UtilityRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: UtilityRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: UtilityRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: UtilityRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: UtilityRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3149,49 +2987,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/paymentLinks': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentLinkRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentLinkRequest }
             output: PaymentLinkResponse
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentLinkRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentLinkRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentLinkRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentLinkRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentLinkRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentLinkRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentLinkRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentLinkRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentLinkRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentLinkRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3278,49 +3104,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/paymentMethods': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentMethodsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentMethodsRequest }
             output: PaymentMethodsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentMethodsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentMethodsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentMethodsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentMethodsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentMethodsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentMethodsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentMethodsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentMethodsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentMethodsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentMethodsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3330,49 +3144,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/paymentMethods/balance': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BalanceCheckRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BalanceCheckRequest }
             output: BalanceCheckResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BalanceCheckRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BalanceCheckRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BalanceCheckRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BalanceCheckRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BalanceCheckRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BalanceCheckRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BalanceCheckRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BalanceCheckRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BalanceCheckRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BalanceCheckRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3382,37 +3184,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/payments': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: PaymentRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentRequest }
             output: PaymentResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: PaymentRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: PaymentRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: PaymentRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: PaymentRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & { json: PaymentRequest }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3422,49 +3224,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/payments/details': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentDetailsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentDetailsRequest }
             output: PaymentDetailsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentDetailsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentDetailsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentDetailsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentDetailsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentDetailsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentDetailsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentDetailsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentDetailsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaymentDetailsRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaymentDetailsRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3475,7 +3265,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentAmountUpdateRequest }
             output: PaymentAmountUpdateResponse
             outputFormat: 'json'
@@ -3483,7 +3273,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentAmountUpdateRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3491,7 +3281,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentAmountUpdateRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3499,7 +3289,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentAmountUpdateRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3507,7 +3297,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentAmountUpdateRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3515,7 +3305,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentAmountUpdateRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3527,7 +3317,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCancelRequest }
             output: PaymentCancelResponse
             outputFormat: 'json'
@@ -3535,7 +3325,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCancelRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3543,7 +3333,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCancelRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3551,7 +3341,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCancelRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3559,7 +3349,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCancelRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3567,7 +3357,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCancelRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3579,7 +3369,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCaptureRequest }
             output: PaymentCaptureResponse
             outputFormat: 'json'
@@ -3587,7 +3377,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCaptureRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3595,7 +3385,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCaptureRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3603,7 +3393,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCaptureRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3611,7 +3401,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCaptureRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3619,7 +3409,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentCaptureRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3631,7 +3421,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentRefundRequest }
             output: PaymentRefundResponse
             outputFormat: 'json'
@@ -3639,7 +3429,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentRefundRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3647,7 +3437,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentRefundRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3655,7 +3445,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentRefundRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3663,7 +3453,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentRefundRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3671,7 +3461,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentRefundRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3683,7 +3473,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentReversalRequest }
             output: PaymentReversalResponse
             outputFormat: 'json'
@@ -3691,7 +3481,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentReversalRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3699,7 +3489,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentReversalRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3707,7 +3497,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentReversalRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3715,7 +3505,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentReversalRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3723,7 +3513,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { paymentPspReference: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: PaymentReversalRequest }
             output: ServiceError
             outputFormat: 'json'
@@ -3734,49 +3524,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/paypal/updateOrder': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaypalUpdateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaypalUpdateOrderRequest }
             output: PaypalUpdateOrderResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaypalUpdateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaypalUpdateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaypalUpdateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaypalUpdateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaypalUpdateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaypalUpdateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaypalUpdateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaypalUpdateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: PaypalUpdateOrderRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: PaypalUpdateOrderRequest }
             output: ServiceError
             outputFormat: 'json'
             status: 500
@@ -3785,9 +3563,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/sessions': {
       $post: {
-        input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-          json: CreateCheckoutSessionRequest
-        }
+        input: { header: { 'Idempotency-Key'?: string } } & { json: CreateCheckoutSessionRequest }
         output: CreateCheckoutSessionResponse
         outputFormat: 'json'
         status: 201
@@ -3811,17 +3587,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/storedPaymentMethods': {
       $get: {
-        input: {
-          query: { shopperReference?: string | undefined; merchantAccount?: string | undefined }
-        }
+        input: { query: { shopperReference?: string; merchantAccount?: string } }
         output: ListStoredPaymentMethodsResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-          json: StoredPaymentMethodRequest
-        }
+        input: { header: { 'Idempotency-Key'?: string } } & { json: StoredPaymentMethodRequest }
         output: StoredPaymentMethodResource
         outputFormat: 'json'
         status: 201

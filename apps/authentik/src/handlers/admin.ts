@@ -1,19 +1,19 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAdminFileIndexRoute,
   getAdminAppsIndexRoute,
   getAdminFileIndexRoute,
+  postAdminFileIndexRoute,
+  deleteAdminFileIndexRoute,
   getAdminFileUsedByIndexRoute,
   getAdminModelsIndexRoute,
   getAdminSettingsIndexRoute,
-  getAdminSystemIndexRoute,
-  getAdminVersionHistoryIdIndexRoute,
-  getAdminVersionHistoryIndexRoute,
-  getAdminVersionIndexRoute,
-  patchAdminSettingsIndexRoute,
-  postAdminFileIndexRoute,
-  postAdminSystemIndexRoute,
   putAdminSettingsIndexRoute,
+  patchAdminSettingsIndexRoute,
+  getAdminSystemIndexRoute,
+  postAdminSystemIndexRoute,
+  getAdminVersionIndexRoute,
+  getAdminVersionHistoryIndexRoute,
+  getAdminVersionHistoryIdIndexRoute,
 } from '../routes'
 
 export const getAdminAppsIndexRouteHandler: RouteHandler<typeof getAdminAppsIndexRoute> = async (

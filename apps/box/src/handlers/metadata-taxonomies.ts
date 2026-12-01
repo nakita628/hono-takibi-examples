@@ -1,19 +1,19 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteMetadataTaxonomiesNamespaceTaxonomyKeyNodesNodeIdRoute,
-  deleteMetadataTaxonomiesNamespaceTaxonomyKeyRoute,
-  getMetadataTaxonomiesNamespaceRoute,
-  getMetadataTaxonomiesNamespaceTaxonomyKeyNodesNodeIdRoute,
-  getMetadataTaxonomiesNamespaceTaxonomyKeyNodesRoute,
-  getMetadataTaxonomiesNamespaceTaxonomyKeyRoute,
-  patchMetadataTaxonomiesNamespaceTaxonomyKeyLevelsLevelIndexRoute,
-  patchMetadataTaxonomiesNamespaceTaxonomyKeyNodesNodeIdRoute,
-  patchMetadataTaxonomiesNamespaceTaxonomyKeyRoute,
-  postMetadataTaxonomiesNamespaceTaxonomyKeyLevelsAppendRoute,
-  postMetadataTaxonomiesNamespaceTaxonomyKeyLevelsRoute,
-  postMetadataTaxonomiesNamespaceTaxonomyKeyLevelsTrimRoute,
-  postMetadataTaxonomiesNamespaceTaxonomyKeyNodesRoute,
   postMetadataTaxonomiesRoute,
+  getMetadataTaxonomiesNamespaceRoute,
+  getMetadataTaxonomiesNamespaceTaxonomyKeyRoute,
+  patchMetadataTaxonomiesNamespaceTaxonomyKeyRoute,
+  deleteMetadataTaxonomiesNamespaceTaxonomyKeyRoute,
+  postMetadataTaxonomiesNamespaceTaxonomyKeyLevelsRoute,
+  patchMetadataTaxonomiesNamespaceTaxonomyKeyLevelsLevelIndexRoute,
+  postMetadataTaxonomiesNamespaceTaxonomyKeyLevelsAppendRoute,
+  postMetadataTaxonomiesNamespaceTaxonomyKeyLevelsTrimRoute,
+  getMetadataTaxonomiesNamespaceTaxonomyKeyNodesRoute,
+  postMetadataTaxonomiesNamespaceTaxonomyKeyNodesRoute,
+  getMetadataTaxonomiesNamespaceTaxonomyKeyNodesNodeIdRoute,
+  patchMetadataTaxonomiesNamespaceTaxonomyKeyNodesNodeIdRoute,
+  deleteMetadataTaxonomiesNamespaceTaxonomyKeyNodesNodeIdRoute,
 } from '../routes'
 
 export const postMetadataTaxonomiesRouteHandler: RouteHandler<

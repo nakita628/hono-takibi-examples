@@ -1773,6 +1773,13 @@ const CryptoLatestQuotesRespSchema = z
   .openapi({ required: ['quotes'] })
   .openapi('CryptoLatestQuotesResp')
 
+const CryptoTakerSideSchema = z
+  .enum(['B', 'S', '-'])
+  .openapi({
+    description: 'Taker side: B for buyer, S for seller, or - when the side is unknown.\n',
+  })
+  .openapi('CryptoTakerSide')
+
 const CryptoTradeSchema = z
   .object({
     i: z
@@ -1789,7 +1796,7 @@ const CryptoTradeSchema = z
     p: z.float64().openapi({ description: 'Trade price.' }),
     s: z.float64().openapi({ description: 'Trade size.' }),
     t: TimestampSchema,
-    tks: z.string().openapi({ description: 'Taker side: B for buyer, S for seller\n' }),
+    tks: CryptoTakerSideSchema,
   })
   .openapi({
     description: 'A crypto trade.',
@@ -2611,6 +2618,14 @@ const StockLatestQuotesRespSingleSchema = z
   .openapi({ required: ['quote', 'symbol'] })
   .openapi('StockLatestQuotesRespSingle')
 
+const StockTradeUpdateSchema = z
+  .enum(['canceled', 'incorrect', 'corrected'])
+  .openapi({
+    description:
+      "Update to the trade. This field is optional, if it's missing, the trade is valid. Otherwise, it can have these values:\n - canceled: indicates that the trade has been canceled\n - incorrect: indicates that the trade has been corrected and the given trade is no longer valid\n - corrected: indicates that this trade is the correction of a previous (incorrect) trade\n",
+  })
+  .openapi('StockTradeUpdate')
+
 const StockTradeSchema = z
   .object({
     c: z
@@ -2636,13 +2651,7 @@ const StockTradeSchema = z
     p: z.float64().openapi({ description: 'Trade price.' }),
     s: z.uint32().openapi({ description: 'Trade size.' }),
     t: TimestampSchema,
-    u: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "Update to the trade. This field is optional, if it's missing, the trade is valid. Otherwise, it can have these values:\n - canceled: indicates that the trade has been canceled\n - incorrect: indicates that the trade has been corrected and the given trade is no longer valid\n - corrected: indicates that this trade is the correction of a previous (incorrect) trade\n",
-      }),
+    u: StockTradeUpdateSchema.exactOptional(),
     x: z
       .string()
       .openapi({ description: 'Exchange code. See `v2/stocks/meta/exchanges` for more details.' }),
@@ -3283,6 +3292,21 @@ const EndParamsSchema = z.iso
       name: 'end',
       required: false,
       schema: { format: 'date-time', type: 'string' },
+    },
+  })
+
+const EndUserIdParamsSchema = z
+  .uuid()
+  .exactOptional()
+  .openapi({
+    param: {
+      description:
+        'For Broker API partners that make requests on behalf of their end users. It\nidentifies the end user so usage can be reported per end user. It is not used\nfor authentication or authorization.\n\nThe value must be a UUID. Requests with a malformed value are rejected with\n`400`.\n',
+      example: '6f1c3a52-8d4e-4b7a-9c21-3e8f0d4b6a17',
+      in: 'header',
+      name: 'End-User-Id',
+      required: false,
+      schema: { format: 'uuid', type: 'string' },
     },
   })
 
@@ -5851,6 +5875,7 @@ export const getV2StocksSymbolAuctionsRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -5916,6 +5941,7 @@ export const getV2StocksSymbolBarsRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -5971,6 +5997,7 @@ export const getV2StocksSymbolBarsLatestRoute = createRoute({
   request: {
     params: z.object({ symbol: StockSymbolParamsSchema }),
     query: z.object({ feed: StockLatestFeedParamsSchema, currency: StockCurrencyParamsSchema }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6032,6 +6059,7 @@ export const getV2StocksSymbolQuotesRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6099,6 +6127,7 @@ export const getV2StocksSymbolQuotesLatestRoute = createRoute({
   request: {
     params: z.object({ symbol: StockSymbolParamsSchema }),
     query: z.object({ feed: StockLatestFeedParamsSchema, currency: StockCurrencyParamsSchema }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6152,6 +6181,7 @@ export const getV2StocksSymbolSnapshotRoute = createRoute({
   request: {
     params: z.object({ symbol: StockSymbolParamsSchema }),
     query: z.object({ feed: StockLatestFeedParamsSchema, currency: StockCurrencyParamsSchema }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6253,6 +6283,7 @@ export const getV2StocksSymbolTradesRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6317,6 +6348,7 @@ export const getV2StocksSymbolTradesLatestRoute = createRoute({
   request: {
     params: z.object({ symbol: StockSymbolParamsSchema }),
     query: z.object({ feed: StockLatestFeedParamsSchema, currency: StockCurrencyParamsSchema }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6377,6 +6409,7 @@ export const getV2StocksAuctionsRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6481,6 +6514,7 @@ export const getV2StocksBarsRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6540,6 +6574,7 @@ export const getV2StocksBarsLatestRoute = createRoute({
       feed: StockLatestFeedParamsSchema,
       currency: StockCurrencyParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6626,6 +6661,7 @@ export const getV2StocksMetaConditionsTicktypeRoute = createRoute({
           },
         }),
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6654,6 +6690,7 @@ export const getV2StocksMetaExchangesRoute = createRoute({
   description:
     'Returns the mapping between the stock exchange codes and the corresponding exchange names.\n',
   operationId: 'StockMetaExchanges',
+  request: { headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }) },
   responses: {
     200: {
       description: 'OK',
@@ -6693,6 +6730,7 @@ export const getV2StocksQuotesRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6764,6 +6802,7 @@ export const getV2StocksQuotesLatestRoute = createRoute({
       feed: StockLatestFeedParamsSchema,
       currency: StockCurrencyParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6832,6 +6871,7 @@ export const getV2StocksSnapshotsRoute = createRoute({
       feed: StockLatestFeedParamsSchema,
       currency: StockCurrencyParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -6986,6 +7026,7 @@ export const getV2StocksTradesRoute = createRoute({
       page_token: PageTokenParamsSchema,
       sort: SortParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {
@@ -7054,6 +7095,7 @@ export const getV2StocksTradesLatestRoute = createRoute({
       feed: StockLatestFeedParamsSchema,
       currency: StockCurrencyParamsSchema,
     }),
+    headers: z.object({ 'End-User-Id': EndUserIdParamsSchema }),
   },
   responses: {
     200: {

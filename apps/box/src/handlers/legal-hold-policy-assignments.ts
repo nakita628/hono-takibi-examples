@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getLegalHoldPolicyAssignmentsRoute,
+  postLegalHoldPolicyAssignmentsRoute,
+  getLegalHoldPolicyAssignmentsLegalHoldPolicyAssignmentIdRoute,
   deleteLegalHoldPolicyAssignmentsLegalHoldPolicyAssignmentIdRoute,
   getLegalHoldPolicyAssignmentsLegalHoldPolicyAssignmentIdFilesOnHoldRoute,
   getLegalHoldPolicyAssignmentsLegalHoldPolicyAssignmentIdFileVersionsOnHoldRoute,
-  getLegalHoldPolicyAssignmentsLegalHoldPolicyAssignmentIdRoute,
-  getLegalHoldPolicyAssignmentsRoute,
-  postLegalHoldPolicyAssignmentsRoute,
 } from '../routes'
 
 export const getLegalHoldPolicyAssignmentsRouteHandler: RouteHandler<

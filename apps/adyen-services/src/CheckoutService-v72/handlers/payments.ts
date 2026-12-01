@@ -1,12 +1,12 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postPaymentsRoute,
   postPaymentsDetailsRoute,
   postPaymentsPaymentPspReferenceAmountUpdatesRoute,
   postPaymentsPaymentPspReferenceCancelsRoute,
   postPaymentsPaymentPspReferenceCapturesRoute,
   postPaymentsPaymentPspReferenceRefundsRoute,
   postPaymentsPaymentPspReferenceReversalsRoute,
-  postPaymentsRoute,
 } from '../routes'
 
 export const postPaymentsRouteHandler: RouteHandler<typeof postPaymentsRoute> = async (c) => {

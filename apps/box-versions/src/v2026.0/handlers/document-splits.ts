@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getDocumentSplitsDocumentSplitIdRoute,
-  getDocumentSplitsRoute,
   postDocumentSplitsRoute,
+  getDocumentSplitsRoute,
+  getDocumentSplitsDocumentSplitIdRoute,
 } from '../routes'
 
 export const postDocumentSplitsRouteHandler: RouteHandler<typeof postDocumentSplitsRoute> = async (

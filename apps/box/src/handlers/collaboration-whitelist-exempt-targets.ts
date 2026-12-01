@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCollaborationWhitelistExemptTargetsCollaborationWhitelistExemptTargetIdRoute,
-  getCollaborationWhitelistExemptTargetsCollaborationWhitelistExemptTargetIdRoute,
   getCollaborationWhitelistExemptTargetsRoute,
   postCollaborationWhitelistExemptTargetsRoute,
+  getCollaborationWhitelistExemptTargetsCollaborationWhitelistExemptTargetIdRoute,
+  deleteCollaborationWhitelistExemptTargetsCollaborationWhitelistExemptTargetIdRoute,
 } from '../routes'
 
 export const getCollaborationWhitelistExemptTargetsRouteHandler: RouteHandler<

@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getShieldInformationBarriersRoute,
   getShieldInformationBarriersShieldInformationBarrierIdRoute,
   postShieldInformationBarriersChangeStatusRoute,
+  getShieldInformationBarriersRoute,
   postShieldInformationBarriersRoute,
 } from '../routes'
 

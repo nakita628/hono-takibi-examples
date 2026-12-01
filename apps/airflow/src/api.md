@@ -9800,6 +9800,12 @@ Get detailed information about an installed provider.
         "dialect_class_name": "string"
       }
     ],
+    "object_storage_providers": [
+      {
+        "storage_type": "string",
+        "provider_class_name": "string"
+      }
+    ],
     "transfers": [
       {
         "source_integration_name": "string",
@@ -10513,6 +10519,7 @@ List all task state store entries for a task instance.
 |region_index|query|integer \| null|false|none|
 |limit|query|integer|false|none|
 |offset|query|integer|false|none|
+|include_reserved|query|boolean|false|Include keys starting with ``__airflow_``, which Airflow writes.|
 
 > Example responses
 
@@ -18866,6 +18873,22 @@ curl http://localhost:8080/api/v2/monitor/health \
         ]
       }
     ]
+  },
+  "executor": {
+    "status": "healthy",
+    "latest_executor_heartbeat": "string",
+    "detailed_status": "healthy",
+    "instances": [
+      {
+        "hostname": "string",
+        "executor": "string",
+        "latest_executor_heartbeat": "string",
+        "team_names": [
+          "string"
+        ],
+        "health_check_result": "healthy"
+      }
+    ]
   }
 }
 ```
@@ -23592,6 +23615,74 @@ Event Log Response.
 |task_display_name|string \| null|false|none|none|
 |team_name|string \| null|false|none|none|
 
+<h2 id="tocS_ExecutorInfoResponse">ExecutorInfoResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaexecutorinforesponse"></a>
+<a id="schema_ExecutorInfoResponse"></a>
+<a id="tocSexecutorinforesponse"></a>
+<a id="tocsexecutorinforesponse"></a>
+
+```json
+{
+  "status": "healthy",
+  "latest_executor_heartbeat": "string",
+  "detailed_status": "healthy",
+  "instances": [
+    {
+      "hostname": "string",
+      "executor": "string",
+      "latest_executor_heartbeat": "string",
+      "team_names": [
+        "string"
+      ],
+      "health_check_result": "healthy"
+    }
+  ]
+}
+```
+
+Executor info serializer for responses.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[HealthStatus](#schemahealthstatus) \| null|true|none|none|
+|latest_executor_heartbeat|string \| null|true|none|none|
+|detailed_status|[DetailedHealthStatus](#schemadetailedhealthstatus) \| null|true|none|none|
+|instances|[[ExecutorInstanceInfoResponse](#schemaexecutorinstanceinforesponse)] \| null|false|none|none|
+
+<h2 id="tocS_ExecutorInstanceInfoResponse">ExecutorInstanceInfoResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaexecutorinstanceinforesponse"></a>
+<a id="schema_ExecutorInstanceInfoResponse"></a>
+<a id="tocSexecutorinstanceinforesponse"></a>
+<a id="tocsexecutorinstanceinforesponse"></a>
+
+```json
+{
+  "hostname": "string",
+  "executor": "string",
+  "latest_executor_heartbeat": "string",
+  "team_names": [
+    "string"
+  ],
+  "health_check_result": "healthy"
+}
+```
+
+Executor instance info serializer for responses.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|hostname|string \| null|true|none|none|
+|executor|string \| null|true|none|none|
+|latest_executor_heartbeat|string \| null|true|none|none|
+|team_names|[string]|true|none|none|
+|health_check_result|[HealthCheckResult](#schemahealthcheckresult) \| null|true|none|none|
+
 <h2 id="tocS_ExternalLogUrlResponse">ExternalLogUrlResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemaexternallogurlresponse"></a>
@@ -24230,6 +24321,25 @@ HTTPException Model used for error response.
 |---|---|---|---|---|
 |detail|[[ValidationError](#schemavalidationerror)]|false|none|none|
 
+<h2 id="tocS_HealthCheckResult">HealthCheckResult</h2>
+<!-- backwards compatibility -->
+<a id="schemahealthcheckresult"></a>
+<a id="schema_HealthCheckResult"></a>
+<a id="tocShealthcheckresult"></a>
+<a id="tocshealthcheckresult"></a>
+
+```json
+"healthy"
+```
+
+Explicit outcome of a component's own last health check.
+
+Separate from whether the Job row itself is alive: a row can be alive (recent heartbeat) while
+this stays UNKNOWN because the check hasn't completed yet, raised, or was never implemented.
+Collapsing all of that into "no heartbeat means unhealthy" makes a real failure indistinguishable
+from "never checked" or "check is hanging", which is why this is a value of its own rather than
+being inferred from heartbeat recency.
+
 <h2 id="tocS_HealthInfoResponse">HealthInfoResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemahealthinforesponse"></a>
@@ -24280,6 +24390,22 @@ HTTPException Model used for error response.
         ]
       }
     ]
+  },
+  "executor": {
+    "status": "healthy",
+    "latest_executor_heartbeat": "string",
+    "detailed_status": "healthy",
+    "instances": [
+      {
+        "hostname": "string",
+        "executor": "string",
+        "latest_executor_heartbeat": "string",
+        "team_names": [
+          "string"
+        ],
+        "health_check_result": "healthy"
+      }
+    ]
   }
 }
 ```
@@ -24294,6 +24420,7 @@ Health serializer for responses.
 |scheduler|[SchedulerInfoResponse](#schemaschedulerinforesponse)|true|none|Scheduler info serializer for responses.|
 |triggerer|[TriggererInfoResponse](#schematriggererinforesponse)|true|none|Triggerer info serializer for responses.|
 |dag_processor|[DagProcessorInfoResponse](#schemadagprocessorinforesponse) \| null|false|none|none|
+|executor|[ExecutorInfoResponse](#schemaexecutorinforesponse) \| null|false|none|none|
 
 <h2 id="tocS_HealthStatus">HealthStatus</h2>
 <!-- backwards compatibility -->
@@ -25557,6 +25684,12 @@ Customizations a connection type applies to the standard connection form fields.
         "dialect_class_name": "string"
       }
     ],
+    "object_storage_providers": [
+      {
+        "storage_type": "string",
+        "provider_class_name": "string"
+      }
+    ],
     "transfers": [
       {
         "source_integration_name": "string",
@@ -25827,6 +25960,12 @@ SQL dialect provided by a provider.
       "dialect_class_name": "string"
     }
   ],
+  "object_storage_providers": [
+    {
+      "storage_type": "string",
+      "provider_class_name": "string"
+    }
+  ],
   "transfers": [
     {
       "source_integration_name": "string",
@@ -25995,6 +26134,7 @@ Typed provider metadata (from ``provider.yaml``) exposed by the API.
 |bundles|[[ProviderIntegrationModulesInfo](#schemaproviderintegrationmodulesinfo)] \| null|false|none|none|
 |asset_uris|[[ProviderAssetUriInfo](#schemaproviderasseturiinfo)] \| null|false|none|none|
 |dialects|[[ProviderDialectInfo](#schemaproviderdialectinfo)] \| null|false|none|none|
+|object_storage_providers|[[ProviderObjectStorageProviderInfo](#schemaproviderobjectstorageproviderinfo)] \| null|false|none|none|
 |transfers|[[ProviderTransferInfo](#schemaprovidertransferinfo)] \| null|false|none|none|
 |connection_types|[[ProviderConnectionTypeInfo](#schemaproviderconnectiontypeinfo)] \| null|false|none|none|
 |extra_links|[string] \| null|false|none|none|
@@ -26070,6 +26210,29 @@ Python modules an integration contributes for one kind of functionality.
 |---|---|---|---|---|
 |integration_name|string|true|none|none|
 |python_modules|[string]|true|none|none|
+
+<h2 id="tocS_ProviderObjectStorageProviderInfo">ProviderObjectStorageProviderInfo</h2>
+<!-- backwards compatibility -->
+<a id="schemaproviderobjectstorageproviderinfo"></a>
+<a id="schema_ProviderObjectStorageProviderInfo"></a>
+<a id="tocSproviderobjectstorageproviderinfo"></a>
+<a id="tocsproviderobjectstorageproviderinfo"></a>
+
+```json
+{
+  "storage_type": "string",
+  "provider_class_name": "string"
+}
+```
+
+DataFusion object storage provider provided by a provider.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|storage_type|string \| null|false|none|none|
+|provider_class_name|string \| null|false|none|none|
 
 <h2 id="tocS_ProviderPluginInfo">ProviderPluginInfo</h2>
 <!-- backwards compatibility -->

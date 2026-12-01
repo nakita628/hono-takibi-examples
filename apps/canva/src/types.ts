@@ -1,6 +1,6 @@
 type GetDesignAnalyticsResponse = {
-  average_view_duration_seconds?: bigint | undefined
-  total_view_duration_seconds?: bigint | undefined
+  average_view_duration_seconds?: bigint
+  total_view_duration_seconds?: bigint
   unique_view_count: bigint
   total_view_count: bigint
 }
@@ -91,6 +91,7 @@ type ErrorCode =
   | 'domain_restricted'
   | 'user_already_member'
 type Error = { code: ErrorCode; message: string }
+type TeamUser = { user_id?: string; team_id?: string; display_name?: string }
 type DesignAnalyticsViewerType = 'editor' | 'commenter' | 'viewer'
 type DesignAnalyticsViewerVisibility =
   | 'shown'
@@ -101,108 +102,83 @@ type DesignAnalyticsViewerVisibility =
 type DesignAnalyticsViewerFormFactor = 'small' | 'large'
 type Viewer = {
   viewer_id: string
-  user?:
-    | {
-        user_id?: string | undefined
-        team_id?: string | undefined
-        display_name?: string | undefined
-      }
-    | undefined
+  user?: TeamUser
   last_viewed_at: bigint
   viewer_type: DesignAnalyticsViewerType
   visibility: DesignAnalyticsViewerVisibility
-  total_view_duration_seconds?: bigint | undefined
-  first_viewed_at?: bigint | undefined
-  pages_viewed?: bigint | undefined
-  form_factor?: DesignAnalyticsViewerFormFactor | undefined
-  device_operating_system?: string | undefined
-  city_country?: string | undefined
-  total_view_count?: bigint | undefined
+  total_view_duration_seconds?: bigint
+  first_viewed_at?: bigint
+  pages_viewed?: bigint
+  form_factor?: DesignAnalyticsViewerFormFactor
+  device_operating_system?: string
+  city_country?: string
+  total_view_count?: bigint
 }
-type GetDesignAnalyticsViewersResponse = { items: Viewer[]; continuation?: string | undefined }
+type GetDesignAnalyticsViewersResponse = { items: Viewer[]; continuation?: string }
 type ViewsAtTime = { count: bigint; bucket_start_at: bigint }
-type GetDesignAnalyticsViewsOverTimeResponse = {
-  items: ViewsAtTime[]
-  continuation?: string | undefined
-}
-type PageViewFilterByViewer = { type: 'by_viewer'; link_id?: string | undefined; viewer_id: string }
+type GetDesignAnalyticsViewsOverTimeResponse = { items: ViewsAtTime[]; continuation?: string }
+type PageViewFilterByViewer = { type: 'by_viewer'; link_id?: string; viewer_id: string }
 type PageViewFilterForEditor = { type: 'for_editor' }
 type PageViewFilterByLink = { type: 'by_link'; link_id: string }
 type PageViewFilter = PageViewFilterByViewer | PageViewFilterForEditor | PageViewFilterByLink
 type GetDesignAnalyticsPageViewsRequest = {
   page_ids: string[]
-  limit?: number | undefined
-  continuation?: string | undefined
-  filter?: PageViewFilter | undefined
+  limit?: number
+  continuation?: string
+  filter?: PageViewFilter
 }
 type PageViewDuration = {
-  page_id?: string | undefined
+  page_id?: string
   total_view_duration_seconds: bigint
-  average_duration_seconds?: number | undefined
-  unique_view_count?: bigint | undefined
+  average_duration_seconds?: number
+  unique_view_count?: bigint
 }
-type GetDesignAnalyticsPageViewsResponse = {
-  items: PageViewDuration[]
-  continuation?: string | undefined
-}
+type GetDesignAnalyticsPageViewsResponse = { items: PageViewDuration[]; continuation?: string }
 type TrackableLink = {
   link_id: string
-  name?: string | undefined
-  total_view_count?: bigint | undefined
-  unique_view_count?: bigint | undefined
-  total_view_duration_seconds?: bigint | undefined
-  average_view_duration_seconds?: bigint | undefined
-  last_viewed_at?: bigint | undefined
+  name?: string
+  total_view_count?: bigint
+  unique_view_count?: bigint
+  total_view_duration_seconds?: bigint
+  average_view_duration_seconds?: bigint
+  last_viewed_at?: bigint
 }
-type GetDesignAnalyticsLinksResponse = { items: TrackableLink[]; continuation?: string | undefined }
-type JsonWebKey = {
-  alg?: string | undefined
-  kid: string
-  kty: string
-  n: string
-  e: string
-  use?: string | undefined
-}
+type GetDesignAnalyticsLinksResponse = { items: TrackableLink[]; continuation?: string }
+type JsonWebKey = { alg?: string; kid: string; kty: string; n: string; e: string; use?: string }
 type GetAppJwksResponse = { keys: JsonWebKey[] }
 type AssetType = 'image' | 'video'
 type ImportStatusState = 'failed' | 'in_progress' | 'success'
 type ImportErrorCode = 'file_too_big' | 'import_failed'
 type ImportError = { code: ImportErrorCode; message: string }
-type ImportStatus = { state: ImportStatusState; error?: ImportError | undefined }
+type ImportStatus = { state: ImportStatusState; error?: ImportError }
 type TeamUserSummary = { user_id: string; team_id: string }
 type Thumbnail = { width: number; height: number; url: string }
-type ImageMetadata = {
-  type: 'image'
-  width?: number | undefined
-  height?: number | undefined
-  smart_tags?: string[] | undefined
-}
-type VideoMetadata = { type: 'video'; width: number; height: number; duration?: number | undefined }
+type ImageMetadata = { type: 'image'; width?: number; height?: number; smart_tags?: string[] }
+type VideoMetadata = { type: 'video'; width: number; height: number; duration?: number }
 type AssetMetadata = ImageMetadata | VideoMetadata
 type Asset = {
   type: AssetType
   id: string
   name: string
   tags: string[]
-  import_status?: ImportStatus | undefined
+  import_status?: ImportStatus
   created_at: bigint
   updated_at: bigint
   owner: TeamUserSummary
-  thumbnail?: Thumbnail | undefined
-  metadata?: AssetMetadata | undefined
+  thumbnail?: Thumbnail
+  metadata?: AssetMetadata
 }
 type GetAssetResponse = { asset: Asset }
-type UpdateAssetRequest = { name?: string | undefined; tags?: string[] | undefined }
+type UpdateAssetRequest = { name?: string; tags?: string[] }
 type UpdateAssetResponse = { asset: Asset }
-type AssetUploadMetadata = { name_base64: string }
 type AssetUploadStatus = 'failed' | 'in_progress' | 'success'
 type AssetUploadErrorCode = 'file_too_big' | 'import_failed' | 'fetch_failed'
 type AssetUploadError = { code: AssetUploadErrorCode; message: string }
 type AssetUploadJob = {
   id: string
   status: AssetUploadStatus
-  error?: AssetUploadError | undefined
-  asset?: Asset | undefined
+  error?: AssetUploadError
+  asset?: Asset
 }
 type CreateAssetUploadJobResponse = { job: AssetUploadJob }
 type GetAssetUploadJobResponse = { job: AssetUploadJob }
@@ -213,16 +189,12 @@ type DatasetImageValue = { type: 'image'; asset_id: string }
 type DatasetVideoValue = { type: 'video'; asset_id: string }
 type DatasetTextValue = { type: 'text'; text: string }
 type ColumnDataType = 'string' | 'number' | 'date' | 'boolean' | 'media' | 'variant'
-type ColumnConfig = { name?: string | undefined; type: ColumnDataType }
-type StringDataTableCell = { type: 'string'; value?: string | undefined }
-type NumberCellMetadata = { formatting?: string | undefined }
-type NumberDataTableCell = {
-  type: 'number'
-  value?: number | undefined
-  metadata?: NumberCellMetadata | undefined
-}
-type BooleanDataTableCell = { type: 'boolean'; value?: boolean | undefined }
-type DateDataTableCell = { type: 'date'; value?: bigint | undefined }
+type ColumnConfig = { name?: string; type: ColumnDataType }
+type StringDataTableCell = { type: 'string'; value?: string }
+type NumberCellMetadata = { formatting?: string }
+type NumberDataTableCell = { type: 'number'; value?: number; metadata?: NumberCellMetadata }
+type BooleanDataTableCell = { type: 'boolean'; value?: boolean }
+type DateDataTableCell = { type: 'date'; value?: bigint }
 type DataTableImageMimeType =
   | 'image/jpeg'
   | 'image/heic'
@@ -236,8 +208,8 @@ type DataTableImageUpload = {
   url: string
   thumbnail_url: string
   mime_type: DataTableImageMimeType
-  width?: number | undefined
-  height?: number | undefined
+  width?: number
+  height?: number
   ai_disclosure: DataTableAiDisclosure
 }
 type DataTableVideoMimeType =
@@ -255,10 +227,10 @@ type DataTableVideoUpload = {
   type: 'video_upload'
   url: string
   thumbnail_image_url: string
-  thumbnail_video_url?: string | undefined
+  thumbnail_video_url?: string
   mime_type: DataTableVideoMimeType
-  width?: number | undefined
-  height?: number | undefined
+  width?: number
+  height?: number
   ai_disclosure: DataTableAiDisclosure
 }
 type DataTableMedia = DataTableImageUpload | DataTableVideoUpload
@@ -270,7 +242,7 @@ type DataTableCell =
   | DateDataTableCell
   | MediaCollectionDataTableCell
 type DataTableRow = { cells: DataTableCell[] }
-type DataTable = { column_configs?: ColumnConfig[] | undefined; rows: DataTableRow[] }
+type DataTable = { column_configs?: ColumnConfig[]; rows: DataTableRow[] }
 type DatasetChartValue = { type: 'chart'; chart_data: DataTable }
 type DatasetSheetValue = { type: 'sheet'; sheet_data: DataTable }
 type DatasetValue =
@@ -282,19 +254,19 @@ type DatasetValue =
 type CreateFromBrandTemplateAutofillJobRequest = {
   type: 'create_from_brand_template'
   brand_template_id: string
-  title?: string | undefined
-  data: { [x: string]: DatasetValue }
+  title?: string
+  data: { [key: string]: DatasetValue }
 }
 type CreateFromDesignAutofillJobRequest = {
   type: 'create_from_design'
   design_id: string
-  title?: string | undefined
-  data: { [x: string]: DatasetValue }
+  title?: string
+  data: { [key: string]: DatasetValue }
 }
 type UpdateDesignAutofillJobRequest = {
   type: 'update_design'
   design_id: string
-  data: { [x: string]: DatasetValue }
+  data: { [key: string]: DatasetValue }
 }
 type CreateDesignAutofillJobRequest =
   | CreateFromBrandTemplateAutofillJobRequest
@@ -304,19 +276,19 @@ type DesignAutofillStatus = 'in_progress' | 'success' | 'failed'
 type DesignLinks = { edit_url: string; view_url: string }
 type DesignSummary = {
   id: string
-  title?: string | undefined
-  url?: string | undefined
-  thumbnail?: Thumbnail | undefined
+  title?: string
+  url?: string
+  thumbnail?: Thumbnail
   urls: DesignLinks
   created_at: bigint
   updated_at: bigint
-  page_count?: number | undefined
+  page_count?: number
 }
 type AutofillTrialInformation = { uses_remaining: number; upgrade_url: string }
 type CreateDesignAutofillJobResult = {
   type: 'create_design'
   design: DesignSummary
-  trial_information?: AutofillTrialInformation | undefined
+  trial_information?: AutofillTrialInformation
 }
 type UpdateDesignAutofillJobResult = { type: 'update_design'; design: DesignSummary }
 type DesignAutofillJobResult = CreateDesignAutofillJobResult | UpdateDesignAutofillJobResult
@@ -331,11 +303,11 @@ type AutofillError = { code: AutofillErrorCode; message: string }
 type DesignAutofillJob = {
   id: string
   status: DesignAutofillStatus
-  result?: DesignAutofillJobResult | undefined
-  error?: AutofillError | undefined
+  result?: DesignAutofillJobResult
+  error?: AutofillError
 }
 type CreateDesignAutofillJobResponse = { job: DesignAutofillJob }
-type FeatureQuotaExceededError = { code: ErrorCode; message: string; upsell_url: string }
+type FeatureQuotaExceededError = Error & { upsell_url: string }
 type GetDesignAutofillJobResponse = { job: DesignAutofillJob }
 type OwnershipType = 'any' | 'owned' | 'shared'
 type SortByType =
@@ -350,11 +322,11 @@ type BrandTemplate = {
   title: string
   view_url: string
   create_url: string
-  thumbnail?: Thumbnail | undefined
+  thumbnail?: Thumbnail
   created_at: bigint
   updated_at: bigint
 }
-type ListBrandTemplatesResponse = { continuation?: string | undefined; items: BrandTemplate[] }
+type ListBrandTemplatesResponse = { continuation?: string; items: BrandTemplate[] }
 type PublishBrandTemplateRequest = { design_id: string }
 type PublishBrandTemplateResponse = { brand_template: BrandTemplate }
 type GetBrandTemplateResponse = { brand_template: BrandTemplate }
@@ -363,68 +335,63 @@ type TextDataField = { type: 'text' }
 type ChartDataField = { type: 'chart' }
 type SheetDataField = { type: 'sheet' }
 type DataField = ImageDataField | TextDataField | ChartDataField | SheetDataField
-type GetBrandTemplateDatasetResponse = { dataset?: { [x: string]: DataField } | undefined }
+type GetBrandTemplateDatasetResponse = { dataset?: { [key: string]: DataField } }
 type DesignCommentObjectInput = { type: 'design'; design_id: string }
 type CommentObjectInput = DesignCommentObjectInput
 type CreateCommentRequest = {
   attached_to: CommentObjectInput
   message: string
-  assignee_id?: string | undefined
+  assignee_id?: string
 }
 type DesignCommentObject = { type: 'design'; design_id: string }
 type CommentObject = DesignCommentObject
-type User = { id: string; display_name?: string | undefined }
-type TeamUser = {
-  user_id?: string | undefined
-  team_id?: string | undefined
-  display_name?: string | undefined
-}
+type User = { id: string; display_name?: string }
 type ParentComment = {
   type: 'parent'
   id: string
-  attached_to?: CommentObject | undefined
+  attached_to?: CommentObject
   message: string
   author: User
-  created_at?: bigint | undefined
-  updated_at?: bigint | undefined
-  mentions: { [x: string]: TeamUser }
-  assignee?: User | undefined
-  resolver?: User | undefined
+  created_at?: bigint
+  updated_at?: bigint
+  mentions: { [key: string]: TeamUser }
+  assignee?: User
+  resolver?: User
 }
 type CreateCommentResponse = { comment: ParentComment }
-type CommentContent = { plaintext: string; markdown?: string | undefined }
+type CommentContent = { plaintext: string; markdown?: string }
 type UserMention = { tag: string; user: TeamUser }
 type Reply = {
   id: string
   design_id: string
   thread_id: string
-  author?: User | undefined
+  author?: User
   content: CommentContent
-  mentions: { [x: string]: UserMention }
+  mentions: { [key: string]: UserMention }
   created_at: bigint
   updated_at: bigint
 }
-type ListRepliesResponse = { continuation?: string | undefined; items: Reply[] }
+type ListRepliesResponse = { continuation?: string; items: Reply[] }
 type CreateReplyV2Request = { message_plaintext: string }
 type CreateReplyV2Response = { reply: Reply }
 type ReplyComment = {
   type: 'reply'
   id: string
-  attached_to?: CommentObject | undefined
+  attached_to?: CommentObject
   message: string
   author: User
-  created_at?: bigint | undefined
-  updated_at?: bigint | undefined
-  mentions: { [x: string]: TeamUser }
+  created_at?: bigint
+  updated_at?: bigint
+  mentions: { [key: string]: TeamUser }
   thread_id: string
 }
 type Comment = ParentComment | ReplyComment
 type CommentThreadType = {
   type: 'comment'
   content: CommentContent
-  mentions: { [x: string]: UserMention }
-  assignee?: User | undefined
-  resolver?: User | undefined
+  mentions: { [key: string]: UserMention }
+  assignee?: User
+  resolver?: User
 }
 type AddSuggestedEdit = { type: 'add'; text: string }
 type DeleteSuggestedEdit = { type: 'delete'; text: string }
@@ -461,13 +428,13 @@ type Thread = {
   id: string
   design_id: string
   thread_type: ThreadType
-  author?: User | undefined
+  author?: User
   created_at: bigint
   updated_at: bigint
 }
-type GetThreadResponse = { comment?: Comment | undefined; thread?: Thread | undefined }
+type GetThreadResponse = { comment?: Comment; thread?: Thread }
 type GetReplyResponse = { reply: Reply }
-type CreateThreadRequest = { message_plaintext: string; assignee_id?: string | undefined }
+type CreateThreadRequest = { message_plaintext: string; assignee_id?: string }
 type CreateThreadResponse = { thread: Thread }
 type EdDsaJwk = { kid: string; kty: string; crv: string; x: string }
 type GetSigningPublicKeysResponse = { keys: EdDsaJwk[] }
@@ -481,35 +448,31 @@ type DesignTypeOutputName =
   | 'unknown'
 type Design = {
   id: string
-  title?: string | undefined
+  title?: string
   owner: TeamUserSummary
-  thumbnail?: Thumbnail | undefined
+  thumbnail?: Thumbnail
   urls: DesignLinks
   created_at: bigint
   updated_at: bigint
-  page_count?: number | undefined
+  page_count?: number
   design_types: DesignTypeOutputName[]
 }
-type GetListDesignResponse = { continuation?: string | undefined; items: Design[] }
+type GetListDesignResponse = { continuation?: string; items: Design[] }
 type PresetDesignTypeName = 'doc' | 'email' | 'presentation' | 'whiteboard'
 type PresetDesignTypeInput = { type: 'preset'; name: PresetDesignTypeName }
 type CustomDesignTypeInput = { type: 'custom'; width: number; height: number }
 type DesignTypeInput = PresetDesignTypeInput | CustomDesignTypeInput
 type DesignTypeCreateDesignRequest = {
   type: 'type_and_asset'
-  design_type?: DesignTypeInput | undefined
-  asset_id?: string | undefined
-  title?: string | undefined
+  design_type?: DesignTypeInput
+  asset_id?: string
+  title?: string
 }
-type DesignCreateDesignRequest = {
-  type: 'design'
-  design_id: string
-  page_numbers?: number[] | undefined
-}
+type DesignCreateDesignRequest = { type: 'design'; design_id: string; page_numbers?: number[] }
 type BrandTemplateCreateDesignRequest = {
   type: 'brand_template'
   brand_template_id: string
-  page_numbers?: number[] | undefined
+  page_numbers?: number[]
 }
 type CreateDesignRequest =
   | DesignTypeCreateDesignRequest
@@ -519,38 +482,38 @@ type CreateDesignResponse = { design: Design }
 type GetDesignResponse = { design: Design }
 type PageDimensions = { width: number; height: number }
 type DesignPage = {
-  id?: string | undefined
+  id?: string
   index: number
   page_number: number
-  dimensions?: PageDimensions | undefined
-  thumbnail?: Thumbnail | undefined
+  dimensions?: PageDimensions
+  thumbnail?: Thumbnail
   design_type: DesignTypeOutputName
 }
 type GetDesignPagesResponse = { items: DesignPage[] }
-type PdfExportFormatOption = { page_numbers?: number[] | undefined }
-type JpgExportFormatOption = { page_numbers?: number[] | undefined }
-type PngExportFormatOption = { page_numbers?: number[] | undefined }
-type SvgExportFormatOption = { page_numbers?: number[] | undefined }
-type PptxExportFormatOption = { page_numbers?: number[] | undefined }
-type GifExportFormatOption = { page_numbers?: number[] | undefined }
-type Mp4ExportFormatOption = { page_numbers?: number[] | undefined }
-type HtmlBundleExportFormatOption = { page_numbers?: number[] | undefined }
-type HtmlStandaloneExportFormatOption = { page_numbers?: number[] | undefined }
-type CsvExportFormatOption = { page_numbers?: number[] | undefined }
+type PdfExportFormatOption = { page_numbers?: number[] }
+type JpgExportFormatOption = { page_numbers?: number[] }
+type PngExportFormatOption = { page_numbers?: number[] }
+type SvgExportFormatOption = { page_numbers?: number[] }
+type PptxExportFormatOption = { page_numbers?: number[] }
+type GifExportFormatOption = { page_numbers?: number[] }
+type Mp4ExportFormatOption = { page_numbers?: number[] }
+type HtmlBundleExportFormatOption = { page_numbers?: number[] }
+type HtmlStandaloneExportFormatOption = { page_numbers?: number[] }
+type CsvExportFormatOption = { page_numbers?: number[] }
 type ExportFormatOptions = {
-  pdf?: PdfExportFormatOption | undefined
-  jpg?: JpgExportFormatOption | undefined
-  png?: PngExportFormatOption | undefined
-  svg?: SvgExportFormatOption | undefined
-  pptx?: PptxExportFormatOption | undefined
-  gif?: GifExportFormatOption | undefined
-  mp4?: Mp4ExportFormatOption | undefined
-  html_bundle?: HtmlBundleExportFormatOption | undefined
-  html_standalone?: HtmlStandaloneExportFormatOption | undefined
-  csv?: CsvExportFormatOption | undefined
+  pdf?: PdfExportFormatOption
+  jpg?: JpgExportFormatOption
+  png?: PngExportFormatOption
+  svg?: SvgExportFormatOption
+  pptx?: PptxExportFormatOption
+  gif?: GifExportFormatOption
+  mp4?: Mp4ExportFormatOption
+  html_bundle?: HtmlBundleExportFormatOption
+  html_standalone?: HtmlStandaloneExportFormatOption
+  csv?: CsvExportFormatOption
 }
 type GetDesignExportFormatsResponse = { formats: ExportFormatOptions }
-type GetDesignDatasetResponse = { dataset?: { [x: string]: DataField } | undefined }
+type GetDesignDatasetResponse = { dataset?: { [key: string]: DataField } }
 type PrintPartnerDesignDimensionsUnits = 'in' | 'cm' | 'mm'
 type PrintPartnerDesignDimensions = {
   width: number
@@ -560,7 +523,7 @@ type PrintPartnerDesignDimensions = {
 type PrintPartnerDimensionsDesignSource = {
   type: 'dimensions'
   dimensions: PrintPartnerDesignDimensions
-  product_type?: string | undefined
+  product_type?: string
 }
 type PrintPartnerProductIdDesignSource = { type: 'partner_product_id'; partner_product_id: string }
 type PrintPartnerDesignSource =
@@ -568,24 +531,25 @@ type PrintPartnerDesignSource =
   | PrintPartnerProductIdDesignSource
 type CreatePrintPartnerDesignRequest = {
   design_source: PrintPartnerDesignSource
-  title?: string | undefined
-  bleed?: number | undefined
-  min_pages?: number | undefined
-  max_pages?: number | undefined
+  title?: string
+  bleed?: number
+  min_pages?: number
+  max_pages?: number
 }
 type CreatePrintPartnerDesignResponse = { design: Design }
 type GetPrintPartnerDesignResponse = { design: Design }
 type DesignGenerationDesignTypeV2 = 'preset'
 type DesignGenerationDesignTypeNameV2 = 'doc' | 'presentation'
-type DesignGenerationOutlineSectionV2 = {
-  title: string
-  description?: string | undefined
-  points?: string[] | undefined
+type DesignGenerationDesignTypeInputV2 = {
+  type: DesignGenerationDesignTypeV2
+  name: DesignGenerationDesignTypeNameV2
 }
+type DesignGenerationOutlineSectionV2 = { title: string; description?: string; points?: string[] }
+type DesignGenerationOutlineV2 = { sections: DesignGenerationOutlineSectionV2[] }
 type CreateDesignGenerationJobRequestV2 = {
   brief: string
-  design_type: { type: DesignGenerationDesignTypeV2; name: DesignGenerationDesignTypeNameV2 }
-  outline?: { sections: DesignGenerationOutlineSectionV2[] } | undefined
+  design_type: DesignGenerationDesignTypeInputV2
+  outline?: DesignGenerationOutlineV2
 }
 type DesignGenerationJobStatusV2 = 'failed' | 'in_progress' | 'success'
 type DesignGenerationJobResultV2 = { design: DesignSummary }
@@ -594,12 +558,11 @@ type DesignGenerationJobErrorV2 = { code: DesignGenerationJobErrorCodeV2; messag
 type DesignGenerationJobV2 = {
   id: string
   status: DesignGenerationJobStatusV2
-  result?: DesignGenerationJobResultV2 | undefined
-  error?: DesignGenerationJobErrorV2 | undefined
+  result?: DesignGenerationJobResultV2
+  error?: DesignGenerationJobErrorV2
 }
 type CreateDesignGenerationJobResponseV2 = { job: DesignGenerationJobV2 }
 type GetDesignGenerationJobResponseV2 = { job: DesignGenerationJobV2 }
-type DesignImportMetadata = { title_base64: string; mime_type?: string | undefined }
 type DesignImportStatus = 'failed' | 'in_progress' | 'success'
 type DesignImportJobResult = { designs: DesignSummary[] }
 type DesignImportErrorCode =
@@ -613,16 +576,16 @@ type DesignImportError = { code: DesignImportErrorCode; message: string }
 type DesignImportJob = {
   id: string
   status: DesignImportStatus
-  result?: DesignImportJobResult | undefined
-  error?: DesignImportError | undefined
+  result?: DesignImportJobResult
+  error?: DesignImportError
 }
 type CreateDesignImportJobResponse = { job: DesignImportJob }
 type GetDesignImportJobResponse = { job: DesignImportJob }
-type CreateUrlImportJobRequest = { title: string; url: string; mime_type?: string | undefined }
+type CreateUrlImportJobRequest = { title: string; url: string; mime_type?: string }
 type CreateUrlImportJobResponse = { job: DesignImportJob }
 type GetUrlImportJobResponse = { job: DesignImportJob }
 type ImageSource = { asset_id: string }
-type CreateImageToDesignImportJobRequest = { image: ImageSource; title?: string | undefined }
+type CreateImageToDesignImportJobRequest = { image: ImageSource; title?: string }
 type ImageToDesignImportJobResult = { design: DesignSummary }
 type ImageToDesignImportErrorCode =
   | 'bad_input'
@@ -634,8 +597,8 @@ type ImageToDesignImportError = { code: ImageToDesignImportErrorCode; message: s
 type ImageToDesignImportJob = {
   id: string
   status: DesignImportStatus
-  result?: ImageToDesignImportJobResult | undefined
-  error?: ImageToDesignImportError | undefined
+  result?: ImageToDesignImportJobResult
+  error?: ImageToDesignImportError
 }
 type CreateImageToDesignImportJobResponse = { job: ImageToDesignImportJob }
 type GetImageToDesignImportJobResponse = { job: ImageToDesignImportJob }
@@ -643,35 +606,35 @@ type ExportQuality = 'regular' | 'pro'
 type ExportPageSize = 'a4' | 'a3' | 'letter' | 'legal'
 type PdfExportFormat = {
   type: 'pdf'
-  export_quality?: ExportQuality | undefined
-  size?: ExportPageSize | undefined
-  pages?: number[] | undefined
+  export_quality?: ExportQuality
+  size?: ExportPageSize
+  pages?: number[]
 }
 type JpgExportFormat = {
   type: 'jpg'
-  export_quality?: ExportQuality | undefined
+  export_quality?: ExportQuality
   quality: number
-  height?: number | undefined
-  width?: number | undefined
-  pages?: number[] | undefined
+  height?: number
+  width?: number
+  pages?: number[]
 }
 type PngExportFormat = {
   type: 'png'
-  export_quality?: ExportQuality | undefined
-  height?: number | undefined
-  width?: number | undefined
-  lossless?: boolean | undefined
-  transparent_background?: boolean | undefined
-  as_single_image?: boolean | undefined
-  pages?: number[] | undefined
+  export_quality?: ExportQuality
+  height?: number
+  width?: number
+  lossless?: boolean
+  transparent_background?: boolean
+  as_single_image?: boolean
+  pages?: number[]
 }
-type PptxExportFormat = { type: 'pptx'; pages?: number[] | undefined }
+type PptxExportFormat = { type: 'pptx'; pages?: number[] }
 type GifExportFormat = {
   type: 'gif'
-  export_quality?: ExportQuality | undefined
-  height?: number | undefined
-  width?: number | undefined
-  pages?: number[] | undefined
+  export_quality?: ExportQuality
+  height?: number
+  width?: number
+  pages?: number[]
 }
 type Mp4ExportQuality =
   | 'horizontal_480p'
@@ -684,13 +647,13 @@ type Mp4ExportQuality =
   | 'vertical_4k'
 type Mp4ExportFormat = {
   type: 'mp4'
-  export_quality?: ExportQuality | undefined
+  export_quality?: ExportQuality
   quality: Mp4ExportQuality
-  pages?: number[] | undefined
+  pages?: number[]
 }
-type HtmlBundleExportFormat = { type: 'html_bundle'; pages?: number[] | undefined }
-type HtmlStandaloneExportFormat = { type: 'html_standalone'; pages?: number[] | undefined }
-type CsvExportFormat = { type: 'csv'; pages?: number[] | undefined }
+type HtmlBundleExportFormat = { type: 'html_bundle'; pages?: number[] }
+type HtmlStandaloneExportFormat = { type: 'html_standalone'; pages?: number[] }
+type CsvExportFormat = { type: 'csv'; pages?: number[] }
 type ExportFormat =
   | PdfExportFormat
   | JpgExportFormat
@@ -705,25 +668,20 @@ type CreateDesignExportJobRequest = { design_id: string; format: ExportFormat }
 type DesignExportStatus = 'failed' | 'in_progress' | 'success'
 type ExportErrorCode = 'license_required' | 'approval_required' | 'internal_failure'
 type ExportError = { code: ExportErrorCode; message: string }
-type ExportJob = {
-  id: string
-  status: DesignExportStatus
-  urls?: string[] | undefined
-  error?: ExportError | undefined
-}
+type ExportJob = { id: string; status: DesignExportStatus; urls?: string[]; error?: ExportError }
 type CreateDesignExportJobResponse = { job: ExportJob }
 type PrintPartnerExportDimensionsUnits = 'px' | 'in' | 'cm' | 'mm'
 type PrintPartnerExportDimensions = {
-  width?: number | undefined
-  height?: number | undefined
-  units?: PrintPartnerExportDimensionsUnits | undefined
+  width?: number
+  height?: number
+  units?: PrintPartnerExportDimensionsUnits
 }
 type PrintPartnerPdfExportFormat = {
   type: 'pdf'
-  bleed?: number | undefined
-  crop_marks?: boolean | undefined
-  cmyk?: boolean | undefined
-  pdfx?: boolean | undefined
+  bleed?: number
+  crop_marks?: boolean
+  cmyk?: boolean
+  pdfx?: boolean
 }
 type PrintPartnerJpgExportFormat = { type: 'jpg' }
 type PrintPartnerPngExportFormat = { type: 'png' }
@@ -733,9 +691,9 @@ type PrintPartnerExportFormat =
   | PrintPartnerPngExportFormat
 type CreatePrintPartnerDesignExportJobRequest = {
   design_id: string
-  dimensions?: PrintPartnerExportDimensions | undefined
+  dimensions?: PrintPartnerExportDimensions
   format: PrintPartnerExportFormat
-  pages?: number[] | undefined
+  pages?: number[]
 }
 type CreatePrintPartnerDesignExportJobResponse = { job: ExportJob }
 type GetDesignExportJobResponse = { job: ExportJob }
@@ -744,12 +702,11 @@ type Folder = {
   name: string
   created_at: bigint
   updated_at: bigint
-  thumbnail?: Thumbnail | undefined
+  thumbnail?: Thumbnail
 }
 type GetFolderResponse = { folder: Folder }
 type UpdateFolderRequest = { name: string }
-type UpdateFolderResponse = { folder?: Folder | undefined }
-type FolderItemType = 'design' | 'folder' | 'image' | 'brand_template'
+type UpdateFolderResponse = { folder?: Folder }
 type FolderItemSortBy =
   | 'created_ascending'
   | 'created_descending'
@@ -767,7 +724,7 @@ type AssetSummary = {
   tags: string[]
   created_at: bigint
   updated_at: bigint
-  thumbnail?: Thumbnail | undefined
+  thumbnail?: Thumbnail
 }
 type ImageItem = { type: 'image'; image: AssetSummary }
 type BrandTemplateSummary = {
@@ -775,16 +732,16 @@ type BrandTemplateSummary = {
   title: string
   view_url: string
   create_url: string
-  thumbnail?: Thumbnail | undefined
+  thumbnail?: Thumbnail
   created_at: bigint
   updated_at: bigint
 }
 type BrandTemplateItem = { type: 'brand_template'; brand_template: BrandTemplateSummary }
 type FolderItemSummary = FolderItem | DesignItem | ImageItem | BrandTemplateItem
-type ListFolderItemsResponse = { items: FolderItemSummary[]; continuation?: string | undefined }
+type ListFolderItemsResponse = { items: FolderItemSummary[]; continuation?: string }
 type MoveFolderItemRequest = { to_folder_id: string; item_id: string }
 type CreateFolderRequest = { name: string; parent_folder_id: string }
-type CreateFolderResponse = { folder?: Folder | undefined }
+type CreateFolderResponse = { folder?: Folder }
 type ImageGenerationAspectRatio =
   | 'square'
   | 'landscape'
@@ -799,32 +756,17 @@ type ImageGenerationAspectRatio =
   | 'portrait_1_2'
 type ImageGenerationModel = 'craft_v1_2k' | 'lucid_origin' | 'z_image_turbo'
 type NoneImageGenerationAssetUpload = { type: 'none' }
-type UploadImageGenerationAssetUpload = { type: 'upload'; asset_name?: string | undefined }
+type UploadImageGenerationAssetUpload = { type: 'upload'; asset_name?: string }
 type ImageGenerationAssetUpload = NoneImageGenerationAssetUpload | UploadImageGenerationAssetUpload
 type CreateImageGenerationJobRequest = {
   prompt: string
-  aspect_ratio?: ImageGenerationAspectRatio | undefined
-  model?: ImageGenerationModel | undefined
+  aspect_ratio?: ImageGenerationAspectRatio
+  model?: ImageGenerationModel
   idempotency_key: string
-  asset_upload?: ImageGenerationAssetUpload | undefined
+  asset_upload?: ImageGenerationAssetUpload
 }
 type ImageGenerationJobStatus = 'failed' | 'in_progress' | 'success'
-type GeneratedImage = {
-  url: string
-  asset?:
-    | {
-        type: AssetType
-        id: string
-        name: string
-        tags: string[]
-        created_at: bigint
-        updated_at: bigint
-        thumbnail?: Thumbnail | undefined
-      }
-    | undefined
-  width: number
-  height: number
-}
+type GeneratedImage = { url: string; asset?: AssetSummary; width: number; height: number }
 type ImageGenerationJobResult = { image: GeneratedImage }
 type ImageGenerationErrorCode =
   | 'unsafe_input'
@@ -836,54 +778,45 @@ type ImageGenerationError = { code: ImageGenerationErrorCode; message: string }
 type ImageGenerationJob = {
   id: string
   status: ImageGenerationJobStatus
-  result?: ImageGenerationJobResult | undefined
-  error?: ImageGenerationError | undefined
+  result?: ImageGenerationJobResult
+  error?: ImageGenerationError
 }
-type CreateImageGenerationJobResponse = { job: ImageGenerationJob }
+type ImageGenerationModelExpiry = { model: ImageGenerationModel; expires_at: bigint }
+type CreateImageGenerationJobResponse = {
+  job: ImageGenerationJob
+  model_expiry?: ImageGenerationModelExpiry
+}
 type GetImageGenerationJobResponse = { job: ImageGenerationJob }
 type BackgroundRemovalImageTransformation = { type: 'background_removal' }
 type ImageTransformationType = BackgroundRemovalImageTransformation
 type CreateImageTransformationJobRequest = {
   asset_id: string
-  name?: string | undefined
+  name?: string
   transformations: ImageTransformationType[]
+  idempotency_key?: string
 }
 type ImageTransformationJobStatus = 'failed' | 'in_progress' | 'success'
-type ImageTransformationJobResult = {
-  asset: {
-    type: AssetType
-    id: string
-    name: string
-    tags: string[]
-    import_status?: ImportStatus | undefined
-    created_at: bigint
-    updated_at: bigint
-    owner: TeamUserSummary
-    thumbnail?: Thumbnail | undefined
-    metadata?: AssetMetadata | undefined
-  }
-  url?: string | undefined
-}
+type ImageTransformationJobResult = { asset: Asset; url?: string }
 type ImageTransformationErrorCode = 'no_foreground_found' | 'quota_exceeded' | 'internal_error'
 type ImageTransformationError = { code: ImageTransformationErrorCode; message: string }
 type ImageTransformationJob = {
-  id?: string | undefined
+  id?: string
   status: ImageTransformationJobStatus
-  result?: ImageTransformationJobResult | undefined
-  error?: ImageTransformationError | undefined
+  result?: ImageTransformationJobResult
+  error?: ImageTransformationError
 }
 type CreateImageTransformationJobResponse = { job: ImageTransformationJob }
 type GetImageTransformationJobResponse = { job: ImageTransformationJob }
 type DesignMergeSourceForInsertPagesOperation = {
   type: 'design'
   design_id: string
-  page_numbers?: number[] | undefined
+  page_numbers?: number[]
 }
 type MergeSourceForInsertPagesOperation = DesignMergeSourceForInsertPagesOperation
 type InsertPagesDesignMergeOperation = {
   type: 'insert_pages'
   source: MergeSourceForInsertPagesOperation
-  after_page_number?: number | undefined
+  after_page_number?: number
 }
 type MovePagesDesignMergeOperation = {
   type: 'move_pages'
@@ -904,7 +837,7 @@ type ModifyDesignCreateDesignMergeJobRequest = {
   type: 'modify_existing_design'
   design_id: string
   operations: DesignMergeOperation[]
-  title?: string | undefined
+  title?: string
 }
 type CreateDesignMergeJobRequest =
   | NewDesignCreateDesignMergeJobRequest
@@ -920,8 +853,8 @@ type DesignMergeError = { code: DesignMergeErrorCode; message: string }
 type DesignMergeJob = {
   id: string
   status: DesignMergeJobStatus
-  result?: DesignMergeJobResult | undefined
-  error?: DesignMergeError | undefined
+  result?: DesignMergeJobResult
+  error?: DesignMergeError
 }
 type CreateDesignMergeJobResponse = { job: DesignMergeJob }
 type GetDesignMergeJobResponse = { job: DesignMergeJob }
@@ -929,22 +862,22 @@ type ExchangeAuthCodeRequest = {
   grant_type: 'authorization_code'
   code_verifier: string
   code: string
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  redirect_uri?: string | undefined
+  client_id?: string
+  client_secret?: string
+  redirect_uri?: string
 }
 type ExchangeRefreshTokenRequest = {
   grant_type: 'refresh_token'
-  client_id?: string | undefined
-  client_secret?: string | undefined
+  client_id?: string
+  client_secret?: string
   refresh_token: string
-  scope?: string | undefined
+  scope?: string
 }
 type ExchangeClientCredentialsRequest = {
   grant_type: 'client_credentials'
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  scope?: string | undefined
+  client_id?: string
+  client_secret?: string
+  scope?: string
 }
 type ExchangeAccessTokenRequest =
   | ExchangeAuthCodeRequest
@@ -955,46 +888,35 @@ type ExchangeAccessTokenResponse = {
   refresh_token: string
   token_type: string
   expires_in: bigint
-  scope?: string | undefined
+  scope?: string
 }
 type OauthError = { error: ErrorCode; error_description: string }
-type IntrospectTokenRequest = {
-  token: string
-  client_id?: string | undefined
-  client_secret?: string | undefined
-}
+type IntrospectTokenRequest = { token: string; client_id?: string; client_secret?: string }
 type IntrospectTokenResponse = {
   active: boolean
-  scope?: string | undefined
-  client?: string | undefined
-  exp?: bigint | undefined
-  iat?: bigint | undefined
-  nbf?: bigint | undefined
-  jti?: string | undefined
-  sub?: string | undefined
+  scope?: string
+  client?: string
+  exp?: bigint
+  iat?: bigint
+  nbf?: bigint
+  jti?: string
+  sub?: string
 }
-type RevokeTokensRequest = {
-  token: string
-  client_id?: string | undefined
-  client_secret?: string | undefined
-}
-type RevokeTokensResponse = { [x: string]: unknown }
+type RevokeTokensRequest = { token: string; client_id?: string; client_secret?: string }
+type RevokeTokensResponse = { [key: string]: unknown }
 type JsonWebKeySet = { keys: JsonWebKey[] }
 type UserInfoResponse = {
   sub: string
-  name?: string | undefined
-  given_name?: string | undefined
-  family_name?: string | undefined
-  email?: string | undefined
-  email_verified?: boolean | undefined
+  name?: string
+  given_name?: string
+  family_name?: string
+  email?: string
+  email_verified?: boolean
 }
 type CreateDesignResizeJobRequest = { design_id: string; design_type: DesignTypeInput }
 type DesignResizeStatus = 'in_progress' | 'success' | 'failed'
 type TrialInformation = { uses_remaining: number; upgrade_url: string }
-type DesignResizeJobResult = {
-  design: DesignSummary
-  trial_information?: TrialInformation | undefined
-}
+type DesignResizeJobResult = { design: DesignSummary; trial_information?: TrialInformation }
 type DesignResizeErrorCode =
   | 'thumbnail_generation_error'
   | 'design_resize_error'
@@ -1004,8 +926,8 @@ type DesignResizeError = { code: DesignResizeErrorCode; message: string }
 type DesignResizeJob = {
   id: string
   status: DesignResizeStatus
-  result?: DesignResizeJobResult | undefined
-  error?: DesignResizeError | undefined
+  result?: DesignResizeJobResult
+  error?: DesignResizeError
 }
 type CreateDesignResizeJobResponse = { job: DesignResizeJob }
 type GetDesignResizeJobResponse = { job: DesignResizeJob }
@@ -1021,8 +943,8 @@ type Capability =
   | 'image_to_design_imports'
   | 'resize'
   | 'team_restricted_app'
-type GetUserCapabilitiesResponse = { capabilities?: Capability[] | undefined }
-type UserProfile = { display_name?: string | undefined }
+type GetUserCapabilitiesResponse = { capabilities?: Capability[] }
+type UserProfile = { display_name?: string }
 type UserProfileResponse = { profile: UserProfile }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -1078,10 +1000,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                link_id?: string | undefined
-                first_viewed_after?: bigint | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                link_id?: string
+                first_viewed_after?: unknown
+                limit?: unknown
+                continuation?: string
               }
             }
             output: GetDesignAnalyticsViewersResponse
@@ -1091,10 +1013,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                link_id?: string | undefined
-                first_viewed_after?: bigint | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                link_id?: string
+                first_viewed_after?: unknown
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1104,10 +1026,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                link_id?: string | undefined
-                first_viewed_after?: bigint | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                link_id?: string
+                first_viewed_after?: unknown
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1117,10 +1039,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                link_id?: string | undefined
-                first_viewed_after?: bigint | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                link_id?: string
+                first_viewed_after?: unknown
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1130,10 +1052,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                link_id?: string | undefined
-                first_viewed_after?: bigint | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                link_id?: string
+                first_viewed_after?: unknown
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1143,10 +1065,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                link_id?: string | undefined
-                first_viewed_after?: bigint | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                link_id?: string
+                first_viewed_after?: unknown
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1156,10 +1078,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                link_id?: string | undefined
-                first_viewed_after?: bigint | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                link_id?: string
+                first_viewed_after?: unknown
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1173,11 +1095,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                start_time?: bigint | undefined
-                end_time?: bigint | undefined
-                timezone?: string | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                start_time?: unknown
+                end_time?: unknown
+                timezone?: string
+                limit?: unknown
+                continuation?: string
               }
             }
             output: GetDesignAnalyticsViewsOverTimeResponse
@@ -1187,11 +1109,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                start_time?: bigint | undefined
-                end_time?: bigint | undefined
-                timezone?: string | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                start_time?: unknown
+                end_time?: unknown
+                timezone?: string
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1201,11 +1123,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                start_time?: bigint | undefined
-                end_time?: bigint | undefined
-                timezone?: string | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                start_time?: unknown
+                end_time?: unknown
+                timezone?: string
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1215,11 +1137,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                start_time?: bigint | undefined
-                end_time?: bigint | undefined
-                timezone?: string | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                start_time?: unknown
+                end_time?: unknown
+                timezone?: string
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1229,11 +1151,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                start_time?: bigint | undefined
-                end_time?: bigint | undefined
-                timezone?: string | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                start_time?: unknown
+                end_time?: unknown
+                timezone?: string
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1243,11 +1165,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                start_time?: bigint | undefined
-                end_time?: bigint | undefined
-                timezone?: string | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                start_time?: unknown
+                end_time?: unknown
+                timezone?: string
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1257,11 +1179,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { designId: string } } & {
               query: {
-                start_time?: bigint | undefined
-                end_time?: bigint | undefined
-                timezone?: string | undefined
-                limit?: number | undefined
-                continuation?: string | undefined
+                start_time?: unknown
+                end_time?: unknown
+                timezone?: string
+                limit?: unknown
+                continuation?: string
               }
             }
             output: Error
@@ -1320,7 +1242,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { designId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: GetDesignAnalyticsLinksResponse
             outputFormat: 'json'
@@ -1328,7 +1250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1336,7 +1258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1344,7 +1266,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1352,7 +1274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1360,7 +1282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1368,7 +1290,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1464,13 +1386,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/asset-uploads': {
       $post:
         | {
-            input: { header: { 'Asset-Upload-Metadata': AssetUploadMetadata } } & { json: File }
+            input: { header: { 'Asset-Upload-Metadata': unknown } }
             output: CreateAssetUploadJobResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Asset-Upload-Metadata': AssetUploadMetadata } } & { json: File }
+            input: { header: { 'Asset-Upload-Metadata': unknown } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -1589,12 +1511,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                limit?: number | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                dataset?: DatasetFilter | undefined
+                query?: string
+                continuation?: string
+                limit?: unknown
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                dataset?: DatasetFilter
               }
             }
             output: ListBrandTemplatesResponse
@@ -1604,12 +1526,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                limit?: number | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                dataset?: DatasetFilter | undefined
+                query?: string
+                continuation?: string
+                limit?: unknown
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                dataset?: DatasetFilter
               }
             }
             output: Error
@@ -1619,12 +1541,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                limit?: number | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                dataset?: DatasetFilter | undefined
+                query?: string
+                continuation?: string
+                limit?: unknown
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                dataset?: DatasetFilter
               }
             }
             output: Error
@@ -1634,12 +1556,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                limit?: number | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                dataset?: DatasetFilter | undefined
+                query?: string
+                continuation?: string
+                limit?: unknown
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                dataset?: DatasetFilter
               }
             }
             output: Error
@@ -1773,7 +1695,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { designId: string; threadId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: ListRepliesResponse
             outputFormat: 'json'
@@ -1781,7 +1703,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string; threadId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1789,7 +1711,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string; threadId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1797,7 +1719,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string; threadId: string } } & {
-              query: { limit?: number | undefined; continuation?: string | undefined }
+              query: { limit?: unknown; continuation?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1947,11 +1869,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                limit?: number | undefined
+                query?: string
+                continuation?: string
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                limit?: unknown
               }
             }
             output: GetListDesignResponse
@@ -1961,11 +1883,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                limit?: number | undefined
+                query?: string
+                continuation?: string
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                limit?: unknown
               }
             }
             output: Error
@@ -1975,11 +1897,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                limit?: number | undefined
+                query?: string
+                continuation?: string
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                limit?: unknown
               }
             }
             output: Error
@@ -1989,11 +1911,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                continuation?: string | undefined
-                ownership?: OwnershipType | undefined
-                sort_by?: SortByType | undefined
-                limit?: number | undefined
+                query?: string
+                continuation?: string
+                ownership?: OwnershipType
+                sort_by?: SortByType
+                limit?: unknown
               }
             }
             output: Error
@@ -2046,7 +1968,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { designId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: GetDesignPagesResponse
             outputFormat: 'json'
@@ -2054,7 +1976,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2062,7 +1984,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2070,7 +1992,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2078,7 +2000,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: { offset?: number | undefined; limit?: number | undefined }
+              query: { offset?: unknown; limit?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2186,11 +2108,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { designId: string } } & {
-              query: {
-                bleed?: number | undefined
-                min_pages?: number | undefined
-                max_pages?: number | undefined
-              }
+              query: { bleed?: unknown; min_pages?: unknown; max_pages?: unknown }
             }
             output: GetPrintPartnerDesignResponse
             outputFormat: 'json'
@@ -2198,11 +2116,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: {
-                bleed?: number | undefined
-                min_pages?: number | undefined
-                max_pages?: number | undefined
-              }
+              query: { bleed?: unknown; min_pages?: unknown; max_pages?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2210,11 +2124,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: {
-                bleed?: number | undefined
-                min_pages?: number | undefined
-                max_pages?: number | undefined
-              }
+              query: { bleed?: unknown; min_pages?: unknown; max_pages?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2222,11 +2132,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { designId: string } } & {
-              query: {
-                bleed?: number | undefined
-                min_pages?: number | undefined
-                max_pages?: number | undefined
-              }
+              query: { bleed?: unknown; min_pages?: unknown; max_pages?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2299,13 +2205,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/imports': {
       $post:
         | {
-            input: { header: { 'Import-Metadata': DesignImportMetadata } } & { json: File }
+            input: { header: { 'Import-Metadata': unknown } }
             output: CreateDesignImportJobResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Import-Metadata': DesignImportMetadata } } & { json: File }
+            input: { header: { 'Import-Metadata': unknown } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2627,11 +2533,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folderId: string } } & {
               query: {
-                continuation?: string | undefined
-                limit?: number | undefined
-                item_types?: FolderItemType[] | undefined
-                sort_by?: FolderItemSortBy | undefined
-                pin_status?: FolderItemPinStatus | undefined
+                continuation?: string
+                limit?: unknown
+                item_types?: unknown
+                sort_by?: FolderItemSortBy
+                pin_status?: FolderItemPinStatus
               }
             }
             output: ListFolderItemsResponse
@@ -2641,11 +2547,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folderId: string } } & {
               query: {
-                continuation?: string | undefined
-                limit?: number | undefined
-                item_types?: FolderItemType[] | undefined
-                sort_by?: FolderItemSortBy | undefined
-                pin_status?: FolderItemPinStatus | undefined
+                continuation?: string
+                limit?: unknown
+                item_types?: unknown
+                sort_by?: FolderItemSortBy
+                pin_status?: FolderItemPinStatus
               }
             }
             output: Error
@@ -2655,11 +2561,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folderId: string } } & {
               query: {
-                continuation?: string | undefined
-                limit?: number | undefined
-                item_types?: FolderItemType[] | undefined
-                sort_by?: FolderItemSortBy | undefined
-                pin_status?: FolderItemPinStatus | undefined
+                continuation?: string
+                limit?: unknown
+                item_types?: unknown
+                sort_by?: FolderItemSortBy
+                pin_status?: FolderItemPinStatus
               }
             }
             output: Error
@@ -2669,11 +2575,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folderId: string } } & {
               query: {
-                continuation?: string | undefined
-                limit?: number | undefined
-                item_types?: FolderItemType[] | undefined
-                sort_by?: FolderItemSortBy | undefined
-                pin_status?: FolderItemPinStatus | undefined
+                continuation?: string
+                limit?: unknown
+                item_types?: unknown
+                sort_by?: FolderItemSortBy
+                pin_status?: FolderItemPinStatus
               }
             }
             output: Error
@@ -2683,11 +2589,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { folderId: string } } & {
               query: {
-                continuation?: string | undefined
-                limit?: number | undefined
-                item_types?: FolderItemType[] | undefined
-                sort_by?: FolderItemSortBy | undefined
-                pin_status?: FolderItemPinStatus | undefined
+                continuation?: string
+                limit?: unknown
+                item_types?: unknown
+                sort_by?: FolderItemSortBy
+                pin_status?: FolderItemPinStatus
               }
             }
             output: Error
@@ -2922,31 +2828,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/oauth/token': {
       $post:
         | {
-            input: { json: ExchangeAccessTokenRequest } & { form: ExchangeAccessTokenRequest }
+            input: { form: ExchangeAccessTokenRequest }
             output: ExchangeAccessTokenResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: ExchangeAccessTokenRequest } & { form: ExchangeAccessTokenRequest }
+            input: { form: ExchangeAccessTokenRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: ExchangeAccessTokenRequest } & { form: ExchangeAccessTokenRequest }
+            input: { form: ExchangeAccessTokenRequest }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: ExchangeAccessTokenRequest } & { form: ExchangeAccessTokenRequest }
+            input: { form: ExchangeAccessTokenRequest }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { json: ExchangeAccessTokenRequest } & { form: ExchangeAccessTokenRequest }
+            input: { form: ExchangeAccessTokenRequest }
             output: OauthError
             outputFormat: 'json'
             status: 200
@@ -2956,25 +2862,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/oauth/introspect': {
       $post:
         | {
-            input: { json: IntrospectTokenRequest } & { form: IntrospectTokenRequest }
+            input: { form: IntrospectTokenRequest }
             output: IntrospectTokenResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: IntrospectTokenRequest } & { form: IntrospectTokenRequest }
+            input: { form: IntrospectTokenRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: IntrospectTokenRequest } & { form: IntrospectTokenRequest }
+            input: { form: IntrospectTokenRequest }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: IntrospectTokenRequest } & { form: IntrospectTokenRequest }
+            input: { form: IntrospectTokenRequest }
             output: OauthError
             outputFormat: 'json'
             status: 200
@@ -2984,25 +2890,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/oauth/revoke': {
       $post:
         | {
-            input: { json: RevokeTokensRequest } & { form: RevokeTokensRequest }
+            input: { form: RevokeTokensRequest }
             output: RevokeTokensResponse
             outputFormat: 'json'
             status: 200
           }
+        | { input: { form: RevokeTokensRequest }; output: Error; outputFormat: 'json'; status: 400 }
+        | { input: { form: RevokeTokensRequest }; output: Error; outputFormat: 'json'; status: 401 }
         | {
-            input: { json: RevokeTokensRequest } & { form: RevokeTokensRequest }
-            output: Error
-            outputFormat: 'json'
-            status: 400
-          }
-        | {
-            input: { json: RevokeTokensRequest } & { form: RevokeTokensRequest }
-            output: Error
-            outputFormat: 'json'
-            status: 401
-          }
-        | {
-            input: { json: RevokeTokensRequest } & { form: RevokeTokensRequest }
+            input: { form: RevokeTokensRequest }
             output: OauthError
             outputFormat: 'json'
             status: 200

@@ -1232,131 +1232,6 @@ const AdditionalDataCommonSchema = z
   .openapi({ required: [] })
   .openapi('AdditionalDataCommon')
 
-const AdditionalDataLevel23Schema = z
-  .strictObject({
-    'enhancedSchemeData.customerReference': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The reference number to identify the customer and their order. \n* Encoding: ASCII\n* Max length: 25 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.',
-      }),
-    'enhancedSchemeData.destinationCountryCode': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address.\n* Encoding: ASCII\n* Fixed length: 3 characters',
-      }),
-    'enhancedSchemeData.destinationPostalCode': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The postal code of the destination address.\n* Encoding: ASCII\n* Max length: 10 characters\n* Must not start with a space.\n* For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.\n* For Canada, it must be in 6 digits format. For example, M4B 1G5.',
-      }),
-    'enhancedSchemeData.destinationStateProvinceCode': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The state or province code of the destination address.\n* Encoding: ASCII\n* Max length: 3 characters\n* Must not start with a space.',
-      }),
-    'enhancedSchemeData.dutyAmount': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The duty tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max length: 12 characters',
-      }),
-    'enhancedSchemeData.freightAmount': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The shipping amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max length: 12 characters',
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].commodityCode': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The code that identifies the item in a standardized commodity coding scheme. There are different commodity coding schemes:\n* [UNSPSC commodity codes](https://www.ungm.org/public/unspsc)\n* [HS commodity codes](https://www.wcoomd.org/en/topics/nomenclature/overview.aspx)\n* [NAICS commodity codes](https://www.census.gov/naics/)\n* [NAPCS commodity codes](https://www.census.gov/naics/napcs/)\n\n\n* Encoding: ASCII\n* Max length: 12 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.',
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].description': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'A description of the item, that provides details about the purchase.\n\n For Visa transactions with level 3 ESD, the description must not be the same or very similar to your merchant name, or, consist only of common words like "product", or "service".\n* Encoding: ASCII\n* Max length: 26 characters\n* Must not be a single character.\n* Must not be blank.\n* Must not be all special characters.\n* Must not be blank.\n* Must not start with a space or be all spaces.\n* Must not be all zeros.',
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].discountAmount': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The discount amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max length: 12 characters',
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].productCode': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code. \n* Encoding: ASCII.\n* Max length: 12 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.",
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].quantity': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The number of items. Must be an integer greater than zero.\n* Encoding: Numeric\n* Max length: 12 characters\n* Must not start with a space or be all spaces.',
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].totalAmount': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The total amount for the line item, in [minor units](https://docs.adyen.com/development-resources/currency-codes). See [Amount requirements for level 2/3 ESD](https://docs.adyen.com//payment-methods/cards/enhanced-scheme-data/l2-l3#amount-requirements) to learn more about how to calculate the line item total.\n* For example, 2000 means USD 20.00.\n* Max length: 12 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.',
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].unitOfMeasure': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The unit of measurement for an item.\n* Encoding: ASCII\n* Max length: 3 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.',
-      }),
-    'enhancedSchemeData.itemDetailLine[itemNr].unitPrice': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The unit price in [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* For example, 2000 means USD 20.00.\n* Encoding: Numeric\n* Max length: 12 characters\n* Must not be all zeros.',
-      }),
-    'enhancedSchemeData.orderDate': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The order date.\n* Format: `ddMMyy`\n* Encoding: ASCII\n* Max length: 6 characters',
-      }),
-    'enhancedSchemeData.shipFromPostalCode': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The postal code of the address where the item is shipped from.\n* Encoding: ASCII\n* Max length: 10 characters\n* Must not start with a space or be all spaces.\n* Must not be all zeros.For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000.\n* For Canada, it must be in 6 digits format. For example, M4B 1G5.',
-      }),
-    'enhancedSchemeData.totalTaxAmount': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The amount of state or provincial [tax included in the total transaction amount](https://docs.adyen.com/payment-methods/cards/enhanced-scheme-data/l2-l3#requirements-to-send-level-2-3-esd), in [minor units](https://docs.adyen.com/development-resources/currency-codes). \n* For example, 2000 means USD 20.00.\n* Encoding: Numeric \n* Max length: 12 characters \n* For L2 data: must not be all zeroes. \n* For L3 data: can be zero.',
-      }),
-  })
-  .openapi({ required: [] })
-  .openapi('AdditionalDataLevel23')
-
 const AdditionalDataLodgingSchema = z
   .strictObject({
     'lodging.SpecialProgramCode': z
@@ -1958,68 +1833,6 @@ const AdditionalDataSubMerchantSchema = z
   })
   .openapi({ required: [] })
   .openapi('AdditionalDataSubMerchant')
-
-const AdditionalDataTemporaryServicesSchema = z
-  .strictObject({
-    'enhancedSchemeData.customerReference': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The customer code, if supplied by a customer.\n* Encoding: ASCII\n* maxLength: 25',
-      }),
-    'enhancedSchemeData.employeeName': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The name or ID of the person working in a temporary capacity.\n* maxLength: 40.  \n* Must not be all spaces. \n*Must not be all zeros.',
-      }),
-    'enhancedSchemeData.jobDescription': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The job description of the person working in a temporary capacity.\n* maxLength: 40 \n* Must not be all spaces. \n*Must not be all zeros.',
-      }),
-    'enhancedSchemeData.regularHoursRate': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The amount paid for regular hours worked, [minor units](https://docs.adyen.com/development-resources/currency-codes).\n* maxLength: 7\n* Must not be empty\n* Can be all zeros',
-      }),
-    'enhancedSchemeData.regularHoursWorked': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'The hours worked.\n* maxLength: 7\n* Must not be empty\n* Can be all zeros',
-      }),
-    'enhancedSchemeData.requestName': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The name of the person requesting temporary services.\n* maxLength: 40\n* Must not be all zeros\n* Must not be all spaces',
-      }),
-    'enhancedSchemeData.tempStartDate': z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The billing period start date.\n* Format: ddMMyy\n* maxLength: 6' }),
-    'enhancedSchemeData.tempWeekEnding': z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The billing period end date.\n* Format: ddMMyy\n* maxLength: 6' }),
-    'enhancedSchemeData.totalTaxAmount': z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). For example, 2000 means USD 20.00\n* maxLength: 12',
-      }),
-  })
-  .openapi({ required: [] })
-  .openapi('AdditionalDataTemporaryServices')
 
 const AdditionalDataWalletsSchema = z
   .strictObject({
@@ -3853,7 +3666,6 @@ const BalanceCheckRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataAirline' },
           { $ref: '#/components/schemas/AdditionalDataCarRental' },
           { $ref: '#/components/schemas/AdditionalDataCommon' },
-          { $ref: '#/components/schemas/AdditionalDataLevel23' },
           { $ref: '#/components/schemas/AdditionalDataLodging' },
           { $ref: '#/components/schemas/AdditionalDataOpenInvoice' },
           { $ref: '#/components/schemas/AdditionalDataOpi' },
@@ -3862,7 +3674,6 @@ const BalanceCheckRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataRisk' },
           { $ref: '#/components/schemas/AdditionalDataRiskStandalone' },
           { $ref: '#/components/schemas/AdditionalDataSubMerchant' },
-          { $ref: '#/components/schemas/AdditionalDataTemporaryServices' },
           { $ref: '#/components/schemas/AdditionalDataWallets' },
         ],
       }),
@@ -4809,6 +4620,22 @@ const CardDetailsRequestSchema = z
       .openapi({
         description:
           'The merchant account identifier, with which you want to process the transaction.',
+      }),
+    shopperReference: z
+      .string()
+      .max(256)
+      .exactOptional()
+      .openapi({
+        description:
+          'Your reference to uniquely identify the shopper that owns the `storedPaymentMethodId`. Required when `storedPaymentMethodId` is provided.',
+      }),
+    storedPaymentMethodId: z
+      .string()
+      .max(64)
+      .exactOptional()
+      .openapi({
+        description:
+          'The unique identifier of the stored payment method to look up, as returned by [`/storedPaymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/get/storedPaymentMethods). Use this to get the details of a stored card that is not present at charge time.\n\nWhen provided, `shopperReference` is required and you must not include `cardNumber` or `encryptedCardNumber`.',
       }),
     supportedBrands: z
       .array(z.string())
@@ -7063,7 +6890,6 @@ const CreateCheckoutSessionRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataAirline' },
           { $ref: '#/components/schemas/AdditionalDataCarRental' },
           { $ref: '#/components/schemas/AdditionalDataCommon' },
-          { $ref: '#/components/schemas/AdditionalDataLevel23' },
           { $ref: '#/components/schemas/AdditionalDataLodging' },
           { $ref: '#/components/schemas/AdditionalDataOpenInvoice' },
           { $ref: '#/components/schemas/AdditionalDataOpi' },
@@ -7072,7 +6898,6 @@ const CreateCheckoutSessionRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataRisk' },
           { $ref: '#/components/schemas/AdditionalDataRiskStandalone' },
           { $ref: '#/components/schemas/AdditionalDataSubMerchant' },
-          { $ref: '#/components/schemas/AdditionalDataTemporaryServices' },
           { $ref: '#/components/schemas/AdditionalDataWallets' },
         ],
       }),
@@ -7468,7 +7293,6 @@ const CreateCheckoutSessionResponseSchema = z
           { $ref: '#/components/schemas/AdditionalDataAirline' },
           { $ref: '#/components/schemas/AdditionalDataCarRental' },
           { $ref: '#/components/schemas/AdditionalDataCommon' },
-          { $ref: '#/components/schemas/AdditionalDataLevel23' },
           { $ref: '#/components/schemas/AdditionalDataLodging' },
           { $ref: '#/components/schemas/AdditionalDataOpenInvoice' },
           { $ref: '#/components/schemas/AdditionalDataOpi' },
@@ -7477,7 +7301,6 @@ const CreateCheckoutSessionResponseSchema = z
           { $ref: '#/components/schemas/AdditionalDataRisk' },
           { $ref: '#/components/schemas/AdditionalDataRiskStandalone' },
           { $ref: '#/components/schemas/AdditionalDataSubMerchant' },
-          { $ref: '#/components/schemas/AdditionalDataTemporaryServices' },
           { $ref: '#/components/schemas/AdditionalDataWallets' },
         ],
       }),
@@ -12378,7 +12201,6 @@ const PaymentMethodsRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataAirline' },
           { $ref: '#/components/schemas/AdditionalDataCarRental' },
           { $ref: '#/components/schemas/AdditionalDataCommon' },
-          { $ref: '#/components/schemas/AdditionalDataLevel23' },
           { $ref: '#/components/schemas/AdditionalDataLodging' },
           { $ref: '#/components/schemas/AdditionalDataOpenInvoice' },
           { $ref: '#/components/schemas/AdditionalDataOpi' },
@@ -12387,7 +12209,6 @@ const PaymentMethodsRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataRisk' },
           { $ref: '#/components/schemas/AdditionalDataRiskStandalone' },
           { $ref: '#/components/schemas/AdditionalDataSubMerchant' },
-          { $ref: '#/components/schemas/AdditionalDataTemporaryServices' },
           { $ref: '#/components/schemas/AdditionalDataWallets' },
         ],
       }),
@@ -13748,7 +13569,6 @@ const PaymentRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataAirline' },
           { $ref: '#/components/schemas/AdditionalDataCarRental' },
           { $ref: '#/components/schemas/AdditionalDataCommon' },
-          { $ref: '#/components/schemas/AdditionalDataLevel23' },
           { $ref: '#/components/schemas/AdditionalDataLodging' },
           { $ref: '#/components/schemas/AdditionalDataOpenInvoice' },
           { $ref: '#/components/schemas/AdditionalDataOpi' },
@@ -13757,7 +13577,6 @@ const PaymentRequestSchema = z
           { $ref: '#/components/schemas/AdditionalDataRisk' },
           { $ref: '#/components/schemas/AdditionalDataRiskStandalone' },
           { $ref: '#/components/schemas/AdditionalDataSubMerchant' },
-          { $ref: '#/components/schemas/AdditionalDataTemporaryServices' },
           { $ref: '#/components/schemas/AdditionalDataWallets' },
         ],
       }),
@@ -15559,23 +15378,23 @@ const UtilityResponseSchema = z
   .openapi({ required: [] })
   .openapi('UtilityResponse')
 
-const CalculationTypeSchema = z.literal('LRS_TCS').openapi('CalculationType')
+const CalculationTypeSchema = z.literal('lrsTcs').openapi('CalculationType')
 
 const RemittancePurposeSchema = z
-  .enum(['TOUR_PROGRAMME', 'TRAVEL_NON_TOUR', 'EDUCATION', 'DIGITAL'])
+  .enum(['tourProgramme', 'travelNonTour', 'education', 'digital'])
   .openapi('RemittancePurpose')
 
-const SublimitStatusSchema = z.enum(['EXCEEDED', 'NOT_EXCEEDED']).openapi('SublimitStatus')
+const SublimitStatusSchema = z.enum(['exceeded', 'notExceeded']).openapi('SublimitStatus')
 
 const LrsContextSchema = z
   .object({
     remittancePurpose: RemittancePurposeSchema.openapi({
       description:
-        'The purpose of the remittance under the Liberalised Remittance Scheme. Possible values:\n\n* **TOUR_PROGRAMME**: a tour program.\n* **TRAVEL_NON_TOUR**: travel that is not a tour program.\n* **EDUCATION**: education.\n* **DIGITAL**: digital services.\n',
+        'The purpose of the remittance under the Liberalised Remittance Scheme. Possible values:\n\n* **tourProgramme**: a tour program.\n* **travelNonTour**: travel that is not a tour program.\n* **education**: education.\n* **digital**: digital services.\n',
     }),
     sublimitStatus: SublimitStatusSchema.openapi({
       description:
-        'The status of the INR 1 million Liberalised Remittance Scheme sublimit. Possible values:\n\n* **EXCEEDED**: the sublimit is exceeded.\n* **NOT_EXCEEDED**: the sublimit is not exceeded.\n',
+        'The status of the INR 1 million Liberalised Remittance Scheme sublimit. Possible values:\n\n* **exceeded**: the sublimit is exceeded.\n* **notExceeded**: the sublimit is not exceeded.\n',
     }),
   })
   .openapi({ required: ['remittancePurpose', 'sublimitStatus'] })
@@ -15585,7 +15404,7 @@ const TaxCalculationContextSchema = z
   .object({
     calculationType: CalculationTypeSchema.openapi({
       description:
-        'The type of tax calculation. Supported value: **LRS_TCS**, the Indian Liberalised Remittance Scheme Tax Collected at Source.',
+        'The type of tax calculation. Supported value: **lrsTcs**, the Indian Liberalised Remittance Scheme Tax Collected at Source.',
     }),
     lrs: LrsContextSchema.openapi({
       description: "The shopper's declarations for the Indian Liberalised Remittance Scheme (LRS).",
@@ -15692,7 +15511,7 @@ const TaxCalculationComponentSchema = z
     }),
     type: CalculationTypeSchema.exactOptional().openapi({
       description:
-        'The type of tax calculated. Supported value: **LRS_TCS**, the Indian Liberalised Remittance Scheme Tax Collected at Source.',
+        'The type of tax calculated. Supported value: **lrsTcs**, the Indian Liberalised Remittance Scheme Tax Collected at Source.',
     }),
   })
   .openapi({ required: [] })

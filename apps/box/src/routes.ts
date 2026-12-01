@@ -2858,7 +2858,7 @@ type EventType = {
     | 'WORKFLOW_AUTOMATION_UPDATE'
   session_id?: string
   source?: z.infer<typeof EventSourceResourceSchema>
-  additional_details?: { [key: string]: unknown }
+  additional_details?: { [key: string]: any }
 }
 
 const EventSchema: z.ZodType<EventType> = z
@@ -28386,7 +28386,7 @@ export const getSearchRoute = createRoute({
           },
           default: 0,
         }),
-      deleted_user_ids: z
+      deleter_user_ids: z
         .preprocess(
           (val) => (val === undefined || Array.isArray(val) ? val : [val]),
           z.array(z.string()),
@@ -28394,7 +28394,7 @@ export const getSearchRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            name: 'deleted_user_ids',
+            name: 'deleter_user_ids',
             in: 'query',
             description:
               'Limits the search results to items that were deleted by the given\nlist of users, defined as a list of comma separated user IDs.\n\nThe `trash_content` parameter needs to be set to `trashed_only`.\n\nIf searching in trash is not performed, an empty result set\nis returned. The items need to be owned or shared with\nthe currently authenticated user for them to show up in the search\nresults.\n\nIf the user does not have access to any files owned by\nany of the users, an empty result set is returned.\n\nData available from 2023-02-01 onwards.',

@@ -1,418 +1,7 @@
-type CorporateActionEventType =
-  | 'capital_gains_distribution_corporateaction_event'
-  | 'cash_dividend_corporateaction_event'
-  | 'cash_merger_corporateaction_event'
-  | 'equity_partial_call_corporateaction_event'
-  | 'forward_split_corporateaction_event'
-  | 'name_change_corporateaction_event'
-  | 'redemption_corporateaction_event'
-  | 'reorganization_corporateaction_event'
-  | 'reverse_split_corporateaction_event'
-  | 'rights_distribution_corporateaction_event'
-  | 'spin_off_corporateaction_event'
-  | 'stock_and_cash_merger_corporateaction_event'
-  | 'stock_dividend_corporateaction_event'
-  | 'stock_merger_corporateaction_event'
-  | 'unit_split_corporateaction_event'
-  | 'worthless_removal_corporateaction_event'
 type EventId = string
-type CorporateActionEventAction = 'insert' | 'update' | 'delete'
-type CorporateActionEventRegion = 'us' | 'non_us'
-type CaId = string
-type ProcessDate = string
-type Currency = string
-type ExDate = string
-type Isin = string
-type PayableDate = string
-type RecordDate = string
-type CaEventCapitalGainsDistribution = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  cusip: string
-  ex_date: ExDate
-  isin?: Isin | undefined
-  long_term_rate?: string | undefined
-  payable_date?: PayableDate | undefined
-  record_date?: RecordDate | undefined
-  short_term_rate?: string | undefined
-  symbol: string
-}
-type CorporateActionEventCapitalGainsDistribution = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventCapitalGainsDistribution
-  event_type: 'capital_gains_distribution_corporateaction_event'
-}
-type CaEventCashDividend = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
-  ex_date: ExDate
-  foreign: boolean
-  isin?: Isin | undefined
-  payable_date?: PayableDate | undefined
-  rate: string
-  record_date?: RecordDate | undefined
-  special: boolean
-  sub_type?: 'interest' | 'return_of_capital' | undefined
-  symbol: string
-}
-type CorporateActionEventCashDividend = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventCashDividend
-  event_type: 'cash_dividend_corporateaction_event'
-}
-type EffectiveDate = string
-type CaEventCashMerger = {
-  id: CaId
-  process_date: ProcessDate
-  acquiree_cusip: string
-  acquiree_isin?: Isin | undefined
-  acquiree_symbol: string
-  acquirer_cusip?: string | undefined
-  acquirer_isin?: Isin | undefined
-  acquirer_symbol?: string | undefined
-  currency?: Currency | undefined
-  effective_date: EffectiveDate
-  payable_date?: PayableDate | undefined
-  rate: string
-}
-type CorporateActionEventCashMerger = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventCashMerger
-  event_type: 'cash_merger_corporateaction_event'
-}
-type CaEventEquityPartialCall = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  cusip?: string | undefined
-  dividend_rate?: string | undefined
-  isin?: Isin | undefined
-  lottery_date?: string | undefined
-  lottery_type?: 'original' | 'supplemental' | undefined
-  payable_date?: PayableDate | undefined
-  price?: string | undefined
-  record_date?: RecordDate | undefined
-  results_publication_date?: string | undefined
-  symbol: string
-}
-type CorporateActionEventEquityPartialCall = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventEquityPartialCall
-  event_type: 'equity_partial_call_corporateaction_event'
-}
-type DueBillRedemptionDate = string
-type CaEventForwardSplit = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  cusip: string
-  due_bill_redemption_date?: DueBillRedemptionDate | undefined
-  ex_date: ExDate
-  isin?: Isin | undefined
-  new_rate: string
-  old_rate: string
-  payable_date?: PayableDate | undefined
-  record_date?: RecordDate | undefined
-  symbol: string
-}
-type CorporateActionEventForwardSplit = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventForwardSplit
-  event_type: 'forward_split_corporateaction_event'
-}
-type CaEventNameChange = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  new_cusip: string
-  new_isin?: Isin | undefined
-  new_symbol: string
-  old_cusip: string
-  old_isin?: Isin | undefined
-  old_symbol: string
-}
-type CorporateActionEventNameChange = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventNameChange
-  event_type: 'name_change_corporateaction_event'
-}
-type CaEventRedemption = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  cusip: string
-  isin?: Isin | undefined
-  payable_date?: PayableDate | undefined
-  rate: string
-  symbol: string
-}
-type CorporateActionEventRedemption = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventRedemption
-  event_type: 'redemption_corporateaction_event'
-}
-type CaEventReorganizationStockMovement = {
-  cusip: string
-  isin?: Isin | undefined
-  new_rate: string
-  source_rate: string
-  symbol: string
-}
-type CaEventReorganization = {
-  id: CaId
-  process_date: ProcessDate
-  cash_rate?: string | undefined
-  currency?: Currency | undefined
-  cusip: string
-  effective_date: EffectiveDate
-  isin?: Isin | undefined
-  payable_date?: PayableDate | undefined
-  stock_movements?: CaEventReorganizationStockMovement[] | undefined
-  symbol: string
-}
-type CorporateActionEventReorganization = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventReorganization
-  event_type: 'reorganization_corporateaction_event'
-}
-type CaEventReverseSplit = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  ex_date: ExDate
-  new_cusip: string
-  new_isin?: Isin | undefined
-  new_rate: string
-  new_symbol?: string | undefined
-  old_cusip: string
-  old_isin?: Isin | undefined
-  old_rate: string
-  payable_date?: PayableDate | undefined
-  record_date?: RecordDate | undefined
-  symbol: string
-}
-type CorporateActionEventReverseSplit = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventReverseSplit
-  event_type: 'reverse_split_corporateaction_event'
-}
-type ExpirationDate = string
-type CaEventRightsDistribution = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  ex_date: ExDate
-  expiration_date?: ExpirationDate | undefined
-  new_cusip: string
-  new_isin?: Isin | undefined
-  new_symbol: string
-  payable_date: PayableDate
-  rate: string
-  record_date?: RecordDate | undefined
-  source_cusip: string
-  source_isin?: Isin | undefined
-  source_symbol: string
-}
-type CorporateActionEventRightsDistribution = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventRightsDistribution
-  event_type: 'rights_distribution_corporateaction_event'
-}
-type CaEventSpinOff = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  due_bill_redemption_date?: DueBillRedemptionDate | undefined
-  ex_date: ExDate
-  new_cusip: string
-  new_isin?: Isin | undefined
-  new_rate: string
-  new_symbol: string
-  payable_date?: PayableDate | undefined
-  record_date?: RecordDate | undefined
-  source_cusip: string
-  source_isin?: Isin | undefined
-  source_rate: string
-  source_symbol: string
-}
-type CorporateActionEventSpinOff = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventSpinOff
-  event_type: 'spin_off_corporateaction_event'
-}
-type CaEventStockAndCashMerger = {
-  id: CaId
-  process_date: ProcessDate
-  acquiree_cusip: string
-  acquiree_isin?: Isin | undefined
-  acquiree_rate: string
-  acquiree_symbol: string
-  acquirer_cusip: string
-  acquirer_isin?: Isin | undefined
-  acquirer_rate: string
-  acquirer_symbol: string
-  cash_rate: string
-  currency?: Currency | undefined
-  effective_date: EffectiveDate
-  payable_date?: PayableDate | undefined
-}
-type CorporateActionEventStockAndCashMerger = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventStockAndCashMerger
-  event_type: 'stock_and_cash_merger_corporateaction_event'
-}
-type CaEventStockDividend = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  cusip: string
-  ex_date: ExDate
-  isin?: Isin | undefined
-  payable_date?: PayableDate | undefined
-  rate: string
-  record_date?: RecordDate | undefined
-  symbol: string
-}
-type CorporateActionEventStockDividend = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventStockDividend
-  event_type: 'stock_dividend_corporateaction_event'
-}
-type CaEventStockMerger = {
-  id: CaId
-  process_date: ProcessDate
-  acquiree_cusip: string
-  acquiree_isin?: Isin | undefined
-  acquiree_rate: string
-  acquiree_symbol: string
-  acquirer_cusip: string
-  acquirer_isin?: Isin | undefined
-  acquirer_rate: string
-  acquirer_symbol: string
-  currency?: Currency | undefined
-  effective_date: EffectiveDate
-  payable_date?: PayableDate | undefined
-}
-type CorporateActionEventStockMerger = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventStockMerger
-  event_type: 'stock_merger_corporateaction_event'
-}
-type CaEventUnitSplit = {
-  id: CaId
-  process_date: ProcessDate
-  alternate_cusip: string
-  alternate_isin?: Isin | undefined
-  alternate_rate: string
-  alternate_symbol: string
-  currency?: Currency | undefined
-  effective_date: EffectiveDate
-  new_cusip: string
-  new_isin?: Isin | undefined
-  new_rate: string
-  new_symbol: string
-  old_cusip: string
-  old_isin?: Isin | undefined
-  old_rate: string
-  old_symbol: string
-  payable_date?: PayableDate | undefined
-}
-type CorporateActionEventUnitSplit = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventUnitSplit
-  event_type: 'unit_split_corporateaction_event'
-}
-type CaEventWorthlessRemoval = {
-  id: CaId
-  process_date: ProcessDate
-  currency?: Currency | undefined
-  cusip: string
-  isin?: Isin | undefined
-  symbol: string
-}
-type CorporateActionEventWorthlessRemoval = {
-  action: CorporateActionEventAction
-  at: string
-  event_id: EventId
-  region: CorporateActionEventRegion
-  ca: CaEventWorthlessRemoval
-  event_type: 'worthless_removal_corporateaction_event'
-}
-type CorporateActionEvent =
-  | CorporateActionEventCapitalGainsDistribution
-  | CorporateActionEventCashDividend
-  | CorporateActionEventCashMerger
-  | CorporateActionEventEquityPartialCall
-  | CorporateActionEventForwardSplit
-  | CorporateActionEventNameChange
-  | CorporateActionEventRedemption
-  | CorporateActionEventReorganization
-  | CorporateActionEventReverseSplit
-  | CorporateActionEventRightsDistribution
-  | CorporateActionEventSpinOff
-  | CorporateActionEventStockAndCashMerger
-  | CorporateActionEventStockDividend
-  | CorporateActionEventStockMerger
-  | CorporateActionEventUnitSplit
-  | CorporateActionEventWorthlessRemoval
 type Timestamp = string
-type FixedIncomePrice = {
-  p: number
-  t: Timestamp
-  ytm?: number | undefined
-  ytw?: number | undefined
-}
-type FixedIncomeLatestPricesResp = { prices: { [x: string]: FixedIncomePrice } }
+type FixedIncomePrice = { p: number; t: Timestamp; ytm?: number; ytw?: number }
+type FixedIncomeLatestPricesResp = { prices: { [key: string]: FixedIncomePrice } }
 type FixedIncomeQuote = {
   ams: bigint
   ap: number
@@ -426,7 +15,7 @@ type FixedIncomeQuote = {
   bytw: number
   t: Timestamp
 }
-type FixedIncomeLatestQuotesResp = { quotes: { [x: string]: FixedIncomeQuote } }
+type FixedIncomeLatestQuotesResp = { quotes: { [key: string]: FixedIncomeQuote } }
 type NewsImage = { size: 'thumb' | 'small' | 'large'; url: string }
 type News = {
   author: string
@@ -439,10 +28,11 @@ type News = {
   summary: string
   symbols: string[]
   updated_at: string
-  url?: (string | null) | undefined
+  url?: string | null
 }
 type NextPageToken = string | null
 type NewsResp = { news: News[]; next_page_token: NextPageToken }
+type Sort = 'asc' | 'desc'
 type OptionBar = {
   c: number
   h: number
@@ -454,12 +44,12 @@ type OptionBar = {
   vw: number
 }
 type OptionBarsResp = {
-  bars: { [x: string]: OptionBar[] }
-  currency?: string | undefined
+  bars: { [key: string]: OptionBar[] }
+  currency?: string
   next_page_token: NextPageToken
 }
-type OptionConditions = { [x: string]: string }
-type OptionExchanges = { [x: string]: string }
+type OptionConditions = { [key: string]: string }
+type OptionExchanges = { [key: string]: string }
 type OptionFeed = 'opra' | 'indicative'
 type OptionQuote = {
   ap: number
@@ -471,28 +61,28 @@ type OptionQuote = {
   c: string
   t: Timestamp
 }
-type OptionLatestQuotesResp = { quotes: { [x: string]: OptionQuote } }
+type OptionLatestQuotesResp = { quotes: { [key: string]: OptionQuote } }
 type OptionGreeks = { delta: number; gamma: number; rho: number; theta: number; vega: number }
 type OptionTrade = { c: string; p: number; s: number; t: Timestamp; x: string }
 type OptionSnapshot = {
-  dailyBar?: OptionBar | undefined
-  greeks?: OptionGreeks | undefined
-  impliedVolatility?: number | undefined
-  latestQuote?: OptionQuote | undefined
-  latestTrade?: OptionTrade | undefined
-  minuteBar?: OptionBar | undefined
-  prevDailyBar?: OptionBar | undefined
+  dailyBar?: OptionBar
+  greeks?: OptionGreeks
+  impliedVolatility?: number
+  latestQuote?: OptionQuote
+  latestTrade?: OptionTrade
+  minuteBar?: OptionBar
+  prevDailyBar?: OptionBar
 }
 type OptionSnapshotsResp = {
   next_page_token: NextPageToken
-  snapshots: { [x: string]: OptionSnapshot }
+  snapshots: { [key: string]: OptionSnapshot }
 }
 type OptionTradesResp = {
-  currency?: string | undefined
+  currency?: string
   next_page_token: NextPageToken
-  trades: { [x: string]: OptionTrade[] }
+  trades: { [key: string]: OptionTrade[] }
 }
-type OptionLatestTradesResp = { trades: { [x: string]: OptionTrade } }
+type OptionLatestTradesResp = { trades: { [key: string]: OptionTrade } }
 type MarketType = 'stocks' | 'crypto'
 type Mover = { change: number; percent_change: number; price: number; symbol: string }
 type MoversResp = {
@@ -514,290 +104,300 @@ type CryptoBar = {
   v: number
   vw: number
 }
-type CryptoBarsResp = { bars: { [x: string]: CryptoBar[] }; next_page_token: NextPageToken }
+type CryptoBarsResp = { bars: { [key: string]: CryptoBar[] }; next_page_token: NextPageToken }
 type CryptoLatestLoc = 'us' | 'us-1' | 'us-2' | 'eu-1' | 'bs-1'
-type CryptoLatestBarsResp = { bars: { [x: string]: CryptoBar } }
+type CryptoLatestBarsResp = { bars: { [key: string]: CryptoBar } }
 type CryptoOrderbookEntry = { p: number; s: number }
 type CryptoOrderbook = { a: CryptoOrderbookEntry[]; b: CryptoOrderbookEntry[]; t: Timestamp }
-type CryptoLatestOrderbooksResp = { orderbooks: { [x: string]: CryptoOrderbook } }
+type CryptoLatestOrderbooksResp = { orderbooks: { [key: string]: CryptoOrderbook } }
 type CryptoQuote = { ap: number; as: number; bp: number; bs: number; t: Timestamp }
-type CryptoLatestQuotesResp = { quotes: { [x: string]: CryptoQuote } }
-type CryptoTrade = { i: bigint; p: number; s: number; t: Timestamp; tks: string }
-type CryptoLatestTradesResp = { trades: { [x: string]: CryptoTrade } }
-type CryptoQuotesResp = { next_page_token: NextPageToken; quotes: { [x: string]: CryptoQuote[] } }
+type CryptoLatestQuotesResp = { quotes: { [key: string]: CryptoQuote } }
+type CryptoTakerSide = 'B' | 'S' | '-'
+type CryptoTrade = { i: bigint; p: number; s: number; t: Timestamp; tks: CryptoTakerSide }
+type CryptoLatestTradesResp = { trades: { [key: string]: CryptoTrade } }
+type CryptoQuotesResp = { next_page_token: NextPageToken; quotes: { [key: string]: CryptoQuote[] } }
 type CryptoSnapshot = {
-  dailyBar?: CryptoBar | undefined
-  latestQuote?: CryptoQuote | undefined
-  latestTrade?: CryptoTrade | undefined
-  minuteBar?: CryptoBar | undefined
-  prevDailyBar?: CryptoBar | undefined
+  dailyBar?: CryptoBar
+  latestQuote?: CryptoQuote
+  latestTrade?: CryptoTrade
+  minuteBar?: CryptoBar
+  prevDailyBar?: CryptoBar
 }
-type CryptoSnapshotsResp = { snapshots: { [x: string]: CryptoSnapshot } }
-type CryptoTradesResp = { next_page_token: NextPageToken; trades: { [x: string]: CryptoTrade[] } }
+type CryptoSnapshotsResp = { snapshots: { [key: string]: CryptoSnapshot } }
+type CryptoTradesResp = { next_page_token: NextPageToken; trades: { [key: string]: CryptoTrade[] } }
 type Region = 'us' | 'non_us' | 'all'
 type DataQuality = 'complete' | 'all'
+type Currency = string
+type ExDate = string
+type CaId = string
+type Isin = string
+type PayableDate = string
+type ProcessDate = string
+type RecordDate = string
 type CapitalGainsDistribution = {
-  currency?: Currency | undefined
+  currency?: Currency
   cusip: string
   ex_date: ExDate
   id: CaId
-  isin?: Isin | undefined
-  long_term_rate?: number | undefined
-  payable_date?: PayableDate | undefined
+  isin?: Isin
+  long_term_rate?: number
+  payable_date?: PayableDate
   process_date: ProcessDate
-  record_date?: RecordDate | undefined
-  short_term_rate?: number | undefined
+  record_date?: RecordDate
+  short_term_rate?: number
   symbol: string
 }
 type CashDividend = {
-  currency?: Currency | undefined
+  currency?: Currency
   cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
+  due_bill_off_date?: string
+  due_bill_on_date?: string
   ex_date: ExDate
   foreign: boolean
   id: CaId
-  isin?: Isin | undefined
-  payable_date?: PayableDate | undefined
+  isin?: Isin
+  payable_date?: PayableDate
   process_date: ProcessDate
   rate: number
-  record_date?: RecordDate | undefined
+  record_date?: RecordDate
   special: boolean
-  sub_type?: 'interest' | 'return_of_capital' | undefined
+  sub_type?: 'interest' | 'return_of_capital'
   symbol: string
 }
+type EffectiveDate = string
 type CashMerger = {
   acquiree_cusip: string
-  acquiree_isin?: Isin | undefined
+  acquiree_isin?: Isin
   acquiree_symbol: string
-  acquirer_cusip?: string | undefined
-  acquirer_isin?: Isin | undefined
-  acquirer_symbol?: string | undefined
-  currency?: Currency | undefined
+  acquirer_cusip?: string
+  acquirer_isin?: Isin
+  acquirer_symbol?: string
+  currency?: Currency
   effective_date: EffectiveDate
   id: CaId
-  payable_date?: PayableDate | undefined
+  payable_date?: PayableDate
   process_date: ProcessDate
   rate: number
 }
+type DueBillRedemptionDate = string
 type ForwardSplit = {
-  currency?: Currency | undefined
+  currency?: Currency
   cusip: string
-  due_bill_redemption_date?: DueBillRedemptionDate | undefined
+  due_bill_redemption_date?: DueBillRedemptionDate
   ex_date: ExDate
   id: CaId
-  isin?: Isin | undefined
+  isin?: Isin
   new_rate: number
   old_rate: number
-  payable_date?: PayableDate | undefined
+  payable_date?: PayableDate
   process_date: ProcessDate
-  record_date?: RecordDate | undefined
+  record_date?: RecordDate
   symbol: string
 }
 type NameChange = {
-  currency?: Currency | undefined
+  currency?: Currency
   id: CaId
   new_cusip: string
-  new_isin?: Isin | undefined
+  new_isin?: Isin
   new_symbol: string
   old_cusip: string
-  old_isin?: Isin | undefined
+  old_isin?: Isin
   old_symbol: string
   process_date: ProcessDate
 }
 type PartialCall = {
-  currency?: Currency | undefined
-  cusip?: string | undefined
-  dividend_rate?: number | undefined
+  currency?: Currency
+  cusip?: string
+  dividend_rate?: number
   id: CaId
-  isin?: Isin | undefined
-  lottery_date?: string | undefined
-  lottery_type?: 'original' | 'supplemental' | undefined
-  payable_date?: PayableDate | undefined
-  price?: number | undefined
+  isin?: Isin
+  lottery_date?: string
+  lottery_type?: 'original' | 'supplemental'
+  payable_date?: PayableDate
+  price?: number
   process_date: ProcessDate
-  record_date?: RecordDate | undefined
-  results_publication_date?: string | undefined
+  record_date?: RecordDate
+  results_publication_date?: string
   symbol: string
 }
 type Redemption = {
-  currency?: Currency | undefined
+  currency?: Currency
   cusip: string
   id: CaId
-  isin?: Isin | undefined
-  payable_date?: PayableDate | undefined
+  isin?: Isin
+  payable_date?: PayableDate
   process_date: ProcessDate
   rate: number
   symbol: string
 }
 type ReorganizationStockMovement = {
   cusip: string
-  isin?: string | undefined
+  isin?: string
   new_rate: number
   source_rate: number
   symbol: string
 }
 type Reorganization = {
-  cash_rate?: number | undefined
-  currency?: Currency | undefined
+  cash_rate?: number
+  currency?: Currency
   cusip: string
   effective_date: EffectiveDate
   id: CaId
-  isin?: string | undefined
-  payable_date?: PayableDate | undefined
+  isin?: string
+  payable_date?: PayableDate
   process_date: ProcessDate
-  stock_movements?: ReorganizationStockMovement[] | undefined
+  stock_movements?: ReorganizationStockMovement[]
   symbol: string
 }
 type ReverseSplit = {
-  currency?: Currency | undefined
+  currency?: Currency
   ex_date: ExDate
   id: CaId
   new_cusip: string
-  new_isin?: Isin | undefined
+  new_isin?: Isin
   new_rate: number
-  new_symbol?: string | undefined
+  new_symbol?: string
   old_cusip: string
-  old_isin?: Isin | undefined
+  old_isin?: Isin
   old_rate: number
-  payable_date?: PayableDate | undefined
+  payable_date?: PayableDate
   process_date: ProcessDate
-  record_date?: RecordDate | undefined
+  record_date?: RecordDate
   symbol: string
 }
+type ExpirationDate = string
 type RightsDistribution = {
-  currency?: Currency | undefined
+  currency?: Currency
   ex_date: ExDate
-  expiration_date?: ExpirationDate | undefined
+  expiration_date?: ExpirationDate
   id: CaId
   new_cusip: string
-  new_isin?: Isin | undefined
+  new_isin?: Isin
   new_symbol: string
   payable_date: PayableDate
   process_date: ProcessDate
   rate: number
-  record_date?: RecordDate | undefined
+  record_date?: RecordDate
   source_cusip: string
-  source_isin?: Isin | undefined
+  source_isin?: Isin
   source_symbol: string
 }
 type SpinOff = {
-  currency?: Currency | undefined
-  due_bill_redemption_date?: DueBillRedemptionDate | undefined
+  currency?: Currency
+  due_bill_redemption_date?: DueBillRedemptionDate
   ex_date: ExDate
   id: CaId
   new_cusip: string
-  new_isin?: Isin | undefined
+  new_isin?: Isin
   new_rate: number
   new_symbol: string
-  payable_date?: PayableDate | undefined
+  payable_date?: PayableDate
   process_date: ProcessDate
-  record_date?: RecordDate | undefined
+  record_date?: RecordDate
   source_cusip: string
-  source_isin?: Isin | undefined
+  source_isin?: Isin
   source_rate: number
   source_symbol: string
 }
 type StockAndCashMerger = {
   acquiree_cusip: string
-  acquiree_isin?: Isin | undefined
+  acquiree_isin?: Isin
   acquiree_rate: number
   acquiree_symbol: string
   acquirer_cusip: string
-  acquirer_isin?: Isin | undefined
+  acquirer_isin?: Isin
   acquirer_rate: number
   acquirer_symbol: string
   cash_rate: number
-  currency?: Currency | undefined
+  currency?: Currency
   effective_date: EffectiveDate
   id: CaId
-  payable_date?: PayableDate | undefined
+  payable_date?: PayableDate
   process_date: ProcessDate
 }
 type StockDividend = {
-  currency?: Currency | undefined
+  currency?: Currency
   cusip: string
   ex_date: ExDate
   id: CaId
-  isin?: Isin | undefined
-  payable_date?: PayableDate | undefined
+  isin?: Isin
+  payable_date?: PayableDate
   process_date: ProcessDate
   rate: number
-  record_date?: RecordDate | undefined
+  record_date?: RecordDate
   symbol: string
 }
 type StockMerger = {
   acquiree_cusip: string
-  acquiree_isin?: Isin | undefined
+  acquiree_isin?: Isin
   acquiree_rate: number
   acquiree_symbol: string
   acquirer_cusip: string
-  acquirer_isin?: Isin | undefined
+  acquirer_isin?: Isin
   acquirer_rate: number
   acquirer_symbol: string
-  currency?: Currency | undefined
+  currency?: Currency
   effective_date: EffectiveDate
   id: CaId
-  payable_date?: PayableDate | undefined
+  payable_date?: PayableDate
   process_date: ProcessDate
 }
 type UnitSplit = {
   alternate_cusip: string
-  alternate_isin?: Isin | undefined
+  alternate_isin?: Isin
   alternate_rate: number
   alternate_symbol: string
-  currency?: Currency | undefined
+  currency?: Currency
   effective_date: EffectiveDate
   id: CaId
   new_cusip: string
-  new_isin?: Isin | undefined
+  new_isin?: Isin
   new_rate: number
   new_symbol: string
   old_cusip: string
-  old_isin?: Isin | undefined
+  old_isin?: Isin
   old_rate: number
   old_symbol: string
-  payable_date?: PayableDate | undefined
+  payable_date?: PayableDate
   process_date: ProcessDate
 }
 type WorthlessRemoval = {
-  currency?: Currency | undefined
+  currency?: Currency
   cusip: string
   id: CaId
-  isin?: Isin | undefined
+  isin?: Isin
   process_date: ProcessDate
   symbol: string
 }
 type CorporateActions = {
-  capital_gains_distributions?: CapitalGainsDistribution[] | undefined
-  cash_dividends?: CashDividend[] | undefined
-  cash_mergers?: CashMerger[] | undefined
-  forward_splits?: ForwardSplit[] | undefined
-  name_changes?: NameChange[] | undefined
-  partial_calls?: PartialCall[] | undefined
-  redemptions?: Redemption[] | undefined
-  reorganizations?: Reorganization[] | undefined
-  reverse_splits?: ReverseSplit[] | undefined
-  rights_distributions?: RightsDistribution[] | undefined
-  spin_offs?: SpinOff[] | undefined
-  stock_and_cash_mergers?: StockAndCashMerger[] | undefined
-  stock_dividends?: StockDividend[] | undefined
-  stock_mergers?: StockMerger[] | undefined
-  unit_splits?: UnitSplit[] | undefined
-  worthless_removals?: WorthlessRemoval[] | undefined
+  capital_gains_distributions?: CapitalGainsDistribution[]
+  cash_dividends?: CashDividend[]
+  cash_mergers?: CashMerger[]
+  forward_splits?: ForwardSplit[]
+  name_changes?: NameChange[]
+  partial_calls?: PartialCall[]
+  redemptions?: Redemption[]
+  reorganizations?: Reorganization[]
+  reverse_splits?: ReverseSplit[]
+  rights_distributions?: RightsDistribution[]
+  spin_offs?: SpinOff[]
+  stock_and_cash_mergers?: StockAndCashMerger[]
+  stock_dividends?: StockDividend[]
+  stock_mergers?: StockMerger[]
+  unit_splits?: UnitSplit[]
+  worthless_removals?: WorthlessRemoval[]
 }
 type CorporateActionsResp = { corporate_actions: CorporateActions; next_page_token: NextPageToken }
 type StockAuctionFeed = string
-type StockAuction = { c: string; p: number; s?: bigint | undefined; t: Timestamp; x: string }
+type StockAuction = { c: string; p: number; s?: bigint; t: Timestamp; x: string }
 type Date = string
 type StockDailyAuctions = { c: StockAuction[]; d: Date; o: StockAuction[] }
 type StockAuctionsRespSingle = {
   auctions: StockDailyAuctions[]
-  currency?: string | undefined
+  currency?: string
   next_page_token: NextPageToken
   symbol: string
 }
-type StockAdjustment = 'raw' | 'split' | 'dividend' | 'spin-off' | 'all'
 type StockHistoricalFeed = 'iex' | 'otc' | 'sip' | 'boats'
 type StockBar = {
   c: number
@@ -811,12 +411,12 @@ type StockBar = {
 }
 type StockBarsRespSingle = {
   bars: StockBar[]
-  currency?: string | undefined
+  currency?: string
   next_page_token: NextPageToken
   symbol: string
 }
 type StockLatestFeed = 'delayed_sip' | 'iex' | 'otc' | 'sip' | 'boats' | 'overnight'
-type StockLatestBarsRespSingle = { bar: StockBar; currency?: string | undefined; symbol: string }
+type StockLatestBarsRespSingle = { bar: StockBar; currency?: string; symbol: string }
 type StockTape = 'A' | 'B' | 'C' | 'N' | 'O'
 type StockQuote = {
   ap: number
@@ -830,79 +430,64 @@ type StockQuote = {
   z: StockTape
 }
 type StockQuotesRespSingle = {
-  currency?: string | undefined
+  currency?: string
   next_page_token: NextPageToken
   quotes: StockQuote[]
   symbol: string
 }
-type StockLatestQuotesRespSingle = {
-  currency?: string | undefined
-  quote: StockQuote
-  symbol: string
-}
+type StockLatestQuotesRespSingle = { currency?: string; quote: StockQuote; symbol: string }
+type StockTradeUpdate = 'canceled' | 'incorrect' | 'corrected'
 type StockTrade = {
   c: string[]
   i: bigint
   p: number
   s: number
   t: Timestamp
-  u?: string | undefined
+  u?: StockTradeUpdate
   x: string
   z: StockTape
 }
-type StockSnapshotsRespSingle = {
-  dailyBar?: StockBar | undefined
-  latestQuote?: StockQuote | undefined
-  latestTrade?: StockTrade | undefined
-  minuteBar?: StockBar | undefined
-  prevDailyBar?: StockBar | undefined
-  currency?: string | undefined
-  symbol?: string | undefined
+type StockSnapshot = {
+  dailyBar?: StockBar
+  latestQuote?: StockQuote
+  latestTrade?: StockTrade
+  minuteBar?: StockBar
+  prevDailyBar?: StockBar
 }
+type StockSnapshotsRespSingle = StockSnapshot & { currency?: string; symbol?: string }
 type StockTradesRespSingle = {
-  currency?: string | undefined
+  currency?: string
   next_page_token: NextPageToken
   symbol: string
   trades: StockTrade[]
 }
-type StockLatestTradesRespSingle = {
-  currency?: string | undefined
-  symbol: string
-  trade: StockTrade
-}
+type StockLatestTradesRespSingle = { currency?: string; symbol: string; trade: StockTrade }
 type StockAuctionsResp = {
-  auctions: { [x: string]: StockDailyAuctions[] }
-  currency?: string | undefined
+  auctions: { [key: string]: StockDailyAuctions[] }
+  currency?: string
   next_page_token: NextPageToken
 }
 type StockBarsResp = {
-  bars: { [x: string]: StockBar[] }
-  currency?: string | undefined
+  bars: { [key: string]: StockBar[] }
+  currency?: string
   next_page_token: NextPageToken
 }
-type StockLatestBarsResp = { bars: { [x: string]: StockBar }; currency?: string | undefined }
-type StockConditions = { [x: string]: string }
-type StockExchanges = { [x: string]: string }
+type StockLatestBarsResp = { bars: { [key: string]: StockBar }; currency?: string }
+type StockConditions = { [key: string]: string }
+type StockExchanges = { [key: string]: string }
 type StockQuotesResp = {
-  currency?: string | undefined
+  currency?: string
   next_page_token: NextPageToken
-  quotes: { [x: string]: StockQuote[] }
+  quotes: { [key: string]: StockQuote[] }
 }
-type StockLatestQuotesResp = { currency?: string | undefined; quotes: { [x: string]: StockQuote } }
-type StockSnapshot = {
-  dailyBar?: StockBar | undefined
-  latestQuote?: StockQuote | undefined
-  latestTrade?: StockTrade | undefined
-  minuteBar?: StockBar | undefined
-  prevDailyBar?: StockBar | undefined
-}
-type StockSnapshotsResp = { [x: string]: StockSnapshot }
+type StockLatestQuotesResp = { currency?: string; quotes: { [key: string]: StockQuote } }
+type StockSnapshotsResp = { [key: string]: StockSnapshot }
 type StockTradesResp = {
-  currency?: string | undefined
+  currency?: string
   next_page_token: NextPageToken
-  trades: { [x: string]: StockTrade[] }
+  trades: { [key: string]: StockTrade[] }
 }
-type StockLatestTradesResp = { currency?: string | undefined; trades: { [x: string]: StockTrade } }
+type StockLatestTradesResp = { currency?: string; trades: { [key: string]: StockTrade } }
 type StockV3HistoricalFeed = 'euroctp' | 'xetr' | 'xhkg' | 'xlon' | 'xsau'
 type StockV3Bar = {
   c: string
@@ -914,23 +499,29 @@ type StockV3Bar = {
   v: string
   vw: string
 }
-type StockV3BarsResp = { bars: { [x: string]: StockV3Bar[] }; next_page_token: NextPageToken }
+type StockV3BarsResp = { bars: { [key: string]: StockV3Bar[] }; next_page_token: NextPageToken }
 type StockV3LatestFeed = 'euroctp' | 'xetr' | 'xhkg' | 'xlon' | 'xsau'
-type StockV3LatestBarsResp = { bars: { [x: string]: StockV3Bar } }
+type StockV3LatestBarsResp = { bars: { [key: string]: StockV3Bar } }
 type StockV3Quote = { ap: string; as: string; bp: string; bs: string; t: Timestamp }
-type StockV3LatestQuotesResp = { quotes: { [x: string]: StockV3Quote } }
-type StockV3Trade = { i?: string | undefined; m: string; p: string; s: string; t: Timestamp }
-type StockV3LatestTradesResp = { trades: { [x: string]: StockV3Trade } }
-type StockV3QuotesResp = { next_page_token: NextPageToken; quotes: { [x: string]: StockV3Quote[] } }
-type StockV3Snapshot = {
-  daily_bar?: StockV3Bar | undefined
-  latest_quote?: StockV3Quote | undefined
-  latest_trade?: StockV3Trade | undefined
-  minute_bar?: StockV3Bar | undefined
-  prev_daily_bar?: StockV3Bar | undefined
+type StockV3LatestQuotesResp = { quotes: { [key: string]: StockV3Quote } }
+type StockV3Trade = { i?: string; m: string; p: string; s: string; t: Timestamp }
+type StockV3LatestTradesResp = { trades: { [key: string]: StockV3Trade } }
+type StockV3QuotesResp = {
+  next_page_token: NextPageToken
+  quotes: { [key: string]: StockV3Quote[] }
 }
-type StockV3SnapshotsResp = { snapshots: { [x: string]: StockV3Snapshot } }
-type StockV3TradesResp = { next_page_token: NextPageToken; trades: { [x: string]: StockV3Trade[] } }
+type StockV3Snapshot = {
+  daily_bar?: StockV3Bar
+  latest_quote?: StockV3Quote
+  latest_trade?: StockV3Trade
+  minute_bar?: StockV3Bar
+  prev_daily_bar?: StockV3Bar
+}
+type StockV3SnapshotsResp = { snapshots: { [key: string]: StockV3Snapshot } }
+type StockV3TradesResp = {
+  next_page_token: NextPageToken
+  trades: { [key: string]: StockV3Trade[] }
+}
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -939,29 +530,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: CorporateActionEventType[] | undefined
-                region?: 'all' | 'us' | 'non_us' | undefined
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: EventId | undefined
-                until_id?: EventId | undefined
+                type?: unknown
+                region?: 'all' | 'us' | 'non_us'
+                since?: string
+                until?: string
+                since_id?: EventId
+                until_id?: EventId
               }
-            } & { header: { 'Last-Event-Id'?: EventId | undefined } }
-            output: CorporateActionEvent[]
-            outputFormat: 'text'
+            } & { header: { 'Last-Event-Id'?: EventId } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                type?: CorporateActionEventType[] | undefined
-                region?: 'all' | 'us' | 'non_us' | undefined
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: EventId | undefined
-                until_id?: EventId | undefined
+                type?: unknown
+                region?: 'all' | 'us' | 'non_us'
+                since?: string
+                until?: string
+                since_id?: EventId
+                until_id?: EventId
               }
-            } & { header: { 'Last-Event-Id'?: EventId | undefined } }
+            } & { header: { 'Last-Event-Id'?: EventId } }
             output: {}
             outputFormat: string
             status: 400
@@ -969,14 +560,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: CorporateActionEventType[] | undefined
-                region?: 'all' | 'us' | 'non_us' | undefined
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: EventId | undefined
-                until_id?: EventId | undefined
+                type?: unknown
+                region?: 'all' | 'us' | 'non_us'
+                since?: string
+                until?: string
+                since_id?: EventId
+                until_id?: EventId
               }
-            } & { header: { 'Last-Event-Id'?: EventId | undefined } }
+            } & { header: { 'Last-Event-Id'?: EventId } }
             output: {}
             outputFormat: string
             status: 401
@@ -984,14 +575,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: CorporateActionEventType[] | undefined
-                region?: 'all' | 'us' | 'non_us' | undefined
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: EventId | undefined
-                until_id?: EventId | undefined
+                type?: unknown
+                region?: 'all' | 'us' | 'non_us'
+                since?: string
+                until?: string
+                since_id?: EventId
+                until_id?: EventId
               }
-            } & { header: { 'Last-Event-Id'?: EventId | undefined } }
+            } & { header: { 'Last-Event-Id'?: EventId } }
             output: {}
             outputFormat: string
             status: 403
@@ -999,14 +590,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: CorporateActionEventType[] | undefined
-                region?: 'all' | 'us' | 'non_us' | undefined
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: EventId | undefined
-                until_id?: EventId | undefined
+                type?: unknown
+                region?: 'all' | 'us' | 'non_us'
+                since?: string
+                until?: string
+                since_id?: EventId
+                until_id?: EventId
               }
-            } & { header: { 'Last-Event-Id'?: EventId | undefined } }
+            } & { header: { 'Last-Event-Id'?: EventId } }
             output: {}
             outputFormat: string
             status: 429
@@ -1014,14 +605,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                type?: CorporateActionEventType[] | undefined
-                region?: 'all' | 'us' | 'non_us' | undefined
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: EventId | undefined
-                until_id?: EventId | undefined
+                type?: unknown
+                region?: 'all' | 'us' | 'non_us'
+                since?: string
+                until?: string
+                since_id?: EventId
+                until_id?: EventId
               }
-            } & { header: { 'Last-Event-Id'?: EventId | undefined } }
+            } & { header: { 'Last-Event-Id'?: EventId } }
             output: {}
             outputFormat: string
             status: 500
@@ -1046,37 +637,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1beta1/fixed_income/latest/quotes': {
       $get:
         | {
-            input: { query: { isins: string; trade_size?: number | undefined } }
+            input: { query: { isins: string; trade_size?: unknown } }
             output: FixedIncomeLatestQuotesResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { isins: string; trade_size?: number | undefined } }
+            input: { query: { isins: string; trade_size?: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { isins: string; trade_size?: number | undefined } }
+            input: { query: { isins: string; trade_size?: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { query: { isins: string; trade_size?: number | undefined } }
+            input: { query: { isins: string; trade_size?: unknown } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { query: { isins: string; trade_size?: number | undefined } }
+            input: { query: { isins: string; trade_size?: unknown } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { query: { isins: string; trade_size?: number | undefined } }
+            input: { query: { isins: string; trade_size?: unknown } }
             output: {}
             outputFormat: string
             status: 500
@@ -1086,37 +677,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1beta1/logos/:symbol': {
       $get:
         | {
-            input: { param: { symbol: string } } & { query: { placeholder?: boolean | undefined } }
-            output: string
-            outputFormat: 'text'
+            input: { param: { symbol: string } } & { query: { placeholder?: string } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { symbol: string } } & { query: { placeholder?: boolean | undefined } }
+            input: { param: { symbol: string } } & { query: { placeholder?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { symbol: string } } & { query: { placeholder?: boolean | undefined } }
+            input: { param: { symbol: string } } & { query: { placeholder?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { symbol: string } } & { query: { placeholder?: boolean | undefined } }
+            input: { param: { symbol: string } } & { query: { placeholder?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { symbol: string } } & { query: { placeholder?: boolean | undefined } }
+            input: { param: { symbol: string } } & { query: { placeholder?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { param: { symbol: string } } & { query: { placeholder?: boolean | undefined } }
+            input: { param: { symbol: string } } & { query: { placeholder?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -1128,14 +719,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                symbols?: string | undefined
-                limit?: number | undefined
-                include_content?: boolean | undefined
-                exclude_contentless?: boolean | undefined
-                page_token?: string | undefined
+                start?: string
+                end?: string
+                sort?: 'asc' | 'desc'
+                symbols?: string
+                limit?: unknown
+                include_content?: string
+                exclude_contentless?: string
+                page_token?: string
               }
             }
             output: NewsResp
@@ -1145,14 +736,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                symbols?: string | undefined
-                limit?: number | undefined
-                include_content?: boolean | undefined
-                exclude_contentless?: boolean | undefined
-                page_token?: string | undefined
+                start?: string
+                end?: string
+                sort?: 'asc' | 'desc'
+                symbols?: string
+                limit?: unknown
+                include_content?: string
+                exclude_contentless?: string
+                page_token?: string
               }
             }
             output: {}
@@ -1162,14 +753,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                symbols?: string | undefined
-                limit?: number | undefined
-                include_content?: boolean | undefined
-                exclude_contentless?: boolean | undefined
-                page_token?: string | undefined
+                start?: string
+                end?: string
+                sort?: 'asc' | 'desc'
+                symbols?: string
+                limit?: unknown
+                include_content?: string
+                exclude_contentless?: string
+                page_token?: string
               }
             }
             output: {}
@@ -1179,14 +770,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                symbols?: string | undefined
-                limit?: number | undefined
-                include_content?: boolean | undefined
-                exclude_contentless?: boolean | undefined
-                page_token?: string | undefined
+                start?: string
+                end?: string
+                sort?: 'asc' | 'desc'
+                symbols?: string
+                limit?: unknown
+                include_content?: string
+                exclude_contentless?: string
+                page_token?: string
               }
             }
             output: {}
@@ -1196,14 +787,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                symbols?: string | undefined
-                limit?: number | undefined
-                include_content?: boolean | undefined
-                exclude_contentless?: boolean | undefined
-                page_token?: string | undefined
+                start?: string
+                end?: string
+                sort?: 'asc' | 'desc'
+                symbols?: string
+                limit?: unknown
+                include_content?: string
+                exclude_contentless?: string
+                page_token?: string
               }
             }
             output: {}
@@ -1213,14 +804,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                sort?: 'asc' | 'desc' | undefined
-                symbols?: string | undefined
-                limit?: number | undefined
-                include_content?: boolean | undefined
-                exclude_contentless?: boolean | undefined
-                page_token?: string | undefined
+                start?: string
+                end?: string
+                sort?: 'asc' | 'desc'
+                symbols?: string
+                limit?: unknown
+                include_content?: string
+                exclude_contentless?: string
+                page_token?: string
               }
             }
             output: {}
@@ -1236,11 +827,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: OptionBarsResp
@@ -1252,11 +843,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1268,11 +859,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1284,11 +875,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1300,11 +891,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1316,11 +907,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1382,37 +973,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1beta1/options/quotes/latest': {
       $get:
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: OptionLatestQuotesResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 500
@@ -1425,10 +1016,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                feed?: OptionFeed | undefined
-                updated_since?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
+                feed?: OptionFeed
+                updated_since?: string
+                limit?: unknown
+                page_token?: string
               }
             }
             output: OptionSnapshotsResp
@@ -1439,10 +1030,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                feed?: OptionFeed | undefined
-                updated_since?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
+                feed?: OptionFeed
+                updated_since?: string
+                limit?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -1453,10 +1044,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                feed?: OptionFeed | undefined
-                updated_since?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
+                feed?: OptionFeed
+                updated_since?: string
+                limit?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -1467,10 +1058,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                feed?: OptionFeed | undefined
-                updated_since?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
+                feed?: OptionFeed
+                updated_since?: string
+                limit?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -1481,10 +1072,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                feed?: OptionFeed | undefined
-                updated_since?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
+                feed?: OptionFeed
+                updated_since?: string
+                limit?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -1495,10 +1086,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                feed?: OptionFeed | undefined
-                updated_since?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
+                feed?: OptionFeed
+                updated_since?: string
+                limit?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -1512,17 +1103,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { underlying_symbol: string } } & {
               query: {
-                feed?: OptionFeed | undefined
-                limit?: number | undefined
-                updated_since?: string | undefined
-                page_token?: string | undefined
-                type?: 'call' | 'put' | undefined
-                strike_price_gte?: number | undefined
-                strike_price_lte?: number | undefined
-                expiration_date?: string | undefined
-                expiration_date_gte?: string | undefined
-                expiration_date_lte?: string | undefined
-                root_symbol?: string | undefined
+                feed?: OptionFeed
+                limit?: unknown
+                updated_since?: string
+                page_token?: string
+                type?: 'call' | 'put'
+                strike_price_gte?: unknown
+                strike_price_lte?: unknown
+                expiration_date?: string
+                expiration_date_gte?: string
+                expiration_date_lte?: string
+                root_symbol?: string
               }
             }
             output: OptionSnapshotsResp
@@ -1532,17 +1123,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { underlying_symbol: string } } & {
               query: {
-                feed?: OptionFeed | undefined
-                limit?: number | undefined
-                updated_since?: string | undefined
-                page_token?: string | undefined
-                type?: 'call' | 'put' | undefined
-                strike_price_gte?: number | undefined
-                strike_price_lte?: number | undefined
-                expiration_date?: string | undefined
-                expiration_date_gte?: string | undefined
-                expiration_date_lte?: string | undefined
-                root_symbol?: string | undefined
+                feed?: OptionFeed
+                limit?: unknown
+                updated_since?: string
+                page_token?: string
+                type?: 'call' | 'put'
+                strike_price_gte?: unknown
+                strike_price_lte?: unknown
+                expiration_date?: string
+                expiration_date_gte?: string
+                expiration_date_lte?: string
+                root_symbol?: string
               }
             }
             output: {}
@@ -1552,17 +1143,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { underlying_symbol: string } } & {
               query: {
-                feed?: OptionFeed | undefined
-                limit?: number | undefined
-                updated_since?: string | undefined
-                page_token?: string | undefined
-                type?: 'call' | 'put' | undefined
-                strike_price_gte?: number | undefined
-                strike_price_lte?: number | undefined
-                expiration_date?: string | undefined
-                expiration_date_gte?: string | undefined
-                expiration_date_lte?: string | undefined
-                root_symbol?: string | undefined
+                feed?: OptionFeed
+                limit?: unknown
+                updated_since?: string
+                page_token?: string
+                type?: 'call' | 'put'
+                strike_price_gte?: unknown
+                strike_price_lte?: unknown
+                expiration_date?: string
+                expiration_date_gte?: string
+                expiration_date_lte?: string
+                root_symbol?: string
               }
             }
             output: {}
@@ -1572,17 +1163,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { underlying_symbol: string } } & {
               query: {
-                feed?: OptionFeed | undefined
-                limit?: number | undefined
-                updated_since?: string | undefined
-                page_token?: string | undefined
-                type?: 'call' | 'put' | undefined
-                strike_price_gte?: number | undefined
-                strike_price_lte?: number | undefined
-                expiration_date?: string | undefined
-                expiration_date_gte?: string | undefined
-                expiration_date_lte?: string | undefined
-                root_symbol?: string | undefined
+                feed?: OptionFeed
+                limit?: unknown
+                updated_since?: string
+                page_token?: string
+                type?: 'call' | 'put'
+                strike_price_gte?: unknown
+                strike_price_lte?: unknown
+                expiration_date?: string
+                expiration_date_gte?: string
+                expiration_date_lte?: string
+                root_symbol?: string
               }
             }
             output: {}
@@ -1592,17 +1183,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { underlying_symbol: string } } & {
               query: {
-                feed?: OptionFeed | undefined
-                limit?: number | undefined
-                updated_since?: string | undefined
-                page_token?: string | undefined
-                type?: 'call' | 'put' | undefined
-                strike_price_gte?: number | undefined
-                strike_price_lte?: number | undefined
-                expiration_date?: string | undefined
-                expiration_date_gte?: string | undefined
-                expiration_date_lte?: string | undefined
-                root_symbol?: string | undefined
+                feed?: OptionFeed
+                limit?: unknown
+                updated_since?: string
+                page_token?: string
+                type?: 'call' | 'put'
+                strike_price_gte?: unknown
+                strike_price_lte?: unknown
+                expiration_date?: string
+                expiration_date_gte?: string
+                expiration_date_lte?: string
+                root_symbol?: string
               }
             }
             output: {}
@@ -1612,17 +1203,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { underlying_symbol: string } } & {
               query: {
-                feed?: OptionFeed | undefined
-                limit?: number | undefined
-                updated_since?: string | undefined
-                page_token?: string | undefined
-                type?: 'call' | 'put' | undefined
-                strike_price_gte?: number | undefined
-                strike_price_lte?: number | undefined
-                expiration_date?: string | undefined
-                expiration_date_gte?: string | undefined
-                expiration_date_lte?: string | undefined
-                root_symbol?: string | undefined
+                feed?: OptionFeed
+                limit?: unknown
+                updated_since?: string
+                page_token?: string
+                type?: 'call' | 'put'
+                strike_price_gte?: unknown
+                strike_price_lte?: unknown
+                expiration_date?: string
+                expiration_date_gte?: string
+                expiration_date_lte?: string
+                root_symbol?: string
               }
             }
             output: {}
@@ -1637,11 +1228,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: OptionTradesResp
@@ -1652,11 +1243,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1667,11 +1258,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1682,11 +1273,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1697,11 +1288,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1712,11 +1303,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1728,37 +1319,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1beta1/options/trades/latest': {
       $get:
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: OptionLatestTradesResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { query: { symbols: string; feed?: OptionFeed | undefined } }
+            input: { query: { symbols: string; feed?: OptionFeed } }
             output: {}
             outputFormat: string
             status: 500
@@ -1768,37 +1359,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1beta1/screener/:market_type/movers': {
       $get:
         | {
-            input: { param: { market_type: MarketType } } & { query: { top?: number | undefined } }
+            input: { param: { market_type: MarketType } } & { query: { top?: unknown } }
             output: MoversResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { market_type: MarketType } } & { query: { top?: number | undefined } }
+            input: { param: { market_type: MarketType } } & { query: { top?: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { market_type: MarketType } } & { query: { top?: number | undefined } }
+            input: { param: { market_type: MarketType } } & { query: { top?: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { market_type: MarketType } } & { query: { top?: number | undefined } }
+            input: { param: { market_type: MarketType } } & { query: { top?: unknown } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { market_type: MarketType } } & { query: { top?: number | undefined } }
+            input: { param: { market_type: MarketType } } & { query: { top?: unknown } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { param: { market_type: MarketType } } & { query: { top?: number | undefined } }
+            input: { param: { market_type: MarketType } } & { query: { top?: unknown } }
             output: {}
             outputFormat: string
             status: 500
@@ -1808,37 +1399,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1beta1/screener/stocks/most-actives': {
       $get:
         | {
-            input: { query: { by?: 'volume' | 'trades' | undefined; top?: number | undefined } }
+            input: { query: { by?: 'volume' | 'trades'; top?: unknown } }
             output: MostActivesResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { by?: 'volume' | 'trades' | undefined; top?: number | undefined } }
+            input: { query: { by?: 'volume' | 'trades'; top?: unknown } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { by?: 'volume' | 'trades' | undefined; top?: number | undefined } }
+            input: { query: { by?: 'volume' | 'trades'; top?: unknown } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { query: { by?: 'volume' | 'trades' | undefined; top?: number | undefined } }
+            input: { query: { by?: 'volume' | 'trades'; top?: unknown } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { query: { by?: 'volume' | 'trades' | undefined; top?: number | undefined } }
+            input: { query: { by?: 'volume' | 'trades'; top?: unknown } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { query: { by?: 'volume' | 'trades' | undefined; top?: number | undefined } }
+            input: { query: { by?: 'volume' | 'trades'; top?: unknown } }
             output: {}
             outputFormat: string
             status: 500
@@ -1852,11 +1443,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: CryptoBarsResp
@@ -1868,11 +1459,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1884,11 +1475,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1900,11 +1491,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1916,11 +1507,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -1932,11 +1523,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2111,11 +1702,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: CryptoQuotesResp
@@ -2126,11 +1717,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2141,11 +1732,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2156,11 +1747,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2171,11 +1762,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2186,11 +1777,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2245,11 +1836,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: CryptoTradesResp
@@ -2260,11 +1851,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2275,11 +1866,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2290,11 +1881,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2305,11 +1896,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2320,11 +1911,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { loc: CryptoHistoricalLoc } } & {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2338,17 +1929,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                symbols?: string | undefined
-                cusips?: string | undefined
-                types?: string | undefined
-                region?: Region | undefined
-                start?: string | undefined
-                end?: string | undefined
-                ids?: string | undefined
-                limit?: number | undefined
-                data_quality?: DataQuality | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                symbols?: string
+                cusips?: string
+                types?: string
+                region?: Region
+                start?: string
+                end?: string
+                ids?: string
+                limit?: unknown
+                data_quality?: DataQuality
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: CorporateActionsResp
@@ -2358,17 +1949,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                symbols?: string | undefined
-                cusips?: string | undefined
-                types?: string | undefined
-                region?: Region | undefined
-                start?: string | undefined
-                end?: string | undefined
-                ids?: string | undefined
-                limit?: number | undefined
-                data_quality?: DataQuality | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                symbols?: string
+                cusips?: string
+                types?: string
+                region?: Region
+                start?: string
+                end?: string
+                ids?: string
+                limit?: unknown
+                data_quality?: DataQuality
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2378,17 +1969,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                symbols?: string | undefined
-                cusips?: string | undefined
-                types?: string | undefined
-                region?: Region | undefined
-                start?: string | undefined
-                end?: string | undefined
-                ids?: string | undefined
-                limit?: number | undefined
-                data_quality?: DataQuality | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                symbols?: string
+                cusips?: string
+                types?: string
+                region?: Region
+                start?: string
+                end?: string
+                ids?: string
+                limit?: unknown
+                data_quality?: DataQuality
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2398,17 +1989,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                symbols?: string | undefined
-                cusips?: string | undefined
-                types?: string | undefined
-                region?: Region | undefined
-                start?: string | undefined
-                end?: string | undefined
-                ids?: string | undefined
-                limit?: number | undefined
-                data_quality?: DataQuality | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                symbols?: string
+                cusips?: string
+                types?: string
+                region?: Region
+                start?: string
+                end?: string
+                ids?: string
+                limit?: unknown
+                data_quality?: DataQuality
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2418,17 +2009,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                symbols?: string | undefined
-                cusips?: string | undefined
-                types?: string | undefined
-                region?: Region | undefined
-                start?: string | undefined
-                end?: string | undefined
-                ids?: string | undefined
-                limit?: number | undefined
-                data_quality?: DataQuality | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                symbols?: string
+                cusips?: string
+                types?: string
+                region?: Region
+                start?: string
+                end?: string
+                ids?: string
+                limit?: unknown
+                data_quality?: DataQuality
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2438,17 +2029,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                symbols?: string | undefined
-                cusips?: string | undefined
-                types?: string | undefined
-                region?: Region | undefined
-                start?: string | undefined
-                end?: string | undefined
-                ids?: string | undefined
-                limit?: number | undefined
-                data_quality?: DataQuality | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                symbols?: string
+                cusips?: string
+                types?: string
+                region?: Region
+                start?: string
+                end?: string
+                ids?: string
+                limit?: unknown
+                data_quality?: DataQuality
+                page_token?: string
+                sort?: Sort & string
               }
             }
             output: {}
@@ -2462,16 +2053,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockAuctionsRespSingle
             outputFormat: 'json'
             status: 200
@@ -2479,16 +2070,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -2496,16 +2087,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -2513,16 +2104,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -2530,16 +2121,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -2547,16 +2138,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -2569,17 +2160,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { symbol: string } } & {
               query: {
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockBarsRespSingle
             outputFormat: 'json'
             status: 200
@@ -2588,17 +2179,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { symbol: string } } & {
               query: {
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -2607,17 +2198,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { symbol: string } } & {
               query: {
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -2626,17 +2217,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { symbol: string } } & {
               query: {
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -2645,17 +2236,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { symbol: string } } & {
               query: {
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -2664,17 +2255,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { symbol: string } } & {
               query: {
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -2685,48 +2276,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockLatestBarsRespSingle
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -2738,16 +2329,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockQuotesRespSingle
             outputFormat: 'json'
             status: 200
@@ -2755,16 +2346,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -2772,16 +2363,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -2789,16 +2380,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -2806,16 +2397,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -2823,16 +2414,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -2843,48 +2434,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockLatestQuotesRespSingle
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -2895,48 +2486,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockSnapshotsRespSingle
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -2948,16 +2539,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockTradesRespSingle
             outputFormat: 'json'
             status: 200
@@ -2965,16 +2556,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -2982,16 +2573,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -2999,16 +2590,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -3016,16 +2607,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -3033,16 +2624,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { symbol: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -3053,48 +2644,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockLatestTradesRespSingle
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
             input: { param: { symbol: string } } & {
-              query: { feed?: StockLatestFeed | undefined; currency?: string | undefined }
-            }
+              query: { feed?: StockLatestFeed; currency?: string }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -3107,16 +2698,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockAuctionsResp
             outputFormat: 'json'
             status: 200
@@ -3125,16 +2716,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -3143,16 +2734,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -3161,16 +2752,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -3179,16 +2770,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -3197,16 +2788,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockAuctionFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockAuctionFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -3220,17 +2811,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockBarsResp
             outputFormat: 'json'
             status: 200
@@ -3240,17 +2831,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -3260,17 +2851,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -3280,17 +2871,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -3300,17 +2891,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -3320,17 +2911,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 timeframe: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                adjustment?: StockAdjustment[] | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                adjustment?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -3340,72 +2931,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/stocks/bars/latest': {
       $get:
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: StockLatestBarsResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
@@ -3416,37 +2983,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/stocks/meta/conditions/:ticktype': {
       $get:
         | {
-            input: { param: { ticktype: 'trade' | 'quote' } } & { query: { tape: 'A' | 'B' | 'C' } }
+            input: { param: { ticktype: 'trade' | 'quote' } } & {
+              query: { tape: 'A' | 'B' | 'C' }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockConditions
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { ticktype: 'trade' | 'quote' } } & { query: { tape: 'A' | 'B' | 'C' } }
+            input: { param: { ticktype: 'trade' | 'quote' } } & {
+              query: { tape: 'A' | 'B' | 'C' }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { param: { ticktype: 'trade' | 'quote' } } & { query: { tape: 'A' | 'B' | 'C' } }
+            input: { param: { ticktype: 'trade' | 'quote' } } & {
+              query: { tape: 'A' | 'B' | 'C' }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: { param: { ticktype: 'trade' | 'quote' } } & { query: { tape: 'A' | 'B' | 'C' } }
+            input: { param: { ticktype: 'trade' | 'quote' } } & {
+              query: { tape: 'A' | 'B' | 'C' }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: { param: { ticktype: 'trade' | 'quote' } } & { query: { tape: 'A' | 'B' | 'C' } }
+            input: { param: { ticktype: 'trade' | 'quote' } } & {
+              query: { tape: 'A' | 'B' | 'C' }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { param: { ticktype: 'trade' | 'quote' } } & { query: { tape: 'A' | 'B' | 'C' } }
+            input: { param: { ticktype: 'trade' | 'quote' } } & {
+              query: { tape: 'A' | 'B' | 'C' }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -3455,12 +3034,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v2/stocks/meta/exchanges': {
       $get:
-        | { input: {}; output: StockExchanges; outputFormat: 'json'; status: 200 }
-        | { input: {}; output: {}; outputFormat: string; status: 400 }
-        | { input: {}; output: {}; outputFormat: string; status: 401 }
-        | { input: {}; output: {}; outputFormat: string; status: 403 }
-        | { input: {}; output: {}; outputFormat: string; status: 429 }
-        | { input: {}; output: {}; outputFormat: string; status: 500 }
+        | {
+            input: { header: { 'End-User-Id'?: string } }
+            output: StockExchanges
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { header: { 'End-User-Id'?: string } }
+            output: {}
+            outputFormat: string
+            status: 400
+          }
+        | {
+            input: { header: { 'End-User-Id'?: string } }
+            output: {}
+            outputFormat: string
+            status: 401
+          }
+        | {
+            input: { header: { 'End-User-Id'?: string } }
+            output: {}
+            outputFormat: string
+            status: 403
+          }
+        | {
+            input: { header: { 'End-User-Id'?: string } }
+            output: {}
+            outputFormat: string
+            status: 429
+          }
+        | {
+            input: { header: { 'End-User-Id'?: string } }
+            output: {}
+            outputFormat: string
+            status: 500
+          }
     }
   } & {
     '/v2/stocks/quotes': {
@@ -3469,16 +3078,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockQuotesResp
             outputFormat: 'json'
             status: 200
@@ -3487,16 +3096,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -3505,16 +3114,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -3523,16 +3132,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -3541,16 +3150,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -3559,16 +3168,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -3578,72 +3187,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/stocks/quotes/latest': {
       $get:
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: StockLatestQuotesResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
@@ -3654,72 +3239,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/stocks/snapshots': {
       $get:
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: StockSnapshotsResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
@@ -3733,16 +3294,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: StockTradesResp
             outputFormat: 'json'
             status: 200
@@ -3751,16 +3312,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 400
@@ -3769,16 +3330,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 401
@@ -3787,16 +3348,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 403
@@ -3805,16 +3366,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 429
@@ -3823,16 +3384,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 symbols: string
-                start?: string | undefined
-                end?: string | undefined
-                limit?: number | undefined
-                asof?: string | undefined
-                feed?: StockHistoricalFeed | undefined
-                currency?: string | undefined
-                page_token?: string | undefined
-                sort?: {} | undefined
+                start?: string
+                end?: string
+                limit?: unknown
+                asof?: string
+                feed?: StockHistoricalFeed
+                currency?: string
+                page_token?: string
+                sort?: Sort & string
               }
-            }
+            } & { header: { 'End-User-Id'?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -3842,72 +3403,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/stocks/trades/latest': {
       $get:
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: StockLatestTradesResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 401
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 403
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: {
-              query: {
-                symbols: string
-                feed?: StockLatestFeed | undefined
-                currency?: string | undefined
-              }
+            input: { query: { symbols: string; feed?: StockLatestFeed; currency?: string } } & {
+              header: { 'End-User-Id'?: string }
             }
             output: {}
             outputFormat: string
@@ -3923,10 +3460,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 symbols: string
                 timeframe: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: StockV3BarsResp
@@ -3939,10 +3476,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 symbols: string
                 timeframe: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -3955,10 +3492,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 symbols: string
                 timeframe: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -3971,10 +3508,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 symbols: string
                 timeframe: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -3987,10 +3524,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 symbols: string
                 timeframe: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4003,10 +3540,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 symbols: string
                 timeframe: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4019,10 +3556,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 symbols: string
                 timeframe: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4176,10 +3713,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: StockV3QuotesResp
@@ -4191,10 +3728,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4206,10 +3743,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4221,10 +3758,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4236,10 +3773,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4251,10 +3788,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4266,10 +3803,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4331,10 +3868,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: StockV3TradesResp
@@ -4346,10 +3883,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4361,10 +3898,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4376,10 +3913,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4391,10 +3928,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4406,10 +3943,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}
@@ -4421,10 +3958,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 symbols: string
                 start: string | string
-                end?: string | string | undefined
-                sort?: {} | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                end?: string | string
+                sort?: Sort & string
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: {}

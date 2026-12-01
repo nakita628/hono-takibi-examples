@@ -1,7 +1,8 @@
-type ErrorBase = { message?: string | undefined }
+type ErrorBase = { message?: string }
 type ParamsAsString = string
-type SearchParamsString = { params?: ParamsAsString | undefined }
+type SearchParamsString = { params?: ParamsAsString }
 type Query = string
+type SearchParamsQuery = { query?: Query }
 type SimilarQuery = string
 type Filters = string
 type FacetFilters = FacetFilters[] | string
@@ -17,11 +18,11 @@ type AroundLatLng = string
 type AroundLatLngViaIP = boolean
 type AroundRadiusAll = 'all'
 type AroundRadius = number | AroundRadiusAll
-type AroundPrecisionFromValue = { from?: number | undefined; value?: number | undefined }[]
+type AroundPrecisionFromValue = { from?: number; value?: number }[]
 type AroundPrecision = number | AroundPrecisionFromValue
 type MinimumAroundRadius = number
 type InsideBoundingBoxArray = number[][]
-type InsideBoundingBox = string | ({ [x: string]: unknown } | null) | InsideBoundingBoxArray
+type InsideBoundingBox = string | null | InsideBoundingBoxArray
 type InsidePolygon = number[][]
 type SupportedLanguage =
   | 'af'
@@ -103,6 +104,40 @@ type Analytics = boolean
 type AnalyticsTags = string[]
 type PercentileComputation = boolean
 type EnableABTest = boolean
+type BaseSearchParamsWithoutQuery = {
+  similarQuery?: SimilarQuery
+  filters?: Filters
+  facetFilters?: FacetFilters
+  optionalFilters?: OptionalFilters
+  numericFilters?: NumericFilters
+  tagFilters?: TagFilters
+  sumOrFiltersScores?: SumOrFiltersScores
+  restrictSearchableAttributes?: RestrictSearchableAttributes
+  facets?: string[]
+  facetingAfterDistinct?: FacetingAfterDistinct
+  page?: Page
+  offset?: number
+  length?: Length
+  aroundLatLng?: AroundLatLng
+  aroundLatLngViaIP?: AroundLatLngViaIP
+  aroundRadius?: AroundRadius
+  aroundPrecision?: AroundPrecision
+  minimumAroundRadius?: MinimumAroundRadius
+  insideBoundingBox?: InsideBoundingBox
+  insidePolygon?: InsidePolygon
+  naturalLanguages?: NaturalLanguages
+  ruleContexts?: RuleContexts
+  personalizationImpact?: PersonalizationImpact
+  userToken?: UserToken
+  getRankingInfo?: GetRankingInfo
+  synonyms?: Synonyms
+  clickAnalytics?: ClickAnalytics
+  analytics?: Analytics
+  analyticsTags?: AnalyticsTags
+  percentileComputation?: PercentileComputation
+  enableABTest?: EnableABTest
+}
+type BaseSearchParams = SearchParamsQuery & BaseSearchParamsWithoutQuery
 type AttributesToRetrieve = string[]
 type RelevancyStrictness = number
 type AttributesToHighlight = string[]
@@ -128,10 +163,10 @@ type EnablePersonalization = boolean
 type QueryType = 'prefixLast' | 'prefixAll' | 'prefixNone'
 type RemoveWordsIfNoResults = 'none' | 'lastWords' | 'firstWords' | 'allOptional'
 type Mode = 'neuralSearch' | 'keywordSearch'
-type SemanticSearch = { eventSources?: string[] | ({ [x: string]: unknown } | null) | undefined }
+type SemanticSearch = { eventSources?: string[] | null }
 type AdvancedSyntax = boolean
 type OptionalWordsArray = string[]
-type OptionalWords = string | ({ [x: string]: unknown } | null) | OptionalWordsArray
+type OptionalWords = string | null | OptionalWordsArray
 type DisableExactOnAttributes = string[]
 type ExactOnSingleWordQuery = 'attribute' | 'none' | 'word'
 type AlternativesAsExact =
@@ -151,109 +186,74 @@ type SortFacetValuesBy = string
 type AttributeCriteriaComputedByMinProximity = boolean
 type AttributeCriteriaComputedBy = 'minProximity' | 'best' | 'sum'
 type Order = string[]
-type Facets = { order?: Order | undefined }
+type Facets = { order?: Order }
 type SortRemainingBy = 'count' | 'alpha' | 'hidden'
 type Hide = string[]
-type Value = {
-  order?: Order | undefined
-  sortRemainingBy?: SortRemainingBy | undefined
-  hide?: Hide | undefined
-}
-type Values = { [x: string]: Value }
-type FacetOrdering = { facets?: Facets | undefined; values?: Values | undefined }
-type RedirectURL = { url?: string | undefined }
-type BannerImageUrl = { url?: string | undefined }
-type BannerImage = { urls?: BannerImageUrl[] | undefined; title?: string | undefined }
-type BannerLink = { url?: string | undefined }
-type Banner = { image?: BannerImage | undefined; link?: BannerLink | undefined }
+type Value = { order?: Order; sortRemainingBy?: SortRemainingBy; hide?: Hide }
+type Values = { [key: string]: Value }
+type FacetOrdering = { facets?: Facets; values?: Values }
+type RedirectURL = { url?: string }
+type BannerImageUrl = { url?: string }
+type BannerImage = { urls?: BannerImageUrl[]; title?: string }
+type BannerLink = { url?: string }
+type Banner = { image?: BannerImage; link?: BannerLink }
 type Banners = Banner[]
-type ResultCard = { enabled?: boolean | undefined }
-type Widgets = { banners?: Banners | undefined; resultCard?: ResultCard | undefined }
-type RenderingContent = {
-  facetOrdering?: FacetOrdering | undefined
-  redirect?: RedirectURL | undefined
-  widgets?: Widgets | undefined
-}
+type ResultCard = { enabled?: boolean }
+type Widgets = { banners?: Banners; resultCard?: ResultCard }
+type RenderingContent = { facetOrdering?: FacetOrdering; redirect?: RedirectURL; widgets?: Widgets }
 type EnableReRanking = boolean
 type ReRankingApplyFilter = ReRankingApplyFilter[] | string
-type AllowReRankingOnPersonalization = boolean
-type SearchParamsObject = {
-  query?: Query | undefined
-  similarQuery?: SimilarQuery | undefined
-  filters?: Filters | undefined
-  facetFilters?: FacetFilters | undefined
-  optionalFilters?: OptionalFilters | undefined
-  numericFilters?: NumericFilters | undefined
-  tagFilters?: TagFilters | undefined
-  sumOrFiltersScores?: SumOrFiltersScores | undefined
-  restrictSearchableAttributes?: RestrictSearchableAttributes | undefined
-  facets?: string[] | undefined
-  facetingAfterDistinct?: FacetingAfterDistinct | undefined
-  page?: Page | undefined
-  offset?: number | undefined
-  length?: Length | undefined
-  aroundLatLng?: AroundLatLng | undefined
-  aroundLatLngViaIP?: AroundLatLngViaIP | undefined
-  aroundRadius?: AroundRadius | undefined
-  aroundPrecision?: AroundPrecision | undefined
-  minimumAroundRadius?: MinimumAroundRadius | undefined
-  insideBoundingBox?: InsideBoundingBox | undefined
-  insidePolygon?: InsidePolygon | undefined
-  naturalLanguages?: NaturalLanguages | undefined
-  ruleContexts?: RuleContexts | undefined
-  personalizationImpact?: PersonalizationImpact | undefined
-  userToken?: UserToken | undefined
-  getRankingInfo?: GetRankingInfo | undefined
-  synonyms?: Synonyms | undefined
-  clickAnalytics?: ClickAnalytics | undefined
-  analytics?: Analytics | undefined
-  analyticsTags?: AnalyticsTags | undefined
-  percentileComputation?: PercentileComputation | undefined
-  enableABTest?: EnableABTest | undefined
-  attributesToRetrieve?: AttributesToRetrieve | undefined
-  ranking?: string[] | undefined
-  relevancyStrictness?: RelevancyStrictness | undefined
-  attributesToHighlight?: AttributesToHighlight | undefined
-  attributesToSnippet?: AttributesToSnippet | undefined
-  highlightPreTag?: HighlightPreTag | undefined
-  highlightPostTag?: HighlightPostTag | undefined
-  snippetEllipsisText?: SnippetEllipsisText | undefined
-  restrictHighlightAndSnippetArrays?: RestrictHighlightAndSnippetArrays | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  minWordSizefor1Typo?: MinWordSizefor1Typo | undefined
-  minWordSizefor2Typos?: MinWordSizefor2Typos | undefined
-  typoTolerance?: TypoTolerance | undefined
-  allowTyposOnNumericTokens?: AllowTyposOnNumericTokens | undefined
-  disableTypoToleranceOnAttributes?: DisableTypoToleranceOnAttributes | undefined
-  ignorePlurals?: IgnorePlurals | undefined
-  removeStopWords?: RemoveStopWords | undefined
-  queryLanguages?: QueryLanguages | undefined
-  decompoundQuery?: DecompoundQuery | undefined
-  enableRules?: EnableRules | undefined
-  enablePersonalization?: EnablePersonalization | undefined
-  queryType?: QueryType | undefined
-  removeWordsIfNoResults?: RemoveWordsIfNoResults | undefined
-  mode?: Mode | undefined
-  semanticSearch?: SemanticSearch | undefined
-  advancedSyntax?: AdvancedSyntax | undefined
-  optionalWords?: OptionalWords | undefined
-  disableExactOnAttributes?: DisableExactOnAttributes | undefined
-  exactOnSingleWordQuery?: ExactOnSingleWordQuery | undefined
-  alternativesAsExact?: IndexSettingsAlternativesAsExact | undefined
-  advancedSyntaxFeatures?: IndexSettingsAdvancedSyntaxFeatures | undefined
-  distinct?: Distinct | undefined
-  replaceSynonymsInHighlight?: ReplaceSynonymsInHighlight | undefined
-  minProximity?: MinProximity | undefined
-  responseFields?: ResponseFields | undefined
-  maxValuesPerFacet?: MaxValuesPerFacet | undefined
-  sortFacetValuesBy?: SortFacetValuesBy | undefined
-  attributeCriteriaComputedByMinProximity?: AttributeCriteriaComputedByMinProximity | undefined
-  attributeCriteriaComputedBy?: AttributeCriteriaComputedBy | undefined
-  renderingContent?: RenderingContent | undefined
-  enableReRanking?: EnableReRanking | undefined
-  reRankingApplyFilter?: ReRankingApplyFilter | ({ [x: string]: unknown } | null) | undefined
-  allowReRankingOnPersonalization?: AllowReRankingOnPersonalization | undefined
+type IndexSettingsAsSearchParams = {
+  attributesToRetrieve?: AttributesToRetrieve
+  ranking?: string[]
+  relevancyStrictness?: RelevancyStrictness
+  attributesToHighlight?: AttributesToHighlight
+  attributesToSnippet?: AttributesToSnippet
+  highlightPreTag?: HighlightPreTag
+  highlightPostTag?: HighlightPostTag
+  snippetEllipsisText?: SnippetEllipsisText
+  restrictHighlightAndSnippetArrays?: RestrictHighlightAndSnippetArrays
+  hitsPerPage?: HitsPerPage
+  minWordSizefor1Typo?: MinWordSizefor1Typo
+  minWordSizefor2Typos?: MinWordSizefor2Typos
+  typoTolerance?: TypoTolerance
+  allowTyposOnNumericTokens?: AllowTyposOnNumericTokens
+  disableTypoToleranceOnAttributes?: DisableTypoToleranceOnAttributes
+  ignorePlurals?: IgnorePlurals
+  removeStopWords?: RemoveStopWords
+  queryLanguages?: QueryLanguages
+  decompoundQuery?: DecompoundQuery
+  enableRules?: EnableRules
+  enablePersonalization?: EnablePersonalization
+  queryType?: QueryType
+  removeWordsIfNoResults?: RemoveWordsIfNoResults
+  mode?: Mode
+  semanticSearch?: SemanticSearch
+  advancedSyntax?: AdvancedSyntax
+  optionalWords?: OptionalWords
+  disableExactOnAttributes?: DisableExactOnAttributes
+  exactOnSingleWordQuery?: ExactOnSingleWordQuery
+  alternativesAsExact?: IndexSettingsAlternativesAsExact
+  advancedSyntaxFeatures?: IndexSettingsAdvancedSyntaxFeatures
+  distinct?: Distinct
+  replaceSynonymsInHighlight?: ReplaceSynonymsInHighlight
+  minProximity?: MinProximity
+  responseFields?: ResponseFields
+  maxValuesPerFacet?: MaxValuesPerFacet
+  sortFacetValuesBy?: SortFacetValuesBy
+  attributeCriteriaComputedByMinProximity?: AttributeCriteriaComputedByMinProximity
+  attributeCriteriaComputedBy?: AttributeCriteriaComputedBy
+  renderingContent?: RenderingContent
+  enableReRanking?: EnableReRanking
+  reRankingApplyFilter?: ReRankingApplyFilter | null
 }
+type AllowReRankingOnPersonalization = boolean
+type SearchParamsAllowReRanking = {
+  allowReRankingOnPersonalization?: AllowReRankingOnPersonalization
+}
+type SearchParamsObject = BaseSearchParams &
+  IndexSettingsAsSearchParams &
+  SearchParamsAllowReRanking
 type SearchParams = SearchParamsString | SearchParamsObject
 type ProcessingTimeMS = number
 type RedirectRuleIndexMetadata = {
@@ -263,9 +263,49 @@ type RedirectRuleIndexMetadata = {
   succeed: boolean
   data: { ruleObjectID: string }
 }
-type UserData = { [x: string]: unknown }
+type UserData = any
+type BaseSearchResponse = {
+  abTestID?: number
+  abTestVariantID?: number
+  aroundLatLng?: string
+  automaticRadius?: string
+  exhaustive?: {
+    facetsCount?: boolean
+    facetValues?: boolean
+    nbHits?: boolean
+    rulesMatch?: boolean
+    typo?: boolean
+  }
+  appliedRules?: { [key: string]: unknown }[]
+  exhaustiveFacetsCount?: boolean
+  exhaustiveNbHits?: boolean
+  exhaustiveTypo?: boolean
+  facets?: { [key: string]: { [key: string]: number } }
+  facets_stats?: { [key: string]: { min?: number; max?: number; avg?: number; sum?: number } }
+  index?: string
+  indexUsed?: string
+  message?: string
+  nbSortedHits?: number
+  parsedQuery?: string
+  processingTimeMS?: ProcessingTimeMS
+  processingTimingsMS?: { [key: string]: unknown }
+  queryAfterRemoval?: string
+  redirect?: { index?: RedirectRuleIndexMetadata[] }
+  renderingContent?: RenderingContent
+  serverTimeMS?: number
+  serverUsed?: string
+  userData?: UserData
+  queryID?: string
+  _automaticInsights?: boolean
+}
 type NbHits = number
 type NbPages = number
+type SearchPagination = {
+  page?: Page
+  nbHits?: NbHits
+  nbPages?: NbPages
+  hitsPerPage?: HitsPerPage
+}
 type ObjectID = string
 type HighlightedValue = string
 type MatchLevel = 'none' | 'partial' | 'full'
@@ -273,356 +313,123 @@ type HighlightResultOption = {
   value: HighlightedValue
   matchLevel: MatchLevel
   matchedWords: string[]
-  fullyHighlighted?: boolean | undefined
+  fullyHighlighted?: boolean
 }
 type HighlightResultArray = HighlightResult[]
 type HighlightResult = HighlightResultOption | HighlightResultMap | HighlightResultArray
-type HighlightResultMap = { [x: string]: HighlightResult }
+type HighlightResultMap = { [key: string]: HighlightResult }
 type SnippetResultOption = { value: HighlightedValue; matchLevel: MatchLevel }
 type SnippetResultArray = SnippetResult[]
 type SnippetResult = SnippetResultOption | SnippetResultMap | SnippetResultArray
-type SnippetResultMap = { [x: string]: SnippetResult }
-type MatchedGeoLocation = {
-  lat?: number | undefined
-  lng?: number | undefined
-  distance?: number | undefined
-}
-type Personalization = {
-  filtersScore?: number | undefined
-  rankingScore?: number | undefined
-  score?: number | undefined
-}
+type SnippetResultMap = { [key: string]: SnippetResult }
+type MatchedGeoLocation = { lat?: number; lng?: number; distance?: number }
+type Personalization = { filtersScore?: number; rankingScore?: number; score?: number }
 type RankingInfo = {
-  filters?: number | undefined
+  filters?: number
   firstMatchedWord: number
   geoDistance: number
-  geoPrecision?: number | undefined
-  matchedGeoLocation?: MatchedGeoLocation | undefined
-  personalization?: Personalization | undefined
+  geoPrecision?: number
+  matchedGeoLocation?: MatchedGeoLocation
+  personalization?: Personalization
   nbExactWords: number
   nbTypos: number
-  promoted?: boolean | undefined
-  proximityDistance?: number | undefined
+  promoted?: boolean
+  proximityDistance?: number
   userScore: number
-  words?: number | undefined
-  promotedByReRanking?: boolean | undefined
+  words?: number
+  promotedByReRanking?: boolean
 }
 type DistinctSeqID = number
 type Hit = {
   objectID: ObjectID
-  _highlightResult?: HighlightResultMap | undefined
-  _snippetResult?: SnippetResultMap | undefined
-  _rankingInfo?: RankingInfo | undefined
-  _distinctSeqID?: DistinctSeqID | undefined
+  _highlightResult?: HighlightResultMap
+  _snippetResult?: SnippetResultMap
+  _rankingInfo?: RankingInfo
+  _distinctSeqID?: DistinctSeqID
 }
 type QueryCategorizationType = 'narrow' | 'broad' | 'ambiguous' | 'none'
 type CategoryPredictionBin = 'certain' | 'very high' | 'high' | 'low' | 'very low'
-type HierarchyPathEntry = {
-  facetName?: string | undefined
-  facetValue?: string | undefined
-  depth?: number | undefined
-}
-type CategoryPrediction = {
-  bin?: CategoryPredictionBin | undefined
-  hierarchyPath?: HierarchyPathEntry[] | undefined
-}
+type HierarchyPathEntry = { facetName?: string; facetValue?: string; depth?: number }
+type CategoryPrediction = { bin?: CategoryPredictionBin; hierarchyPath?: HierarchyPathEntry[] }
 type AutoFilteringFilterEntry = string | string[]
 type AutoFilteringResult = {
-  enabled?: boolean | undefined
-  maxDepth?: number | undefined
-  facetFilters?: AutoFilteringFilterEntry[] | undefined
-  optionalFilters?: AutoFilteringFilterEntry[] | undefined
+  enabled?: boolean
+  maxDepth?: number
+  facetFilters?: AutoFilteringFilterEntry[]
+  optionalFilters?: AutoFilteringFilterEntry[]
 }
 type QueryCategorization = {
-  normalizedQuery?: string | undefined
-  count?: number | undefined
-  type?: QueryCategorizationType | undefined
-  categories?: CategoryPrediction[] | undefined
-  autofiltering?: AutoFilteringResult | undefined
+  normalizedQuery?: string
+  count?: number
+  type?: QueryCategorizationType
+  categories?: CategoryPrediction[]
+  autofiltering?: AutoFilteringResult
 }
-type ResponseExtensions = { queryCategorization?: QueryCategorization | undefined }
-type SearchResponse = {
-  abTestID?: number | undefined
-  abTestVariantID?: number | undefined
-  aroundLatLng?: string | undefined
-  automaticRadius?: string | undefined
-  exhaustive?:
-    | {
-        facetsCount?: boolean | undefined
-        facetValues?: boolean | undefined
-        nbHits?: boolean | undefined
-        rulesMatch?: boolean | undefined
-        typo?: boolean | undefined
-      }
-    | undefined
-  appliedRules?: { [x: string]: unknown }[] | undefined
-  exhaustiveFacetsCount?: boolean | undefined
-  exhaustiveNbHits?: boolean | undefined
-  exhaustiveTypo?: boolean | undefined
-  facets?: { [x: string]: { [x: string]: number } } | undefined
-  facets_stats?:
-    | {
-        [x: string]: {
-          min?: number | undefined
-          max?: number | undefined
-          avg?: number | undefined
-          sum?: number | undefined
-        }
-      }
-    | undefined
-  index?: string | undefined
-  indexUsed?: string | undefined
-  message?: string | undefined
-  nbSortedHits?: number | undefined
-  parsedQuery?: string | undefined
-  processingTimeMS?: ProcessingTimeMS | undefined
-  processingTimingsMS?: { [x: string]: unknown } | undefined
-  queryAfterRemoval?: string | undefined
-  redirect?: { index?: RedirectRuleIndexMetadata[] | undefined } | undefined
-  renderingContent?: RenderingContent | undefined
-  serverTimeMS?: number | undefined
-  serverUsed?: string | undefined
-  userData?: UserData | undefined
-  queryID?: string | undefined
-  _automaticInsights?: boolean | undefined
-  page?: Page | undefined
-  nbHits?: NbHits | undefined
-  nbPages?: NbPages | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  hits: Hit[]
-  query?: Query | undefined
-  params?: string | undefined
-  extensions?: ResponseExtensions | undefined
-}
+type ResponseExtensions = { queryCategorization?: QueryCategorization }
+type SearchHits = { hits: Hit[]; query?: Query; params?: string; extensions?: ResponseExtensions }
+type SearchResponse = BaseSearchResponse & SearchPagination & SearchHits
 type IndexName = string
 type SearchTypeDefault = 'default'
 type SearchExtensionsQueryCategorization = {
-  enableCategoriesRetrieval?: boolean | undefined
-  enableAutoFiltering?: boolean | undefined
+  enableCategoriesRetrieval?: boolean
+  enableAutoFiltering?: boolean
 }
-type SearchExtensions = { queryCategorization?: SearchExtensionsQueryCategorization | undefined }
-type SearchForHits = {
+type SearchExtensions = { queryCategorization?: SearchExtensionsQueryCategorization }
+type SearchForHitsOptions = {
   indexName: IndexName
-  type?: SearchTypeDefault | undefined
-  extensions?: SearchExtensions | undefined
+  type?: SearchTypeDefault
+  extensions?: SearchExtensions
 }
+type SearchForHits = SearchParams & SearchForHitsOptions
 type FacetQuery = string
 type MaxFacetHits = number
 type SearchTypeFacet = 'facet'
-type SearchForFacets = {
+type SearchForFacetsOptions = {
   facet: string
   indexName: IndexName
-  facetQuery?: FacetQuery | undefined
-  maxFacetHits?: MaxFacetHits | undefined
+  facetQuery?: FacetQuery
+  maxFacetHits?: MaxFacetHits
   type: SearchTypeFacet
 }
+type SearchForFacets = SearchParams & SearchForFacetsOptions
 type SearchQuery = SearchForHits | SearchForFacets
 type SearchStrategy = 'none' | 'stopIfEnoughMatches'
 type SearchForFacetValuesResponse = {
   facetHits: { value: string; highlighted: HighlightedValue; count: number }[]
   exhaustiveFacetsCount: boolean
-  processingTimeMS?: ProcessingTimeMS | undefined
+  processingTimeMS?: ProcessingTimeMS
 }
-type SearchResponsePartial = {
-  abTestID?: number | undefined
-  abTestVariantID?: number | undefined
-  aroundLatLng?: string | undefined
-  automaticRadius?: string | undefined
-  exhaustive?:
-    | {
-        facetsCount?: boolean | undefined
-        facetValues?: boolean | undefined
-        nbHits?: boolean | undefined
-        rulesMatch?: boolean | undefined
-        typo?: boolean | undefined
-      }
-    | undefined
-  appliedRules?: { [x: string]: unknown }[] | undefined
-  exhaustiveFacetsCount?: boolean | undefined
-  exhaustiveNbHits?: boolean | undefined
-  exhaustiveTypo?: boolean | undefined
-  facets?: { [x: string]: { [x: string]: number } } | undefined
-  facets_stats?:
-    | {
-        [x: string]: {
-          min?: number | undefined
-          max?: number | undefined
-          avg?: number | undefined
-          sum?: number | undefined
-        }
-      }
-    | undefined
-  index?: string | undefined
-  indexUsed?: string | undefined
-  message?: string | undefined
-  nbSortedHits?: number | undefined
-  parsedQuery?: string | undefined
-  processingTimeMS?: ProcessingTimeMS | undefined
-  processingTimingsMS?: { [x: string]: unknown } | undefined
-  queryAfterRemoval?: string | undefined
-  redirect?: { index?: RedirectRuleIndexMetadata[] | undefined } | undefined
-  renderingContent?: RenderingContent | undefined
-  serverTimeMS?: number | undefined
-  serverUsed?: string | undefined
-  userData?: UserData | undefined
-  queryID?: string | undefined
-  _automaticInsights?: boolean | undefined
-  page?: Page | undefined
-  nbHits?: NbHits | undefined
-  nbPages?: NbPages | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  hits?: Hit[] | undefined
-  query?: Query | undefined
-  params?: string | undefined
-  extensions?: ResponseExtensions | undefined
-}
+type SearchResponsePartial = BaseSearchResponse &
+  SearchPagination & {
+    hits?: Hit[]
+    query?: Query
+    params?: string
+    extensions?: ResponseExtensions
+  }
 type SearchResult = SearchResponse | SearchForFacetValuesResponse | SearchResponsePartial
-type BrowseParamsObject = {
-  query?: Query | undefined
-  similarQuery?: SimilarQuery | undefined
-  filters?: Filters | undefined
-  facetFilters?: FacetFilters | undefined
-  optionalFilters?: OptionalFilters | undefined
-  numericFilters?: NumericFilters | undefined
-  tagFilters?: TagFilters | undefined
-  sumOrFiltersScores?: SumOrFiltersScores | undefined
-  restrictSearchableAttributes?: RestrictSearchableAttributes | undefined
-  facets?: string[] | undefined
-  facetingAfterDistinct?: FacetingAfterDistinct | undefined
-  page?: Page | undefined
-  offset?: number | undefined
-  length?: Length | undefined
-  aroundLatLng?: AroundLatLng | undefined
-  aroundLatLngViaIP?: AroundLatLngViaIP | undefined
-  aroundRadius?: AroundRadius | undefined
-  aroundPrecision?: AroundPrecision | undefined
-  minimumAroundRadius?: MinimumAroundRadius | undefined
-  insideBoundingBox?: InsideBoundingBox | undefined
-  insidePolygon?: InsidePolygon | undefined
-  naturalLanguages?: NaturalLanguages | undefined
-  ruleContexts?: RuleContexts | undefined
-  personalizationImpact?: PersonalizationImpact | undefined
-  userToken?: UserToken | undefined
-  getRankingInfo?: GetRankingInfo | undefined
-  synonyms?: Synonyms | undefined
-  clickAnalytics?: ClickAnalytics | undefined
-  analytics?: Analytics | undefined
-  analyticsTags?: AnalyticsTags | undefined
-  percentileComputation?: PercentileComputation | undefined
-  enableABTest?: EnableABTest | undefined
-  attributesToRetrieve?: AttributesToRetrieve | undefined
-  ranking?: string[] | undefined
-  relevancyStrictness?: RelevancyStrictness | undefined
-  attributesToHighlight?: AttributesToHighlight | undefined
-  attributesToSnippet?: AttributesToSnippet | undefined
-  highlightPreTag?: HighlightPreTag | undefined
-  highlightPostTag?: HighlightPostTag | undefined
-  snippetEllipsisText?: SnippetEllipsisText | undefined
-  restrictHighlightAndSnippetArrays?: RestrictHighlightAndSnippetArrays | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  minWordSizefor1Typo?: MinWordSizefor1Typo | undefined
-  minWordSizefor2Typos?: MinWordSizefor2Typos | undefined
-  typoTolerance?: TypoTolerance | undefined
-  allowTyposOnNumericTokens?: AllowTyposOnNumericTokens | undefined
-  disableTypoToleranceOnAttributes?: DisableTypoToleranceOnAttributes | undefined
-  ignorePlurals?: IgnorePlurals | undefined
-  removeStopWords?: RemoveStopWords | undefined
-  queryLanguages?: QueryLanguages | undefined
-  decompoundQuery?: DecompoundQuery | undefined
-  enableRules?: EnableRules | undefined
-  enablePersonalization?: EnablePersonalization | undefined
-  queryType?: QueryType | undefined
-  removeWordsIfNoResults?: RemoveWordsIfNoResults | undefined
-  mode?: Mode | undefined
-  semanticSearch?: SemanticSearch | undefined
-  advancedSyntax?: AdvancedSyntax | undefined
-  optionalWords?: OptionalWords | undefined
-  disableExactOnAttributes?: DisableExactOnAttributes | undefined
-  exactOnSingleWordQuery?: ExactOnSingleWordQuery | undefined
-  alternativesAsExact?: IndexSettingsAlternativesAsExact | undefined
-  advancedSyntaxFeatures?: IndexSettingsAdvancedSyntaxFeatures | undefined
-  distinct?: Distinct | undefined
-  replaceSynonymsInHighlight?: ReplaceSynonymsInHighlight | undefined
-  minProximity?: MinProximity | undefined
-  responseFields?: ResponseFields | undefined
-  maxValuesPerFacet?: MaxValuesPerFacet | undefined
-  sortFacetValuesBy?: SortFacetValuesBy | undefined
-  attributeCriteriaComputedByMinProximity?: AttributeCriteriaComputedByMinProximity | undefined
-  attributeCriteriaComputedBy?: AttributeCriteriaComputedBy | undefined
-  renderingContent?: RenderingContent | undefined
-  enableReRanking?: EnableReRanking | undefined
-  reRankingApplyFilter?: ReRankingApplyFilter | ({ [x: string]: unknown } | null) | undefined
-  allowReRankingOnPersonalization?: AllowReRankingOnPersonalization | undefined
-  cursor?: string | undefined
-}
+type Cursor = { cursor?: string }
+type BrowseParamsObject = SearchParamsObject & Cursor
 type BrowseParams = BrowseParamsObject | SearchParamsString
-type BrowseResponse = {
-  abTestID?: number | undefined
-  abTestVariantID?: number | undefined
-  aroundLatLng?: string | undefined
-  automaticRadius?: string | undefined
-  exhaustive?:
-    | {
-        facetsCount?: boolean | undefined
-        facetValues?: boolean | undefined
-        nbHits?: boolean | undefined
-        rulesMatch?: boolean | undefined
-        typo?: boolean | undefined
-      }
-    | undefined
-  appliedRules?: { [x: string]: unknown }[] | undefined
-  exhaustiveFacetsCount?: boolean | undefined
-  exhaustiveNbHits?: boolean | undefined
-  exhaustiveTypo?: boolean | undefined
-  facets?: { [x: string]: { [x: string]: number } } | undefined
-  facets_stats?:
-    | {
-        [x: string]: {
-          min?: number | undefined
-          max?: number | undefined
-          avg?: number | undefined
-          sum?: number | undefined
-        }
-      }
-    | undefined
-  index?: string | undefined
-  indexUsed?: string | undefined
-  message?: string | undefined
-  nbSortedHits?: number | undefined
-  parsedQuery?: string | undefined
-  processingTimeMS?: ProcessingTimeMS | undefined
-  processingTimingsMS?: { [x: string]: unknown } | undefined
-  queryAfterRemoval?: string | undefined
-  redirect?: { index?: RedirectRuleIndexMetadata[] | undefined } | undefined
-  renderingContent?: RenderingContent | undefined
-  serverTimeMS?: number | undefined
-  serverUsed?: string | undefined
-  userData?: UserData | undefined
-  queryID?: string | undefined
-  _automaticInsights?: boolean | undefined
-  page?: Page | undefined
-  nbHits?: NbHits | undefined
-  nbPages?: NbPages | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  hits: Hit[]
-  query?: Query | undefined
-  params?: string | undefined
-  extensions?: ResponseExtensions | undefined
-  cursor?: string | undefined
+type BrowsePagination = {
+  page?: Page
+  nbHits?: NbHits
+  nbPages?: NbPages
+  hitsPerPage?: HitsPerPage
 }
+type BrowseResponse = BaseSearchResponse & BrowsePagination & SearchHits & Cursor
 type CreatedAt = string
 type TaskID = bigint
 type DeletedAt = string
 type UpdatedAt = string
 type DeleteByParams = {
-  facetFilters?: FacetFilters | undefined
-  filters?: Filters | undefined
-  numericFilters?: NumericFilters | undefined
-  tagFilters?: TagFilters | undefined
-  aroundLatLng?: AroundLatLng | undefined
-  aroundRadius?: AroundRadius | undefined
-  insideBoundingBox?: InsideBoundingBox | undefined
-  insidePolygon?: InsidePolygon | undefined
+  facetFilters?: FacetFilters
+  filters?: Filters
+  numericFilters?: NumericFilters
+  tagFilters?: TagFilters
+  aroundLatLng?: AroundLatLng
+  aroundRadius?: AroundRadius
+  insideBoundingBox?: InsideBoundingBox
+  insidePolygon?: InsidePolygon
 }
 type UpdatedAtResponse = { taskID: TaskID; updatedAt: UpdatedAt }
 type Action =
@@ -633,138 +440,34 @@ type Action =
   | 'deleteObject'
   | 'delete'
   | 'clear'
-type BatchWriteParams = { requests: { action: Action; body: { [x: string]: unknown } }[] }
+type BatchWriteParams = { requests: { action: Action; body: { [key: string]: unknown } }[] }
 type ObjectIDs = string[]
 type BatchResponse = { taskID: TaskID; objectIDs: ObjectIDs }
-type SettingsResponse = {
-  attributesForFaceting?: string[] | undefined
-  replicas?: string[] | undefined
-  paginationLimitedTo?: bigint | undefined
-  unretrievableAttributes?: string[] | undefined
-  disableTypoToleranceOnWords?: string[] | undefined
-  attributesToTransliterate?: string[] | undefined
-  camelCaseAttributes?: string[] | undefined
-  decompoundedAttributes?: { [x: string]: unknown } | undefined
-  indexLanguages?: SupportedLanguage[] | undefined
-  disablePrefixOnAttributes?: string[] | undefined
-  allowCompressionOfIntegerArray?: boolean | undefined
-  numericAttributesForFiltering?: string[] | undefined
-  separatorsToIndex?: string | undefined
-  searchableAttributes?: string[] | undefined
-  userData?: UserData | undefined
-  customNormalization?: { [x: string]: { [x: string]: string } } | undefined
-  attributeForDistinct?: string | undefined
-  maxFacetHits?: MaxFacetHits | undefined
-  keepDiacriticsOnCharacters?: string | undefined
-  customRanking?: string[] | undefined
-  attributesToRetrieve?: AttributesToRetrieve | undefined
-  ranking?: string[] | undefined
-  relevancyStrictness?: RelevancyStrictness | undefined
-  attributesToHighlight?: AttributesToHighlight | undefined
-  attributesToSnippet?: AttributesToSnippet | undefined
-  highlightPreTag?: HighlightPreTag | undefined
-  highlightPostTag?: HighlightPostTag | undefined
-  snippetEllipsisText?: SnippetEllipsisText | undefined
-  restrictHighlightAndSnippetArrays?: RestrictHighlightAndSnippetArrays | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  minWordSizefor1Typo?: MinWordSizefor1Typo | undefined
-  minWordSizefor2Typos?: MinWordSizefor2Typos | undefined
-  typoTolerance?: TypoTolerance | undefined
-  allowTyposOnNumericTokens?: AllowTyposOnNumericTokens | undefined
-  disableTypoToleranceOnAttributes?: DisableTypoToleranceOnAttributes | undefined
-  ignorePlurals?: IgnorePlurals | undefined
-  removeStopWords?: RemoveStopWords | undefined
-  queryLanguages?: QueryLanguages | undefined
-  decompoundQuery?: DecompoundQuery | undefined
-  enableRules?: EnableRules | undefined
-  enablePersonalization?: EnablePersonalization | undefined
-  queryType?: QueryType | undefined
-  removeWordsIfNoResults?: RemoveWordsIfNoResults | undefined
-  mode?: Mode | undefined
-  semanticSearch?: SemanticSearch | undefined
-  advancedSyntax?: AdvancedSyntax | undefined
-  optionalWords?: OptionalWords | undefined
-  disableExactOnAttributes?: DisableExactOnAttributes | undefined
-  exactOnSingleWordQuery?: ExactOnSingleWordQuery | undefined
-  alternativesAsExact?: IndexSettingsAlternativesAsExact | undefined
-  advancedSyntaxFeatures?: IndexSettingsAdvancedSyntaxFeatures | undefined
-  distinct?: Distinct | undefined
-  replaceSynonymsInHighlight?: ReplaceSynonymsInHighlight | undefined
-  minProximity?: MinProximity | undefined
-  responseFields?: ResponseFields | undefined
-  maxValuesPerFacet?: MaxValuesPerFacet | undefined
-  sortFacetValuesBy?: SortFacetValuesBy | undefined
-  attributeCriteriaComputedByMinProximity?: AttributeCriteriaComputedByMinProximity | undefined
-  attributeCriteriaComputedBy?: AttributeCriteriaComputedBy | undefined
-  renderingContent?: RenderingContent | undefined
-  enableReRanking?: EnableReRanking | undefined
-  reRankingApplyFilter?: ReRankingApplyFilter | ({ [x: string]: unknown } | null) | undefined
-  primary?: string | undefined
+type BaseIndexSettings = {
+  attributesForFaceting?: string[]
+  replicas?: string[]
+  paginationLimitedTo?: bigint
+  unretrievableAttributes?: string[]
+  disableTypoToleranceOnWords?: string[]
+  attributesToTransliterate?: string[]
+  camelCaseAttributes?: string[]
+  decompoundedAttributes?: { [key: string]: unknown }
+  indexLanguages?: SupportedLanguage[]
+  disablePrefixOnAttributes?: string[]
+  allowCompressionOfIntegerArray?: boolean
+  numericAttributesForFiltering?: string[]
+  separatorsToIndex?: string
+  searchableAttributes?: string[]
+  userData?: UserData
+  customNormalization?: { [key: string]: { [key: string]: string } }
+  attributeForDistinct?: string
+  maxFacetHits?: MaxFacetHits
+  keepDiacriticsOnCharacters?: string
+  customRanking?: string[]
 }
-type IndexSettings = {
-  attributesForFaceting?: string[] | undefined
-  replicas?: string[] | undefined
-  paginationLimitedTo?: bigint | undefined
-  unretrievableAttributes?: string[] | undefined
-  disableTypoToleranceOnWords?: string[] | undefined
-  attributesToTransliterate?: string[] | undefined
-  camelCaseAttributes?: string[] | undefined
-  decompoundedAttributes?: { [x: string]: unknown } | undefined
-  indexLanguages?: SupportedLanguage[] | undefined
-  disablePrefixOnAttributes?: string[] | undefined
-  allowCompressionOfIntegerArray?: boolean | undefined
-  numericAttributesForFiltering?: string[] | undefined
-  separatorsToIndex?: string | undefined
-  searchableAttributes?: string[] | undefined
-  userData?: UserData | undefined
-  customNormalization?: { [x: string]: { [x: string]: string } } | undefined
-  attributeForDistinct?: string | undefined
-  maxFacetHits?: MaxFacetHits | undefined
-  keepDiacriticsOnCharacters?: string | undefined
-  customRanking?: string[] | undefined
-  attributesToRetrieve?: AttributesToRetrieve | undefined
-  ranking?: string[] | undefined
-  relevancyStrictness?: RelevancyStrictness | undefined
-  attributesToHighlight?: AttributesToHighlight | undefined
-  attributesToSnippet?: AttributesToSnippet | undefined
-  highlightPreTag?: HighlightPreTag | undefined
-  highlightPostTag?: HighlightPostTag | undefined
-  snippetEllipsisText?: SnippetEllipsisText | undefined
-  restrictHighlightAndSnippetArrays?: RestrictHighlightAndSnippetArrays | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  minWordSizefor1Typo?: MinWordSizefor1Typo | undefined
-  minWordSizefor2Typos?: MinWordSizefor2Typos | undefined
-  typoTolerance?: TypoTolerance | undefined
-  allowTyposOnNumericTokens?: AllowTyposOnNumericTokens | undefined
-  disableTypoToleranceOnAttributes?: DisableTypoToleranceOnAttributes | undefined
-  ignorePlurals?: IgnorePlurals | undefined
-  removeStopWords?: RemoveStopWords | undefined
-  queryLanguages?: QueryLanguages | undefined
-  decompoundQuery?: DecompoundQuery | undefined
-  enableRules?: EnableRules | undefined
-  enablePersonalization?: EnablePersonalization | undefined
-  queryType?: QueryType | undefined
-  removeWordsIfNoResults?: RemoveWordsIfNoResults | undefined
-  mode?: Mode | undefined
-  semanticSearch?: SemanticSearch | undefined
-  advancedSyntax?: AdvancedSyntax | undefined
-  optionalWords?: OptionalWords | undefined
-  disableExactOnAttributes?: DisableExactOnAttributes | undefined
-  exactOnSingleWordQuery?: ExactOnSingleWordQuery | undefined
-  alternativesAsExact?: IndexSettingsAlternativesAsExact | undefined
-  advancedSyntaxFeatures?: IndexSettingsAdvancedSyntaxFeatures | undefined
-  distinct?: Distinct | undefined
-  replaceSynonymsInHighlight?: ReplaceSynonymsInHighlight | undefined
-  minProximity?: MinProximity | undefined
-  responseFields?: ResponseFields | undefined
-  maxValuesPerFacet?: MaxValuesPerFacet | undefined
-  sortFacetValuesBy?: SortFacetValuesBy | undefined
-  attributeCriteriaComputedByMinProximity?: AttributeCriteriaComputedByMinProximity | undefined
-  attributeCriteriaComputedBy?: AttributeCriteriaComputedBy | undefined
-  renderingContent?: RenderingContent | undefined
-  enableReRanking?: EnableReRanking | undefined
-  reRankingApplyFilter?: ReRankingApplyFilter | ({ [x: string]: unknown } | null) | undefined
-}
+type IndexSettings = BaseIndexSettings & IndexSettingsAsSearchParams
+type WithPrimary = { primary?: string }
+type SettingsResponse = IndexSettings & WithPrimary
 type SynonymType =
   | 'synonym'
   | 'onewaysynonym'
@@ -777,18 +480,19 @@ type SynonymType =
 type SynonymHit = {
   objectID: string
   type: SynonymType
-  synonyms?: string[] | undefined
-  input?: string | undefined
-  word?: string | undefined
-  corrections?: string[] | undefined
-  placeholder?: string | undefined
-  replacements?: string[] | undefined
+  synonyms?: string[]
+  input?: string
+  word?: string
+  corrections?: string[]
+  placeholder?: string
+  replacements?: string[]
 }
 type Id = string
 type SynonymHits = SynonymHit[]
 type SearchSynonymsResponse = { hits: SynonymHits; nbHits: NbHits }
 type KeyString = string
 type CreatedAtTimestamp = bigint
+type BaseGetApiKeyResponse = { value: KeyString; createdAt: CreatedAtTimestamp }
 type Acl =
   | 'addObject'
   | 'analytics'
@@ -813,155 +517,67 @@ type Acl =
   | 'nluReadIntent'
   | 'nluPrediction'
   | 'nluReadAnswers'
-type GetApiKeyResponse = {
-  value: KeyString
-  createdAt: CreatedAtTimestamp
-  acl: Acl[]
-  description?: string | undefined
-  indexes?: string[] | undefined
-  maxHitsPerQuery?: number | undefined
-  maxQueriesPerIPPerHour?: number | undefined
-  queryParameters?: string | undefined
-  referers?: string[] | undefined
-  validity?: number | undefined
-}
 type ApiKey = {
   acl: Acl[]
-  description?: string | undefined
-  indexes?: string[] | undefined
-  maxHitsPerQuery?: number | undefined
-  maxQueriesPerIPPerHour?: number | undefined
-  queryParameters?: string | undefined
-  referers?: string[] | undefined
-  validity?: number | undefined
+  description?: string
+  indexes?: string[]
+  maxHitsPerQuery?: number
+  maxQueriesPerIPPerHour?: number
+  queryParameters?: string
+  referers?: string[]
+  validity?: number
 }
+type GetApiKeyResponse = BaseGetApiKeyResponse & ApiKey
 type AddApiKeyResponse = { key: KeyString; createdAt: CreatedAt }
 type RuleID = string
 type Anchoring = 'is' | 'startsWith' | 'endsWith' | 'contains'
 type Context = string
 type Condition = {
-  pattern?: string | undefined
-  anchoring?: Anchoring | undefined
-  alternatives?: boolean | undefined
-  context?: Context | undefined
-  filters?: string | undefined
+  pattern?: string
+  anchoring?: Anchoring
+  alternatives?: boolean
+  context?: Context
+  filters?: string
 }
 type EditType = 'remove' | 'replace'
-type Edit = {
-  type?: EditType | undefined
-  delete?: string | undefined
-  insert?: string | undefined
-}
-type ConsequenceQueryObject = { remove?: string[] | undefined; edits?: Edit[] | undefined }
+type Edit = { type?: EditType; delete?: string; insert?: string }
+type ConsequenceQueryObject = { remove?: string[]; edits?: Edit[] }
 type ConsequenceQuery = ConsequenceQueryObject | string
-type AutomaticFacetFilter = {
-  facet: string
-  score?: number | undefined
-  disjunctive?: boolean | undefined
-}
+type AutomaticFacetFilter = { facet: string; score?: number; disjunctive?: boolean }
 type AutomaticFacetFilters = AutomaticFacetFilter[] | string[]
-type ConsequenceParams = {
-  similarQuery?: SimilarQuery | undefined
-  filters?: Filters | undefined
-  facetFilters?: FacetFilters | undefined
-  optionalFilters?: OptionalFilters | undefined
-  numericFilters?: NumericFilters | undefined
-  tagFilters?: TagFilters | undefined
-  sumOrFiltersScores?: SumOrFiltersScores | undefined
-  restrictSearchableAttributes?: RestrictSearchableAttributes | undefined
-  facets?: string[] | undefined
-  facetingAfterDistinct?: FacetingAfterDistinct | undefined
-  page?: Page | undefined
-  offset?: number | undefined
-  length?: Length | undefined
-  aroundLatLng?: AroundLatLng | undefined
-  aroundLatLngViaIP?: AroundLatLngViaIP | undefined
-  aroundRadius?: AroundRadius | undefined
-  aroundPrecision?: AroundPrecision | undefined
-  minimumAroundRadius?: MinimumAroundRadius | undefined
-  insideBoundingBox?: InsideBoundingBox | undefined
-  insidePolygon?: InsidePolygon | undefined
-  naturalLanguages?: NaturalLanguages | undefined
-  ruleContexts?: RuleContexts | undefined
-  personalizationImpact?: PersonalizationImpact | undefined
-  userToken?: UserToken | undefined
-  getRankingInfo?: GetRankingInfo | undefined
-  synonyms?: Synonyms | undefined
-  clickAnalytics?: ClickAnalytics | undefined
-  analytics?: Analytics | undefined
-  analyticsTags?: AnalyticsTags | undefined
-  percentileComputation?: PercentileComputation | undefined
-  enableABTest?: EnableABTest | undefined
-  attributesToRetrieve?: AttributesToRetrieve | undefined
-  ranking?: string[] | undefined
-  relevancyStrictness?: RelevancyStrictness | undefined
-  attributesToHighlight?: AttributesToHighlight | undefined
-  attributesToSnippet?: AttributesToSnippet | undefined
-  highlightPreTag?: HighlightPreTag | undefined
-  highlightPostTag?: HighlightPostTag | undefined
-  snippetEllipsisText?: SnippetEllipsisText | undefined
-  restrictHighlightAndSnippetArrays?: RestrictHighlightAndSnippetArrays | undefined
-  hitsPerPage?: HitsPerPage | undefined
-  minWordSizefor1Typo?: MinWordSizefor1Typo | undefined
-  minWordSizefor2Typos?: MinWordSizefor2Typos | undefined
-  typoTolerance?: TypoTolerance | undefined
-  allowTyposOnNumericTokens?: AllowTyposOnNumericTokens | undefined
-  disableTypoToleranceOnAttributes?: DisableTypoToleranceOnAttributes | undefined
-  ignorePlurals?: IgnorePlurals | undefined
-  removeStopWords?: RemoveStopWords | undefined
-  queryLanguages?: QueryLanguages | undefined
-  decompoundQuery?: DecompoundQuery | undefined
-  enableRules?: EnableRules | undefined
-  enablePersonalization?: EnablePersonalization | undefined
-  queryType?: QueryType | undefined
-  removeWordsIfNoResults?: RemoveWordsIfNoResults | undefined
-  mode?: Mode | undefined
-  semanticSearch?: SemanticSearch | undefined
-  advancedSyntax?: AdvancedSyntax | undefined
-  optionalWords?: OptionalWords | undefined
-  disableExactOnAttributes?: DisableExactOnAttributes | undefined
-  exactOnSingleWordQuery?: ExactOnSingleWordQuery | undefined
-  alternativesAsExact?: IndexSettingsAlternativesAsExact | undefined
-  advancedSyntaxFeatures?: IndexSettingsAdvancedSyntaxFeatures | undefined
-  distinct?: Distinct | undefined
-  replaceSynonymsInHighlight?: ReplaceSynonymsInHighlight | undefined
-  minProximity?: MinProximity | undefined
-  responseFields?: ResponseFields | undefined
-  maxValuesPerFacet?: MaxValuesPerFacet | undefined
-  sortFacetValuesBy?: SortFacetValuesBy | undefined
-  attributeCriteriaComputedByMinProximity?: AttributeCriteriaComputedByMinProximity | undefined
-  attributeCriteriaComputedBy?: AttributeCriteriaComputedBy | undefined
-  renderingContent?: RenderingContent | undefined
-  enableReRanking?: EnableReRanking | undefined
-  reRankingApplyFilter?: ReRankingApplyFilter | ({ [x: string]: unknown } | null) | undefined
-  query?: ConsequenceQuery | undefined
-  automaticFacetFilters?: AutomaticFacetFilters | undefined
-  automaticOptionalFacetFilters?: AutomaticFacetFilters | undefined
-  allowReRankingOnPersonalization?: AllowReRankingOnPersonalization | undefined
+type Params = {
+  query?: ConsequenceQuery
+  automaticFacetFilters?: AutomaticFacetFilters
+  automaticOptionalFacetFilters?: AutomaticFacetFilters
+  renderingContent?: RenderingContent
 }
+type ConsequenceParams = BaseSearchParamsWithoutQuery &
+  IndexSettingsAsSearchParams &
+  Params &
+  SearchParamsAllowReRanking
 type PromotePosition = number
 type PromoteObjectIDs = { objectIDs: ObjectID[]; position: PromotePosition }
 type PromoteObjectID = { objectID: ObjectID; position: PromotePosition }
 type Promote = PromoteObjectIDs | PromoteObjectID
 type Consequence = {
-  params?: ConsequenceParams | undefined
-  promote?: Promote[] | undefined
-  filterPromotes?: boolean | undefined
-  hide?: { objectID: ObjectID }[] | undefined
-  redirect?: { indexName: string } | undefined
-  userData?: { [x: string]: unknown } | undefined
+  params?: ConsequenceParams
+  promote?: Promote[]
+  filterPromotes?: boolean
+  hide?: { objectID: ObjectID }[]
+  redirect?: { indexName: string }
+  userData?: { [key: string]: unknown }
 }
-type TimeRange = { from?: bigint | undefined; until?: bigint | undefined }
+type TimeRange = { from?: bigint; until?: bigint }
 type Rule = {
   objectID: RuleID
-  conditions?: Condition[] | undefined
+  conditions?: Condition[]
   consequence: Consequence
-  description?: string | undefined
-  enabled?: boolean | undefined
-  validity?: TimeRange[] | undefined
-  tags?: string[] | undefined
-  scope?: string | undefined
-  condition?: Condition | undefined
+  description?: string
+  enabled?: boolean
+  validity?: TimeRange[]
+  tags?: string[]
+  scope?: string
+  condition?: Condition
 }
 type ParametersQuery = string
 type ParametersPage = number
@@ -972,12 +588,12 @@ type DictionaryEntryState = 'enabled' | 'disabled'
 type DictionaryEntryType = 'custom' | 'standard'
 type DictionaryEntry = {
   objectID: string
-  language?: SupportedLanguage | undefined
-  word?: string | undefined
-  words?: string[] | undefined
-  decomposition?: string[] | undefined
-  state?: DictionaryEntryState | undefined
-  type?: DictionaryEntryType | undefined
+  language?: SupportedLanguage
+  word?: string
+  words?: string[]
+  decomposition?: string[]
+  state?: DictionaryEntryState
+  type?: DictionaryEntryType
 }
 type SearchDictionaryEntriesResponse = {
   hits: DictionaryEntry[]
@@ -985,15 +601,13 @@ type SearchDictionaryEntriesResponse = {
   nbHits: NbHits
   nbPages: NbPages
 }
-type StandardEntry = { [x: string]: boolean } | ({ [x: string]: unknown } | null)
+type StandardEntry = { [key: string]: boolean } | null
 type StandardEntries = {
-  plurals?: StandardEntry | undefined
-  stopwords?: StandardEntry | undefined
-  compounds?: StandardEntry | undefined
+  plurals?: StandardEntry
+  stopwords?: StandardEntry
+  compounds?: StandardEntry
 }
-type DictionaryLanguage =
-  | { nbCustomEntries?: number | undefined }
-  | ({ [x: string]: unknown } | null)
+type DictionaryLanguage = { nbCustomEntries?: number } | null
 type Languages = {
   plurals: DictionaryLanguage
   stopwords: DictionaryLanguage
@@ -1004,25 +618,25 @@ type ClusterName = string
 type UserId = { userID: UserID; clusterName: string; nbRecords: number; dataSize: number }
 type NbRecords = number
 type DataSize = number
-type Source = { source: string; description?: string | undefined }
+type Source = { source: string; description?: string }
 type Sources = Source[]
 type LogType = 'all' | 'query' | 'build' | 'error'
 type TaskStatus = 'published' | 'notPublished'
-type GetTaskResponse = { status: TaskStatus }
+type GetTaskResponse = { status: TaskStatus; pendingTask?: boolean }
 type OperationType = 'move' | 'copy'
 type ScopeType = 'settings' | 'synonyms' | 'rules'
 type FetchedIndexAbTestTarget = { indexName: string }
 type FetchedIndexAbTestVariant = {
-  indexName?: string | undefined
+  indexName?: string
   percentage: number
-  customSearchParameters?: string | undefined
-  payload?: { [x: string]: unknown } | undefined
+  customSearchParameters?: string
+  payload?: { [key: string]: unknown }
 }
 type FetchedIndexAbTest = {
   id: number
-  version?: number | undefined
-  type?: string | undefined
-  target?: FetchedIndexAbTestTarget | undefined
+  version?: number
+  type?: string
+  target?: FetchedIndexAbTestTarget
   variants: FetchedIndexAbTestVariant[]
 }
 type FetchedIndex = {
@@ -1035,21 +649,21 @@ type FetchedIndex = {
   lastBuildTimeS: number
   numberOfPendingTasks: number
   pendingTask: boolean
-  primary?: string | undefined
-  replicas?: string[] | undefined
-  virtual?: boolean | undefined
-  abTest?: FetchedIndexAbTest | undefined
-  sourceABTest?: string | undefined
+  primary?: string
+  replicas?: string[]
+  virtual?: boolean
+  abTest?: FetchedIndexAbTest
+  sourceABTest?: string
 }
-type ListIndicesResponse = { items: FetchedIndex[]; nbPages?: number | undefined }
+type ListIndicesResponse = { items: FetchedIndex[]; nbPages?: number }
 type ApiKeyOperation = 'add' | 'delete' | 'update'
 type SecuredApiKeyRestrictions = {
-  searchParams?: SearchParamsObject | undefined
-  filters?: string | undefined
-  validUntil?: bigint | undefined
-  restrictIndices?: string[] | undefined
-  restrictSources?: string | undefined
-  userToken?: string | undefined
+  searchParams?: SearchParamsObject
+  filters?: string
+  validUntil?: bigint
+  restrictIndices?: string[]
+  restrictSources?: string
+  userToken?: string
 }
 type ReplaceAllObjectsResponse = {
   copyOperationResponse: UpdatedAtResponse
@@ -1058,14 +672,7 @@ type ReplaceAllObjectsResponse = {
 }
 type RunID = string
 type EventID = string
-type EventStatus =
-  | 'created'
-  | 'started'
-  | 'retried'
-  | 'failed'
-  | 'succeeded'
-  | 'critical'
-  | ({ [x: string]: unknown } | null)
+type EventStatus = 'created' | 'started' | 'retried' | 'failed' | 'succeeded' | 'critical' | null
 type EventType = 'fetch' | 'record' | 'log' | 'transform'
 type PublishedAt = string
 type Event = {
@@ -1074,17 +681,17 @@ type Event = {
   status: EventStatus
   type: EventType
   batchSize: number
-  data?: { [x: string]: unknown } | ({ [x: string]: unknown } | null) | undefined
+  data?: { [key: string]: unknown } | null
   publishedAt: PublishedAt
 }
 type CreatedAt2 = string
 type WatchResponse = {
   runID: RunID
-  eventID?: EventID | undefined
-  data?: { [x: string]: unknown }[] | undefined
-  events?: Event[] | undefined
-  message?: string | undefined
-  createdAt?: CreatedAt2 | undefined
+  eventID?: EventID
+  data?: { [key: string]: unknown }[]
+  events?: Event[]
+  message?: string
+  createdAt?: CreatedAt2
 }
 type ReplaceAllObjectsWithTransformationResponse = {
   copyOperationResponse: UpdatedAtResponse
@@ -1098,15 +705,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1114,7 +721,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1122,7 +729,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1130,7 +737,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1139,40 +746,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
-            output: { [x: string]: unknown }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -1180,40 +787,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
-            output: { [x: string]: unknown }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { parameters?: { [key: string]: unknown } }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -1221,15 +828,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1237,7 +844,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1245,7 +852,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1253,7 +860,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { path: string } } & {
-              query: { parameters?: { [x: string]: unknown } | undefined }
+              query: { parameters?: { [key: string]: unknown } }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1298,31 +905,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/indexes/*/queries': {
       $post:
         | {
-            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy | undefined } }
+            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy } }
             output: { results: SearchResult[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy | undefined } }
+            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy | undefined } }
+            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy | undefined } }
+            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy | undefined } }
+            input: { json: { requests: SearchQuery[]; strategy?: SearchStrategy } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -1334,9 +941,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string; facetName: string } } & {
               json: {
-                params?: ParamsAsString | undefined
-                facetQuery?: FacetQuery | undefined
-                maxFacetHits?: MaxFacetHits | undefined
+                params?: ParamsAsString
+                facetQuery?: FacetQuery
+                maxFacetHits?: MaxFacetHits
               }
             }
             output: SearchForFacetValuesResponse
@@ -1346,9 +953,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string; facetName: string } } & {
               json: {
-                params?: ParamsAsString | undefined
-                facetQuery?: FacetQuery | undefined
-                maxFacetHits?: MaxFacetHits | undefined
+                params?: ParamsAsString
+                facetQuery?: FacetQuery
+                maxFacetHits?: MaxFacetHits
               }
             }
             output: ErrorBase
@@ -1358,9 +965,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string; facetName: string } } & {
               json: {
-                params?: ParamsAsString | undefined
-                facetQuery?: FacetQuery | undefined
-                maxFacetHits?: MaxFacetHits | undefined
+                params?: ParamsAsString
+                facetQuery?: FacetQuery
+                maxFacetHits?: MaxFacetHits
               }
             }
             output: ErrorBase
@@ -1370,9 +977,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string; facetName: string } } & {
               json: {
-                params?: ParamsAsString | undefined
-                facetQuery?: FacetQuery | undefined
-                maxFacetHits?: MaxFacetHits | undefined
+                params?: ParamsAsString
+                facetQuery?: FacetQuery
+                maxFacetHits?: MaxFacetHits
               }
             }
             output: ErrorBase
@@ -1382,9 +989,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string; facetName: string } } & {
               json: {
-                params?: ParamsAsString | undefined
-                facetQuery?: FacetQuery | undefined
-                maxFacetHits?: MaxFacetHits | undefined
+                params?: ParamsAsString
+                facetQuery?: FacetQuery
+                maxFacetHits?: MaxFacetHits
               }
             }
             output: ErrorBase
@@ -1430,31 +1037,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/indexes/:indexName': {
       $post:
         | {
-            input: { param: { indexName: string } } & { json: { [x: string]: unknown } }
-            output: { createdAt: CreatedAt; taskID: TaskID; objectID?: ObjectID | undefined }
+            input: { param: { indexName: string } } & { json: { [key: string]: unknown } }
+            output: { createdAt: CreatedAt; taskID: TaskID; objectID?: ObjectID }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { indexName: string } } & { json: { [x: string]: unknown } }
+            input: { param: { indexName: string } } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { indexName: string } } & { json: { [x: string]: unknown } }
+            input: { param: { indexName: string } } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { indexName: string } } & { json: { [x: string]: unknown } }
+            input: { param: { indexName: string } } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { indexName: string } } & { json: { [x: string]: unknown } }
+            input: { param: { indexName: string } } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -1496,15 +1103,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { attributesToRetrieve?: string[] | undefined }
+              query: { attributesToRetrieve?: unknown }
             }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { attributesToRetrieve?: string[] | undefined }
+              query: { attributesToRetrieve?: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1512,7 +1119,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { attributesToRetrieve?: string[] | undefined }
+              query: { attributesToRetrieve?: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1520,7 +1127,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { attributesToRetrieve?: string[] | undefined }
+              query: { attributesToRetrieve?: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1528,7 +1135,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { attributesToRetrieve?: string[] | undefined }
+              query: { attributesToRetrieve?: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1537,19 +1144,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
-            output: {
-              taskID?: TaskID | undefined
-              updatedAt?: UpdatedAt | undefined
-              objectID?: ObjectID | undefined
-            }
+            output: { taskID?: TaskID; updatedAt?: UpdatedAt; objectID?: ObjectID }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1557,7 +1160,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1565,7 +1168,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1573,7 +1176,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -1684,44 +1287,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { createIfNotExists?: boolean | undefined }
-            } & { json: { [x: string]: unknown } }
-            output: {
-              taskID?: TaskID | undefined
-              updatedAt?: UpdatedAt | undefined
-              objectID?: ObjectID | undefined
-            }
+              query: { createIfNotExists?: string }
+            } & { json: { [key: string]: unknown } }
+            output: { taskID?: TaskID; updatedAt?: UpdatedAt; objectID?: ObjectID }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { createIfNotExists?: boolean | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { createIfNotExists?: string }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { createIfNotExists?: boolean | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { createIfNotExists?: string }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { createIfNotExists?: boolean | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { createIfNotExists?: string }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { indexName: string; objectID: ObjectID } } & {
-              query: { createIfNotExists?: boolean | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { createIfNotExists?: string }
+            } & { json: { [key: string]: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -1769,12 +1368,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 requests: {
                   action: Action
-                  body?: { [x: string]: unknown } | undefined
+                  body?: { [key: string]: unknown }
                   indexName: IndexName
                 }[]
               }
             }
-            output: { taskID: { [x: string]: TaskID }; objectIDs: ObjectIDs }
+            output: { taskID: { [key: string]: TaskID }; objectIDs: ObjectIDs }
             outputFormat: 'json'
             status: 200
           }
@@ -1783,7 +1382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 requests: {
                   action: Action
-                  body?: { [x: string]: unknown } | undefined
+                  body?: { [key: string]: unknown }
                   indexName: IndexName
                 }[]
               }
@@ -1797,7 +1396,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 requests: {
                   action: Action
-                  body?: { [x: string]: unknown } | undefined
+                  body?: { [key: string]: unknown }
                   indexName: IndexName
                 }[]
               }
@@ -1811,7 +1410,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 requests: {
                   action: Action
-                  body?: { [x: string]: unknown } | undefined
+                  body?: { [key: string]: unknown }
                   indexName: IndexName
                 }[]
               }
@@ -1825,7 +1424,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 requests: {
                   action: Action
-                  body?: { [x: string]: unknown } | undefined
+                  body?: { [key: string]: unknown }
                   indexName: IndexName
                 }[]
               }
@@ -1841,25 +1440,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                requests: {
-                  attributesToRetrieve?: string[] | undefined
-                  objectID: string
-                  indexName: string
-                }[]
+                requests: { attributesToRetrieve?: string[]; objectID: string; indexName: string }[]
               }
             }
-            output: { message?: string | undefined; results: ({ [x: string]: unknown } | null)[] }
+            output: { message?: string; results: ({ [key: string]: unknown } | null)[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               json: {
-                requests: {
-                  attributesToRetrieve?: string[] | undefined
-                  objectID: string
-                  indexName: string
-                }[]
+                requests: { attributesToRetrieve?: string[]; objectID: string; indexName: string }[]
               }
             }
             output: ErrorBase
@@ -1869,11 +1460,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                requests: {
-                  attributesToRetrieve?: string[] | undefined
-                  objectID: string
-                  indexName: string
-                }[]
+                requests: { attributesToRetrieve?: string[]; objectID: string; indexName: string }[]
               }
             }
             output: ErrorBase
@@ -1883,11 +1470,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                requests: {
-                  attributesToRetrieve?: string[] | undefined
-                  objectID: string
-                  indexName: string
-                }[]
+                requests: { attributesToRetrieve?: string[]; objectID: string; indexName: string }[]
               }
             }
             output: ErrorBase
@@ -1897,11 +1480,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                requests: {
-                  attributesToRetrieve?: string[] | undefined
-                  objectID: string
-                  indexName: string
-                }[]
+                requests: { attributesToRetrieve?: string[]; objectID: string; indexName: string }[]
               }
             }
             output: ErrorBase
@@ -1913,72 +1492,72 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/indexes/:indexName/settings': {
       $get:
         | {
-            input: { param: { indexName: string } } & { query: { getVersion?: number | undefined } }
+            input: { param: { indexName: string } } & { query: { getVersion?: unknown } }
             output: SettingsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { indexName: string } } & { query: { getVersion?: number | undefined } }
+            input: { param: { indexName: string } } & { query: { getVersion?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { indexName: string } } & { query: { getVersion?: number | undefined } }
+            input: { param: { indexName: string } } & { query: { getVersion?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { indexName: string } } & { query: { getVersion?: number | undefined } }
+            input: { param: { indexName: string } } & { query: { getVersion?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { indexName: string } } & { query: { getVersion?: number | undefined } }
+            input: { param: { indexName: string } } & { query: { getVersion?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
           }
       $put:
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            } & { json: IndexSettings }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } } & {
+              json: IndexSettings
+            }
             output: UpdatedAtResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            } & { json: IndexSettings }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } } & {
+              json: IndexSettings
+            }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            } & { json: IndexSettings }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } } & {
+              json: IndexSettings
+            }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            } & { json: IndexSettings }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } } & {
+              json: IndexSettings
+            }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            } & { json: IndexSettings }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } } & {
+              json: IndexSettings
+            }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -2020,7 +1599,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: SynonymHit }
             output: { taskID: TaskID; updatedAt: UpdatedAt; id: Id }
             outputFormat: 'json'
@@ -2028,7 +1607,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: SynonymHit }
             output: ErrorBase
             outputFormat: 'json'
@@ -2036,7 +1615,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: SynonymHit }
             output: ErrorBase
             outputFormat: 'json'
@@ -2044,7 +1623,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: SynonymHit }
             output: ErrorBase
             outputFormat: 'json'
@@ -2052,7 +1631,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: SynonymHit }
             output: ErrorBase
             outputFormat: 'json'
@@ -2061,7 +1640,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: { taskID: TaskID; deletedAt: DeletedAt }
             outputFormat: 'json'
@@ -2069,7 +1648,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2077,7 +1656,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2085,7 +1664,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2093,7 +1672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2105,10 +1684,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                replaceExistingSynonyms?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; replaceExistingSynonyms?: string }
             } & { json: SynonymHits }
             output: UpdatedAtResponse
             outputFormat: 'json'
@@ -2116,10 +1692,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                replaceExistingSynonyms?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; replaceExistingSynonyms?: string }
             } & { json: SynonymHits }
             output: ErrorBase
             outputFormat: 'json'
@@ -2127,10 +1700,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                replaceExistingSynonyms?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; replaceExistingSynonyms?: string }
             } & { json: SynonymHits }
             output: ErrorBase
             outputFormat: 'json'
@@ -2138,10 +1708,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                replaceExistingSynonyms?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; replaceExistingSynonyms?: string }
             } & { json: SynonymHits }
             output: ErrorBase
             outputFormat: 'json'
@@ -2149,10 +1716,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                replaceExistingSynonyms?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; replaceExistingSynonyms?: string }
             } & { json: SynonymHits }
             output: ErrorBase
             outputFormat: 'json'
@@ -2163,41 +1727,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/indexes/:indexName/synonyms/clear': {
       $post:
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: UpdatedAtResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -2208,12 +1762,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                query?: Query | undefined
-                type?: SynonymType | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-              }
+              json: { query?: Query; type?: SynonymType; page?: Page; hitsPerPage?: HitsPerPage }
             }
             output: SearchSynonymsResponse
             outputFormat: 'json'
@@ -2221,12 +1770,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                query?: Query | undefined
-                type?: SynonymType | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-              }
+              json: { query?: Query; type?: SynonymType; page?: Page; hitsPerPage?: HitsPerPage }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2234,12 +1778,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                query?: Query | undefined
-                type?: SynonymType | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-              }
+              json: { query?: Query; type?: SynonymType; page?: Page; hitsPerPage?: HitsPerPage }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2247,12 +1786,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                query?: Query | undefined
-                type?: SynonymType | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-              }
+              json: { query?: Query; type?: SynonymType; page?: Page; hitsPerPage?: HitsPerPage }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2260,12 +1794,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                query?: Query | undefined
-                type?: SynonymType | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-              }
+              json: { query?: Query; type?: SynonymType; page?: Page; hitsPerPage?: HitsPerPage }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2453,7 +1982,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: Rule }
             output: UpdatedAtResponse
             outputFormat: 'json'
@@ -2461,7 +1990,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: Rule }
             output: ErrorBase
             outputFormat: 'json'
@@ -2469,7 +1998,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: Rule }
             output: ErrorBase
             outputFormat: 'json'
@@ -2477,7 +2006,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: Rule }
             output: ErrorBase
             outputFormat: 'json'
@@ -2485,7 +2014,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             } & { json: Rule }
             output: ErrorBase
             outputFormat: 'json'
@@ -2494,7 +2023,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: UpdatedAtResponse
             outputFormat: 'json'
@@ -2502,7 +2031,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2510,7 +2039,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2518,7 +2047,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2526,7 +2055,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string; objectID: RuleID } } & {
-              query: { forwardToReplicas?: boolean | undefined }
+              query: { forwardToReplicas?: string }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -2538,10 +2067,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                clearExistingRules?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; clearExistingRules?: string }
             } & { json: Rule[] }
             output: UpdatedAtResponse
             outputFormat: 'json'
@@ -2549,10 +2075,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                clearExistingRules?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; clearExistingRules?: string }
             } & { json: Rule[] }
             output: ErrorBase
             outputFormat: 'json'
@@ -2560,10 +2083,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                clearExistingRules?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; clearExistingRules?: string }
             } & { json: Rule[] }
             output: ErrorBase
             outputFormat: 'json'
@@ -2571,10 +2091,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                clearExistingRules?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; clearExistingRules?: string }
             } & { json: Rule[] }
             output: ErrorBase
             outputFormat: 'json'
@@ -2582,10 +2099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              query: {
-                forwardToReplicas?: boolean | undefined
-                clearExistingRules?: boolean | undefined
-              }
+              query: { forwardToReplicas?: string; clearExistingRules?: string }
             } & { json: Rule[] }
             output: ErrorBase
             outputFormat: 'json'
@@ -2596,41 +2110,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/indexes/:indexName/rules/clear': {
       $post:
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: UpdatedAtResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { indexName: string } } & {
-              query: { forwardToReplicas?: boolean | undefined }
-            }
+            input: { param: { indexName: string } } & { query: { forwardToReplicas?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -2642,12 +2146,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string } } & {
               json: {
-                query?: ParametersQuery | undefined
-                anchoring?: Anchoring | undefined
-                context?: string | undefined
-                page?: ParametersPage | undefined
-                hitsPerPage?: ParametersHitsPerPage | undefined
-                enabled?: boolean | ({ [x: string]: unknown } | null) | undefined
+                query?: ParametersQuery
+                anchoring?: Anchoring
+                context?: string
+                page?: ParametersPage
+                hitsPerPage?: ParametersHitsPerPage
+                enabled?: (boolean | null) | null
               }
             }
             output: { hits: Rule[]; nbHits: number; page: number; nbPages: number }
@@ -2657,12 +2161,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string } } & {
               json: {
-                query?: ParametersQuery | undefined
-                anchoring?: Anchoring | undefined
-                context?: string | undefined
-                page?: ParametersPage | undefined
-                hitsPerPage?: ParametersHitsPerPage | undefined
-                enabled?: boolean | ({ [x: string]: unknown } | null) | undefined
+                query?: ParametersQuery
+                anchoring?: Anchoring
+                context?: string
+                page?: ParametersPage
+                hitsPerPage?: ParametersHitsPerPage
+                enabled?: (boolean | null) | null
               }
             }
             output: ErrorBase
@@ -2672,12 +2176,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string } } & {
               json: {
-                query?: ParametersQuery | undefined
-                anchoring?: Anchoring | undefined
-                context?: string | undefined
-                page?: ParametersPage | undefined
-                hitsPerPage?: ParametersHitsPerPage | undefined
-                enabled?: boolean | ({ [x: string]: unknown } | null) | undefined
+                query?: ParametersQuery
+                anchoring?: Anchoring
+                context?: string
+                page?: ParametersPage
+                hitsPerPage?: ParametersHitsPerPage
+                enabled?: (boolean | null) | null
               }
             }
             output: ErrorBase
@@ -2687,12 +2191,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string } } & {
               json: {
-                query?: ParametersQuery | undefined
-                anchoring?: Anchoring | undefined
-                context?: string | undefined
-                page?: ParametersPage | undefined
-                hitsPerPage?: ParametersHitsPerPage | undefined
-                enabled?: boolean | ({ [x: string]: unknown } | null) | undefined
+                query?: ParametersQuery
+                anchoring?: Anchoring
+                context?: string
+                page?: ParametersPage
+                hitsPerPage?: ParametersHitsPerPage
+                enabled?: (boolean | null) | null
               }
             }
             output: ErrorBase
@@ -2702,12 +2206,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { indexName: string } } & {
               json: {
-                query?: ParametersQuery | undefined
-                anchoring?: Anchoring | undefined
-                context?: string | undefined
-                page?: ParametersPage | undefined
-                hitsPerPage?: ParametersHitsPerPage | undefined
-                enabled?: boolean | ({ [x: string]: unknown } | null) | undefined
+                query?: ParametersQuery
+                anchoring?: Anchoring
+                context?: string
+                page?: ParametersPage
+                hitsPerPage?: ParametersHitsPerPage
+                enabled?: (boolean | null) | null
               }
             }
             output: ErrorBase
@@ -2721,7 +2225,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
-                clearExistingDictionaryEntries?: boolean | undefined
+                clearExistingDictionaryEntries?: boolean
                 requests: { action: DictionaryAction; body: DictionaryEntry }[]
               }
             }
@@ -2732,7 +2236,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
-                clearExistingDictionaryEntries?: boolean | undefined
+                clearExistingDictionaryEntries?: boolean
                 requests: { action: DictionaryAction; body: DictionaryEntry }[]
               }
             }
@@ -2743,7 +2247,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
-                clearExistingDictionaryEntries?: boolean | undefined
+                clearExistingDictionaryEntries?: boolean
                 requests: { action: DictionaryAction; body: DictionaryEntry }[]
               }
             }
@@ -2754,7 +2258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
-                clearExistingDictionaryEntries?: boolean | undefined
+                clearExistingDictionaryEntries?: boolean
                 requests: { action: DictionaryAction; body: DictionaryEntry }[]
               }
             }
@@ -2765,7 +2269,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
-                clearExistingDictionaryEntries?: boolean | undefined
+                clearExistingDictionaryEntries?: boolean
                 requests: { action: DictionaryAction; body: DictionaryEntry }[]
               }
             }
@@ -2781,9 +2285,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
                 query: Query
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-                language?: SupportedLanguage | undefined
+                page?: Page
+                hitsPerPage?: HitsPerPage
+                language?: SupportedLanguage
               }
             }
             output: SearchDictionaryEntriesResponse
@@ -2794,9 +2298,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
                 query: Query
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-                language?: SupportedLanguage | undefined
+                page?: Page
+                hitsPerPage?: HitsPerPage
+                language?: SupportedLanguage
               }
             }
             output: ErrorBase
@@ -2807,9 +2311,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
                 query: Query
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-                language?: SupportedLanguage | undefined
+                page?: Page
+                hitsPerPage?: HitsPerPage
+                language?: SupportedLanguage
               }
             }
             output: ErrorBase
@@ -2820,9 +2324,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
                 query: Query
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-                language?: SupportedLanguage | undefined
+                page?: Page
+                hitsPerPage?: HitsPerPage
+                language?: SupportedLanguage
               }
             }
             output: ErrorBase
@@ -2833,9 +2337,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { dictionaryName: DictionaryType } } & {
               json: {
                 query: Query
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
-                language?: SupportedLanguage | undefined
+                page?: Page
+                hitsPerPage?: HitsPerPage
+                language?: SupportedLanguage
               }
             }
             output: ErrorBase
@@ -2891,7 +2395,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/1/dictionaries/*/languages': {
       $get:
-        | { input: {}; output: { [x: string]: Languages }; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: { [key: string]: Languages }; outputFormat: 'json'; status: 200 }
         | { input: {}; output: ErrorBase; outputFormat: 'json'; status: 400 }
         | { input: {}; output: ErrorBase; outputFormat: 'json'; status: 402 }
         | { input: {}; output: ErrorBase; outputFormat: 'json'; status: 403 }
@@ -2932,56 +2436,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: { userIDs: UserId[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -3036,7 +2515,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: { topUsers: { [x: string]: UserId[] }[] }
+            output: { topUsers: { [key: string]: UserId[] }[] }
             outputFormat: 'json'
             status: 200
           }
@@ -3126,9 +2605,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                clusterName?: ClusterName | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
+                clusterName?: ClusterName
+                page?: Page
+                hitsPerPage?: HitsPerPage
               }
             }
             output: {
@@ -3152,9 +2631,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                clusterName?: ClusterName | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
+                clusterName?: ClusterName
+                page?: Page
+                hitsPerPage?: HitsPerPage
               }
             }
             output: ErrorBase
@@ -3165,9 +2644,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                clusterName?: ClusterName | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
+                clusterName?: ClusterName
+                page?: Page
+                hitsPerPage?: HitsPerPage
               }
             }
             output: ErrorBase
@@ -3178,9 +2657,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                clusterName?: ClusterName | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
+                clusterName?: ClusterName
+                page?: Page
+                hitsPerPage?: HitsPerPage
               }
             }
             output: ErrorBase
@@ -3191,9 +2670,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 query: string
-                clusterName?: ClusterName | undefined
-                page?: Page | undefined
-                hitsPerPage?: HitsPerPage | undefined
+                clusterName?: ClusterName
+                page?: Page
+                hitsPerPage?: HitsPerPage
               }
             }
             output: ErrorBase
@@ -3205,31 +2684,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/clusters/mapping/pending': {
       $get:
         | {
-            input: { query: { getClusters?: boolean | undefined } }
-            output: { pending: boolean; clusters?: { [x: string]: string[] } | undefined }
+            input: { query: { getClusters?: string } }
+            output: { pending: boolean; clusters?: { [key: string]: string[] } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { getClusters?: boolean | undefined } }
+            input: { query: { getClusters?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { getClusters?: boolean | undefined } }
+            input: { query: { getClusters?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { query: { getClusters?: boolean | undefined } }
+            input: { query: { getClusters?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { getClusters?: boolean | undefined } }
+            input: { query: { getClusters?: string } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -3308,16 +2787,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                offset?: number | undefined
-                length?: number | undefined
-                indexName?: string | ({ [x: string]: unknown } | null) | undefined
-                type?: LogType | undefined
-              }
+              query: { offset?: unknown; length?: unknown; indexName?: unknown; type?: LogType }
             }
             output: {
               logs: {
-                cid?: string | undefined
+                cid?: string
                 timestamp: string
                 method: string
                 answer_code: string
@@ -3327,18 +2801,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 ip: string
                 query_headers: string
                 sha1: string
-                nb_api_calls?: string | undefined
+                nb_api_calls?: string
                 processing_time_ms: string
-                index?: string | undefined
-                query_params?: string | undefined
-                query_nb_hits?: string | undefined
-                inner_queries?:
-                  | {
-                      index_name?: string | undefined
-                      user_token?: string | undefined
-                      query_id?: string | undefined
-                    }[]
-                  | undefined
+                index?: string
+                query_params?: string
+                query_nb_hits?: string
+                inner_queries?: { index_name?: string; user_token?: string; query_id?: string }[]
               }[]
             }
             outputFormat: 'json'
@@ -3346,12 +2814,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                offset?: number | undefined
-                length?: number | undefined
-                indexName?: string | ({ [x: string]: unknown } | null) | undefined
-                type?: LogType | undefined
-              }
+              query: { offset?: unknown; length?: unknown; indexName?: unknown; type?: LogType }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3359,12 +2822,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                offset?: number | undefined
-                length?: number | undefined
-                indexName?: string | ({ [x: string]: unknown } | null) | undefined
-                type?: LogType | undefined
-              }
+              query: { offset?: unknown; length?: unknown; indexName?: unknown; type?: LogType }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3372,12 +2830,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                offset?: number | undefined
-                length?: number | undefined
-                indexName?: string | ({ [x: string]: unknown } | null) | undefined
-                type?: LogType | undefined
-              }
+              query: { offset?: unknown; length?: unknown; indexName?: unknown; type?: LogType }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3385,12 +2838,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                offset?: number | undefined
-                length?: number | undefined
-                indexName?: string | ({ [x: string]: unknown } | null) | undefined
-                type?: LogType | undefined
-              }
+              query: { offset?: unknown; length?: unknown; indexName?: unknown; type?: LogType }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3401,25 +2849,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/task/:taskID': {
       $get:
         | {
-            input: { param: { taskID: bigint } }
+            input: { param: { taskID: unknown } }
             output: GetTaskResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { taskID: bigint } }
+            input: { param: { taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { taskID: bigint } }
+            input: { param: { taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { taskID: bigint } }
+            input: { param: { taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
@@ -3429,31 +2877,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/indexes/:indexName/task/:taskID': {
       $get:
         | {
-            input: { param: { indexName: string; taskID: bigint } }
+            input: { param: { indexName: string; taskID: unknown } }
             output: GetTaskResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { indexName: string; taskID: bigint } }
+            input: { param: { indexName: string; taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { indexName: string; taskID: bigint } }
+            input: { param: { indexName: string; taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: { param: { indexName: string; taskID: bigint } }
+            input: { param: { indexName: string; taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { indexName: string; taskID: bigint } }
+            input: { param: { indexName: string; taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -3464,11 +2912,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                operation: OperationType
-                destination: IndexName
-                scope?: ScopeType[] | undefined
-              }
+              json: { operation: OperationType; destination: IndexName; scope?: ScopeType[] }
             }
             output: UpdatedAtResponse
             outputFormat: 'json'
@@ -3476,11 +2920,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                operation: OperationType
-                destination: IndexName
-                scope?: ScopeType[] | undefined
-              }
+              json: { operation: OperationType; destination: IndexName; scope?: ScopeType[] }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3488,11 +2928,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                operation: OperationType
-                destination: IndexName
-                scope?: ScopeType[] | undefined
-              }
+              json: { operation: OperationType; destination: IndexName; scope?: ScopeType[] }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3500,11 +2936,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                operation: OperationType
-                destination: IndexName
-                scope?: ScopeType[] | undefined
-              }
+              json: { operation: OperationType; destination: IndexName; scope?: ScopeType[] }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3512,11 +2944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { indexName: string } } & {
-              json: {
-                operation: OperationType
-                destination: IndexName
-                scope?: ScopeType[] | undefined
-              }
+              json: { operation: OperationType; destination: IndexName; scope?: ScopeType[] }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3527,56 +2955,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/1/indexes': {
       $get:
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ListIndicesResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 402
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                page?: number | ({ [x: string]: unknown } | null) | undefined
-                hitsPerPage?: number | undefined
-              }
-            }
+            input: { query: { page?: unknown; hitsPerPage?: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 404
@@ -3586,17 +2989,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/waitForApiKey': {
       $get:
         | {
-            input: {
-              query: { key: string; operation: ApiKeyOperation; apiKey?: ApiKey | undefined }
-            }
+            input: { query: { key: string; operation: ApiKeyOperation; apiKey?: ApiKey } }
             output: GetApiKeyResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { key: string; operation: ApiKeyOperation; apiKey?: ApiKey | undefined }
-            }
+            input: { query: { key: string; operation: ApiKeyOperation; apiKey?: ApiKey } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
@@ -3606,13 +3005,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/waitForTask': {
       $get:
         | {
-            input: { query: { indexName: string; taskID: bigint } }
+            input: { query: { indexName: string; taskID: unknown } }
             output: GetTaskResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { indexName: string; taskID: bigint } }
+            input: { query: { indexName: string; taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
@@ -3622,13 +3021,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/waitForAppTask': {
       $get:
         | {
-            input: { query: { taskID: bigint } }
+            input: { query: { taskID: unknown } }
             output: GetTaskResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { taskID: bigint } }
+            input: { query: { taskID: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
@@ -3638,13 +3037,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/browseObjects': {
       $get:
         | {
-            input: { query: { indexName: string; browseParams: BrowseParamsObject } }
+            input: { query: { indexName: string; browseParams: unknown } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { query: { indexName: string; browseParams: BrowseParamsObject } }
+            input: { query: { indexName: string; browseParams: unknown } }
             output: ErrorBase
             outputFormat: 'json'
             status: 400
@@ -3676,7 +3075,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 destinationAppID: string
                 destinationApiKey: string
                 destinationIndexName: string
-                batchSize?: number | undefined
+                batchSize?: unknown
               }
             }
             output: ErrorBase
@@ -3690,7 +3089,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 destinationAppID: string
                 destinationApiKey: string
                 destinationIndexName: string
-                batchSize?: number | undefined
+                batchSize?: unknown
               }
             }
             output: ErrorBase
@@ -3704,7 +3103,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 destinationAppID: string
                 destinationApiKey: string
                 destinationIndexName: string
-                batchSize?: number | undefined
+                batchSize?: unknown
               }
             }
             output: ErrorBase
@@ -3717,12 +3116,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                indexName: string
-                objects: { [x: string]: unknown }[]
-                batchSize?: number | undefined
-                scopes?: ScopeType[] | undefined
-              }
+              query: { indexName: string; objects: unknown; batchSize?: unknown; scopes?: unknown }
             }
             output: ReplaceAllObjectsResponse
             outputFormat: 'json'
@@ -3730,12 +3124,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                indexName: string
-                objects: { [x: string]: unknown }[]
-                batchSize?: number | undefined
-                scopes?: ScopeType[] | undefined
-              }
+              query: { indexName: string; objects: unknown; batchSize?: unknown; scopes?: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3747,12 +3136,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                indexName: string
-                objects: { [x: string]: unknown }[]
-                batchSize?: number | undefined
-                scopes?: ScopeType[] | undefined
-              }
+              query: { indexName: string; objects: unknown; batchSize?: unknown; scopes?: unknown }
             }
             output: ReplaceAllObjectsWithTransformationResponse
             outputFormat: 'json'
@@ -3760,12 +3144,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                indexName: string
-                objects: { [x: string]: unknown }[]
-                batchSize?: number | undefined
-                scopes?: ScopeType[] | undefined
-              }
+              query: { indexName: string; objects: unknown; batchSize?: unknown; scopes?: unknown }
             }
             output: ErrorBase
             outputFormat: 'json'
@@ -3779,10 +3158,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                action?: Action | undefined
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
+                objects: unknown
+                action?: Action
+                waitForTasks?: string
+                batchSize?: unknown
               }
             }
             output: BatchResponse[]
@@ -3793,10 +3172,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                action?: Action | undefined
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
+                objects: unknown
+                action?: Action
+                waitForTasks?: string
+                batchSize?: unknown
               }
             }
             output: ErrorBase
@@ -3811,10 +3190,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: BatchResponse[]
@@ -3825,10 +3204,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: ErrorBase
@@ -3843,10 +3222,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: WatchResponse[]
@@ -3857,10 +3236,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: ErrorBase
@@ -3875,10 +3254,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objectIDs: string[]
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objectIDs: unknown
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: BatchResponse[]
@@ -3889,10 +3268,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objectIDs: string[]
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objectIDs: unknown
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: ErrorBase
@@ -3907,11 +3286,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                createIfNotExists?: boolean | undefined
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                createIfNotExists?: string
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: BatchResponse[]
@@ -3922,11 +3301,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                createIfNotExists?: boolean | undefined
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                createIfNotExists?: string
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: ErrorBase
@@ -3941,11 +3320,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                createIfNotExists?: boolean | undefined
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                createIfNotExists?: string
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: WatchResponse[]
@@ -3956,11 +3335,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 indexName: string
-                objects: { [x: string]: unknown }[]
-                createIfNotExists?: boolean | undefined
-                waitForTasks?: boolean | undefined
-                batchSize?: number | undefined
-                requestOptions?: { [x: string]: unknown } | undefined
+                objects: unknown
+                createIfNotExists?: string
+                waitForTasks?: string
+                batchSize?: unknown
+                requestOptions?: { [key: string]: unknown }
               }
             }
             output: ErrorBase

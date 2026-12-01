@@ -2228,7 +2228,7 @@ You can also set the margin settings for your users' account by passing a PATCH 
 |body|body|[AccountConfigurations](#schemaaccountconfigurations)|false|none|
 |» disable_overnight_trading|body|boolean|false|If true, overnight trading is disabled.|
 |» fractional_trading|body|boolean|false|If true, account is able to participate in fractional trading|
-|» max_margin_multiplier|body|string|false|Can be "1" or "2"|
+|» max_margin_multiplier|body|string|false|Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.|
 |» max_options_trading_level|body|integer|false|The desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.|
 |» no_shorting|body|boolean|false|If true, account becomes long-only mode.|
 |» ptp_no_exception_entry|body|boolean|false|If set to true then Alpaca will accept orders for PTP symbols with no exception. Default is false.|
@@ -6896,7 +6896,7 @@ curl https://broker-api.sandbox.alpaca.markets/v1/accounts/497f6eca-6276-4993-bf
     "amount": "string",
     "bank_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "direction": "INCOMING",
-    "fee_payment_method": "string",
+    "fee_payment_method": "user",
     "ira": {
       "distribution_reason": "normal",
       "tax_withholding": {
@@ -6921,6 +6921,39 @@ Two `transfer_type` values are accepted, and both are available in sandbox and p
 
 In the sandbox environment, ACH deposits and withdrawals settle instantly against virtual funds. Outgoing wire withdrawals are accepted and simulated end-to-end — no funds are transmitted to a bank, but the transfer progresses to `COMPLETE` and the account is debited against virtual funds. Sandbox wire withdrawals are asynchronous (not instant) and auto-complete on weekdays only; transfers submitted on a weekend will not progress until Monday. To fund an account with an incoming wire in sandbox, use [Simulate an Incoming Wire Transfer](https://docs.alpaca.markets/reference/createincomingwire) (`POST /v1/testing/incoming_wires`). For more on funding accounts in sandbox, see [this tutorial](https://alpaca.markets/learn/fund-broker-api/).
 
+**Idempotency**: When the `Idempotency-Key` header is supplied, this endpoint is
+idempotent. Multiple requests for the same account with the same key and an identical
+request create only one transfer. A subsequent request returns `200` with the
+previously created transfer, showing its current `status`, and the
+`Idempotency-Replayed: true` response header (no duplicate is created). If the same
+key is used for the same account with a different request, the API returns
+`422 Unprocessable Entity`.
+
+- **Key**: at most 36 characters; an empty key, a longer one or one that is not
+  valid UTF-8 returns `400 Bad Request`. Send the bare value, without quotes: the
+  key is compared exactly as sent and is case-sensitive.
+- **Identical request**: requests are compared on `transfer_type`, `direction`,
+  `amount`, `relationship_id` / `bank_id`, `fee_payment_method`,
+  `additional_information` and `ira`. Fields are compared as sent: an
+  omitted field does not match the same field sent with its default value (for
+  example `fee_payment_method` or `ira.tax_year`). `amount` and the withholding
+  percentages are compared by value, so `100` matches `100.00`.
+- **Scope**: keys are scoped to the account in the path. The same key used for another
+  account is independent and creates a separate transfer.
+- **Concurrent requests**: two requests for the same account with the same key never
+  create two transfers. If they run at the same time, one creates the transfer and the
+  other returns it, or returns `422` if its request differs. Rarely, it can fail a
+  check while the first is still in progress; retry it with the same key.
+- **Failed requests**: a key is stored only when a transfer is created. If a request
+  fails (for example with a `4xx` or `5xx` response) and no transfer was created, a
+  retry with the same key, including one with a corrected request, is processed as a
+  new request.
+
+**Recommended for production**: Always supply `Idempotency-Key` when creating
+transfers. This allows safe retries on timeouts, network errors, or 5xx responses
+without risking duplicate transfers. Use a unique client-generated UUIDv7 or UUIDv4
+value for each transfer.
+
 > Body parameter
 
 ```json
@@ -6929,7 +6962,7 @@ In the sandbox environment, ACH deposits and withdrawals settle instantly agains
   "amount": "string",
   "bank_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "direction": "INCOMING",
-  "fee_payment_method": "string",
+  "fee_payment_method": "user",
   "ira": {
     "distribution_reason": "normal",
     "tax_withholding": {
@@ -6948,6 +6981,7 @@ In the sandbox environment, ACH deposits and withdrawals settle instantly agains
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|string(uuid)|true|none|
+|Idempotency-Key|header|string|false|Optional client-generated key for safe retries and duplicate request detection.<br>Always provide this header in production when an endpoint supports idempotency so<br>timeouts, network errors, or 5xx responses can be retried without duplicate side<br>effects. Strongly recommend a unique UUIDv7 or UUIDv4 value (36 characters including<br>hyphens) for each logical operation. Do not reuse a key across operations.<br>|
 |body|body|[CreateTransferRequest](#schemacreatetransferrequest)|true|none|
 |» additional_information|body|string \| null|false|Additional details for when type = `wire`|
 |» amount|body|string(decimal)|true|Must be > 0.00|
@@ -6964,6 +6998,8 @@ In the sandbox environment, ACH deposits and withdrawals settle instantly agains
 |---|---|
 |» direction|INCOMING|
 |» direction|OUTGOING|
+|» fee_payment_method|user|
+|» fee_payment_method|invoice|
 |» transfer_type|ach|
 |» transfer_type|wire|
 
@@ -7001,8 +7037,8 @@ In the sandbox environment, ACH deposits and withdrawals settle instantly agains
 
 ```json
 {
-  "code": 0,
-  "message": "string"
+  "code": 40010001,
+  "message": "idempotency key must not be empty"
 }
 ```
 
@@ -7019,8 +7055,8 @@ In the sandbox environment, ACH deposits and withdrawals settle instantly agains
 
 ```json
 {
-  "code": 40010001,
-  "message": "cannot submit incoming wire transfer using this API"
+  "code": 42210000,
+  "message": "idempotency key was already used with a different request"
 }
 ```
 
@@ -7029,9 +7065,15 @@ In the sandbox environment, ACH deposits and withdrawals settle instantly agains
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successfully requested a transfer.|[Transfer](#schematransfer)|
-|400|Bad Request|The request body is malformed (e.g. invalid JSON).|[Error](#schemaerror)|
+|400|Bad Request|The request is malformed. Reasons include:<br><br>- The request body is malformed (e.g. invalid JSON).<br>- `idempotency key must be less than or equal to 36 characters` — the `Idempotency-Key` header is longer than 36 characters.<br>- `idempotency key must be less than or equal to 36 characters; send the key without quotes` — the `Idempotency-Key` header is longer than 36 characters and wrapped in double quotes.<br>- `idempotency key must not be empty` — the `Idempotency-Key` header is present but empty.<br>- `idempotency key must be valid UTF-8` — the `Idempotency-Key` header is not valid UTF-8.<br>|[Error](#schemaerror)|
 |403|Forbidden|The account is not permitted to perform this transfer. Examples include:<br><br>- `deposits are not permitted for this account` — the account's `depositable_status` is not `allowed` / `limited`.<br>- `withdrawals are not permitted for this account` — the account's `withdrawable_status` is not `allowed` / `limited`.<br>|[Error](#schemaerror)|
-|422|Unprocessable Entity|The request was rejected by validation. Common reasons include:<br><br>- `cannot submit incoming wire transfer using this API` — sent `transfer_type: wire` with `direction: INCOMING`. Incoming wires cannot be initiated through this endpoint.<br>- `invalid relationship_id` / `bank_id required for wire transfer` — missing the required relationship/bank identifier for the chosen `transfer_type`.<br>- `bank_id should be empty for ach transfer` / `relationship_id should be empty for wire transfer` — provided the wrong identifier for the chosen `transfer_type`.<br>- `only wire transfer type can provide additional information for the transfer` — `additional_information` was supplied on a non-wire request.<br>- `amount must be greater than 0.00` / `deposit amount must be greater than or equal to <min>` / `withdrawal amount must be greater than <min>` — amount fails the minimum-amount checks.<br>- `transfer_type must be either ach or wire` / `direction must be either incoming or outgoing` — invalid enum values.<br>|[Error](#schemaerror)|
+|422|Unprocessable Entity|The request was rejected by validation. Common reasons include:<br><br>- `cannot submit incoming wire transfer using this API` — sent `transfer_type: wire` with `direction: INCOMING`. Incoming wires cannot be initiated through this endpoint.<br>- `invalid relationship_id` / `bank_id required for wire transfer` — missing the required relationship/bank identifier for the chosen `transfer_type`.<br>- `bank_id should be empty for ach transfer` / `relationship_id should be empty for wire transfer` — provided the wrong identifier for the chosen `transfer_type`.<br>- `only wire transfer type can provide additional information for the transfer` — `additional_information` was supplied on a non-wire request.<br>- `amount must be greater than 0.00` / `deposit amount must be greater than or equal to <min>` / `withdrawal amount must be greater than <min>` — amount fails the minimum-amount checks.<br>- `transfer_type must be either ach or wire` / `direction must be either incoming or outgoing` — invalid enum values.<br>- `idempotency key was already used with a different request` — the `Idempotency-Key` was already used for this account with a request that differs in a compared field (see **Idempotency** above).<br>|[Error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Idempotency-Replayed|boolean||Set to `true` when the response replays a previously completed request with the same idempotency key and payload.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9065,6 +9107,13 @@ Returns instant funding reports which are to be used for daily reconciliation re
 |---|---|---|---|---|
 |report_type|query|string|false|The report type to be returned; 'summary' or 'detail', defaults to 'summary'|
 |system_date|query|string(date)|false|The system date to be used for the report. If not provided then the last system date will be used.<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|report_type|summary|
+|report_type|detail|
 
 > Example responses
 
@@ -11188,6 +11237,15 @@ This request allows you to send Alpaca the result of the Onfido SDK flow in your
 |» reason|body|string|false|Any additional information related to the outcome|
 |» token|body|string|true|The SDK token associated with the SDK flow you are updating the outcome for|
 
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» outcome|NOT_STARTED|
+|» outcome|USER_EXITED|
+|» outcome|SDK_ERROR|
+|» outcome|USER_COMPLETED|
+
 <h3 id="update-the-onfido-sdk-outcome-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -11305,7 +11363,7 @@ When more than one query parameter is passed, only portfolios meeting all provid
     "description": "string",
     "id": "string",
     "name": "string",
-    "rebalancing_conditions": "string",
+    "rebalance_conditions": [],
     "status": "active",
     "updated_at": "string",
     "weights": [
@@ -11405,8 +11463,8 @@ curl https://broker-api.sandbox.alpaca.markets/v1/rebalancing/portfolios \
       {
         "day": "string",
         "percent": "string",
-        "sub_type": "string",
-        "type": "string"
+        "sub_type": "absolute",
+        "type": "drift_band"
       }
     ],
     "weights": [
@@ -11434,8 +11492,8 @@ Creates a portfolio allocation containing securities and/or cash. Having no reba
     {
       "day": "string",
       "percent": "string",
-      "sub_type": "string",
-      "type": "string"
+      "sub_type": "absolute",
+      "type": "drift_band"
     }
   ],
   "weights": [
@@ -11470,7 +11528,7 @@ Creates a portfolio allocation containing securities and/or cash. Having no reba
   "description": "string",
   "id": "string",
   "name": "string",
-  "rebalancing_conditions": "string",
+  "rebalance_conditions": [],
   "status": "active",
   "updated_at": "string",
   "weights": [
@@ -11596,7 +11654,7 @@ Get a portfolio by its ID.
   "description": "string",
   "id": "string",
   "name": "string",
-  "rebalancing_conditions": "string",
+  "rebalance_conditions": [],
   "status": "active",
   "updated_at": "string",
   "weights": [
@@ -11790,12 +11848,12 @@ curl https://broker-api.sandbox.alpaca.markets/v1/rebalancing/portfolios/string 
     "cooldown_days": 0,
     "description": "string",
     "name": "string",
-    "rebalancing_conditions": [
+    "rebalance_conditions": [
       {
         "day": "string",
         "percent": "string",
-        "sub_type": "string",
-        "type": "string"
+        "sub_type": "absolute",
+        "type": "drift_band"
       }
     ],
     "weights": [
@@ -11810,7 +11868,7 @@ curl https://broker-api.sandbox.alpaca.markets/v1/rebalancing/portfolios/string 
 
 `PATCH /v1/rebalancing/portfolios/{portfolio_id}`
 
-Updates a portfolio. If weights or conditions are changed, all subscribed accounts will be evaluated for rebalancing at the next opportunity (normal market hours). If a cooldown is active on the portfolio, the rebalancing will occur after the cooldown expired.
+Updates a portfolio. Only the fields provided are changed, and at least one of name, description, cooldown_days, weights, or rebalance_conditions is required. Omitting rebalance_conditions leaves the existing conditions unchanged; sending an empty array removes every condition. Updating a portfolio does not rebalance subscribed accounts by itself: each account is rebalanced the next time one of the portfolio's rebalance conditions is met during normal market hours, using the updated weights, and not while that account's cooldown is active. A portfolio with no rebalance conditions is rebalanced only when triggered manually.
 
 > Body parameter
 
@@ -11819,12 +11877,12 @@ Updates a portfolio. If weights or conditions are changed, all subscribed accoun
   "cooldown_days": 0,
   "description": "string",
   "name": "string",
-  "rebalancing_conditions": [
+  "rebalance_conditions": [
     {
       "day": "string",
       "percent": "string",
-      "sub_type": "string",
-      "type": "string"
+      "sub_type": "absolute",
+      "type": "drift_band"
     }
   ],
   "weights": [
@@ -11843,10 +11901,10 @@ Updates a portfolio. If weights or conditions are changed, all subscribed accoun
 |---|---|---|---|---|
 |portfolio_id|path|string|true|The Portfolio ID|
 |body|body|object|false|none|
-|» cooldown_days|body|integer|true|Used to update portfolio cooldown days.|
+|» cooldown_days|body|integer|false|Used to update portfolio cooldown days.|
 |» description|body|string|false|Used to update portfolio description.|
 |» name|body|string|false|Used to update portfolio name.|
-|» rebalancing_conditions|body|[[RebalancingConditions](#schemarebalancingconditions)]|false|Used to update portfolio conditions.|
+|» rebalance_conditions|body|[[RebalancingConditions](#schemarebalancingconditions)]|false|Conditions that replace the portfolio's current rebalance conditions. Omit this field to leave the current conditions unchanged. An empty array removes every condition.|
 |» weights|body|[[PortfolioWeightRequest](#schemaportfolioweightrequest)]|false|Used to update portfolio weights.|
 
 > Example responses
@@ -11860,7 +11918,7 @@ Updates a portfolio. If weights or conditions are changed, all subscribed accoun
   "description": "string",
   "id": "string",
   "name": "string",
-  "rebalancing_conditions": "string",
+  "rebalance_conditions": [],
   "status": "active",
   "updated_at": "string",
   "weights": [
@@ -12482,7 +12540,7 @@ Get a run by its ID.
       "notional": "string",
       "reason": "string",
       "reason_details": "string",
-      "side": "string",
+      "side": "buy",
       "symbol": "string"
     }
   ],
@@ -13248,6 +13306,13 @@ This API retrieves a list of cash interest details for the given date(s) for a s
 |direction|query|string|false|The direction to use for sorting responses, either `asc` or `desc`. Only valid for account_id queries, for which only sorting by date is supported. Defaults to `desc`.|
 |page_size|query|integer|false|The page size, used for paginating responses. Defaults to 1000, with a maximum of 10,000.|
 |page_token|query|string|false|A token used to retrieve the next page for paginated queries. If provided the response will begin at the next page of the results for the response from which the `next_page_token` is used.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|direction|asc|
+|direction|desc|
 
 > Example responses
 
@@ -14806,6 +14871,7 @@ curl https://broker-api.sandbox.alpaca.markets/v1/accounts/497f6eca-6276-4993-bf
   -d '{
     "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "client_external_account_id": "string",
+    "client_id": "string",
     "network": "solana",
     "tokenization_request_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "tx_hash": "string",
@@ -14823,6 +14889,7 @@ This endpoint is used by the issuer to confirm the minting of tokenized assets p
 {
   "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "client_external_account_id": "string",
+  "client_id": "string",
   "network": "solana",
   "tokenization_request_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "tx_hash": "string",
@@ -14838,6 +14905,7 @@ This endpoint is used by the issuer to confirm the minting of tokenized assets p
 |body|body|[TokenizationMintCallback](#schematokenizationmintcallback)|true|none|
 |» client_account_id|body|string(uuid)|false|Alpaca account ID (UUID) of the Authorized Participant. Exactly one of `client_external_account_id` or `client_account_id` must be provided, matching the identifier used on the original mint request. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
 |» client_external_account_id|body|string|false|Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided, matching the identifier used on the original mint request. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
+|» client_id|body|string|false|**Deprecated.** **Deprecation notice:**<br>Use `client_external_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Customer's client identifier on the issuer's platform.|
 |» network|body|[TokenizationNetwork](#schematokenizationnetwork)|false|The token's blockchain network|
 |» tokenization_request_id|body|string(uuid)|true|Unique identifier of the tokenization request|
 |» tx_hash|body|string|true|Transaction hash of the completed request on the blockchain|
@@ -14866,12 +14934,14 @@ This endpoint is used by the issuer to confirm the minting of tokenized assets p
 
 ```json
 {
+  "account": "string",
   "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "client_external_account_id": "string",
   "client_request_id": "string",
   "created_at": "1970-01-01T00:00:00Z",
   "fees": "string",
   "issuer": "xstocks",
+  "issuer_account": "string",
   "issuer_request_id": "string",
   "network": "solana",
   "qty": "string",
@@ -14953,6 +15023,7 @@ curl https://broker-api.sandbox.alpaca.markets/v1/accounts/497f6eca-6276-4993-bf
   -d '{
     "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "client_external_account_id": "string",
+    "client_id": "string",
     "issuer_request_id": "string",
     "network": "solana",
     "qty": "string",
@@ -14983,6 +15054,7 @@ without risking duplicate requests. Use a client-generated unique value (e.g. UU
 {
   "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "client_external_account_id": "string",
+  "client_id": "string",
   "issuer_request_id": "string",
   "network": "solana",
   "qty": "string",
@@ -15002,6 +15074,7 @@ without risking duplicate requests. Use a client-generated unique value (e.g. UU
 |body|body|[TokenizationRedeemRequest](#schematokenizationredeemrequest)|true|none|
 |» client_account_id|body|string(uuid)|false|Alpaca account ID (UUID) of the Authorized Participant. Exactly one of `client_external_account_id` or `client_account_id` must be provided to identify the Authorized Participant whose account will receive the underlying asset. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
 |» client_external_account_id|body|string|false|Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided to identify the Authorized Participant whose account will receive the underlying asset. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
+|» client_id|body|string|false|**Deprecated.** **Deprecation notice:**<br>Use `client_external_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Customer's client identifier on the issuer's platform.|
 |» issuer_request_id|body|string|true|Unique identifier of the redemption request set by the issuer|
 |» network|body|[TokenizationNetwork](#schematokenizationnetwork)|true|The token's blockchain network|
 |» qty|body|string|true|The quantity to convert into the underlying asset. It can be fractional.|
@@ -15320,12 +15393,14 @@ Retrieve tokenization requests for the account. This endpoint may be used by the
 ```json
 [
   {
+    "account": "string",
     "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "client_external_account_id": "string",
     "client_request_id": "string",
     "created_at": "1970-01-01T00:00:00Z",
     "fees": "string",
     "issuer": "xstocks",
+    "issuer_account": "string",
     "issuer_request_id": "string",
     "network": "solana",
     "qty": "string",
@@ -17703,6 +17778,14 @@ The response will contain a status of PENDING_CHANGE. An event showing the statu
 |apr_tier_name|string|false|none|The unique name of the APR tier for a specific program|
 |status|string|false|none|The status of the account within a cash interest program. One of:<br>- **ACTIVE**<br>The account is enrolled and eligible for idle cash to be swept at the end of day (EOD).<br>- **INACTIVE**<br>The account is not enrolled due to it either not being eligible (e.g. the updated Alpaca Customer Agreement has not been signed), an APR tier needs to be assigned, or they have been unenrolled.<br>- **PENDING_CHANGE**<br>An enrollment, APR Tier change, or unenrollment is in progress<br>|
 
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|ACTIVE|
+|status|INACTIVE|
+|status|PENDING_CHANGE|
+
 <h2 id="tocS_AccountCashInterestResponse">AccountCashInterestResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemaaccountcashinterestresponse"></a>
@@ -17755,7 +17838,7 @@ Represents additional configuration settings for an account
 |---|---|---|---|---|
 |disable_overnight_trading|boolean|false|none|If true, overnight trading is disabled.|
 |fractional_trading|boolean|false|none|If true, account is able to participate in fractional trading|
-|max_margin_multiplier|string|false|none|Can be "1" or "2"|
+|max_margin_multiplier|string|false|none|Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.|
 |max_options_trading_level|integer|false|none|The desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.|
 |no_shorting|boolean|false|none|If true, account becomes long-only mode.|
 |ptp_no_exception_entry|boolean|false|none|If set to true then Alpaca will accept orders for PTP symbols with no exception. Default is false.|
@@ -18187,7 +18270,7 @@ Represents an account with all data available. If your api response is missing s
 |created_at|string(date-time)|true|none|none|
 |crypto_status|[AccountStatus](#schemaaccountstatus)|false|none|Designates the current status of this account<br><br>Possible Values:<br>- **INACTIVE**<br>Account not set to trade given asset.<br>- **PAPER_ONLY**<br>The account is limited to paper trading.<br>- **ONBOARDING**<br>An application is expected for this user, but has not been submitted yet.<br>- **SUBMITTED**<br>The application has been submitted and is being processed.<br>- **SUBMISSION_FAILED**<br>Used to display if failure on submission<br>- **ACTION_REQUIRED**<br>The application requires manual action.<br>- **ACCOUNT_UPDATED**<br>Used to display when Account has been modified by user<br>- **APPROVAL_PENDING**<br>Initial value. The application approval process is in progress.<br>- **APPROVED**<br>The account application has been approved, and waiting to be ACTIVE<br>- **REJECTED**<br>The account application is rejected for some reason<br>- **ACTIVE**<br>The account is fully active. Trading and funding are processed under this status.<br>- **ACCOUNT_CLOSED**<br>The account is closed.<br>|
 |currency|[Currency](#schemacurrency)|true|none|"USD" // US Dollar<br>"JPY" // Japanese Yen<br>"EUR" // Euro<br>"CAD" // Canadian Dollar<br>"GBP" // British Pound Sterling<br>"CHF" // Swiss Franc<br>"TRY" // Turkish Lira<br>"AUD" // Australian Dollar<br>"CZK" // Czech Koruna<br>"SEK" // Swedish Krona<br>"DKK" // Danish Krone<br>"SGD" // Singapore Dollar<br>"HKD" // Hong Kong Dollar<br>"HUF" // Hungarian Forint<br>"NZD" // New Zealand Dollar<br>"NOK" // Norwegian Krone<br>"PLN" // Poland Złoty|
-|custodial_account_type|[CustodialAccountType](#schemacustodialaccounttype)|false|none|Represents the type of custodial account based on the state where the beneficiary resides.<br>This value is returned only when the `country_of_tax_residence` is `USA`. For other countries, this property is not included in the response.<br><br>**Possible Return Values**<br><br>`CustodianTypeUTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.<br>`CustodianTypeUGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.|
+|custodial_account_type|[CustodialAccountType](#schemacustodialaccounttype)|false|none|Represents the type of custodial account based on the state where the beneficiary resides.<br>This value is returned only when the `country_of_tax_residence` is `USA`. For other countries, this property is not included in the response.<br><br>**Possible Return Values**<br><br>`UTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.<br>`UGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.|
 |disclosures|[Disclosures](#schemadisclosures)|false|none|Disclosures fields denote if the account owner falls under<br>each category defined by FINRA rule. The client has to ask<br>questions for the end user and the values should reflect<br>their answers.<br>If one of the answers is true (yes), the account goes into<br>ACTION_REQUIRED status.<br>|
 |documents|[[OwnerDocument](#schemaownerdocument)]|false|none|The documents associated with the primary owner of the account|
 |drip|[AccountDRIPResponse](#schemaaccountdripresponse)|false|none|This feature is available in sandbox for beta partners only.<br><br>The account's dividend reinvestment (DRIP) setting.<br>This field is returned only when DRIP was turned on for the account at least once.<br>|
@@ -18236,6 +18319,8 @@ Represents an account with all data available. If your api response is missing s
 |crypto_status|REJECTED|
 |crypto_status|ACTIVE|
 |crypto_status|ACCOUNT_CLOSED|
+|custodial_account_type|UTMA|
+|custodial_account_type|UGMA|
 |enabled_assets|us_equity|
 |enabled_assets|us_option|
 |enabled_assets|crypto|
@@ -18316,6 +18401,13 @@ The from and to status or tier id will be included in the event, depending on th
 |---|---|---|---|---|
 |status|string|false|none|The status of the account for this FPSL market. One of:<br>- **ACTIVE**<br>The account is successfully enrolled for FPSL for this market.<br>- **INACTIVE**<br>The account is not enrolled for FPSL for this market due to it either not being eligible, an FPSL tier has not been assigned, or it has been unenrolled.<br>|
 |tier_id|string(uuid)|false|none|The id of the FPSL tier for this market|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|ACTIVE|
+|status|INACTIVE|
 
 <h2 id="tocS_AccountFPSLItemPost">AccountFPSLItemPost</h2>
 <!-- backwards compatibility -->
@@ -19957,7 +20049,7 @@ This schema represents the current, effective value of each configuration (e.g. 
 |disable_fractional|boolean|false|none|If true, the account cannot create orders for fractional share positions|
 |disable_shorting|boolean|false|none|If true the account is not allowed to create short position orders|
 |incoming_transfers_blocked|boolean|false|none|If true, incoming transfers to this account are rejected|
-|max_margin_multiplier|string|false|none|The max margin multiplier set by admin for this account. Can be "1", "2", or "4".|
+|max_margin_multiplier|string|false|none|The max margin multiplier set by admin for this account, as a decimal string. Public configuration values are "1", "2", and "4"; other decimal values set by Alpaca may also be returned.|
 |max_options_trading_level|integer|false|none|The max options trading level set by admin for this account.<br>0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.<br>|
 |outgoing_transfers_blocked|boolean|false|none|If true, outgoing transfers from this account are rejected|
 |restrict_to_liquidation_reasons|[RestrictToLiquidationReasons](#schemarestricttoliquidationreasons)|false|none|Reasons why the liquidation only flag was set|
@@ -21048,6 +21140,25 @@ Represents results of checking a document for CIPInfo
 |status|[CIPStatus](#schemacipstatus)|false|none|An enum representing the status of the CIPInfo<br><br>"complete"<br><br>"withdrawn"|
 |visual_authenticity|string|false|none|json object representing the various sub-checks done when determining<br>          whether visual (non-textual) elements are correct given the document type. Example: {<br>          "digital_tampering": "clear", "face_detection": "clear", "fonts": "clear", "original_document_present":<br>          "clear", "picture_face_integrity": "clear", "security_features": "clear", "template": "clear"}|
 
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|age_validation|clear|
+|age_validation|consider|
+|comprised_document|clear|
+|comprised_document|consider|
+|data_comparison|clear|
+|data_comparison|consider|
+|image_integrity|clear|
+|image_integrity|consider|
+|police_record|complete|
+|police_record|withdrawn|
+|result|clear|
+|result|consider|
+|status|complete|
+|status|withdrawn|
+
 <h2 id="tocS_CIPIdentity">CIPIdentity</h2>
 <!-- backwards compatibility -->
 <a id="schemacipidentity"></a>
@@ -21085,6 +21196,25 @@ Represents results of checking a document for CIPInfo
 |status|[CIPStatus](#schemacipstatus)|false|none|An enum representing the status of the CIPInfo<br><br>"complete"<br><br>"withdrawn"|
 |tax_id|[CIPResult](#schemacipresult)|false|none|The result of the check. Either `clear` or `consider`.|
 |tax_id_breakdown|string|false|none|a json object representing the breakdown of the `tax_id` field|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|address|clear|
+|address|consider|
+|date_of_birth|clear|
+|date_of_birth|consider|
+|matched_address|clear|
+|matched_address|consider|
+|result|clear|
+|result|consider|
+|sources|clear|
+|sources|consider|
+|status|complete|
+|status|withdrawn|
+|tax_id|clear|
+|tax_id|consider|
 
 <h2 id="tocS_CIPInfo">CIPInfo</h2>
 <!-- backwards compatibility -->
@@ -21274,8 +21404,16 @@ Represents the results of checking a Photo for CIPInfo
 
 |Property|Value|
 |---|---|
+|face_comparison|clear|
+|face_comparison|consider|
+|image_integrity|clear|
+|image_integrity|consider|
+|result|clear|
+|result|consider|
 |status|complete|
 |status|withdrawn|
+|visual_authenticity|clear|
+|visual_authenticity|consider|
 
 <h2 id="tocS_CIPProvider">CIPProvider</h2>
 <!-- backwards compatibility -->
@@ -21287,6 +21425,8 @@ Represents the results of checking a Photo for CIPInfo
 ```json
 "string"
 ```
+
+KYC provider name. Examples:
 
 "alloy"   - ALLOY
 "trulioo" - TRULIOO
@@ -21303,7 +21443,7 @@ Represents the results of checking a Photo for CIPInfo
 <a id="tocscipresult"></a>
 
 ```json
-"string"
+"clear"
 ```
 
 The result of the check. Either `clear` or `consider`.
@@ -21316,7 +21456,7 @@ The result of the check. Either `clear` or `consider`.
 <a id="tocscipstatus"></a>
 
 ```json
-"string"
+"complete"
 ```
 
 An enum representing the status of the CIPInfo
@@ -21360,6 +21500,23 @@ Represents the result of checking to see if the applicant is in any watchlists f
 |result|[CIPResult](#schemacipresult)|false|none|The result of the check. Either `clear` or `consider`.|
 |sanction|[CIPResult](#schemacipresult)|false|none|The result of the check. Either `clear` or `consider`.|
 |status|[CIPStatus](#schemacipstatus)|false|none|An enum representing the status of the CIPInfo<br><br>"complete"<br><br>"withdrawn"|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|adverse_media|clear|
+|adverse_media|consider|
+|monitored_lists|clear|
+|monitored_lists|consider|
+|politically_exposed_person|clear|
+|politically_exposed_person|consider|
+|result|clear|
+|result|consider|
+|sanction|clear|
+|sanction|consider|
+|status|complete|
+|status|withdrawn|
 
 <h2 id="tocS_CSWActivityV2">CSWActivityV2</h2>
 <!-- backwards compatibility -->
@@ -22753,7 +22910,7 @@ Request body for simulating an incoming wire transfer in the sandbox environment
   "amount": "string",
   "bank_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "direction": "INCOMING",
-  "fee_payment_method": "string",
+  "fee_payment_method": "user",
   "ira": {
     "distribution_reason": "normal",
     "tax_withholding": {
@@ -22788,6 +22945,8 @@ Request body for simulating an incoming wire transfer in the sandbox environment
 |---|---|
 |direction|INCOMING|
 |direction|OUTGOING|
+|fee_payment_method|user|
+|fee_payment_method|invoice|
 |transfer_type|ach|
 |transfer_type|wire|
 
@@ -23221,7 +23380,7 @@ Represents Identity information for a minor that an account of type "custodial" 
 <a id="tocscustodialaccounttype"></a>
 
 ```json
-"string"
+"UTMA"
 ```
 
 Represents the type of custodial account based on the state where the beneficiary resides.
@@ -23229,8 +23388,8 @@ This value is returned only when the `country_of_tax_residence` is `USA`. For ot
 
 **Possible Return Values**
 
-`CustodianTypeUTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.
-`CustodianTypeUGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.
+`UTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.
+`UGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.
 
 <h2 id="tocS_DIVNRAActivityV2">DIVNRAActivityV2</h2>
 <!-- backwards compatibility -->
@@ -24018,7 +24177,7 @@ Currency conversion.
 <a id="tocsfeepaymentmethod"></a>
 
 ```json
-"string"
+"user"
 ```
 
 Only outgoing wire fees are currently supported for automated processing.
@@ -25694,7 +25853,7 @@ A nullable set of KYC reason identifiers represented as property names with empt
   "additional_information": "string",
   "indeterminate": null,
   "reject": null,
-  "summary": "string"
+  "summary": "pass"
 }
 ```
 
@@ -25752,6 +25911,13 @@ The set of reason identifiers is extensible, so integrations must tolerate and p
 |indeterminate|[KYCResultTypeSet](#schemakycresulttypeset)|false|none|A nullable set of KYC reason identifiers represented as property names with empty object values. See `KYCResults` for documented identifiers and interpretation guidance.|
 |reject|[KYCResultTypeSet](#schemakycresulttypeset)|false|none|A nullable set of KYC reason identifiers represented as property names with empty object values. See `KYCResults` for documented identifiers and interpretation guidance.|
 |summary|string|false|none|Either `pass` or `fail`. Used to indicate if KYC has completed and passed or not. This field is used for internal purposes only.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|summary|pass|
+|summary|fail|
 
 <h2 id="tocS_ListAPRTiersResponse">ListAPRTiersResponse</h2>
 <!-- backwards compatibility -->
@@ -26450,7 +26616,7 @@ Trading activity that is paired with the assignment/exercise
 <a id="tocsonfidosdkoutcome"></a>
 
 ```json
-"string"
+"NOT_STARTED"
 ```
 
 "NOT_STARTED"	The user has not started the SDK flow yet. outcome is set to this default value upon token generation
@@ -27972,6 +28138,10 @@ The request to upload a document for an owner of the account
 |document_type|tax_id_verification|
 |document_type|w8ben|
 |document_type|w9|
+|mime_type|application/pdf|
+|mime_type|image/png|
+|mime_type|image/jpeg|
+|mime_type|application/json|
 
 <h2 id="tocS_PartialTransfer">PartialTransfer</h2>
 <!-- backwards compatibility -->
@@ -28103,7 +28273,7 @@ account and require an `account_id`.
   "description": "string",
   "id": "string",
   "name": "string",
-  "rebalancing_conditions": "string",
+  "rebalance_conditions": [],
   "status": "active",
   "updated_at": "string",
   "weights": [
@@ -28125,7 +28295,7 @@ account and require an `account_id`.
 |description|string|false|none|Text to describe portfolio|
 |id|string|false|none|Portfolio ID|
 |name|string|false|none|Name of portfolio|
-|rebalancing_conditions|string|false|none|Rebalancing conditions for portfolio|
+|rebalance_conditions|[[RebalancingConditionsResponse](#schemarebalancingconditionsresponse)]|true|none|Conditions that trigger automatic rebalancing. Always returned as an array; an empty array means the portfolio has no conditions.|
 |status|string|false|none|Current status of portfolio|
 |updated_at|string|false|none|Portfolio updated timestamp|
 |weights|[[PortfolioWeights](#schemaportfolioweights)]|false|none|Weight configuration to portfolio. Sum of "percent" values in the weights array must be 100.00|
@@ -28441,7 +28611,7 @@ An interval, duration, or window of time.
       "notional": "string",
       "reason": "string",
       "reason_details": "string",
-      "side": "string",
+      "side": "buy",
       "symbol": "string"
     }
   ],
@@ -29296,8 +29466,8 @@ Emitted when a portfolio run status changes. `run` is the same full snapshot sen
 {
   "day": "string",
   "percent": "string",
-  "sub_type": "string",
-  "type": "string"
+  "sub_type": "absolute",
+  "type": "drift_band"
 }
 ```
 
@@ -29309,6 +29479,55 @@ Emitted when a portfolio run status changes. `run` is the same full snapshot sen
 |percent|string|false|none|Must be a positive value, up to two decimal places. Only permitted and required for type = drift_band. This is the max allowable drift percent from any target weight (+/-)|
 |sub_type|string|false|none|For type = drift_band: absolute or relative. For type = calendar: weekly,monthly, quarterly or annually. For type = on_portfolio_update: there is no subtype|
 |type|string|false|none|Possible values of drift_band, calendar or on_portfolio_update|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|sub_type|absolute|
+|sub_type|relative|
+|sub_type|weekly|
+|sub_type|monthly|
+|sub_type|quarterly|
+|sub_type|annually|
+|type|drift_band|
+|type|calendar|
+|type|on_portfolio_update|
+
+<h2 id="tocS_RebalancingConditionsResponse">RebalancingConditionsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarebalancingconditionsresponse"></a>
+<a id="schema_RebalancingConditionsResponse"></a>
+<a id="tocSrebalancingconditionsresponse"></a>
+<a id="tocsrebalancingconditionsresponse"></a>
+
+```json
+{
+  "day": null,
+  "percent": "5",
+  "sub_type": "absolute",
+  "type": "drift_band"
+}
+```
+
+A rebalancing condition as returned on a portfolio. type, sub_type, percent, and day are always present. percent and day are null when they do not apply.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|day|string \| null|true|none|Calendar day. For weekly: monday-friday. For monthly and quarterly: a day of the month from 1 to 31. For annually: MM-DD. null when the condition is not a calendar. Always present.|
+|percent|string \| null|true|none|Drift band threshold as a decimal string, up to two decimal places. null when the condition is not a drift band. Always present.|
+|sub_type|string|true|none|For drift_band: absolute or relative. For calendar: weekly, monthly, quarterly, or annually. Empty string for on_portfolio_update, which has no sub-type. Always present.|
+|type|string|true|none|Condition that triggers automatic rebalancing.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|drift_band|
+|type|calendar|
+|type|on_portfolio_update|
 
 <h2 id="tocS_ReportsResponse">ReportsResponse</h2>
 <!-- backwards compatibility -->
@@ -29982,7 +30201,7 @@ Available in the sandbox environment only.
   "notional": "string",
   "reason": "string",
   "reason_details": "string",
-  "side": "string",
+  "side": "buy",
   "symbol": "string"
 }
 ```
@@ -29999,6 +30218,14 @@ Skipped orders model contains information for such orders that the rebalancing e
 |reason_details|string|true|none|Formatted error message with the cause of the skip|
 |side|string|false|none|Side of the order (buy, sell, sell_short)|
 |symbol|string|true|none|Symbol for which the adjustment was skipped|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|side|buy|
+|side|sell|
+|side|sell_short|
 
 <h2 id="tocS_SortOrder">SortOrder</h2>
 <!-- backwards compatibility -->
@@ -30504,6 +30731,7 @@ The tokenized asset's issuer
 {
   "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "client_external_account_id": "string",
+  "client_id": "string",
   "network": "solana",
   "tokenization_request_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "tx_hash": "string",
@@ -30517,6 +30745,7 @@ The tokenized asset's issuer
 |---|---|---|---|---|
 |client_account_id|string(uuid)|false|none|Alpaca account ID (UUID) of the Authorized Participant. Exactly one of `client_external_account_id` or `client_account_id` must be provided, matching the identifier used on the original mint request. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
 |client_external_account_id|string|false|none|Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided, matching the identifier used on the original mint request. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
+|client_id|string|false|none|**Deprecated.** **Deprecation notice:**<br>Use `client_external_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Customer's client identifier on the issuer's platform.|
 |network|[TokenizationNetwork](#schematokenizationnetwork)|false|none|The token's blockchain network|
 |tokenization_request_id|string(uuid)|true|none|Unique identifier of the tokenization request|
 |tx_hash|string|true|none|Transaction hash of the completed request on the blockchain|
@@ -30678,6 +30907,7 @@ The token's blockchain network
 {
   "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "client_external_account_id": "string",
+  "client_id": "string",
   "issuer_request_id": "string",
   "network": "solana",
   "qty": "string",
@@ -30694,6 +30924,7 @@ The token's blockchain network
 |---|---|---|---|---|
 |client_account_id|string(uuid)|false|none|Alpaca account ID (UUID) of the Authorized Participant. Exactly one of `client_external_account_id` or `client_account_id` must be provided to identify the Authorized Participant whose account will receive the underlying asset. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
 |client_external_account_id|string|false|none|Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided to identify the Authorized Participant whose account will receive the underlying asset. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.|
+|client_id|string|false|none|**Deprecated.** **Deprecation notice:**<br>Use `client_external_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Customer's client identifier on the issuer's platform.|
 |issuer_request_id|string|true|none|Unique identifier of the redemption request set by the issuer|
 |network|[TokenizationNetwork](#schematokenizationnetwork)|true|none|The token's blockchain network|
 |qty|string|true|none|The quantity to convert into the underlying asset. It can be fractional.|
@@ -30798,12 +31029,14 @@ The token's blockchain network
 
 ```json
 {
+  "account": "string",
   "client_account_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "client_external_account_id": "string",
   "client_request_id": "string",
   "created_at": "1970-01-01T00:00:00Z",
   "fees": "string",
   "issuer": "xstocks",
+  "issuer_account": "string",
   "issuer_request_id": "string",
   "network": "solana",
   "qty": "string",
@@ -30823,12 +31056,14 @@ The token's blockchain network
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|account|string|false|none|**Deprecated.** **Deprecation notice:**<br>Use `client_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Alpaca account ID associated with this tokenization request.|
 |client_account_id|string(uuid)|false|none|Alpaca account UUID of the Authorized Participant associated with this tokenization request|
 |client_external_account_id|string|false|none|Issuer-side account identifier of the Authorized Participant associated with this tokenization request|
 |client_request_id|string|false|none|Authorized Participant-supplied label associated with this tokenization request|
 |created_at|string(date-time)|true|none|none|
 |fees|string \| null|false|none|Fees charged for this tokenization request|
 |issuer|[TokenizationIssuer](#schematokenizationissuer)|true|none|The tokenized asset's issuer|
+|issuer_account|string|false|none|**Deprecated.** **Deprecation notice:**<br>Use `client_external_account_id` instead.<br><br>Since: 2026-07-15<br>Sunset: 2027-02-28<br><br>---<br><br>Issuer's account ID associated with this tokenization request.|
 |issuer_request_id|string \| null|false|none|Unique identifier of the tokenization request set by the issuer|
 |network|[TokenizationNetwork](#schematokenizationnetwork)|true|none|The token's blockchain network|
 |qty|string|true|none|The quantity to convert for this tokenization request. It can be fractional.|
@@ -31016,7 +31251,7 @@ Extra data has been added that would be useful for brokers.
 |long_market_value|string(decimal)|true|none|Real-time MtM value of all long positions held in the account|
 |maintenance_margin|string(decimal)|true|none|Maintenance margin requirement (continuously updated value)|
 |memoposts|string|false|none|Outstanding memopost value|
-|multiplier|string(decimal)|true|none|"1", "2", "3", or "4"|
+|multiplier|string(decimal)|true|none|Effective buying power multiplier for the account, as a decimal string. Public configuration values are "1", "2", and "4"; other decimal values set by Alpaca may also be returned.|
 |non_marginable_buying_power|string(decimal)|true|none|Non-marginable buying power (currently used for only crypto trading)|
 |options_approved_level|integer|false|none|The options trading level that was approved for this account.<br>0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.<br>|
 |options_buying_power|string(decimal)|false|none|Your buying power for options trading|

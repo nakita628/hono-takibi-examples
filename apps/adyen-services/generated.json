@@ -285,14 +285,15 @@
     }
   },
   "configs/CheckoutService-v72.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-01",
     "generated": true,
     "config": "8981bad218beae3244deea3f8c1d17274781c10f8a4cd11814ccff1286a0f639",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/CheckoutService-v72.json": {
-        "etag": "W/\"aef3fec8b7c0decd3711ec92d27818572144268549b5cdd935acaf0be259ddae\"",
-        "sha256": "fc16c3c85c0e6478294d03c296f0fcdcf596c08d8862b178ee2863eda94be606"
+        "etag": "W/\"44a1a85ea989110b1a42236f036c0dc8997bd6be23b252ce122564bd34cb8cf0\"",
+        "sha256": "0f08c64bf3f30e47bc017d21a944ec478efc4f4c8641bc8be3f70faf631310d6",
+        "canonical": "2933b12afb40c0a6a7d90d50d7b611e0b703cac7ba875d37ff147899bd048698"
       }
     },
     "typecheck": {

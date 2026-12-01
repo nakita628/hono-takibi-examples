@@ -2809,6 +2809,7 @@ const DAGVersionCollectionResponseSchema = z
 const DagWarningTypeSchema = z
   .enum([
     'asset conflict',
+    'asset partition pending',
     'duplicate dag id',
     'non-existent pool',
     'runtime varying value',
@@ -3433,6 +3434,57 @@ const EventLogCollectionResponseSchema = z
   })
   .openapi('EventLogCollectionResponse')
 
+const HealthCheckResultSchema = z
+  .enum(['healthy', 'unhealthy', 'unknown'])
+  .openapi({
+    title: 'HealthCheckResult',
+    description:
+      'Explicit outcome of a component\'s own last health check.\n\nSeparate from whether the Job row itself is alive: a row can be alive (recent heartbeat) while\nthis stays UNKNOWN because the check hasn\'t completed yet, raised, or was never implemented.\nCollapsing all of that into "no heartbeat means unhealthy" makes a real failure indistinguishable\nfrom "never checked" or "check is hanging", which is why this is a value of its own rather than\nbeing inferred from heartbeat recency.',
+  })
+  .openapi('HealthCheckResult')
+
+const ExecutorInstanceInfoResponseSchema = z
+  .object({
+    hostname: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Hostname' }),
+    executor: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Executor' }),
+    latest_executor_heartbeat: z
+      .union([z.string(), z.null().nullable()])
+      .openapi({ title: 'Latest Executor Heartbeat' }),
+    team_names: z.array(z.string()).openapi({ title: 'Team Names' }),
+    health_check_result: z.union([HealthCheckResultSchema, z.null().nullable()]),
+  })
+  .openapi({
+    required: [
+      'hostname',
+      'executor',
+      'latest_executor_heartbeat',
+      'team_names',
+      'health_check_result',
+    ],
+    title: 'ExecutorInstanceInfoResponse',
+    description: 'Executor instance info serializer for responses.',
+  })
+  .openapi('ExecutorInstanceInfoResponse')
+
+const ExecutorInfoResponseSchema = z
+  .object({
+    status: z.union([HealthStatusSchema, z.null().nullable()]),
+    latest_executor_heartbeat: z
+      .union([z.string(), z.null().nullable()])
+      .openapi({ title: 'Latest Executor Heartbeat' }),
+    detailed_status: z.union([DetailedHealthStatusSchema, z.null().nullable()]),
+    instances: z
+      .union([z.array(ExecutorInstanceInfoResponseSchema), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Instances' }),
+  })
+  .openapi({
+    required: ['status', 'latest_executor_heartbeat', 'detailed_status'],
+    title: 'ExecutorInfoResponse',
+    description: 'Executor info serializer for responses.',
+  })
+  .openapi('ExecutorInfoResponse')
+
 const ExternalLogUrlResponseSchema = z
   .object({ url: z.string().openapi({ title: 'Url' }) })
   .openapi({
@@ -3830,6 +3882,7 @@ const HealthInfoResponseSchema = z
     scheduler: SchedulerInfoResponseSchema,
     triggerer: TriggererInfoResponseSchema,
     dag_processor: z.union([DagProcessorInfoResponseSchema, z.null().nullable()]).exactOptional(),
+    executor: z.union([ExecutorInfoResponseSchema, z.null().nullable()]).exactOptional(),
   })
   .openapi({
     required: ['metadatabase', 'scheduler', 'triggerer'],
@@ -4495,6 +4548,24 @@ const ProviderDialectInfoSchema = z
   })
   .openapi('ProviderDialectInfo')
 
+const ProviderObjectStorageProviderInfoSchema = z
+  .object({
+    storage_type: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Storage Type' }),
+    provider_class_name: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Provider Class Name' }),
+  })
+  .openapi({
+    title: 'ProviderObjectStorageProviderInfo',
+    description: 'DataFusion object storage provider provided by a provider.',
+    required: [],
+  })
+  .openapi('ProviderObjectStorageProviderInfo')
+
 const ProviderTransferInfoSchema = z
   .object({
     source_integration_name: z.string().openapi({ title: 'Source Integration Name' }),
@@ -4605,6 +4676,10 @@ const ProviderInfoResponseSchema = z
       .union([z.array(ProviderDialectInfoSchema), z.null().nullable()])
       .exactOptional()
       .openapi({ title: 'Dialects' }),
+    object_storage_providers: z
+      .union([z.array(ProviderObjectStorageProviderInfoSchema), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Object Storage Providers' }),
     transfers: z
       .union([z.array(ProviderTransferInfoSchema), z.null().nullable()])
       .exactOptional()
@@ -14752,6 +14827,26 @@ export const getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStoreRoute 
             schema: { type: 'integer', minimum: 0, default: 0, title: 'Offset' },
           },
           title: 'Offset',
+        }),
+      include_reserved: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_reserved',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'boolean',
+              description: 'Include keys starting with ``__airflow_``, which Airflow writes.',
+              default: false,
+              title: 'Include Reserved',
+            },
+            description: 'Include keys starting with ``__airflow_``, which Airflow writes.',
+          },
+          description: 'Include keys starting with ``__airflow_``, which Airflow writes.',
+          title: 'Include Reserved',
         }),
     }),
   },

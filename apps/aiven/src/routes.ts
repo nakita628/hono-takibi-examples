@@ -22,6 +22,7 @@ type VcsIntegrationRepositoryFileScanResponseType = {
           | 'clickhouse_credentials'
           | 'clickhouse_kafka'
           | 'clickhouse_postgresql'
+          | 'context_catalog_postgresql'
           | 'dashboard'
           | 'datadog'
           | 'datahub_metadata_ingestion'
@@ -81,6 +82,7 @@ type VcsIntegrationRepositoryFileScanResponseType = {
             security?: {
               authentication_method: 'oidc' | 'aiven_platform' | 'okta'
               oidc?: { client_id: string; client_secret: string; issuer_url: string; name: string }
+              scopes?: string[]
             }
           }[]
           source: {
@@ -1753,7 +1755,7 @@ const AIGatewayUsageGetResponseSchema = z
               .exactOptional()
               .openapi({
                 description:
-                  'Estimate at the rates the catalogue lists now, or null for a model it no longer lists',
+                  'Estimate from reported counts at current catalogue rates; may be incomplete, or null without a price',
               }),
             input_tokens: z
               .int()
@@ -1785,6 +1787,44 @@ const AIGatewayUsageGetResponseSchema = z
               .int()
               .min(0)
               .openapi({ description: 'Share of the input tokens that missed the prompt cache' }),
+            usage_unchecked_request_count: z
+              .int()
+              .min(0)
+              .openapi({
+                description:
+                  'Requests whose token completeness was not recorded or could not be checked',
+              }),
+            usage_unknown: z
+              .array(
+                z
+                  .object({
+                    field: z
+                      .enum([
+                        'input_tokens',
+                        'output_tokens',
+                        'total_tokens',
+                        'cache_read_tokens',
+                        'cache_write_tokens',
+                      ])
+                      .openapi({
+                        description: 'An enumeration.',
+                        title: 'Token field the provider did not report',
+                      }),
+                    request_count: z
+                      .int()
+                      .min(0)
+                      .openapi({ description: 'Requests missing this token field' }),
+                  })
+                  .openapi({ required: ['field', 'request_count'] }),
+              )
+              .openapi({
+                description:
+                  'Missing token fields and affected request counts; one request can miss several fields',
+              }),
+            usage_unknown_request_count: z
+              .int()
+              .min(0)
+              .openapi({ description: 'Requests missing one or more provider token counts' }),
           })
           .openapi({
             required: [
@@ -1797,6 +1837,9 @@ const AIGatewayUsageGetResponseSchema = z
               'timestamp',
               'total_tokens',
               'uncached_input_tokens',
+              'usage_unchecked_request_count',
+              'usage_unknown',
+              'usage_unknown_request_count',
             ],
           }),
       )
@@ -9003,7 +9046,7 @@ const KafkaConnectCustomConnectorsListResponseSchema = z
               .array(z.string())
               .openapi({
                 description:
-                  "Distinct connector class types provided by the latest version of this plugin (e.g. 'source', 'sink').",
+                  "Distinct plugin class types provided by the latest version of this plugin (e.g. 'source', 'sink', 'transformation', 'converter').",
                 title: 'Plugin class types',
               }),
             plugin_description: z
@@ -9084,13 +9127,14 @@ const KafkaConnectCustomPluginClassGetResponseSchema = z
       .min(1)
       .max(512)
       .openapi({
-        description: 'Fully qualified connector class name. Immutable after creation.',
+        description: 'Fully qualified plugin class name. Immutable after creation.',
         title: 'Plugin class',
       }),
     plugin_class_type: z
-      .enum(['source', 'sink', 'transformation'])
+      .enum(['converter', 'header_converter', 'predicate', 'sink', 'source', 'transformation'])
       .openapi({
-        description: 'Type of plugin class: source, sink, transformation.',
+        description:
+          'Type of plugin class: source, sink, transformation, predicate, converter, header_converter.',
         title: 'Plugin class type',
       }),
     title: z
@@ -9177,13 +9221,21 @@ const KafkaConnectCustomPluginClassListResponseSchema = z
               .min(1)
               .max(512)
               .openapi({
-                description: 'Fully qualified connector class name. Immutable after creation.',
+                description: 'Fully qualified plugin class name. Immutable after creation.',
                 title: 'Plugin class',
               }),
             plugin_class_type: z
-              .enum(['source', 'sink', 'transformation'])
+              .enum([
+                'converter',
+                'header_converter',
+                'predicate',
+                'sink',
+                'source',
+                'transformation',
+              ])
               .openapi({
-                description: 'Type of plugin class: source, sink, transformation.',
+                description:
+                  'Type of plugin class: source, sink, transformation, predicate, converter, header_converter.',
                 title: 'Plugin class type',
               }),
             title: z
@@ -9276,13 +9328,21 @@ const KafkaConnectCustomPluginClassListByNameResponseSchema = z
               .min(1)
               .max(512)
               .openapi({
-                description: 'Fully qualified connector class name. Immutable after creation.',
+                description: 'Fully qualified plugin class name. Immutable after creation.',
                 title: 'Plugin class',
               }),
             plugin_class_type: z
-              .enum(['source', 'sink', 'transformation'])
+              .enum([
+                'converter',
+                'header_converter',
+                'predicate',
+                'sink',
+                'source',
+                'transformation',
+              ])
               .openapi({
-                description: 'Type of plugin class: source, sink, transformation.',
+                description:
+                  'Type of plugin class: source, sink, transformation, predicate, converter, header_converter.',
                 title: 'Plugin class type',
               }),
             title: z
@@ -9404,13 +9464,14 @@ const KafkaConnectCustomPluginClassUpdateResponseSchema = z
       .min(1)
       .max(512)
       .openapi({
-        description: 'Fully qualified connector class name. Immutable after creation.',
+        description: 'Fully qualified plugin class name. Immutable after creation.',
         title: 'Plugin class',
       }),
     plugin_class_type: z
-      .enum(['source', 'sink', 'transformation'])
+      .enum(['converter', 'header_converter', 'predicate', 'sink', 'source', 'transformation'])
       .openapi({
-        description: 'Type of plugin class: source, sink, transformation.',
+        description:
+          'Type of plugin class: source, sink, transformation, predicate, converter, header_converter.',
         title: 'Plugin class type',
       }),
     title: z
@@ -9497,13 +9558,21 @@ const KafkaConnectCustomPluginFileClassListResponseSchema = z
               .min(1)
               .max(512)
               .openapi({
-                description: 'Fully qualified connector class name. Immutable after creation.',
+                description: 'Fully qualified plugin class name. Immutable after creation.',
                 title: 'Plugin class',
               }),
             plugin_class_type: z
-              .enum(['source', 'sink', 'transformation'])
+              .enum([
+                'converter',
+                'header_converter',
+                'predicate',
+                'sink',
+                'source',
+                'transformation',
+              ])
               .openapi({
-                description: 'Type of plugin class: source, sink, transformation.',
+                description:
+                  'Type of plugin class: source, sink, transformation, predicate, converter, header_converter.',
                 title: 'Plugin class type',
               }),
             title: z
@@ -9859,13 +9928,21 @@ const KafkaConnectCustomPluginFileGetResponseSchema = z
               .min(1)
               .max(512)
               .openapi({
-                description: 'Fully qualified connector class name. Immutable after creation.',
+                description: 'Fully qualified plugin class name. Immutable after creation.',
                 title: 'Plugin class',
               }),
             plugin_class_type: z
-              .enum(['source', 'sink', 'transformation'])
+              .enum([
+                'converter',
+                'header_converter',
+                'predicate',
+                'sink',
+                'source',
+                'transformation',
+              ])
               .openapi({
-                description: 'Type of plugin class: source, sink, transformation.',
+                description:
+                  'Type of plugin class: source, sink, transformation, predicate, converter, header_converter.',
                 title: 'Plugin class type',
               }),
             title: z
@@ -12110,6 +12187,7 @@ const OrganizationVpcCreateResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -12313,6 +12391,7 @@ const OrganizationVpcDeleteResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -12516,6 +12595,7 @@ const OrganizationVpcGetResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -12818,6 +12898,7 @@ const OrganizationVpcPeeringConnectionCreateResponseSchema = z
       .enum([
         'aws-tgw-vpc-attachment',
         'aws-vpc-peering-connection',
+        'azure-vhub-vnet-connection',
         'azure-vnet-peering',
         'do-vpc-peering',
         'google-vpc-peering',
@@ -12973,6 +13054,7 @@ const OrganizationVpcPeeringConnectionDeleteByIdResponseSchema = z
       .enum([
         'aws-tgw-vpc-attachment',
         'aws-vpc-peering-connection',
+        'azure-vhub-vnet-connection',
         'azure-vnet-peering',
         'do-vpc-peering',
         'google-vpc-peering',
@@ -13152,6 +13234,7 @@ const OrganizationVpcPeeringConnectionPeerNetworkCidrsUpdateResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -13402,6 +13485,7 @@ const OrganizationVpcPeeringConnectionPeerNetworkCidrsUpdateV2ResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -13481,6 +13565,7 @@ const OrganizationVpcPeeringConnectionTypesListResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -13655,6 +13740,7 @@ const OrganizationVpcPeeringConnectionsRefreshResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -13869,6 +13955,7 @@ const OrganizationVpcUpdateResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -16039,6 +16126,7 @@ const VcsIntegrationRepositoryFileScanResponseSchema: z.ZodType<VcsIntegrationRe
                               'clickhouse_credentials',
                               'clickhouse_kafka',
                               'clickhouse_postgresql',
+                              'context_catalog_postgresql',
                               'dashboard',
                               'datadog',
                               'datahub_metadata_ingestion',
@@ -16203,6 +16291,15 @@ const VcsIntegrationRepositoryFileScanResponseSchema: z.ZodType<VcsIntegrationRe
                                             'issuer_url',
                                             'name',
                                           ],
+                                        }),
+                                      scopes: z
+                                        .array(z.string())
+                                        .max(10)
+                                        .exactOptional()
+                                        .openapi({
+                                          description:
+                                            'Optional. Aiven API scopes of the access token forwarded to the application in the X-Aiven-Access-Token header. When empty or absent, no token is forwarded.',
+                                          title: 'Aiven API scopes',
                                         }),
                                     })
                                     .exactOptional()
@@ -16599,6 +16696,7 @@ const ListProjectVpcPeeringConnectionTypesResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -19151,6 +19249,7 @@ const VpcCreateResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -19340,6 +19439,7 @@ const VpcDeleteResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -19529,6 +19629,7 @@ const VpcGetResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -19814,6 +19915,7 @@ const VpcPeeringConnectionCreateResponseSchema = z
       .enum([
         'aws-tgw-vpc-attachment',
         'aws-vpc-peering-connection',
+        'azure-vhub-vnet-connection',
         'azure-vnet-peering',
         'do-vpc-peering',
         'google-vpc-peering',
@@ -19969,6 +20071,7 @@ const VpcPeeringConnectionDeleteResponseSchema = z
       .enum([
         'aws-tgw-vpc-attachment',
         'aws-vpc-peering-connection',
+        'azure-vhub-vnet-connection',
         'azure-vnet-peering',
         'do-vpc-peering',
         'google-vpc-peering',
@@ -20178,6 +20281,7 @@ const VpcPeeringConnectionUpdateResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -20357,6 +20461,7 @@ const VpcPeeringConnectionWithRegionDeleteResponseSchema = z
       .enum([
         'aws-tgw-vpc-attachment',
         'aws-vpc-peering-connection',
+        'azure-vhub-vnet-connection',
         'azure-vnet-peering',
         'do-vpc-peering',
         'google-vpc-peering',
@@ -20512,6 +20617,7 @@ const VpcPeeringConnectionWithResourceGroupDeleteResponseSchema = z
       .enum([
         'aws-tgw-vpc-attachment',
         'aws-vpc-peering-connection',
+        'azure-vhub-vnet-connection',
         'azure-vnet-peering',
         'do-vpc-peering',
         'google-vpc-peering',
@@ -20677,6 +20783,7 @@ const VpcPeeringConnectionsRefreshResponseSchema = z
               .enum([
                 'aws-tgw-vpc-attachment',
                 'aws-vpc-peering-connection',
+                'azure-vhub-vnet-connection',
                 'azure-vnet-peering',
                 'do-vpc-peering',
                 'google-vpc-peering',
@@ -40267,6 +40374,7 @@ const ServiceCreateRequestBodySchema = z
                 'clickhouse_credentials',
                 'clickhouse_kafka',
                 'clickhouse_postgresql',
+                'context_catalog_postgresql',
                 'dashboard',
                 'datadog',
                 'datahub_metadata_ingestion',
@@ -49826,6 +49934,7 @@ const ServiceIntegrationCreateRequestBodySchema = z
         'clickhouse_credentials',
         'clickhouse_kafka',
         'clickhouse_postgresql',
+        'context_catalog_postgresql',
         'dashboard',
         'datadog',
         'datahub_metadata_ingestion',
@@ -57286,7 +57395,7 @@ export const getProjectProjectAiGatewayUsageRoute = createRoute({
   summary:
     'Get how many tokens a project has spent on the AI Gateway, per key, minute, hour or day, and model',
   description:
-    "<p><blockquote>This endpoint <b>may be changed or removed at any time</b>. Don't use it in production environments.</blockquote><p>\n\n<p>A row with no <code>key_id</code> is the whole project's usage for that time bucket and model, and is reported only when no <code>key_id</code> is asked for. A bucket nothing was spent on is left out rather than reported as zeroes. Both ends of the range must fall on a UTC minute. A bucket that the range cuts holds only the usage inside the range. A range on whole UTC hours at hour or day granularity is read from the hourly totals, which keep the whole history but take up to about 15 minutes to show recent usage. Any other range is read from the requests themselves, which are up to date but kept for 3 months only. The cost is an estimate at the rates the catalogue lists now, not what was charged at the time: the input outside the prompt cache, the tokens read from and written to it, and the output, each at a rate of its own. A model the catalogue no longer lists keeps its usage and is reported with no cost at all.</p>",
+    "<p><blockquote>This endpoint <b>may be changed or removed at any time</b>. Don't use it in production environments.</blockquote><p>\n\n<p>A row with no <code>key_id</code> is the whole project's usage for that time bucket and model, and is reported only when no <code>key_id</code> is asked for. A bucket nothing was spent on is left out rather than reported as zeroes. Both ends of the range must fall on a UTC minute. A bucket that the range cuts holds only the usage inside the range. A range on whole UTC hours at hour or day granularity is read from the hourly totals, which keep the whole history but take up to about 15 minutes to show recent usage. Any other range is read from the requests themselves, which are up to date but kept for 3 months only. The cost is an estimate at the rates the catalogue lists now, not what was charged at the time: the input outside the prompt cache, the tokens read from and written to it, and the output, each at a rate of its own. A model the catalogue no longer lists keeps its usage and is reported with no cost at all. Token totals keep the counts the provider reported. <code>usage_unknown_request_count</code> counts requests missing provider counts, and <code>usage_unknown</code> lists the affected fields with their request counts. Their estimated cost can be incomplete. <code>usage_unchecked_request_count</code> counts records stored before completeness tracking or with unreadable completeness data. Older history is not checked retrospectively.</p>",
   operationId: 'AIGatewayUsageGet',
   request: {
     params: z.object({ project: ProjectParamsSchema }),
@@ -59628,6 +59737,42 @@ export const getBillingGroupBillingGroupIdInvoiceInvoiceNumberCsvRoute = createR
       description: 'Returns a CSV report',
       content: { 'text/csv': { schema: z.file().openapi({ type: 'string', format: 'binary' }) } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
 })
@@ -59654,6 +59799,42 @@ export const getBillingGroupBillingGroupIdInvoiceInvoiceNumberDownloadCookieRout
         'application/pdf': { schema: z.file().openapi({ type: 'string', format: 'binary' }) },
       },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
 })
@@ -59676,6 +59857,42 @@ export const getBillingGroupBillingGroupIdInvoiceInvoiceNumberRoute = createRout
     200: {
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupInvoiceGetResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -59701,6 +59918,42 @@ export const getBillingGroupBillingGroupIdInvoiceInvoiceNumberLinesRoute = creat
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupInvoiceLinesListResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['billing:read'] }],
@@ -59719,6 +59972,42 @@ export const getBillingGroupBillingGroupIdInvoiceRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: BillingGroupInvoiceListResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -61333,7 +61622,7 @@ export const getOrganizationOrganizationIdKafkaConnectCustomConnectorsRoute = cr
   tags: ['Kafka_Connect_Custom_Plugins'],
   summary: 'List custom connectors available in the organization',
   description:
-    '<p>Returns one entry per plugin_name, combining plugin metadata, the latest non-deleted file version (by semver), the distinct connector class types from that version, the total deployment_count across all versions (from user_config, synchronous), and the configuration_count of services actively running a connector class from this plugin (from service_state, collected asynchronously every ~15 minutes). Optionally filtered to a single plugin via plugin_name.</p>',
+    '<p>Returns one entry per plugin_name, combining plugin metadata, the latest non-deleted file version (by semver), the distinct plugin class types from that version, the total deployment_count across all versions (from user_config, synchronous), and the configuration_count of services actively running a connector class from this plugin (from service_state, collected asynchronously every ~15 minutes). Optionally filtered to a single plugin via plugin_name.</p>',
   operationId: 'KafkaConnectCustomConnectorsList',
   request: {
     params: z.object({ organization_id: OrganizationIdParamsSchema }),
@@ -61611,9 +61900,9 @@ export const getOrganizationOrganizationIdKafkaConnectCustomPluginsPluginNameCla
     path: '/organization/{organization_id}/kafka-connect/custom-plugins/{plugin_name}/classes',
     tags: ['Kafka_Connect_Custom_Plugins'],
     summary:
-      'List connector classes for a plugin, deduplicated by retaining the class from the latest non-deleted file version (by semver)',
+      'List plugin classes for a plugin, deduplicated by retaining the class from the latest non-deleted file version (by semver)',
     description:
-      '<p>Only connector classes of type source or sink are returned. Returns an empty list if the plugin exists but all file versions are soft-deleted.</p>',
+      '<p>Only classes of type source, sink, transformation, predicate, converter or header_converter are returned. Returns an empty list if the plugin exists but all file versions are soft-deleted.</p>',
     operationId: 'KafkaConnectCustomPluginClassListByName',
     request: {
       params: z.object({
@@ -68243,6 +68532,42 @@ export const getCardRoute = createRoute({
       description: 'Response',
       content: { 'application/json': { schema: UserCreditCardsListResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['payments:read'] }],
@@ -68259,6 +68584,42 @@ export const postCardRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: UserCreditCardAddResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -68279,6 +68640,42 @@ export const putCardCardIdRoute = createRoute({
       description: 'Response',
       content: { 'application/json': { schema: UserCreditCardUpdateResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['payments:read'] }],
@@ -68297,6 +68694,42 @@ export const deleteCardCardIdRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: UserCreditCardDeleteResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,
@@ -69374,6 +69807,42 @@ export const getProjectProjectCreditsRoute = createRoute({
       description: 'Response',
       content: { 'application/json': { schema: ProjectCreditsListResponseSchema } },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
   security: [{ tokenAuth: [], oauth2: ['projects:read', 'billing:read'] }],
@@ -69420,6 +69889,42 @@ export const getProjectProjectInvoiceInvoiceNumberDownloadCookieRoute = createRo
         'application/pdf': { schema: z.file().openapi({ type: 'string', format: 'binary' }) },
       },
     },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+    },
   },
   deprecated: true,
 })
@@ -69437,6 +69942,42 @@ export const getProjectProjectInvoiceRoute = createRoute({
     200: {
       description: 'Response',
       content: { 'application/json': { schema: ProjectInvoiceListResponseSchema } },
+    },
+    410: {
+      description: 'URI no longer exists and has been permanently removed',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              message: z
+                .string()
+                .exactOptional()
+                .openapi({ title: 'Human readable error message' }),
+              errors: z
+                .array(
+                  z
+                    .object({
+                      message: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ title: 'Human readable error message' }),
+                      error_code: z
+                        .literal('retired_api_endpoint')
+                        .exactOptional()
+                        .openapi({
+                          title:
+                            'Machine processable error code. Clients must be prepared to handle new codes.',
+                          description: 'retired_api_endpoint: This endpoint has been removed.',
+                        }),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional()
+                .openapi({ title: 'List of error details. Typically there is only one element' }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
     },
   },
   deprecated: true,

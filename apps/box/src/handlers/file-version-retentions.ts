@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getFileVersionRetentionsFileVersionRetentionIdRoute,
   getFileVersionRetentionsRoute,
+  getFileVersionRetentionsFileVersionRetentionIdRoute,
 } from '../routes'
 
 export const getFileVersionRetentionsRouteHandler: RouteHandler<

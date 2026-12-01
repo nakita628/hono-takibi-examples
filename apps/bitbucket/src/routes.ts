@@ -934,88 +934,6 @@ type PaginatedMergeQueuePullrequestsType = {
   values?: z.infer<typeof MergeQueuePullrequestSchema>[]
 }
 
-const SearchSegmentSchema = z
-  .object({
-    text: z.string().exactOptional().openapi({ readOnly: true }),
-    match: z.boolean().exactOptional().openapi({ readOnly: true }),
-  })
-  .openapi({ required: [] })
-  .openapi('SearchSegment')
-
-const SearchLineSchema = z
-  .object({
-    line: z.int32().exactOptional().openapi({ readOnly: true }),
-    segments: z.array(SearchSegmentSchema).exactOptional().openapi({ readOnly: true }),
-  })
-  .openapi({ required: [] })
-  .openapi('SearchLine')
-
-const SearchContentMatchSchema = z
-  .object({ lines: z.array(SearchLineSchema).exactOptional().openapi({ readOnly: true }) })
-  .openapi({ required: [] })
-  .openapi('SearchContentMatch')
-
-const CommitFileSchema = z
-  .looseObject({
-    type: z.string(),
-    path: z.string().exactOptional().openapi({ description: 'The path in the repository' }),
-    commit: CommitSchema.exactOptional(),
-    attributes: z.enum(['link', 'executable', 'subrepository', 'binary', 'lfs']).exactOptional(),
-    escaped_path: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The escaped version of the path as it appears in a diff. If the path does not require escaping this will be the same as path.',
-      }),
-  })
-  .openapi({
-    title: 'Commit File',
-    description: 'A file object, representing a file at a commit in a repository',
-    required: ['type'],
-  })
-  .openapi('CommitFile')
-
-type SearchCodeSearchResultType = {
-  type?: string
-  content_match_count?: bigint
-  content_matches?: z.infer<typeof SearchContentMatchSchema>[]
-  path_matches?: z.infer<typeof SearchSegmentSchema>[]
-  file?: z.infer<typeof CommitFileSchema>
-}
-
-const SearchCodeSearchResultSchema: z.ZodType<SearchCodeSearchResultType> = z
-  .object({
-    type: z.string().exactOptional().openapi({ readOnly: true }),
-    content_match_count: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({ type: 'integer', format: 'int64', readOnly: true }),
-    content_matches: z.array(SearchContentMatchSchema).exactOptional().openapi({ readOnly: true }),
-    path_matches: z.array(SearchSegmentSchema).exactOptional().openapi({ readOnly: true }),
-    file: CommitFileSchema.exactOptional(),
-  })
-  .openapi({ required: [] })
-  .openapi('SearchCodeSearchResult')
-
-type SearchResultPageType = {
-  size?: bigint
-  page?: number
-  pagelen?: number
-  query_substituted?: boolean
-  next?: string
-  previous?: string
-  values?: z.infer<typeof SearchCodeSearchResultSchema>[]
-}
-
 type PaginatedPullrequestsType = {
   size?: number
   page?: number
@@ -1822,6 +1740,27 @@ type PaginatedCommitCommentsType = {
   previous?: string
   values?: z.infer<typeof CommitCommentSchema>[]
 }
+
+const CommitFileSchema = z
+  .looseObject({
+    type: z.string(),
+    path: z.string().exactOptional().openapi({ description: 'The path in the repository' }),
+    commit: CommitSchema.exactOptional(),
+    attributes: z.enum(['link', 'executable', 'subrepository', 'binary', 'lfs']).exactOptional(),
+    escaped_path: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The escaped version of the path as it appears in a diff. If the path does not require escaping this will be the same as path.',
+      }),
+  })
+  .openapi({
+    title: 'Commit File',
+    description: 'A file object, representing a file at a commit in a repository',
+    required: ['type'],
+  })
+  .openapi('CommitFile')
 
 type DiffstatType = {
   type: string
@@ -4134,30 +4073,6 @@ const PaginatedMergeQueuePullrequestsSchema: z.ZodType<PaginatedMergeQueuePullre
   })
   .openapi({ title: 'Paginated Merge Queue PullRequests', required: [] })
   .openapi('PaginatedMergeQueuePullrequests')
-
-const SearchResultPageSchema: z.ZodType<SearchResultPageType> = z
-  .object({
-    size: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({ type: 'integer', format: 'int64', readOnly: true }),
-    page: z.int32().exactOptional().openapi({ readOnly: true }),
-    pagelen: z.int32().exactOptional().openapi({ readOnly: true }),
-    query_substituted: z.boolean().exactOptional().openapi({ readOnly: true }),
-    next: z.url().exactOptional().openapi({ readOnly: true }),
-    previous: z.url().exactOptional().openapi({ readOnly: true }),
-    values: z.array(SearchCodeSearchResultSchema).exactOptional().openapi({ readOnly: true }),
-  })
-  .openapi({ required: [] })
-  .openapi('SearchResultPage')
 
 const PaginatedPullrequestsSchema: z.ZodType<PaginatedPullrequestsType> = z
   .strictObject({
@@ -23330,156 +23245,6 @@ export const deleteTeamsUsernamePipelinesConfigVariablesVariableUuidRoute = crea
   security: [{ oauth2: ['pipeline:variable'] }, { basic: [] }, { api_key: [] }],
 })
 
-export const getTeamsUsernameSearchCodeRoute = createRoute({
-  method: 'get',
-  path: '/teams/{username}/search/code',
-  tags: ['Search'],
-  summary: "Search for code in a team's repositories",
-  description:
-    'This API will be deprecated on November 1, 2026.\n\nSearch for code in the repositories of the specified team.\n\nNote that searches can match in the file\'s text (`content_matches`),\nthe path (`path_matches`), or both.\n\nYou can use the same syntax for the search query as in the UI.\nE.g. to search for "foo" only within the repository "demo",\nuse the query parameter `search_query=foo+repo:demo`.\n\nSimilar to other APIs, you can request more fields using a\n`fields` query parameter. E.g. to get some more information about\nthe repository of matched files, use the query parameter\n`search_query=foo&fields=%2Bvalues.file.commit.repository`\n(the `%2B` is a URL-encoded `+`).\n\nTry `fields=%2Bvalues.*.*.*.*` to get an idea what\'s possible.\n',
-  operationId: 'searchTeam',
-  request: {
-    params: z.object({
-      username: z
-        .string()
-        .openapi({
-          param: {
-            name: 'username',
-            in: 'path',
-            description:
-              'The account to search in; either the username or the UUID in curly braces',
-            required: true,
-            schema: { type: 'string' },
-          },
-        }),
-    }),
-    query: z.object({
-      search_query: z
-        .string()
-        .openapi({
-          param: {
-            name: 'search_query',
-            in: 'query',
-            description: 'The search query',
-            required: true,
-            schema: { type: 'string' },
-          },
-        }),
-      page: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32(),
-        )
-        .default(1)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'page',
-            in: 'query',
-            description: 'Which page of the search results to retrieve',
-            required: false,
-            schema: { type: 'integer', format: 'int32', default: 1 },
-          },
-        }),
-      pagelen: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32(),
-        )
-        .default(10)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'pagelen',
-            in: 'query',
-            description: 'How many search results to retrieve per page',
-            required: false,
-            schema: { type: 'integer', format: 'int32', default: 10 },
-          },
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successful search',
-      content: {
-        'application/json': {
-          schema: SearchResultPageSchema,
-          examples: {
-            response: {
-              value: {
-                size: 1,
-                page: 1,
-                pagelen: 10,
-                query_substituted: false,
-                values: [
-                  {
-                    type: 'code_search_result',
-                    content_match_count: 2,
-                    content_matches: [
-                      {
-                        lines: [
-                          { line: 2, segments: [] },
-                          {
-                            line: 3,
-                            segments: [
-                              { text: 'def ' },
-                              { text: 'foo', match: true },
-                              { text: '():' },
-                            ],
-                          },
-                          { line: 4, segments: [{ text: '    print("snek")' }] },
-                          { line: 5, segments: [] },
-                        ],
-                      },
-                    ],
-                    path_matches: [{ text: 'src/' }, { text: 'foo', match: true }, { text: '.py' }],
-                    file: {
-                      path: 'src/foo.py',
-                      type: 'commit_file',
-                      links: {
-                        self: {
-                          href: 'https://api.bitbucket.org/2.0/repositories/my-workspace/demo/src/ad6964b5fe2880dbd9ddcad1c89000f1dbcbc24b/src/foo.py',
-                        },
-                      },
-                    },
-                  },
-                ],
-              },
-            },
-          },
-        },
-      },
-    },
-    400: {
-      description:
-        "If the search request was invalid due to one of the\nfollowing reasons:\n\n* the specified type of target account doesn''t match the actual\naccount type;\n\n* malformed pagination properties;\n\n* missing or malformed search query, in the latter case an error\nkey will be returned in `error.data.key` property.\n",
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-    404: {
-      description:
-        'Search is not enabled for the requested team, navigate to [https://bitbucket.org/search](https://bitbucket.org/search) to turn it on',
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-    429: {
-      description: 'Too many requests, try again later',
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-  },
-  deprecated: true,
-  security: [{ oauth2: ['repository'] }, { basic: [] }, { api_key: [] }],
-})
-
 export const getUserRoute = createRoute({
   method: 'get',
   path: '/user',
@@ -24503,156 +24268,6 @@ export const deleteUsersSelectedUserPropertiesAppKeyPropertyNameRoute = createRo
   responses: { 204: { description: 'An empty response.' } },
   deprecated: true,
   security: [{ oauth2: [] }, { basic: [] }, { api_key: [] }],
-})
-
-export const getUsersSelectedUserSearchCodeRoute = createRoute({
-  method: 'get',
-  path: '/users/{selected_user}/search/code',
-  tags: ['Search'],
-  summary: "Search for code in a user's repositories",
-  description:
-    'This API will be deprecated on November 1, 2026.\n\nSearch for code in the repositories of the specified user.\n\nNote that searches can match in the file\'s text (`content_matches`),\nthe path (`path_matches`), or both.\n\nYou can use the same syntax for the search query as in the UI.\nE.g. to search for "foo" only within the repository "demo",\nuse the query parameter `search_query=foo+repo:demo`.\n\nSimilar to other APIs, you can request more fields using a\n`fields` query parameter. E.g. to get some more information about\nthe repository of matched files, use the query parameter\n`search_query=foo&fields=%2Bvalues.file.commit.repository`\n(the `%2B` is a URL-encoded `+`).\n',
-  operationId: 'searchAccount',
-  request: {
-    params: z.object({
-      selected_user: z
-        .string()
-        .openapi({
-          param: {
-            name: 'selected_user',
-            in: 'path',
-            description:
-              'Either the UUID of the account surrounded by curly-braces, for example `{account UUID}`, OR an Atlassian Account ID.',
-            required: true,
-            schema: { type: 'string' },
-          },
-        }),
-    }),
-    query: z.object({
-      search_query: z
-        .string()
-        .openapi({
-          param: {
-            name: 'search_query',
-            in: 'query',
-            description: 'The search query',
-            required: true,
-            schema: { type: 'string' },
-          },
-        }),
-      page: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32(),
-        )
-        .default(1)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'page',
-            in: 'query',
-            description: 'Which page of the search results to retrieve',
-            required: false,
-            schema: { type: 'integer', format: 'int32', default: 1 },
-          },
-        }),
-      pagelen: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32(),
-        )
-        .default(10)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'pagelen',
-            in: 'query',
-            description: 'How many search results to retrieve per page',
-            required: false,
-            schema: { type: 'integer', format: 'int32', default: 10 },
-          },
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successful search',
-      content: {
-        'application/json': {
-          schema: SearchResultPageSchema,
-          examples: {
-            response: {
-              value: {
-                size: 1,
-                page: 1,
-                pagelen: 10,
-                query_substituted: false,
-                values: [
-                  {
-                    type: 'code_search_result',
-                    content_match_count: 2,
-                    content_matches: [
-                      {
-                        lines: [
-                          { line: 2, segments: [] },
-                          {
-                            line: 3,
-                            segments: [
-                              { text: 'def ' },
-                              { text: 'foo', match: true },
-                              { text: '():' },
-                            ],
-                          },
-                          { line: 4, segments: [{ text: '    print("snek")' }] },
-                          { line: 5, segments: [] },
-                        ],
-                      },
-                    ],
-                    path_matches: [{ text: 'src/' }, { text: 'foo', match: true }, { text: '.py' }],
-                    file: {
-                      path: 'src/foo.py',
-                      type: 'commit_file',
-                      links: {
-                        self: {
-                          href: 'https://api.bitbucket.org/2.0/repositories/my-workspace/demo/src/ad6964b5fe2880dbd9ddcad1c89000f1dbcbc24b/src/foo.py',
-                        },
-                      },
-                    },
-                  },
-                ],
-              },
-            },
-          },
-        },
-      },
-    },
-    400: {
-      description:
-        "If the search request was invalid due to one of the\nfollowing reasons:\n\n* the specified type of target account doesn''t match the actual\naccount type;\n\n* malformed pagination properties;\n\n* missing or malformed search query, in the latter case an error\nkey will be returned in `error.data.key` property.\n",
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-    404: {
-      description:
-        'Search is not enabled for the requested user, navigate to [https://bitbucket.org/search](https://bitbucket.org/search) to turn it on',
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-    429: {
-      description: 'Too many requests, try again later',
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-  },
-  deprecated: true,
-  security: [{ oauth2: ['repository'] }, { basic: [] }, { api_key: [] }],
 })
 
 export const getUsersSelectedUserSshKeysRoute = createRoute({
@@ -28287,155 +27902,6 @@ export const getWorkspacesWorkspacePullrequestsSelectedUserRoute = createRoute({
     },
   },
   security: [{ oauth2: ['pullrequest'] }, { basic: [] }, { api_key: [] }],
-})
-
-export const getWorkspacesWorkspaceSearchCodeRoute = createRoute({
-  method: 'get',
-  path: '/workspaces/{workspace}/search/code',
-  tags: ['Search'],
-  summary: 'Search for code in a workspace',
-  description:
-    'This API will be deprecated on November 1, 2026.\n\nSearch for code in the repositories of the specified workspace.\n\nNote that searches can match in the file\'s text (`content_matches`),\nthe path (`path_matches`), or both.\n\nYou can use the same syntax for the search query as in the UI.\nE.g. to search for "foo" only within the repository "demo",\nuse the query parameter `search_query=foo+repo:demo`.\n\nSimilar to other APIs, you can request more fields using a\n`fields` query parameter. E.g. to get some more information about\nthe repository of matched files, use the query parameter\n`search_query=foo&fields=%2Bvalues.file.commit.repository`\n(the `%2B` is a URL-encoded `+`).\n\nTry `fields=%2Bvalues.*.*.*.*` to get an idea what\'s possible.\n',
-  operationId: 'searchWorkspace',
-  request: {
-    params: z.object({
-      workspace: z
-        .string()
-        .openapi({
-          param: {
-            name: 'workspace',
-            in: 'path',
-            description: 'The workspace to search in; either the slug or the UUID in curly braces',
-            required: true,
-            schema: { type: 'string' },
-          },
-        }),
-    }),
-    query: z.object({
-      search_query: z
-        .string()
-        .openapi({
-          param: {
-            name: 'search_query',
-            in: 'query',
-            description: 'The search query',
-            required: true,
-            schema: { type: 'string' },
-          },
-        }),
-      page: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32(),
-        )
-        .default(1)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'page',
-            in: 'query',
-            description: 'Which page of the search results to retrieve',
-            required: false,
-            schema: { type: 'integer', format: 'int32', default: 1 },
-          },
-        }),
-      pagelen: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int32(),
-        )
-        .default(10)
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'pagelen',
-            in: 'query',
-            description: 'How many search results to retrieve per page',
-            required: false,
-            schema: { type: 'integer', format: 'int32', default: 10 },
-          },
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successful search',
-      content: {
-        'application/json': {
-          schema: SearchResultPageSchema,
-          examples: {
-            response: {
-              value: {
-                size: 1,
-                page: 1,
-                pagelen: 10,
-                query_substituted: false,
-                values: [
-                  {
-                    type: 'code_search_result',
-                    content_match_count: 2,
-                    content_matches: [
-                      {
-                        lines: [
-                          { line: 2, segments: [] },
-                          {
-                            line: 3,
-                            segments: [
-                              { text: 'def ' },
-                              { text: 'foo', match: true },
-                              { text: '():' },
-                            ],
-                          },
-                          { line: 4, segments: [{ text: '    print("snek")' }] },
-                          { line: 5, segments: [] },
-                        ],
-                      },
-                    ],
-                    path_matches: [{ text: 'src/' }, { text: 'foo', match: true }, { text: '.py' }],
-                    file: {
-                      path: 'src/foo.py',
-                      type: 'commit_file',
-                      links: {
-                        self: {
-                          href: 'https://api.bitbucket.org/2.0/repositories/my-workspace/demo/src/ad6964b5fe2880dbd9ddcad1c89000f1dbcbc24b/src/foo.py',
-                        },
-                      },
-                    },
-                  },
-                ],
-              },
-            },
-          },
-        },
-      },
-    },
-    400: {
-      description:
-        "If the search request was invalid due to one of the\nfollowing reasons:\n\n* the specified type of target account doesn''t match the actual\naccount type;\n\n* malformed pagination properties;\n\n* missing or malformed search query, in the latter case an error\nkey will be returned in `error.data.key` property.\n",
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-    404: {
-      description:
-        'Search is not enabled for the requested workspace, navigate to [https://bitbucket.org/search](https://bitbucket.org/search) to turn it on',
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-    429: {
-      description: 'Too many requests, try again later',
-      content: { 'application/json': { schema: ErrorSchema } },
-    },
-  },
-  deprecated: true,
-  security: [{ oauth2: ['repository'] }, { basic: [] }, { api_key: [] }],
 })
 
 export const getWorkspacesWorkspaceSettingsGpgPublicKeyRoute = createRoute({

@@ -1,17 +1,17 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteOauth2AccessTokensIdIndexRoute,
-  deleteOauth2AuthorizationCodesIdIndexRoute,
-  deleteOauth2RefreshTokensIdIndexRoute,
-  getOauth2AccessTokensIdIndexRoute,
-  getOauth2AccessTokensIdUsedByIndexRoute,
   getOauth2AccessTokensIndexRoute,
-  getOauth2AuthorizationCodesIdIndexRoute,
-  getOauth2AuthorizationCodesIdUsedByIndexRoute,
+  getOauth2AccessTokensIdIndexRoute,
+  deleteOauth2AccessTokensIdIndexRoute,
+  getOauth2AccessTokensIdUsedByIndexRoute,
   getOauth2AuthorizationCodesIndexRoute,
-  getOauth2RefreshTokensIdIndexRoute,
-  getOauth2RefreshTokensIdUsedByIndexRoute,
+  getOauth2AuthorizationCodesIdIndexRoute,
+  deleteOauth2AuthorizationCodesIdIndexRoute,
+  getOauth2AuthorizationCodesIdUsedByIndexRoute,
   getOauth2RefreshTokensIndexRoute,
+  getOauth2RefreshTokensIdIndexRoute,
+  deleteOauth2RefreshTokensIdIndexRoute,
+  getOauth2RefreshTokensIdUsedByIndexRoute,
 } from '../routes'
 
 export const getOauth2AccessTokensIndexRouteHandler: RouteHandler<

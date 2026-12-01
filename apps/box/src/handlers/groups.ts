@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteGroupsGroupIdRoute,
-  getGroupsGroupIdCollaborationsRoute,
-  getGroupsGroupIdMembershipsRoute,
-  getGroupsGroupIdRoute,
   getGroupsRoute,
   postGroupsRoute,
   postGroupsTerminateSessionsRoute,
+  getGroupsGroupIdRoute,
   putGroupsGroupIdRoute,
+  deleteGroupsGroupIdRoute,
+  getGroupsGroupIdMembershipsRoute,
+  getGroupsGroupIdCollaborationsRoute,
 } from '../routes'
 
 export const getGroupsRouteHandler: RouteHandler<typeof getGroupsRoute> = async (c) => {

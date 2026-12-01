@@ -1,0 +1,21 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-01",
+    "generated": true,
+    "config": "5c8aaa9b6de8e0cad0b16c71b692e9669edc2876edbd28ea090c0eac140ee5e7",
+    "sources": {
+      "https://raw.githubusercontent.com/ga4gh/ga4gh-service-info/v1.0.0/service-info.yaml": {
+        "etag": "W/\"d1642af6f2f03b63f4eef2abaae5608cbf491fa159c660a0f062b27fde9c1207\"",
+        "sha256": "743c549d599d36197a06d18493f62d3c3cf6f7a242c5ebec9e341f95b10dad3b"
+      },
+      "https://raw.githubusercontent.com/ga4gh/task-execution-schemas/develop/openapi/task_execution_service.openapi.yaml": {
+        "etag": "W/\"4e842299b9628911009afb2c3c2c39b666fbd58a9fc9b0f458fb8c0fc94a73b4\"",
+        "sha256": "8b902cd5e985c4cd7a230f8c5280620a21971030aa5fe425c3c1f6e607d9edfe"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

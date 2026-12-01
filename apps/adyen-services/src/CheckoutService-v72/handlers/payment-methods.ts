@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { postPaymentMethodsBalanceRoute, postPaymentMethodsRoute } from '../routes'
+import type { postPaymentMethodsRoute, postPaymentMethodsBalanceRoute } from '../routes'
 
 export const postPaymentMethodsRouteHandler: RouteHandler<typeof postPaymentMethodsRoute> = async (
   c,

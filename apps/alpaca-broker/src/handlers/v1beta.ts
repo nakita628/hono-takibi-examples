@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteV1betaAccountsAccountIdFundingWalletRecipientBankRoute,
-  getV1betaAccountsAccountIdFundingWalletFundingDetailsRoute,
-  getV1betaAccountsAccountIdFundingWalletRecipientBankRoute,
   getV1betaAccountsAccountIdFundingWalletRoute,
+  postV1betaAccountsAccountIdFundingWalletRoute,
+  getV1betaAccountsAccountIdFundingWalletFundingDetailsRoute,
+  deleteV1betaAccountsAccountIdFundingWalletRecipientBankRoute,
+  getV1betaAccountsAccountIdFundingWalletRecipientBankRoute,
+  postV1betaAccountsAccountIdFundingWalletRecipientBankRoute,
   getV1betaAccountsAccountIdFundingWalletTransfersRoute,
   getV1betaAccountsAccountIdFundingWalletTransfersTransferIdRoute,
-  postV1betaAccountsAccountIdFundingWalletRecipientBankRoute,
-  postV1betaAccountsAccountIdFundingWalletRoute,
   postV1betaAccountsAccountIdFundingWalletWithdrawalRoute,
   postV1betaAccountsFundingWalletRoute,
   postV1betaDemoBankingFundingRoute,

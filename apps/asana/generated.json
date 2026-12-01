@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.13",
-    "date": "2026-11-26",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-01",
     "generated": true,
     "config": "b7f1e06cc69fb00be03f18d6a85fe518efcbd49384f1cb5aee09da8ab74d3737",
     "sources": {
       "https://raw.githubusercontent.com/Asana/openapi/master/defs/asana_oas.yaml": {
-        "etag": "W/\"e29d62a0a0600bed74be152ba7544cecabaf9f6302615521d683319ded494ae5\"",
-        "sha256": "48609ae9b7e203fc352cc47f72ac8804aba491ddf1409ec873480f2278ae6131"
+        "etag": "W/\"e3a3baf7f53682c2a7822358e2653a954e2460a247486f27430c6ba746651140\"",
+        "sha256": "b8317409d2e5f7023824f0936b56f2ba8e559f4b56126db014a335e9f6e6346e"
       }
     },
     "typecheck": {

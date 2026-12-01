@@ -1,4 +1,4 @@
-<h1 id="authentik">authentik v2026.11.0-rc1</h1>
+<h1 id="authentik">authentik v2027.2.0-rc1</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -15667,7 +15667,9 @@ curl https://authentik.example.com/api/v3/core/transactional/applications/ \
       },
       "scopes": "string",
       "exclude_users_service_account": true,
-      "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "group_filters": [
+        "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+      ],
       "user_delete_action": "do_nothing",
       "group_delete_action": "do_nothing",
       "default_group_email_domain": "string",
@@ -15732,7 +15734,9 @@ Convert data into a blueprint, validate it and apply it
     },
     "scopes": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "default_group_email_domain": "string",
@@ -61624,7 +61628,7 @@ GoogleWorkspaceProvider Viewset
 |---|---|---|---|---|
 |delegated_subject|query|string|false|none|
 |exclude_users_service_account|query|boolean|false|none|
-|filter_group|query|string(uuid)|false|none|
+|group_filters|query|[string(uuid)]|false|none|
 |name|query|string|false|none|
 |ordering|query|string|false|Which field to use when ordering the results.|
 |page|query|integer|false|A page number within the paginated result set.|
@@ -61669,7 +61673,9 @@ GoogleWorkspaceProvider Viewset
       },
       "scopes": "string",
       "exclude_users_service_account": true,
-      "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "group_filters": [
+        "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+      ],
       "user_delete_action": "do_nothing",
       "group_delete_action": "do_nothing",
       "default_group_email_domain": "string",
@@ -61748,7 +61754,9 @@ curl https://authentik.example.com/api/v3/providers/google_workspace/ \
     },
     "scopes": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "default_group_email_domain": "string",
@@ -61781,7 +61789,9 @@ GoogleWorkspaceProvider Viewset
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -61805,7 +61815,7 @@ GoogleWorkspaceProvider Viewset
 |» » **additionalProperties**|body|object|false|none|
 |» scopes|body|string|false|none|
 |» exclude_users_service_account|body|boolean|false|none|
-|» filter_group|body|string(uuid) \| null|false|none|
+|» group_filters|body|[string(uuid)]|false|Group filters used to define sync-scope for groups.|
 |» user_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» group_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» default_group_email_domain|body|string|true|none|
@@ -61852,7 +61862,9 @@ GoogleWorkspaceProvider Viewset
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -61947,7 +61959,9 @@ GoogleWorkspaceProvider Viewset
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -62020,7 +62034,9 @@ curl https://authentik.example.com/api/v3/providers/google_workspace/0/ \
     },
     "scopes": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "default_group_email_domain": "string",
@@ -62053,7 +62069,9 @@ GoogleWorkspaceProvider Viewset
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -62078,7 +62096,7 @@ GoogleWorkspaceProvider Viewset
 |» » **additionalProperties**|body|object|false|none|
 |» scopes|body|string|false|none|
 |» exclude_users_service_account|body|boolean|false|none|
-|» filter_group|body|string(uuid) \| null|false|none|
+|» group_filters|body|[string(uuid)]|false|Group filters used to define sync-scope for groups.|
 |» user_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» group_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» default_group_email_domain|body|string|true|none|
@@ -62125,7 +62143,9 @@ GoogleWorkspaceProvider Viewset
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -62258,7 +62278,9 @@ curl https://authentik.example.com/api/v3/providers/google_workspace/0/ \
     },
     "scopes": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "default_group_email_domain": "string",
@@ -62291,7 +62313,9 @@ GoogleWorkspaceProvider Viewset
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -62316,7 +62340,7 @@ GoogleWorkspaceProvider Viewset
 |» » **additionalProperties**|body|object|false|none|
 |» scopes|body|string|false|none|
 |» exclude_users_service_account|body|boolean|false|none|
-|» filter_group|body|string(uuid) \| null|false|none|
+|» group_filters|body|[string(uuid)]|false|Group filters used to define sync-scope for groups.|
 |» user_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» group_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» default_group_email_domain|body|string|false|none|
@@ -62363,7 +62387,9 @@ GoogleWorkspaceProvider Viewset
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -64393,7 +64419,7 @@ MicrosoftEntraProvider Viewset
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |exclude_users_service_account|query|boolean|false|none|
-|filter_group|query|string(uuid)|false|none|
+|group_filters|query|[string(uuid)]|false|none|
 |name|query|string|false|none|
 |ordering|query|string|false|Which field to use when ordering the results.|
 |page|query|integer|false|A page number within the paginated result set.|
@@ -64434,7 +64460,9 @@ MicrosoftEntraProvider Viewset
       "client_id": "string",
       "tenant_id": "string",
       "exclude_users_service_account": true,
-      "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "group_filters": [
+        "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+      ],
       "user_delete_action": "do_nothing",
       "group_delete_action": "do_nothing",
       "sync_page_size": 1,
@@ -64509,7 +64537,9 @@ curl https://authentik.example.com/api/v3/providers/microsoft_entra/ \
     "client_secret": "string",
     "tenant_id": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "sync_page_size": 1,
@@ -64538,7 +64568,9 @@ MicrosoftEntraProvider Viewset
   "client_secret": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -64560,7 +64592,7 @@ MicrosoftEntraProvider Viewset
 |» client_secret|body|string|true|none|
 |» tenant_id|body|string|true|none|
 |» exclude_users_service_account|body|boolean|false|none|
-|» filter_group|body|string(uuid) \| null|false|none|
+|» group_filters|body|[string(uuid)]|false|Group filters used to define sync-scope for groups.|
 |» user_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» group_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» sync_page_size|body|integer|false|Controls the number of objects synced in a single task|
@@ -64602,7 +64634,9 @@ MicrosoftEntraProvider Viewset
   "client_id": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -64692,7 +64726,9 @@ MicrosoftEntraProvider Viewset
   "client_id": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -64761,7 +64797,9 @@ curl https://authentik.example.com/api/v3/providers/microsoft_entra/0/ \
     "client_secret": "string",
     "tenant_id": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "sync_page_size": 1,
@@ -64790,7 +64828,9 @@ MicrosoftEntraProvider Viewset
   "client_secret": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -64813,7 +64853,7 @@ MicrosoftEntraProvider Viewset
 |» client_secret|body|string|true|none|
 |» tenant_id|body|string|true|none|
 |» exclude_users_service_account|body|boolean|false|none|
-|» filter_group|body|string(uuid) \| null|false|none|
+|» group_filters|body|[string(uuid)]|false|Group filters used to define sync-scope for groups.|
 |» user_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» group_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» sync_page_size|body|integer|false|Controls the number of objects synced in a single task|
@@ -64855,7 +64895,9 @@ MicrosoftEntraProvider Viewset
   "client_id": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -64984,7 +65026,9 @@ curl https://authentik.example.com/api/v3/providers/microsoft_entra/0/ \
     "client_secret": "string",
     "tenant_id": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "sync_page_size": 1,
@@ -65013,7 +65057,9 @@ MicrosoftEntraProvider Viewset
   "client_secret": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -65036,7 +65082,7 @@ MicrosoftEntraProvider Viewset
 |» client_secret|body|string|false|none|
 |» tenant_id|body|string|false|none|
 |» exclude_users_service_account|body|boolean|false|none|
-|» filter_group|body|string(uuid) \| null|false|none|
+|» group_filters|body|[string(uuid)]|false|Group filters used to define sync-scope for groups.|
 |» user_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» group_delete_action|body|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|
 |» sync_page_size|body|integer|false|Controls the number of objects synced in a single task|
@@ -65078,7 +65124,9 @@ MicrosoftEntraProvider Viewset
   "client_id": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -120942,6 +120990,7 @@ Prompt Viewset
 |type|username|
 |type|email|
 |type|password|
+|type|password_viewable|
 |type|number|
 |type|checkbox|
 |type|radio-button-group|
@@ -121139,6 +121188,7 @@ Prompt Viewset
 |» type|username|
 |» type|email|
 |» type|password|
+|» type|password_viewable|
 |» type|number|
 |» type|checkbox|
 |» type|radio-button-group|
@@ -121430,6 +121480,7 @@ Prompt Viewset
 |» type|username|
 |» type|email|
 |» type|password|
+|» type|password_viewable|
 |» type|number|
 |» type|checkbox|
 |» type|radio-button-group|
@@ -121671,6 +121722,7 @@ Prompt Viewset
 |» type|username|
 |» type|email|
 |» type|password|
+|» type|password_viewable|
 |» type|number|
 |» type|checkbox|
 |» type|radio-button-group|
@@ -121932,6 +121984,7 @@ Preview a prompt as a challenge, just like a flow would receive
 |» type|username|
 |» type|email|
 |» type|password|
+|» type|password_viewable|
 |» type|number|
 |» type|checkbox|
 |» type|radio-button-group|
@@ -137943,7 +137996,9 @@ Serializer for Endpoint authenticator devices
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -137974,7 +138029,7 @@ GoogleWorkspaceProvider Serializer
 |credentials|object|true|none|none|
 |scopes|string|false|none|none|
 |exclude_users_service_account|boolean|false|none|none|
-|filter_group|string(uuid) \| null|false|none|none|
+|group_filters|[string(uuid)]|false|none|Group filters used to define sync-scope for groups.|
 |user_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |group_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |default_group_email_domain|string|true|none|none|
@@ -138145,7 +138200,9 @@ GoogleWorkspaceProviderMapping Serializer
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -138169,7 +138226,7 @@ GoogleWorkspaceProvider Serializer
 |credentials|object|true|none|none|
 |scopes|string|false|none|none|
 |exclude_users_service_account|boolean|false|none|none|
-|filter_group|string(uuid) \| null|false|none|none|
+|group_filters|[string(uuid)]|false|none|Group filters used to define sync-scope for groups.|
 |user_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |group_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |default_group_email_domain|string|true|none|none|
@@ -141823,7 +141880,9 @@ Serializer for blueprint metadata
   "client_id": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -141852,7 +141911,7 @@ MicrosoftEntraProvider Serializer
 |client_id|string|true|none|none|
 |tenant_id|string|true|none|none|
 |exclude_users_service_account|boolean|false|none|none|
-|filter_group|string(uuid) \| null|false|none|none|
+|group_filters|[string(uuid)]|false|none|Group filters used to define sync-scope for groups.|
 |user_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |group_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |sync_page_size|integer|false|none|Controls the number of objects synced in a single task|
@@ -142019,7 +142078,9 @@ MicrosoftEntraProviderMapping Serializer
   "client_secret": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -142042,7 +142103,7 @@ MicrosoftEntraProvider Serializer
 |client_secret|string|true|write-only|none|
 |tenant_id|string|true|none|none|
 |exclude_users_service_account|boolean|false|none|none|
-|filter_group|string(uuid) \| null|false|none|none|
+|group_filters|[string(uuid)]|false|none|Group filters used to define sync-scope for groups.|
 |user_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |group_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |sync_page_size|integer|false|none|Controls the number of objects synced in a single task|
@@ -147441,7 +147502,9 @@ Outpost Serializer
       },
       "scopes": "string",
       "exclude_users_service_account": true,
-      "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "group_filters": [
+        "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+      ],
       "user_delete_action": "do_nothing",
       "group_delete_action": "do_nothing",
       "default_group_email_domain": "string",
@@ -149376,7 +149439,9 @@ Outpost Serializer
       "client_id": "string",
       "tenant_id": "string",
       "exclude_users_service_account": true,
-      "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "group_filters": [
+        "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+      ],
       "user_delete_action": "do_nothing",
       "group_delete_action": "do_nothing",
       "sync_page_size": 1,
@@ -157571,7 +157636,9 @@ GoogleWorkspaceProviderMapping Serializer
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",
@@ -157595,7 +157662,7 @@ GoogleWorkspaceProvider Serializer
 |credentials|object|false|none|none|
 |scopes|string|false|none|none|
 |exclude_users_service_account|boolean|false|none|none|
-|filter_group|string(uuid) \| null|false|none|none|
+|group_filters|[string(uuid)]|false|none|Group filters used to define sync-scope for groups.|
 |user_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |group_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |default_group_email_domain|string|false|none|none|
@@ -158436,7 +158503,9 @@ MicrosoftEntraProviderMapping Serializer
   "client_secret": "string",
   "tenant_id": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "sync_page_size": 1,
@@ -158459,7 +158528,7 @@ MicrosoftEntraProvider Serializer
 |client_secret|string|false|write-only|none|
 |tenant_id|string|false|none|none|
 |exclude_users_service_account|boolean|false|none|none|
-|filter_group|string(uuid) \| null|false|none|none|
+|group_filters|[string(uuid)]|false|none|Group filters used to define sync-scope for groups.|
 |user_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |group_delete_action|[OutgoingSyncDeleteAction](#schemaoutgoingsyncdeleteaction)|false|none|none|
 |sync_page_size|integer|false|none|Controls the number of objects synced in a single task|
@@ -159561,6 +159630,7 @@ Prompt Serializer
 |type|username|
 |type|email|
 |type|password|
+|type|password_viewable|
 |type|number|
 |type|checkbox|
 |type|radio-button-group|
@@ -162384,6 +162454,7 @@ Prompt Serializer
 |type|username|
 |type|email|
 |type|password|
+|type|password_viewable|
 |type|number|
 |type|checkbox|
 |type|radio-button-group|
@@ -162571,6 +162642,7 @@ Prompt Serializer
 |type|username|
 |type|email|
 |type|password|
+|type|password_viewable|
 |type|number|
 |type|checkbox|
 |type|radio-button-group|
@@ -167494,6 +167566,7 @@ Serializer for a single Prompt field
 |type|username|
 |type|email|
 |type|password|
+|type|password_viewable|
 |type|number|
 |type|checkbox|
 |type|radio-button-group|
@@ -168585,7 +168658,9 @@ Show token's current key
     },
     "scopes": "string",
     "exclude_users_service_account": true,
-    "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "group_filters": [
+      "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    ],
     "user_delete_action": "do_nothing",
     "group_delete_action": "do_nothing",
     "default_group_email_domain": "string",
@@ -171694,7 +171769,9 @@ WebAuthnDeviceType Serializer
   },
   "scopes": "string",
   "exclude_users_service_account": true,
-  "filter_group": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "group_filters": [
+    "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+  ],
   "user_delete_action": "do_nothing",
   "group_delete_action": "do_nothing",
   "default_group_email_domain": "string",

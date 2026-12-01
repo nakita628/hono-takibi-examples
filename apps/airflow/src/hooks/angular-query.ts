@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -68,12 +60,11 @@ export function injectApiV2Assets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AssetsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AssetsAliasesQueryKey(
@@ -133,12 +124,11 @@ export function injectApiV2AssetsAliases<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AssetsAliasesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AssetsAliasesAssetAliasIdQueryKey(
@@ -213,7 +203,6 @@ export function injectApiV2AssetsAliasesAssetAliasId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -221,7 +210,7 @@ export function injectApiV2AssetsAliasesAssetAliasId<
       ...getApiV2AssetsAliasesAssetAliasIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AssetsEventsQueryKey(
@@ -276,12 +265,11 @@ export function injectApiV2AssetsEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AssetsEventsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2AssetsEventsMutationKey() {
@@ -326,7 +314,6 @@ export function injectPostApiV2AssetsEvents<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -338,7 +325,7 @@ export function injectPostApiV2AssetsEvents<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2AssetsAssetIdMaterializeMutationKey() {
@@ -394,7 +381,6 @@ export function injectPostApiV2AssetsAssetIdMaterialize<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -407,7 +393,7 @@ export function injectPostApiV2AssetsAssetIdMaterialize<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AssetsAssetIdQueuedEventsQueryKey(
@@ -484,7 +470,6 @@ export function injectApiV2AssetsAssetIdQueuedEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -492,7 +477,7 @@ export function injectApiV2AssetsAssetIdQueuedEvents<
       ...getApiV2AssetsAssetIdQueuedEventsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2AssetsAssetIdQueuedEventsMutationKey() {
@@ -552,7 +537,6 @@ export function injectDeleteApiV2AssetsAssetIdQueuedEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -565,7 +549,7 @@ export function injectDeleteApiV2AssetsAssetIdQueuedEvents<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AssetsAssetIdQueryKey(
@@ -636,12 +620,11 @@ export function injectApiV2AssetsAssetId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AssetsAssetIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdAssetsQueuedEventsQueryKey(
@@ -726,7 +709,6 @@ export function injectApiV2DagsDagIdAssetsQueuedEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -734,7 +716,7 @@ export function injectApiV2DagsDagIdAssetsQueuedEvents<
       ...getApiV2DagsDagIdAssetsQueuedEventsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdAssetsQueuedEventsMutationKey() {
@@ -802,7 +784,6 @@ export function injectDeleteApiV2DagsDagIdAssetsQueuedEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -815,7 +796,7 @@ export function injectDeleteApiV2DagsDagIdAssetsQueuedEvents<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdAssetsAssetIdQueuedEventsQueryKey(
@@ -912,7 +893,6 @@ export function injectApiV2DagsDagIdAssetsAssetIdQueuedEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -923,7 +903,7 @@ export function injectApiV2DagsDagIdAssetsAssetIdQueuedEvents<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdAssetsAssetIdQueuedEventsMutationKey() {
@@ -995,7 +975,6 @@ export function injectDeleteApiV2DagsDagIdAssetsAssetIdQueuedEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1008,7 +987,7 @@ export function injectDeleteApiV2DagsDagIdAssetsAssetIdQueuedEvents<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2BackfillsQueryKey(
@@ -1061,12 +1040,11 @@ export function injectApiV2Backfills<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2BackfillsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2BackfillsMutationKey() {
@@ -1109,7 +1087,6 @@ export function injectPostApiV2Backfills<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1121,7 +1098,7 @@ export function injectPostApiV2Backfills<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2BackfillsBackfillIdQueryKey(
@@ -1196,7 +1173,6 @@ export function injectApiV2BackfillsBackfillId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1204,7 +1180,7 @@ export function injectApiV2BackfillsBackfillId<
       ...getApiV2BackfillsBackfillIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2BackfillsBackfillIdDagRunsQueryKey(
@@ -1283,7 +1259,6 @@ export function injectApiV2BackfillsBackfillIdDagRuns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1291,7 +1266,7 @@ export function injectApiV2BackfillsBackfillIdDagRuns<
       ...getApiV2BackfillsBackfillIdDagRunsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiV2BackfillsBackfillIdPauseMutationKey() {
@@ -1345,7 +1320,6 @@ export function injectPutApiV2BackfillsBackfillIdPause<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1358,7 +1332,7 @@ export function injectPutApiV2BackfillsBackfillIdPause<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiV2BackfillsBackfillIdUnpauseMutationKey() {
@@ -1414,7 +1388,6 @@ export function injectPutApiV2BackfillsBackfillIdUnpause<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1427,7 +1400,7 @@ export function injectPutApiV2BackfillsBackfillIdUnpause<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiV2BackfillsBackfillIdCancelMutationKey() {
@@ -1483,7 +1456,6 @@ export function injectPutApiV2BackfillsBackfillIdCancel<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1496,7 +1468,7 @@ export function injectPutApiV2BackfillsBackfillIdCancel<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2BackfillsDryRunMutationKey() {
@@ -1541,7 +1513,6 @@ export function injectPostApiV2BackfillsDryRun<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1553,7 +1524,7 @@ export function injectPostApiV2BackfillsDryRun<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ConnectionsConnectionIdQueryKey(
@@ -1628,7 +1599,6 @@ export function injectApiV2ConnectionsConnectionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1636,7 +1606,7 @@ export function injectApiV2ConnectionsConnectionId<
       ...getApiV2ConnectionsConnectionIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2ConnectionsConnectionIdMutationKey() {
@@ -1692,7 +1662,6 @@ export function injectDeleteApiV2ConnectionsConnectionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1705,7 +1674,7 @@ export function injectDeleteApiV2ConnectionsConnectionId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2ConnectionsConnectionIdMutationKey() {
@@ -1759,7 +1728,6 @@ export function injectPatchApiV2ConnectionsConnectionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1772,7 +1740,7 @@ export function injectPatchApiV2ConnectionsConnectionId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ConnectionsEnqueueTestQueryKey(
@@ -1848,7 +1816,6 @@ export function injectApiV2ConnectionsEnqueueTest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1856,7 +1823,7 @@ export function injectApiV2ConnectionsEnqueueTest<
       ...getApiV2ConnectionsEnqueueTestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2ConnectionsEnqueueTestMutationKey() {
@@ -1910,7 +1877,6 @@ export function injectPostApiV2ConnectionsEnqueueTest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1923,7 +1889,7 @@ export function injectPostApiV2ConnectionsEnqueueTest<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ConnectionsQueryKey(
@@ -1978,12 +1944,11 @@ export function injectApiV2Connections<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2ConnectionsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2ConnectionsMutationKey() {
@@ -2026,7 +1991,6 @@ export function injectPostApiV2Connections<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2038,7 +2002,7 @@ export function injectPostApiV2Connections<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2ConnectionsMutationKey() {
@@ -2081,7 +2045,6 @@ export function injectPatchApiV2Connections<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2093,7 +2056,7 @@ export function injectPatchApiV2Connections<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2ConnectionsTestMutationKey() {
@@ -2138,7 +2101,6 @@ export function injectPostApiV2ConnectionsTest<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2150,7 +2112,7 @@ export function injectPostApiV2ConnectionsTest<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2ConnectionsDefaultsMutationKey() {
@@ -2202,7 +2164,6 @@ export function injectPostApiV2ConnectionsDefaults<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2215,7 +2176,7 @@ export function injectPostApiV2ConnectionsDefaults<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdQueryKey(
@@ -2300,7 +2261,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2308,7 +2268,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunId<
       ...getApiV2DagsDagIdDagRunsDagRunIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdDagRunsDagRunIdMutationKey() {
@@ -2378,7 +2338,6 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2391,7 +2350,7 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdMutationKey() {
@@ -2457,7 +2416,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2470,7 +2428,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsQueryKey(
@@ -2545,7 +2503,6 @@ export function injectApiV2DagsDagIdDagRuns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2553,7 +2510,7 @@ export function injectApiV2DagsDagIdDagRuns<
       ...getApiV2DagsDagIdDagRunsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdDagRunsMutationKey() {
@@ -2604,7 +2561,6 @@ export function injectPostApiV2DagsDagIdDagRuns<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2616,7 +2572,7 @@ export function injectPostApiV2DagsDagIdDagRuns<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsMutationKey() {
@@ -2667,7 +2623,6 @@ export function injectPatchApiV2DagsDagIdDagRuns<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2679,7 +2634,7 @@ export function injectPatchApiV2DagsDagIdDagRuns<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdUpstreamAssetEventsQueryKey(
@@ -2776,7 +2731,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdUpstreamAssetEvents<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2787,7 +2741,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdUpstreamAssetEvents<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdDagRunsDagRunIdClearMutationKey() {
@@ -2857,7 +2811,6 @@ export function injectPostApiV2DagsDagIdDagRunsDagRunIdClear<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2870,7 +2823,7 @@ export function injectPostApiV2DagsDagIdDagRunsDagRunIdClear<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdWaitQueryKey(
@@ -2967,7 +2920,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdWait<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2975,7 +2927,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdWait<
       ...getApiV2DagsDagIdDagRunsDagRunIdWaitQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdDagRunsListMutationKey() {
@@ -3031,7 +2983,6 @@ export function injectPostApiV2DagsDagIdDagRunsList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3044,7 +2995,7 @@ export function injectPostApiV2DagsDagIdDagRunsList<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdClearDagRunsMutationKey() {
@@ -3098,7 +3049,6 @@ export function injectPostApiV2DagsDagIdClearDagRuns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3111,7 +3061,7 @@ export function injectPostApiV2DagsDagIdClearDagRuns<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdClearPartitionsMutationKey() {
@@ -3167,7 +3117,6 @@ export function injectPostApiV2DagsDagIdClearPartitions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3180,7 +3129,7 @@ export function injectPostApiV2DagsDagIdClearPartitions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagSourcesDagIdQueryKey(
@@ -3256,7 +3205,6 @@ export function injectApiV2DagSourcesDagId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3264,7 +3212,7 @@ export function injectApiV2DagSourcesDagId<
       ...getApiV2DagSourcesDagIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagBundlesQueryKey(
@@ -3319,12 +3267,11 @@ export function injectApiV2DagBundles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2DagBundlesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagBundlesBundleNameQueryKey(
@@ -3399,7 +3346,6 @@ export function injectApiV2DagBundlesBundleName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3407,7 +3353,7 @@ export function injectApiV2DagBundlesBundleName<
       ...getApiV2DagBundlesBundleNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagBundlesBundleNameFilesQueryKey(
@@ -3484,7 +3430,6 @@ export function injectApiV2DagBundlesBundleNameFiles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3492,7 +3437,7 @@ export function injectApiV2DagBundlesBundleNameFiles<
       ...getApiV2DagBundlesBundleNameFilesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagStatsQueryKey(
@@ -3545,12 +3490,11 @@ export function injectApiV2DagStats<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2DagStatsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ConfigQueryKey(args: InferRequestType<typeof client.api.v2.config.$get>) {
@@ -3602,12 +3546,11 @@ export function injectApiV2Config<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2ConfigQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ConfigSectionSectionOptionOptionQueryKey(
@@ -3701,7 +3644,6 @@ export function injectApiV2ConfigSectionSectionOptionOption<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3709,7 +3651,7 @@ export function injectApiV2ConfigSectionSectionOptionOption<
       ...getApiV2ConfigSectionSectionOptionOptionQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagWarningsQueryKey(
@@ -3764,12 +3706,11 @@ export function injectApiV2DagWarnings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2DagWarningsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsQueryKey(args: InferRequestType<typeof client.api.v2.dags.$get>) {
@@ -3818,12 +3759,11 @@ export function injectApiV2Dags<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2DagsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsMutationKey() {
@@ -3863,7 +3803,6 @@ export function injectPatchApiV2Dags<TError = DefaultError, TOnMutateResult = un
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3875,7 +3814,7 @@ export function injectPatchApiV2Dags<TError = DefaultError, TOnMutateResult = un
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdQueryKey(
@@ -3944,12 +3883,11 @@ export function injectApiV2DagsDagId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2DagsDagIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdMutationKey() {
@@ -3996,7 +3934,6 @@ export function injectDeleteApiV2DagsDagId<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4008,7 +3945,7 @@ export function injectDeleteApiV2DagsDagId<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdMutationKey() {
@@ -4055,7 +3992,6 @@ export function injectPatchApiV2DagsDagId<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4067,7 +4003,7 @@ export function injectPatchApiV2DagsDagId<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDetailsQueryKey(
@@ -4142,7 +4078,6 @@ export function injectApiV2DagsDagIdDetails<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4150,7 +4085,7 @@ export function injectApiV2DagsDagIdDetails<
       ...getApiV2DagsDagIdDetailsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsBulkMutationKey() {
@@ -4193,7 +4128,6 @@ export function injectPatchApiV2DagsBulk<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4205,7 +4139,7 @@ export function injectPatchApiV2DagsBulk<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdFavoriteMutationKey() {
@@ -4258,7 +4192,6 @@ export function injectPostApiV2DagsDagIdFavorite<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4270,7 +4203,7 @@ export function injectPostApiV2DagsDagIdFavorite<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdUnfavoriteMutationKey() {
@@ -4326,7 +4259,6 @@ export function injectPostApiV2DagsDagIdUnfavorite<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4339,7 +4271,7 @@ export function injectPostApiV2DagsDagIdUnfavorite<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2EventLogsEventLogIdQueryKey(
@@ -4414,7 +4346,6 @@ export function injectApiV2EventLogsEventLogId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4422,7 +4353,7 @@ export function injectApiV2EventLogsEventLogId<
       ...getApiV2EventLogsEventLogIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2EventLogsQueryKey(
@@ -4475,12 +4406,11 @@ export function injectApiV2EventLogs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2EventLogsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdLinksQueryKey(
@@ -4581,7 +4511,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdLinks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4592,7 +4521,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdLinks<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ImportErrorsImportErrorIdQueryKey(
@@ -4667,7 +4596,6 @@ export function injectApiV2ImportErrorsImportErrorId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4675,7 +4603,7 @@ export function injectApiV2ImportErrorsImportErrorId<
       ...getApiV2ImportErrorsImportErrorIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ImportErrorsQueryKey(
@@ -4730,12 +4658,11 @@ export function injectApiV2ImportErrors<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2ImportErrorsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2JobsQueryKey(args: InferRequestType<typeof client.api.v2.jobs.$get>) {
@@ -4784,12 +4711,11 @@ export function injectApiV2Jobs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2JobsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2PluginsQueryKey(args: InferRequestType<typeof client.api.v2.plugins.$get>) {
@@ -4840,12 +4766,11 @@ export function injectApiV2Plugins<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2PluginsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2PluginsImportErrorsQueryKey() {
@@ -4908,12 +4833,11 @@ export function injectApiV2PluginsImportErrors<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2PluginsImportErrorsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2PoolsPoolNameQueryKey(
@@ -4984,12 +4908,11 @@ export function injectApiV2PoolsPoolName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2PoolsPoolNameQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2PoolsPoolNameMutationKey() {
@@ -5042,7 +4965,6 @@ export function injectDeleteApiV2PoolsPoolName<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5054,7 +4976,7 @@ export function injectDeleteApiV2PoolsPoolName<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2PoolsPoolNameMutationKey() {
@@ -5103,7 +5025,6 @@ export function injectPatchApiV2PoolsPoolName<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5115,7 +5036,7 @@ export function injectPatchApiV2PoolsPoolName<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2PoolsQueryKey(args: InferRequestType<typeof client.api.v2.pools.$get>) {
@@ -5164,12 +5085,11 @@ export function injectApiV2Pools<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2PoolsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2PoolsMutationKey() {
@@ -5209,7 +5129,6 @@ export function injectPostApiV2Pools<TError = DefaultError, TOnMutateResult = un
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5221,7 +5140,7 @@ export function injectPostApiV2Pools<TError = DefaultError, TOnMutateResult = un
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2PoolsMutationKey() {
@@ -5261,7 +5180,6 @@ export function injectPatchApiV2Pools<TError = DefaultError, TOnMutateResult = u
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5273,7 +5191,7 @@ export function injectPatchApiV2Pools<TError = DefaultError, TOnMutateResult = u
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ProvidersQueryKey(
@@ -5326,12 +5244,11 @@ export function injectApiV2Providers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2ProvidersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ProvidersProviderNameQueryKey(
@@ -5406,7 +5323,6 @@ export function injectApiV2ProvidersProviderName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5414,7 +5330,7 @@ export function injectApiV2ProvidersProviderName<
       ...getApiV2ProvidersProviderNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AssetsAssetIdStateStoreQueryKey(
@@ -5489,7 +5405,6 @@ export function injectApiV2AssetsAssetIdStateStore<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5497,7 +5412,7 @@ export function injectApiV2AssetsAssetIdStateStore<
       ...getApiV2AssetsAssetIdStateStoreQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2AssetsAssetIdStateStoreMutationKey() {
@@ -5557,7 +5472,6 @@ export function injectDeleteApiV2AssetsAssetIdStateStore<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5570,7 +5484,7 @@ export function injectDeleteApiV2AssetsAssetIdStateStore<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AssetsAssetIdStateStoreKeyQueryKey(
@@ -5657,7 +5571,6 @@ export function injectApiV2AssetsAssetIdStateStoreKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5665,7 +5578,7 @@ export function injectApiV2AssetsAssetIdStateStoreKey<
       ...getApiV2AssetsAssetIdStateStoreKeyQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiV2AssetsAssetIdStateStoreKeyMutationKey() {
@@ -5731,7 +5644,6 @@ export function injectPutApiV2AssetsAssetIdStateStoreKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5744,7 +5656,7 @@ export function injectPutApiV2AssetsAssetIdStateStoreKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2AssetsAssetIdStateStoreKeyMutationKey() {
@@ -5814,7 +5726,6 @@ export function injectDeleteApiV2AssetsAssetIdStateStoreKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5827,7 +5738,7 @@ export function injectDeleteApiV2AssetsAssetIdStateStoreKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStoreQueryKey(
@@ -5927,7 +5838,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStore
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5938,7 +5848,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStore
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStoreMutationKey() {
@@ -6016,7 +5926,6 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6030,7 +5939,7 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStoreKeyQueryKey(
@@ -6130,7 +6039,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStore
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6141,7 +6049,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStore
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStoreKeyMutationKey() {
@@ -6219,7 +6127,6 @@ export function injectPutApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateSt
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6233,7 +6140,7 @@ export function injectPutApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateSt
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStoreKeyMutationKey() {
@@ -6312,7 +6219,6 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6326,7 +6232,7 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdStateStoreKeyMutationKey() {
@@ -6402,7 +6308,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdState
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6416,7 +6321,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdState
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntriesXcomKeyQueryKey(
@@ -6518,7 +6423,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntrie
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6529,7 +6433,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntrie
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntriesXcomKeyMutationKey() {
@@ -6608,7 +6512,6 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcom
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6622,7 +6525,7 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcom
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntriesXcomKeyMutationKey() {
@@ -6699,7 +6602,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomE
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6713,7 +6615,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomE
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntriesQueryKey(
@@ -6813,7 +6715,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntrie
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6824,7 +6725,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntrie
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEntriesMutationKey() {
@@ -6900,7 +6801,6 @@ export function injectPostApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6914,7 +6814,7 @@ export function injectPostApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdXcomEn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdQueryKey(
@@ -7011,7 +6911,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7022,7 +6921,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMutationKey() {
@@ -7099,7 +6998,6 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7113,7 +7011,7 @@ export function injectDeleteApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMutationKey() {
@@ -7190,7 +7088,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7204,7 +7101,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdListMappedQueryKey(
@@ -7304,7 +7201,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdListMapped
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7315,7 +7211,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdListMapped
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexDependenciesQueryKey(
@@ -7419,7 +7315,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexDe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7430,7 +7325,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexDe
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdDependenciesQueryKey(
@@ -7530,7 +7425,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdDependenci
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7541,7 +7435,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdDependenci
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdTriesQueryKey(
@@ -7642,7 +7536,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdTries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7653,7 +7546,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdTries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexTriesQueryKey(
@@ -7753,7 +7646,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexTr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7764,7 +7656,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexTr
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexQueryKey(
@@ -7864,7 +7756,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7875,7 +7766,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndex<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexMutationKey() {
@@ -7951,7 +7842,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -7965,7 +7855,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesQueryKey(
@@ -8062,7 +7952,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstances<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8073,7 +7962,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstances<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesMutationKey() {
@@ -8143,7 +8032,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstances<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8156,7 +8044,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstances<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdDagRunsDagRunIdTaskInstancesListMutationKey() {
@@ -8229,7 +8117,6 @@ export function injectPostApiV2DagsDagIdDagRunsDagRunIdTaskInstancesList<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8242,7 +8129,7 @@ export function injectPostApiV2DagsDagIdDagRunsDagRunIdTaskInstancesList<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdTriesTaskTryNumberQueryKey(
@@ -8344,7 +8231,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdTriesTaskT
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8355,7 +8241,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdTriesTaskT
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexTriesTaskTryNumberQueryKey(
@@ -8460,7 +8346,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexTr
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8471,7 +8356,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexTr
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2DagsDagIdClearTaskInstancesMutationKey() {
@@ -8527,7 +8412,6 @@ export function injectPostApiV2DagsDagIdClearTaskInstances<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8540,7 +8424,7 @@ export function injectPostApiV2DagsDagIdClearTaskInstances<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskGroupInstancesGroupIdMutationKey() {
@@ -8617,7 +8501,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskGroupInstancesGroupI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8631,7 +8514,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskGroupInstancesGroupI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskGroupInstancesGroupIdDryRunMutationKey() {
@@ -8707,7 +8590,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskGroupInstancesGroupI
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8721,7 +8603,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskGroupInstancesGroupI
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexDryRunMutationKey() {
@@ -8798,7 +8680,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8812,7 +8693,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdDryRunMutationKey() {
@@ -8888,7 +8769,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdDryRu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -8902,7 +8782,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdDryRu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdTasksQueryKey(
@@ -8977,12 +8857,11 @@ export function injectApiV2DagsDagIdTasks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2DagsDagIdTasksQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdTasksTaskIdQueryKey(
@@ -9059,7 +8938,6 @@ export function injectApiV2DagsDagIdTasksTaskId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9067,7 +8945,7 @@ export function injectApiV2DagsDagIdTasksTaskId<
       ...getApiV2DagsDagIdTasksTaskIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2TriggersQueryKey(
@@ -9120,12 +8998,11 @@ export function injectApiV2Triggers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2TriggersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2TriggersTriggerIdQueryKey(
@@ -9200,7 +9077,6 @@ export function injectApiV2TriggersTriggerId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9208,7 +9084,7 @@ export function injectApiV2TriggersTriggerId<
       ...getApiV2TriggersTriggerIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2VariablesVariableKeyQueryKey(
@@ -9283,7 +9159,6 @@ export function injectApiV2VariablesVariableKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9291,7 +9166,7 @@ export function injectApiV2VariablesVariableKey<
       ...getApiV2VariablesVariableKeyQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteApiV2VariablesVariableKeyMutationKey() {
@@ -9347,7 +9222,6 @@ export function injectDeleteApiV2VariablesVariableKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9360,7 +9234,7 @@ export function injectDeleteApiV2VariablesVariableKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2VariablesVariableKeyMutationKey() {
@@ -9414,7 +9288,6 @@ export function injectPatchApiV2VariablesVariableKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9427,7 +9300,7 @@ export function injectPatchApiV2VariablesVariableKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2VariablesQueryKey(
@@ -9480,12 +9353,11 @@ export function injectApiV2Variables<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2VariablesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2VariablesMutationKey() {
@@ -9528,7 +9400,6 @@ export function injectPostApiV2Variables<TError = DefaultError, TOnMutateResult 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9540,7 +9411,7 @@ export function injectPostApiV2Variables<TError = DefaultError, TOnMutateResult 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2VariablesMutationKey() {
@@ -9583,7 +9454,6 @@ export function injectPatchApiV2Variables<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9595,7 +9465,7 @@ export function injectPatchApiV2Variables<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdLogsTryNumberQueryKey(
@@ -9696,7 +9566,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdLogsTryNum
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9707,7 +9576,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdLogsTryNum
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdExternalLogUrlTryNumberQueryKey(
@@ -9815,7 +9684,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdExternalLo
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9826,7 +9694,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdExternalLo
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutApiV2ParseDagFileFileTokenMutationKey() {
@@ -9880,7 +9748,6 @@ export function injectPutApiV2ParseDagFileFileToken<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -9893,7 +9760,7 @@ export function injectPutApiV2ParseDagFileFileToken<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagTagsQueryKey(args: InferRequestType<typeof client.api.v2.dagTags.$get>) {
@@ -9944,12 +9811,11 @@ export function injectApiV2DagTags<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2DagTagsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagVersionsDiffQueryKey(
@@ -10028,7 +9894,6 @@ export function injectApiV2DagsDagIdDagVersionsDiff<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10036,7 +9901,7 @@ export function injectApiV2DagsDagIdDagVersionsDiff<
       ...getApiV2DagsDagIdDagVersionsDiffQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagVersionsVersionNumberQueryKey(
@@ -10133,7 +9998,6 @@ export function injectApiV2DagsDagIdDagVersionsVersionNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10144,7 +10008,7 @@ export function injectApiV2DagsDagIdDagVersionsVersionNumber<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagVersionsQueryKey(
@@ -10219,7 +10083,6 @@ export function injectApiV2DagsDagIdDagVersions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10227,7 +10090,7 @@ export function injectApiV2DagsDagIdDagVersions<
       ...getApiV2DagsDagIdDagVersionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexHitlDetailsQueryKey(
@@ -10331,7 +10194,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexHi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10342,7 +10204,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexHi
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexHitlDetailsMutationKey() {
@@ -10419,7 +10281,6 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -10433,7 +10294,7 @@ export function injectPatchApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexHitlDetailsTriesTryNumberQueryKey(
@@ -10543,7 +10404,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexHi
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10554,7 +10414,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdTaskInstancesTaskIdMapIndexHi
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2DagsDagIdDagRunsDagRunIdHitlDetailsQueryKey(
@@ -10651,7 +10511,6 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdHitlDetails<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -10662,7 +10521,7 @@ export function injectApiV2DagsDagIdDagRunsDagRunIdHitlDetails<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2MonitorHealthQueryKey() {
@@ -10719,12 +10578,11 @@ export function injectApiV2MonitorHealth<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2MonitorHealthQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2VersionQueryKey() {
@@ -10774,12 +10632,11 @@ export function injectApiV2Version<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2VersionQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AuthLoginQueryKey(
@@ -10834,12 +10691,11 @@ export function injectApiV2AuthLogin<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AuthLoginQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AuthCliMetadataQueryKey() {
@@ -10900,12 +10756,11 @@ export function injectApiV2AuthCliMetadata<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AuthCliMetadataQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AuthLogoutQueryKey() {
@@ -10960,10 +10815,9 @@ export function injectApiV2AuthLogout<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AuthLogoutQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }

@@ -2223,7 +2223,8 @@ export function useImmutableGetV1CorporateActions<TError = unknown>(
 export function getGetV2StocksSymbolAuctionsKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['auctions']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/auctions', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/auctions', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolAuctions<TError = unknown>(
@@ -2315,7 +2316,8 @@ export function useImmutableGetV2StocksSymbolAuctions<TError = unknown>(
 export function getGetV2StocksSymbolBarsKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['bars']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/bars', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/bars', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolBars<TError = unknown>(
@@ -2407,7 +2409,8 @@ export function useImmutableGetV2StocksSymbolBars<TError = unknown>(
 export function getGetV2StocksSymbolBarsLatestKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['bars']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/bars/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/bars/latest', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolBarsLatest<TError = unknown>(
@@ -2499,7 +2502,8 @@ export function useImmutableGetV2StocksSymbolBarsLatest<TError = unknown>(
 export function getGetV2StocksSymbolQuotesKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['quotes']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/quotes', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/quotes', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolQuotes<TError = unknown>(
@@ -2591,7 +2595,8 @@ export function useImmutableGetV2StocksSymbolQuotes<TError = unknown>(
 export function getGetV2StocksSymbolQuotesLatestKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['quotes']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/quotes/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/quotes/latest', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolQuotesLatest<TError = unknown>(
@@ -2685,7 +2690,8 @@ export function useImmutableGetV2StocksSymbolQuotesLatest<TError = unknown>(
 export function getGetV2StocksSymbolSnapshotKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['snapshot']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/snapshot', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/snapshot', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolSnapshot<TError = unknown>(
@@ -2777,7 +2783,8 @@ export function useImmutableGetV2StocksSymbolSnapshot<TError = unknown>(
 export function getGetV2StocksSymbolTradesKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['trades']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/trades', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/trades', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolTrades<TError = unknown>(
@@ -2869,7 +2876,8 @@ export function useImmutableGetV2StocksSymbolTrades<TError = unknown>(
 export function getGetV2StocksSymbolTradesLatestKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['trades']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/trades/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/trades/latest', keyArgs] as const
 }
 
 export function useGetV2StocksSymbolTradesLatest<TError = unknown>(
@@ -2963,7 +2971,8 @@ export function useImmutableGetV2StocksSymbolTradesLatest<TError = unknown>(
 export function getGetV2StocksAuctionsKey(
   args: InferRequestType<typeof client.v2.stocks.auctions.$get>,
 ) {
-  return ['v2', '/v2/stocks/auctions', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/auctions', keyArgs] as const
 }
 
 export function useGetV2StocksAuctions<TError = unknown>(
@@ -3037,7 +3046,8 @@ export function useImmutableGetV2StocksAuctions<TError = unknown>(
 }
 
 export function getGetV2StocksBarsKey(args: InferRequestType<typeof client.v2.stocks.bars.$get>) {
-  return ['v2', '/v2/stocks/bars', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/bars', keyArgs] as const
 }
 
 export function useGetV2StocksBars<TError = unknown>(
@@ -3105,7 +3115,8 @@ export function useImmutableGetV2StocksBars<TError = unknown>(
 export function getGetV2StocksBarsLatestKey(
   args: InferRequestType<typeof client.v2.stocks.bars.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/bars/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/bars/latest', keyArgs] as const
 }
 
 export function useGetV2StocksBarsLatest<TError = unknown>(
@@ -3189,7 +3200,8 @@ export function useImmutableGetV2StocksBarsLatest<TError = unknown>(
 export function getGetV2StocksMetaConditionsTicktypeKey(
   args: InferRequestType<(typeof client.v2.stocks.meta.conditions)[':ticktype']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/meta/conditions/:ticktype', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/meta/conditions/:ticktype', keyArgs] as const
 }
 
 export function useGetV2StocksMetaConditionsTicktype<TError = unknown>(
@@ -3280,27 +3292,33 @@ export function useImmutableGetV2StocksMetaConditionsTicktype<TError = unknown>(
   }
 }
 
-export function getGetV2StocksMetaExchangesKey() {
-  return ['v2', '/v2/stocks/meta/exchanges'] as const
+export function getGetV2StocksMetaExchangesKey(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/meta/exchanges', keyArgs] as const
 }
 
-export function useGetV2StocksMetaExchanges<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<Awaited<ReturnType<typeof client.v2.stocks.meta.exchanges.$get>>>
-      >
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useGetV2StocksMetaExchanges<TError = unknown>(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.stocks.meta.exchanges.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetV2StocksMetaExchangesKey()
+        ? getGetV2StocksMetaExchangesKey(args)
         : customKey
       : null
   return {
@@ -3314,29 +3332,32 @@ export function useGetV2StocksMetaExchanges<TError = unknown>(options?: {
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2.stocks.meta.exchanges.$get(undefined, clientOptions)),
+      async () => parseResponse(client.v2.stocks.meta.exchanges.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetV2StocksMetaExchanges<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<Awaited<ReturnType<typeof client.v2.stocks.meta.exchanges.$get>>>
-      >
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
+export function useImmutableGetV2StocksMetaExchanges<TError = unknown>(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.stocks.meta.exchanges.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetV2StocksMetaExchangesKey()
+        ? getGetV2StocksMetaExchangesKey(args)
         : customKey
       : null
   return {
@@ -3350,7 +3371,7 @@ export function useImmutableGetV2StocksMetaExchanges<TError = unknown>(options?:
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2.stocks.meta.exchanges.$get(undefined, clientOptions)),
+      async () => parseResponse(client.v2.stocks.meta.exchanges.$get(args, clientOptions)),
       restSwrOptions,
     ),
   }
@@ -3359,7 +3380,8 @@ export function useImmutableGetV2StocksMetaExchanges<TError = unknown>(options?:
 export function getGetV2StocksQuotesKey(
   args: InferRequestType<typeof client.v2.stocks.quotes.$get>,
 ) {
-  return ['v2', '/v2/stocks/quotes', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/quotes', keyArgs] as const
 }
 
 export function useGetV2StocksQuotes<TError = unknown>(
@@ -3427,7 +3449,8 @@ export function useImmutableGetV2StocksQuotes<TError = unknown>(
 export function getGetV2StocksQuotesLatestKey(
   args: InferRequestType<typeof client.v2.stocks.quotes.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/quotes/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/quotes/latest', keyArgs] as const
 }
 
 export function useGetV2StocksQuotesLatest<TError = unknown>(
@@ -3511,7 +3534,8 @@ export function useImmutableGetV2StocksQuotesLatest<TError = unknown>(
 export function getGetV2StocksSnapshotsKey(
   args: InferRequestType<typeof client.v2.stocks.snapshots.$get>,
 ) {
-  return ['v2', '/v2/stocks/snapshots', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/snapshots', keyArgs] as const
 }
 
 export function useGetV2StocksSnapshots<TError = unknown>(
@@ -3595,7 +3619,8 @@ export function useImmutableGetV2StocksSnapshots<TError = unknown>(
 export function getGetV2StocksTradesKey(
   args: InferRequestType<typeof client.v2.stocks.trades.$get>,
 ) {
-  return ['v2', '/v2/stocks/trades', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/trades', keyArgs] as const
 }
 
 export function useGetV2StocksTrades<TError = unknown>(
@@ -3663,7 +3688,8 @@ export function useImmutableGetV2StocksTrades<TError = unknown>(
 export function getGetV2StocksTradesLatestKey(
   args: InferRequestType<typeof client.v2.stocks.trades.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/trades/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/trades/latest', keyArgs] as const
 }
 
 export function useGetV2StocksTradesLatest<TError = unknown>(

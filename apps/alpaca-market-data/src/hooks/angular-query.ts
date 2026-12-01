@@ -1,11 +1,5 @@
-import { injectQuery, queryOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateQueryOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -103,7 +97,6 @@ export function injectV1beta1EventsCorporateActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -111,7 +104,7 @@ export function injectV1beta1EventsCorporateActions<
       ...getV1beta1EventsCorporateActionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1FixedIncomeLatestPricesQueryKey(
@@ -186,7 +179,6 @@ export function injectV1beta1FixedIncomeLatestPrices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -194,7 +186,7 @@ export function injectV1beta1FixedIncomeLatestPrices<
       ...getV1beta1FixedIncomeLatestPricesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1FixedIncomeLatestQuotesQueryKey(
@@ -269,7 +261,6 @@ export function injectV1beta1FixedIncomeLatestQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -277,7 +268,7 @@ export function injectV1beta1FixedIncomeLatestQuotes<
       ...getV1beta1FixedIncomeLatestQuotesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1LogosSymbolQueryKey(
@@ -346,12 +337,11 @@ export function injectV1beta1LogosSymbol<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1beta1LogosSymbolQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1NewsQueryKey(args: InferRequestType<typeof client.v1beta1.news.$get>) {
@@ -400,12 +390,11 @@ export function injectV1beta1News<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1beta1NewsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsBarsQueryKey(
@@ -460,12 +449,11 @@ export function injectV1beta1OptionsBars<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1beta1OptionsBarsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsMetaConditionsTicktypeQueryKey(
@@ -544,7 +532,6 @@ export function injectV1beta1OptionsMetaConditionsTicktype<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -552,7 +539,7 @@ export function injectV1beta1OptionsMetaConditionsTicktype<
       ...getV1beta1OptionsMetaConditionsTicktypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsMetaExchangesQueryKey() {
@@ -615,12 +602,11 @@ export function injectV1beta1OptionsMetaExchanges<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1beta1OptionsMetaExchangesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsQuotesLatestQueryKey(
@@ -689,7 +675,6 @@ export function injectV1beta1OptionsQuotesLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -697,7 +682,7 @@ export function injectV1beta1OptionsQuotesLatest<
       ...getV1beta1OptionsQuotesLatestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsSnapshotsQueryKey(
@@ -764,7 +749,6 @@ export function injectV1beta1OptionsSnapshots<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -772,7 +756,7 @@ export function injectV1beta1OptionsSnapshots<
       ...getV1beta1OptionsSnapshotsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsSnapshotsUnderlyingSymbolQueryKey(
@@ -853,7 +837,6 @@ export function injectV1beta1OptionsSnapshotsUnderlyingSymbol<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -864,7 +847,7 @@ export function injectV1beta1OptionsSnapshotsUnderlyingSymbol<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsTradesQueryKey(
@@ -927,7 +910,6 @@ export function injectV1beta1OptionsTrades<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -935,7 +917,7 @@ export function injectV1beta1OptionsTrades<
       ...getV1beta1OptionsTradesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1OptionsTradesLatestQueryKey(
@@ -1004,7 +986,6 @@ export function injectV1beta1OptionsTradesLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1012,7 +993,7 @@ export function injectV1beta1OptionsTradesLatest<
       ...getV1beta1OptionsTradesLatestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1ScreenerMarketTypeMoversQueryKey(
@@ -1089,7 +1070,6 @@ export function injectV1beta1ScreenerMarketTypeMovers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1097,7 +1077,7 @@ export function injectV1beta1ScreenerMarketTypeMovers<
       ...getV1beta1ScreenerMarketTypeMoversQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta1ScreenerStocksMostActivesQueryKey(
@@ -1172,7 +1152,6 @@ export function injectV1beta1ScreenerStocksMostActives<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1180,7 +1159,7 @@ export function injectV1beta1ScreenerStocksMostActives<
       ...getV1beta1ScreenerStocksMostActivesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocBarsQueryKey(
@@ -1255,7 +1234,6 @@ export function injectV1beta3CryptoLocBars<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1263,7 +1241,7 @@ export function injectV1beta3CryptoLocBars<
       ...getV1beta3CryptoLocBarsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocLatestBarsQueryKey(
@@ -1338,7 +1316,6 @@ export function injectV1beta3CryptoLocLatestBars<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1346,7 +1323,7 @@ export function injectV1beta3CryptoLocLatestBars<
       ...getV1beta3CryptoLocLatestBarsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocLatestOrderbooksQueryKey(
@@ -1427,7 +1404,6 @@ export function injectV1beta3CryptoLocLatestOrderbooks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1435,7 +1411,7 @@ export function injectV1beta3CryptoLocLatestOrderbooks<
       ...getV1beta3CryptoLocLatestOrderbooksQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocLatestQuotesQueryKey(
@@ -1512,7 +1488,6 @@ export function injectV1beta3CryptoLocLatestQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1520,7 +1495,7 @@ export function injectV1beta3CryptoLocLatestQuotes<
       ...getV1beta3CryptoLocLatestQuotesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocLatestTradesQueryKey(
@@ -1597,7 +1572,6 @@ export function injectV1beta3CryptoLocLatestTrades<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1605,7 +1579,7 @@ export function injectV1beta3CryptoLocLatestTrades<
       ...getV1beta3CryptoLocLatestTradesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocQuotesQueryKey(
@@ -1680,7 +1654,6 @@ export function injectV1beta3CryptoLocQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1688,7 +1661,7 @@ export function injectV1beta3CryptoLocQuotes<
       ...getV1beta3CryptoLocQuotesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocSnapshotsQueryKey(
@@ -1763,7 +1736,6 @@ export function injectV1beta3CryptoLocSnapshots<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1771,7 +1743,7 @@ export function injectV1beta3CryptoLocSnapshots<
       ...getV1beta3CryptoLocSnapshotsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1beta3CryptoLocTradesQueryKey(
@@ -1846,7 +1818,6 @@ export function injectV1beta3CryptoLocTrades<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1854,7 +1825,7 @@ export function injectV1beta3CryptoLocTrades<
       ...getV1beta3CryptoLocTradesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV1CorporateActionsQueryKey(
@@ -1923,18 +1894,18 @@ export function injectV1CorporateActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV1CorporateActionsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolAuctionsQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['auctions']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/auctions', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/auctions', keyArgs] as const
 }
 
 export function getV2StocksSymbolAuctionsQueryOptions<
@@ -2003,7 +1974,6 @@ export function injectV2StocksSymbolAuctions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2011,13 +1981,14 @@ export function injectV2StocksSymbolAuctions<
       ...getV2StocksSymbolAuctionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolBarsQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['bars']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/bars', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/bars', keyArgs] as const
 }
 
 export function getV2StocksSymbolBarsQueryOptions<
@@ -2086,18 +2057,18 @@ export function injectV2StocksSymbolBars<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2StocksSymbolBarsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolBarsLatestQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['bars']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/bars/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/bars/latest', keyArgs] as const
 }
 
 export function getV2StocksSymbolBarsLatestQueryOptions<
@@ -2166,7 +2137,6 @@ export function injectV2StocksSymbolBarsLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2174,13 +2144,14 @@ export function injectV2StocksSymbolBarsLatest<
       ...getV2StocksSymbolBarsLatestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolQuotesQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['quotes']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/quotes', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/quotes', keyArgs] as const
 }
 
 export function getV2StocksSymbolQuotesQueryOptions<
@@ -2249,7 +2220,6 @@ export function injectV2StocksSymbolQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2257,13 +2227,14 @@ export function injectV2StocksSymbolQuotes<
       ...getV2StocksSymbolQuotesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolQuotesLatestQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['quotes']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/quotes/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/quotes/latest', keyArgs] as const
 }
 
 export function getV2StocksSymbolQuotesLatestQueryOptions<
@@ -2332,7 +2303,6 @@ export function injectV2StocksSymbolQuotesLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2340,13 +2310,14 @@ export function injectV2StocksSymbolQuotesLatest<
       ...getV2StocksSymbolQuotesLatestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolSnapshotQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['snapshot']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/snapshot', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/snapshot', keyArgs] as const
 }
 
 export function getV2StocksSymbolSnapshotQueryOptions<
@@ -2415,7 +2386,6 @@ export function injectV2StocksSymbolSnapshot<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2423,13 +2393,14 @@ export function injectV2StocksSymbolSnapshot<
       ...getV2StocksSymbolSnapshotQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolTradesQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['trades']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/trades', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/trades', keyArgs] as const
 }
 
 export function getV2StocksSymbolTradesQueryOptions<
@@ -2498,7 +2469,6 @@ export function injectV2StocksSymbolTrades<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2506,13 +2476,14 @@ export function injectV2StocksSymbolTrades<
       ...getV2StocksSymbolTradesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSymbolTradesLatestQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['trades']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/trades/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/trades/latest', keyArgs] as const
 }
 
 export function getV2StocksSymbolTradesLatestQueryOptions<
@@ -2581,7 +2552,6 @@ export function injectV2StocksSymbolTradesLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2589,13 +2559,14 @@ export function injectV2StocksSymbolTradesLatest<
       ...getV2StocksSymbolTradesLatestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksAuctionsQueryKey(
   args: InferRequestType<typeof client.v2.stocks.auctions.$get>,
 ) {
-  return ['v2', '/v2/stocks/auctions', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/auctions', keyArgs] as const
 }
 
 export function getV2StocksAuctionsQueryOptions<
@@ -2644,16 +2615,16 @@ export function injectV2StocksAuctions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2StocksAuctionsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksBarsQueryKey(args: InferRequestType<typeof client.v2.stocks.bars.$get>) {
-  return ['v2', '/v2/stocks/bars', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/bars', keyArgs] as const
 }
 
 export function getV2StocksBarsQueryOptions<
@@ -2700,18 +2671,18 @@ export function injectV2StocksBars<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2StocksBarsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksBarsLatestQueryKey(
   args: InferRequestType<typeof client.v2.stocks.bars.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/bars/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/bars/latest', keyArgs] as const
 }
 
 export function getV2StocksBarsLatestQueryOptions<
@@ -2765,18 +2736,18 @@ export function injectV2StocksBarsLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2StocksBarsLatestQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksMetaConditionsTicktypeQueryKey(
   args: InferRequestType<(typeof client.v2.stocks.meta.conditions)[':ticktype']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/meta/conditions/:ticktype', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/meta/conditions/:ticktype', keyArgs] as const
 }
 
 export function getV2StocksMetaConditionsTicktypeQueryOptions<
@@ -2845,7 +2816,6 @@ export function injectV2StocksMetaConditionsTicktype<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2853,11 +2823,14 @@ export function injectV2StocksMetaConditionsTicktype<
       ...getV2StocksMetaConditionsTicktypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
-export function getV2StocksMetaExchangesQueryKey() {
-  return ['v2', '/v2/stocks/meta/exchanges'] as const
+export function getV2StocksMetaExchangesQueryKey(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/meta/exchanges', keyArgs] as const
 }
 
 export function getV2StocksMetaExchangesQueryOptions<
@@ -2867,7 +2840,10 @@ export function getV2StocksMetaExchangesQueryOptions<
     >
   >,
   TError = DefaultError,
->(options?: ClientRequestOptions) {
+>(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+  options?: ClientRequestOptions,
+) {
   return queryOptions<
     Awaited<
       ReturnType<
@@ -2878,10 +2854,10 @@ export function getV2StocksMetaExchangesQueryOptions<
     TData,
     ReturnType<typeof getV2StocksMetaExchangesQueryKey>
   >({
-    queryKey: getV2StocksMetaExchangesQueryKey(),
+    queryKey: getV2StocksMetaExchangesQueryKey(args),
     queryFn({ signal }) {
       return parseResponse(
-        client.v2.stocks.meta.exchanges.$get(undefined, {
+        client.v2.stocks.meta.exchanges.$get(args, {
           ...options,
           init: { ...options?.init, signal },
         }),
@@ -2898,6 +2874,7 @@ export function injectV2StocksMetaExchanges<
   >,
   TError = DefaultError,
 >(
+  args: () => InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
   options?: () => {
     query?: Omit<
       CreateQueryOptions<
@@ -2914,18 +2891,21 @@ export function injectV2StocksMetaExchanges<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getV2StocksMetaExchangesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+    return {
+      ...getV2StocksMetaExchangesQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  })
 }
 
 export function getV2StocksQuotesQueryKey(
   args: InferRequestType<typeof client.v2.stocks.quotes.$get>,
 ) {
-  return ['v2', '/v2/stocks/quotes', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/quotes', keyArgs] as const
 }
 
 export function getV2StocksQuotesQueryOptions<
@@ -2972,18 +2952,18 @@ export function injectV2StocksQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2StocksQuotesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksQuotesLatestQueryKey(
   args: InferRequestType<typeof client.v2.stocks.quotes.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/quotes/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/quotes/latest', keyArgs] as const
 }
 
 export function getV2StocksQuotesLatestQueryOptions<
@@ -3044,7 +3024,6 @@ export function injectV2StocksQuotesLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3052,13 +3031,14 @@ export function injectV2StocksQuotesLatest<
       ...getV2StocksQuotesLatestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksSnapshotsQueryKey(
   args: InferRequestType<typeof client.v2.stocks.snapshots.$get>,
 ) {
-  return ['v2', '/v2/stocks/snapshots', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/snapshots', keyArgs] as const
 }
 
 export function getV2StocksSnapshotsQueryOptions<
@@ -3107,18 +3087,18 @@ export function injectV2StocksSnapshots<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2StocksSnapshotsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksTradesQueryKey(
   args: InferRequestType<typeof client.v2.stocks.trades.$get>,
 ) {
-  return ['v2', '/v2/stocks/trades', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/trades', keyArgs] as const
 }
 
 export function getV2StocksTradesQueryOptions<
@@ -3165,18 +3145,18 @@ export function injectV2StocksTrades<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2StocksTradesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2StocksTradesLatestQueryKey(
   args: InferRequestType<typeof client.v2.stocks.trades.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/trades/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/trades/latest', keyArgs] as const
 }
 
 export function getV2StocksTradesLatestQueryOptions<
@@ -3237,7 +3217,6 @@ export function injectV2StocksTradesLatest<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3245,7 +3224,7 @@ export function injectV2StocksTradesLatest<
       ...getV2StocksTradesLatestQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV3StocksFeedBarsQueryKey(
@@ -3316,12 +3295,11 @@ export function injectV3StocksFeedBars<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV3StocksFeedBarsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV3StocksFeedLatestBarsQueryKey(
@@ -3396,7 +3374,6 @@ export function injectV3StocksFeedLatestBars<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3404,7 +3381,7 @@ export function injectV3StocksFeedLatestBars<
       ...getV3StocksFeedLatestBarsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV3StocksFeedLatestQuotesQueryKey(
@@ -3479,7 +3456,6 @@ export function injectV3StocksFeedLatestQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3487,7 +3463,7 @@ export function injectV3StocksFeedLatestQuotes<
       ...getV3StocksFeedLatestQuotesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV3StocksFeedLatestTradesQueryKey(
@@ -3562,7 +3538,6 @@ export function injectV3StocksFeedLatestTrades<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3570,7 +3545,7 @@ export function injectV3StocksFeedLatestTrades<
       ...getV3StocksFeedLatestTradesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV3StocksFeedQuotesQueryKey(
@@ -3645,12 +3620,11 @@ export function injectV3StocksFeedQuotes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV3StocksFeedQuotesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV3StocksFeedSnapshotsQueryKey(
@@ -3725,7 +3699,6 @@ export function injectV3StocksFeedSnapshots<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3733,7 +3706,7 @@ export function injectV3StocksFeedSnapshots<
       ...getV3StocksFeedSnapshotsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV3StocksFeedTradesQueryKey(
@@ -3808,10 +3781,9 @@ export function injectV3StocksFeedTrades<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV3StocksFeedTradesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }

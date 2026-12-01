@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteRetentionPoliciesRetentionPolicyIdRoute,
-  getRetentionPoliciesRetentionPolicyIdAssignmentsRoute,
-  getRetentionPoliciesRetentionPolicyIdRoute,
   getRetentionPoliciesRoute,
   postRetentionPoliciesRoute,
+  getRetentionPoliciesRetentionPolicyIdRoute,
   putRetentionPoliciesRetentionPolicyIdRoute,
+  deleteRetentionPoliciesRetentionPolicyIdRoute,
+  getRetentionPoliciesRetentionPolicyIdAssignmentsRoute,
 } from '../routes'
 
 export const getRetentionPoliciesRouteHandler: RouteHandler<

@@ -57,6 +57,7 @@ The historical auctions endpoint provides auction prices for the given stock sym
 |limit|query|integer|false|The maximum number of data points to return in the response page.<br>The API may return less, even if there are more available data points in the requested interval.<br>Always check the `next_page_token` for more pages.<br>The limit applies to the total number of data points, not per symbol!<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_auction_feed](#schemastock_auction_feed)|false|Only `sip` is valid for auctions.|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -164,6 +165,7 @@ The historical stock bars API provides aggregates for the stock symbol between t
 |adjustment|query|[[stock_adjustment](#schemastock_adjustment)]|false|Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. `split,spin-off`.<br><br> - `raw`: no adjustments<br> - `split`: adjust price and volume for forward and reverse stock splits<br> - `dividend`: adjust price for cash dividends<br> - `spin-off`: adjust price for spin-offs<br> - `all`: apply split, dividend, and spin-off adjustments<br><br>Default: `raw`.<br><br>The following are rejected with a `400`:<br> - Unknown values<br> - Empty values<br> - Repeated keys like `?adjustment=split&adjustment=all`<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_historical_feed](#schemastock_historical_feed)|false|The source feed of the data.<br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `boats`: Blue Ocean ATS, overnight US trading data<br> - `otc`: over-the-counter exchanges<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -259,6 +261,7 @@ The latest bar endpoint returns the latest minute bar for the given ticker symbo
 |---|---|---|---|---|
 |symbol|path|string|true|The symbol to query.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -349,6 +352,7 @@ The historical stock quotes API provides quote data for a stock symbol between t
 |limit|query|integer|false|The maximum number of data points to return in the response page.<br>The API may return less, even if there are more available data points in the requested interval.<br>Always check the `next_page_token` for more pages.<br>The limit applies to the total number of data points, not per symbol!<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_historical_feed](#schemastock_historical_feed)|false|The source feed of the data.<br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `boats`: Blue Ocean ATS, overnight US trading data<br> - `otc`: over-the-counter exchanges<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -455,6 +459,7 @@ The latest quote endpoint provides the latest best bid and ask prices for a give
 |---|---|---|---|---|
 |symbol|path|string|true|The symbol to query.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -545,6 +550,7 @@ The snapshot endpoint provides the latest trade, latest quote, minute bar, daily
 |---|---|---|---|---|
 |symbol|path|string|true|The symbol to query.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -680,6 +686,7 @@ The historical stock trades API provides trade data for a stock symbol between t
 |limit|query|integer|false|The maximum number of data points to return in the response page.<br>The API may return less, even if there are more available data points in the requested interval.<br>Always check the `next_page_token` for more pages.<br>The limit applies to the total number of data points, not per symbol!<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_historical_feed](#schemastock_historical_feed)|false|The source feed of the data.<br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `boats`: Blue Ocean ATS, overnight US trading data<br> - `otc`: over-the-counter exchanges<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -785,6 +792,7 @@ Trades with any conditions that causes them to not update the bar price are excl
 |---|---|---|---|---|
 |symbol|path|string|true|The symbol to query.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -878,6 +886,7 @@ The historical auctions endpoint provides auction prices for a list of stock sym
 |limit|query|integer|false|The maximum number of data points to return in the response page.<br>The API may return less, even if there are more available data points in the requested interval.<br>Always check the `next_page_token` for more pages.<br>The limit applies to the total number of data points, not per symbol!<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_auction_feed](#schemastock_auction_feed)|false|Only `sip` is valid for auctions.|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -1115,6 +1124,7 @@ In these situations, if you keep requesting again with the `next_page_token` fro
 |adjustment|query|[[stock_adjustment](#schemastock_adjustment)]|false|Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. `split,spin-off`.<br><br> - `raw`: no adjustments<br> - `split`: adjust price and volume for forward and reverse stock splits<br> - `dividend`: adjust price for cash dividends<br> - `spin-off`: adjust price for spin-offs<br> - `all`: apply split, dividend, and spin-off adjustments<br><br>Default: `raw`.<br><br>The following are rejected with a `400`:<br> - Unknown values<br> - Empty values<br> - Repeated keys like `?adjustment=split&adjustment=all`<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_historical_feed](#schemastock_historical_feed)|false|The source feed of the data.<br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `boats`: Blue Ocean ATS, overnight US trading data<br> - `otc`: over-the-counter exchanges<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -1211,6 +1221,7 @@ The latest bars endpoint provides the latest minute bar for the given ticker sym
 |---|---|---|---|---|
 |symbols|query|string|true|A comma-separated list of stock symbols.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -1308,6 +1319,7 @@ Returns the mapping between the condition codes and names.
 |---|---|---|---|---|
 |ticktype|path|string|true|The type of ticks.|
 |tape|query|string|true|The one character name of the tape.|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 
 #### Enumerated Values
 
@@ -1378,6 +1390,12 @@ curl https://data.alpaca.markets/v2/stocks/meta/exchanges \
 
 Returns the mapping between the stock exchange codes and the corresponding exchange names.
 
+
+<h3 id="exchange-codes-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 
 > Example responses
 
@@ -1451,6 +1469,7 @@ In these situations, if you keep requesting again with the `next_page_token` fro
 |limit|query|integer|false|The maximum number of data points to return in the response page.<br>The API may return less, even if there are more available data points in the requested interval.<br>Always check the `next_page_token` for more pages.<br>The limit applies to the total number of data points, not per symbol!<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_historical_feed](#schemastock_historical_feed)|false|The source feed of the data.<br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `boats`: Blue Ocean ATS, overnight US trading data<br> - `otc`: over-the-counter exchanges<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -1558,6 +1577,7 @@ The latest quotes endpoint provides the latest best bid and ask prices for the g
 |---|---|---|---|---|
 |symbols|query|string|true|A comma-separated list of stock symbols.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -1662,6 +1682,7 @@ The snapshot endpoint for multiple tickers provides the latest trade, latest quo
 |---|---|---|---|---|
 |symbols|query|string|true|A comma-separated list of stock symbols.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -1859,6 +1880,7 @@ In these situations, if you keep requesting again with the `next_page_token` fro
 |limit|query|integer|false|The maximum number of data points to return in the response page.<br>The API may return less, even if there are more available data points in the requested interval.<br>Always check the `next_page_token` for more pages.<br>The limit applies to the total number of data points, not per symbol!<br>|
 |asof|query|string|false|The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.<br><br>This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.<br><br>The special value of "-" means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given `asof` date.<br><br>Example: FB was renamed to META in 2022-06-09. Querying META with an `asof` date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an `asof` date after 2022-06-09 will only return data with the FB ticker, not with META. But with an `asof` date before 2022-06-09, META will also be returned (as FB).<br>|
 |feed|query|[stock_historical_feed](#schemastock_historical_feed)|false|The source feed of the data.<br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `boats`: Blue Ocean ATS, overnight US trading data<br> - `otc`: over-the-counter exchanges<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 |page_token|query|string|false|The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.<br>|
 |sort|query|object|false|Sort data in ascending or descending order.|
@@ -1967,6 +1989,7 @@ Trades with any conditions that causes them to not update the bar price are excl
 |---|---|---|---|---|
 |symbols|query|string|true|A comma-separated list of stock symbols.|
 |feed|query|[stock_latest_feed](#schemastock_latest_feed)|false|The source feed of the data.<br><br> - `sip`: all US exchanges<br> - `iex`: Investors EXchange<br> - `delayed_sip`: SIP with a 15 minute delay<br> - `boats`: Blue Ocean, overnight US trading data<br> - `overnight`: derived overnight US trading data<br> - `otc`: over-the-counter exchanges<br><br>Default: `sip` if the user has the unlimited subscription, otherwise `iex`.<br>|
+|End-User-Id|header|string(uuid)|false|For Broker API partners that make requests on behalf of their end users. It<br>identifies the end user so usage can be reported per end user. It is not used<br>for authentication or authorization.<br><br>The value must be a UUID. Requests with a malformed value are rejected with<br>`400`.<br>|
 |currency|query|string|false|The currency of all prices in ISO 4217 format. Default: USD.<br>|
 
 #### Enumerated Values
@@ -8431,6 +8454,19 @@ A snapshot provides the latest trade, latest quote, latest minute bar, latest da
 |---|---|---|---|---|
 |snapshots|object|true|none|none|
 
+<h2 id="tocS_crypto_taker_side">crypto_taker_side</h2>
+<!-- backwards compatibility -->
+<a id="schemacrypto_taker_side"></a>
+<a id="schema_crypto_taker_side"></a>
+<a id="tocScrypto_taker_side"></a>
+<a id="tocscrypto_taker_side"></a>
+
+```json
+"B"
+```
+
+Taker side: B for buyer, S for seller, or - when the side is unknown.
+
 <h2 id="tocS_crypto_trade">crypto_trade</h2>
 <!-- backwards compatibility -->
 <a id="schemacrypto_trade"></a>
@@ -8458,7 +8494,15 @@ A crypto trade.
 |p|number(double)|true|none|Trade price.|
 |s|number(double)|true|none|Trade size.|
 |t|[timestamp](#schematimestamp)|true|none|Timestamp in RFC-3339 format with nanosecond precision.|
-|tks|string|true|none|Taker side: B for buyer, S for seller<br>|
+|tks|[crypto_taker_side](#schemacrypto_taker_side)|true|none|Taker side: B for buyer, S for seller, or - when the side is unknown.<br>|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|tks|B|
+|tks|S|
+|tks|-|
 
 <h2 id="tocS_crypto_trades_resp">crypto_trades_resp</h2>
 <!-- backwards compatibility -->
@@ -11259,7 +11303,7 @@ A stock trade.
 |p|number(double)|true|none|Trade price.|
 |s|integer(uint32)|true|none|Trade size.|
 |t|[timestamp](#schematimestamp)|true|none|Timestamp in RFC-3339 format with nanosecond precision.|
-|u|string|false|none|Update to the trade. This field is optional, if it's missing, the trade is valid. Otherwise, it can have these values:<br> - canceled: indicates that the trade has been canceled<br> - incorrect: indicates that the trade has been corrected and the given trade is no longer valid<br> - corrected: indicates that this trade is the correction of a previous (incorrect) trade<br>|
+|u|[stock_trade_update](#schemastock_trade_update)|false|none|Update to the trade. This field is optional, if it's missing, the trade is valid. Otherwise, it can have these values:<br> - canceled: indicates that the trade has been canceled<br> - incorrect: indicates that the trade has been corrected and the given trade is no longer valid<br> - corrected: indicates that this trade is the correction of a previous (incorrect) trade<br>|
 |x|string|true|none|Exchange code. See `v2/stocks/meta/exchanges` for more details.|
 |z|[stock_tape](#schemastock_tape)|true|none|- A: New York Stock Exchange<br>- B: NYSE Arca, Bats, IEX and other regional exchanges<br>- C: NASDAQ<br>- N: Overnight<br>- O: OTC<br>|
 
@@ -11267,11 +11311,30 @@ A stock trade.
 
 |Property|Value|
 |---|---|
+|u|canceled|
+|u|incorrect|
+|u|corrected|
 |z|A|
 |z|B|
 |z|C|
 |z|N|
 |z|O|
+
+<h2 id="tocS_stock_trade_update">stock_trade_update</h2>
+<!-- backwards compatibility -->
+<a id="schemastock_trade_update"></a>
+<a id="schema_stock_trade_update"></a>
+<a id="tocSstock_trade_update"></a>
+<a id="tocsstock_trade_update"></a>
+
+```json
+"canceled"
+```
+
+Update to the trade. This field is optional, if it's missing, the trade is valid. Otherwise, it can have these values:
+ - canceled: indicates that the trade has been canceled
+ - incorrect: indicates that the trade has been corrected and the given trade is no longer valid
+ - corrected: indicates that this trade is the correction of a previous (incorrect) trade
 
 <h2 id="tocS_stock_trades_resp">stock_trades_resp</h2>
 <!-- backwards compatibility -->

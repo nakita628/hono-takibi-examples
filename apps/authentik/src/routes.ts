@@ -595,7 +595,7 @@ type EndpointDeviceDetailsType = {
   expiring?: boolean
   expires?: string | null
   facts: z.infer<typeof DeviceFactSnapshotSchema> | null
-  attributes?: { [key: string]: unknown }
+  attributes?: { [key: string]: any }
   primary_binding_obj: z.infer<typeof DeviceUserBindingSchema> | null
   rac: z.infer<typeof RACConnectionOverrideSchema> | null
   connections_obj: z.infer<typeof DeviceConnectionSchema>[]
@@ -3238,6 +3238,7 @@ const PromptTypeEnumSchema = z
     'username',
     'email',
     'password',
+    'password_viewable',
     'number',
     'checkbox',
     'radio-button-group',
@@ -6227,7 +6228,10 @@ const GoogleWorkspaceProviderSchema = z
     credentials: z.record(z.string(), z.any()),
     scopes: z.string().exactOptional(),
     exclude_users_service_account: z.boolean().exactOptional(),
-    filter_group: z.uuid().nullable().exactOptional(),
+    group_filters: z
+      .array(z.uuid())
+      .exactOptional()
+      .openapi({ description: 'Group filters used to define sync-scope for groups.' }),
     user_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     group_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     default_group_email_domain: z.string(),
@@ -6374,7 +6378,10 @@ const GoogleWorkspaceProviderRequestSchema = z
     credentials: z.record(z.string(), z.any()),
     scopes: z.string().min(1).exactOptional(),
     exclude_users_service_account: z.boolean().exactOptional(),
-    filter_group: z.uuid().nullable().exactOptional(),
+    group_filters: z
+      .array(z.uuid())
+      .exactOptional()
+      .openapi({ description: 'Group filters used to define sync-scope for groups.' }),
     user_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     group_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     default_group_email_domain: z.string().min(1),
@@ -8576,7 +8583,10 @@ const MicrosoftEntraProviderSchema = z
     client_id: z.string(),
     tenant_id: z.string(),
     exclude_users_service_account: z.boolean().exactOptional(),
-    filter_group: z.uuid().nullable().exactOptional(),
+    group_filters: z
+      .array(z.uuid())
+      .exactOptional()
+      .openapi({ description: 'Group filters used to define sync-scope for groups.' }),
     user_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     group_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     sync_page_size: z
@@ -8721,7 +8731,10 @@ const MicrosoftEntraProviderRequestSchema = z
     client_secret: z.string().min(1).openapi({ writeOnly: true }),
     tenant_id: z.string().min(1),
     exclude_users_service_account: z.boolean().exactOptional(),
-    filter_group: z.uuid().nullable().exactOptional(),
+    group_filters: z
+      .array(z.uuid())
+      .exactOptional()
+      .openapi({ description: 'Group filters used to define sync-scope for groups.' }),
     user_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     group_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     sync_page_size: z
@@ -15973,7 +15986,10 @@ const PatchedGoogleWorkspaceProviderRequestSchema = z
     credentials: z.record(z.string(), z.any()).exactOptional(),
     scopes: z.string().min(1).exactOptional(),
     exclude_users_service_account: z.boolean().exactOptional(),
-    filter_group: z.uuid().nullable().exactOptional(),
+    group_filters: z
+      .array(z.uuid())
+      .exactOptional()
+      .openapi({ description: 'Group filters used to define sync-scope for groups.' }),
     user_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     group_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     default_group_email_domain: z.string().min(1).exactOptional(),
@@ -16636,7 +16652,10 @@ const PatchedMicrosoftEntraProviderRequestSchema = z
     client_secret: z.string().min(1).exactOptional().openapi({ writeOnly: true }),
     tenant_id: z.string().min(1).exactOptional(),
     exclude_users_service_account: z.boolean().exactOptional(),
-    filter_group: z.uuid().nullable().exactOptional(),
+    group_filters: z
+      .array(z.uuid())
+      .exactOptional()
+      .openapi({ description: 'Group filters used to define sync-scope for groups.' }),
     user_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     group_delete_action: OutgoingSyncDeleteActionSchema.exactOptional(),
     sync_page_size: z
@@ -21507,7 +21526,22 @@ export const getAdminFileIndexRoute = createRoute({
           },
         }),
       search: QuerySearchParamsSchema,
-      usage: UsageEnumSchema.default('media')
+      usage: (() => {
+        const Schema = UsageEnumSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (typeof val === 'string') {
+              if ([...val].length < 1) {
+                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+              }
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ minLength: 1 })
+        .default('media')
         .exactOptional()
         .openapi({
           param: {
@@ -21560,7 +21594,22 @@ export const deleteAdminFileIndexRoute = createRoute({
   request: {
     query: z.object({
       name: QueryNameParamsSchema,
-      usage: UsageEnumSchema.default('media')
+      usage: (() => {
+        const Schema = UsageEnumSchema
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (typeof val === 'string') {
+              if ([...val].length < 1) {
+                ctx.issues.push({ ...{ code: 'custom' }, input: val })
+              }
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })()
+        .openapi({ minLength: 1 })
+        .default('media')
         .exactOptional()
         .openapi({
           param: {
@@ -43272,14 +43321,19 @@ export const getProvidersGoogleWorkspaceIndexRoute = createRoute({
             required: false,
           },
         }),
-      filter_group: z
-        .uuid()
+      group_filters: z
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.uuid()),
+        )
         .exactOptional()
         .openapi({
           param: {
             in: 'query',
-            name: 'filter_group',
-            schema: { type: 'string', format: 'uuid' },
+            name: 'group_filters',
+            schema: { type: 'array', items: { type: 'string', format: 'uuid' } },
+            explode: true,
+            style: 'form',
             required: false,
           },
         }),
@@ -44320,14 +44374,19 @@ export const getProvidersMicrosoftEntraIndexRoute = createRoute({
             required: false,
           },
         }),
-      filter_group: z
-        .uuid()
+      group_filters: z
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.uuid()),
+        )
         .exactOptional()
         .openapi({
           param: {
             in: 'query',
-            name: 'filter_group',
-            schema: { type: 'string', format: 'uuid' },
+            name: 'group_filters',
+            schema: { type: 'array', items: { type: 'string', format: 'uuid' } },
+            explode: true,
+            style: 'form',
             required: false,
           },
         }),

@@ -2888,7 +2888,8 @@ export function useSuspenseV1CorporateActions<
 export function getV2StocksSymbolAuctionsQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['auctions']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/auctions', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/auctions', keyArgs] as const
 }
 
 export function getV2StocksSymbolAuctionsQueryOptions<
@@ -3013,7 +3014,8 @@ export function useSuspenseV2StocksSymbolAuctions<
 export function getV2StocksSymbolBarsQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['bars']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/bars', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/bars', keyArgs] as const
 }
 
 export function getV2StocksSymbolBarsQueryOptions<
@@ -3132,7 +3134,8 @@ export function useSuspenseV2StocksSymbolBars<
 export function getV2StocksSymbolBarsLatestQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['bars']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/bars/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/bars/latest', keyArgs] as const
 }
 
 export function getV2StocksSymbolBarsLatestQueryOptions<
@@ -3257,7 +3260,8 @@ export function useSuspenseV2StocksSymbolBarsLatest<
 export function getV2StocksSymbolQuotesQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['quotes']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/quotes', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/quotes', keyArgs] as const
 }
 
 export function getV2StocksSymbolQuotesQueryOptions<
@@ -3376,7 +3380,8 @@ export function useSuspenseV2StocksSymbolQuotes<
 export function getV2StocksSymbolQuotesLatestQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['quotes']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/quotes/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/quotes/latest', keyArgs] as const
 }
 
 export function getV2StocksSymbolQuotesLatestQueryOptions<
@@ -3501,7 +3506,8 @@ export function useSuspenseV2StocksSymbolQuotesLatest<
 export function getV2StocksSymbolSnapshotQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['snapshot']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/snapshot', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/snapshot', keyArgs] as const
 }
 
 export function getV2StocksSymbolSnapshotQueryOptions<
@@ -3626,7 +3632,8 @@ export function useSuspenseV2StocksSymbolSnapshot<
 export function getV2StocksSymbolTradesQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['trades']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/trades', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/trades', keyArgs] as const
 }
 
 export function getV2StocksSymbolTradesQueryOptions<
@@ -3745,7 +3752,8 @@ export function useSuspenseV2StocksSymbolTrades<
 export function getV2StocksSymbolTradesLatestQueryKey(
   args: InferRequestType<(typeof client.v2.stocks)[':symbol']['trades']['latest']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/:symbol/trades/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/:symbol/trades/latest', keyArgs] as const
 }
 
 export function getV2StocksSymbolTradesLatestQueryOptions<
@@ -3870,7 +3878,8 @@ export function useSuspenseV2StocksSymbolTradesLatest<
 export function getV2StocksAuctionsQueryKey(
   args: InferRequestType<typeof client.v2.stocks.auctions.$get>,
 ) {
-  return ['v2', '/v2/stocks/auctions', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/auctions', keyArgs] as const
 }
 
 export function getV2StocksAuctionsQueryOptions<
@@ -3961,7 +3970,8 @@ export function useSuspenseV2StocksAuctions<
 }
 
 export function getV2StocksBarsQueryKey(args: InferRequestType<typeof client.v2.stocks.bars.$get>) {
-  return ['v2', '/v2/stocks/bars', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/bars', keyArgs] as const
 }
 
 export function getV2StocksBarsQueryOptions<
@@ -4050,7 +4060,8 @@ export function useSuspenseV2StocksBars<
 export function getV2StocksBarsLatestQueryKey(
   args: InferRequestType<typeof client.v2.stocks.bars.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/bars/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/bars/latest', keyArgs] as const
 }
 
 export function getV2StocksBarsLatestQueryOptions<
@@ -4148,7 +4159,8 @@ export function useSuspenseV2StocksBarsLatest<
 export function getV2StocksMetaConditionsTicktypeQueryKey(
   args: InferRequestType<(typeof client.v2.stocks.meta.conditions)[':ticktype']['$get']>,
 ) {
-  return ['v2', '/v2/stocks/meta/conditions/:ticktype', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/meta/conditions/:ticktype', keyArgs] as const
 }
 
 export function getV2StocksMetaConditionsTicktypeQueryOptions<
@@ -4270,8 +4282,11 @@ export function useSuspenseV2StocksMetaConditionsTicktype<
   )
 }
 
-export function getV2StocksMetaExchangesQueryKey() {
-  return ['v2', '/v2/stocks/meta/exchanges'] as const
+export function getV2StocksMetaExchangesQueryKey(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+) {
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/meta/exchanges', keyArgs] as const
 }
 
 export function getV2StocksMetaExchangesQueryOptions<
@@ -4281,7 +4296,10 @@ export function getV2StocksMetaExchangesQueryOptions<
     >
   >,
   TError = DefaultError,
->(options?: ClientRequestOptions) {
+>(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
+  options?: ClientRequestOptions,
+) {
   return queryOptions<
     Awaited<
       ReturnType<
@@ -4292,10 +4310,10 @@ export function getV2StocksMetaExchangesQueryOptions<
     TData,
     ReturnType<typeof getV2StocksMetaExchangesQueryKey>
   >({
-    queryKey: getV2StocksMetaExchangesQueryKey(),
+    queryKey: getV2StocksMetaExchangesQueryKey(args),
     queryFn({ signal }) {
       return parseResponse(
-        client.v2.stocks.meta.exchanges.$get(undefined, {
+        client.v2.stocks.meta.exchanges.$get(args, {
           ...options,
           init: { ...options?.init, signal },
         }),
@@ -4312,6 +4330,7 @@ export function useV2StocksMetaExchanges<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
   options?: {
     query?: Omit<
       UseQueryOptions<
@@ -4332,7 +4351,10 @@ export function useV2StocksMetaExchanges<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useQuery(
-    { ...getV2StocksMetaExchangesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    {
+      ...getV2StocksMetaExchangesQueryOptions<TData, TError>(args, clientOptions),
+      ...queryOptions,
+    },
     queryClient,
   )
 }
@@ -4345,6 +4367,7 @@ export function useSuspenseV2StocksMetaExchanges<
   >,
   TError = DefaultError,
 >(
+  args: InferRequestType<typeof client.v2.stocks.meta.exchanges.$get>,
   options?: {
     query?: Omit<
       UseSuspenseQueryOptions<
@@ -4365,7 +4388,10 @@ export function useSuspenseV2StocksMetaExchanges<
 ) {
   const { query: queryOptions, options: clientOptions } = options ?? {}
   return useSuspenseQuery(
-    { ...getV2StocksMetaExchangesQueryOptions<TData, TError>(clientOptions), ...queryOptions },
+    {
+      ...getV2StocksMetaExchangesQueryOptions<TData, TError>(args, clientOptions),
+      ...queryOptions,
+    },
     queryClient,
   )
 }
@@ -4373,7 +4399,8 @@ export function useSuspenseV2StocksMetaExchanges<
 export function getV2StocksQuotesQueryKey(
   args: InferRequestType<typeof client.v2.stocks.quotes.$get>,
 ) {
-  return ['v2', '/v2/stocks/quotes', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/quotes', keyArgs] as const
 }
 
 export function getV2StocksQuotesQueryOptions<
@@ -4462,7 +4489,8 @@ export function useSuspenseV2StocksQuotes<
 export function getV2StocksQuotesLatestQueryKey(
   args: InferRequestType<typeof client.v2.stocks.quotes.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/quotes/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/quotes/latest', keyArgs] as const
 }
 
 export function getV2StocksQuotesLatestQueryOptions<
@@ -4569,7 +4597,8 @@ export function useSuspenseV2StocksQuotesLatest<
 export function getV2StocksSnapshotsQueryKey(
   args: InferRequestType<typeof client.v2.stocks.snapshots.$get>,
 ) {
-  return ['v2', '/v2/stocks/snapshots', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/snapshots', keyArgs] as const
 }
 
 export function getV2StocksSnapshotsQueryOptions<
@@ -4662,7 +4691,8 @@ export function useSuspenseV2StocksSnapshots<
 export function getV2StocksTradesQueryKey(
   args: InferRequestType<typeof client.v2.stocks.trades.$get>,
 ) {
-  return ['v2', '/v2/stocks/trades', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/trades', keyArgs] as const
 }
 
 export function getV2StocksTradesQueryOptions<
@@ -4751,7 +4781,8 @@ export function useSuspenseV2StocksTrades<
 export function getV2StocksTradesLatestQueryKey(
   args: InferRequestType<typeof client.v2.stocks.trades.latest.$get>,
 ) {
-  return ['v2', '/v2/stocks/trades/latest', args] as const
+  const { header: _, ...keyArgs } = args
+  return ['v2', '/v2/stocks/trades/latest', keyArgs] as const
 }
 
 export function getV2StocksTradesLatestQueryOptions<

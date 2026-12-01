@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteStoredPaymentMethodsStoredPaymentMethodIdRoute,
   getStoredPaymentMethodsRoute,
   postStoredPaymentMethodsRoute,
+  deleteStoredPaymentMethodsStoredPaymentMethodIdRoute,
 } from '../routes'
 
 export const getStoredPaymentMethodsRouteHandler: RouteHandler<

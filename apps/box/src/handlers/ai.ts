@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   postAiAskRoute,
+  postAiTextGenRoute,
   postAiExtractRoute,
   postAiExtractStructuredRoute,
-  postAiTextGenRoute,
 } from '../routes'
 
 export const postAiAskRouteHandler: RouteHandler<typeof postAiAskRoute> = async (c) => {

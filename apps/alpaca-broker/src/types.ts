@@ -3,24 +3,24 @@ type FundingWallet = { account_id: string; created_at: string; status: FundingWa
 type Error = { code: number; message: string }
 type FundingDetailPaymentType = 'swift_wire' | 'local_rails'
 type FundingWalletRecipientBank = {
-  account_number?: string | undefined
-  bic_swift?: string | undefined
-  city?: string | undefined
-  company_name?: string | undefined
-  country?: string | undefined
-  created_at?: string | undefined
-  currency?: string | undefined
-  first_name?: string | undefined
-  iban?: string | undefined
-  id?: string | undefined
-  last_name?: string | undefined
-  payment_types?: FundingDetailPaymentType[] | undefined
-  postal_code?: string | undefined
-  routing_code?: string | undefined
-  routing_code_type?: string | undefined
-  state_or_province?: string | undefined
-  street_address?: string | undefined
-  updated_at?: string | undefined
+  account_number?: string
+  bic_swift?: string
+  city?: string
+  company_name?: string
+  country?: string
+  created_at?: string
+  currency?: string
+  first_name?: string
+  iban?: string
+  id?: string
+  last_name?: string
+  payment_types?: FundingDetailPaymentType[]
+  postal_code?: string
+  routing_code?: string
+  routing_code_type?: string
+  state_or_province?: string
+  street_address?: string
+  updated_at?: string
 }
 type FundingWalletTransferDirection = 'incoming' | 'outgoing'
 type Currency = string
@@ -42,34 +42,34 @@ type TransferFee = {
 type FundingWalletTransferStatus = 'PENDING' | 'CANCELED' | 'EXECUTED' | 'FAILED' | 'COMPLETE'
 type Usd = { amount: string }
 type FundingWalletTransfer = {
-  account_id?: string | undefined
-  created_at?: string | undefined
-  direction?: FundingWalletTransferDirection | undefined
-  fees?: TransferFee[] | undefined
-  id?: string | undefined
-  original_amount?: string | undefined
-  original_currency?: string | undefined
-  payment_type?: FundingDetailPaymentType | undefined
-  requested_amount?: string | undefined
-  status?: FundingWalletTransferStatus | undefined
-  total_amount?: string | undefined
-  updated_at?: string | undefined
-  usd?: Usd | undefined
+  account_id?: string
+  created_at?: string
+  direction?: FundingWalletTransferDirection
+  fees?: TransferFee[]
+  id?: string
+  original_amount?: string
+  original_currency?: string
+  payment_type?: FundingDetailPaymentType
+  requested_amount?: string
+  status?: FundingWalletTransferStatus
+  total_amount?: string
+  updated_at?: string
+  usd?: Usd
 }
-type ListTransfersResponse = { transfers?: FundingWalletTransfer[] | undefined }
+type ListTransfersResponse = { transfers?: FundingWalletTransfer[] }
 type CreateFundingWalletWithdrawalRequest = {
-  desired_currency?: string | undefined
-  fee_inclusive?: boolean | undefined
-  payment_type?: FundingDetailPaymentType | undefined
-  usd_amount?: string | undefined
+  desired_currency?: string
+  fee_inclusive?: boolean
+  payment_type?: FundingDetailPaymentType
+  usd_amount?: string
 }
-type BatchCreateFundingWalletRequest = { account_ids?: string[] | undefined }
-type BatchCreateFundingWalletResponse = { funding_wallets?: FundingWallet[] | undefined }
+type BatchCreateFundingWalletRequest = { account_ids?: string[] }
+type BatchCreateFundingWalletResponse = { funding_wallets?: FundingWallet[] }
 type DemoFundingTransfer = {
-  amount?: string | undefined
-  currency?: string | undefined
-  receiver_account_number?: string | undefined
-  receiver_routing_code?: string | undefined
+  amount?: string
+  currency?: string
+  receiver_account_number?: string
+  receiver_routing_code?: string
 }
 type AcatsDtccTransferType = 'FUL' | 'FRV' | 'MFC' | 'PTD' | 'PTR' | 'RCL' | 'RCR' | 'PTF'
 type AcatsTransferDirection = 'INCOMING' | 'OUTGOING'
@@ -129,7 +129,7 @@ type AcatsAccountType =
   | 'TYPE_529_PLAN'
 type AcatsContraBrokerType = 'BANK' | 'BROKER'
 type AcatsRejectionDetails = {
-  rejection_message?: string | undefined
+  rejection_message?: string
   rejection_reason?:
     | 'SS_TAX_ID_MISMATCH'
     | 'ACCOUNT_TITLE_MISMATCH'
@@ -150,86 +150,74 @@ type AcatsRejectionDetails = {
     | 'INVALID_PARTICIPANT'
     | 'ASSOCIATED_RECORD_NOT_PRESENT_OR_INVALID'
     | 'MISSED_CUTOFF'
-    | undefined
 }
-type AcatsStatusDetails = {
-  dtcc_status?: AcatsDtccStatus | undefined
-  transfer_status?: AcatsTransferStatus | undefined
-}
+type AcatsStatusDetails = { dtcc_status?: AcatsDtccStatus; transfer_status?: AcatsTransferStatus }
 type AcatsTransfer = {
   acats_id: string
   account_id: string
-  account_name?: string | undefined
+  account_name?: string
   account_number: string
-  account_type?: AcatsAccountType | undefined
+  account_type?: AcatsAccountType
   contra_account_number: string
-  contra_broker_name?: string | undefined
+  contra_broker_name?: string
   contra_broker_number: string
-  contra_broker_type?: AcatsContraBrokerType | undefined
+  contra_broker_type?: AcatsContraBrokerType
   created_at: AcatsTimestamp
   direction: AcatsTransferDirection
-  ip_address?: string | undefined
-  original_transfer_identifier?: string | undefined
-  rejection_details?: AcatsRejectionDetails | undefined
-  settlement_date?: AcatsTimestamp | undefined
+  ip_address?: string
+  original_transfer_identifier?: string
+  rejection_details?: AcatsRejectionDetails
+  settlement_date?: AcatsTimestamp
   status: AcatsStatusDetails
-  total_transfer_value?: string | undefined
-  transfer_identifier?: string | undefined
+  total_transfer_value?: string
+  transfer_identifier?: string
   transfer_type: AcatsDtccTransferType
 }
 type AcatsListTransfersResponse = {
-  page_token_next?: {} | undefined
-  page_token_previous?: {} | undefined
-  pending_transfers?: number | undefined
+  page_token_next?: AcatsPageToken
+  page_token_previous?: AcatsPageToken
+  pending_transfers?: number
   transfers: AcatsTransfer[]
 }
 type AcatsError = { message: string }
 type AcatsContraAccountDetails = {
   account_number: string
-  broker_name?: string | undefined
+  broker_name?: string
   broker_number: string
   customer_name: string
   customer_tax_id: string
 }
-type FullTransfer = { type: 'FULL' }
-type AcatsCashBalance = {
-  amount?: string | undefined
-  currency: 'USD'
-  transfer_all?: boolean | undefined
-}
-type AcatsEquity = { [x: string]: unknown } | { [x: string]: unknown }
-type AcatsSecurities = { equities?: AcatsEquity[] | undefined }
-type PartialTransfer = {
-  cash?: AcatsCashBalance[] | undefined
-  securities?: AcatsSecurities | undefined
-  type: 'PARTIAL'
-}
+type FullTransfer = { type: 'FULL' } & { [key: string]: unknown } & { [key: string]: unknown }
+type AcatsCashBalance = { amount?: string; currency: 'USD'; transfer_all?: boolean }
+type AcatsEquity = unknown | unknown
+type AcatsSecurities = { equities?: AcatsEquity[] }
+type PartialTransfer = { cash?: AcatsCashBalance[]; securities?: AcatsSecurities; type: 'PARTIAL' }
 type AcatsInitiateTransferDetails = FullTransfer | PartialTransfer
 type AcatsInitiateTransferRequest = {
   contra_account_details: AcatsContraAccountDetails
   ip_address: string
   signed_at: string
   transfer_details: AcatsInitiateTransferDetails
-  validate_account_number?: boolean | undefined
+  validate_account_number?: boolean
 }
 type AcatsInitiateTransferResponse = { acats_id: string }
 type AcatsPosition = 'LONG' | 'SHORT' | 'CREDIT' | 'DEBIT'
 type AcatsAsset = {
-  amount?: string | undefined
+  amount?: string
   asset_class: 'EQUITY' | 'CASH' | 'OPTION' | 'OTHER'
   asset_description: string
-  currency_code?: string | undefined
-  cusip?: string | undefined
-  isin?: string | undefined
+  currency_code?: string
+  cusip?: string
+  isin?: string
   position: AcatsPosition
-  qty?: string | undefined
-  rejection_message?: string | undefined
+  qty?: string
+  rejection_message?: string
   status: 'NOT_VALIDATED' | 'REQUESTED' | 'DELETED' | 'SETTLED' | 'REVERSED' | 'INTERFACE_REJECTED'
-  symbol?: string | undefined
+  symbol?: string
 }
 type AcatsListAssetsResponse = AcatsAsset[]
 type AcatsContraBroker = { name: string; number: string; type: AcatsContraBrokerType }
-type AcatsListContraBrokersResponse = { brokers?: AcatsContraBroker[] | undefined }
+type AcatsListContraBrokersResponse = { brokers?: AcatsContraBroker[] }
 type AccountSubType = 'traditional' | 'roth'
 type AccountType =
   | 'trading'
@@ -256,14 +244,14 @@ type AgreementType =
 type Agreement = {
   agreement: AgreementType
   ip_address: string
-  revision?: string | undefined
+  revision?: string
   signed_at: string
 }
 type Beneficiary = {
   date_of_birth: string
   family_name: string
   given_name: string
-  middle_name?: (string | null) | undefined
+  middle_name?: string | null
   relationship: 'spouse' | 'other'
   share_pct: string
   tax_id: string
@@ -271,20 +259,20 @@ type Beneficiary = {
   type: 'primary' | 'contingent'
 }
 type AccountCashInterestProgram = {
-  apr_tier_name?: string | undefined
-  status?: string | undefined
+  apr_tier_name?: string
+  status?: 'ACTIVE' | 'INACTIVE' | 'PENDING_CHANGE'
 }
-type AccountCashInterestResponse = { USD?: AccountCashInterestProgram | undefined }
+type AccountCashInterestResponse = { USD?: AccountCashInterestProgram }
 type StreetAddress = string
 type Contact = {
   city: string
-  country?: string | undefined
+  country?: string
   email_address: string
-  phone_number?: (string | null) | undefined
-  postal_code?: string | undefined
-  state?: string | undefined
+  phone_number?: string | null
+  postal_code?: string
+  state?: string
   street_address: StreetAddress[]
-  unit?: string | undefined
+  unit?: string
 }
 type AccountStatus =
   | 'INACTIVE'
@@ -299,23 +287,23 @@ type AccountStatus =
   | 'REJECTED'
   | 'ACTIVE'
   | 'ACCOUNT_CLOSED'
-type CustodialAccountType = string
+type CustodialAccountType = 'UTMA' | 'UGMA'
 type DisclosureContextAnnotation = {
-  company_city?: string | undefined
-  company_compliance_email?: string | undefined
-  company_country?: string | undefined
-  company_name?: string | undefined
-  company_state?: string | undefined
-  company_street_address?: string | undefined
+  company_city?: string
+  company_compliance_email?: string
+  company_country?: string
+  company_name?: string
+  company_state?: string
+  company_street_address?: string
   context_type: 'CONTROLLED_FIRM' | 'IMMEDIATE_FAMILY_EXPOSED' | 'AFFILIATE_FIRM'
-  family_name?: string | undefined
-  given_name?: string | undefined
+  family_name?: string
+  given_name?: string
 }
 type Disclosures = {
-  context?: (DisclosureContextAnnotation[] | null) | undefined
-  employer_address?: string | undefined
-  employer_name?: string | undefined
-  employment_position?: string | undefined
+  context?: DisclosureContextAnnotation[] | null
+  employer_address?: string
+  employer_name?: string
+  employment_position?: string
   employment_sector?:
     | 'agriculture'
     | 'business_management'
@@ -334,8 +322,7 @@ type Disclosures = {
     | 'self_employed'
     | 'transportation'
     | 'not_employed'
-    | undefined
-  employment_status?: 'unemployed' | 'employed' | 'student' | 'retired' | undefined
+  employment_status?: 'unemployed' | 'employed' | 'student' | 'retired'
   immediate_family_exposed: boolean
   is_affiliated_exchange_or_finra: boolean
   is_control_person: boolean
@@ -358,20 +345,20 @@ type OwnerDocumentType =
   | 'w9'
 type OwnerDocument = {
   created_at: string
-  document_sub_type?: string | undefined
+  document_sub_type?: string
   document_type: OwnerDocumentType
   id: string
-  mime_type?: string | undefined
+  mime_type?: string
 }
 type AccountDRIPResponse = { equities_dividend_reinvestments: boolean }
 type EnabledAssetClass = 'us_equity' | 'us_option' | 'crypto'
-type AccountFPSLItem = { status?: string | undefined; tier_id?: string | undefined }
-type AccountFPSLResponse = { US?: AccountFPSLItem | undefined }
+type AccountFPSLItem = { status?: 'ACTIVE' | 'INACTIVE'; tier_id?: string }
+type AccountFPSLResponse = { US?: AccountFPSLItem }
 type Identification = {
-  expiry_date?: string | undefined
-  issued_country?: string | undefined
-  issued_date?: string | undefined
-  number?: string | undefined
+  expiry_date?: string
+  issued_country?: string
+  issued_date?: string
+  number?: string
   type: string
 }
 type TaxIdType =
@@ -611,13 +598,13 @@ type TaxIdType =
   | 'OTHER_GOV_ID'
   | 'NOT_SPECIFIED'
 type Identity = {
-  annual_income_max?: string | undefined
-  annual_income_min?: string | undefined
-  country_of_birth?: string | undefined
-  country_of_citizenship?: string | undefined
+  annual_income_max?: string
+  annual_income_min?: string
+  country_of_birth?: string
+  country_of_citizenship?: string
   country_of_tax_residence: string
   date_of_birth: string
-  date_of_departure_from_usa?: string | undefined
+  date_of_departure_from_usa?: string
   family_name: string
   funding_source: (
     | 'employment_income'
@@ -628,264 +615,231 @@ type Identity = {
     | 'family'
   )[]
   given_name: string
-  identifications?: Identification[] | undefined
-  investment_experience_with_options?: 'none' | '1_to_5_years' | 'over_5_years' | undefined
-  investment_experience_with_stocks?: 'none' | '1_to_5_years' | 'over_5_years' | undefined
+  identifications?: Identification[]
+  investment_experience_with_options?: 'none' | '1_to_5_years' | 'over_5_years'
+  investment_experience_with_stocks?: 'none' | '1_to_5_years' | 'over_5_years'
   investment_objective?:
     | 'generate_income'
     | 'preserve_wealth'
     | 'market_speculation'
     | 'growth'
     | 'balance_preserve_wealth_with_growth'
-    | undefined
   investment_time_horizon?:
     | 'less_than_1_year'
     | '1_to_2_years'
     | '3_to_5_years'
     | '6_to_10_years'
     | 'more_than_10_years'
-    | undefined
-  liquid_net_worth_max?: string | undefined
-  liquid_net_worth_min?: string | undefined
-  liquidity_needs?:
-    | 'very_important'
-    | 'important'
-    | 'somewhat_important'
-    | 'does_not_matter'
-    | undefined
-  marital_status?: 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED' | undefined
-  middle_name?: string | undefined
-  number_of_dependents?: number | undefined
-  permanent_resident?: boolean | undefined
-  risk_tolerance?: 'conservative' | 'moderate' | 'significant_risk' | undefined
-  tax_id?: string | undefined
-  tax_id_type?: TaxIdType | ({ [x: string]: unknown } | null) | undefined
-  total_net_worth_max?: string | undefined
-  total_net_worth_min?: string | undefined
-  visa_expiration_date?: string | undefined
-  visa_type?: string | undefined
+  liquid_net_worth_max?: string
+  liquid_net_worth_min?: string
+  liquidity_needs?: 'very_important' | 'important' | 'somewhat_important' | 'does_not_matter'
+  marital_status?: 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED'
+  middle_name?: string
+  number_of_dependents?: number
+  permanent_resident?: boolean
+  risk_tolerance?: 'conservative' | 'moderate' | 'significant_risk'
+  tax_id?: string
+  tax_id_type?: TaxIdType | null
+  total_net_worth_max?: string
+  total_net_worth_min?: string
+  visa_expiration_date?: string
+  visa_type?: string
 }
-type KYCResultTypeSet = { [x: string]: { [x: string]: unknown } } | null
+type KYCResultTypeSet = { [key: string]: { [key: string]: unknown } } | null
 type KYCResults = {
-  accept?: KYCResultTypeSet | undefined
-  additional_information?: string | undefined
-  indeterminate?: KYCResultTypeSet | undefined
-  reject?: KYCResultTypeSet | undefined
-  summary?: string | undefined
+  accept?: KYCResultTypeSet
+  additional_information?: string
+  indeterminate?: KYCResultTypeSet
+  reject?: KYCResultTypeSet
+  summary?: 'pass' | 'fail'
 } | null
 type CustodialAccountMinorIdentity = {
-  country_of_birth?: string | undefined
-  country_of_citizenship?: string | undefined
+  country_of_birth?: string
+  country_of_citizenship?: string
   country_of_tax_residence: string
   date_of_birth: string
   email: string
   family_name: string
   given_name: string
   state: string
-  tax_id?: string | undefined
+  tax_id?: string
   tax_id_type: TaxIdType
 }
 type AccountConfigurations = {
-  disable_overnight_trading?: boolean | undefined
-  fractional_trading?: boolean | undefined
-  max_margin_multiplier?: string | undefined
-  max_options_trading_level?: 0 | 1 | 2 | 3 | undefined
-  no_shorting?: boolean | undefined
-  ptp_no_exception_entry?: boolean | undefined
-  suspend_trade?: boolean | undefined
-  trade_confirm_email?: 'all' | 'none' | undefined
+  disable_overnight_trading?: boolean
+  fractional_trading?: boolean
+  max_margin_multiplier?: string
+  max_options_trading_level?: 0 | 1 | 2 | 3
+  no_shorting?: boolean
+  ptp_no_exception_entry?: boolean
+  suspend_trade?: boolean
+  trade_confirm_email?: 'all' | 'none'
 }
-type TrustedContact = { [x: string]: unknown } | { [x: string]: unknown } | { [x: string]: unknown }
+type TrustedContact = unknown | unknown | unknown
 type AccountExtended = {
-  account_name?: string | undefined
+  account_name?: string
   account_number: string | null
-  account_sub_type?: AccountSubType | undefined
+  account_sub_type?: AccountSubType
   account_type: AccountType
-  agreements?: Agreement[] | undefined
-  allow_instant_ach?: boolean | undefined
-  beneficiaries?: Beneficiary[] | undefined
-  cash_interest?: AccountCashInterestResponse | undefined
-  contact?: Contact | undefined
+  agreements?: Agreement[]
+  allow_instant_ach?: boolean
+  beneficiaries?: Beneficiary[]
+  cash_interest?: AccountCashInterestResponse
+  contact?: Contact
   created_at: string
-  crypto_status?: AccountStatus | undefined
+  crypto_status?: AccountStatus
   currency: Currency
-  custodial_account_type?: CustodialAccountType | undefined
-  disclosures?: Disclosures | undefined
-  documents?: OwnerDocument[] | undefined
-  drip?: AccountDRIPResponse | undefined
-  enabled_assets?: EnabledAssetClass[] | undefined
-  fpsl?: AccountFPSLResponse | undefined
+  custodial_account_type?: CustodialAccountType
+  disclosures?: Disclosures
+  documents?: OwnerDocument[]
+  drip?: AccountDRIPResponse
+  enabled_assets?: EnabledAssetClass[]
+  fpsl?: AccountFPSLResponse
   id: string
-  identity?: Identity | undefined
-  instant_ach_blocked?: boolean | undefined
+  identity?: Identity
+  instant_ach_blocked?: boolean
   investment_objective?:
     | 'generate_income'
     | 'preserve_wealth'
     | 'market_speculation'
     | 'growth'
     | 'balance_preserve_wealth_with_growth'
-    | undefined
   investment_time_horizon?:
     | 'less_than_1_year'
     | '1_to_2_years'
     | '3_to_5_years'
     | '6_to_10_years'
     | 'more_than_10_years'
-    | undefined
-  kyc_results?: KYCResults | undefined
+  kyc_results?: KYCResults
   last_equity: string
-  liquidity_needs?:
-    | 'very_important'
-    | 'important'
-    | 'somewhat_important'
-    | 'does_not_matter'
-    | undefined
-  minor_identity?: CustodialAccountMinorIdentity | undefined
-  primary_account_holder_id?: (string | null) | undefined
-  risk_tolerance?: 'conservative' | 'moderate' | 'significant_risk' | undefined
+  liquidity_needs?: 'very_important' | 'important' | 'somewhat_important' | 'does_not_matter'
+  minor_identity?: CustodialAccountMinorIdentity
+  primary_account_holder_id?: string | null
+  risk_tolerance?: 'conservative' | 'moderate' | 'significant_risk'
   status: AccountStatus
-  trading_configurations?: AccountConfigurations | undefined
-  trusted_contact?: TrustedContact | undefined
-  usd?: { last_equity?: string | undefined } | undefined
+  trading_configurations?: AccountConfigurations
+  trusted_contact?: TrustedContact
+  usd?: { last_equity?: string }
 }
-type AccountCashInterestPost = { USD?: AccountCashInterestProgram | undefined }
+type AccountCreationType = 'trading' | 'custodial' | 'donor_advised' | 'ira'
+type AccountCashInterestPost = { USD?: AccountCashInterestProgram }
 type W8benDocument = {
-  additional_conditions?: string | undefined
+  additional_conditions?: string
   country_citizen: string
   date: string
   date_of_birth: string
-  foreign_tax_id?: string | undefined
-  ftin_not_required?: boolean | undefined
+  foreign_tax_id?: string
+  ftin_not_required?: boolean
   full_name: string
-  income_type?: string | undefined
+  income_type?: string
   ip_address: string
-  mailing_address_city_state?: string | undefined
-  mailing_address_country?: string | undefined
-  mailing_address_street?: string | undefined
-  paragraph_number?: string | undefined
-  percent_rate_withholding?: number | undefined
+  mailing_address_city_state?: string
+  mailing_address_country?: string
+  mailing_address_street?: string
+  paragraph_number?: string
+  percent_rate_withholding?: number
   permanent_address_city_state: string
   permanent_address_country: string
   permanent_address_street: string
-  reference_number?: string | undefined
-  residency?: string | undefined
+  reference_number?: string
+  residency?: string
   revision: string
   signer_full_name: string
-  tax_id_ssn?: string | undefined
+  tax_id_ssn?: string
   timestamp: string
 }
 type OwnerDocumentUploadRequest = {
   content: string
-  content_data?: W8benDocument | undefined
-  document_sub_type?: string | undefined
+  content_data?: W8benDocument
+  document_sub_type?: string
   document_type: OwnerDocumentType
-  mime_type?: string | undefined
+  mime_type?: 'application/pdf' | 'image/png' | 'image/jpeg' | 'application/json'
 }
-type AccountDRIPRequest = { equities_dividend_reinvestments?: boolean | undefined }
-type AccountFPSLItemPost = { tier_id?: string | undefined }
-type AccountFPSLPost = { US?: AccountFPSLItemPost | undefined }
+type AccountDRIPRequest = { equities_dividend_reinvestments?: boolean }
+type AccountFPSLItemPost = { tier_id?: string }
+type AccountFPSLPost = { US?: AccountFPSLItemPost }
 type AccountCreationRequest = {
-  account_sub_type?: {} | undefined
-  account_type?: {} | undefined
-  agreements?: Agreement[] | undefined
-  allow_instant_ach?: boolean | undefined
-  beneficiaries?: Beneficiary[] | undefined
-  cash_interest?: AccountCashInterestPost | undefined
-  contact?: Contact | undefined
-  disclosures?: Disclosures | undefined
-  documents?: OwnerDocumentUploadRequest[] | undefined
-  drip?: AccountDRIPRequest | undefined
-  enabled_assets?: EnabledAssetClass[] | undefined
-  entity_id?: string | undefined
-  fpsl?: AccountFPSLPost | undefined
-  identity?: Identity | undefined
+  account_sub_type?: AccountSubType
+  account_type?: AccountCreationType
+  agreements?: Agreement[]
+  allow_instant_ach?: boolean
+  beneficiaries?: Beneficiary[]
+  cash_interest?: AccountCashInterestPost
+  contact?: Contact
+  disclosures?: Disclosures
+  documents?: OwnerDocumentUploadRequest[]
+  drip?: AccountDRIPRequest
+  enabled_assets?: EnabledAssetClass[]
+  entity_id?: string
+  fpsl?: AccountFPSLPost
+  identity?: Identity
   investment_objective?:
     | 'generate_income'
     | 'preserve_wealth'
     | 'market_speculation'
     | 'growth'
     | 'balance_preserve_wealth_with_growth'
-    | undefined
   investment_time_horizon?:
     | 'less_than_1_year'
     | '1_to_2_years'
     | '3_to_5_years'
     | '6_to_10_years'
     | 'more_than_10_years'
-    | undefined
-  liquidity_needs?:
-    | 'very_important'
-    | 'important'
-    | 'somewhat_important'
-    | 'does_not_matter'
-    | undefined
-  minor_identity?:
-    | {
-        country_of_birth?: string | undefined
-        country_of_citizenship?: string | undefined
-        country_of_tax_residence: string
-        date_of_birth: string
-        email: string
-        family_name: string
-        given_name: string
-        state: string
-        tax_id?: string | undefined
-        tax_id_type: TaxIdType
-      }
-    | undefined
-  primary_account_holder_id?: string | undefined
-  risk_tolerance?: 'conservative' | 'moderate' | 'significant_risk' | undefined
-  trading_configurations?: AccountConfigurations | undefined
-  trusted_contact?: TrustedContact | undefined
+  liquidity_needs?: 'very_important' | 'important' | 'somewhat_important' | 'does_not_matter'
+  minor_identity?: CustodialAccountMinorIdentity
+  primary_account_holder_id?: string
+  risk_tolerance?: 'conservative' | 'moderate' | 'significant_risk'
+  trading_configurations?: AccountConfigurations
+  trusted_contact?: TrustedContact
 }
 type Account = {
   account_number: string | null
-  account_type?: AccountType | undefined
-  agreements?: Agreement[] | undefined
-  allow_instant_ach?: boolean | undefined
-  cash_interest?: AccountCashInterestResponse | undefined
-  contact?: Contact | undefined
+  account_type?: AccountType
+  agreements?: Agreement[]
+  allow_instant_ach?: boolean
+  cash_interest?: AccountCashInterestResponse
+  contact?: Contact
   created_at: string
-  crypto_status?: AccountStatus | undefined
+  crypto_status?: AccountStatus
   currency: Currency
-  disclosures?: Disclosures | undefined
-  documents?: OwnerDocument[] | undefined
-  drip?: AccountDRIPResponse | undefined
-  enabled_assets?: EnabledAssetClass[] | undefined
-  fpsl?: AccountFPSLResponse | undefined
+  disclosures?: Disclosures
+  documents?: OwnerDocument[]
+  drip?: AccountDRIPResponse
+  enabled_assets?: EnabledAssetClass[]
+  fpsl?: AccountFPSLResponse
   id: string
-  identity?: Identity | undefined
-  instant_ach_blocked?: boolean | undefined
+  identity?: Identity
+  instant_ach_blocked?: boolean
   last_equity: string
-  primary_account_holder_id?: (string | null) | undefined
+  primary_account_holder_id?: string | null
   status: AccountStatus
-  trusted_contact?: TrustedContact | undefined
+  trusted_contact?: TrustedContact
 }
-type AccountCashInterestPatch = { USD?: AccountCashInterestProgram | undefined }
-type AccountFPSLPatch = { US?: AccountFPSLItem | undefined }
+type AccountCashInterestPatch = { USD?: AccountCashInterestProgram }
+type AccountFPSLPatch = { US?: AccountFPSLItem }
 type AccountUpdateRequest = {
-  agreements?: Agreement[] | undefined
-  allow_instant_ach?: boolean | undefined
-  beneficiaries?: Beneficiary[] | undefined
-  cash_interest?: AccountCashInterestPatch | undefined
-  contact?: Contact | undefined
-  disclosures?: Disclosures | undefined
-  drip?: AccountDRIPRequest | undefined
-  enabled_assets?: EnabledAssetClass[] | undefined
-  fpsl?: AccountFPSLPatch | undefined
-  identity?: Identity | undefined
-  primary_account_holder_id?: string | undefined
-  trusted_contact?: TrustedContact | undefined
+  agreements?: Agreement[]
+  allow_instant_ach?: boolean
+  beneficiaries?: Beneficiary[]
+  cash_interest?: AccountCashInterestPatch
+  contact?: Contact
+  disclosures?: Disclosures
+  drip?: AccountDRIPRequest
+  enabled_assets?: EnabledAssetClass[]
+  fpsl?: AccountFPSLPatch
+  identity?: Identity
+  primary_account_holder_id?: string
+  trusted_contact?: TrustedContact
 }
 type ACHRelationship = {
   account_id: string
   account_owner_name: string
-  bank_account_number?: string | undefined
-  bank_account_type?: 'CHECKING' | 'SAVINGS' | undefined
-  bank_routing_number?: string | undefined
+  bank_account_number?: string
+  bank_account_type?: 'CHECKING' | 'SAVINGS'
+  bank_routing_number?: string
   created_at: string
   id: string
-  nickname?: string | undefined
+  nickname?: string
   status: 'QUEUED' | 'APPROVED' | 'REJECTED' | 'PENDING' | 'CANCEL_REQUESTED'
   updated_at: string
 }
@@ -894,107 +848,107 @@ type CreateACHRelationshipRequest = {
   bank_account_number: string
   bank_account_type: 'CHECKING' | 'SAVINGS'
   bank_routing_number: string
-  instant?: boolean | undefined
-  nickname?: string | undefined
-  processor_token?: string | undefined
+  instant?: boolean
+  nickname?: string
+  processor_token?: string
 }
-type CIPResult = string
-type CIPStatus = string
+type CIPResult = 'clear' | 'consider'
+type CIPStatus = 'complete' | 'withdrawn'
 type CIPDocument = {
-  age_validation?: CIPResult | undefined
-  comprised_document?: CIPResult | undefined
-  created_at?: string | undefined
-  data_comparison?: CIPResult | undefined
-  data_comparison_breakdown?: string | undefined
-  date_of_birth?: string | undefined
-  date_of_expiry?: string | undefined
-  document_numbers?: string[] | undefined
-  document_type?: string | undefined
-  first_name?: string | undefined
-  gender?: string | undefined
+  age_validation?: CIPResult
+  comprised_document?: CIPResult
+  created_at?: string
+  data_comparison?: CIPResult
+  data_comparison_breakdown?: string
+  date_of_birth?: string
+  date_of_expiry?: string
+  document_numbers?: string[]
+  document_type?: string
+  first_name?: string
+  gender?: string
   id: string
-  image_integrity?: CIPResult | undefined
-  image_integrity_breakdown?: string | undefined
-  issuing_country?: string | undefined
-  last_name?: string | undefined
-  nationality?: string | undefined
-  police_record?: CIPStatus | undefined
-  result?: CIPResult | undefined
-  status?: CIPStatus | undefined
-  visual_authenticity?: string | undefined
+  image_integrity?: CIPResult
+  image_integrity_breakdown?: string
+  issuing_country?: string
+  last_name?: string
+  nationality?: string
+  police_record?: CIPStatus
+  result?: CIPResult
+  status?: CIPStatus
+  visual_authenticity?: string
 }
 type CIPIdentity = {
-  address?: CIPResult | undefined
-  address_breakdown?: string | undefined
-  created_at?: string | undefined
-  date_of_birth?: CIPResult | undefined
-  date_of_birth_breakdown?: string | undefined
+  address?: CIPResult
+  address_breakdown?: string
+  created_at?: string
+  date_of_birth?: CIPResult
+  date_of_birth_breakdown?: string
   id: string
-  matched_address?: CIPResult | undefined
-  matched_addresses?: string | undefined
-  result?: CIPResult | undefined
-  sources?: CIPResult | undefined
-  sources_breakdown?: string | undefined
-  status?: CIPStatus | undefined
-  tax_id?: CIPResult | undefined
-  tax_id_breakdown?: string | undefined
+  matched_address?: CIPResult
+  matched_addresses?: string
+  result?: CIPResult
+  sources?: CIPResult
+  sources_breakdown?: string
+  status?: CIPStatus
+  tax_id?: CIPResult
+  tax_id_breakdown?: string
 }
 type CIPKYC = {
-  address?: string | undefined
-  applicant_name?: string | undefined
-  approval_status?: 'approved' | 'rejected' | undefined
-  approved_at?: string | undefined
-  approved_by?: string | undefined
-  approved_reason?: string | undefined
-  check_completed_at?: string | undefined
-  check_initiated_at?: string | undefined
-  country_of_residency?: string | undefined
-  date_of_birth?: string | undefined
-  email_address?: string | undefined
+  address?: string
+  applicant_name?: string
+  approval_status?: 'approved' | 'rejected'
+  approved_at?: string
+  approved_by?: string
+  approved_reason?: string
+  check_completed_at?: string
+  check_initiated_at?: string
+  country_of_residency?: string
+  date_of_birth?: string
+  email_address?: string
   id: string
-  ip_address?: string | undefined
-  kyc_completed_at?: string | undefined
-  nationality?: string | undefined
-  postal_code?: string | undefined
-  risk_categories?: string[] | undefined
-  risk_level?: string | undefined
-  risk_score?: number | undefined
+  ip_address?: string
+  kyc_completed_at?: string
+  nationality?: string
+  postal_code?: string
+  risk_categories?: string[]
+  risk_level?: string
+  risk_score?: number
 }
 type CIPPhoto = {
-  created_at?: string | undefined
-  face_comparison?: CIPResult | undefined
-  face_comparison_breakdown?: string | undefined
+  created_at?: string
+  face_comparison?: CIPResult
+  face_comparison_breakdown?: string
   id: string
-  image_integrity?: CIPResult | undefined
-  image_integrity_breakdown?: string | undefined
-  result?: CIPResult | undefined
-  status?: 'complete' | 'withdrawn' | undefined
-  visual_authenticity?: CIPResult | undefined
-  visual_authenticity_breakdown?: string | undefined
+  image_integrity?: CIPResult
+  image_integrity_breakdown?: string
+  result?: CIPResult
+  status?: 'complete' | 'withdrawn'
+  visual_authenticity?: CIPResult
+  visual_authenticity_breakdown?: string
 }
 type CIPProvider = string
 type CIPWatchlist = {
-  adverse_media?: CIPResult | undefined
-  created_at?: string | undefined
+  adverse_media?: CIPResult
+  created_at?: string
   id: string
-  monitored_lists?: CIPResult | undefined
-  politically_exposed_person?: CIPResult | undefined
-  records?: string | undefined
-  result?: CIPResult | undefined
-  sanction?: CIPResult | undefined
-  status?: CIPStatus | undefined
+  monitored_lists?: CIPResult
+  politically_exposed_person?: CIPResult
+  records?: string
+  result?: CIPResult
+  sanction?: CIPResult
+  status?: CIPStatus
 }
 type CIPInfo = {
-  account_id?: string | undefined
-  created_at?: string | undefined
-  document?: CIPDocument | undefined
-  id?: string | undefined
-  identity?: CIPIdentity | undefined
-  kyc?: CIPKYC | undefined
-  photo?: CIPPhoto | undefined
-  provider_name?: CIPProvider[] | undefined
-  updated_at?: string | undefined
-  watchlist?: CIPWatchlist | undefined
+  account_id?: string
+  created_at?: string
+  document?: CIPDocument
+  id?: string
+  identity?: CIPIdentity
+  kyc?: CIPKYC
+  photo?: CIPPhoto
+  provider_name?: CIPProvider[]
+  updated_at?: string
+  watchlist?: CIPWatchlist
 }
 type AccountDocumentType =
   | 'account_application'
@@ -1007,56 +961,56 @@ type AccountDocumentType =
 type AccountDocument = {
   date: string
   id: string
-  name?: string | undefined
-  sub_type?: string | undefined
+  name?: string
+  sub_type?: string
   type: AccountDocumentType
 }
-type OnfidoSDKOutcome = string
-type OptionsApprovalRequest = { level?: 1 | 2 | 3 | undefined }
+type OnfidoSDKOutcome = 'NOT_STARTED' | 'USER_EXITED' | 'SDK_ERROR' | 'USER_COMPLETED'
+type OptionsApprovalRequest = { level?: 1 | 2 | 3 }
 type OptionsApprovalStatus = 'PENDING' | 'APPROVED' | 'LOWER_LEVEL_APPROVED' | 'REJECTED'
 type OptionsApprovalResponse = {
-  account_id?: string | undefined
-  approved_level?: 0 | 1 | 2 | 3 | undefined
-  created_at?: string | undefined
-  id?: string | undefined
-  requested_level?: 0 | 1 | 2 | 3 | undefined
-  requester?: 'CORRESPONDENT' | 'ALPACA_ADMIN' | undefined
-  status?: OptionsApprovalStatus | undefined
-  updated_at?: string | undefined
+  account_id?: string
+  approved_level?: 0 | 1 | 2 | 3
+  created_at?: string
+  id?: string
+  requested_level?: 0 | 1 | 2 | 3
+  requester?: 'CORRESPONDENT' | 'ALPACA_ADMIN'
+  status?: OptionsApprovalStatus
+  updated_at?: string
 }
 type BankAdditionalFields = {
-  intermediary_bank1_bic?: string | undefined
-  intermediary_bank2_bic?: string | undefined
-  intermediary_bank3_bic?: string | undefined
+  intermediary_bank1_bic?: string
+  intermediary_bank2_bic?: string
+  intermediary_bank3_bic?: string
 }
 type Bank = {
-  account_id?: string | undefined
+  account_id?: string
   account_number: string
   bank_code: string
   bank_code_type: 'ABA' | 'BIC'
-  city?: string | undefined
-  country?: string | undefined
+  city?: string
+  country?: string
   created_at: string
-  extra_fields?: BankAdditionalFields | undefined
+  extra_fields?: BankAdditionalFields
   id: string
   name: string
-  postal_code?: string | undefined
-  state_province?: string | undefined
-  status?: 'QUEUED' | 'SENT_TO_CLEARING' | 'APPROVED' | 'REJECTED' | 'CANCELED' | undefined
-  street_address?: string | undefined
+  postal_code?: string
+  state_province?: string
+  status?: 'QUEUED' | 'SENT_TO_CLEARING' | 'APPROVED' | 'REJECTED' | 'CANCELED'
+  street_address?: string
   updated_at: string
 }
 type CreateBankRequest = {
   account_number: string
   bank_code: string
   bank_code_type: 'ABA' | 'BIC'
-  city?: string | undefined
-  country?: string | undefined
-  extra_fields?: BankAdditionalFields | undefined
+  city?: string
+  country?: string
+  extra_fields?: BankAdditionalFields
   name: string
-  postal_code?: string | undefined
-  state_province?: string | undefined
-  street_address?: string | undefined
+  postal_code?: string
+  state_province?: string
+  street_address?: string
 }
 type TokenizationNetwork =
   | 'arbitrum'
@@ -1072,12 +1026,13 @@ type TokenizationNetwork =
   | 'ton'
   | 'tron'
 type TokenizationMintCallback = {
-  client_account_id?: string | undefined
-  client_external_account_id?: string | undefined
-  network?: TokenizationNetwork | undefined
+  client_account_id?: string
+  client_external_account_id?: string
+  client_id?: string
+  network?: TokenizationNetwork
   tokenization_request_id: string
   tx_hash: string
-  wallet_address?: string | undefined
+  wallet_address?: string
 }
 type TokenizationIssuer =
   | 'binance'
@@ -1091,28 +1046,31 @@ type TokenizationRequestStatus = 'pending' | 'rejected' | 'completed'
 type TokenizationTransferStatus = 'pending' | 'completed' | 'rejected'
 type TokenizationRequestType = 'mint' | 'redeem'
 type TokenizationRequest = {
-  client_account_id?: string | undefined
-  client_external_account_id?: string | undefined
-  client_request_id?: string | undefined
+  account?: string
+  client_account_id?: string
+  client_external_account_id?: string
+  client_request_id?: string
   created_at: string
-  fees?: (string | null) | undefined
+  fees?: string | null
   issuer: TokenizationIssuer
-  issuer_request_id?: (string | null) | undefined
+  issuer_account?: string
+  issuer_request_id?: string | null
   network: TokenizationNetwork
   qty: string
   status: TokenizationRequestStatus
   token_symbol: string
   tokenization_request_id: string
-  transfer_status?: TokenizationTransferStatus | undefined
-  tx_hash?: (string | null) | undefined
+  transfer_status?: TokenizationTransferStatus
+  tx_hash?: string | null
   type: TokenizationRequestType
   underlying_symbol: string
-  updated_at?: (string | null) | undefined
+  updated_at?: string | null
   wallet_address: string
 }
 type TokenizationRedeemRequest = {
-  client_account_id?: string | undefined
-  client_external_account_id?: string | undefined
+  client_account_id?: string
+  client_external_account_id?: string
+  client_id?: string
   issuer_request_id: string
   network: TokenizationNetwork
   qty: string
@@ -1136,7 +1094,7 @@ type TokenizationRedeemResponse = {
   wallet_address: string
 }
 type TokenizationMintRequest = {
-  client_request_id?: string | undefined
+  client_request_id?: string
   issuer: TokenizationIssuer
   network: TokenizationNetwork
   qty: string
@@ -1144,7 +1102,7 @@ type TokenizationMintRequest = {
   wallet_address: string
 }
 type TokenizationMintResponse = {
-  client_request_id?: string | undefined
+  client_request_id?: string
   created_at: string
   issuer: TokenizationIssuer
   network: TokenizationNetwork
@@ -1156,12 +1114,12 @@ type TokenizationMintResponse = {
 }
 type TransferDirection = 'INCOMING' | 'OUTGOING'
 type TransferIRADetails = {
-  distribution_reason?: string | undefined
-  fed_withholding_amount?: string | undefined
-  fed_withholding_pct?: string | undefined
-  state_withholding_amount?: string | undefined
-  state_withholding_pct?: string | undefined
-  tax_year?: string | undefined
+  distribution_reason?: string
+  fed_withholding_amount?: string
+  fed_withholding_pct?: string
+  state_withholding_amount?: string
+  state_withholding_pct?: string
+  tax_year?: string
 }
 type TransferStatus =
   | 'QUEUED'
@@ -1176,68 +1134,64 @@ type TransferStatus =
 type TransferType = 'ach' | 'wire'
 type Transfer = {
   account_id: string
-  additional_information?: (string | null) | undefined
+  additional_information?: string | null
   amount: string
-  bank_id?: string | undefined
+  bank_id?: string
   created_at: string
   direction: TransferDirection
-  expires_at?: string | undefined
-  fee?: (string | null) | undefined
-  fee_payment_method?: (string | null) | undefined
-  hold_until?: string | undefined
+  expires_at?: string
+  fee?: string | null
+  fee_payment_method?: string | null
+  hold_until?: string
   id: string
-  instant_amount?: string | undefined
-  ira?: TransferIRADetails | undefined
-  reason?: (string | null) | undefined
-  relationship_id?: string | undefined
-  requested_amount?: (string | null) | undefined
+  instant_amount?: string
+  ira?: TransferIRADetails
+  reason?: string | null
+  relationship_id?: string
+  requested_amount?: string | null
   status: TransferStatus
   type: TransferType
-  updated_at?: string | undefined
+  updated_at?: string
 }
-type FeePaymentMethod = string
-type TransferIRATaxWithholding = { fed_pct?: string | undefined; state_pct?: string | undefined }
+type FeePaymentMethod = 'user' | 'invoice'
+type TransferIRATaxWithholding = { fed_pct?: string; state_pct?: string }
 type TransferIRA = {
-  distribution_reason?: string | undefined
-  tax_withholding?: TransferIRATaxWithholding | undefined
-  tax_year?: string | undefined
+  distribution_reason?: string
+  tax_withholding?: TransferIRATaxWithholding
+  tax_year?: string
 }
 type CreateTransferRequest = {
-  additional_information?: (string | null) | undefined
+  additional_information?: string | null
   amount: string
-  bank_id?: string | undefined
+  bank_id?: string
   direction: TransferDirection
-  fee_payment_method?: FeePaymentMethod | undefined
-  ira?: TransferIRA | undefined
-  relationship_id?: string | undefined
+  fee_payment_method?: FeePaymentMethod
+  ira?: TransferIRA
+  relationship_id?: string
   transfer_type: TransferType
 }
-type CryptoWallet = {
-  address?: string | undefined
-  chain?: string | undefined
-  created_at?: string | undefined
-}
+type CryptoWallet = { address?: string; chain?: string; created_at?: string }
 type CryptoTransferStatus = 'PROCESSING' | 'FAILED' | 'COMPLETE'
 type CryptoTransfer = {
-  amount?: string | undefined
-  asset?: string | undefined
-  chain?: string | undefined
-  created_at?: string | undefined
-  direction?: TransferDirection | undefined
-  fees?: string | undefined
-  from_address?: string | undefined
-  id?: string | undefined
-  network_fee?: string | undefined
-  status?: CryptoTransferStatus | undefined
-  to_address?: string | undefined
-  tx_hash?: string | undefined
-  usd_value?: string | undefined
+  amount?: string
+  asset?: string
+  chain?: string
+  created_at?: string
+  direction?: TransferDirection
+  fees?: string
+  from_address?: string
+  id?: string
+  network_fee?: string
+  status?: CryptoTransferStatus
+  to_address?: string
+  tx_hash?: string
+  usd_value?: string
 }
 type CreateCryptoTransferRequest = {
   address: string
   amount: string
   asset: string
-  chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB' | undefined
+  chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB'
 }
 type TravelRuleValidationErrorCode =
   | 'INVALID_DATA'
@@ -1249,13 +1203,13 @@ type TravelRuleFieldOption = { description: string; value: string }
 type TravelRuleRequiredField = {
   description: string
   field: string
-  options?: (TravelRuleFieldOption[] | null) | undefined
+  options?: TravelRuleFieldOption[] | null
   value_type: 'string' | 'bool'
 }
 type TravelRuleNextAction = {
   description: string
   name: string
-  required_fields?: TravelRuleRequiredField[] | undefined
+  required_fields?: TravelRuleRequiredField[]
   type: 'REQUIRED' | 'ONE_OF'
 }
 type TravelRuleValidationError = {
@@ -1266,105 +1220,30 @@ type TravelRuleValidationError = {
 type WalletError = { message: string }
 type TravelRuleErrorResponse = TravelRuleValidationError | WalletError
 type TravelRuleManualEntry = { vasp_name: string; vasp_website: string }
-type WhitelistedAddress = {
-  address?: string | undefined
-  asset?: string | undefined
-  chain?: string | undefined
-  created_at?: string | undefined
-  id?: string | undefined
-  status?: 'APPROVED' | 'PENDING' | undefined
-  travel_rule_info?:
-    | {
-        beneficiary_country_of_residence?: string | undefined
-        beneficiary_entity_name?: string | undefined
-        beneficiary_family_name?: string | undefined
-        beneficiary_geographic_address_building_number?: string | undefined
-        beneficiary_geographic_address_country?: string | undefined
-        beneficiary_geographic_address_post_code?: string | undefined
-        beneficiary_geographic_address_street_name?: string | undefined
-        beneficiary_geographic_address_town_name?: string | undefined
-        beneficiary_given_name?: string | undefined
-        beneficiary_is_self_hosted?: boolean | undefined
-        beneficiary_manual_entry?: TravelRuleManualEntry | undefined
-        beneficiary_vasp_id?: string | undefined
-      }
-    | undefined
-}
 type TravelRuleInfo = {
-  beneficiary_country_of_residence?: string | undefined
-  beneficiary_entity_name?: string | undefined
-  beneficiary_family_name?: string | undefined
-  beneficiary_geographic_address_building_number?: string | undefined
-  beneficiary_geographic_address_country?: string | undefined
-  beneficiary_geographic_address_post_code?: string | undefined
-  beneficiary_geographic_address_street_name?: string | undefined
-  beneficiary_geographic_address_town_name?: string | undefined
-  beneficiary_given_name?: string | undefined
-  beneficiary_is_self_hosted?: boolean | undefined
-  beneficiary_manual_entry?: TravelRuleManualEntry | undefined
-  beneficiary_vasp_id?: string | undefined
+  beneficiary_country_of_residence?: string
+  beneficiary_entity_name?: string
+  beneficiary_family_name?: string
+  beneficiary_geographic_address_building_number?: string
+  beneficiary_geographic_address_country?: string
+  beneficiary_geographic_address_post_code?: string
+  beneficiary_geographic_address_street_name?: string
+  beneficiary_geographic_address_town_name?: string
+  beneficiary_given_name?: string
+  beneficiary_is_self_hosted?: boolean
+  beneficiary_manual_entry?: TravelRuleManualEntry
+  beneficiary_vasp_id?: string
+}
+type WhitelistedAddress = {
+  address?: string
+  asset?: string
+  chain?: string
+  created_at?: string
+  id?: string
+  status?: 'APPROVED' | 'PENDING'
+  travel_rule_info?: TravelRuleInfo
 }
 type UpdateWhitelistedAddressTravelRuleInfoRequest = { travel_rule_info: TravelRuleInfo }
-type ActivityTypeFilter =
-  | 'ACATC'
-  | 'ACATS'
-  | 'ALLOC'
-  | 'CFEE'
-  | 'CGD'
-  | 'CIL'
-  | 'CSD'
-  | 'CSR'
-  | 'CSW'
-  | 'DIV'
-  | 'DIVCGL'
-  | 'DIVCGS'
-  | 'DIVFEE'
-  | 'DIVFT'
-  | 'DIVNRA'
-  | 'DIVROC'
-  | 'DIVTW'
-  | 'DIVTXEX'
-  | 'DIVWH'
-  | 'DVF'
-  | 'ECEXP'
-  | 'EXTRD'
-  | 'FEE'
-  | 'FIMAT'
-  | 'FXCNV'
-  | 'FXTRD'
-  | 'INT'
-  | 'INTNRA'
-  | 'INTTW'
-  | 'INVPNL'
-  | 'JNL'
-  | 'JNLC'
-  | 'JNLS'
-  | 'MA'
-  | 'MEM'
-  | 'NC'
-  | 'OCT'
-  | 'OPASN'
-  | 'OPCA'
-  | 'OPCSH'
-  | 'OPEXC'
-  | 'OPEXP'
-  | 'OPTRD'
-  | 'PTC'
-  | 'PTR'
-  | 'REO'
-  | 'REORG'
-  | 'SC'
-  | 'SPIN'
-  | 'SPLIT'
-  | 'SUB'
-  | 'SWP'
-  | 'TRD'
-  | 'VOF'
-  | 'WH'
-  | 'FOPT'
-  | 'FILL'
-  | 'MISC'
-  | 'TRANS'
 type ActivityType =
   | 'FILL'
   | 'ACATC'
@@ -1426,20 +1305,125 @@ type ActivityType =
   | 'WH'
   | 'FOPT'
   | 'OCT'
-type Activity = {
-  account_id?: string | undefined
-  activity_type?: ActivityType | undefined
-  id?: string | undefined
+type OrderStatus =
+  | 'new'
+  | 'partially_filled'
+  | 'filled'
+  | 'done_for_day'
+  | 'canceled'
+  | 'expired'
+  | 'replaced'
+  | 'pending_cancel'
+  | 'pending_replace'
+  | 'accepted'
+  | 'pending_new'
+  | 'accepted_for_bidding'
+  | 'stopped'
+  | 'rejected'
+  | 'suspended'
+  | 'calculated'
+type TradeActivitySide = 'buy' | 'sell' | 'sell_short'
+type TradeActivity = {
+  cum_qty?: string
+  leaves_qty?: string
+  order_id?: string
+  order_status?: OrderStatus
+  price?: string
+  qty?: string
+  side?: TradeActivitySide
+  symbol?: string
+  transaction_time?: string
+  type?: 'fill' | 'partial_fill'
 }
+type ActivitySubType = string
+type NonTradeActivity = {
+  activity_sub_type?: ActivitySubType
+  created_at?: string
+  currency?: string
+  cusip?: string
+  date?: string
+  description?: string
+  group_id?: string
+  net_amount?: string
+  per_share_amount?: string
+  qty?: string
+  status?: 'executed' | 'correct' | 'canceled'
+  symbol?: string
+  transfer_id?: string
+}
+type Activity = { account_id?: string; activity_type?: ActivityType; id?: string } & (
+  | TradeActivity
+  | NonTradeActivity
+)
+type ActivityTypeFilter =
+  | 'ACATC'
+  | 'ACATS'
+  | 'ALLOC'
+  | 'CFEE'
+  | 'CGD'
+  | 'CIL'
+  | 'CSD'
+  | 'CSR'
+  | 'CSW'
+  | 'DIV'
+  | 'DIVCGL'
+  | 'DIVCGS'
+  | 'DIVFEE'
+  | 'DIVFT'
+  | 'DIVNRA'
+  | 'DIVROC'
+  | 'DIVTW'
+  | 'DIVTXEX'
+  | 'DIVWH'
+  | 'DVF'
+  | 'ECEXP'
+  | 'EXTRD'
+  | 'FEE'
+  | 'FIMAT'
+  | 'FXCNV'
+  | 'FXTRD'
+  | 'INT'
+  | 'INTNRA'
+  | 'INTTW'
+  | 'INVPNL'
+  | 'JNL'
+  | 'JNLC'
+  | 'JNLS'
+  | 'MA'
+  | 'MEM'
+  | 'NC'
+  | 'OCT'
+  | 'OPASN'
+  | 'OPCA'
+  | 'OPCSH'
+  | 'OPEXC'
+  | 'OPEXP'
+  | 'OPTRD'
+  | 'PTC'
+  | 'PTR'
+  | 'REO'
+  | 'REORG'
+  | 'SC'
+  | 'SPIN'
+  | 'SPLIT'
+  | 'SUB'
+  | 'SWP'
+  | 'TRD'
+  | 'VOF'
+  | 'WH'
+  | 'FOPT'
+  | 'FILL'
+  | 'MISC'
+  | 'TRANS'
 type OvercontributedIRAAccount = {
-  account_id?: string | undefined
-  tax_year?: number | undefined
-  total_contribution_amount?: number | undefined
+  account_id?: string
+  tax_year?: number
+  total_contribution_amount?: number
 }
 type NextPageToken = string | null
 type OptionsApprovalsList = {
-  next_page_token?: NextPageToken | undefined
-  options_approvals?: OptionsApprovalResponse[] | undefined
+  next_page_token?: NextPageToken
+  options_approvals?: OptionsApprovalResponse[]
 }
 type PartyAgreementType =
   | 'margin_agreement'
@@ -1454,9 +1438,9 @@ type CreatePartyAgreementRequest = {
   agreement: PartyAgreementType
   ip_address: string
   party_id: string
-  revision?: string | undefined
+  revision?: string
   signed_at: string
-  signer_party_id?: string | undefined
+  signer_party_id?: string
 }
 type PerAccountAgreementType =
   | 'account_agreement'
@@ -1472,9 +1456,9 @@ type CreateAccountAgreementRequest = {
   agreement: PerAccountAgreementType
   ip_address: string
   party_id: string
-  revision?: string | undefined
+  revision?: string
   signed_at: string
-  signer_party_id?: string | undefined
+  signer_party_id?: string
 }
 type CreateAgreementRequest = CreatePartyAgreementRequest | CreateAccountAgreementRequest
 type SignedAgreementType =
@@ -1495,13 +1479,13 @@ type SignedAgreementType =
   | 'etc_agreement'
   | 'joint_account_agreement'
 type SignedAgreement = {
-  account_id?: string | undefined
+  account_id?: string
   agreement: SignedAgreementType
   ip_address: string
   party_id: string
-  revision?: string | undefined
+  revision?: string
   signed_at: string
-  signer_party_id?: string | undefined
+  signer_party_id?: string
 }
 type PartyErrorResponse = {
   error:
@@ -1514,8 +1498,8 @@ type PartyErrorResponse = {
     | 'invalid_party_id'
     | 'email_in_use'
     | 'rate_limited'
-  error_description?: string | undefined
-  fields?: { error?: string | undefined; name: string }[] | undefined
+  error_description?: string
+  fields?: { error?: string; name: string }[]
 }
 type AssetClass = 'us_equity' | 'us_option' | 'us_index' | 'crypto' | 'crypto_perp' | 'ipo'
 type Exchange =
@@ -1533,41 +1517,35 @@ type Exchange =
   | 'ASCX'
   | 'INDEX'
 type Asset = {
-  attributes?:
-    | (
-        | 'ptp_no_exception'
-        | 'ptp_with_exception'
-        | 'ipo'
-        | 'has_options'
-        | 'options_late_close'
-        | 'fractional_eh_enabled'
-        | 'overnight_tradable'
-        | 'overnight_halted'
-      )[]
-    | undefined
-  borrow_status?: 'easy_to_borrow' | 'hard_to_borrow' | undefined
+  attributes?: (
+    | 'ptp_no_exception'
+    | 'ptp_with_exception'
+    | 'ipo'
+    | 'has_options'
+    | 'options_late_close'
+    | 'fractional_eh_enabled'
+    | 'overnight_tradable'
+    | 'overnight_halted'
+  )[]
+  borrow_status?: 'easy_to_borrow' | 'hard_to_borrow'
   class: AssetClass
   exchange: Exchange
   fractionable: boolean
   id: string
-  maintenance_margin_requirement?: number | undefined
+  maintenance_margin_requirement?: number
   margin_requirement_long: string
   margin_requirement_short: string
   marginable: boolean
-  min_order_size?: string | undefined
-  min_trade_increment?: string | undefined
+  min_order_size?: string
+  min_trade_increment?: string
   name: string
-  price_increment?: string | undefined
+  price_increment?: string
   shortable: boolean
   status: 'active' | 'inactive'
   symbol: string
   tradable: boolean
 }
-type AssetEntryRequirements = {
-  regt_long?: string | undefined
-  regt_short?: string | undefined
-  symbol: string
-}
+type AssetEntryRequirements = { regt_long?: string; regt_short?: string; symbol: string }
 type BondStatus = 'outstanding' | 'matured' | 'pre_issuance'
 type CallType = 'ordinary' | 'make_whole' | 'regulatory' | 'special'
 type CouponFrequency = 'annual' | 'semi_annual' | 'quarterly' | 'monthly' | 'zero'
@@ -1575,14 +1553,14 @@ type CouponType = 'fixed' | 'floating' | 'zero'
 type DayCount = 'A/360' | 'A/365' | '30/360' | '30/365' | 'A/A' | '30E/360' | 'B/252' | 'A/364'
 type SpOutlook = 'positive' | 'negative' | 'developing' | 'stable' | 'not_rated' | 'not_meaningful'
 type UsCorporate = {
-  accrued_interest?: number | undefined
+  accrued_interest?: number
   bond_status: BondStatus
-  call_type?: CallType | undefined
+  call_type?: CallType
   callable: boolean
-  close_price?: number | undefined
-  close_price_date?: string | undefined
-  close_yield_to_maturity?: number | undefined
-  close_yield_to_worst?: number | undefined
+  close_price?: number
+  close_price_date?: string
+  close_yield_to_maturity?: number
+  close_yield_to_worst?: number
   convertible: boolean
   country_domicile: string
   coupon: number
@@ -1593,7 +1571,7 @@ type UsCorporate = {
   day_count: DayCount
   description: string
   description_short: string
-  first_coupon_date?: string | undefined
+  first_coupon_date?: string
   fractionable: boolean
   isin: string
   issue_date: string
@@ -1601,36 +1579,36 @@ type UsCorporate = {
   issue_price: number
   issue_size: number
   issuer: string
-  last_coupon_date?: string | undefined
-  liquidity_institutional_aggregate?: number | undefined
-  liquidity_institutional_buy?: number | undefined
-  liquidity_institutional_sell?: number | undefined
-  liquidity_micro_aggregate?: number | undefined
-  liquidity_micro_buy?: number | undefined
-  liquidity_micro_sell?: number | undefined
-  liquidity_retail_aggregate?: number | undefined
-  liquidity_retail_buy?: number | undefined
-  liquidity_retail_sell?: number | undefined
+  last_coupon_date?: string
+  liquidity_institutional_aggregate?: number
+  liquidity_institutional_buy?: number
+  liquidity_institutional_sell?: number
+  liquidity_micro_aggregate?: number
+  liquidity_micro_buy?: number
+  liquidity_micro_sell?: number
+  liquidity_retail_aggregate?: number
+  liquidity_retail_buy?: number
+  liquidity_retail_sell?: number
   marginable: boolean
-  maturity_date?: string | undefined
-  next_call_date?: string | undefined
-  next_call_price?: number | undefined
-  next_coupon_date?: string | undefined
+  maturity_date?: string
+  next_call_date?: string
+  next_call_price?: number
+  next_coupon_date?: string
   par_value: number
   perpetual: boolean
   puttable: boolean
   reg_s: boolean
-  reissue_date?: string | undefined
-  reissue_price?: number | undefined
-  reissue_size?: number | undefined
+  reissue_date?: string
+  reissue_price?: number
+  reissue_size?: number
   sector: string
   seniority: string
-  sp_creditwatch?: string | undefined
-  sp_creditwatch_date?: string | undefined
-  sp_outlook?: SpOutlook | undefined
-  sp_outlook_date?: string | undefined
-  sp_rating?: string | undefined
-  sp_rating_date?: string | undefined
+  sp_creditwatch?: string
+  sp_creditwatch_date?: string
+  sp_outlook?: SpOutlook
+  sp_outlook_date?: string
+  sp_rating?: string
+  sp_rating_date?: string
   ticker: string
   tradable: boolean
 }
@@ -1638,23 +1616,23 @@ type UsCorporatesResp = { us_corporates: UsCorporate[] }
 type TreasurySubtype = 'bond' | 'bill' | 'note' | 'strips' | 'tips' | 'floating'
 type UsTreasury = {
   bond_status: BondStatus
-  close_price?: number | undefined
-  close_price_date?: string | undefined
-  close_yield_to_maturity?: number | undefined
-  close_yield_to_worst?: number | undefined
+  close_price?: number
+  close_price_date?: string
+  close_yield_to_maturity?: number
+  close_yield_to_worst?: number
   coupon: number
   coupon_frequency: CouponFrequency
   coupon_type: CouponType
   cusip: string
   description: string
   description_short: string
-  first_coupon_date?: string | undefined
+  first_coupon_date?: string
   fractionable: boolean
   isin: string
   issue_date: string
-  last_coupon_date?: string | undefined
+  last_coupon_date?: string
   maturity_date: string
-  next_coupon_date?: string | undefined
+  next_coupon_date?: string
   subtype: TreasurySubtype
   tradable: boolean
 }
@@ -1668,23 +1646,19 @@ type LegacyCalendarDay = {
   settlement_date: string
 }
 type LegacyPublicCalendarResp = LegacyCalendarDay[]
-type APRTierDetails = {
-  as_of?: string | undefined
-  total_accounts?: number | undefined
-  total_balance?: string | undefined
-}
+type APRTierDetails = { as_of?: string; total_accounts?: number; total_balance?: string }
 type APRTier = {
-  account_rate_bps?: number | undefined
-  correspondent_rate_bps?: number | undefined
-  created_at?: string | undefined
-  currency?: string | undefined
-  details?: APRTierDetails | undefined
-  id?: string | undefined
-  is_default?: boolean | undefined
-  name?: string | undefined
-  updated_at?: string | undefined
+  account_rate_bps?: number
+  correspondent_rate_bps?: number
+  created_at?: string
+  currency?: string
+  details?: APRTierDetails
+  id?: string
+  is_default?: boolean
+  name?: string
+  updated_at?: string
 }
-type ListAPRTiersResponse = { apr_tiers?: APRTier[] | undefined }
+type ListAPRTiersResponse = { apr_tiers?: APRTier[] }
 type LegacyClock = { is_open: boolean; next_close: string; next_open: string; timestamp: string }
 type AnnouncementCASubType =
   | 'cash'
@@ -1716,149 +1690,40 @@ type Announcement = {
 }
 type CountryInfo = {
   crypto_risk_rating: 'low' | 'medium' | 'high' | 'restricted' | 'prohibited'
-  crypto_supported_states?: string[] | undefined
+  crypto_supported_states?: string[]
   full_name: string
   securities_risk_rating: 'low' | 'medium' | 'high' | 'restricted' | 'prohibited'
 }
-type CountryInfos = { [x: string]: CountryInfo }
-type RestrictToLiquidationReasons = {
-  ach_return?: boolean | undefined
-  position_to_equity_ratio?: boolean | undefined
-  unspecified?: boolean | undefined
-}
-type AdminConfigurationsEvent = {
-  acct_daily_transfer_limit?: { from?: string | undefined; to?: string | undefined } | undefined
-  allow_instant_ach?: boolean | undefined
-  disable_algodash_access?: boolean | undefined
-  disable_api_key?: boolean | undefined
-  disable_crypto?: boolean | undefined
-  disable_day_trading?: boolean | undefined
-  disable_fractional?: boolean | undefined
-  disable_shorting?: boolean | undefined
-  incoming_transfers_blocked?: boolean | undefined
-  max_margin_multiplier?: { from?: string | undefined; to?: string | undefined } | undefined
-  max_options_trading_level?: { from?: string | undefined; to?: string | undefined } | undefined
-  outgoing_transfers_blocked?: boolean | undefined
-  restrict_to_liquidation_reasons?: RestrictToLiquidationReasons | undefined
-}
-type AccountCashInterestEvent = {
-  apr_tier_name_from?: string | undefined
-  apr_tier_name_to?: string | undefined
-  currency?: string | undefined
-  status_from?: string | undefined
-  status_to?: string | undefined
-}
-type AccountFPSLEvent = {
-  US?:
-    | {
-        status_from?: string | undefined
-        status_to?: string | undefined
-        tier_from?: string | undefined
-        tier_to?: string | undefined
-      }
-    | undefined
-}
-type OptionsApprovalEvent = {
-  approved_level_from?: number | undefined
-  approved_level_to?: number | undefined
-}
-type AccountStatusEvent = {
-  account_blocked?: boolean | undefined
-  account_id: string
-  account_number?: string | undefined
-  admin_configurations?: AdminConfigurationsEvent | undefined
-  at: string
-  cash_interest?: AccountCashInterestEvent | undefined
-  crypto_status_from?: string | undefined
-  crypto_status_to?: string | undefined
-  event_id?: number | undefined
-  event_ulid: string
-  fpsl?: AccountFPSLEvent | undefined
-  kyc_results?: KYCResults | undefined
-  options?: OptionsApprovalEvent | undefined
-  reason?: string | undefined
-  status_from?: string | undefined
-  status_to?: string | undefined
-  trading_blocked?: boolean | undefined
-}
-type JournalEntryType = 'JNLC' | 'JNLS'
-type JournalStatus =
-  | 'pending'
-  | 'canceled'
-  | 'executed'
-  | 'activity_created'
-  | 'queued'
-  | 'rejected'
-  | 'deleted'
-  | 'refused'
-  | 'sent_to_clearing'
-  | 'correct'
-type JournalStatusFrom = JournalStatus | ''
-type JournalStatusEvent = {
-  at: string
-  entry_type: JournalEntryType
-  event_id?: number | undefined
-  event_ulid: string
-  journal_id: string
-  status_from: JournalStatusFrom
-  status_to: JournalStatus
-}
-type NonTradeActivityEvent = {
-  account_id: string
-  at: string
-  cusip?: string | undefined
-  description: string
-  entry_type: string
-  event_id?: number | undefined
-  event_ulid: string
-  id: string
-  net_amount: number
-  per_share_amount?: number | undefined
-  price?: string | undefined
-  qty?: number | undefined
-  settle_date: string
-  status?: 'executed' | 'correct' | 'canceled' | 'pending' | undefined
-  symbol?: string | undefined
-  system_date: string
-}
-type TransferStatusFrom = TransferStatus | ''
-type TransferStatusEvent = {
-  account_id: string
-  at: string
-  event_id?: number | undefined
-  event_ulid: string
-  status_from: TransferStatusFrom
-  status_to: TransferStatus
-  transfer_id: string
-}
+type CountryInfos = { [key: string]: CountryInfo }
+type FPSLInterest = { customer: string; partner: string }
 type FPSLAnalyticsLoansResponse = {
   account_number: string
   in_progress_lending_activities: bigint
-  interest: { customer: string; partner: string }
+  interest: FPSLInterest
   total_lending_activities: bigint
 }
-type FPSLError = { message?: string | undefined }
+type FPSLError = { message?: string }
 type FPSLLoan = {
   account_id: string
   account_number: string
   collateral: string
   correspondent: string
   date: string
-  interest?: { customer: string; partner: string } | undefined
+  interest?: FPSLInterest
   market_value: string
   quantity: bigint
   symbol: string
-  updated_at?: string | undefined
+  updated_at?: string
 }
 type ListFPSLLoansResponse = { loans: FPSLLoan[]; next_page_token: string | null }
 type FPSLTier = {
-  created_at?: string | undefined
-  customer_split?: number | undefined
-  id?: string | undefined
-  market?: string | undefined
-  partner_split?: number | undefined
-  tier_name?: string | undefined
-  updated_at?: string | undefined
+  created_at?: string
+  customer_split?: number
+  id?: string
+  market?: string
+  partner_split?: number
+  tier_name?: string
+  updated_at?: string
 }
 type ListSortBy = 'created_at' | 'amount' | 'deadline'
 type SortOrder = 'ASC' | 'DESC'
@@ -1889,9 +1754,9 @@ type InstantFunding = {
 }
 type CreateIFTransferRequest = { account_no: string; amount: string; source_account_no: string }
 type CorrespondentLimit = {
-  amount_available?: string | undefined
-  amount_in_use?: string | undefined
-  amount_limit?: string | undefined
+  amount_available?: string
+  amount_in_use?: string
+  amount_limit?: string
 }
 type AccountLimit = {
   account_no: string
@@ -1902,7 +1767,7 @@ type AccountLimit = {
 type ReportsResponse = {
   account_no: string
   deadline: string
-  instant_funding_transfers?: InstantFunding[] | undefined
+  instant_funding_transfers?: InstantFunding[]
   system_date: string
   total_amount_owed: string
   total_interest_penalty: string
@@ -1910,56 +1775,53 @@ type ReportsResponse = {
 type JITAssetClass = 'crypto' | 'us_equity'
 type SettlementStatus = 'PENDING' | 'AWAITING_ADDITIONAL_FUNDS' | 'COMPLETED' | 'FAILED'
 type SettlementResponse = {
-  additional_info?: string | undefined
-  asset_class?: JITAssetClass | undefined
-  completed_at?: string | undefined
+  additional_info?: string
+  asset_class?: JITAssetClass
+  completed_at?: string
   created_at: string
-  currency?: string | undefined
+  currency?: string
   id: string
-  interest_amount?: string | undefined
-  reason?: string | undefined
-  source_account_number?: string | undefined
+  interest_amount?: string
+  reason?: string
+  source_account_number?: string
   status: SettlementStatus
   total_amount: string
   updated_at: string
 }
 type SettlementsResponse = { settlements: SettlementResponse[] }
 type TransmitterInfo = {
-  originator_bank_account_number?: string | undefined
-  originator_bank_name?: string | undefined
-  originator_city?: string | undefined
-  originator_country?: string | undefined
-  originator_full_name?: string | undefined
-  originator_postal_code?: string | undefined
-  originator_state?: string | undefined
-  originator_street_address?: string | undefined
-  other_identifying_information?: string | undefined
+  originator_bank_account_number?: string
+  originator_bank_name?: string
+  originator_city?: string
+  originator_country?: string
+  originator_full_name?: string
+  originator_postal_code?: string
+  originator_state?: string
+  originator_street_address?: string
+  other_identifying_information?: string
 }
 type SettlementTransfer = { instant_transfer_id: string; transmitter_info: TransmitterInfo }
-type CreateSettlementRequest = {
-  additional_info?: string | undefined
-  transfers: SettlementTransfer[]
-}
+type CreateSettlementRequest = { additional_info?: string; transfers: SettlementTransfer[] }
 type IPOOffering = {
-  anticipated_shares?: bigint | undefined
+  anticipated_shares?: bigint
   availability: 'available' | 'not_available' | 'closed'
-  cusip_id?: string | undefined
-  description?: string | undefined
+  cusip_id?: string
+  description?: string
   ipo_reference: string
-  logo_small?: string | undefined
+  logo_small?: string
   max_price: string
-  max_ticket_size?: string | undefined
+  max_ticket_size?: string
   min_price: string
-  min_ticket_size?: string | undefined
+  min_ticket_size?: string
   name: string
   no_new_orders: boolean
   offering_type: string
-  prospectus_url?: string | undefined
-  settlement_date?: string | undefined
-  ticker_symbol?: string | undefined
-  trade_date?: string | undefined
-  underwriters?: string[] | undefined
-  unit_step_size?: string | undefined
+  prospectus_url?: string
+  settlement_date?: string
+  ticker_symbol?: string
+  trade_date?: string
+  underwriters?: string[]
+  unit_step_size?: string
 }
 type IPOOfferingListResponse = { data: IPOOffering[]; next_page_token: string | null }
 type IPOOfferingResponse = { data: IPOOffering }
@@ -1970,12 +1832,23 @@ type SettlementAccount = {
 }
 type CreateJITSettlementRequest = {
   accounts: SettlementAccount[]
-  additional_info?: string | undefined
+  additional_info?: string
   asset_class: JITAssetClass
   currency: string
 }
-type JNLC = {
-  created_at?: string | undefined
+type JournalStatus =
+  | 'pending'
+  | 'canceled'
+  | 'executed'
+  | 'activity_created'
+  | 'queued'
+  | 'rejected'
+  | 'deleted'
+  | 'refused'
+  | 'sent_to_clearing'
+  | 'correct'
+type JournalBase = {
+  created_at?: string
   currency: string
   description: string
   from_account: string
@@ -1988,118 +1861,59 @@ type JNLC = {
   symbol: string | null
   system_date: string | null
   to_account: string
-  transmitter_info?: TransmitterInfo | undefined
+  transmitter_info?: TransmitterInfo
+}
+type JNLC = JournalBase & {
   entry_type: 'JNLC'
-  transmitter_account_number?: string | undefined
-  transmitter_address?: string | undefined
-  transmitter_financial_institution?: string | undefined
-  transmitter_name?: string | undefined
-  transmitter_timestamp?: string | undefined
+  transmitter_account_number?: string
+  transmitter_address?: string
+  transmitter_financial_institution?: string
+  transmitter_name?: string
+  transmitter_timestamp?: string
 }
-type JNLS = {
-  created_at?: string | undefined
-  currency: string
-  description: string
-  from_account: string
-  id: string
-  net_amount: string | null
-  price: string | null
-  qty: string | null
-  settle_date: string | null
-  status: JournalStatus
-  symbol: string | null
-  system_date: string | null
-  to_account: string
-  transmitter_info?: TransmitterInfo | undefined
-  entry_type: 'JNLS'
-}
+type JNLS = JournalBase & { entry_type: 'JNLS' }
 type Journal = JNLC | JNLS
+type JournalEntryType = 'JNLC' | 'JNLS'
 type CreateJournalRequest = {
-  amount?: string | undefined
-  currency?: string | undefined
-  description?: string | undefined
+  amount?: string
+  currency?: string
+  description?: string
   entry_type: JournalEntryType
   from_account: string
-  qty?: string | undefined
-  symbol?: string | undefined
+  qty?: string
+  symbol?: string
   to_account: string
-  transmitter_account_number?: string | undefined
-  transmitter_address?: string | undefined
-  transmitter_financial_institution?: string | undefined
-  transmitter_name?: string | undefined
-  transmitter_timestamp?: string | undefined
+  transmitter_account_number?: string
+  transmitter_address?: string
+  transmitter_financial_institution?: string
+  transmitter_name?: string
+  transmitter_timestamp?: string
 }
 type BatchJournalRequest = {
-  correspondent?: string | undefined
+  correspondent?: string
   entries: {
     amount: string | null
-    currency?: (string | null) | undefined
-    description?: string | undefined
-    qty?: (string | null) | undefined
-    symbol?: string | undefined
+    currency?: string | null
+    description?: string
+    qty?: string | null
+    symbol?: string
     to_account: string
-    transmitter_account_number?: string | undefined
-    transmitter_address?: string | undefined
-    transmitter_financial_institution?: string | undefined
-    transmitter_name?: string | undefined
-    transmitter_timestamp?: string | undefined
+    transmitter_account_number?: string
+    transmitter_address?: string
+    transmitter_financial_institution?: string
+    transmitter_name?: string
+    transmitter_timestamp?: string
   }[]
   entry_type: 'JNLC'
   from_account: string
 }
-type BatchJournalResponseJNLC = {
-  created_at?: string | undefined
-  currency: string
-  description: string
-  from_account: string
-  id: string
-  net_amount: string | null
-  price: string | null
-  qty: string | null
-  settle_date: string | null
-  status: JournalStatus
-  symbol: string | null
-  system_date: string | null
-  to_account: string
-  transmitter_info?: TransmitterInfo | undefined
-  entry_type: 'JNLC'
-  transmitter_account_number?: string | undefined
-  transmitter_address?: string | undefined
-  transmitter_financial_institution?: string | undefined
-  transmitter_name?: string | undefined
-  transmitter_timestamp?: string | undefined
-  error_message?: string | undefined
-}
-type BatchJournalResponseJNLS = {
-  created_at?: string | undefined
-  currency: string
-  description: string
-  from_account: string
-  id: string
-  net_amount: string | null
-  price: string | null
-  qty: string | null
-  settle_date: string | null
-  status: JournalStatus
-  symbol: string | null
-  system_date: string | null
-  to_account: string
-  transmitter_info?: TransmitterInfo | undefined
-  entry_type: 'JNLS'
-  error_message?: string | undefined
-}
+type BatchJournalResponseJNLC = JNLC & { error_message?: string }
+type BatchJournalResponseJNLS = JNLS & { error_message?: string }
 type BatchJournalResponse = BatchJournalResponseJNLC | BatchJournalResponseJNLS
 type ReverseBatchJournalRequest = {
-  entries?:
-    | {
-        amount?: string | undefined
-        currency?: string | undefined
-        description?: string | undefined
-        from_account?: string | undefined
-      }[]
-    | undefined
-  entry_type?: 'JNLC' | undefined
-  to_account?: string | undefined
+  entries?: { amount?: string; currency?: string; description?: string; from_account?: string }[]
+  entry_type?: 'JNLC'
+  to_account?: string
 }
 type OAuthTokenRequest = {
   account_id: string
@@ -2115,21 +1929,21 @@ type AuthorizeOAuthTokenResponse = {
   scope: string
 }
 type OathClientResponse = {
-  client_id?: string | undefined
-  description?: string | undefined
-  live_trading_approved?: boolean | undefined
-  name?: string | undefined
-  privacy_policy?: string | undefined
-  redirect_uri?: string[] | undefined
-  status?: 'ACTIVE' | 'DISABLED' | undefined
-  terms_of_use?: string | undefined
-  url?: string | undefined
+  client_id?: string
+  description?: string
+  live_trading_approved?: boolean
+  name?: string
+  privacy_policy?: string
+  redirect_uri?: string[]
+  status?: 'ACTIVE' | 'DISABLED'
+  terms_of_use?: string
+  url?: string
 }
 type IssueOAuthTokenResponse = { access_token: string; scope: string; token_type: 'Bearer' }
 type OptionDeliverable = {
   allocation_percentage: string
   amount: string
-  asset_id?: string | undefined
+  asset_id?: string
   delayed_settlement: boolean
   settlement_method: 'BTOB' | 'CADF' | 'CAFX' | 'CCC'
   settlement_type: 'T+0' | 'T+1' | 'T+2' | 'T+3' | 'T+4' | 'T+5'
@@ -2137,17 +1951,17 @@ type OptionDeliverable = {
   type: 'cash' | 'equity'
 }
 type OptionContract = {
-  close_price?: string | undefined
-  close_price_date?: string | undefined
-  deliverables?: OptionDeliverable[] | undefined
+  close_price?: string
+  close_price_date?: string
+  deliverables?: OptionDeliverable[]
   expiration_date: string
   id: string
   multiplier: string
   name: string
-  open_interest?: string | undefined
-  open_interest_date?: string | undefined
+  open_interest?: string
+  open_interest_date?: string
   ppind: boolean
-  root_symbol?: string | undefined
+  root_symbol?: string
   size: string
   status: 'active' | 'inactive'
   strike_price: string
@@ -2158,31 +1972,38 @@ type OptionContract = {
   underlying_asset_id: string
   underlying_symbol: string
 }
+type RebalancingConditionsResponse = {
+  day: string | null
+  percent: string | null
+  sub_type: string
+  type: 'drift_band' | 'calendar' | 'on_portfolio_update'
+}
 type PortfolioWeights = { percent: string; symbol: string | null; type: 'cash' | 'asset' }
 type Portfolio = {
   cooldown_days: number
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-  rebalancing_conditions?: string | undefined
-  status?: 'active' | 'inactive' | 'needs_adjustment' | undefined
-  updated_at?: string | undefined
-  weights?: PortfolioWeights[] | undefined
+  created_at?: string
+  description?: string
+  id?: string
+  name?: string
+  rebalance_conditions: RebalancingConditionsResponse[]
+  status?: 'active' | 'inactive' | 'needs_adjustment'
+  updated_at?: string
+  weights?: PortfolioWeights[]
 }
 type UnexpectedError = { error: string; message: string }
 type RebalancingConditions = {
-  day?: string | undefined
-  percent?: string | undefined
-  sub_type?: string | undefined
-  type?: string | undefined
+  day?: string
+  percent?: string
+  sub_type?: 'absolute' | 'relative' | 'weekly' | 'monthly' | 'quarterly' | 'annually'
+  type?: 'drift_band' | 'calendar' | 'on_portfolio_update'
 }
-type PortfolioWeightCashEntry = {
+type PortfolioWeightRequestBase = {
   percent: string
-  symbol?: (string | null) | undefined
-  type: 'cash'
+  symbol?: string | null
+  type: 'cash' | 'asset'
 }
-type PortfolioWeightAssetEntry = { percent: string; symbol: string; type: 'asset' }
+type PortfolioWeightCashEntry = PortfolioWeightRequestBase & { type: 'cash' }
+type PortfolioWeightAssetEntry = PortfolioWeightRequestBase & { symbol: string; type: 'asset' }
 type PortfolioWeightRequest = PortfolioWeightCashEntry | PortfolioWeightAssetEntry
 type CommissionType = 'notional' | 'qty' | 'bps'
 type OrderGroupRole = 'entry' | 'take_profit' | 'stop_loss'
@@ -2190,120 +2011,103 @@ type OrderClass = 'simple' | 'bracket' | 'oco' | 'oto' | 'mleg' | ''
 type OrderType = 'market' | 'limit' | 'stop' | 'stop_limit' | 'trailing_stop'
 type PositionIntent = 'buy_to_open' | 'buy_to_close' | 'sell_to_open' | 'sell_to_close'
 type OrderSide = 'buy' | 'sell'
-type OrderStatus =
-  | 'new'
-  | 'partially_filled'
-  | 'filled'
-  | 'done_for_day'
-  | 'canceled'
-  | 'expired'
-  | 'replaced'
-  | 'pending_cancel'
-  | 'pending_replace'
-  | 'accepted'
-  | 'pending_new'
-  | 'accepted_for_bidding'
-  | 'stopped'
-  | 'rejected'
-  | 'suspended'
-  | 'calculated'
 type TimeInForce = 'day' | 'gtc' | 'opg' | 'cls' | 'ioc' | 'fok'
 type OrderLeg = {
-  asset_class?: AssetClass | undefined
-  asset_id?: string | undefined
-  canceled_at?: (string | null) | undefined
-  client_order_id?: string | undefined
-  commission?: string | undefined
-  commission_bps?: string | undefined
-  commission_type?: CommissionType | undefined
-  created_at?: string | undefined
-  expired_at?: (string | null) | undefined
-  extended_hours?: boolean | undefined
-  failed_at?: (string | null) | undefined
-  filled_at?: (string | null) | undefined
-  filled_avg_price?: (string | null) | undefined
-  filled_qty?: string | undefined
-  group_id?: string | undefined
-  group_role?: OrderGroupRole | undefined
-  hwm?: (string | null) | undefined
+  asset_class?: AssetClass
+  asset_id?: string
+  canceled_at?: string | null
+  client_order_id?: string
+  commission?: string
+  commission_bps?: string
+  commission_type?: CommissionType
+  created_at?: string
+  expired_at?: string | null
+  extended_hours?: boolean
+  failed_at?: string | null
+  filled_at?: string | null
+  filled_avg_price?: string | null
+  filled_qty?: string
+  group_id?: string
+  group_role?: OrderGroupRole
+  hwm?: string | null
   id: string
-  legs?: ({ [x: string]: unknown }[] | null) | undefined
-  limit_price?: (string | null) | undefined
-  notional?: (string | null) | undefined
-  order_class?: OrderClass | undefined
-  order_type?: OrderType | undefined
-  position_intent?: PositionIntent | undefined
-  qty?: (string | null) | undefined
-  replaced_at?: (string | null) | undefined
-  replaced_by?: (string | null) | undefined
-  replaces?: (string | null) | undefined
-  settlement_currency?: string | undefined
-  side?: OrderSide | undefined
-  status?: OrderStatus | undefined
-  stop_price?: (string | null) | undefined
-  submitted_at?: string | undefined
-  swap_fee_bps?: string | undefined
-  swap_rate?: string | undefined
+  legs?: { [key: string]: unknown }[] | null
+  limit_price?: string | null
+  notional?: string | null
+  order_class?: OrderClass
+  order_type?: OrderType
+  position_intent?: PositionIntent
+  qty?: string | null
+  replaced_at?: string | null
+  replaced_by?: string | null
+  replaces?: string | null
+  settlement_currency?: string
+  side?: OrderSide
+  status?: OrderStatus
+  stop_price?: string | null
+  submitted_at?: string
+  swap_fee_bps?: string
+  swap_rate?: string
   symbol: string
-  time_in_force?: TimeInForce | undefined
-  trail_percent?: (string | null) | undefined
-  trail_price?: (string | null) | undefined
-  type?: OrderType | undefined
-  updated_at?: string | undefined
-  usd?: { [x: string]: unknown } | undefined
+  time_in_force?: TimeInForce
+  trail_percent?: string | null
+  trail_price?: string | null
+  type?: OrderType
+  updated_at?: string
+  usd?: { [key: string]: unknown }
 }
 type Order = {
-  asset_class?: AssetClass | undefined
-  asset_id?: string | undefined
-  cancel_requested_at?: (string | null) | undefined
-  canceled_at?: (string | null) | undefined
-  client_order_id?: string | undefined
-  commission?: string | undefined
-  commission_bps?: string | undefined
-  commission_type?: CommissionType | undefined
-  created_at?: string | undefined
-  expired_at?: (string | null) | undefined
-  extended_hours?: boolean | undefined
-  failed_at?: (string | null) | undefined
-  filled_at?: (string | null) | undefined
-  filled_avg_price?: (string | null) | undefined
-  filled_qty?: string | undefined
-  group_id?: string | undefined
-  group_role?: OrderGroupRole | undefined
-  hwm?: (string | null) | undefined
+  asset_class?: AssetClass
+  asset_id?: string
+  cancel_requested_at?: string | null
+  canceled_at?: string | null
+  client_order_id?: string
+  commission?: string
+  commission_bps?: string
+  commission_type?: CommissionType
+  created_at?: string
+  expired_at?: string | null
+  extended_hours?: boolean
+  failed_at?: string | null
+  filled_at?: string | null
+  filled_avg_price?: string | null
+  filled_qty?: string
+  group_id?: string
+  group_role?: OrderGroupRole
+  hwm?: string | null
   id: string
-  legs?: (OrderLeg[] | null) | undefined
-  limit_price?: (string | null) | undefined
-  notional?: (string | null) | undefined
-  order_class?: OrderClass | undefined
-  order_type?: OrderType | undefined
-  position_intent?: PositionIntent | undefined
-  qty?: (string | null) | undefined
-  replaced_at?: (string | null) | undefined
-  replaced_by?: (string | null) | undefined
-  replaces?: (string | null) | undefined
-  settlement_currency?: string | undefined
-  side?: OrderSide | undefined
-  status?: OrderStatus | undefined
-  stop_price?: (string | null) | undefined
-  submitted_at?: string | undefined
-  swap_fee_bps?: string | undefined
-  swap_rate?: string | undefined
+  legs?: OrderLeg[] | null
+  limit_price?: string | null
+  notional?: string | null
+  order_class?: OrderClass
+  order_type?: OrderType
+  position_intent?: PositionIntent
+  qty?: string | null
+  replaced_at?: string | null
+  replaced_by?: string | null
+  replaces?: string | null
+  settlement_currency?: string
+  side?: OrderSide
+  status?: OrderStatus
+  stop_price?: string | null
+  submitted_at?: string
+  swap_fee_bps?: string
+  swap_rate?: string
   symbol: string
-  time_in_force?: TimeInForce | undefined
-  trail_percent?: (string | null) | undefined
-  trail_price?: (string | null) | undefined
-  type?: OrderType | undefined
-  updated_at?: string | undefined
-  usd?: { [x: string]: unknown } | undefined
+  time_in_force?: TimeInForce
+  trail_percent?: string | null
+  trail_price?: string | null
+  type?: OrderType
+  updated_at?: string
+  usd?: { [key: string]: unknown }
 }
 type PortfolioRunInitiator = 'system' | 'api' | 'dashboard'
 type SkippedOrder = {
-  currency?: string | undefined
-  notional?: string | undefined
+  currency?: string
+  notional?: string
   reason: string
   reason_details: string
-  side?: string | undefined
+  side?: 'buy' | 'sell' | 'sell_short'
   symbol: string
 }
 type PortfolioRunStatus =
@@ -2317,75 +2121,75 @@ type PortfolioRunStatus =
   | 'COMPLETED_SUCCESS'
 type PortfolioRunType = 'full_rebalance' | 'partial_liquidation' | 'invest_cash'
 type PortfolioRun = {
-  account_id?: string | undefined
-  canceled_at?: string | undefined
-  completed_at?: string | undefined
-  failed_orders?: Order[] | undefined
-  id?: string | undefined
-  initiated_from?: PortfolioRunInitiator | undefined
-  orders?: Order[] | undefined
-  portfolio_id?: string | undefined
-  reason?: string | undefined
-  skipped_orders?: SkippedOrder[] | undefined
-  status?: PortfolioRunStatus | undefined
-  type?: PortfolioRunType | undefined
-  updated_at?: string | undefined
-  weights?: PortfolioWeights[] | undefined
+  account_id?: string
+  canceled_at?: string
+  completed_at?: string
+  failed_orders?: Order[]
+  id?: string
+  initiated_from?: PortfolioRunInitiator
+  orders?: Order[]
+  portfolio_id?: string
+  reason?: string
+  skipped_orders?: SkippedOrder[]
+  status?: PortfolioRunStatus
+  type?: PortfolioRunType
+  updated_at?: string
+  weights?: PortfolioWeights[]
 }
 type TradeMarker = 'discretionary' | 'unsolicited'
 type PortfolioSubscription = {
   account_id: string
   created_at: string
   id: string
-  last_rebalanced_at?: string | undefined
+  last_rebalanced_at?: string
   portfolio_id: string
-  trade_marker: TradeMarker | ({ [x: string]: unknown } | null)
+  trade_marker: TradeMarker | null
 }
 type AggregatePositionResponse = {
-  asset_type?: AssetClass | undefined
-  closing_price?: string | undefined
-  cusip?: string | undefined
-  long_market_value?: string | undefined
-  long_qty?: string | undefined
-  num_accounts?: number | undefined
-  short_market_value?: string | undefined
-  short_qty?: string | undefined
-  symbol?: string | undefined
+  asset_type?: AssetClass
+  closing_price?: string
+  cusip?: string
+  long_market_value?: string
+  long_qty?: string
+  num_accounts?: number
+  short_market_value?: string
+  short_qty?: string
+  symbol?: string
 }
 type DailyCashInterest = {
-  account_accrued_interest?: string | undefined
-  account_id?: string | undefined
-  account_rate_bps?: number | undefined
-  apr_tier_id?: string | undefined
-  apr_tier_name?: string | undefined
-  cash_balance?: string | undefined
-  correspondent_fee?: string | undefined
-  correspondent_rate_bps?: number | undefined
-  currency?: string | undefined
-  date?: string | undefined
+  account_accrued_interest?: string
+  account_id?: string
+  account_rate_bps?: number
+  apr_tier_id?: string
+  apr_tier_name?: string
+  cash_balance?: string
+  correspondent_fee?: string
+  correspondent_rate_bps?: number
+  currency?: string
+  date?: string
 }
 type EoDCashInterestReportResponse = {
-  interest?: DailyCashInterest[] | undefined
-  next_page_token?: (string | null) | undefined
+  interest?: DailyCashInterest[]
+  next_page_token?: string | null
 }
 type USDPosition = {
-  avg_entry_price?: string | undefined
-  change_today?: string | undefined
-  cost_basis?: string | undefined
-  current_price?: string | undefined
-  lastday_price?: string | undefined
-  market_value?: string | undefined
-  unrealized_intraday_pl?: string | undefined
-  unrealized_intraday_plpc?: string | undefined
-  unrealized_pl?: string | undefined
-  unrealized_plpc?: string | undefined
+  avg_entry_price?: string
+  change_today?: string
+  cost_basis?: string
+  current_price?: string
+  lastday_price?: string
+  market_value?: string
+  unrealized_intraday_pl?: string
+  unrealized_intraday_plpc?: string
+  unrealized_pl?: string
+  unrealized_plpc?: string
 }
 type Position = {
   asset_class: AssetClass
   asset_id: string
-  asset_marginable?: boolean | undefined
+  asset_marginable?: boolean
   avg_entry_price: string
-  avg_entry_swap_rate?: string | undefined
+  avg_entry_swap_rate?: string
   change_today: string
   cost_basis: string
   current_price: string
@@ -2395,18 +2199,18 @@ type Position = {
   qty: string
   qty_available: string
   side: 'long' | 'short'
-  swap_rate?: string | undefined
+  swap_rate?: string
   symbol: string
   unrealized_intraday_pl: string
   unrealized_intraday_plpc: string
   unrealized_pl: string
   unrealized_plpc: string
-  usd?: USDPosition | undefined
+  usd?: USDPosition
 }
 type CreateSimulatedIncomingWireRequest = {
   amount: string
-  currency?: Currency | undefined
-  delay_until?: (string | null) | undefined
+  currency?: Currency
+  delay_until?: string | null
   wire_instructions: string
 }
 type SimulatedIncomingWire = {
@@ -2421,20 +2225,25 @@ type SimulatedIncomingWire = {
   status: TransferStatus
   wire_instructions: string
 }
+type RestrictToLiquidationReasons = {
+  ach_return?: boolean
+  position_to_equity_ratio?: boolean
+  unspecified?: boolean
+}
 type AdminConfigurations = {
-  acct_daily_transfer_limit?: string | undefined
-  allow_instant_ach?: boolean | undefined
-  disable_algodash_access?: boolean | undefined
-  disable_api_key?: boolean | undefined
-  disable_crypto?: boolean | undefined
-  disable_day_trading?: boolean | undefined
-  disable_fractional?: boolean | undefined
-  disable_shorting?: boolean | undefined
-  incoming_transfers_blocked?: boolean | undefined
-  max_margin_multiplier?: string | undefined
-  max_options_trading_level?: 0 | 1 | 2 | 3 | undefined
-  outgoing_transfers_blocked?: boolean | undefined
-  restrict_to_liquidation_reasons?: RestrictToLiquidationReasons | undefined
+  acct_daily_transfer_limit?: string
+  allow_instant_ach?: boolean
+  disable_algodash_access?: boolean
+  disable_api_key?: boolean
+  disable_crypto?: boolean
+  disable_day_trading?: boolean
+  disable_fractional?: boolean
+  disable_shorting?: boolean
+  incoming_transfers_blocked?: boolean
+  max_margin_multiplier?: string
+  max_options_trading_level?: 0 | 1 | 2 | 3
+  outgoing_transfers_blocked?: boolean
+  restrict_to_liquidation_reasons?: RestrictToLiquidationReasons
 }
 type TradeAccount = {
   account_blocked: boolean
@@ -2444,9 +2253,9 @@ type TradeAccount = {
   balance_asof: string
   buying_power: string
   cash: string
-  cash_transferable?: string | undefined
-  cash_withdrawable?: string | undefined
-  clearing_broker?: string | undefined
+  cash_transferable?: string
+  cash_withdrawable?: string
+  clearing_broker?: string
   created_at: string
   crypto_status: AccountStatus
   currency: string
@@ -2454,29 +2263,29 @@ type TradeAccount = {
   equity: string
   id: string
   initial_margin: string
-  intraday_adjustments?: string | undefined
-  last_buying_power?: string | undefined
-  last_cash?: string | undefined
+  intraday_adjustments?: string
+  last_buying_power?: string
+  last_cash?: string
   last_equity: string
-  last_initial_margin?: string | undefined
-  last_long_market_value?: string | undefined
+  last_initial_margin?: string
+  last_long_market_value?: string
   last_maintenance_margin: string
-  last_options_buying_power?: string | undefined
-  last_regt_buying_power?: string | undefined
-  last_short_market_value?: string | undefined
+  last_options_buying_power?: string
+  last_regt_buying_power?: string
+  last_short_market_value?: string
   long_market_value: string
   maintenance_margin: string
-  memoposts?: string | undefined
+  memoposts?: string
   multiplier: string
   non_marginable_buying_power: string
-  options_approved_level?: 0 | 1 | 2 | 3 | undefined
-  options_buying_power?: string | undefined
-  options_trading_level?: 0 | 1 | 2 | 3 | undefined
-  pending_reg_taf_fees?: string | undefined
-  pending_transfer_out?: string | undefined
+  options_approved_level?: 0 | 1 | 2 | 3
+  options_buying_power?: string
+  options_trading_level?: 0 | 1 | 2 | 3
+  pending_reg_taf_fees?: string
+  pending_transfer_out?: string
   portfolio_value: string
   position_market_value: string
-  previous_close?: string | undefined
+  previous_close?: string
   regt_buying_power: string
   short_market_value: string
   shorting_enabled: boolean
@@ -2485,13 +2294,13 @@ type TradeAccount = {
   trade_suspended_by_user: boolean
   trading_blocked: boolean
   transfers_blocked: boolean
-  user_configurations?: AccountConfigurations | ({ [x: string]: unknown } | null) | undefined
+  user_configurations?: AccountConfigurations | null
 }
 type PortfolioHistoryTimeframe = '1D' | '1H' | '15Min' | '5Min' | '1Min'
 type PortfolioHistory = {
   base_value: number | null
-  base_value_asof?: string | undefined
-  cashflow?: { [x: string]: number[] } | undefined
+  base_value_asof?: string
+  cashflow?: { [key: string]: number[] }
   equity: (number | null)[]
   profit_loss: (number | null)[]
   profit_loss_pct: (number | null)[]
@@ -2500,86 +2309,82 @@ type PortfolioHistory = {
 }
 type PortfolioHistoryError = { code: number; message: string }
 type USDAccountTradingLimit = {
-  available?: string | undefined
-  daily_net_limit?: string | undefined
-  held?: string | undefined
-  used?: string | undefined
+  available?: string
+  daily_net_limit?: string
+  held?: string
+  used?: string
 }
 type AccountTradingLimit = {
-  available?: string | undefined
-  daily_net_limit?: string | undefined
-  held?: string | undefined
-  swap_rate?: string | undefined
-  usd?: USDAccountTradingLimit | undefined
-  used?: string | undefined
+  available?: string
+  daily_net_limit?: string
+  held?: string
+  swap_rate?: string
+  usd?: USDAccountTradingLimit
+  used?: string
 }
-type OrderClosedResponse = { body?: Order | undefined; id: string; status: number }
+type OrderClosedResponse = { body?: Order; id: string; status: number }
 type AdvancedInstructions = {
-  algorithm?: 'DMA' | undefined
-  destination?: 'IEX' | 'MEMX' | undefined
-  display_qty?: string | undefined
+  algorithm?: 'DMA'
+  destination?: 'IEX' | 'MEMX'
+  display_qty?: string
 }
 type MLegOrderLeg = {
-  position_intent?: PositionIntent | undefined
+  position_intent?: PositionIntent
   ratio_qty: string
-  side?: OrderSide | undefined
+  side?: OrderSide
   symbol: string
 }
 type CreateOrderRequest = {
-  advanced_instructions?: AdvancedInstructions | undefined
-  client_order_id?: string | undefined
-  commission?: string | undefined
-  commission_bps?: string | undefined
-  commission_type?: CommissionType | undefined
-  extended_hours?: boolean | undefined
-  instructions?: string | undefined
-  legs?: MLegOrderLeg[] | undefined
-  limit_price?: string | undefined
-  notional?: string | undefined
-  order_class?: OrderClass | undefined
-  position_intent?: PositionIntent | undefined
-  qty?: string | undefined
-  side?: OrderSide | undefined
-  source?: string | undefined
-  stop_loss?: { limit_price?: string | undefined; stop_price?: string | undefined } | undefined
-  stop_price?: string | undefined
-  subtag?: string | undefined
-  swap_fee_bps?: string | undefined
-  symbol?: string | undefined
-  take_profit?: { limit_price?: string | undefined } | undefined
+  advanced_instructions?: AdvancedInstructions
+  client_order_id?: string
+  commission?: string
+  commission_bps?: string
+  commission_type?: CommissionType
+  extended_hours?: boolean
+  instructions?: string
+  legs?: MLegOrderLeg[]
+  limit_price?: string
+  notional?: string
+  order_class?: OrderClass
+  position_intent?: PositionIntent
+  qty?: string
+  side?: OrderSide
+  source?: string
+  stop_loss?: { limit_price?: string; stop_price?: string }
+  stop_price?: string
+  subtag?: string
+  swap_fee_bps?: string
+  symbol?: string
+  take_profit?: { limit_price?: string }
   time_in_force: TimeInForce
-  trail_percent?: string | undefined
-  trail_price?: string | undefined
+  trail_percent?: string
+  trail_price?: string
   type: OrderType
 }
 type UpdateOrderRequest = {
-  advanced_instructions?: AdvancedInstructions | undefined
-  client_order_id?: string | undefined
-  limit_price?: string | undefined
-  notional?: string | undefined
-  qty?: string | undefined
-  stop_price?: string | undefined
-  time_in_force?: TimeInForce | undefined
-  trail?: string | undefined
+  advanced_instructions?: AdvancedInstructions
+  client_order_id?: string
+  limit_price?: string
+  notional?: string
+  qty?: string
+  stop_price?: string
+  time_in_force?: TimeInForce
+  trail?: string
 }
 type ClosePositionError = {
-  available?: string | undefined
+  available?: string
   code: string
-  existing_qty?: string | undefined
-  held_for_options?: string | undefined
-  held_for_orders?: string | undefined
+  existing_qty?: string
+  held_for_options?: string
+  held_for_orders?: string
   message: string
-  symbol?: string | undefined
+  symbol?: string
 }
-type PositionClosedResponse = {
-  body?: Order | ClosePositionError | undefined
-  status: number
-  symbol: string
-}
-type DoNotExerciseRequest = { [x: string]: unknown }
-type DoNotExerciseResponse = { [x: string]: unknown }
-type ExerciseRequest = { commission?: string | undefined; qty?: string | undefined }
-type ExerciseResponse = { qty_exercised?: string | undefined; qty_remaining?: string | undefined }
+type PositionClosedResponse = { body?: Order | ClosePositionError; status: number; symbol: string }
+type DoNotExerciseRequest = { [key: string]: unknown }
+type DoNotExerciseResponse = { [key: string]: unknown }
+type ExerciseRequest = { commission?: string; qty?: string }
+type ExerciseResponse = { qty_exercised?: string; qty_remaining?: string }
 type WatchlistWithoutAsset = {
   account_id: string
   created_at: string
@@ -2590,38 +2395,33 @@ type WatchlistWithoutAsset = {
 type CreateWatchlistRequest = { name: string; symbols: string[] }
 type Watchlist = {
   account_id: string
-  assets?: Asset[] | undefined
+  assets?: Asset[]
   created_at: string
   id: string
   name: string
   updated_at: string
 }
 type Transaction = {
-  account_id?: string | undefined
-  account_name?: string | undefined
-  account_no?: string | undefined
-  amount?: string | undefined
-  balance?: string | undefined
-  contra_account_name?: string | undefined
-  description?: string | undefined
-  entry_type?: string | undefined
-  system_date?: string | undefined
+  account_id?: string
+  account_name?: string
+  account_no?: string
+  amount?: string
+  balance?: string
+  contra_account_name?: string
+  description?: string
+  entry_type?: string
+  system_date?: string
 }
-type JITLedgerAccount = {
-  created_at?: string | undefined
-  id?: string | undefined
-  ledger_name?: string | undefined
-  status?: string | undefined
-}
+type JITLedgerAccount = { created_at?: string; id?: string; ledger_name?: string; status?: string }
 type DailyTradingLimit = {
-  cash_held?: string | undefined
-  correspondent?: string | undefined
-  daily_net_limit?: string | undefined
-  executed_buys?: string | undefined
-  executed_sells?: string | undefined
-  in_use_limit?: string | undefined
-  open_buys?: string | undefined
-  open_sells?: string | undefined
+  cash_held?: string
+  correspondent?: string
+  daily_net_limit?: string
+  executed_buys?: string
+  executed_sells?: string
+  in_use_limit?: string
+  open_buys?: string
+  open_sells?: string
 }
 type JITReportType =
   | 'detail'
@@ -2642,726 +2442,18 @@ type JITReportType =
   | 'payment'
 type JITReportDownloadURL = { expires_at: string; filename: string; url: string }
 type VASP = {
-  address?: string | undefined
-  city?: string | undefined
-  country?: string | undefined
-  did?: string | undefined
-  emailDomain?: string | undefined
+  address?: string
+  city?: string
+  country?: string
+  did?: string
+  emailDomain?: string
   id: string
   name: string
-  postalCode?: string | undefined
-  state?: string | undefined
-  website?: string | undefined
+  postalCode?: string
+  state?: string
+  website?: string
 }
-type SearchVASPsResponse = {
-  page?: number | undefined
-  pages?: number | undefined
-  total?: number | undefined
-  vasps: VASP[]
-}
-type ActivityEventV2Asset = {
-  cusip?: string | undefined
-  id?: string | undefined
-  isin?: string | undefined
-  symbol?: string | undefined
-}
-type ActivityV2DetailTRD = {
-  asset_id: string
-  client_order_id?: string | undefined
-  commission?: string | undefined
-  cum_qty: string
-  cusip?: string | undefined
-  execution_type: 'fill' | 'partial_fill' | 'trade_correct' | 'trade_bust'
-  leaves_qty: string
-  order_id: string
-  order_status: string
-  settlement_currency?: string | undefined
-  side: 'buy' | 'sell'
-  symbol: string
-}
-type DIVSPDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cash_payout: string
-  cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
-  entitled_qty: string
-  ex_date?: string | undefined
-  foreign: 'true' | 'false'
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  special: 'true' | 'false'
-  symbol: string
-}
-type CDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
-  ex_date?: string | undefined
-  foreign: 'true' | 'false'
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  special: 'true' | 'false'
-  symbol: string
-  cash_payout: string
-  entitled_qty: string
-}
-type SDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cusip: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  symbol: string
-  entitled_qty: string
-  new_qty: string
-  paid_qty: string
-}
-type CGDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cash_payout: string
-  cusip: string
-  entitled_qty: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  long_term_rate?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  short_term_rate?: string | undefined
-  symbol: string
-}
-type ForwardSplitActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  new_qty: string
-  old_qty: string
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type ReverseSplitActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  new_qty: string
-  old_qty: string
-  ex_date?: string | undefined
-  new_symbol?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type UnitSplitActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  new_qty: string
-  old_qty: string
-  alternate_cusip: string
-  alternate_isin?: string | undefined
-  alternate_qty: string
-  alternate_rate: string
-  alternate_symbol: string
-  effective_date: string
-  new_symbol: string
-  old_symbol: string
-}
-type SpinoffActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_price: string
-  new_rate: string
-  new_symbol: string
-  payable_date?: string | undefined
-  record_date?: string | undefined
-  source_cusip: string
-  source_isin?: string | undefined
-  source_price: string
-  source_rate: string
-  source_symbol: string
-  new_qty: string
-  source_qty: string
-}
-type MAActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  acquiree_cusip: string
-  acquiree_isin?: string | undefined
-  acquiree_rate?: string | undefined
-  acquiree_symbol: string
-  acquirer_cusip?: string | undefined
-  acquirer_isin?: string | undefined
-  acquirer_rate?: string | undefined
-  acquirer_symbol?: string | undefined
-  effective_date: string
-  payable_date: string
-  acquiree_qty: string
-  acquirer_qty?: string | undefined
-  cash_payout?: string | undefined
-  cash_rate?: string | undefined
-}
-type NCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_cusip: string
-  new_symbol: string
-  old_cusip: string
-  old_symbol: string
-  position_qty: string
-}
-type FixedIncomeRedemptionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id: string
-  cash_payout: string
-  cusip: string
-  payment_date: string
-  qty: string
-}
-type FixedIncomeInterestType = 'coupon' | 'accrued'
-type FixedIncomeInterestActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  accrued_interest_rate?: string | undefined
-  cash_payout: string
-  cusip: string
-  entitled_qty: string
-  interest_type: FixedIncomeInterestType
-  isin?: string | undefined
-  order_id?: string | undefined
-  parent_id?: string | undefined
-  payment_date?: string | undefined
-  price?: string | undefined
-  rate?: string | undefined
-  record_date?: string | undefined
-}
-type REOActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cash_payout?: string | undefined
-  cash_rate?: string | undefined
-  cusip?: string | undefined
-  effective_date?: string | undefined
-  isin?: string | undefined
-  new_rate?: string | undefined
-  payable_date: string
-  qty?: string | undefined
-  removed_qty?: string | undefined
-  source_cusip: string
-  source_isin?: string | undefined
-  source_qty?: string | undefined
-  source_rate?: string | undefined
-  source_symbol: string
-  symbol?: string | undefined
-}
-type RightsDistributionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  ex_date?: string | undefined
-  expiration_date?: string | undefined
-  new_cusip: string
-  new_qty: string
-  new_symbol: string
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  source_cusip: string
-  source_qty: string
-  source_symbol: string
-}
-type RightsSubscriptionElectionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type TenderOfferActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type ExchangeOfferActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type WarrantExerciseElectionActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  new_cusip?: string | undefined
-  new_symbol?: string | undefined
-  source_cusip: string
-  source_symbol: string
-}
-type WRMActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  cusip: string
-  isin?: string | undefined
-  removed_qty: string
-  symbol: string
-}
-type OpcaCDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  cusip: string
-  due_bill_off_date?: string | undefined
-  due_bill_on_date?: string | undefined
-  ex_date?: string | undefined
-  foreign: 'true' | 'false'
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  special: 'true' | 'false'
-  symbol: string
-}
-type OpcaSDIVActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  cusip: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  symbol: string
-}
-type OpcaMAActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  acquiree_cusip: string
-  acquiree_isin?: string | undefined
-  acquiree_rate?: string | undefined
-  acquiree_symbol: string
-  acquirer_cusip?: string | undefined
-  acquirer_isin?: string | undefined
-  acquirer_rate?: string | undefined
-  acquirer_symbol?: string | undefined
-  effective_date: string
-  payable_date: string
-}
-type OpcaNCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_symbol: string
-  old_cusip: string
-  old_symbol: string
-}
-type OpcaSPINActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_price: string
-  new_rate: string
-  new_symbol: string
-  payable_date?: string | undefined
-  record_date?: string | undefined
-  source_cusip: string
-  source_isin?: string | undefined
-  source_price: string
-  source_rate: string
-  source_symbol: string
-}
-type OpcaFSPLITActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  due_bill_redemption_date?: string | undefined
-  ex_date?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type OpcaRSPLITActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  ex_date?: string | undefined
-  new_symbol?: string | undefined
-  record_date?: string | undefined
-  symbol: string
-}
-type OpcaUSPLITActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  new_cusip: string
-  new_isin?: string | undefined
-  new_rate: string
-  old_cusip: string
-  old_isin?: string | undefined
-  old_rate: string
-  payable_date?: string | undefined
-  alternate_cusip: string
-  alternate_rate: string
-  alternate_symbol: string
-  effective_date: string
-  new_symbol: string
-  old_symbol: string
-}
-type OpcaCGDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  ca_id?: string | undefined
-  position_date: string
-  reorg_id?: string | undefined
-  new_contract_symbol: string
-  new_qty?: string | undefined
-  old_contract_symbol: string
-  old_qty?: string | undefined
-  qty?: string | undefined
-  cusip: string
-  ex_date?: string | undefined
-  isin?: string | undefined
-  long_term_rate?: string | undefined
-  payable_date?: string | undefined
-  rate: string
-  record_date?: string | undefined
-  short_term_rate?: string | undefined
-  symbol: string
-}
-type OPASNActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPEXCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPEXPActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPTRDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type OPCSHActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contract_symbol?: string | undefined
-  cusip?: string | undefined
-  symbol?: string | undefined
-}
-type AcatsActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  external_id: string
-  hold_date?: string | undefined
-  request_id: string
-  symbol: string
-}
-type AcatcActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  external_id: string
-  hold_date?: string | undefined
-  request_id: string
-}
-type FOPTActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  contra: string
-  external_id: string
-  symbol: string
-}
-type DIVNRAActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  cusip: string
-  parent_id: string
-  symbol: string
-  tax_country?: string | undefined
-  tax_rate?: string | undefined
-}
-type DIVWHActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  cusip: string
-  isin?: string | undefined
-  parent_id: string
-  symbol: string
-}
-type JNLSActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  journal_id?: string | undefined
-  issuer?: string | undefined
-  symbol: string
-}
-type JNLCActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  journal_id?: string | undefined
-}
-type CSWActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  bank_transaction_id?: string | undefined
-}
-type FEEActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  execution_id?: string | undefined
-  order_id?: string | undefined
-  parent_id?: string | undefined
-  swap_rate?: string | undefined
-}
-type MEMActivityV2 = { group_id?: string | undefined; system_date: string; transfer_id: string }
-type OCTActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  symbol: string
-  transfer_id: string
-}
-type FXTRDActivityV2 = {
-  group_id?: string | undefined
-  system_date: string
-  order_id?: string | undefined
-  swap_rate?: string | undefined
-}
-type ActivityV2DetailNTA =
-  | DIVSPDActivityV2
-  | CDIVActivityV2
-  | SDIVActivityV2
-  | CGDActivityV2
-  | ForwardSplitActivityV2
-  | ReverseSplitActivityV2
-  | UnitSplitActivityV2
-  | SpinoffActivityV2
-  | MAActivityV2
-  | NCActivityV2
-  | FixedIncomeRedemptionActivityV2
-  | FixedIncomeInterestActivityV2
-  | REOActivityV2
-  | RightsDistributionActivityV2
-  | RightsSubscriptionElectionActivityV2
-  | TenderOfferActivityV2
-  | ExchangeOfferActivityV2
-  | WarrantExerciseElectionActivityV2
-  | WRMActivityV2
-  | OpcaCDIVActivityV2
-  | OpcaSDIVActivityV2
-  | OpcaMAActivityV2
-  | OpcaNCActivityV2
-  | OpcaSPINActivityV2
-  | OpcaFSPLITActivityV2
-  | OpcaRSPLITActivityV2
-  | OpcaUSPLITActivityV2
-  | OpcaCGDActivityV2
-  | OPASNActivityV2
-  | OPEXCActivityV2
-  | OPEXPActivityV2
-  | OPTRDActivityV2
-  | OPCSHActivityV2
-  | AcatsActivityV2
-  | AcatcActivityV2
-  | FOPTActivityV2
-  | DIVNRAActivityV2
-  | DIVWHActivityV2
-  | JNLSActivityV2
-  | JNLCActivityV2
-  | CSWActivityV2
-  | FEEActivityV2
-  | MEMActivityV2
-  | OCTActivityV2
-  | FXTRDActivityV2
-type ActivityEventV2 = {
-  account_id: string
-  activity_subtype?: string | undefined
-  activity_type: string
-  asset?: ActivityEventV2Asset | undefined
-  at: string
-  currency: string
-  event_id: string
-  executed_at: string
-  net_amount?: string | undefined
-  previous_id?: string | undefined
-  price?: string | undefined
-  qty?: string | undefined
-  ref_id: string
-  settle_date: string
-  status: string
-  swap_fee_bps?: string | undefined
-  swap_rate?: string | undefined
-  details: ActivityV2DetailTRD | ActivityV2DetailNTA
-}
+type SearchVASPsResponse = { page?: number; pages?: number; total?: number; vasps: VASP[] }
 type Market =
   | 'BMO'
   | 'BNYM'
@@ -3399,13 +2491,13 @@ type CalendarDay = {
   core_end: string
   core_start: string
   date: string
-  lunch_end?: string | undefined
-  lunch_start?: string | undefined
-  post_end?: string | undefined
-  post_start?: string | undefined
-  pre_end?: string | undefined
-  pre_start?: string | undefined
-  settlement_date?: string | undefined
+  lunch_end?: string
+  lunch_start?: string
+  post_end?: string
+  post_start?: string
+  pre_end?: string
+  pre_start?: string
+  settlement_date?: string
 }
 type MarketAcronym = string
 type Bic = string
@@ -3414,8 +2506,8 @@ type MarketName = string
 type MarketTimezone = string
 type PublicMarket = {
   acronym: MarketAcronym
-  bic?: Bic | undefined
-  mic?: Mic | undefined
+  bic?: Bic
+  mic?: Mic
   name: MarketName
   timezone: MarketTimezone
 }
@@ -3431,278 +2523,6 @@ type Clock = {
   timestamp: string
 }
 type ClockResp = { clocks: Clock[] }
-type AdminActionBelongsToKind = 'account' | 'owner' | 'correspondent'
-type AdminActionCategory = 'accounts' | 'order' | 'other' | 'acats'
-type AdminActionCreatedByKind = 'admin' | 'service'
-type AdminActionType =
-  | 'liquidation_admin_event'
-  | 'legacy_note_admin_event'
-  | 'note_admin_event'
-  | 'transaction_cancel_admin_event'
-  | 'acats_status_admin_event'
-type AdminActionVisibility = 'internal' | 'external' | 'correspondent_only'
-type AdminActionLegacyNote = {
-  at: string
-  belongs_to?:
-    | { id_reference?: string | undefined; kind?: AdminActionBelongsToKind | undefined }
-    | undefined
-  belongs_to_id_reference: string
-  belongs_to_kind: AdminActionBelongsToKind
-  category: AdminActionCategory
-  correspondent: string
-  created_by?:
-    | { id_reference?: string | undefined; kind?: AdminActionCreatedByKind | undefined }
-    | undefined
-  created_by_id_reference: string
-  created_by_kind: AdminActionCreatedByKind
-  event_id: string
-  note: string
-  replaces_event_id?: string | undefined
-  type: 'note_admin_event' | 'legacy_note_admin_event'
-  visibility: AdminActionVisibility
-  context: { [x: string]: unknown }
-}
-type AdminActionLiquidation = {
-  at: string
-  belongs_to?:
-    | { id_reference?: string | undefined; kind?: AdminActionBelongsToKind | undefined }
-    | undefined
-  belongs_to_id_reference: string
-  belongs_to_kind: AdminActionBelongsToKind
-  category: AdminActionCategory
-  correspondent: string
-  created_by?:
-    | { id_reference?: string | undefined; kind?: AdminActionCreatedByKind | undefined }
-    | undefined
-  created_by_id_reference: string
-  created_by_kind: AdminActionCreatedByKind
-  event_id: string
-  note: string
-  replaces_event_id?: string | undefined
-  type: 'liquidation_admin_event'
-  visibility: AdminActionVisibility
-  context: {
-    available_qty?: string | undefined
-    error?: string | undefined
-    reason?: string | undefined
-    requested_qty?: string | undefined
-    symbol?: string | undefined
-  }
-}
-type AdminActionTransactionCancel = {
-  at: string
-  belongs_to?:
-    | { id_reference?: string | undefined; kind?: AdminActionBelongsToKind | undefined }
-    | undefined
-  belongs_to_id_reference: string
-  belongs_to_kind: AdminActionBelongsToKind
-  category: AdminActionCategory
-  correspondent: string
-  created_by?:
-    | { id_reference?: string | undefined; kind?: AdminActionCreatedByKind | undefined }
-    | undefined
-  created_by_id_reference: string
-  created_by_kind: AdminActionCreatedByKind
-  event_id: string
-  note: string
-  replaces_event_id?: string | undefined
-  type: 'transaction_cancel_admin_event'
-  visibility: AdminActionVisibility
-  context: {
-    entry_type?: string | undefined
-    external_id?: string | undefined
-    transaction_id?: string | undefined
-  }
-}
-type AdminActionAcatsTransferDirection = 'INCOMING' | 'OUTGOING' | 'UNSPECIFIED'
-type AdminActionAcatsTransferType = 'FULL' | 'PARTIAL' | 'RCR' | 'UNSPECIFIED'
-type AdminActionAcatsStatusDetails = {
-  broker_name?: string | undefined
-  broker_number?: string | undefined
-  dtcc_reject_reason?: string | undefined
-  dtcc_status?: string | undefined
-  rejection_message?: string | undefined
-  transfer_direction: AdminActionAcatsTransferDirection
-  transfer_status: string
-  transfer_type: AdminActionAcatsTransferType
-}
-type AdminActionAcatsStatus = {
-  at: string
-  belongs_to?:
-    | { id_reference?: string | undefined; kind?: AdminActionBelongsToKind | undefined }
-    | undefined
-  belongs_to_id_reference: string
-  belongs_to_kind: AdminActionBelongsToKind
-  category: AdminActionCategory
-  correspondent: string
-  created_by?:
-    | { id_reference?: string | undefined; kind?: AdminActionCreatedByKind | undefined }
-    | undefined
-  created_by_id_reference: string
-  created_by_kind: AdminActionCreatedByKind
-  event_id: string
-  note: string
-  replaces_event_id?: string | undefined
-  type: 'acats_status_admin_event'
-  visibility: AdminActionVisibility
-  context: {
-    acats_id: string
-    status_details: AdminActionAcatsStatusDetails
-    transfer_identifier: string
-  }
-}
-type StatusFundingEvent = {
-  account_id: string
-  at: string
-  correspondent: string
-  entity_id: string
-  entity_type: 'BankRelationship' | 'WireBank' | 'Transfer' | 'FundingWallet'
-  event_id: string
-  reason?: string | undefined
-  status_from?: string | undefined
-  status_to: string
-}
-type IPOEvent = {
-  account_id?: string | undefined
-  at: string
-  correspondent?: string | undefined
-  event_id: string
-  offering_reference: string
-  payload?: { [x: string]: unknown } | undefined
-  received_at: string
-  verb:
-    | 'Allocation'
-    | 'Offering'
-    | 'OfferingUpdate'
-    | 'Prospectus'
-    | 'SixtyMinMail'
-    | 'OfferingCancellation'
-}
-type JournalStatusEventV2 = {
-  at: string
-  batch_error_message?: string | undefined
-  description?: string | undefined
-  entry_type: JournalEntryType
-  event_id: string
-  idempotency_key?: string | undefined
-  idempotency_key_type?: 'single' | 'batch' | undefined
-  journal_id: string
-  status_from: JournalStatusFrom
-  status_to: JournalStatus
-}
-type RebalancerEventRebalanceCondition = {
-  day?: string | undefined
-  percent?: string | undefined
-  sub_type?: 'absolute' | 'relative' | 'weekly' | 'monthly' | 'quarterly' | 'annually' | undefined
-  type: 'drift_band' | 'calendar' | 'on_portfolio_update'
-}
-type RebalancerEventPortfolio = {
-  cooldown_days: number
-  created_at: string
-  description: string
-  id: string
-  name: string
-  rebalance_conditions: RebalancerEventRebalanceCondition[]
-  status: 'active' | 'inactive' | 'needs_adjustment'
-  updated_at: string
-  weights: PortfolioWeights[]
-}
-type RebalancerPortfolioStatusChangedEvent = {
-  at: string
-  event_id: string
-  event_type: 'portfolio.status_changed'
-  portfolio: RebalancerEventPortfolio
-}
-type RebalancerEventRun = {
-  account_id: string
-  canceled_at: string | null
-  completed_at: string | null
-  created_at: string
-  id: string
-  initiated_from: PortfolioRunInitiator
-  portfolio_id: string
-  reason: string | null
-  status:
-    | 'QUEUED'
-    | 'IN_PROGRESS'
-    | 'CANCELED'
-    | 'ERROR'
-    | 'TIMEOUT'
-    | 'COMPLETED_ADJUSTED'
-    | 'COMPLETED_SUCCESS'
-  type: PortfolioRunType
-  updated_at: string
-}
-type RebalancerRunCreatedEvent = {
-  at: string
-  event_id: string
-  event_type: 'run.created'
-  run: RebalancerEventRun
-}
-type RebalancerRunStatusChangedEvent = {
-  at: string
-  event_id: string
-  event_type: 'run.status_changed'
-  run: RebalancerEventRun
-}
-type RebalancerEvent =
-  | RebalancerPortfolioStatusChangedEvent
-  | RebalancerRunCreatedEvent
-  | RebalancerRunStatusChangedEvent
-type SystemEventV2 = {
-  at: string
-  description: string
-  event_id: string
-  system_date: string
-  type: 'eod_balances_ready' | 'eod_positions_ready'
-}
-type TradeUpdateEventType =
-  | 'new'
-  | 'fill'
-  | 'partial_fill'
-  | 'canceled'
-  | 'expired'
-  | 'done_for_day'
-  | 'replaced'
-  | 'rejected'
-  | 'pending_new'
-  | 'accepted'
-  | 'stopped'
-  | 'pending_cancel'
-  | 'pending_replace'
-  | 'calculated'
-  | 'suspended'
-  | 'order_replace_rejected'
-  | 'order_cancel_rejected'
-  | 'trade_bust'
-  | 'trade_correct'
-type TradeUpdateEventV2Leg = {
-  commission?: string | undefined
-  execution_id?: string | undefined
-  order_id?: string | undefined
-  price?: string | undefined
-  qty?: string | undefined
-  symbol?: string | undefined
-  timestamp?: string | undefined
-}
-type TradeUpdateEventV2 = {
-  account_id?: string | undefined
-  at?: string | undefined
-  event?: TradeUpdateEventType | undefined
-  event_id?: string | undefined
-  execution_id?: string | undefined
-  legs?: TradeUpdateEventV2Leg[] | undefined
-  order?: Order | undefined
-  position_qty?: string | undefined
-  position_qtys?: string | undefined
-  previous_execution_id?: string | undefined
-  price?: string | undefined
-  qty?: string | undefined
-  reason?: (string | null) | undefined
-  settle_date?: string | undefined
-  swap_rate?: string | undefined
-  timestamp?: string | undefined
-}
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -3739,21 +2559,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { account_id: string } } & {
-              query: {
-                payment_type?: FundingDetailPaymentType | undefined
-                currency?: string | undefined
-              }
+              query: { payment_type?: FundingDetailPaymentType; currency?: string }
             }
-            output: { [x: string]: unknown }
+            output: unknown
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { account_id: string } } & {
-              query: {
-                payment_type?: FundingDetailPaymentType | undefined
-                currency?: string | undefined
-              }
+              query: { payment_type?: FundingDetailPaymentType; currency?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3793,16 +2607,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { account_id: string } } & {
               json: {
                 account_number: string
-                account_type?: 'checking' | 'savings' | undefined
-                bank_account_holder_name?: string | undefined
+                account_type?: 'checking' | 'savings'
+                bank_account_holder_name?: string
                 bank_country: string
                 bank_name: string
-                bic_swift?: string | undefined
+                bic_swift?: string
                 city: string
                 currency: string
-                iban?: string | undefined
-                postal_code?: string | undefined
-                routing_code?: string | undefined
+                iban?: string
+                postal_code?: string
+                routing_code?: string
                 routing_code_type?:
                   | 'sort_code'
                   | 'aba'
@@ -3813,8 +2627,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'clabe'
                   | 'cnaps'
                   | 'ifsc'
-                  | undefined
-                state_or_province?: string | undefined
+                state_or_province?: string
                 street_address: string
               }
             }
@@ -3826,16 +2639,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { account_id: string } } & {
               json: {
                 account_number: string
-                account_type?: 'checking' | 'savings' | undefined
-                bank_account_holder_name?: string | undefined
+                account_type?: 'checking' | 'savings'
+                bank_account_holder_name?: string
                 bank_country: string
                 bank_name: string
-                bic_swift?: string | undefined
+                bic_swift?: string
                 city: string
                 currency: string
-                iban?: string | undefined
-                postal_code?: string | undefined
-                routing_code?: string | undefined
+                iban?: string
+                postal_code?: string
+                routing_code?: string
                 routing_code_type?:
                   | 'sort_code'
                   | 'aba'
@@ -3846,8 +2659,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'clabe'
                   | 'cnaps'
                   | 'ifsc'
-                  | undefined
-                state_or_province?: string | undefined
+                state_or_province?: string
                 street_address: string
               }
             }
@@ -3947,15 +2759,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_number?: string | undefined
-                transfer_type?: AcatsDtccTransferType | undefined
-                transfer_direction?: AcatsTransferDirection | undefined
-                transfer_status?: AcatsTransferStatus | undefined
-                dtcc_status?: AcatsDtccStatus | undefined
-                contra_broker_number?: string | undefined
-                since?: AcatsTimestamp | undefined
-                until?: AcatsTimestamp | undefined
-                sort_direction?: AcatsSortDirection | undefined
+                account_number?: string
+                transfer_type?: AcatsDtccTransferType
+                transfer_direction?: AcatsTransferDirection
+                transfer_status?: AcatsTransferStatus
+                dtcc_status?: AcatsDtccStatus
+                contra_broker_number?: string
+                since?: AcatsTimestamp
+                until?: AcatsTimestamp
+                sort_direction?: AcatsSortDirection
                 sort_by?:
                   | 'account_number'
                   | 'total_transfer_value'
@@ -3967,9 +2779,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'status'
                   | 'transfer_type'
                   | 'updated_at'
-                  | undefined
-                limit?: number | undefined
-                page_token?: AcatsPageToken | undefined
+                limit?: unknown
+                page_token?: AcatsPageToken
               }
             }
             output: AcatsListTransfersResponse
@@ -3979,15 +2790,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_number?: string | undefined
-                transfer_type?: AcatsDtccTransferType | undefined
-                transfer_direction?: AcatsTransferDirection | undefined
-                transfer_status?: AcatsTransferStatus | undefined
-                dtcc_status?: AcatsDtccStatus | undefined
-                contra_broker_number?: string | undefined
-                since?: AcatsTimestamp | undefined
-                until?: AcatsTimestamp | undefined
-                sort_direction?: AcatsSortDirection | undefined
+                account_number?: string
+                transfer_type?: AcatsDtccTransferType
+                transfer_direction?: AcatsTransferDirection
+                transfer_status?: AcatsTransferStatus
+                dtcc_status?: AcatsDtccStatus
+                contra_broker_number?: string
+                since?: AcatsTimestamp
+                until?: AcatsTimestamp
+                sort_direction?: AcatsSortDirection
                 sort_by?:
                   | 'account_number'
                   | 'total_transfer_value'
@@ -3999,9 +2810,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'status'
                   | 'transfer_type'
                   | 'updated_at'
-                  | undefined
-                limit?: number | undefined
-                page_token?: AcatsPageToken | undefined
+                limit?: unknown
+                page_token?: AcatsPageToken
               }
             }
             output: AcatsError
@@ -4011,15 +2821,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_number?: string | undefined
-                transfer_type?: AcatsDtccTransferType | undefined
-                transfer_direction?: AcatsTransferDirection | undefined
-                transfer_status?: AcatsTransferStatus | undefined
-                dtcc_status?: AcatsDtccStatus | undefined
-                contra_broker_number?: string | undefined
-                since?: AcatsTimestamp | undefined
-                until?: AcatsTimestamp | undefined
-                sort_direction?: AcatsSortDirection | undefined
+                account_number?: string
+                transfer_type?: AcatsDtccTransferType
+                transfer_direction?: AcatsTransferDirection
+                transfer_status?: AcatsTransferStatus
+                dtcc_status?: AcatsDtccStatus
+                contra_broker_number?: string
+                since?: AcatsTimestamp
+                until?: AcatsTimestamp
+                sort_direction?: AcatsSortDirection
                 sort_by?:
                   | 'account_number'
                   | 'total_transfer_value'
@@ -4031,9 +2841,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'status'
                   | 'transfer_type'
                   | 'updated_at'
-                  | undefined
-                limit?: number | undefined
-                page_token?: AcatsPageToken | undefined
+                limit?: unknown
+                page_token?: AcatsPageToken
               }
             }
             output: AcatsError
@@ -4043,15 +2852,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_number?: string | undefined
-                transfer_type?: AcatsDtccTransferType | undefined
-                transfer_direction?: AcatsTransferDirection | undefined
-                transfer_status?: AcatsTransferStatus | undefined
-                dtcc_status?: AcatsDtccStatus | undefined
-                contra_broker_number?: string | undefined
-                since?: AcatsTimestamp | undefined
-                until?: AcatsTimestamp | undefined
-                sort_direction?: AcatsSortDirection | undefined
+                account_number?: string
+                transfer_type?: AcatsDtccTransferType
+                transfer_direction?: AcatsTransferDirection
+                transfer_status?: AcatsTransferStatus
+                dtcc_status?: AcatsDtccStatus
+                contra_broker_number?: string
+                since?: AcatsTimestamp
+                until?: AcatsTimestamp
+                sort_direction?: AcatsSortDirection
                 sort_by?:
                   | 'account_number'
                   | 'total_transfer_value'
@@ -4063,9 +2872,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'status'
                   | 'transfer_type'
                   | 'updated_at'
-                  | undefined
-                limit?: number | undefined
-                page_token?: AcatsPageToken | undefined
+                limit?: unknown
+                page_token?: AcatsPageToken
               }
             }
             output: AcatsError
@@ -4078,7 +2886,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { account_id: string } } & {
-              query: { limit?: number | undefined; page_token?: AcatsPageToken | undefined }
+              query: { limit?: unknown; page_token?: AcatsPageToken }
             }
             output: AcatsListTransfersResponse
             outputFormat: 'json'
@@ -4086,7 +2894,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              query: { limit?: number | undefined; page_token?: AcatsPageToken | undefined }
+              query: { limit?: unknown; page_token?: AcatsPageToken }
             }
             output: AcatsError
             outputFormat: 'json'
@@ -4094,7 +2902,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              query: { limit?: number | undefined; page_token?: AcatsPageToken | undefined }
+              query: { limit?: unknown; page_token?: AcatsPageToken }
             }
             output: AcatsError
             outputFormat: 'json'
@@ -4198,7 +3006,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v1beta1/logos/:symbol': {
       $get: {
-        input: { param: { symbol: string } } & { query: { placeholder?: string | undefined } }
+        input: { param: { symbol: string } } & { query: { placeholder?: string } }
         output: {}
         outputFormat: string
         status: 200
@@ -4209,11 +3017,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            query?: string | undefined
-            created_after?: string | undefined
-            created_before?: string | undefined
-            status?: string | undefined
-            sort?: 'asc' | 'desc' | undefined
+            query?: string
+            created_after?: string
+            created_before?: string
+            status?: string
+            sort?: 'asc' | 'desc'
             entities?:
               | 'agreements'
               | 'contact'
@@ -4222,7 +3030,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'identity'
               | 'trading_configurations'
               | 'trusted_contact'
-              | undefined
           }
         }
         output: AccountExtended[]
@@ -4287,7 +3094,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v1/accounts/:account_id/ach_relationships': {
       $get: {
-        input: { param: { account_id: string } } & { query: { statuses?: string | undefined } }
+        input: { param: { account_id: string } } & { query: { statuses?: string } }
         output: ACHRelationship[]
         outputFormat: 'json'
         status: 200
@@ -4377,8 +3184,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
+                start?: string
+                end?: string
                 type?:
                   | 'account_application'
                   | 'account_statement'
@@ -4387,7 +3194,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_statement'
                   | 'trade_confirmation_json'
                   | 'trade_confirmation'
-                  | undefined
               }
             }
             output: AccountDocument[]
@@ -4397,8 +3203,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                start?: string | undefined
-                end?: string | undefined
+                start?: string
+                end?: string
                 type?:
                   | 'account_application'
                   | 'account_statement'
@@ -4407,7 +3213,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'tax_statement'
                   | 'trade_confirmation_json'
                   | 'trade_confirmation'
-                  | undefined
               }
             }
             output: string
@@ -4474,7 +3279,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { account_id: string } } & {
-              json: { outcome: OnfidoSDKOutcome; reason?: string | undefined; token: string }
+              json: { outcome: OnfidoSDKOutcome; reason?: string; token: string }
             }
             output: {}
             outputFormat: string
@@ -4482,7 +3287,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              json: { outcome: OnfidoSDKOutcome; reason?: string | undefined; token: string }
+              json: { outcome: OnfidoSDKOutcome; reason?: string; token: string }
             }
             output: {}
             outputFormat: string
@@ -4490,7 +3295,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              json: { outcome: OnfidoSDKOutcome; reason?: string | undefined; token: string }
+              json: { outcome: OnfidoSDKOutcome; reason?: string; token: string }
             }
             output: {}
             outputFormat: string
@@ -4502,15 +3307,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { account_id: string } } & {
-              query: { referrer?: string | undefined; platform?: string | undefined }
+              query: { referrer?: string; platform?: string }
             }
-            output: { token?: string | undefined }
+            output: { token?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { account_id: string } } & {
-              query: { referrer?: string | undefined; platform?: string | undefined }
+              query: { referrer?: string; platform?: string }
             }
             output: {}
             outputFormat: string
@@ -4550,7 +3355,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { account_id: string } } & {
-              query: { status?: 'ACTIVE' | 'INACTIVE' | undefined; bank_name?: string | undefined }
+              query: { status?: 'ACTIVE' | 'INACTIVE'; bank_name?: string }
             }
             output: Bank[]
             outputFormat: 'json'
@@ -4558,7 +3363,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              query: { status?: 'ACTIVE' | 'INACTIVE' | undefined; bank_name?: string | undefined }
+              query: { status?: 'ACTIVE' | 'INACTIVE'; bank_name?: string }
             }
             output: {}
             outputFormat: string
@@ -4645,7 +3450,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationRedeemRequest }
             output: TokenizationRedeemResponse
             outputFormat: 'json'
@@ -4653,7 +3458,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationRedeemRequest }
             output: Error
             outputFormat: 'json'
@@ -4661,7 +3466,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationRedeemRequest }
             output: Error
             outputFormat: 'json'
@@ -4669,7 +3474,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationRedeemRequest }
             output: Error
             outputFormat: 'json'
@@ -4677,7 +3482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationRedeemRequest }
             output: Error
             outputFormat: 'json'
@@ -4689,7 +3494,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationMintRequest }
             output: TokenizationMintResponse
             outputFormat: 'json'
@@ -4697,7 +3502,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
@@ -4705,7 +3510,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
@@ -4713,7 +3518,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
@@ -4721,7 +3526,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: TokenizationMintRequest }
             output: Error
             outputFormat: 'json'
@@ -4734,13 +3539,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                type?: 'mint' | 'redeem' | undefined
-                status?: 'pending' | 'rejected' | 'completed' | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: 'mint' | 'redeem'
+                status?: 'pending' | 'rejected' | 'completed'
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: TokenizationRequest[]
@@ -4750,13 +3555,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                type?: 'mint' | 'redeem' | undefined
-                status?: 'pending' | 'rejected' | 'completed' | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: 'mint' | 'redeem'
+                status?: 'pending' | 'rejected' | 'completed'
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: Error
@@ -4766,13 +3571,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                type?: 'mint' | 'redeem' | undefined
-                status?: 'pending' | 'rejected' | 'completed' | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: 'mint' | 'redeem'
+                status?: 'pending' | 'rejected' | 'completed'
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: Error
@@ -4782,13 +3587,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                type?: 'mint' | 'redeem' | undefined
-                status?: 'pending' | 'rejected' | 'completed' | undefined
-                underlying_symbol?: string | undefined
-                issuer?: TokenizationIssuer | undefined
-                network?: TokenizationNetwork | undefined
-                after?: string | undefined
-                before?: string | undefined
+                type?: 'mint' | 'redeem'
+                status?: 'pending' | 'rejected' | 'completed'
+                underlying_symbol?: string
+                issuer?: TokenizationIssuer
+                network?: TokenizationNetwork
+                after?: string
+                before?: string
               }
             }
             output: Error
@@ -4902,11 +3707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/accounts/:account_id/transfers': {
       $get: {
         input: { param: { account_id: string } } & {
-          query: {
-            direction?: 'INCOMING' | 'OUTGOING' | undefined
-            limit?: number | undefined
-            offset?: number | undefined
-          }
+          query: { direction?: 'INCOMING' | 'OUTGOING'; limit?: unknown; offset?: unknown }
         }
         output: Transfer[]
         outputFormat: 'json'
@@ -4914,25 +3715,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $post:
         | {
-            input: { param: { account_id: string } } & { json: CreateTransferRequest }
+            input: { param: { account_id: string } } & {
+              header: { 'Idempotency-Key'?: string }
+            } & { json: CreateTransferRequest }
             output: Transfer
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: string } } & { json: CreateTransferRequest }
+            input: { param: { account_id: string } } & {
+              header: { 'Idempotency-Key'?: string }
+            } & { json: CreateTransferRequest }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { account_id: string } } & { json: CreateTransferRequest }
+            input: { param: { account_id: string } } & {
+              header: { 'Idempotency-Key'?: string }
+            } & { json: CreateTransferRequest }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { account_id: string } } & { json: CreateTransferRequest }
+            input: { param: { account_id: string } } & {
+              header: { 'Idempotency-Key'?: string }
+            } & { json: CreateTransferRequest }
             output: Error
             outputFormat: 'json'
             status: 422
@@ -4960,9 +3769,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                asset?: string | undefined
-                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB' | undefined
-                network?: 'ethereum' | 'solana' | undefined
+                asset?: string
+                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB'
+                network?: 'ethereum' | 'solana'
               }
             }
             output: CryptoWallet
@@ -4972,9 +3781,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                asset?: string | undefined
-                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB' | undefined
-                network?: 'ethereum' | 'solana' | undefined
+                asset?: string
+                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB'
+                network?: 'ethereum' | 'solana'
               }
             }
             output: Error
@@ -5039,10 +3848,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               json: {
-                address?: string | undefined
-                asset?: string | undefined
-                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB' | undefined
-                travel_rule_info?: TravelRuleInfo | undefined
+                address?: string
+                asset?: string
+                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB'
+                travel_rule_info?: TravelRuleInfo
               }
             }
             output: WhitelistedAddress
@@ -5052,10 +3861,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               json: {
-                address?: string | undefined
-                asset?: string | undefined
-                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB' | undefined
-                travel_rule_info?: TravelRuleInfo | undefined
+                address?: string
+                asset?: string
+                chain?: 'SOL' | 'ETH' | 'BTC' | 'XRP' | 'ARB'
+                travel_rule_info?: TravelRuleInfo
               }
             }
             output: TravelRuleErrorResponse
@@ -5097,16 +3906,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            account_id?: string | undefined
-            activity_types?: ActivityTypeFilter[] | undefined
-            category?: 'trade_activity' | 'non_trade_activity' | undefined
-            order_id?: string | undefined
-            date?: string | undefined
-            until?: string | undefined
-            after?: string | undefined
-            direction?: 'asc' | 'desc' | undefined
-            page_size?: number | undefined
-            page_token?: string | undefined
+            account_id?: string
+            activity_types?: unknown
+            category?: 'trade_activity' | 'non_trade_activity'
+            order_id?: string
+            date?: string
+            until?: string
+            after?: string
+            direction?: 'asc' | 'desc'
+            page_size?: unknown
+            page_token?: string
           }
         }
         output: Activity[]
@@ -5119,14 +3928,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { activity_type: ActivityTypeFilter } } & {
           query: {
-            account_id?: string | undefined
-            order_id?: string | undefined
-            date?: string | undefined
-            until?: string | undefined
-            after?: string | undefined
-            direction?: 'asc' | 'desc' | undefined
-            page_size?: number | undefined
-            page_token?: string | undefined
+            account_id?: string
+            order_id?: string
+            date?: string
+            until?: string
+            after?: string
+            direction?: 'asc' | 'desc'
+            page_size?: unknown
+            page_token?: string
           }
         }
         output: Activity[]
@@ -5146,12 +3955,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                requested_level?: 0 | 1 | 2 | 3 | undefined
-                approved_level?: 0 | 1 | 2 | 3 | undefined
-                status?: OptionsApprovalStatus | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                requested_level?: unknown
+                approved_level?: unknown
+                status?: OptionsApprovalStatus
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: OptionsApprovalsList
@@ -5161,12 +3970,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                requested_level?: 0 | 1 | 2 | 3 | undefined
-                approved_level?: 0 | 1 | 2 | 3 | undefined
-                status?: OptionsApprovalStatus | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                requested_level?: unknown
+                approved_level?: unknown
+                status?: OptionsApprovalStatus
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: Error
@@ -5176,12 +3985,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                requested_level?: 0 | 1 | 2 | 3 | undefined
-                approved_level?: 0 | 1 | 2 | 3 | undefined
-                status?: OptionsApprovalStatus | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                requested_level?: unknown
+                approved_level?: unknown
+                status?: OptionsApprovalStatus
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: Error
@@ -5191,12 +4000,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                requested_level?: 0 | 1 | 2 | 3 | undefined
-                approved_level?: 0 | 1 | 2 | 3 | undefined
-                status?: OptionsApprovalStatus | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                requested_level?: unknown
+                approved_level?: unknown
+                status?: OptionsApprovalStatus
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: Error
@@ -5207,8 +4016,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v1/accounts/positions': {
       $get: {
-        input: { query: { page?: number | undefined } }
-        output: { as_of?: string | undefined; positions?: { [x: string]: unknown } | undefined }
+        input: { query: { page?: unknown } }
+        output: { as_of?: string; positions?: { [key: string]: unknown } }
         outputFormat: 'json'
         status: 200
       }
@@ -5240,20 +4049,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            status?: 'active' | 'inactive' | 'all' | undefined
-            asset_class?: 'us_equity' | 'crypto' | undefined
-            attributes?:
-              | (
-                  | 'ptp_no_exception'
-                  | 'ptp_with_exception'
-                  | 'ipo'
-                  | 'has_options'
-                  | 'options_late_close'
-                  | 'fractional_eh_enabled'
-                  | 'overnight_tradable'
-                  | 'overnight_halted'
-                )[]
-              | undefined
+            status?: 'active' | 'inactive' | 'all'
+            asset_class?: 'us_equity' | 'crypto'
+            attributes?: unknown
           }
         }
         output: Asset[]
@@ -5291,12 +4089,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                bond_status?: BondStatus | undefined
-                isins?: string | undefined
-                cusips?: string | undefined
-                tickers?: string | undefined
-              }
+              query: { bond_status?: BondStatus; isins?: string; cusips?: string; tickers?: string }
             }
             output: UsCorporatesResp
             outputFormat: 'json'
@@ -5304,12 +4097,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                bond_status?: BondStatus | undefined
-                isins?: string | undefined
-                cusips?: string | undefined
-                tickers?: string | undefined
-              }
+              query: { bond_status?: BondStatus; isins?: string; cusips?: string; tickers?: string }
             }
             output: {}
             outputFormat: string
@@ -5317,12 +4105,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                bond_status?: BondStatus | undefined
-                isins?: string | undefined
-                cusips?: string | undefined
-                tickers?: string | undefined
-              }
+              query: { bond_status?: BondStatus; isins?: string; cusips?: string; tickers?: string }
             }
             output: {}
             outputFormat: string
@@ -5330,12 +4113,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                bond_status?: BondStatus | undefined
-                isins?: string | undefined
-                cusips?: string | undefined
-                tickers?: string | undefined
-              }
+              query: { bond_status?: BondStatus; isins?: string; cusips?: string; tickers?: string }
             }
             output: {}
             outputFormat: string
@@ -5343,12 +4121,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                bond_status?: BondStatus | undefined
-                isins?: string | undefined
-                cusips?: string | undefined
-                tickers?: string | undefined
-              }
+              query: { bond_status?: BondStatus; isins?: string; cusips?: string; tickers?: string }
             }
             output: {}
             outputFormat: string
@@ -5356,12 +4129,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                bond_status?: BondStatus | undefined
-                isins?: string | undefined
-                cusips?: string | undefined
-                tickers?: string | undefined
-              }
+              query: { bond_status?: BondStatus; isins?: string; cusips?: string; tickers?: string }
             }
             output: {}
             outputFormat: string
@@ -5374,10 +4142,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                subtype?: TreasurySubtype | undefined
-                bond_status?: BondStatus | undefined
-                cusips?: string | undefined
-                isins?: string | undefined
+                subtype?: TreasurySubtype
+                bond_status?: BondStatus
+                cusips?: string
+                isins?: string
               }
             }
             output: UsTreasuriesResp
@@ -5387,10 +4155,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                subtype?: TreasurySubtype | undefined
-                bond_status?: BondStatus | undefined
-                cusips?: string | undefined
-                isins?: string | undefined
+                subtype?: TreasurySubtype
+                bond_status?: BondStatus
+                cusips?: string
+                isins?: string
               }
             }
             output: {}
@@ -5400,10 +4168,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                subtype?: TreasurySubtype | undefined
-                bond_status?: BondStatus | undefined
-                cusips?: string | undefined
-                isins?: string | undefined
+                subtype?: TreasurySubtype
+                bond_status?: BondStatus
+                cusips?: string
+                isins?: string
               }
             }
             output: {}
@@ -5413,10 +4181,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                subtype?: TreasurySubtype | undefined
-                bond_status?: BondStatus | undefined
-                cusips?: string | undefined
-                isins?: string | undefined
+                subtype?: TreasurySubtype
+                bond_status?: BondStatus
+                cusips?: string
+                isins?: string
               }
             }
             output: {}
@@ -5426,10 +4194,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                subtype?: TreasurySubtype | undefined
-                bond_status?: BondStatus | undefined
-                cusips?: string | undefined
-                isins?: string | undefined
+                subtype?: TreasurySubtype
+                bond_status?: BondStatus
+                cusips?: string
+                isins?: string
               }
             }
             output: {}
@@ -5441,49 +4209,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/calendar': {
       $get:
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: LegacyPublicCalendarResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                date_type?: 'TRADING' | 'SETTLEMENT' | undefined
-              }
-            }
+            input: { query: { start?: string; end?: string; date_type?: 'TRADING' | 'SETTLEMENT' } }
             output: {}
             outputFormat: string
             status: 500
@@ -5513,14 +4257,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 ca_types: string
                 since: string
                 until: string
-                symbol?: string | undefined
-                cusip?: string | undefined
-                date_type?:
-                  | 'declaration_date'
-                  | 'ex_date'
-                  | 'record_date'
-                  | 'payable_date'
-                  | undefined
+                symbol?: string
+                cusip?: string
+                date_type?: 'declaration_date' | 'ex_date' | 'record_date' | 'payable_date'
               }
             }
             output: Announcement[]
@@ -5533,14 +4272,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 ca_types: string
                 since: string
                 until: string
-                symbol?: string | undefined
-                cusip?: string | undefined
-                date_type?:
-                  | 'declaration_date'
-                  | 'ex_date'
-                  | 'record_date'
-                  | 'payable_date'
-                  | undefined
+                symbol?: string
+                cusip?: string
+                date_type?: 'declaration_date' | 'ex_date' | 'record_date' | 'payable_date'
               }
             }
             output: Error
@@ -5565,17 +4299,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: number | undefined
-            until_id?: number | undefined
-            since_ulid?: string | undefined
-            until_ulid?: string | undefined
-            id?: string | undefined
+            since?: string
+            until?: string
+            since_id?: unknown
+            until_id?: unknown
+            since_ulid?: string
+            until_ulid?: string
+            id?: string
           }
         }
-        output: AccountStatusEvent[]
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -5584,17 +4318,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: number | undefined
-            until_id?: number | undefined
-            since_ulid?: string | undefined
-            until_ulid?: string | undefined
-            id?: string | undefined
+            since?: string
+            until?: string
+            since_id?: unknown
+            until_id?: unknown
+            since_ulid?: string
+            until_ulid?: string
+            id?: string
           }
         }
-        output: JournalStatusEvent[]
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -5603,19 +4337,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            id?: string | undefined
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: number | undefined
-            until_id?: number | undefined
-            since_ulid?: string | undefined
-            until_ulid?: string | undefined
-            include_preprocessing?: boolean | undefined
-            group_id?: string | undefined
+            id?: string
+            since?: string
+            until?: string
+            since_id?: unknown
+            until_id?: unknown
+            since_ulid?: string
+            until_ulid?: string
+            include_preprocessing?: string
+            group_id?: string
           }
         }
-        output: NonTradeActivityEvent
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -5625,27 +4359,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: number | undefined
-                until_id?: number | undefined
-                since_ulid?: string | undefined
-                until_ulid?: string | undefined
+                since?: string
+                until?: string
+                since_id?: unknown
+                until_id?: unknown
+                since_ulid?: string
+                until_ulid?: string
               }
             }
-            output: TransferStatusEvent[]
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                since?: string | undefined
-                until?: string | undefined
-                since_id?: number | undefined
-                until_id?: number | undefined
-                since_ulid?: string | undefined
-                until_ulid?: string | undefined
+                since?: string
+                until?: string
+                since_id?: unknown
+                until_id?: unknown
+                since_ulid?: string
+                until_ulid?: string
               }
             }
             output: {}
@@ -5657,41 +4391,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/fpsl/analytics/:account_id/loans': {
       $get:
         | {
-            input: { param: { account_id: string } } & {
-              query: { start?: string | undefined; end?: string | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { start?: string; end?: string } }
             output: FPSLAnalyticsLoansResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: string } } & {
-              query: { start?: string | undefined; end?: string | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { start?: string; end?: string } }
             output: FPSLError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { account_id: string } } & {
-              query: { start?: string | undefined; end?: string | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { start?: string; end?: string } }
             output: FPSLError
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { account_id: string } } & {
-              query: { start?: string | undefined; end?: string | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { start?: string; end?: string } }
             output: FPSLError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { account_id: string } } & {
-              query: { start?: string | undefined; end?: string | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { start?: string; end?: string } }
             output: FPSLError
             outputFormat: 'json'
             status: 500
@@ -5703,11 +4427,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-                page_token?: string | undefined
-                limit?: number | undefined
+                account_id?: string
+                start?: string
+                end?: string
+                page_token?: string
+                limit?: unknown
               }
             }
             output: ListFPSLLoansResponse
@@ -5717,11 +4441,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-                page_token?: string | undefined
-                limit?: number | undefined
+                account_id?: string
+                start?: string
+                end?: string
+                page_token?: string
+                limit?: unknown
               }
             }
             output: FPSLError
@@ -5731,11 +4455,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-                page_token?: string | undefined
-                limit?: number | undefined
+                account_id?: string
+                start?: string
+                end?: string
+                page_token?: string
+                limit?: unknown
               }
             }
             output: FPSLError
@@ -5745,11 +4469,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-                page_token?: string | undefined
-                limit?: number | undefined
+                account_id?: string
+                start?: string
+                end?: string
+                page_token?: string
+                limit?: unknown
               }
             }
             output: FPSLError
@@ -5759,11 +4483,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                start?: string | undefined
-                end?: string | undefined
-                page_token?: string | undefined
-                limit?: number | undefined
+                account_id?: string
+                start?: string
+                end?: string
+                page_token?: string
+                limit?: unknown
               }
             }
             output: FPSLError
@@ -5785,14 +4509,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort_by?: ListSortBy | undefined
-                sort_order?: SortOrder | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                system_date?: string | undefined
-                deadline?: string | undefined
-                status?: InstantFundingStatus | undefined
-                before?: string | undefined
+                sort_by?: ListSortBy
+                sort_order?: SortOrder
+                limit?: unknown
+                offset?: unknown
+                system_date?: string
+                deadline?: string
+                status?: InstantFundingStatus
+                before?: string
               }
             }
             output: InstantFunding[]
@@ -5802,14 +4526,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort_by?: ListSortBy | undefined
-                sort_order?: SortOrder | undefined
-                limit?: number | undefined
-                offset?: number | undefined
-                system_date?: string | undefined
-                deadline?: string | undefined
-                status?: InstantFundingStatus | undefined
-                before?: string | undefined
+                sort_by?: ListSortBy
+                sort_order?: SortOrder
+                limit?: unknown
+                offset?: unknown
+                system_date?: string
+                deadline?: string
+                status?: InstantFundingStatus
+                before?: string
               }
             }
             output: Error
@@ -5818,25 +4542,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateIFTransferRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateIFTransferRequest }
             output: InstantFunding
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateIFTransferRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateIFTransferRequest }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateIFTransferRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateIFTransferRequest }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -5881,13 +4599,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/instant_funding/limits/accounts': {
       $get:
         | {
-            input: { query: { account_numbers: string[] } }
+            input: { query: { account_numbers: unknown } }
             output: AccountLimit[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { account_numbers: string[] } }
+            input: { query: { account_numbers: unknown } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -5897,13 +4615,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/instant_funding/reports': {
       $get:
         | {
-            input: { query: { report_type?: string | undefined; system_date?: string | undefined } }
+            input: { query: { report_type?: 'summary' | 'detail'; system_date?: string } }
             output: ReportsResponse[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { report_type?: string | undefined; system_date?: string | undefined } }
+            input: { query: { report_type?: 'summary' | 'detail'; system_date?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -5913,13 +4631,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/instant_funding/settlements': {
       $get:
         | {
-            input: { query: { statuses?: string | undefined } }
+            input: { query: { statuses?: string } }
             output: SettlementsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { statuses?: string | undefined } }
+            input: { query: { statuses?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -5959,10 +4677,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            availability?: 'available' | 'not_available' | 'closed' | undefined
-            ticker?: string | undefined
-            limit?: number | undefined
-            page_token?: string | undefined
+            availability?: 'available' | 'not_available' | 'closed'
+            ticker?: string
+            limit?: unknown
+            page_token?: string
           }
         }
         output: IPOOfferingListResponse
@@ -5990,13 +4708,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/jit/settlements': {
       $get:
         | {
-            input: { query: { statuses?: string | undefined } }
+            input: { query: { statuses?: string } }
             output: SettlementsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { statuses?: string | undefined } }
+            input: { query: { statuses?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -6037,13 +4755,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                before?: string | undefined
-                status?: JournalStatus | undefined
-                entry_type?: 'JNLC' | 'JNLS' | undefined
-                to_account?: string | undefined
-                from_account?: string | undefined
-                limit?: number | undefined
+                after?: string
+                before?: string
+                status?: JournalStatus
+                entry_type?: 'JNLC' | 'JNLS'
+                to_account?: string
+                from_account?: string
+                limit?: unknown
               }
             }
             output: Journal[]
@@ -6053,13 +4771,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                before?: string | undefined
-                status?: JournalStatus | undefined
-                entry_type?: 'JNLC' | 'JNLS' | undefined
-                to_account?: string | undefined
-                from_account?: string | undefined
-                limit?: number | undefined
+                after?: string
+                before?: string
+                status?: JournalStatus
+                entry_type?: 'JNLC' | 'JNLS'
+                to_account?: string
+                from_account?: string
+                limit?: unknown
               }
             }
             output: string
@@ -6069,13 +4787,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                before?: string | undefined
-                status?: JournalStatus | undefined
-                entry_type?: 'JNLC' | 'JNLS' | undefined
-                to_account?: string | undefined
-                from_account?: string | undefined
-                limit?: number | undefined
+                after?: string
+                before?: string
+                status?: JournalStatus
+                entry_type?: 'JNLC' | 'JNLS'
+                to_account?: string
+                from_account?: string
+                limit?: unknown
               }
             }
             output: string
@@ -6084,41 +4802,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateJournalRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateJournalRequest }
             output: Journal
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateJournalRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateJournalRequest }
             output: string
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateJournalRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateJournalRequest }
             output: string
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateJournalRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateJournalRequest }
             output: string
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: CreateJournalRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: CreateJournalRequest }
             output: Error
             outputFormat: 'json'
             status: 422
@@ -6156,17 +4864,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/journals/batch': {
       $post:
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BatchJournalRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BatchJournalRequest }
             output: BatchJournalResponse[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'Idempotency-Key'?: string | undefined } } & {
-              json: BatchJournalRequest
-            }
+            input: { header: { 'Idempotency-Key'?: string } } & { json: BatchJournalRequest }
             output: Error
             outputFormat: 'json'
             status: 422
@@ -6217,11 +4921,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { client_id: string } } & {
-              query: {
-                response_type?: 'code' | 'token' | undefined
-                redirect_uri?: string | undefined
-                scope?: string | undefined
-              }
+              query: { response_type?: 'code' | 'token'; redirect_uri?: string; scope?: string }
             }
             output: OathClientResponse
             outputFormat: 'json'
@@ -6229,11 +4929,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { client_id: string } } & {
-              query: {
-                response_type?: 'code' | 'token' | undefined
-                redirect_uri?: string | undefined
-                scope?: string | undefined
-              }
+              query: { response_type?: 'code' | 'token'; redirect_uri?: string; scope?: string }
             }
             output: string
             outputFormat: 'json'
@@ -6257,23 +4953,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            underlying_symbols?: string | undefined
-            show_deliverables?: boolean | undefined
-            status?: 'active' | 'inactive' | undefined
-            expiration_date?: string | undefined
-            expiration_date_gte?: string | undefined
-            expiration_date_lte?: string | undefined
-            root_symbol?: string | undefined
-            type?: 'call' | 'put' | undefined
-            style?: 'american' | 'european' | undefined
-            strike_price_gte?: number | undefined
-            strike_price_lte?: number | undefined
-            page_token?: string | undefined
-            limit?: number | undefined
-            ppind?: boolean | undefined
+            underlying_symbols?: string
+            show_deliverables?: string
+            status?: 'active' | 'inactive'
+            expiration_date?: string
+            expiration_date_gte?: string
+            expiration_date_lte?: string
+            root_symbol?: string
+            type?: 'call' | 'put'
+            style?: 'american' | 'european'
+            strike_price_gte?: unknown
+            strike_price_lte?: unknown
+            page_token?: string
+            limit?: unknown
+            ppind?: string
           }
         }
-        output: { next_page_token?: NextPageToken | undefined; option_contracts: OptionContract[] }
+        output: { next_page_token?: NextPageToken; option_contracts: OptionContract[] }
         outputFormat: 'json'
         status: 200
       }
@@ -6300,11 +4996,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                description?: string | undefined
-                symbol?: string | undefined
-                portfolio_id?: string | undefined
-                status?: 'active' | 'inactive' | 'needs_adjustment' | undefined
+                name?: string
+                description?: string
+                symbol?: string
+                portfolio_id?: string
+                status?: 'active' | 'inactive' | 'needs_adjustment'
               }
             }
             output: Portfolio[]
@@ -6314,11 +5010,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                description?: string | undefined
-                symbol?: string | undefined
-                portfolio_id?: string | undefined
-                status?: 'active' | 'inactive' | 'needs_adjustment' | undefined
+                name?: string
+                description?: string
+                symbol?: string
+                portfolio_id?: string
+                status?: 'active' | 'inactive' | 'needs_adjustment'
               }
             }
             output: Error
@@ -6328,11 +5024,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                description?: string | undefined
-                symbol?: string | undefined
-                portfolio_id?: string | undefined
-                status?: 'active' | 'inactive' | 'needs_adjustment' | undefined
+                name?: string
+                description?: string
+                symbol?: string
+                portfolio_id?: string
+                status?: 'active' | 'inactive' | 'needs_adjustment'
               }
             }
             output: Error
@@ -6342,11 +5038,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                description?: string | undefined
-                symbol?: string | undefined
-                portfolio_id?: string | undefined
-                status?: 'active' | 'inactive' | 'needs_adjustment' | undefined
+                name?: string
+                description?: string
+                symbol?: string
+                portfolio_id?: string
+                status?: 'active' | 'inactive' | 'needs_adjustment'
               }
             }
             output: Error
@@ -6356,11 +5052,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                description?: string | undefined
-                symbol?: string | undefined
-                portfolio_id?: string | undefined
-                status?: 'active' | 'inactive' | 'needs_adjustment' | undefined
+                name?: string
+                description?: string
+                symbol?: string
+                portfolio_id?: string
+                status?: 'active' | 'inactive' | 'needs_adjustment'
               }
             }
             output: Error | UnexpectedError
@@ -6371,11 +5067,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                cooldown_days?: number | undefined
-                description?: string | undefined
-                name?: string | undefined
-                rebalance_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Portfolio
@@ -6385,11 +5081,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                cooldown_days?: number | undefined
-                description?: string | undefined
-                name?: string | undefined
-                rebalance_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6399,11 +5095,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                cooldown_days?: number | undefined
-                description?: string | undefined
-                name?: string | undefined
-                rebalance_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6413,11 +5109,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                cooldown_days?: number | undefined
-                description?: string | undefined
-                name?: string | undefined
-                rebalance_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6427,11 +5123,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                cooldown_days?: number | undefined
-                description?: string | undefined
-                name?: string | undefined
-                rebalance_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6441,11 +5137,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                cooldown_days?: number | undefined
-                description?: string | undefined
-                name?: string | undefined
-                rebalance_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6455,11 +5151,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                cooldown_days?: number | undefined
-                description?: string | undefined
-                name?: string | undefined
-                rebalance_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error | UnexpectedError
@@ -6547,11 +5243,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Portfolio
@@ -6561,11 +5257,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6575,11 +5271,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6589,11 +5285,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6603,11 +5299,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6617,11 +5313,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6631,11 +5327,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6645,11 +5341,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { portfolio_id: string } } & {
               json: {
-                cooldown_days: number
-                description?: string | undefined
-                name?: string | undefined
-                rebalancing_conditions?: RebalancingConditions[] | undefined
-                weights?: PortfolioWeightRequest[] | undefined
+                cooldown_days?: number
+                description?: string
+                name?: string
+                rebalance_conditions?: RebalancingConditions[]
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error | UnexpectedError
@@ -6663,11 +5359,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                status?: string | undefined
-                type?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                status?: string
+                type?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: { next_page_token: number | null; runs: PortfolioRun[] }
@@ -6677,11 +5373,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                status?: string | undefined
-                type?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                status?: string
+                type?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error
@@ -6691,11 +5387,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                status?: string | undefined
-                type?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                status?: string
+                type?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error
@@ -6705,11 +5401,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                status?: string | undefined
-                type?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                status?: string
+                type?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error
@@ -6719,11 +5415,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                status?: string | undefined
-                type?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                status?: string
+                type?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error | UnexpectedError
@@ -6735,9 +5431,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: {}
@@ -6748,9 +5444,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6761,9 +5457,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6774,9 +5470,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6787,9 +5483,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6800,9 +5496,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6813,9 +5509,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error
@@ -6826,9 +5522,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 account_id: string
-                amount?: (string | number | null) | undefined
+                amount?: string | number | null
                 type: 'full_rebalance' | 'invest_cash'
-                weights?: PortfolioWeightRequest[] | undefined
+                weights?: PortfolioWeightRequest[]
               }
             }
             output: Error | UnexpectedError
@@ -6874,10 +5570,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                portfolio_id?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: { next_page_token: number | null; subscriptions: PortfolioSubscription[] }
@@ -6887,10 +5583,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                portfolio_id?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error
@@ -6900,10 +5596,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                portfolio_id?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error
@@ -6913,10 +5609,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                portfolio_id?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error
@@ -6926,10 +5622,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                page_token?: number | undefined
-                limit?: number | undefined
+                account_id?: string
+                portfolio_id?: string
+                page_token?: unknown
+                limit?: unknown
               }
             }
             output: Error | UnexpectedError
@@ -6939,11 +5635,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: PortfolioSubscription
             outputFormat: 'json'
@@ -6951,11 +5643,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: Error
             outputFormat: 'json'
@@ -6963,11 +5651,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: Error
             outputFormat: 'json'
@@ -6975,11 +5659,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: Error
             outputFormat: 'json'
@@ -6987,11 +5667,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: Error
             outputFormat: 'json'
@@ -6999,11 +5675,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: Error
             outputFormat: 'json'
@@ -7011,11 +5683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: Error
             outputFormat: 'json'
@@ -7023,11 +5691,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                account_id?: string | undefined
-                portfolio_id?: string | undefined
-                trade_marker?: {} | undefined
-              }
+              json: { account_id?: string; portfolio_id?: string; trade_marker?: TradeMarker }
             }
             output: Error | UnexpectedError
             outputFormat: 'json'
@@ -7108,9 +5772,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v1/reporting/eod/aggregate_positions': {
       $get: {
-        input: {
-          query: { date: string; symbols?: string | undefined; firm_accounts?: string | undefined }
-        }
+        input: { query: { date: string; symbols?: string; firm_accounts?: string } }
         output: AggregatePositionResponse[]
         outputFormat: 'json'
         status: 200
@@ -7122,13 +5784,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                date?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                direction?: string | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                date?: string
+                after?: string
+                before?: string
+                direction?: 'asc' | 'desc'
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: EoDCashInterestReportResponse
@@ -7138,13 +5800,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                date?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                direction?: string | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                date?: string
+                after?: string
+                before?: string
+                direction?: 'asc' | 'desc'
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: Error
@@ -7154,13 +5816,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                date?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                direction?: string | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                date?: string
+                after?: string
+                before?: string
+                direction?: 'asc' | 'desc'
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: Error
@@ -7170,13 +5832,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                date?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                direction?: string | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                date?: string
+                after?: string
+                before?: string
+                direction?: 'asc' | 'desc'
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: Error
@@ -7186,13 +5848,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                date?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                direction?: string | undefined
-                page_size?: number | undefined
-                page_token?: string | undefined
+                account_id?: string
+                date?: string
+                after?: string
+                before?: string
+                direction?: 'asc' | 'desc'
+                page_size?: unknown
+                page_token?: string
               }
             }
             output: Error
@@ -7206,17 +5868,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                asset?: string | undefined
-                asof?: string | undefined
-                page_token?: string | undefined
-                limit?: number | undefined
+                account_id?: string
+                asset?: string
+                asof?: string
+                page_token?: string
+                limit?: unknown
               }
             }
             output: {
-              asof?: string | undefined
-              next_page_token?: NextPageToken | undefined
-              positions?: { [x: string]: Position[] } | undefined
+              asof?: string
+              next_page_token?: NextPageToken
+              positions?: { [key: string]: Position[] }
             }
             outputFormat: 'json'
             status: 200
@@ -7224,11 +5886,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                account_id?: string | undefined
-                asset?: string | undefined
-                asof?: string | undefined
-                page_token?: string | undefined
-                limit?: number | undefined
+                account_id?: string
+                asset?: string
+                asof?: string
+                page_token?: string
+                limit?: unknown
               }
             }
             output: {}
@@ -7300,14 +5962,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistory
@@ -7317,14 +5979,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -7334,14 +5996,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -7351,14 +6013,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -7368,14 +6030,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -7385,14 +6047,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -7402,14 +6064,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -7419,14 +6081,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                period?: string | undefined
-                timeframe?: PortfolioHistoryTimeframe | undefined
-                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous' | undefined
-                start?: string | undefined
-                pnl_reset?: 'no_reset' | 'per_day' | undefined
-                end?: string | undefined
-                extended_hours?: string | undefined
-                cashflow_types?: string | undefined
+                period?: string
+                timeframe?: PortfolioHistoryTimeframe
+                intraday_reporting?: 'market_hours' | 'extended_hours' | 'continuous'
+                start?: string
+                pnl_reset?: 'no_reset' | 'per_day'
+                end?: string
+                extended_hours?: string
+                cashflow_types?: string
               }
             }
             output: PortfolioHistoryError
@@ -7475,17 +6137,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                status?: 'open' | 'closed' | 'all' | undefined
-                limit?: number | undefined
-                asset_class?: ('us_equity' | 'us_option' | 'crypto' | 'all')[] | undefined
-                after?: string | undefined
-                until?: string | undefined
-                direction?: 'asc' | 'desc' | undefined
-                nested?: boolean | undefined
-                symbols?: string | undefined
-                qty_above?: string | undefined
-                qty_below?: string | undefined
-                subtag?: string | undefined
+                status?: 'open' | 'closed' | 'all'
+                limit?: unknown
+                asset_class?: unknown
+                after?: string
+                until?: string
+                direction?: 'asc' | 'desc'
+                nested?: string
+                symbols?: string
+                qty_above?: string
+                qty_below?: string
+                subtag?: string
               }
             }
             output: Order[]
@@ -7495,17 +6157,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                status?: 'open' | 'closed' | 'all' | undefined
-                limit?: number | undefined
-                asset_class?: ('us_equity' | 'us_option' | 'crypto' | 'all')[] | undefined
-                after?: string | undefined
-                until?: string | undefined
-                direction?: 'asc' | 'desc' | undefined
-                nested?: boolean | undefined
-                symbols?: string | undefined
-                qty_above?: string | undefined
-                qty_below?: string | undefined
-                subtag?: string | undefined
+                status?: 'open' | 'closed' | 'all'
+                limit?: unknown
+                asset_class?: unknown
+                after?: string
+                until?: string
+                direction?: 'asc' | 'desc'
+                nested?: string
+                symbols?: string
+                qty_above?: string
+                qty_below?: string
+                subtag?: string
               }
             }
             output: Error
@@ -7515,17 +6177,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { account_id: string } } & {
               query: {
-                status?: 'open' | 'closed' | 'all' | undefined
-                limit?: number | undefined
-                asset_class?: ('us_equity' | 'us_option' | 'crypto' | 'all')[] | undefined
-                after?: string | undefined
-                until?: string | undefined
-                direction?: 'asc' | 'desc' | undefined
-                nested?: boolean | undefined
-                symbols?: string | undefined
-                qty_above?: string | undefined
-                qty_below?: string | undefined
-                subtag?: string | undefined
+                status?: 'open' | 'closed' | 'all'
+                limit?: unknown
+                asset_class?: unknown
+                after?: string
+                until?: string
+                direction?: 'asc' | 'desc'
+                nested?: string
+                symbols?: string
+                qty_above?: string
+                qty_below?: string
+                subtag?: string
               }
             }
             output: Error
@@ -7643,12 +6305,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: { param: { account_id: string } } & {
           json: {
-            notional?: string | undefined
-            side?: OrderSide | undefined
-            swap_fee_bps?: number | undefined
-            symbol?: string | undefined
-            time_in_force?: TimeInForce | undefined
-            type?: OrderType | undefined
+            notional?: string
+            side?: OrderSide
+            swap_fee_bps?: number
+            symbol?: string
+            time_in_force?: TimeInForce
+            type?: OrderType
           }
         }
         output: Order
@@ -7682,25 +6344,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/trading/accounts/:account_id/positions': {
       $delete:
         | {
-            input: { param: { account_id: string } } & {
-              query: { cancel_orders?: boolean | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { cancel_orders?: string } }
             output: PositionClosedResponse[]
             outputFormat: 'json'
             status: 207
           }
         | {
-            input: { param: { account_id: string } } & {
-              query: { cancel_orders?: boolean | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { cancel_orders?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { account_id: string } } & {
-              query: { cancel_orders?: boolean | undefined }
-            }
+            input: { param: { account_id: string } } & { query: { cancel_orders?: string } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -7716,7 +6372,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/trading/accounts/:account_id/positions/:symbol_or_asset_id': {
       $delete: {
         input: { param: { account_id: string; symbol_or_asset_id: string } } & {
-          query: { qty?: string | undefined; percentage?: string | undefined }
+          query: { qty?: string; percentage?: string }
         }
         output: Order
         outputFormat: 'json'
@@ -7816,7 +6472,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { account_id: string; watchlist_id: string } } & {
-              json: { symbol?: string | undefined }
+              json: { symbol?: string }
             }
             output: Watchlist
             outputFormat: 'json'
@@ -7824,7 +6480,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string; watchlist_id: string } } & {
-              json: { symbol?: string | undefined }
+              json: { symbol?: string }
             }
             output: {}
             outputFormat: string
@@ -7832,7 +6488,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string; watchlist_id: string } } & {
-              json: { symbol?: string | undefined }
+              json: { symbol?: string }
             }
             output: {}
             outputFormat: string
@@ -7867,16 +6523,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/transfers/jit/:ledger_id/balances': {
       $get: {
         input: { param: { ledger_id: string } } & {
-          query: { start_date?: string | undefined; end_date?: string | undefined }
+          query: { start_date?: string; end_date?: string }
         }
         output: {
-          activity_amount?: string | undefined
-          ending_balance?: string | undefined
-          id?: string | undefined
-          ledger_name?: string | undefined
-          ledger_no?: string | undefined
-          starting_balance?: string | undefined
-          transactions?: Transaction[] | undefined
+          activity_amount?: string
+          ending_balance?: string
+          id?: string
+          ledger_name?: string
+          ledger_no?: string
+          starting_balance?: string
+          transactions?: Transaction[]
         }
         outputFormat: 'json'
         status: 200
@@ -7898,8 +6554,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 report_type: JITReportType
                 system_date: string
-                asset_class?: 'us_equity' | 'crypto' | undefined
-                response_type?: 'inline' | 'download_url' | undefined
+                asset_class?: 'us_equity' | 'crypto'
+                response_type?: 'inline' | 'download_url'
               }
             }
             output: JITReportDownloadURL
@@ -7911,25 +6567,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 report_type: JITReportType
                 system_date: string
-                asset_class?: 'us_equity' | 'crypto' | undefined
-                response_type?: 'inline' | 'download_url' | undefined
+                asset_class?: 'us_equity' | 'crypto'
+                response_type?: 'inline' | 'download_url'
               }
             }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                report_type: JITReportType
-                system_date: string
-                asset_class?: 'us_equity' | 'crypto' | undefined
-                response_type?: 'inline' | 'download_url' | undefined
-              }
-            }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -7938,25 +6581,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                asset?: string | undefined
-                from_address?: string | undefined
-                to_address?: string | undefined
-                amount?: string | undefined
-              }
+              query: { asset?: string; from_address?: string; to_address?: string; amount?: string }
             }
-            output: { fee?: string | undefined }
+            output: { fee?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              query: {
-                asset?: string | undefined
-                from_address?: string | undefined
-                to_address?: string | undefined
-                amount?: string | undefined
-              }
+              query: { asset?: string; from_address?: string; to_address?: string; amount?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -7968,14 +6601,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            q?: string | undefined
-            emailDomain?: string | undefined
-            chainalysisName?: string | undefined
-            fields?: string | undefined
-            page?: number | undefined
-            per_page?: number | undefined
-            order?: string | undefined
-            includeSubsidiaryVASPs?: boolean | undefined
+            q?: string
+            emailDomain?: string
+            chainalysisName?: string
+            fields?: string
+            page?: unknown
+            per_page?: unknown
+            order?: string
+            includeSubsidiaryVASPs?: string
           }
         }
         output: SearchVASPsResponse
@@ -7987,24 +6620,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2beta1/accounts/:account_id/events/activities/:event_id': {
       $get: {
         input: { param: { account_id: string; event_id: string } }
-        output: ActivityEventV2
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
   } & {
     '/v2beta1/events/activities': {
       $get: {
-        input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        }
-        output: ActivityEventV2[]
-        outputFormat: 'text'
+        input: { query: { since?: string; until?: string; since_id?: string; until_id?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -8013,11 +6639,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: PublicCalendarResp
             outputFormat: 'json'
@@ -8025,11 +6647,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: {}
             outputFormat: string
@@ -8037,11 +6655,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: {}
             outputFormat: string
@@ -8049,11 +6663,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { market: Market } } & {
-              query: {
-                start?: string | undefined
-                end?: string | undefined
-                timezone?: 'UTC' | undefined
-              }
+              query: { start?: string; end?: string; timezone?: 'UTC' }
             }
             output: {}
             outputFormat: string
@@ -8064,25 +6674,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/clock': {
       $get:
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: ClockResp
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: {}
             outputFormat: string
             status: 400
           }
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: {}
             outputFormat: string
             status: 429
           }
         | {
-            input: { query: { markets?: string | undefined; time?: string | undefined } }
+            input: { query: { markets?: string; time?: string } }
             output: {}
             outputFormat: string
             status: 500
@@ -8091,53 +6701,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v2/events/admin-actions': {
       $get: {
-        input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        }
-        output: (
-          | AdminActionLegacyNote
-          | AdminActionLiquidation
-          | AdminActionTransactionCancel
-          | AdminActionAcatsStatus
-        )[]
-        outputFormat: 'text'
+        input: { query: { since?: string; until?: string; since_id?: string; until_id?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
   } & {
     '/v2/events/funding/status': {
       $get: {
-        input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        }
-        output: StatusFundingEvent[]
-        outputFormat: 'text'
+        input: { query: { since?: string; until?: string; since_id?: string; until_id?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
   } & {
     '/v2/events/ipos': {
       $get: {
-        input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        }
-        output: IPOEvent[]
-        outputFormat: 'text'
+        input: { query: { since?: string; until?: string; since_id?: string; until_id?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -8146,15 +6730,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-            id?: string | undefined
+            since?: string
+            until?: string
+            since_id?: string
+            until_id?: string
+            id?: string
           }
         }
-        output: JournalStatusEventV2[]
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -8162,47 +6746,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/events/rebalancer': {
       $get: {
         input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        } & { header: { 'Last-Event-Id'?: string | undefined } }
-        output: RebalancerEvent[]
-        outputFormat: 'text'
+          query: { since?: string; until?: string; since_id?: string; until_id?: string }
+        } & { header: { 'Last-Event-Id'?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
   } & {
     '/v2/events/system': {
       $get: {
-        input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        }
-        output: SystemEventV2[]
-        outputFormat: 'text'
+        input: { query: { since?: string; until?: string; since_id?: string; until_id?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
   } & {
     '/v2/events/trades': {
       $get: {
-        input: {
-          query: {
-            since?: string | undefined
-            until?: string | undefined
-            since_id?: string | undefined
-            until_id?: string | undefined
-          }
-        }
-        output: TradeUpdateEventV2[]
-        outputFormat: 'text'
+        input: { query: { since?: string; until?: string; since_id?: string; until_id?: string } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }

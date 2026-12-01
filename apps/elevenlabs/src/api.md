@@ -1219,6 +1219,7 @@ curl https://api.elevenlabs.io/v1/speech-to-text \
   -F 'no_verbatim=false' \
   -F 'use_speaker_library=false' \
   -F 'detect_speaker_roles=false' \
+  -F 'infer_speaker_names=false' \
   -F 'entity_redaction=string' \
   -F 'entity_redaction_mode=enumerated_entity_type' \
   -F 'keyterms=[]'
@@ -1265,6 +1266,7 @@ entity_detection: string
 no_verbatim: false
 use_speaker_library: false
 detect_speaker_roles: false
+infer_speaker_names: false
 entity_redaction: string
 entity_redaction_mode: enumerated_entity_type
 keyterms: []
@@ -1334,6 +1336,7 @@ keyterms: []
 |» no_verbatim|body|boolean|false|If true, the transcription will not have any filler words, false starts and non-speech sounds. Supported by scribe_v2, scribe_v2_medical and scribe_v3.|
 |» use_speaker_library|body|boolean|false|Whether to use the speaker library for identifying known speakers during diarization. When enabled and diarize is true, detected speakers will be matched against registered speakers in the workspace's speaker library.|
 |» detect_speaker_roles|body|boolean|false|Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.|
+|» infer_speaker_names|body|boolean|false|Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.|
 |» entity_redaction|body|string \| [string] \| null|false|Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|[string]|false|none|
@@ -4824,6 +4827,7 @@ Returns a list of your generated audio (e.g. text to speech, speech to speech, S
 |sort_direction|query|string \| null|false|Sort direction for the results.|
 |search|query|string \| null|false|search term used for filtering|
 |source|query|string \| null|false|Source of the generated history item|
+|sources|query|[string] \| null|false|Sources of the generated history items, matching any of them. Cannot be combined with source.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 
 > Example responses
@@ -8243,6 +8247,7 @@ Update the specified workspace webhook
 |» » *anyOf*|speech_to_text|
 |» » *anyOf*|agent_qa|
 |» » *anyOf*|flows|
+|» » *anyOf*|support_ticket|
 
 > Example responses
 
@@ -13196,7 +13201,7 @@ curl https://api.elevenlabs.io/v1/speech-engine \
         "hello",
         "world"
       ],
-      "provider": "scribe_realtime",
+      "provider": "scribe_v3_live",
       "quality": "high",
       "user_input_audio_format": "pcm_16000"
     },
@@ -13281,7 +13286,7 @@ Create a new Speech Engine resource
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -13677,7 +13682,7 @@ curl https://api.elevenlabs.io/v1/speech-engine/seng_3701k3ttaq12ewp8b7qv5rfyszk
         "hello",
         "world"
       ],
-      "provider": "scribe_realtime",
+      "provider": "scribe_v3_live",
       "quality": "high",
       "user_input_audio_format": "pcm_16000"
     },
@@ -13762,7 +13767,7 @@ Update a Speech Engine resource (partial update)
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -22020,7 +22025,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/create \
           "hello",
           "world"
         ],
-        "provider": "scribe_realtime",
+        "provider": "scribe_v3_live",
         "quality": "high",
         "user_input_audio_format": "pcm_16000"
       },
@@ -22606,7 +22611,7 @@ Create an agent from a config object
         "hello",
         "world"
       ],
-      "provider": "scribe_realtime",
+      "provider": "scribe_v3_live",
       "quality": "high",
       "user_input_audio_format": "pcm_16000"
     },
@@ -25262,6 +25267,10 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -25278,6 +25287,10 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -25486,6 +25499,10 @@ Deprecated. This endpoint will be removed on 31 Oct 2026. Use the `/v1/convai/ag
               "output_total": {
                 "tokens": 0,
                 "price": 0
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0
               }
             },
             "property2": {
@@ -25502,6 +25519,10 @@ Deprecated. This endpoint will be removed on 31 Oct 2026. Use the `/v1/convai/ag
                 "price": 0
               },
               "output_total": {
+                "tokens": 0,
+                "price": 0
+              },
+              "output_total_reasoning_portion": {
                 "tokens": 0,
                 "price": 0
               }
@@ -25701,6 +25722,10 @@ Deprecated. This endpoint will be removed on 31 Oct 2026. Use the `/v1/convai/ag
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -25717,6 +25742,10 @@ Deprecated. This endpoint will be removed on 31 Oct 2026. Use the `/v1/convai/ag
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -26074,6 +26103,10 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -26090,6 +26123,10 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -26298,6 +26335,10 @@ Deprecated. This endpoint will be removed on 31 Oct 2026. Use the `/v1/convai/ag
               "output_total": {
                 "tokens": 0,
                 "price": 0
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0
               }
             },
             "property2": {
@@ -26314,6 +26355,10 @@ Deprecated. This endpoint will be removed on 31 Oct 2026. Use the `/v1/convai/ag
                 "price": 0
               },
               "output_total": {
+                "tokens": 0,
+                "price": 0
+              },
+              "output_total_reasoning_portion": {
                 "tokens": 0,
                 "price": 0
               }
@@ -33704,7 +33749,10 @@ Retrieve Convai settings for the workspace
   "can_use_mcp_servers": false,
   "rag_retention_period_days": 10,
   "conversation_embedding_retention_days": 1,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 1
+  }
 }
 ```
 
@@ -33765,7 +33813,10 @@ curl https://api.elevenlabs.io/v1/convai/settings \
     "can_use_mcp_servers": false,
     "rag_retention_period_days": 10,
     "conversation_embedding_retention_days": 1,
-    "default_livekit_stack": "standard"
+    "default_livekit_stack": "standard",
+    "user_memory": {
+      "retention_days": 1
+    }
   }'
 ```
 
@@ -33795,7 +33846,10 @@ Update Convai settings for the workspace
   "can_use_mcp_servers": false,
   "rag_retention_period_days": 10,
   "conversation_embedding_retention_days": 1,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 1
+  }
 }
 ```
 
@@ -33815,6 +33869,7 @@ Update Convai settings for the workspace
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
 |» default_livekit_stack|body|[LivekitStackType](#schemalivekitstacktype)|false|none|
+|» user_memory|body|[WorkspaceUserMemorySettings](#schemaworkspaceusermemorysettings)|false|User memory policy applied to the memory of every agent in the workspace with user memories on.|
 
 #### Enumerated Values
 
@@ -33847,7 +33902,10 @@ Update Convai settings for the workspace
   "can_use_mcp_servers": false,
   "rag_retention_period_days": 10,
   "conversation_embedding_retention_days": 1,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 1
+  }
 }
 ```
 
@@ -34054,6 +34112,7 @@ Get all workspace secrets for the user
 |page_size|query|integer \| null|false|How many documents to return at maximum. Can not exceed 100. If not provided, returns all secrets.|
 |dependency_limit|query|integer \| null|false|Maximum number of dependent resources (tools, agents, phone numbers) to return per secret. Can not exceed 100.|
 |search|query|string \| null|false|If specified, returns only secrets whose names start with this string.|
+|include_dependencies|query|boolean|false|Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.|
 |cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 
@@ -38613,7 +38672,8 @@ Returns a list of branches an agent has
 |agent_id|path|string|true|The id of an agent. This is returned on agent creation.|
 |include_archived|query|boolean|false|Whether archived branches should be included|
 |limit|query|integer|false|How many results at most should be returned|
-|include_commit_status|query|boolean|false|Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.|
+|page|query|integer|false|Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.|
+|include_commit_status|query|boolean|false|Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 
 > Example responses
@@ -38639,6 +38699,7 @@ Returns a list of branches an agent has
       "protection_status": "writer_perms_required",
       "auto_rebase": false,
       "sync_status": {
+        "branch_id": "string",
         "last_attempt": {
           "outcome": "succeeded",
           "attempted_at": 0
@@ -38653,6 +38714,7 @@ Returns a list of branches an agent has
       },
       "current_live_percentage": 0,
       "parent_branch_id": "string",
+      "base_branch_id": "string",
       "draft_exists": false,
       "draft_created_at": 0,
       "draft_is_behind_tip": false,
@@ -39098,6 +39160,7 @@ Get information about a single agent branch
   "protection_status": "writer_perms_required",
   "auto_rebase": false,
   "sync_status": {
+    "branch_id": "string",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 0
@@ -39195,13 +39258,14 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
     "description": "string",
     "is_archived": true,
     "protection_status": "writer_perms_required",
-    "auto_rebase": true
+    "auto_rebase": true,
+    "sync_branch_id": "string"
   }'
 ```
 
 `PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}`
 
-Update agent branch properties such as name, description, archiving status, protection level, and auto-rebase onto main
+Update agent branch properties such as name, description, archiving status, protection level, auto-rebase, and the branch it is kept in sync with
 
 > Body parameter
 
@@ -39211,7 +39275,8 @@ Update agent branch properties such as name, description, archiving status, prot
   "description": "string",
   "is_archived": true,
   "protection_status": "writer_perms_required",
-  "auto_rebase": true
+  "auto_rebase": true,
+  "sync_branch_id": "string"
 }
 ```
 
@@ -39235,8 +39300,11 @@ Update agent branch properties such as name, description, archiving status, prot
 |» protection_status|body|[BranchProtectionStatus](#schemabranchprotectionstatus) \| null|false|The protection level for the branch|
 |» » *anyOf*|body|[BranchProtectionStatus](#schemabranchprotectionstatus)|false|none|
 |» » *anyOf*|body|null|false|none|
-|» auto_rebase|body|boolean \| null|false|When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.|
+|» auto_rebase|body|boolean \| null|false|When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.|
 |» » *anyOf*|body|boolean|false|none|
+|» » *anyOf*|body|null|false|none|
+|» sync_branch_id|body|string \| null|false|ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.|
+|» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
 
 #### Enumerated Values
@@ -39262,6 +39330,7 @@ Update agent branch properties such as name, description, archiving status, prot
   "protection_status": "writer_perms_required",
   "auto_rebase": false,
   "sync_status": {
+    "branch_id": "string",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 0
@@ -40143,7 +40212,7 @@ This operation does not require authentication
 
 ## Rebase A Branch Onto Main
 
-<a id="opIdrebase_branch_onto_main"></a>
+<a id="opIdrebase_branch_route"></a>
 
 > Code samples
 
@@ -40166,7 +40235,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
 
 `POST /v1/convai/agents/{agent_id}/branches/{branch_id}/rebase`
 
-Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports.
+Pull changes from a source branch (defaults to main) into this branch as a new version. If both branches changed the same field, the rebase returns 409 unless `conflict_resolutions` settles every conflict the rebase preview reports. Callers with only propose access can pull into their own branch from its parent branch (their default source).
 
 > Body parameter
 
@@ -40973,7 +41042,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
 
 `POST /v1/convai/agents/{agent_id}/merge-proposals`
 
-Record a request to merge a source branch into a target branch. Anyone with edit access can open one; merging it later is gated on write access to the target branch, so this is how a change reaches a protected branch the author cannot merge into themselves.
+Create a request to merge a source branch into a target branch. Callers with only propose access can open a proposal from a branch they own into its parent. Merging requires write access to the target branch.
 
 > Body parameter
 
@@ -42670,7 +42739,7 @@ List the workspace's outbound campaigns, newest first.
 |agent_id|query|string \| null|false|Only campaigns run by this agent.|
 |channel|query|[OutboundChannel](#schemaoutboundchannel) \| null|false|Only campaigns on this channel.|
 |mode|query|string \| null|false|Only voice or only message campaigns.|
-|search|query|string \| null|false|Only campaigns whose name contains this text.|
+|search|query|string \| null|false|Only campaigns whose name contains this text, or whose ID is exactly this text.|
 |cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 
@@ -42705,7 +42774,7 @@ List the workspace's outbound campaigns, newest first.
           "mode": "voice"
         }
       },
-      "status": "active",
+      "status": "draft",
       "policy": {
         "timezone": "string",
         "retry": {
@@ -43334,7 +43403,7 @@ Create an outbound campaign that calls or messages each recipient with the agent
         "mode": "voice"
       }
     },
-    "status": "active",
+    "status": "draft",
     "policy": {
       "timezone": "string",
       "retry": {
@@ -43445,6 +43514,410 @@ Create an outbound campaign that calls or messages each recipient with the agent
 This operation does not require authentication
 </aside>
 
+## List Outbound Campaign Leads
+
+<a id="opIdlist_campaign_leads"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/outbound-campaigns/campaigns/string/leads \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
+
+List the leads of an outbound campaign, one per recipient.
+
+<h3 id="list-outbound-campaign-leads-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|campaign_id|path|string|true|none|
+|page_size|query|integer|false|How many items to return at most.|
+|search|query|string \| null|false|Only leads whose ID, user ID or phone number contains this text.|
+|status|query|string \| null|false|`in_progress` for leads still being called, `finished` for leads that won't be called again.|
+|disposition|query|[[TerminalDisposition](#schematerminaldisposition)] \| null|false|Only leads that finished in one of these ways.|
+|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "leads": [
+    {
+      "lead_id": "string",
+      "recipient_id": "string",
+      "phone_number": "string",
+      "phone_numbers": [
+        "string"
+      ],
+      "phone_numbers_index": 0,
+      "timezone_override": "string",
+      "user_id": "string",
+      "attempt_count": 0,
+      "failure_count": 0,
+      "callback_count": 0,
+      "redirect_count": 0,
+      "do_not_call": true,
+      "terminal_disposition": "campaign_ended",
+      "created_at_unix": 0,
+      "updated_at_unix": 0,
+      "dynamic_variables": {},
+      "overrides": {
+        "language": "string",
+        "first_message": "string",
+        "prompt": "string",
+        "voice_id": "string"
+      },
+      "delivery": {
+        "status": "pending",
+        "stage": "queued",
+        "sent_at_unix": 0,
+        "delivered_at_unix": 0,
+        "read_at_unix": 0,
+        "replied_at_unix": 0,
+        "failed_at_unix": 0,
+        "error_message": "string"
+      }
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-outbound-campaign-leads-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[CampaignLeadsResponse](#schemacampaignleadsresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Add Leads To An Outbound Campaign
+
+<a id="opIdadd_campaign_leads"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/outbound-campaigns/campaigns/string/leads \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "recipients": [
+      {
+        "phone_number": "string",
+        "phone_numbers": [
+          "string"
+        ],
+        "whatsapp_user_id": "string",
+        "id": "string",
+        "timezone_override": "string",
+        "conversation_initiation_client_data": {
+          "conversation_config_override": {
+            "agent": {
+              "first_message": "Hello, how can I help you today?",
+              "language": "en",
+              "prompt": {
+                "knowledge_base": [],
+                "llm": "gemini-2.0-flash-001",
+                "prompt": "You are a helpful assistant that can answer questions about the topic of the conversation.",
+                "tool_ids": []
+              }
+            },
+            "asr": {
+              "keywords": [
+                "hello",
+                "world"
+              ]
+            },
+            "conversation": {
+              "max_duration_seconds": 600
+            },
+            "tts": {
+              "model_id": "eleven_turbo_v2",
+              "pronunciation_dictionary_locators": [],
+              "similarity_boost": 0.8,
+              "speed": 1,
+              "stability": 0.5,
+              "voice_id": "cjVigY5qzO86Huf0OWal"
+            },
+            "turn": {
+              "soft_timeout_config": {
+                "message": "Hhmmmm...yeah."
+              }
+            }
+          },
+          "custom_llm_extra_body": {},
+          "user_id": "string",
+          "source_info": {
+            "source": "unknown",
+            "version": "string"
+          },
+          "branch_id": "string",
+          "environment": "string",
+          "starting_workflow_node_id": "string",
+          "procedure_ids": [
+            "string"
+          ],
+          "start_procedure_ids": [
+            "string"
+          ],
+          "dynamic_variables": {}
+        }
+      }
+    ]
+  }'
+```
+
+`POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
+
+Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+
+> Body parameter
+
+```json
+{
+  "recipients": [
+    {
+      "phone_number": "string",
+      "phone_numbers": [
+        "string"
+      ],
+      "whatsapp_user_id": "string",
+      "id": "string",
+      "timezone_override": "string",
+      "conversation_initiation_client_data": {
+        "conversation_config_override": {
+          "agent": {
+            "first_message": "Hello, how can I help you today?",
+            "language": "en",
+            "prompt": {
+              "knowledge_base": [],
+              "llm": "gemini-2.0-flash-001",
+              "prompt": "You are a helpful assistant that can answer questions about the topic of the conversation.",
+              "tool_ids": []
+            }
+          },
+          "asr": {
+            "keywords": [
+              "hello",
+              "world"
+            ]
+          },
+          "conversation": {
+            "max_duration_seconds": 600
+          },
+          "tts": {
+            "model_id": "eleven_turbo_v2",
+            "pronunciation_dictionary_locators": [],
+            "similarity_boost": 0.8,
+            "speed": 1,
+            "stability": 0.5,
+            "voice_id": "cjVigY5qzO86Huf0OWal"
+          },
+          "turn": {
+            "soft_timeout_config": {
+              "message": "Hhmmmm...yeah."
+            }
+          }
+        },
+        "custom_llm_extra_body": {},
+        "user_id": "string",
+        "source_info": {
+          "source": "unknown",
+          "version": "string"
+        },
+        "branch_id": "string",
+        "environment": "string",
+        "starting_workflow_node_id": "string",
+        "procedure_ids": [
+          "string"
+        ],
+        "start_procedure_ids": [
+          "string"
+        ],
+        "dynamic_variables": {}
+      }
+    }
+  ]
+}
+```
+
+<h3 id="add-leads-to-an-outbound-campaign-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|campaign_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[AddLeadsRequest](#schemaaddleadsrequest)|true|none|
+|» recipients|body|[[SubmitCampaignRecipient](#schemasubmitcampaignrecipient)]|true|Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "campaign": {
+    "campaign_id": "string",
+    "call_name": "string",
+    "agent_id": "string",
+    "channel_config": {
+      "channel": "phone",
+      "agent_phone_number_id": "string",
+      "mode_config": {
+        "ringing_timeout_secs": 60,
+        "twilio_call_recording_enabled": false,
+        "twilio_machine_detection": {
+          "mode": "enable",
+          "actions": [
+            {
+              "action": "hang_up",
+              "answered_by": [
+                "human"
+              ]
+            }
+          ]
+        },
+        "mode": "voice"
+      }
+    },
+    "status": "draft",
+    "policy": {
+      "timezone": "string",
+      "retry": {
+        "retry_delay_seconds": 600,
+        "max_short_retries": 1,
+        "max_total_calls": 6,
+        "max_callbacks": 2,
+        "max_redirects": 2,
+        "interval_placement": "start",
+        "rotate_step_seconds": 900,
+        "max_consecutive_failures_per_number": 1
+      },
+      "calling_periods": [
+        {
+          "weekdays": [
+            0
+          ],
+          "intervals": [
+            {
+              "start": "string",
+              "end": "string"
+            }
+          ]
+        }
+      ],
+      "date_overrides": [
+        {
+          "start_date": "1970-01-01",
+          "end_date": "1970-01-01",
+          "intervals": [
+            {
+              "start": "string",
+              "end": "string"
+            }
+          ],
+          "name": "string"
+        }
+      ],
+      "data_collection": {
+        "callback_time": "string",
+        "redirect_phone_number": "string",
+        "stop": "string",
+        "mappings": {
+          "property1": "string",
+          "property2": "string"
+        }
+      },
+      "followup_context": {
+        "call_type": true,
+        "previous_conversation_id": true,
+        "previous_summary": true,
+        "previous_transcript": true
+      }
+    },
+    "variant": "simple",
+    "source": "ui",
+    "created_at_unix": 0,
+    "scheduled_time_unix": 0,
+    "updated_at_unix": 0,
+    "branch_id": "string",
+    "environment": "string",
+    "target_concurrency_limit": 0,
+    "channel": "phone",
+    "mode": "voice",
+    "counts": {
+      "leads": 0,
+      "terminal_leads": 0,
+      "open_attention": 0,
+      "delivery": {
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "replied": 0,
+        "failed": 0
+      }
+    },
+    "agent_name": ""
+  },
+  "added": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="add-leads-to-an-outbound-campaign-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AddLeadsResponse](#schemaaddleadsresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## Get An Outbound Campaign
 
 <a id="opIdget_campaign"></a>
@@ -43496,7 +43969,7 @@ Get an outbound campaign and its lead counts.
       "mode": "voice"
     }
   },
-  "status": "active",
+  "status": "draft",
   "policy": {
     "timezone": "string",
     "retry": {
@@ -43678,109 +44151,6 @@ Get where an outbound campaign's leads and calls stand, and when its next call i
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful Response|[CampaignProgressResponse](#schemacampaignprogressresponse)|
-|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## List Outbound Campaign Leads
-
-<a id="opIdlist_campaign_leads"></a>
-
-> Code samples
-
-```bash
-curl https://api.elevenlabs.io/v1/convai/outbound-campaigns/campaigns/string/leads \
-  -H 'Accept: application/json'
-```
-
-`GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
-
-List the leads of an outbound campaign, one per recipient.
-
-<h3 id="list-outbound-campaign-leads-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|campaign_id|path|string|true|none|
-|page_size|query|integer|false|How many items to return at most.|
-|search|query|string \| null|false|Only leads whose ID, user ID or phone number contains this text.|
-|status|query|string \| null|false|`in_progress` for leads still being called, `finished` for leads that won't be called again.|
-|disposition|query|[[TerminalDisposition](#schematerminaldisposition)] \| null|false|Only leads that finished in one of these ways.|
-|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
-|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "leads": [
-    {
-      "lead_id": "string",
-      "recipient_id": "string",
-      "phone_number": "string",
-      "phone_numbers": [
-        "string"
-      ],
-      "phone_numbers_index": 0,
-      "timezone_override": "string",
-      "user_id": "string",
-      "attempt_count": 0,
-      "failure_count": 0,
-      "callback_count": 0,
-      "redirect_count": 0,
-      "do_not_call": true,
-      "terminal_disposition": "campaign_ended",
-      "created_at_unix": 0,
-      "updated_at_unix": 0,
-      "dynamic_variables": {},
-      "overrides": {
-        "language": "string",
-        "first_message": "string",
-        "prompt": "string",
-        "voice_id": "string"
-      },
-      "delivery": {
-        "status": "pending",
-        "stage": "queued",
-        "sent_at_unix": 0,
-        "delivered_at_unix": 0,
-        "read_at_unix": 0,
-        "replied_at_unix": 0,
-        "failed_at_unix": 0,
-        "error_message": "string"
-      }
-    }
-  ],
-  "next_cursor": "string",
-  "has_more": true
-}
-```
-
-> 422 Response
-
-```json
-{
-  "detail": [
-    {
-      "loc": [
-        "string"
-      ],
-      "msg": "string",
-      "type": "string"
-    }
-  ]
-}
-```
-
-<h3 id="list-outbound-campaign-leads-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Successful Response|[CampaignLeadsResponse](#schemacampaignleadsresponse)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
@@ -44214,7 +44584,7 @@ Pause an outbound campaign. It places no new calls until resumed; calls already 
       "mode": "voice"
     }
   },
-  "status": "active",
+  "status": "draft",
   "policy": {
     "timezone": "string",
     "retry": {
@@ -44374,7 +44744,7 @@ Resume a paused outbound campaign, including calls an attention item held back.
       "mode": "voice"
     }
   },
-  "status": "active",
+  "status": "draft",
   "policy": {
     "timezone": "string",
     "retry": {
@@ -44534,7 +44904,7 @@ Stop an outbound campaign for good: queued calls are cancelled and no lead is ca
       "mode": "voice"
     }
   },
-  "status": "active",
+  "status": "draft",
   "policy": {
     "timezone": "string",
     "retry": {
@@ -45233,6 +45603,144 @@ Get the status and output of a turn. The status comes from the stored transcript
 This operation does not require authentication
 </aside>
 
+## Stop Conversation Turn
+
+<a id="opIdstop_conversation_turn_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/conversations/string/stop \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "turn_id": "string"
+  }'
+```
+
+`POST /v1/convai/conversations/{conversation_id}/stop`
+
+Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.
+
+> Body parameter
+
+```json
+{
+  "turn_id": "string"
+}
+```
+
+<h3 id="stop-conversation-turn-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|conversation_id|path|string|true|The Conversation ID|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[StopConversationTurnRequest](#schemastopconversationturnrequest) \| null|false|none|
+|» *anyOf*|body|[StopConversationTurnRequest](#schemastopconversationturnrequest)|false|none|
+|» *anyOf*|body|null|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "turn_id": "string",
+  "status": "in_progress",
+  "output": [
+    {
+      "type": "text",
+      "role": "agent",
+      "id": "string",
+      "text": "string",
+      "created_at_unix_ms": 0
+    }
+  ],
+  "error": {
+    "type": "string",
+    "code": "string",
+    "message": "string"
+  },
+  "required_actions": [
+    {
+      "type": "client_tool_call",
+      "tool_call_id": "string",
+      "tool_name": "string",
+      "parameters": {}
+    }
+  ],
+  "stream_cursor": "string"
+}
+```
+
+> 202 Response
+
+```json
+{
+  "turn_id": "string",
+  "status": "in_progress",
+  "output": [
+    {
+      "type": "text",
+      "role": "agent",
+      "id": "string",
+      "text": "string",
+      "created_at_unix_ms": 0
+    }
+  ],
+  "error": {
+    "type": "string",
+    "code": "string",
+    "message": "string"
+  },
+  "required_actions": [
+    {
+      "type": "client_tool_call",
+      "tool_call_id": "string",
+      "tool_name": "string",
+      "parameters": {}
+    }
+  ],
+  "stream_cursor": "string"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="stop-conversation-turn-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ConversationTurn](#schemaconversationturn)|
+|202|Accepted|The turn did not end in time.|[ConversationTurn](#schemaconversationturn)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Location|string||The path of the turn.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## Stream Conversation Turn Events
 
 <a id="opIdstream_conversation_turn_events_route"></a>
@@ -45413,7 +45921,13 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
     "content": "",
     "type": "free_form",
     "trigger": "string",
-    "folder_parent_id": "string"
+    "folder_parent_id": "string",
+    "visibility": {
+      "expression": {
+        "type": "string_literal",
+        "value": "string"
+      }
+    }
   }'
 ```
 
@@ -45429,7 +45943,13 @@ Create a new procedure for the agent on a branch.
   "content": "",
   "type": "free_form",
   "trigger": "string",
-  "folder_parent_id": "string"
+  "folder_parent_id": "string",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "string"
+    }
+  }
 }
 ```
 
@@ -45907,6 +46427,458 @@ Create or update user's draft for a procedure
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful Response|[ProcedureDraftResponseModel](#schemaproceduredraftresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Update Procedure Visibility
+
+<a id="opIdupdate_procedure_visibility_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfyszkz/branches/agtbranch_0901k4aafjxxfxt93gd841r7tv5t/procedures/agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3/visibility \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "visibility": {
+      "expression": {
+        "type": "string_literal",
+        "value": "string"
+      }
+    }
+  }'
+```
+
+`PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility`
+
+Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.
+
+> Body parameter
+
+```json
+{
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "string"
+    }
+  }
+}
+```
+
+<h3 id="update-procedure-visibility-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|Agent ID to get the procedure draft from|
+|branch_id|path|string|true|Branch ID to get the procedure draft from|
+|procedure_id|path|string|true|The procedure ID|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[UpdateProcedureVisibilityRequestModel](#schemaupdateprocedurevisibilityrequestmodel)|true|none|
+|» visibility|body|[ProcedureVisibility-Input](#schemaprocedurevisibility-input) \| null|true|The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.|
+|» » *anyOf*|body|[ProcedureVisibility-Input](#schemaprocedurevisibility-input)|false|none|
+|» » *anyOf*|body|null|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "content": "# Customer Support Procedure\n\n1. Greet the customer...",
+  "name": "Customer Support Procedure",
+  "procedure_id": "agtprc_6qbpwdq8n01bxhk44bgjy6f10ck3",
+  "trigger": "When the customer asks for support",
+  "type": "free_form"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-procedure-visibility-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ProcedureDraftResponseModel](#schemaproceduredraftresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Erase User Memory
+
+<a id="opIderase_user_memory_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfyszkz/user-memory/erase \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "opt_out": true,
+    "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+  }'
+```
+
+`POST /v1/convai/agents/{agent_id}/user-memory/erase`
+
+Erase what this agent remembers about an end user: it stops drawing on their earlier conversations, and what it learned from them is deleted. With `opt_out`, it also stops remembering them in future ones. Other agents' memories of the user are kept. The conversations themselves are not deleted; use the Delete Conversation endpoint for that.
+
+> Body parameter
+
+```json
+{
+  "opt_out": true,
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+<h3 id="erase-user-memory-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|The id of an agent.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[EraseUserMemoryRequestModel](#schemaeraseusermemoryrequestmodel)|true|none|
+|» user_id|body|string|true|ID of the end user whose memory the agent is to erase. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.|
+|» opt_out|body|boolean \| null|false|True turns the agent's memory off for this user in future conversations, false turns it back on. Left out, the user's current setting is kept.|
+|» » *anyOf*|body|boolean|false|none|
+|» » *anyOf*|body|null|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "erased_at_unix_secs": 1790000000,
+  "opted_out": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="erase-user-memory-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[EraseUserMemoryResponseModel](#schemaeraseusermemoryresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Delete User Memory Fact
+
+<a id="opIddelete_user_memory_fact_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfyszkz/user-memory/facts/umfa_01k6m3w9xq4f2c8t7n5b0r1d2e \
+  -X DELETE \
+  -H 'Accept: application/json'
+```
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/facts/{fact_id}`
+
+Delete one thing this agent remembers about an end user, e.g. because it is wrong. Earlier and later values of the same fact are kept and listed separately in Export User Memory. The agent still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.
+
+<h3 id="delete-user-memory-fact-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|The id of an agent.|
+|fact_id|path|string|true|ID of the fact, as listed by Export User Memory.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="delete-user-memory-fact-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Successful Response|None|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Delete User Memory Entity
+
+<a id="opIddelete_user_memory_entity_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfyszkz/user-memory/entities/umen_01k6m3w9xq4f2c8t7n5b0r1d2e \
+  -X DELETE \
+  -H 'Accept: application/json'
+```
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/entities/{entity_id}`
+
+Delete a person, place or thing this agent remembers from an end user's conversations, together with everything it remembers about it. The agent may learn about it again from later conversations. It still reads the user's recent conversations verbatim, so it can come across it there until those conversations are erased with Erase User Memory or deleted with Delete Conversation.
+
+<h3 id="delete-user-memory-entity-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|The id of an agent.|
+|entity_id|path|string|true|ID of the entity, as listed by Export User Memory.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="delete-user-memory-entity-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Successful Response|None|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Export User Memory
+
+<a id="opIdexport_user_memory_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfyszkz/user-memory/export \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+  }'
+```
+
+`POST /v1/convai/agents/{agent_id}/user-memory/export`
+
+Get a copy of everything this agent remembers about an end user, to answer their request to access or take their data; each agent remembers its users separately. Conversations are not included; use the Get Conversation Details endpoint for those. Someone who reached you under identities that were never linked is a separate user for each.
+
+> Body parameter
+
+```json
+{
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+<h3 id="export-user-memory-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|The id of an agent.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[ExportUserMemoryRequestModel](#schemaexportusermemoryrequestmodel)|true|none|
+|» user_id|body|string|true|ID of the end user whose memory the agent is to export. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "agent_id": "agent_01k6m3w9xq4f2c8t7n5b0r1d2e",
+  "entities": [
+    {
+      "events": [],
+      "facts": [
+        {
+          "attribute": "diet",
+          "id": "umfa_01k6m3w9xq4f2c8t7n5b0r1d2e",
+          "last_seen_conversation_id": "conv_01k6m3w9xq4f2c8t7n5b0r1d2e",
+          "learned_at_unix_secs": 1789000000,
+          "reference_count": 2,
+          "text": "Is vegetarian.",
+          "valid_from": "2026-03-01"
+        }
+      ],
+      "id": "umen_01k6m3w9xq4f2c8t7n5b0r1d2e",
+      "is_user": true,
+      "name": "user",
+      "relations": [],
+      "type": "person"
+    }
+  ],
+  "exported_at_unix_secs": 1790000000,
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="export-user-memory-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ExportUserMemoryResponseModel](#schemaexportusermemoryresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Find Agents User By Identity
+
+<a id="opIdfind_agents_user_by_identity_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/users/find-by-identity \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "namespace": "external",
+    "value": "jane@example.com"
+  }'
+```
+
+`POST /v1/convai/users/find-by-identity`
+
+The end user an active identity belongs to in the caller's workspace, e.g. the `user_id` your conversation initiation data sent for them. Use the returned `user_id` with Erase User Memory or Export User Memory. Never creates a user or identity.
+
+> Body parameter
+
+```json
+{
+  "namespace": "external",
+  "value": "jane@example.com"
+}
+```
+
+<h3 id="find-agents-user-by-identity-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[FindAgentsUserByIdentityRequestModel](#schemafindagentsuserbyidentityrequestmodel)|true|none|
+|» namespace|body|string|false|Namespace of the identity, e.g. `external` for the `user_id` a conversation initiation webhook or API request gave, or `email`.|
+|» value|body|string|true|Value of the identity.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "identity_id": "auid_01k6m3w9xq4f2c8t7n5b0r1d2e",
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="find-agents-user-by-identity-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[FindAgentsUserByIdentityResponseModel](#schemafindagentsuserbyidentityresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
@@ -47091,7 +48063,7 @@ curl https://api.elevenlabs.io/v1/workspace/analytics/usage \
 
 `POST /v1/workspace/analytics/usage`
 
-Returns the cost of the workspace's usage over time, for workspaces billed by cost. Usage is bucketed by UTC day. The response is a tabular structure with columns, column_types, column_units, and rows, with one row per group and bucket. `total_cost` is the cost in the workspace's currency and `total_charge_count` the billed quantity. Usage can be grouped or filtered by at most two of `user_id`, `hashed_xi_api_key`, `region`, `reporting_workspace_id`, `billing_group_id`, `product_type`, `surface` and `actor`, and grouping by two of them requires an `eq` or `in` filter on one. `model`, `request_source`, `fiat_charge_type` and `fiat_currency` can always be added. Some id columns also get a display-name column, such as user_label, appended after the existing columns. Workspaces billed in credits should use /v1/workspace/analytics/query/usage-by-product-over-time.
+Returns the base cost of the workspace's usage over time, bucketed by UTC day. The response is a tabular structure with columns, column_types, column_units, and rows, with one row per group and bucket. `total_cost` is the base cost in the workspace's currency (excluding overage surcharges) and `total_charge_count` is the billed quantity. Usage can be grouped or filtered by at most two of `user_id`, `hashed_xi_api_key`, `region`, `reporting_workspace_id`, `billing_group_id`, `product_type`, `surface` and `actor`, and grouping by two of them requires an `eq` or `in` filter on one. `model`, `request_source`, `fiat_charge_type` and `fiat_currency` can always be added. Some id columns also get a display-name column, such as user_label, appended after the existing columns.
 
 > Body parameter
 
@@ -47809,6 +48781,10 @@ curl https://api.elevenlabs.io/v1/convai/agent-testing/create \
               "output_total": {
                 "tokens": 0,
                 "price": 0
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0
               }
             },
             "property2": {
@@ -47825,6 +48801,10 @@ curl https://api.elevenlabs.io/v1/convai/agent-testing/create \
                 "price": 0
               },
               "output_total": {
+                "tokens": 0,
+                "price": 0
+              },
+              "output_total_reasoning_portion": {
                 "tokens": 0,
                 "price": 0
               }
@@ -48025,6 +49005,10 @@ Creates a new agent response test.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -48041,6 +49025,10 @@ Creates a new agent response test.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -48315,6 +49303,10 @@ Gets an agent response test by ID.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -48331,6 +49323,10 @@ Gets an agent response test by ID.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -48572,6 +49568,10 @@ curl https://api.elevenlabs.io/v1/convai/agent-testing/TeaqRRdTcIfIu2i7BYfT \
               "output_total": {
                 "tokens": 0,
                 "price": 0
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0
               }
             },
             "property2": {
@@ -48588,6 +49588,10 @@ curl https://api.elevenlabs.io/v1/convai/agent-testing/TeaqRRdTcIfIu2i7BYfT \
                 "price": 0
               },
               "output_total": {
+                "tokens": 0,
+                "price": 0
+              },
+              "output_total_reasoning_portion": {
                 "tokens": 0,
                 "price": 0
               }
@@ -48788,6 +49792,10 @@ Updates an agent response test by ID.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -48804,6 +49812,10 @@ Updates an agent response test by ID.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -49020,6 +50032,10 @@ Updates an agent response test by ID.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -49036,6 +50052,10 @@ Updates an agent response test by ID.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -49551,7 +50571,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
             "hello",
             "world"
           ],
-          "provider": "scribe_realtime",
+          "provider": "scribe_v3_live",
           "quality": "high",
           "user_input_audio_format": "pcm_16000"
         },
@@ -50144,7 +51164,7 @@ Run selected tests on the agent with provided configuration. If the agent config
           "hello",
           "world"
         ],
-        "provider": "scribe_realtime",
+        "provider": "scribe_v3_live",
         "quality": "high",
         "user_input_audio_format": "pcm_16000"
       },
@@ -50904,6 +51924,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                   "output_total": {
                     "tokens": 0,
                     "price": 0
+                  },
+                  "output_total_reasoning_portion": {
+                    "tokens": 0,
+                    "price": 0
                   }
                 },
                 "property2": {
@@ -50920,6 +51944,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                     "price": 0
                   },
                   "output_total": {
+                    "tokens": 0,
+                    "price": 0
+                  },
+                  "output_total_reasoning_portion": {
                     "tokens": 0,
                     "price": 0
                   }
@@ -51107,6 +52135,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -51123,6 +52155,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -51216,6 +52252,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -51232,6 +52272,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -51256,6 +52300,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -51272,6 +52320,10 @@ Run selected tests on the agent with provided configuration. If the agent config
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -51571,6 +52623,10 @@ Gets a test invocation by ID.
                   "output_total": {
                     "tokens": 0,
                     "price": 0
+                  },
+                  "output_total_reasoning_portion": {
+                    "tokens": 0,
+                    "price": 0
                   }
                 },
                 "property2": {
@@ -51587,6 +52643,10 @@ Gets a test invocation by ID.
                     "price": 0
                   },
                   "output_total": {
+                    "tokens": 0,
+                    "price": 0
+                  },
+                  "output_total_reasoning_portion": {
                     "tokens": 0,
                     "price": 0
                   }
@@ -51774,6 +52834,10 @@ Gets a test invocation by ID.
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -51790,6 +52854,10 @@ Gets a test invocation by ID.
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -51883,6 +52951,10 @@ Gets a test invocation by ID.
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -51899,6 +52971,10 @@ Gets a test invocation by ID.
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -51923,6 +52999,10 @@ Gets a test invocation by ID.
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -51939,6 +53019,10 @@ Gets a test invocation by ID.
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -52255,6 +53339,10 @@ Updates the user-provided name of a test invocation.
                   "output_total": {
                     "tokens": 0,
                     "price": 0
+                  },
+                  "output_total_reasoning_portion": {
+                    "tokens": 0,
+                    "price": 0
                   }
                 },
                 "property2": {
@@ -52271,6 +53359,10 @@ Updates the user-provided name of a test invocation.
                     "price": 0
                   },
                   "output_total": {
+                    "tokens": 0,
+                    "price": 0
+                  },
+                  "output_total_reasoning_portion": {
                     "tokens": 0,
                     "price": 0
                   }
@@ -52458,6 +53550,10 @@ Updates the user-provided name of a test invocation.
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -52474,6 +53570,10 @@ Updates the user-provided name of a test invocation.
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -52567,6 +53667,10 @@ Updates the user-provided name of a test invocation.
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -52583,6 +53687,10 @@ Updates the user-provided name of a test invocation.
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -52607,6 +53715,10 @@ Updates the user-provided name of a test invocation.
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -52623,6 +53735,10 @@ Updates the user-provided name of a test invocation.
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -52802,7 +53918,7 @@ curl https://api.elevenlabs.io/v1/convai/test-invocations/string/resubmit \
             "hello",
             "world"
           ],
-          "provider": "scribe_realtime",
+          "provider": "scribe_v3_live",
           "quality": "high",
           "user_input_audio_format": "pcm_16000"
         },
@@ -53389,7 +54505,7 @@ Resubmits specific test runs from a test invocation.
           "hello",
           "world"
         ],
-        "provider": "scribe_realtime",
+        "provider": "scribe_v3_live",
         "quality": "high",
         "user_input_audio_format": "pcm_16000"
       },
@@ -57155,6 +58271,1599 @@ Enterprise only. Re-dub a target from its edited transcript, re-synthesizing onl
 This operation does not require authentication
 </aside>
 
+<h1 id="elevenlabs-api-documentation-customer-support">Customer Support</h1>
+
+## List Support Requesters
+
+<a id="opIdlist_requesters"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/requesters \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/support/requesters`
+
+List active Agents Users for the workspace as support requesters. Requires support read permission.
+
+<h3 id="list-support-requesters-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ids|query|[string] \| null|false|Only return requesters with these IDs.|
+|page_size|query|integer|false|Number of requesters to return.|
+|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "full_name": "string",
+      "email": "string"
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-support-requesters-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[PaginatedResult_TicketRequesterResponse_](#schemapaginatedresult_ticketrequesterresponse_)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Sync Slack Requesters
+
+<a id="opIdsync_slack_requesters"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/requesters/sync/slack \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "integration_connection_id": "string"
+  }'
+```
+
+`POST /v1/support/requesters/sync/slack`
+
+Import the members of a connected Slack workspace as support requesters. Requires support write permission.
+
+> Body parameter
+
+```json
+{
+  "integration_connection_id": "string"
+}
+```
+
+<h3 id="sync-slack-requesters-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[SyncSlackRequestersRequest](#schemasyncslackrequestersrequest)|true|none|
+|» integration_connection_id|body|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "created_count": 0,
+  "existing_count": 0,
+  "skipped_count": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="sync-slack-requesters-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[SyncSlackRequestersResponse](#schemasyncslackrequestersresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## List Ticket Tags
+
+<a id="opIdlist_ticket_tags"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tags \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/support/tags`
+
+List active ticket tags for the workspace, newest first. Requires support read permission.
+
+<h3 id="list-ticket-tags-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ids|query|[string] \| null|false|Only return ticket tags with these IDs.|
+|include_archived|query|boolean|false|Whether to include archived ticket tags.|
+|page_size|query|integer|false|Number of ticket tags to return.|
+|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "name": "string",
+      "archived": true
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-ticket-tags-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[PaginatedResult_TicketTagResponse_](#schemapaginatedresult_tickettagresponse_)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Create Ticket Tag
+
+<a id="opIdcreate_ticket_tag"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tags \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "name": "string"
+  }'
+```
+
+`POST /v1/support/tags`
+
+Create a ticket tag for the workspace. Requires support write permission.
+
+> Body parameter
+
+```json
+{
+  "name": "string"
+}
+```
+
+<h3 id="create-ticket-tag-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateTicketTagRequest](#schemacreatetickettagrequest)|true|none|
+|» name|body|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "archived": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-ticket-tag-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[TicketTagResponse](#schematickettagresponse)|
+|409|Conflict|A ticket tag with this name already exists|None|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Update Ticket Tag
+
+<a id="opIdupdate_ticket_tag"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tags/string \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "name": "string",
+    "archived": true
+  }'
+```
+
+`PATCH /v1/support/tags/{tag_id}`
+
+Update a ticket tag. Requires support write permission.
+
+> Body parameter
+
+```json
+{
+  "name": "string",
+  "archived": true
+}
+```
+
+<h3 id="update-ticket-tag-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|tag_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[UpdateTicketTagRequest](#schemaupdatetickettagrequest)|true|none|
+|» name|body|string \| null|false|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» archived|body|boolean \| null|false|none|
+|» » *anyOf*|body|boolean|false|none|
+|» » *anyOf*|body|null|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "archived": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-ticket-tag-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[TicketTagResponse](#schematickettagresponse)|
+|409|Conflict|A ticket tag with this name already exists|None|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## List Ticket Sla Policies
+
+<a id="opIdlist_ticket_sla_policies"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/sla-policies \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/support/sla-policies`
+
+List ticket SLA policies for the workspace, newest first.
+
+<h3 id="list-ticket-sla-policies-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|include_archived|query|boolean|false|Whether to include archived SLA policies.|
+|page_size|query|integer|false|Number of ticket SLA policies to return.|
+|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "targets": [
+        {
+          "metric": "first_response",
+          "priority": "low",
+          "duration_secs": 1
+        }
+      ],
+      "archived": true,
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-ticket-sla-policies-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[PaginatedResult_TicketSLAPolicyResponse_](#schemapaginatedresult_ticketslapolicyresponse_)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Create Ticket Sla Policy
+
+<a id="opIdcreate_ticket_sla_policy"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/sla-policies \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "name": "string",
+    "description": "string",
+    "targets": [
+      {
+        "metric": "first_response",
+        "priority": "low",
+        "duration_secs": 1
+      }
+    ]
+  }'
+```
+
+`POST /v1/support/sla-policies`
+
+Create a ticket SLA policy for the workspace. Requires support write permission.
+
+> Body parameter
+
+```json
+{
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ]
+}
+```
+
+<h3 id="create-ticket-sla-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateTicketSLAPolicyRequest](#schemacreateticketslapolicyrequest)|true|none|
+|» name|body|string|true|none|
+|» description|body|string \| null|false|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» targets|body|[[TicketSLAPolicyTarget-Input](#schematicketslapolicytarget-input)]|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ],
+  "archived": true,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-ticket-sla-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[TicketSLAPolicyResponse](#schematicketslapolicyresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Ticket Sla Policy
+
+<a id="opIdget_ticket_sla_policy"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/sla-policies/string \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/support/sla-policies/{policy_id}`
+
+Get a ticket SLA policy for the workspace.
+
+<h3 id="get-ticket-sla-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|policy_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ],
+  "archived": true,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-ticket-sla-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[TicketSLAPolicyResponse](#schematicketslapolicyresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Update Ticket Sla Policy
+
+<a id="opIdupdate_ticket_sla_policy"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/sla-policies/string \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "name": "string",
+    "description": "string",
+    "targets": [
+      {
+        "metric": "first_response",
+        "priority": "low",
+        "duration_secs": 1
+      }
+    ],
+    "archived": true
+  }'
+```
+
+`PATCH /v1/support/sla-policies/{policy_id}`
+
+Update a ticket SLA policy, including archiving or restoring it. Requires support write permission.
+
+> Body parameter
+
+```json
+{
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ],
+  "archived": true
+}
+```
+
+<h3 id="update-ticket-sla-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|policy_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[UpdateTicketSLAPolicyRequest](#schemaupdateticketslapolicyrequest)|true|none|
+|» name|body|string \| null|false|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» description|body|string \| null|false|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» targets|body|[[TicketSLAPolicyTarget-Input](#schematicketslapolicytarget-input)] \| null|false|none|
+|» » *anyOf*|body|[[TicketSLAPolicyTarget-Input](#schematicketslapolicytarget-input)]|false|none|
+|» » *anyOf*|body|null|false|none|
+|» archived|body|boolean \| null|false|none|
+|» » *anyOf*|body|boolean|false|none|
+|» » *anyOf*|body|null|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ],
+  "archived": true,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-ticket-sla-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[TicketSLAPolicyResponse](#schematicketslapolicyresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## List Tickets
+
+<a id="opIdlist_tickets"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tickets \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/support/tickets`
+
+List tickets
+
+<h3 id="list-tickets-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page_size|query|integer|false|none|
+|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
+|search|query|string \| null|false|none|
+|status|query|[[TicketStatus](#schematicketstatus)] \| null|false|none|
+|priority|query|[[TicketPriority](#schematicketpriority)] \| null|false|none|
+|sla_status|query|[[TicketSLAStatus](#schematicketslastatus)] \| null|false|none|
+|deadline_status|query|[[TicketDeadlineStatus](#schematicketdeadlinestatus)] \| null|false|none|
+|requester_user_id|query|[string] \| null|false|none|
+|assignee_id|query|[string] \| null|false|none|
+|tag_ids|query|[string] \| null|false|Only return tickets with any of these tag IDs.|
+|unassigned|query|boolean|false|none|
+|sort_by|query|[TicketSortBy](#schematicketsortby)|false|The field to sort the results by|
+|sort_direction|query|[SortDirection](#schemasortdirection)|false|The direction to sort the results|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|sort_by|updated_at|
+|sort_direction|asc|
+|sort_direction|desc|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "subject": "string",
+      "status": "open",
+      "priority": "low",
+      "requester": {
+        "id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "full_name": "string",
+        "email": "string"
+      },
+      "assignee": {
+        "type": "ai_agent",
+        "id": "string",
+        "name": "string"
+      },
+      "secondary_assignee": {
+        "type": "ai_agent",
+        "id": "string",
+        "name": "string"
+      },
+      "subscribers": [
+        {
+          "type": "human_agent",
+          "id": "string",
+          "name": "string",
+          "email": "string"
+        }
+      ],
+      "tag_ids": [
+        "string"
+      ],
+      "sla": {
+        "metric": "first_response",
+        "duration_secs": 0,
+        "started_at_unix_secs": 0,
+        "due_at_unix_secs": 0
+      },
+      "deadline_at_unix_secs": 0,
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-tickets-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[PaginatedResult_TicketListItemResponse_](#schemapaginatedresult_ticketlistitemresponse_)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Create Ticket
+
+<a id="opIdcreate_ticket"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tickets \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "requester": {
+      "type": "user_id",
+      "value": "string"
+    },
+    "author": {
+      "type": "requester"
+    },
+    "subject": "string",
+    "description": "string",
+    "priority": "low",
+    "deadline_at_unix_secs": 0,
+    "tag_ids": [
+      "string"
+    ],
+    "assignee": {
+      "type": "ai_agent",
+      "id": "string"
+    },
+    "secondary_assignee": {
+      "type": "ai_agent",
+      "id": "string"
+    },
+    "subscribers": [
+      {
+        "type": "human_agent",
+        "id": "string"
+      }
+    ]
+  }'
+```
+
+`POST /v1/support/tickets`
+
+Create ticket
+
+> Body parameter
+
+```json
+{
+  "requester": {
+    "type": "user_id",
+    "value": "string"
+  },
+  "author": {
+    "type": "requester"
+  },
+  "subject": "string",
+  "description": "string",
+  "priority": "low",
+  "deadline_at_unix_secs": 0,
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateTicketRequest](#schemacreateticketrequest)|true|none|
+|» requester|body|[TicketRequesterByUserIdRequest](#schematicketrequesterbyuseridrequest) \| [TicketRequesterByEmailRequest](#schematicketrequesterbyemailrequest) \| [TicketRequesterBySlackRequest](#schematicketrequesterbyslackrequest)|true|none|
+|» » *oneOf*|body|[TicketRequesterByUserIdRequest](#schematicketrequesterbyuseridrequest)|false|none|
+|» » *oneOf*|body|[TicketRequesterByEmailRequest](#schematicketrequesterbyemailrequest)|false|none|
+|» » *oneOf*|body|[TicketRequesterBySlackRequest](#schematicketrequesterbyslackrequest)|false|none|
+|» author|body|[TicketRequesterAuthorRequest](#schematicketrequesterauthorrequest) \| [TicketHumanAgentAuthorRequest](#schematickethumanagentauthorrequest)|true|none|
+|» » *oneOf*|body|[TicketRequesterAuthorRequest](#schematicketrequesterauthorrequest)|false|none|
+|» » *oneOf*|body|[TicketHumanAgentAuthorRequest](#schematickethumanagentauthorrequest)|false|none|
+|» subject|body|string|true|none|
+|» description|body|string \| null|false|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» priority|body|[TicketPriority](#schematicketpriority) \| null|false|none|
+|» » *anyOf*|body|[TicketPriority](#schematicketpriority)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» deadline_at_unix_secs|body|integer \| null|false|none|
+|» » *anyOf*|body|integer|false|none|
+|» » *anyOf*|body|null|false|none|
+|» tag_ids|body|[string]|false|none|
+|» assignee|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|
+|» » *anyOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» secondary_assignee|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|
+|» » *anyOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» subscribers|body|[[TicketSubscriberRequest](#schematicketsubscriberrequest)]|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » *anyOf*|low|
+|» » *anyOf*|medium|
+|» » *anyOf*|high|
+|» » *anyOf*|urgent|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": "string",
+  "subject": "string",
+  "description": "string",
+  "status": "open",
+  "priority": "low",
+  "requester": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string"
+  },
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  ],
+  "sla": {
+    "metric": "first_response",
+    "duration_secs": 0,
+    "started_at_unix_secs": 0,
+    "due_at_unix_secs": 0
+  },
+  "deadline_at_unix_secs": 0,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "events": [
+    {
+      "id": "string",
+      "visibility": "public",
+      "author": {
+        "id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "full_name": "string",
+        "email": "string",
+        "type": "requester"
+      },
+      "created_at_unix_secs": 0,
+      "type": "message",
+      "body": "string"
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successful Response|[GetTicketResponse](#schemagetticketresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Create Ticket Message
+
+<a id="opIdcreate_ticket_message"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tickets/string/messages \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "author": {
+      "type": "requester"
+    },
+    "body": "string",
+    "visibility": "public",
+    "status": "open"
+  }'
+```
+
+`POST /v1/support/tickets/{ticket_id}/messages`
+
+Create ticket message
+
+> Body parameter
+
+```json
+{
+  "author": {
+    "type": "requester"
+  },
+  "body": "string",
+  "visibility": "public",
+  "status": "open"
+}
+```
+
+<h3 id="create-ticket-message-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ticket_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateTicketMessageRequest](#schemacreateticketmessagerequest)|true|none|
+|» author|body|[TicketRequesterAuthorRequest](#schematicketrequesterauthorrequest) \| [TicketHumanAgentAuthorRequest](#schematickethumanagentauthorrequest)|true|none|
+|» » *oneOf*|body|[TicketRequesterAuthorRequest](#schematicketrequesterauthorrequest)|false|none|
+|» » *oneOf*|body|[TicketHumanAgentAuthorRequest](#schematickethumanagentauthorrequest)|false|none|
+|» body|body|string|true|none|
+|» visibility|body|[TicketEventVisibility](#schematicketeventvisibility)|true|none|
+|» status|body|[TicketStatus](#schematicketstatus) \| null|false|none|
+|» » *anyOf*|body|[TicketStatus](#schematicketstatus)|false|none|
+|» » *anyOf*|body|null|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» visibility|public|
+|» visibility|internal|
+|» » *anyOf*|open|
+|» » *anyOf*|pending|
+|» » *anyOf*|waiting|
+|» » *anyOf*|resolved|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "ticket_id": "string",
+  "event": {
+    "id": "string",
+    "visibility": "public",
+    "author": {
+      "id": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "full_name": "string",
+      "email": "string",
+      "type": "requester"
+    },
+    "created_at_unix_secs": 0,
+    "type": "message",
+    "body": "string"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-ticket-message-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Successful Response|[CreateTicketMessageResponse](#schemacreateticketmessageresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Ticket
+
+<a id="opIdget_ticket"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tickets/string \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/support/tickets/{ticket_id}`
+
+Get ticket
+
+<h3 id="get-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ticket_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "subject": "string",
+  "description": "string",
+  "status": "open",
+  "priority": "low",
+  "requester": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string"
+  },
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  ],
+  "sla": {
+    "metric": "first_response",
+    "duration_secs": 0,
+    "started_at_unix_secs": 0,
+    "due_at_unix_secs": 0
+  },
+  "deadline_at_unix_secs": 0,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "events": [
+    {
+      "id": "string",
+      "visibility": "public",
+      "author": {
+        "id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "full_name": "string",
+        "email": "string",
+        "type": "requester"
+      },
+      "created_at_unix_secs": 0,
+      "type": "message",
+      "body": "string"
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[GetTicketResponse](#schemagetticketresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Delete Ticket
+
+<a id="opIddelete_ticket"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tickets/string \
+  -X DELETE \
+  -H 'Accept: application/json'
+```
+
+`DELETE /v1/support/tickets/{ticket_id}`
+
+Delete ticket
+
+<h3 id="delete-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ticket_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="delete-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Successful Response|None|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Update Ticket
+
+<a id="opIdupdate_ticket"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/support/tickets/string \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "subject": "string",
+    "status": "open",
+    "priority": "low",
+    "deadline_at_unix_secs": 0,
+    "tag_ids": [
+      "string"
+    ],
+    "assignee": {
+      "type": "ai_agent",
+      "id": "string"
+    },
+    "secondary_assignee": {
+      "type": "ai_agent",
+      "id": "string"
+    },
+    "subscribers": [
+      {
+        "type": "human_agent",
+        "id": "string"
+      }
+    ]
+  }'
+```
+
+`PATCH /v1/support/tickets/{ticket_id}`
+
+Update ticket
+
+> Body parameter
+
+```json
+{
+  "subject": "string",
+  "status": "open",
+  "priority": "low",
+  "deadline_at_unix_secs": 0,
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-ticket-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ticket_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[UpdateTicketRequest](#schemaupdateticketrequest)|true|none|
+|» subject|body|string \| null|false|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» status|body|[TicketStatus](#schematicketstatus) \| null|false|none|
+|» » *anyOf*|body|[TicketStatus](#schematicketstatus)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» priority|body|[TicketPriority](#schematicketpriority) \| null|false|none|
+|» » *anyOf*|body|[TicketPriority](#schematicketpriority)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» deadline_at_unix_secs|body|integer \| null|false|none|
+|» » *anyOf*|body|integer|false|none|
+|» » *anyOf*|body|null|false|none|
+|» tag_ids|body|[string] \| null|false|none|
+|» » *anyOf*|body|[string]|false|none|
+|» » *anyOf*|body|null|false|none|
+|» assignee|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|
+|» » *anyOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» secondary_assignee|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|
+|» » *anyOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest)|false|none|
+|» » *oneOf*|body|[TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» subscribers|body|[[TicketSubscriberRequest](#schematicketsubscriberrequest)] \| null|false|none|
+|» » *anyOf*|body|[[TicketSubscriberRequest](#schematicketsubscriberrequest)]|false|none|
+|» » *anyOf*|body|null|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » *anyOf*|open|
+|» » *anyOf*|pending|
+|» » *anyOf*|waiting|
+|» » *anyOf*|resolved|
+|» » *anyOf*|low|
+|» » *anyOf*|medium|
+|» » *anyOf*|high|
+|» » *anyOf*|urgent|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "subject": "string",
+  "description": "string",
+  "status": "open",
+  "priority": "low",
+  "requester": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string"
+  },
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  ],
+  "sla": {
+    "metric": "first_response",
+    "duration_secs": 0,
+    "started_at_unix_secs": 0,
+    "due_at_unix_secs": 0
+  },
+  "deadline_at_unix_secs": 0,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "events": [
+    {
+      "id": "string",
+      "visibility": "public",
+      "author": {
+        "id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "full_name": "string",
+        "email": "string",
+        "type": "requester"
+      },
+      "created_at_unix_secs": 0,
+      "type": "message",
+      "body": "string"
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-ticket-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[GetTicketResponse](#schemagetticketresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 <h1 id="elevenlabs-api-documentation-realtime">Realtime</h1>
 
 ## List Realtime Conversation Groups
@@ -57734,7 +60443,7 @@ curl https://api.elevenlabs.io/v1/convai/realtime/client_secrets \
           "format": {
             "type": "audio/pcm"
           },
-          "voice": "brian"
+          "voice": "default"
         }
       },
       "tools": [
@@ -57806,7 +60515,7 @@ Create an ephemeral client secret for authenticating browser-based Realtime API 
         "format": {
           "type": "audio/pcm"
         },
-        "voice": "brian"
+        "voice": "default"
       }
     },
     "tools": [
@@ -57887,7 +60596,7 @@ Create an ephemeral client secret for authenticating browser-based Realtime API 
         "format": {
           "type": "audio/pcm"
         },
-        "voice": "brian"
+        "voice": "default"
       }
     },
     "tools": [
@@ -58074,6 +60783,7 @@ Start a video generation with the selected model.
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 |body|body|[VideoGenerationRequest](#schemavideogenerationrequest)|true|none|
 |» *oneOf*|body|[CreatifyAuroraRequest](#schemacreatifyaurorarequest)|false|Request body for the Creatify Aurora lipsync video model.|
+|» *oneOf*|body|[CreatifyAurora2Request](#schemacreatifyaurora2request)|false|Request body for the Creatify Aurora 2.0 lipsync video model.|
 |» *oneOf*|body|[Veo3_1Request](#schemaveo3_1request)|false|Request body for the Google Veo 3.1 video model.|
 |» *oneOf*|body|[Veo3_1FastRequest](#schemaveo3_1fastrequest)|false|Request body for the Google Veo 3.1 Fast video model.|
 |» *oneOf*|body|[BytedanceSeedance2Request](#schemabytedanceseedance2request)|false|Request body for the ByteDance Seedance 2.0 video model.<br><br>ByteDance models are disabled by default and require explicit approval<br>before use. Contact support to request access.|
@@ -64497,6 +67207,161 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
+## Get Pronunciation Rules
+
+<a id="opIdsmb_get_pronunciation_rules"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/pronunciation-rules \
+  -H 'Accept: application/json' \
+  -H 'xi-workspace-id: string'
+```
+
+`GET /v1/reception/pronunciation-rules`
+
+Get how the receptionists say this business's words on calls.
+
+<h3 id="get-pronunciation-rules-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|xi-workspace-id|header|string|true|The customer workspace a reseller's API key acts on.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "word": "string",
+      "pronunciation": "string"
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-pronunciation-rules-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ReceptionPronunciationRulesResponse](#schemareceptionpronunciationrulesresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Set Pronunciation Rules
+
+<a id="opIdsmb_set_pronunciation_rules"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/pronunciation-rules \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'xi-workspace-id: string' \
+  -d '{
+    "rules": [
+      {
+        "word": "string",
+        "pronunciation": "string"
+      }
+    ]
+  }'
+```
+
+`PUT /v1/reception/pronunciation-rules`
+
+Replace how the receptionists say this business's words on calls. Send the full list; an empty list clears the rules.
+
+> Body parameter
+
+```json
+{
+  "rules": [
+    {
+      "word": "string",
+      "pronunciation": "string"
+    }
+  ]
+}
+```
+
+<h3 id="set-pronunciation-rules-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|xi-workspace-id|header|string|true|The customer workspace a reseller's API key acts on.|
+|body|body|[ReceptionSetPronunciationRulesRequest](#schemareceptionsetpronunciationrulesrequest)|true|none|
+|» rules|body|[[ReceptionPronunciationRule](#schemareceptionpronunciationrule)]|true|The full list of pronunciation rules; sending it replaces the stored list.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "rules": [
+    {
+      "word": "string",
+      "pronunciation": "string"
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="set-pronunciation-rules-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ReceptionPronunciationRulesResponse](#schemareceptionpronunciationrulesresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## List Phone Numbers
 
 <a id="opIdsmb_list_workspace_phone_assignments"></a>
@@ -64630,7 +67495,7 @@ Give a receptionist a phone number. A number the workspace already holds but has
 |xi-workspace-id|header|string|true|The customer workspace a reseller's API key acts on.|
 |body|body|[CreatePhoneAssignmentRequest](#schemacreatephoneassignmentrequest)|true|none|
 |» customer_facing_agent_id|body|string|true|The receptionist that answers calls to the number.|
-|» area_codes|body|[string] \| null|false|Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.|
+|» area_codes|body|[string] \| null|false|Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.|
 |» » *anyOf*|body|[string]|false|none|
 |» » *anyOf*|body|null|false|none|
 |» number_type|body|[ApplicationNumberType](#schemaapplicationnumbertype) \| null|false|Local or mobile, in a country that requires paperwork before a number takes calls. Leave unset to try mobile first. Ignored in the US and Canada.|
@@ -66802,7 +69667,17 @@ List workspaces attributed to the caller's reseller, with cursor-based paginatio
 |---|---|---|---|---|
 |cursor|query|string \| null|false|Pagination cursor from previous response|
 |page_size|query|integer|false|Number of workspaces per page|
+|search|query|string \| null|false|Case-insensitive substring of the business name|
+|sort|query|[ResellerWorkspaceSort](#schemaresellerworkspacesort)|false|Order of the workspaces, newest first by default|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|sort|newest|
+|sort|oldest|
+|sort|name|
 
 > Example responses
 
@@ -66820,16 +69695,21 @@ List workspaces attributed to the caller's reseller, with cursor-based paginatio
       "created_at_unix": 0,
       "subscription": {
         "tier_id": "string",
+        "subscription_price_usd": 0,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 0,
         "cancel_at_unix": 0,
         "pending_downgrade_tier": "string",
         "pending_downgrade_at_unix": 0
       },
+      "charge_customer": false,
       "has_payment_issue": false,
-      "onboarding_completed_at_unix": 0
+      "owner_email": "string",
+      "onboarding_completed_at_unix": 0,
+      "metadata": {}
     }
   ],
+  "total": 0,
   "next_cursor": "string",
   "has_more": false
 }
@@ -66876,6 +69756,7 @@ curl https://api.elevenlabs.io/v1/reception/reseller/workspaces \
   -d '{
     "business_name": "string",
     "vertical": "salon_barbershop",
+    "charge_customer": false,
     "subscription": {
       "tier_id": "string",
       "billing_period": "monthly_period"
@@ -66883,6 +69764,7 @@ curl https://api.elevenlabs.io/v1/reception/reseller/workspaces \
     "phone_number": "string",
     "members": [],
     "complete_onboarding": false,
+    "metadata": {},
     "idempotency_key": "3c1d2b7e-8f4a-4e5b-9c6d-1a2b3c4d5e6f"
   }'
 ```
@@ -66897,6 +69779,7 @@ Create a workspace for one of your customers, optionally with a tier, a phone nu
 {
   "business_name": "string",
   "vertical": "salon_barbershop",
+  "charge_customer": false,
   "subscription": {
     "tier_id": "string",
     "billing_period": "monthly_period"
@@ -66904,6 +69787,7 @@ Create a workspace for one of your customers, optionally with a tier, a phone nu
   "phone_number": "string",
   "members": [],
   "complete_onboarding": false,
+  "metadata": {},
   "idempotency_key": "3c1d2b7e-8f4a-4e5b-9c6d-1a2b3c4d5e6f"
 }
 ```
@@ -66918,6 +69802,7 @@ Create a workspace for one of your customers, optionally with a tier, a phone nu
 |» vertical|body|[ReceptionVertical](#schemareceptionvertical) \| null|false|The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.|
 |» » *anyOf*|body|[ReceptionVertical](#schemareceptionvertical)|false|none|
 |» » *anyOf*|body|null|false|none|
+|» charge_customer|body|boolean|false|Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.|
 |» subscription|body|[ProvisionResellerWorkspaceSubscription](#schemaprovisionresellerworkspacesubscription) \| null|false|Paid tier to subscribe to. Omitted leaves the workspace with no subscription.|
 |» » *anyOf*|body|[ProvisionResellerWorkspaceSubscription](#schemaprovisionresellerworkspacesubscription)|false|none|
 |» » *anyOf*|body|null|false|none|
@@ -66926,6 +69811,8 @@ Create a workspace for one of your customers, optionally with a tier, a phone nu
 |» » *anyOf*|body|null|false|none|
 |» members|body|[[TeamInviteRequest](#schemateaminviterequest)]|false|People to invite once the workspace exists, capped by the tier's team size. Best-effort: each outcome is in `member_results`.|
 |» complete_onboarding|body|boolean|false|Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.|
+|» metadata|body|object|false|Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.|
+|» » **additionalProperties**|body|string|false|none|
 |» idempotency_key|body|string \| null|false|Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
@@ -66965,14 +69852,18 @@ Create a workspace for one of your customers, optionally with a tier, a phone nu
   "created_at_unix": 0,
   "subscription": {
     "tier_id": "string",
+    "subscription_price_usd": 0,
     "billing_period": "monthly_period",
     "billing_period_end_unix": 0,
     "cancel_at_unix": 0,
     "pending_downgrade_tier": "string",
     "pending_downgrade_at_unix": 0
   },
+  "charge_customer": false,
   "has_payment_issue": false,
+  "owner_email": "string",
   "onboarding_completed_at_unix": 0,
+  "metadata": {},
   "member_results": []
 }
 ```
@@ -66998,6 +69889,106 @@ Create a workspace for one of your customers, optionally with a tier, a phone nu
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful Response|[ProvisionResellerWorkspaceResponse](#schemaprovisionresellerworkspaceresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Update Reseller Workspace
+
+<a id="opIdsmb_reseller_update_workspace"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/workspaces/3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93 \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "metadata": {
+      "property1": "string",
+      "property2": "string"
+    }
+  }'
+```
+
+`PATCH /v1/reception/reseller/workspaces/{workspace_id}`
+
+Update a customer workspace. Only the fields sent are changed.
+
+> Body parameter
+
+```json
+{
+  "metadata": {
+    "property1": "string",
+    "property2": "string"
+  }
+}
+```
+
+<h3 id="update-reseller-workspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[UpdateResellerWorkspaceRequest](#schemaupdateresellerworkspacerequest)|true|none|
+|» metadata|body|object|false|Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.|
+|» » **additionalProperties**|body|string|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "workspace_id": "string",
+  "business_name": "string",
+  "billing_tier": "string",
+  "receptionist_count": 0,
+  "calls_last_30_days": 0,
+  "created_at_unix": 0,
+  "subscription": {
+    "tier_id": "string",
+    "subscription_price_usd": 0,
+    "billing_period": "monthly_period",
+    "billing_period_end_unix": 0,
+    "cancel_at_unix": 0,
+    "pending_downgrade_tier": "string",
+    "pending_downgrade_at_unix": 0
+  },
+  "charge_customer": false,
+  "has_payment_issue": false,
+  "owner_email": "string",
+  "onboarding_completed_at_unix": 0,
+  "metadata": {}
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-reseller-workspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ResellerWorkspaceSummary](#schemaresellerworkspacesummary)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
@@ -67736,6 +70727,7 @@ List the next workspace renewals the reseller's card will be charged for, soones
       "workspace_name": "string",
       "subscription": {
         "tier_id": "string",
+        "subscription_price_usd": 0,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 0,
         "cancel_at_unix": 0,
@@ -68281,7 +71273,7 @@ This operation does not require authentication
     "hello",
     "world"
   ],
-  "provider": "scribe_realtime",
+  "provider": "scribe_v3_live",
   "quality": "high",
   "user_input_audio_format": "pcm_16000"
 }
@@ -68368,7 +71360,7 @@ This operation does not require authentication
     "hello",
     "world"
   ],
-  "provider": "scribe_realtime",
+  "provider": "scribe_v3_live",
   "quality": "high",
   "user_input_audio_format": "pcm_16000"
 }
@@ -68402,7 +71394,7 @@ This operation does not require authentication
 <a id="tocsasrprovider"></a>
 
 ```json
-"scribe_realtime"
+"scribe_v3_live"
 ```
 
 <h2 id="tocS_ASRQuality">ASRQuality</h2>
@@ -69640,6 +72632,210 @@ Spec: https://schema.ocsf.io/1.6.0/objects/actor
 |name|string|true|none|none|
 |folder_path|[[KnowledgeBaseFolderPathSegmentSummaryResponseModel](#schemaknowledgebasefolderpathsegmentsummaryresponsemodel)]|false|none|The folder path segments leading to this entity, from root to parent folder.|
 
+<h2 id="tocS_AddLeadsRequest">AddLeadsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaaddleadsrequest"></a>
+<a id="schema_AddLeadsRequest"></a>
+<a id="tocSaddleadsrequest"></a>
+<a id="tocsaddleadsrequest"></a>
+
+```json
+{
+  "recipients": [
+    {
+      "phone_number": "string",
+      "phone_numbers": [
+        "string"
+      ],
+      "whatsapp_user_id": "string",
+      "id": "string",
+      "timezone_override": "string",
+      "conversation_initiation_client_data": {
+        "conversation_config_override": {
+          "agent": {
+            "first_message": "Hello, how can I help you today?",
+            "language": "en",
+            "prompt": {
+              "knowledge_base": [],
+              "llm": "gemini-2.0-flash-001",
+              "prompt": "You are a helpful assistant that can answer questions about the topic of the conversation.",
+              "tool_ids": []
+            }
+          },
+          "asr": {
+            "keywords": [
+              "hello",
+              "world"
+            ]
+          },
+          "conversation": {
+            "max_duration_seconds": 600
+          },
+          "tts": {
+            "model_id": "eleven_turbo_v2",
+            "pronunciation_dictionary_locators": [],
+            "similarity_boost": 0.8,
+            "speed": 1,
+            "stability": 0.5,
+            "voice_id": "cjVigY5qzO86Huf0OWal"
+          },
+          "turn": {
+            "soft_timeout_config": {
+              "message": "Hhmmmm...yeah."
+            }
+          }
+        },
+        "custom_llm_extra_body": {},
+        "user_id": "string",
+        "source_info": {
+          "source": "unknown",
+          "version": "string"
+        },
+        "branch_id": "string",
+        "environment": "string",
+        "starting_workflow_node_id": "string",
+        "procedure_ids": [
+          "string"
+        ],
+        "start_procedure_ids": [
+          "string"
+        ],
+        "dynamic_variables": {}
+      }
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|recipients|[[SubmitCampaignRecipient](#schemasubmitcampaignrecipient)]|true|none|Who to add. A recipient whose `id` the campaign already has is skipped, so retrying a request with ids is safe. Recipients without an `id` are always added.|
+
+<h2 id="tocS_AddLeadsResponse">AddLeadsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaaddleadsresponse"></a>
+<a id="schema_AddLeadsResponse"></a>
+<a id="tocSaddleadsresponse"></a>
+<a id="tocsaddleadsresponse"></a>
+
+```json
+{
+  "campaign": {
+    "campaign_id": "string",
+    "call_name": "string",
+    "agent_id": "string",
+    "channel_config": {
+      "channel": "phone",
+      "agent_phone_number_id": "string",
+      "mode_config": {
+        "ringing_timeout_secs": 60,
+        "twilio_call_recording_enabled": false,
+        "twilio_machine_detection": {
+          "mode": "enable",
+          "actions": [
+            {
+              "action": "hang_up",
+              "answered_by": [
+                "human"
+              ]
+            }
+          ]
+        },
+        "mode": "voice"
+      }
+    },
+    "status": "draft",
+    "policy": {
+      "timezone": "string",
+      "retry": {
+        "retry_delay_seconds": 600,
+        "max_short_retries": 1,
+        "max_total_calls": 6,
+        "max_callbacks": 2,
+        "max_redirects": 2,
+        "interval_placement": "start",
+        "rotate_step_seconds": 900,
+        "max_consecutive_failures_per_number": 1
+      },
+      "calling_periods": [
+        {
+          "weekdays": [
+            0
+          ],
+          "intervals": [
+            {
+              "start": "string",
+              "end": "string"
+            }
+          ]
+        }
+      ],
+      "date_overrides": [
+        {
+          "start_date": "1970-01-01",
+          "end_date": "1970-01-01",
+          "intervals": [
+            {
+              "start": "string",
+              "end": "string"
+            }
+          ],
+          "name": "string"
+        }
+      ],
+      "data_collection": {
+        "callback_time": "string",
+        "redirect_phone_number": "string",
+        "stop": "string",
+        "mappings": {
+          "property1": "string",
+          "property2": "string"
+        }
+      },
+      "followup_context": {
+        "call_type": true,
+        "previous_conversation_id": true,
+        "previous_summary": true,
+        "previous_transcript": true
+      }
+    },
+    "variant": "simple",
+    "source": "ui",
+    "created_at_unix": 0,
+    "scheduled_time_unix": 0,
+    "updated_at_unix": 0,
+    "branch_id": "string",
+    "environment": "string",
+    "target_concurrency_limit": 0,
+    "channel": "phone",
+    "mode": "voice",
+    "counts": {
+      "leads": 0,
+      "terminal_leads": 0,
+      "open_attention": 0,
+      "delivery": {
+        "sent": 0,
+        "delivered": 0,
+        "read": 0,
+        "replied": 0,
+        "failed": 0
+      }
+    },
+    "agent_name": ""
+  },
+  "added": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|campaign|[CampaignResponse](#schemacampaignresponse)|true|none|none|
+|added|integer|true|none|Recipients the campaign didn't have yet.|
+
 <h2 id="tocS_AddProjectResponseModel">AddProjectResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schemaaddprojectresponsemodel"></a>
@@ -69955,7 +73151,7 @@ A web page or site to learn from.
         "hello",
         "world"
       ],
-      "provider": "scribe_realtime",
+      "provider": "scribe_v3_live",
       "quality": "high",
       "user_input_audio_format": "pcm_16000"
     },
@@ -70684,6 +73880,7 @@ A web page or site to learn from.
   "protection_status": "writer_perms_required",
   "auto_rebase": false,
   "sync_status": {
+    "branch_id": "string",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 0
@@ -70751,7 +73948,7 @@ A web page or site to learn from.
 |is_archived|boolean|true|none|none|
 |protection_status|[BranchProtectionStatus](#schemabranchprotectionstatus)|false|none|none|
 |auto_rebase|boolean|false|none|none|
-|sync_status|[BranchSyncStatus](#schemabranchsyncstatus) \| null|false|none|Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.|
+|sync_status|[BranchSyncStatus](#schemabranchsyncstatus) \| null|false|none|Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.|
 |access_info|[ResourceAccessInfo](#schemaresourceaccessinfo) \| null|false|none|Access information for the branch|
 |current_live_percentage|number|false|none|Percentage of traffic live on the branch|
 |parent_branch|[AgentBranchBasicInfo](#schemaagentbranchbasicinfo) \| null|false|none|Parent branch of the branch|
@@ -70783,6 +73980,7 @@ A web page or site to learn from.
   "protection_status": "writer_perms_required",
   "auto_rebase": false,
   "sync_status": {
+    "branch_id": "string",
     "last_attempt": {
       "outcome": "succeeded",
       "attempted_at": 0
@@ -70797,6 +73995,7 @@ A web page or site to learn from.
   },
   "current_live_percentage": 0,
   "parent_branch_id": "string",
+  "base_branch_id": "string",
   "draft_exists": false,
   "draft_created_at": 0,
   "draft_is_behind_tip": false,
@@ -70820,16 +74019,17 @@ A web page or site to learn from.
 |is_archived|boolean|true|none|none|
 |protection_status|[BranchProtectionStatus](#schemabranchprotectionstatus)|false|none|none|
 |auto_rebase|boolean|false|none|none|
-|sync_status|[BranchSyncStatus](#schemabranchsyncstatus) \| null|false|none|Set while the branch is kept in sync with another branch (Main today), pulling in its new versions automatically. Null when it is not synced.|
+|sync_status|[BranchSyncStatus](#schemabranchsyncstatus) \| null|false|none|Set while the branch is kept in sync with another branch: automatically (`auto_rebase`), or with a chosen branch other than main. Null otherwise.|
 |access_info|[ResourceAccessInfo](#schemaresourceaccessinfo) \| null|false|none|Access information for the branch|
 |current_live_percentage|number|false|none|Percentage of traffic live on the branch|
 |parent_branch_id|string \| null|false|none|ID of the parent branch|
+|base_branch_id|string \| null|false|none|ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.|
 |draft_exists|boolean|false|none|Whether a draft exists for the branch|
 |draft_created_at|integer \| null|false|none|Unix seconds when the caller's draft on this branch was first created, or null when they have no draft. A draft created before last_committed_at was written against a config the branch has since moved past, so it may not reflect the current one.|
 |draft_is_behind_tip|boolean|false|none|Whether the caller's draft on this branch was created before the branch's last commit, meaning it was written against a config the branch has since moved past and may not reflect the current one.|
 |calls_7d|integer|false|none|Number of calls in the last 7 days|
-|commits_ahead|integer \| null|false|none|Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).|
-|commits_behind|integer \| null|false|none|Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).|
+|commits_ahead|integer \| null|false|none|Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).|
+|commits_behind|integer \| null|false|none|Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).|
 |merged_into_branch_id|string \| null|false|none|ID of the branch this branch's tip version was merged into, if any|
 
 #### Enumerated Values
@@ -73485,6 +76685,10 @@ Identifies an agent as part of the SMB product.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -73501,6 +76705,10 @@ Identifies an agent as part of the SMB product.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -75577,6 +78785,10 @@ Cumulative LLM cost of running post-call analysis on this conversation.
             ]
           }
         ]
+      },
+      "additional_properties": {
+        "description": "A user-provided message",
+        "type": "string"
       }
     },
     {
@@ -75614,6 +78826,10 @@ Cumulative LLM cost of running post-call analysis on this conversation.
             ]
           }
         ]
+      },
+      "additional_properties": {
+        "description": "A user-provided message",
+        "type": "string"
       }
     }
   ],
@@ -75674,6 +78890,10 @@ Cumulative LLM cost of running post-call analysis on this conversation.
             ]
           }
         ]
+      },
+      "additional_properties": {
+        "description": "A user-provided message",
+        "type": "string"
       }
     },
     {
@@ -75710,6 +78930,10 @@ Cumulative LLM cost of running post-call analysis on this conversation.
             ]
           }
         ]
+      },
+      "additional_properties": {
+        "description": "A user-provided message",
+        "type": "string"
       }
     }
   ],
@@ -76503,7 +79727,7 @@ Metadata for async conversation delivery (Zendesk, Slack, etc.).
 |last_retry_timestamp|integer \| null|false|none|none|
 |last_processed_external_message_id|string \| null|false|none|none|
 |integration_trigger_id|string \| null|false|none|none|
-|platform_metadata|[PlainPlatformMetadata](#schemaplainplatformmetadata) \| [ZendeskPlatformMetadata](#schemazendeskplatformmetadata) \| null|false|none|none|
+|platform_metadata|[PlainPlatformMetadata](#schemaplainplatformmetadata) \| [ZendeskPlatformMetadata](#schemazendeskplatformmetadata) \| [SlackPlatformMetadata](#schemaslackplatformmetadata) \| null|false|none|none|
 
 #### Enumerated Values
 
@@ -79217,7 +82441,7 @@ Response model for bearer auth
         "hello",
         "world"
       ],
-      "provider": "scribe_realtime",
+      "provider": "scribe_v3_live",
       "quality": "high",
       "user_input_audio_format": "pcm_16000"
     },
@@ -82707,6 +85931,10 @@ Response model for bearer auth
               "output_total": {
                 "tokens": 0,
                 "price": 0
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0
               }
             },
             "property2": {
@@ -82723,6 +85951,10 @@ Response model for bearer auth
                 "price": 0
               },
               "output_total": {
+                "tokens": 0,
+                "price": 0
+              },
+              "output_total_reasoning_portion": {
                 "tokens": 0,
                 "price": 0
               }
@@ -82936,6 +86168,10 @@ Response model for bearer auth
               "output_total": {
                 "tokens": 0,
                 "price": 0
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0
               }
             },
             "property2": {
@@ -82952,6 +86188,10 @@ Response model for bearer auth
                 "price": 0
               },
               "output_total": {
+                "tokens": 0,
+                "price": 0
+              },
+              "output_total_reasoning_portion": {
                 "tokens": 0,
                 "price": 0
               }
@@ -83094,6 +86334,7 @@ Response model for bearer auth
   "no_verbatim": false,
   "use_speaker_library": false,
   "detect_speaker_roles": false,
+  "infer_speaker_names": false,
   "entity_redaction": "string",
   "entity_redaction_mode": "enumerated_entity_type",
   "keyterms": []
@@ -83130,6 +86371,7 @@ Response model for bearer auth
 |no_verbatim|boolean|false|none|If true, the transcription will not have any filler words, false starts and non-speech sounds. Supported by scribe_v2, scribe_v2_medical and scribe_v3.|
 |use_speaker_library|boolean|false|none|Whether to use the speaker library for identifying known speakers during diarization. When enabled and diarize is true, detected speakers will be matched against registered speakers in the workspace's speaker library.|
 |detect_speaker_roles|boolean|false|none|Whether to detect speaker roles (agent vs customer). Requires diarize=true. Cannot be used with use_multi_channel=true. When enabled, speaker_id values will be 'agent' and 'customer' instead of 'speaker_0', 'speaker_1', etc. Usage incurs an additional 10% surcharge on base transcription cost.|
+|infer_speaker_names|boolean|false|none|Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.|
 |entity_redaction|string \| [string] \| null|false|none|Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.|
 |entity_redaction_mode|string|false|none|How to format redacted entities. 'redacted' replaces with {REDACTED}, 'entity_type' replaces with {ENTITY_TYPE}, 'enumerated_entity_type' replaces with {ENTITY_TYPE_N} where N enumerates each occurrence. Only used when entity_redaction is set.|
 |keyterms|[string]|false|none|A list of keyterms to bias the transcription towards.           The keyterms are words or phrases you want the model to recognise more accurately.           The number of keyterms cannot exceed 1000.           The length of each keyterm must be at most 50 characters.           Keyterms can contain at most 5 words (after normalisation).           For example ["hello", "world", "technical term"].           The following characters are not supported: `<`, `>`, `{`, `}`, `[`, `]`, `\`.           Usage of this parameter will incur an additional 20% surcharge on the base transcription cost.           When more than 100 keyterms are provided, a minimum billable duration of 20 seconds applies per request.|
@@ -83954,7 +87196,8 @@ Response model for bearer auth
   "description": "string",
   "is_archived": true,
   "protection_status": "writer_perms_required",
-  "auto_rebase": true
+  "auto_rebase": true,
+  "sync_branch_id": "string"
 }
 ```
 
@@ -83966,7 +87209,8 @@ Response model for bearer auth
 |description|string \| null|false|none|New description for the branch. Pass an empty string to clear it.|
 |is_archived|boolean \| null|false|none|Whether the branch should be archived|
 |protection_status|[BranchProtectionStatus](#schemabranchprotectionstatus) \| null|false|none|The protection level for the branch|
-|auto_rebase|boolean \| null|false|none|When true, rebase this branch onto main automatically after each new main version. Cannot be enabled on the main branch.|
+|auto_rebase|boolean \| null|false|none|When true, rebase this branch automatically after each new version of the branch it is kept in sync with (`sync_branch_id`, main by default). Cannot be enabled on the main branch, or while this branch is more protected than a non-main branch it is kept in sync with.|
+|sync_branch_id|string \| null|false|none|ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.|
 
 <h2 id="tocS_Body_Update_agent_test_folder_v1_convai_agent_testing_folders__folder_id__patch">Body_Update_agent_test_folder_v1_convai_agent_testing_folders__folder_id__patch</h2>
 <!-- backwards compatibility -->
@@ -85175,6 +88419,7 @@ Response model for bearer auth
 
 ```json
 {
+  "branch_id": "string",
   "last_attempt": {
     "outcome": "succeeded",
     "attempted_at": 0
@@ -85186,6 +88431,7 @@ Response model for bearer auth
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|branch_id|string|true|none|ID of the branch this branch is kept in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.|
 |last_attempt|[AutoRebaseAttempt](#schemaautorebaseattempt) \| null|false|none|Latest automatic attempt to pull the synced branch's new versions in, run after each of them. Null when none has run since sync was turned on.|
 
 <h2 id="tocS_BreakdownTypes">BreakdownTypes</h2>
@@ -86832,7 +90078,7 @@ before use. Contact support to request access.
           "mode": "voice"
         }
       },
-      "status": "active",
+      "status": "draft",
       "policy": {
         "timezone": "string",
         "retry": {
@@ -87076,7 +90322,7 @@ The policy the campaign took when it was created, laid out like a submitted `pol
       "mode": "voice"
     }
   },
-  "status": "active",
+  "status": "draft",
   "policy": {
     "timezone": "string",
     "retry": {
@@ -87184,6 +90430,7 @@ The policy the campaign took when it was created, laid out like a submitted `pol
 
 |Property|Value|
 |---|---|
+|status|draft|
 |status|active|
 |status|paused|
 |status|stopping|
@@ -87217,7 +90464,7 @@ The policy the campaign took when it was created, laid out like a submitted `pol
 <a id="tocscampaignstatus"></a>
 
 ```json
-"active"
+"draft"
 ```
 
 <h2 id="tocS_CampaignSummaryCounts">CampaignSummaryCounts</h2>
@@ -88365,7 +91612,7 @@ Not used. Make sure you anticipate new types in the future.
         "format": {
           "type": "audio/pcm"
         },
-        "voice": "brian"
+        "voice": "default"
       }
     },
     "tools": [
@@ -89691,6 +92938,10 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
           "output_total": {
             "tokens": 0,
             "price": 0
+          },
+          "output_total_reasoning_portion": {
+            "tokens": 0,
+            "price": 0
           }
         },
         "property2": {
@@ -89707,6 +92958,10 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
             "price": 0
           },
           "output_total": {
+            "tokens": 0,
+            "price": 0
+          },
+          "output_total_reasoning_portion": {
             "tokens": 0,
             "price": 0
           }
@@ -89731,6 +92986,10 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
           "output_total": {
             "tokens": 0,
             "price": 0
+          },
+          "output_total_reasoning_portion": {
+            "tokens": 0,
+            "price": 0
           }
         },
         "property2": {
@@ -89747,6 +93006,10 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
             "price": 0
           },
           "output_total": {
+            "tokens": 0,
+            "price": 0
+          },
+          "output_total_reasoning_portion": {
             "tokens": 0,
             "price": 0
           }
@@ -89866,6 +93129,7 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
 |---|---|---|---|---|
 |text_only|boolean|false|none|If enabled audio will not be processed and only text will be used, use to avoid audio pricing.|
 |max_duration_seconds|integer|false|none|The maximum duration of a conversation in seconds|
+|max_duration_warning_seconds|integer \| null|false|none|How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.|
 |client_events|[[ClientEvent](#schemaclientevent)]|false|none|The events that will be sent to the client|
 |file_input|[FileInputConfig](#schemafileinputconfig)|false|none|Configuration for file input (image/PDF uploads) during conversations.|
 |monitoring_enabled|boolean|false|none|Enable real-time monitoring of conversations via WebSocket|
@@ -89901,6 +93165,7 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
 |client_events|dtmf_request|
 |client_events|agent_response_complete|
 |client_events|context_usage|
+|client_events|agent_speaker|
 |client_events|internal_turn_probability|
 |client_events|internal_tentative_agent_response|
 |monitoring_events|conversation_initiation_metadata|
@@ -89926,6 +93191,7 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
 |monitoring_events|dtmf_request|
 |monitoring_events|agent_response_complete|
 |monitoring_events|context_usage|
+|monitoring_events|agent_speaker|
 |monitoring_events|internal_turn_probability|
 |monitoring_events|internal_tentative_agent_response|
 
@@ -89952,6 +93218,7 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
 |---|---|---|---|---|
 |text_only|boolean|false|none|If enabled audio will not be processed and only text will be used, use to avoid audio pricing.|
 |max_duration_seconds|integer|false|none|The maximum duration of a conversation in seconds|
+|max_duration_warning_seconds|integer \| null|false|none|How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.|
 |client_events|[[ClientEvent](#schemaclientevent)]|false|none|The events that will be sent to the client|
 |file_input|[FileInputConfig](#schemafileinputconfig)|false|none|Configuration for file input (image/PDF uploads) during conversations.|
 |monitoring_enabled|boolean|false|none|Enable real-time monitoring of conversations via WebSocket|
@@ -89987,6 +93254,7 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
 |client_events|dtmf_request|
 |client_events|agent_response_complete|
 |client_events|context_usage|
+|client_events|agent_speaker|
 |client_events|internal_turn_probability|
 |client_events|internal_tentative_agent_response|
 |monitoring_events|conversation_initiation_metadata|
@@ -90012,6 +93280,7 @@ Aggregated ASR usage for a conversation (analytics-only, not billing).
 |monitoring_events|dtmf_request|
 |monitoring_events|agent_response_complete|
 |monitoring_events|context_usage|
+|monitoring_events|agent_speaker|
 |monitoring_events|internal_turn_probability|
 |monitoring_events|internal_tentative_agent_response|
 
@@ -90795,6 +94064,10 @@ Stored in conversation history. Never exposed to customers directly.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -90811,6 +94084,10 @@ Stored in conversation history. Never exposed to customers directly.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -90835,6 +94112,10 @@ Stored in conversation history. Never exposed to customers directly.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -90851,6 +94132,10 @@ Stored in conversation history. Never exposed to customers directly.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -91196,6 +94481,7 @@ Stored in conversation history. Never exposed to customers directly.
 |conversation_initiation_source|genesys_bot_connector|
 |conversation_initiation_source|subagent_tool|
 |conversation_initiation_source|agent_messages_api|
+|conversation_initiation_source|websocket_api|
 |agent_created_from|cli|
 |agent_created_from|ui|
 |agent_created_from|api|
@@ -91389,6 +94675,7 @@ Represents a single voice part of a multi-voice message.
   "type": "sip_trunking",
   "call_id": "string",
   "call_sid": "string",
+  "conference_transfer_sip_call_id": "string",
   "sip_header_dynamic_variables": {
     "property1": "string",
     "property2": "string"
@@ -91408,6 +94695,7 @@ Represents a single voice part of a multi-voice message.
 |type|string|true|none|none|
 |call_id|string \| null|false|none|none|
 |call_sid|string|true|none|none|
+|conference_transfer_sip_call_id|string \| null|false|none|none|
 |sip_header_dynamic_variables|object|false|none|none|
 
 #### Enumerated Values
@@ -91662,6 +94950,10 @@ Represents a single voice part of a multi-voice message.
         "output_total": {
           "tokens": 0,
           "price": 0
+        },
+        "output_total_reasoning_portion": {
+          "tokens": 0,
+          "price": 0
         }
       },
       "property2": {
@@ -91678,6 +94970,10 @@ Represents a single voice part of a multi-voice message.
           "price": 0
         },
         "output_total": {
+          "tokens": 0,
+          "price": 0
+        },
+        "output_total_reasoning_portion": {
           "tokens": 0,
           "price": 0
         }
@@ -91886,6 +95182,10 @@ Represents a single voice part of a multi-voice message.
         "output_total": {
           "tokens": 0,
           "price": 0
+        },
+        "output_total_reasoning_portion": {
+          "tokens": 0,
+          "price": 0
         }
       },
       "property2": {
@@ -91902,6 +95202,10 @@ Represents a single voice part of a multi-voice message.
           "price": 0
         },
         "output_total": {
+          "tokens": 0,
+          "price": 0
+        },
+        "output_total_reasoning_portion": {
           "tokens": 0,
           "price": 0
         }
@@ -92185,6 +95489,10 @@ Represents a single voice part of a multi-voice message.
         "output_total": {
           "tokens": 0,
           "price": 0
+        },
+        "output_total_reasoning_portion": {
+          "tokens": 0,
+          "price": 0
         }
       },
       "property2": {
@@ -92201,6 +95509,10 @@ Represents a single voice part of a multi-voice message.
           "price": 0
         },
         "output_total": {
+          "tokens": 0,
+          "price": 0
+        },
+        "output_total_reasoning_portion": {
           "tokens": 0,
           "price": 0
         }
@@ -93550,6 +96862,10 @@ Which product surface owns this agent document.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -93566,6 +96882,10 @@ Which product surface owns this agent document.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -93917,6 +97237,7 @@ Aggregated TTS usage for a conversation (analytics-only, not billing).
 |status|requires_action|
 |status|failed|
 |status|timed_out|
+|status|interrupted|
 
 <h2 id="tocS_ConversationTurnMetrics">ConversationTurnMetrics</h2>
 <!-- backwards compatibility -->
@@ -94065,7 +97386,7 @@ Aggregated TTS usage for a conversation (analytics-only, not billing).
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -94239,7 +97560,7 @@ Aggregated TTS usage for a conversation (analytics-only, not billing).
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -94432,7 +97753,7 @@ Aggregated TTS usage for a conversation (analytics-only, not billing).
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -94523,7 +97844,7 @@ Aggregated TTS usage for a conversation (analytics-only, not billing).
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -95094,7 +98415,7 @@ Create a new client in the system.
         "format": {
           "type": "audio/pcm"
         },
-        "voice": "brian"
+        "voice": "default"
       }
     },
     "tools": [
@@ -95579,7 +98900,7 @@ Body for giving a receptionist a phone number.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |customer_facing_agent_id|string|true|none|The receptionist that answers calls to the number.|
-|area_codes|[string] \| null|false|none|Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.|
+|area_codes|[string] \| null|false|none|Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.|
 |number_type|[ApplicationNumberType](#schemaapplicationnumbertype) \| null|false|none|Local or mobile, in a country that requires paperwork before a number takes calls. Leave unset to try mobile first. Ignored in the US and Canada.|
 |idempotency_key|string \| null|false|none|Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.|
 
@@ -95678,7 +98999,13 @@ Request model for creating Private Key JWT auth connections - inherits common se
   "content": "",
   "type": "free_form",
   "trigger": "string",
-  "folder_parent_id": "string"
+  "folder_parent_id": "string",
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "string"
+    }
+  }
 }
 ```
 
@@ -95691,6 +99018,7 @@ Request model for creating Private Key JWT auth connections - inherits common se
 |type|[ProcedureType](#schemaproceduretype)|false|none|Procedure type|
 |trigger|string \| null|false|none|When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it. Omit this field (or send null) to keep the stored trigger, which is empty on create. Send `""` to clear it. `description` is accepted as an alias.|
 |folder_parent_id|string \| null|false|none|Procedure ID of the folder to create this procedure in, or null for root.|
+|visibility|[ProcedureVisibility-Input](#schemaprocedurevisibility-input) \| null|false|none|The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.|
 
 #### Enumerated Values
 
@@ -95940,6 +99268,10 @@ Request model for creating Private Key JWT auth connections - inherits common se
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -95956,6 +99288,10 @@ Request model for creating Private Key JWT auth connections - inherits common se
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -96314,6 +99650,10 @@ Create a new service (classic, rental, or group) in the system.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -96330,6 +99670,10 @@ Create a new service (classic, rental, or group) in the system.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -96467,7 +99811,7 @@ Create a new service (classic, rental, or group) in the system.
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -96627,6 +99971,178 @@ Create a new staff member in the system.
 |role|workspace_admin|
 |role|workspace_member|
 
+<h2 id="tocS_CreateTicketMessageRequest">CreateTicketMessageRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateticketmessagerequest"></a>
+<a id="schema_CreateTicketMessageRequest"></a>
+<a id="tocScreateticketmessagerequest"></a>
+<a id="tocscreateticketmessagerequest"></a>
+
+```json
+{
+  "author": {
+    "type": "requester"
+  },
+  "body": "string",
+  "visibility": "public",
+  "status": "open"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|author|[TicketRequesterAuthorRequest](#schematicketrequesterauthorrequest) \| [TicketHumanAgentAuthorRequest](#schematickethumanagentauthorrequest)|true|none|none|
+|body|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|status|[TicketStatus](#schematicketstatus) \| null|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_CreateTicketMessageResponse">CreateTicketMessageResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateticketmessageresponse"></a>
+<a id="schema_CreateTicketMessageResponse"></a>
+<a id="tocScreateticketmessageresponse"></a>
+<a id="tocscreateticketmessageresponse"></a>
+
+```json
+{
+  "ticket_id": "string",
+  "event": {
+    "id": "string",
+    "visibility": "public",
+    "author": {
+      "id": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "full_name": "string",
+      "email": "string",
+      "type": "requester"
+    },
+    "created_at_unix_secs": 0,
+    "type": "message",
+    "body": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|ticket_id|string|true|none|none|
+|event|[TicketMessageEventResponse](#schematicketmessageeventresponse)|true|none|none|
+
+<h2 id="tocS_CreateTicketRequest">CreateTicketRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateticketrequest"></a>
+<a id="schema_CreateTicketRequest"></a>
+<a id="tocScreateticketrequest"></a>
+<a id="tocscreateticketrequest"></a>
+
+```json
+{
+  "requester": {
+    "type": "user_id",
+    "value": "string"
+  },
+  "author": {
+    "type": "requester"
+  },
+  "subject": "string",
+  "description": "string",
+  "priority": "low",
+  "deadline_at_unix_secs": 0,
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|requester|[TicketRequesterByUserIdRequest](#schematicketrequesterbyuseridrequest) \| [TicketRequesterByEmailRequest](#schematicketrequesterbyemailrequest) \| [TicketRequesterBySlackRequest](#schematicketrequesterbyslackrequest)|true|none|none|
+|author|[TicketRequesterAuthorRequest](#schematicketrequesterauthorrequest) \| [TicketHumanAgentAuthorRequest](#schematickethumanagentauthorrequest)|true|none|none|
+|subject|string|true|none|none|
+|description|string \| null|false|none|none|
+|priority|[TicketPriority](#schematicketpriority) \| null|false|none|none|
+|deadline_at_unix_secs|integer \| null|false|none|none|
+|tag_ids|[string]|false|none|none|
+|assignee|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|none|
+|secondary_assignee|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|none|
+|subscribers|[[TicketSubscriberRequest](#schematicketsubscriberrequest)]|false|none|none|
+
+<h2 id="tocS_CreateTicketSLAPolicyRequest">CreateTicketSLAPolicyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreateticketslapolicyrequest"></a>
+<a id="schema_CreateTicketSLAPolicyRequest"></a>
+<a id="tocScreateticketslapolicyrequest"></a>
+<a id="tocscreateticketslapolicyrequest"></a>
+
+```json
+{
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|none|
+|description|string \| null|false|none|none|
+|targets|[[TicketSLAPolicyTarget-Input](#schematicketslapolicytarget-input)]|true|none|none|
+
+<h2 id="tocS_CreateTicketTagRequest">CreateTicketTagRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreatetickettagrequest"></a>
+<a id="schema_CreateTicketTagRequest"></a>
+<a id="tocScreatetickettagrequest"></a>
+<a id="tocscreatetickettagrequest"></a>
+
+```json
+{
+  "name": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|none|
+
 <h2 id="tocS_CreateToolCallUnitTestRequest">CreateToolCallUnitTestRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemacreatetoolcallunittestrequest"></a>
@@ -96770,6 +100286,10 @@ Create a new staff member in the system.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -96786,6 +100306,10 @@ Create a new staff member in the system.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -96934,6 +100458,52 @@ Create a new staff member in the system.
 |account_auth_token|string \| null|false|none|Twilio Account Auth Token, required for API Key imports to validate inbound webhook signatures|
 |region_config|[RegionConfigRequest](#schemaregionconfigrequest) \| null|false|none|Twilio Additional Region Configuration|
 |enable_sms|boolean|false|none|Route inbound SMS to ElevenLabs. On by default; set to false to skip SMS configuration for numbers that don't support it.|
+
+<h2 id="tocS_CreatifyAurora2Request">CreatifyAurora2Request</h2>
+<!-- backwards compatibility -->
+<a id="schemacreatifyaurora2request"></a>
+<a id="schema_CreatifyAurora2Request"></a>
+<a id="tocScreatifyaurora2request"></a>
+<a id="tocscreatifyaurora2request"></a>
+
+```json
+{
+  "webhook": {
+    "type": "all"
+  },
+  "model_id": "creatify-aurora-2",
+  "image": {
+    "type": "generation",
+    "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
+  },
+  "audio": {
+    "type": "generation",
+    "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
+  },
+  "resolution": "720p"
+}
+```
+
+Request body for the Creatify Aurora 2.0 lipsync video model.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|webhook|[WebhookTarget](#schemawebhooktarget) \| null|false|none|Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.|
+|model_id|string|true|none|The model to use for the generation.|
+|image|[ImageReference](#schemaimagereference)|true|none|The image of the character to animate.|
+|audio|[AudioReference](#schemaaudioreference)|true|none|The speech audio to drive the character's lip movements. At most 59.7 seconds, or 14.375 seconds at `2K`.|
+|resolution|string|false|none|The resolution of the output video.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|resolution|480p|
+|resolution|720p|
+|resolution|1080p|
+|resolution|2K|
 
 <h2 id="tocS_CreatifyAuroraRequest">CreatifyAuroraRequest</h2>
 <!-- backwards compatibility -->
@@ -101623,6 +105193,48 @@ falling back to the default environment.
 |---|---|---|---|---|
 |environments|[[EnvironmentResponse](#schemaenvironmentresponse)]|true|none|All workspace environments, 'production' first. Variables without a value for an environment fall back to their production value.|
 
+<h2 id="tocS_EraseUserMemoryRequestModel">EraseUserMemoryRequestModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaeraseusermemoryrequestmodel"></a>
+<a id="schema_EraseUserMemoryRequestModel"></a>
+<a id="tocSeraseusermemoryrequestmodel"></a>
+<a id="tocseraseusermemoryrequestmodel"></a>
+
+```json
+{
+  "opt_out": true,
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user_id|string|true|none|ID of the end user whose memory the agent is to erase. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.|
+|opt_out|boolean \| null|false|none|True turns the agent's memory off for this user in future conversations, false turns it back on. Left out, the user's current setting is kept.|
+
+<h2 id="tocS_EraseUserMemoryResponseModel">EraseUserMemoryResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaeraseusermemoryresponsemodel"></a>
+<a id="schema_EraseUserMemoryResponseModel"></a>
+<a id="tocSeraseusermemoryresponsemodel"></a>
+<a id="tocseraseusermemoryresponsemodel"></a>
+
+```json
+{
+  "erased_at_unix_secs": 1790000000,
+  "opted_out": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|erased_at_unix_secs|integer|true|none|The agent remembers nothing about the user from before this time.|
+|opted_out|boolean|true|none|Whether the agent's memory is off for this user in future conversations.|
+
 <h2 id="tocS_EvaluationCriteriaSummaryResult">EvaluationCriteriaSummaryResult</h2>
 <!-- backwards compatibility -->
 <a id="schemaevaluationcriteriasummaryresult"></a>
@@ -102042,6 +105654,70 @@ Experiment membership recorded on a conversation.
 |*oneOf*|[HtmlExportOptions](#schemahtmlexportoptions)|false|none|none|
 |*oneOf*|[SrtExportOptions](#schemasrtexportoptions)|false|none|none|
 
+<h2 id="tocS_ExportUserMemoryRequestModel">ExportUserMemoryRequestModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaexportusermemoryrequestmodel"></a>
+<a id="schema_ExportUserMemoryRequestModel"></a>
+<a id="tocSexportusermemoryrequestmodel"></a>
+<a id="tocsexportusermemoryrequestmodel"></a>
+
+```json
+{
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user_id|string|true|none|ID of the end user whose memory the agent is to export. Find it from the `user_id` your conversation initiation data sent with Find Agents User By Identity.|
+
+<h2 id="tocS_ExportUserMemoryResponseModel">ExportUserMemoryResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaexportusermemoryresponsemodel"></a>
+<a id="schema_ExportUserMemoryResponseModel"></a>
+<a id="tocSexportusermemoryresponsemodel"></a>
+<a id="tocsexportusermemoryresponsemodel"></a>
+
+```json
+{
+  "agent_id": "agent_01k6m3w9xq4f2c8t7n5b0r1d2e",
+  "entities": [
+    {
+      "events": [],
+      "facts": [
+        {
+          "attribute": "diet",
+          "id": "umfa_01k6m3w9xq4f2c8t7n5b0r1d2e",
+          "last_seen_conversation_id": "conv_01k6m3w9xq4f2c8t7n5b0r1d2e",
+          "learned_at_unix_secs": 1789000000,
+          "reference_count": 2,
+          "text": "Is vegetarian.",
+          "valid_from": "2026-03-01"
+        }
+      ],
+      "id": "umen_01k6m3w9xq4f2c8t7n5b0r1d2e",
+      "is_user": true,
+      "name": "user",
+      "relations": [],
+      "type": "person"
+    }
+  ],
+  "exported_at_unix_secs": 1790000000,
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|agent_id|string|true|none|ID of the agent whose memory was exported.|
+|user_id|string|true|none|ID of the end user the export is about.|
+|exported_at_unix_secs|integer|true|none|When the export was taken.|
+|entities|[[RenderedUserMemoryEntity](#schemarenderedusermemoryentity)]|true|none|Everything the agent remembers about the user, by who or what it is about, the user first. Includes what is no longer believed.|
+
 <h2 id="tocS_ExtendedSubscriptionResponseModel">ExtendedSubscriptionResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schemaextendedsubscriptionresponsemodel"></a>
@@ -102202,6 +105878,7 @@ Tracks the link back to the original file in an external source.
 |Property|Value|
 |---|---|
 |type|google_drive|
+|type|sharepoint|
 
 <h2 id="tocS_ExternalFolderSyncInfo">ExternalFolderSyncInfo</h2>
 <!-- backwards compatibility -->
@@ -102239,6 +105916,7 @@ Metadata for a KB folder that mirrors an external source folder.
 |Property|Value|
 |---|---|
 |type|google_drive|
+|type|sharepoint|
 
 <h2 id="tocS_ExternalSyncJobTrigger">ExternalSyncJobTrigger</h2>
 <!-- backwards compatibility -->
@@ -102597,6 +106275,48 @@ In-flight/last refresh state for an externally-synced KB file.
 |status|failed|
 |status|skipped|
 |status|cancelled|
+
+<h2 id="tocS_FindAgentsUserByIdentityRequestModel">FindAgentsUserByIdentityRequestModel</h2>
+<!-- backwards compatibility -->
+<a id="schemafindagentsuserbyidentityrequestmodel"></a>
+<a id="schema_FindAgentsUserByIdentityRequestModel"></a>
+<a id="tocSfindagentsuserbyidentityrequestmodel"></a>
+<a id="tocsfindagentsuserbyidentityrequestmodel"></a>
+
+```json
+{
+  "namespace": "external",
+  "value": "jane@example.com"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|namespace|string|false|none|Namespace of the identity, e.g. `external` for the `user_id` a conversation initiation webhook or API request gave, or `email`.|
+|value|string|true|none|Value of the identity.|
+
+<h2 id="tocS_FindAgentsUserByIdentityResponseModel">FindAgentsUserByIdentityResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemafindagentsuserbyidentityresponsemodel"></a>
+<a id="schema_FindAgentsUserByIdentityResponseModel"></a>
+<a id="tocSfindagentsuserbyidentityresponsemodel"></a>
+<a id="tocsfindagentsuserbyidentityresponsemodel"></a>
+
+```json
+{
+  "identity_id": "auid_01k6m3w9xq4f2c8t7n5b0r1d2e",
+  "user_id": "ausr_01k6m3w9xq4f2c8t7n5b0r1d2e"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user_id|string|true|none|ID of the end user the identity belongs to.|
+|identity_id|string|true|none|ID of the identity.|
 
 <h2 id="tocS_FineTuningResponseModel">FineTuningResponseModel</h2>
 <!-- backwards compatibility -->
@@ -103037,9 +106757,10 @@ Request body for the OpenAI GPT Image 1.5 model.
     "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
   },
   "quality": "high",
-  "model_id": "gpt-image-2.5-flare",
   "aspect_ratio": "16:9",
-  "resolution": "1K"
+  "resolution": "1K",
+  "background": "auto",
+  "model_id": "gpt-image-2.5-flare"
 }
 ```
 
@@ -103054,9 +106775,10 @@ Request body for the OpenAI GPT Image 2.5 Flare model.
 |images|[[ImageReference](#schemaimagereference)]|false|none|Up to 10 reference images to edit or draw from.|
 |mask|[ImageReference](#schemaimagereference) \| null|false|none|An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.|
 |quality|string|false|none|The quality of the output image.|
-|model_id|string|true|none|The model to use for the generation.|
 |aspect_ratio|string|false|none|The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.|
 |resolution|string|false|none|The resolution of the output image.|
+|background|string|false|none|The background of the output image. With `auto`, the model picks the background that suits the image.|
+|model_id|string|true|none|The model to use for the generation.|
 
 #### Enumerated Values
 
@@ -103085,6 +106807,9 @@ Request body for the OpenAI GPT Image 2.5 Flare model.
 |resolution|1K|
 |resolution|2K|
 |resolution|4K|
+|background|transparent|
+|background|opaque|
+|background|auto|
 
 <h2 id="tocS_GPTImage25SunburstRequest">GPTImage25SunburstRequest</h2>
 <!-- backwards compatibility -->
@@ -103110,9 +106835,10 @@ Request body for the OpenAI GPT Image 2.5 Flare model.
     "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
   },
   "quality": "high",
-  "model_id": "gpt-image-2.5-sunburst",
   "aspect_ratio": "16:9",
-  "resolution": "1K"
+  "resolution": "1K",
+  "background": "auto",
+  "model_id": "gpt-image-2.5-sunburst"
 }
 ```
 
@@ -103127,9 +106853,10 @@ Request body for the OpenAI GPT Image 2.5 Sunburst model.
 |images|[[ImageReference](#schemaimagereference)]|false|none|Up to 10 reference images to edit or draw from.|
 |mask|[ImageReference](#schemaimagereference) \| null|false|none|An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.|
 |quality|string|false|none|The quality of the output image.|
-|model_id|string|true|none|The model to use for the generation.|
 |aspect_ratio|string|false|none|The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.|
 |resolution|string|false|none|The resolution of the output image.|
+|background|string|false|none|The background of the output image. With `auto`, the model picks the background that suits the image.|
+|model_id|string|true|none|The model to use for the generation.|
 
 #### Enumerated Values
 
@@ -103158,6 +106885,9 @@ Request body for the OpenAI GPT Image 2.5 Sunburst model.
 |resolution|1K|
 |resolution|2K|
 |resolution|4K|
+|background|transparent|
+|background|opaque|
+|background|auto|
 
 <h2 id="tocS_GPTImage2Request">GPTImage2Request</h2>
 <!-- backwards compatibility -->
@@ -104647,7 +108377,10 @@ Look up a client by their exact phone number.
   "can_use_mcp_servers": false,
   "rag_retention_period_days": 10,
   "conversation_embedding_retention_days": 1,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 1
+  }
 }
 ```
 
@@ -104661,6 +108394,7 @@ Look up a client by their exact phone number.
 |rag_retention_period_days|integer|false|none|none|
 |conversation_embedding_retention_days|integer \| null|false|none|Days to retain conversation embeddings. None means use the system default (30 days).|
 |default_livekit_stack|[LivekitStackType](#schemalivekitstacktype)|false|none|none|
+|user_memory|[WorkspaceUserMemorySettings](#schemaworkspaceusermemorysettings)|false|none|User memory policy applied to the memory of every agent in the workspace with user memories on.|
 
 #### Enumerated Values
 
@@ -106589,6 +110323,10 @@ SIP Trunk configuration details for a phone number
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -106605,6 +110343,10 @@ SIP Trunk configuration details for a phone number
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -106917,6 +110659,10 @@ SIP Trunk configuration details for a phone number
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -106933,6 +110679,10 @@ SIP Trunk configuration details for a phone number
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -107328,6 +111078,10 @@ SIP Trunk configuration details for a phone number
                   "output_total": {
                     "tokens": 0,
                     "price": 0
+                  },
+                  "output_total_reasoning_portion": {
+                    "tokens": 0,
+                    "price": 0
                   }
                 },
                 "property2": {
@@ -107344,6 +111098,10 @@ SIP Trunk configuration details for a phone number
                     "price": 0
                   },
                   "output_total": {
+                    "tokens": 0,
+                    "price": 0
+                  },
+                  "output_total_reasoning_portion": {
                     "tokens": 0,
                     "price": 0
                   }
@@ -107531,6 +111289,10 @@ SIP Trunk configuration details for a phone number
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -107547,6 +111309,10 @@ SIP Trunk configuration details for a phone number
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -107640,6 +111406,10 @@ SIP Trunk configuration details for a phone number
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -107656,6 +111426,10 @@ SIP Trunk configuration details for a phone number
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -107680,6 +111454,10 @@ SIP Trunk configuration details for a phone number
                 "output_total": {
                   "tokens": 0,
                   "price": 0
+                },
+                "output_total_reasoning_portion": {
+                  "tokens": 0,
+                  "price": 0
                 }
               },
               "property2": {
@@ -107696,6 +111474,10 @@ SIP Trunk configuration details for a phone number
                   "price": 0
                 },
                 "output_total": {
+                  "tokens": 0,
+                  "price": 0
+                },
+                "output_total_reasoning_portion": {
                   "tokens": 0,
                   "price": 0
                 }
@@ -107908,6 +111690,106 @@ SIP Trunk configuration details for a phone number
 |---|---|---|---|---|
 |tests|object|true|none|Dictionary mapping test IDs to their summary information|
 
+<h2 id="tocS_GetTicketResponse">GetTicketResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemagetticketresponse"></a>
+<a id="schema_GetTicketResponse"></a>
+<a id="tocSgetticketresponse"></a>
+<a id="tocsgetticketresponse"></a>
+
+```json
+{
+  "id": "string",
+  "subject": "string",
+  "description": "string",
+  "status": "open",
+  "priority": "low",
+  "requester": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string"
+  },
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  ],
+  "sla": {
+    "metric": "first_response",
+    "duration_secs": 0,
+    "started_at_unix_secs": 0,
+    "due_at_unix_secs": 0
+  },
+  "deadline_at_unix_secs": 0,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "events": [
+    {
+      "id": "string",
+      "visibility": "public",
+      "author": {
+        "id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "full_name": "string",
+        "email": "string",
+        "type": "requester"
+      },
+      "created_at_unix_secs": 0,
+      "type": "message",
+      "body": "string"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|subject|string|true|none|none|
+|description|string \| null|true|none|none|
+|status|[TicketStatus](#schematicketstatus)|true|none|none|
+|priority|[TicketPriority](#schematicketpriority) \| null|true|none|none|
+|requester|[TicketRequesterResponse](#schematicketrequesterresponse)|true|none|none|
+|tag_ids|[string]|true|none|none|
+|assignee|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+|secondary_assignee|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+|subscribers|[[TicketSubscriberResponse](#schematicketsubscriberresponse)]|true|none|none|
+|sla|[TicketSLASummaryResponse](#schematicketslasummaryresponse) \| null|true|none|none|
+|deadline_at_unix_secs|integer \| null|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|updated_at_unix_secs|integer|true|none|none|
+|events|[[TicketMessageEventResponse](#schematicketmessageeventresponse) \| [TicketCreatedEventResponse](#schematicketcreatedeventresponse) \| [TicketDeletedEventResponse](#schematicketdeletedeventresponse) \| [TicketAssigneeChangedEventResponse](#schematicketassigneechangedeventresponse) \| [TicketSecondaryAssigneeChangedEventResponse](#schematicketsecondaryassigneechangedeventresponse) \| [TicketSubscribersChangedEventResponse](#schematicketsubscriberschangedeventresponse) \| [TicketSubjectChangedEventResponse](#schematicketsubjectchangedeventresponse) \| [TicketPriorityChangedEventResponse](#schematicketprioritychangedeventresponse) \| [TicketStatusChangedEventResponse](#schematicketstatuschangedeventresponse) \| [TicketDeadlineChangedEventResponse](#schematicketdeadlinechangedeventresponse) \| [TicketTagIdsChangedEventResponse](#schematickettagidschangedeventresponse)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|open|
+|status|pending|
+|status|waiting|
+|status|resolved|
+
 <h2 id="tocS_GetToolCallUnitTestResponseModel">GetToolCallUnitTestResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schemagettoolcallunittestresponsemodel"></a>
@@ -108058,6 +111940,10 @@ SIP Trunk configuration details for a phone number
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -108074,6 +111960,10 @@ SIP Trunk configuration details for a phone number
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -109461,6 +113351,102 @@ An optionally-sized icon for display in a user interface (2025-11-25+).
 |sizes|[string] \| null|false|none|none|
 |theme|string \| null|false|none|none|
 
+<h2 id="tocS_IdentityPolicy-Input">IdentityPolicy-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemaidentitypolicy-input"></a>
+<a id="schema_IdentityPolicy-Input"></a>
+<a id="tocSidentitypolicy-input"></a>
+<a id="tocsidentitypolicy-input"></a>
+
+```json
+{
+  "rules": [
+    {
+      "verification_method": "unverified"
+    }
+  ]
+}
+```
+
+Which end users an agent feature recognizes. Each feature that acts for an end
+user embeds its own, with its own default.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rules|[[IdentityPolicyRule](#schemaidentitypolicyrule)]|true|none|The end user is recognized when any rule matches. `workspace_asserted`: ids your backend sends through the API, your webhooks or your own app. `challenge_verified`: identities the user proved through a challenge. `provider_asserted`: platform-provided ids, the account a user messages from as the platform (Slack, WhatsApp, Telegram) reports it; ElevenLabs does not verify who uses the account. `unverified`: identities nobody verified, such as a caller's phone number, which can be spoofed.|
+
+<h2 id="tocS_IdentityPolicy-Output">IdentityPolicy-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemaidentitypolicy-output"></a>
+<a id="schema_IdentityPolicy-Output"></a>
+<a id="tocSidentitypolicy-output"></a>
+<a id="tocsidentitypolicy-output"></a>
+
+```json
+{
+  "rules": [
+    {
+      "verification_method": "unverified"
+    }
+  ]
+}
+```
+
+Which end users an agent feature recognizes. Each feature that acts for an end
+user embeds its own, with its own default.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rules|[[IdentityPolicyRule](#schemaidentitypolicyrule)]|true|none|The end user is recognized when any rule matches. `workspace_asserted`: ids your backend sends through the API, your webhooks or your own app. `challenge_verified`: identities the user proved through a challenge. `provider_asserted`: platform-provided ids, the account a user messages from as the platform (Slack, WhatsApp, Telegram) reports it; ElevenLabs does not verify who uses the account. `unverified`: identities nobody verified, such as a caller's phone number, which can be spoofed.|
+
+<h2 id="tocS_IdentityPolicyRule">IdentityPolicyRule</h2>
+<!-- backwards compatibility -->
+<a id="schemaidentitypolicyrule"></a>
+<a id="schema_IdentityPolicyRule"></a>
+<a id="tocSidentitypolicyrule"></a>
+<a id="tocsidentitypolicyrule"></a>
+
+```json
+{
+  "verification_method": "unverified"
+}
+```
+
+Recognizes an end user the conversation established by `verification_method`.
+
+Fields a rule gains later narrow what it matches and default to matching
+anything, so a stored rule keeps its meaning.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|verification_method|[IdentityVerificationMethod](#schemaidentityverificationmethod)|true|none|How the conversation established who the end user is.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|verification_method|unverified|
+|verification_method|workspace_asserted|
+|verification_method|provider_asserted|
+|verification_method|challenge_verified|
+
+<h2 id="tocS_IdentityVerificationMethod">IdentityVerificationMethod</h2>
+<!-- backwards compatibility -->
+<a id="schemaidentityverificationmethod"></a>
+<a id="schema_IdentityVerificationMethod"></a>
+<a id="tocSidentityverificationmethod"></a>
+<a id="tocsidentityverificationmethod"></a>
+
+```json
+"unverified"
+```
+
 <h2 id="tocS_ImageAnalysis">ImageAnalysis</h2>
 <!-- backwards compatibility -->
 <a id="schemaimageanalysis"></a>
@@ -110095,6 +114081,7 @@ Answer shape for a per-item intake question.
 |Property|Value|
 |---|---|
 |type|google_drive|
+|type|sharepoint|
 |triggered_by|on_demand|
 |triggered_by|on_connect|
 |triggered_by|auto|
@@ -110852,6 +114839,10 @@ Type of knowledge source.
         "output_total": {
           "tokens": 0,
           "price": 0
+        },
+        "output_total_reasoning_portion": {
+          "tokens": 0,
+          "price": 0
         }
       },
       "property2": {
@@ -110868,6 +114859,10 @@ Type of knowledge source.
           "price": 0
         },
         "output_total": {
+          "tokens": 0,
+          "price": 0
+        },
+        "output_total_reasoning_portion": {
           "tokens": 0,
           "price": 0
         }
@@ -110892,6 +114887,10 @@ Type of knowledge source.
         "output_total": {
           "tokens": 0,
           "price": 0
+        },
+        "output_total_reasoning_portion": {
+          "tokens": 0,
+          "price": 0
         }
       },
       "property2": {
@@ -110908,6 +114907,10 @@ Type of knowledge source.
           "price": 0
         },
         "output_total": {
+          "tokens": 0,
+          "price": 0
+        },
+        "output_total_reasoning_portion": {
           "tokens": 0,
           "price": 0
         }
@@ -111295,6 +115298,10 @@ LLM usage of a conversation, split by whether the generated response reached the
   "output_total": {
     "tokens": 0,
     "price": 0
+  },
+  "output_total_reasoning_portion": {
+    "tokens": 0,
+    "price": 0
   }
 }
 ```
@@ -111307,6 +115314,7 @@ LLM usage of a conversation, split by whether the generated response reached the
 |input_cache_read|[LLMTokensCategoryUsage](#schemallmtokenscategoryusage)|false|none|Input tokens read from the prompt cache.|
 |input_cache_write|[LLMTokensCategoryUsage](#schemallmtokenscategoryusage)|false|none|Input tokens written to the prompt cache.|
 |output_total|[LLMTokensCategoryUsage](#schemallmtokenscategoryusage)|false|none|Output (completion) tokens.|
+|output_total_reasoning_portion|[LLMTokensCategoryUsage](#schemallmtokenscategoryusage)|false|none|Subset of `output_total` spent on reasoning, when the provider reports it. Informational; already charged as part of `output_total`.|
 
 <h2 id="tocS_LLMListResponseModel">LLMListResponseModel</h2>
 <!-- backwards compatibility -->
@@ -111497,6 +115505,10 @@ FAST: pays a per-token price premium for higher throughput / lower latency.
       "output_total": {
         "tokens": 0,
         "price": 0
+      },
+      "output_total_reasoning_portion": {
+        "tokens": 0,
+        "price": 0
       }
     },
     "property2": {
@@ -111513,6 +115525,10 @@ FAST: pays a per-token price premium for higher throughput / lower latency.
         "price": 0
       },
       "output_total": {
+        "tokens": 0,
+        "price": 0
+      },
+      "output_total_reasoning_portion": {
         "tokens": 0,
         "price": 0
       }
@@ -111553,6 +115569,10 @@ FAST: pays a per-token price premium for higher throughput / lower latency.
       "output_total": {
         "tokens": 0,
         "price": 0
+      },
+      "output_total_reasoning_portion": {
+        "tokens": 0,
+        "price": 0
       }
     },
     "property2": {
@@ -111569,6 +115589,10 @@ FAST: pays a per-token price premium for higher throughput / lower latency.
         "price": 0
       },
       "output_total": {
+        "tokens": 0,
+        "price": 0
+      },
+      "output_total_reasoning_portion": {
         "tokens": 0,
         "price": 0
       }
@@ -113012,6 +117036,7 @@ Response model for testing tools available on an MCP server.
       "protection_status": "writer_perms_required",
       "auto_rebase": false,
       "sync_status": {
+        "branch_id": "string",
         "last_attempt": {
           "outcome": "succeeded",
           "attempted_at": 0
@@ -113026,6 +117051,7 @@ Response model for testing tools available on an MCP server.
       },
       "current_live_percentage": 0,
       "parent_branch_id": "string",
+      "base_branch_id": "string",
       "draft_exists": false,
       "draft_created_at": 0,
       "draft_is_behind_tip": false,
@@ -114295,6 +118321,10 @@ Derived approval state for a currently discovered MCP tool.
           ]
         }
       ]
+    },
+    "additional_properties": {
+      "description": "A user-provided message",
+      "type": "string"
     }
   },
   "approval_policy": "require_approval_all",
@@ -114435,6 +118465,10 @@ An MCP tool configuration that can be used to call MCP servers
           ]
         }
       ]
+    },
+    "additional_properties": {
+      "description": "A user-provided message",
+      "type": "string"
     }
   },
   "approval_policy": "require_approval_all",
@@ -117163,6 +121197,10 @@ Response model for OAuth2 JWT auth connections
         ]
       }
     ]
+  },
+  "additional_properties": {
+    "description": "A user-provided message",
+    "type": "string"
   }
 }
 ```
@@ -117180,6 +121218,7 @@ Response model for OAuth2 JWT auth connections
 |required|[string]|false|none|none|
 |properties|object|false|none|none|
 |required_constraints|[RequiredConstraints](#schemarequiredconstraints) \| null|false|none|none|
+|additional_properties|[LiteralJsonSchemaProperty](#schemaliteraljsonschemaproperty) \| [ObjectJsonSchemaProperty-Input](#schemaobjectjsonschemaproperty-input) \| [ArrayJsonSchemaProperty-Input](#schemaarrayjsonschemaproperty-input) \| [AnyOfJsonSchemaProperty-Input](#schemaanyofjsonschemaproperty-input) \| null|false|none|Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.|
 
 #### Enumerated Values
 
@@ -117230,6 +121269,10 @@ Response model for OAuth2 JWT auth connections
         ]
       }
     ]
+  },
+  "additional_properties": {
+    "description": "A user-provided message",
+    "type": "string"
   }
 }
 ```
@@ -117246,6 +121289,7 @@ Response model for OAuth2 JWT auth connections
 |required|[string]|false|none|none|
 |properties|object|false|none|none|
 |required_constraints|[RequiredConstraints](#schemarequiredconstraints) \| null|false|none|none|
+|additional_properties|[LiteralJsonSchemaProperty](#schemaliteraljsonschemaproperty) \| [ObjectJsonSchemaProperty-Output](#schemaobjectjsonschemaproperty-output) \| [ArrayJsonSchemaProperty-Output](#schemaarrayjsonschemaproperty-output) \| [AnyOfJsonSchemaProperty-Output](#schemaanyofjsonschemaproperty-output) \| null|false|none|Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.|
 
 <h2 id="tocS_ObjectSchema">ObjectSchema</h2>
 <!-- backwards compatibility -->
@@ -117345,7 +121389,7 @@ Response model for OAuth2 JWT auth connections
     "format": {
       "type": "audio/pcm"
     },
-    "voice": "brian"
+    "voice": "default"
   }
 }
 ```
@@ -117390,7 +121434,7 @@ Response model for OAuth2 JWT auth connections
     "format": {
       "type": "audio/pcm"
     },
-    "voice": "brian"
+    "voice": "default"
   }
 }
 ```
@@ -117553,7 +121597,7 @@ Response model for OAuth2 JWT auth connections
   "format": {
     "type": "audio/pcm"
   },
-  "voice": "brian"
+  "voice": "default"
 }
 ```
 
@@ -117576,7 +121620,7 @@ Response model for OAuth2 JWT auth connections
   "format": {
     "type": "audio/pcm"
   },
-  "voice": "brian"
+  "voice": "default"
 }
 ```
 
@@ -117716,7 +121760,7 @@ Response model for OAuth2 JWT auth connections
       "format": {
         "type": "audio/pcm"
       },
-      "voice": "brian"
+      "voice": "default"
     }
   },
   "tools": [
@@ -117812,7 +121856,7 @@ Response model for OAuth2 JWT auth connections
       "format": {
         "type": "audio/pcm"
       },
-      "voice": "brian"
+      "voice": "default"
     }
   },
   "tools": [
@@ -118908,6 +122952,172 @@ Every owner-editable field, working hours included.
 |next_cursor|string \| null|true|none|none|
 |has_more|boolean|true|read-only|none|
 
+<h2 id="tocS_PaginatedResult_TicketListItemResponse_">PaginatedResult_TicketListItemResponse_</h2>
+<!-- backwards compatibility -->
+<a id="schemapaginatedresult_ticketlistitemresponse_"></a>
+<a id="schema_PaginatedResult_TicketListItemResponse_"></a>
+<a id="tocSpaginatedresult_ticketlistitemresponse_"></a>
+<a id="tocspaginatedresult_ticketlistitemresponse_"></a>
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "subject": "string",
+      "status": "open",
+      "priority": "low",
+      "requester": {
+        "id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "full_name": "string",
+        "email": "string"
+      },
+      "assignee": {
+        "type": "ai_agent",
+        "id": "string",
+        "name": "string"
+      },
+      "secondary_assignee": {
+        "type": "ai_agent",
+        "id": "string",
+        "name": "string"
+      },
+      "subscribers": [
+        {
+          "type": "human_agent",
+          "id": "string",
+          "name": "string",
+          "email": "string"
+        }
+      ],
+      "tag_ids": [
+        "string"
+      ],
+      "sla": {
+        "metric": "first_response",
+        "duration_secs": 0,
+        "started_at_unix_secs": 0,
+        "due_at_unix_secs": 0
+      },
+      "deadline_at_unix_secs": 0,
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|results|[[TicketListItemResponse](#schematicketlistitemresponse)]|true|none|none|
+|next_cursor|string \| null|true|none|none|
+|has_more|boolean|true|read-only|none|
+
+<h2 id="tocS_PaginatedResult_TicketRequesterResponse_">PaginatedResult_TicketRequesterResponse_</h2>
+<!-- backwards compatibility -->
+<a id="schemapaginatedresult_ticketrequesterresponse_"></a>
+<a id="schema_PaginatedResult_TicketRequesterResponse_"></a>
+<a id="tocSpaginatedresult_ticketrequesterresponse_"></a>
+<a id="tocspaginatedresult_ticketrequesterresponse_"></a>
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "full_name": "string",
+      "email": "string"
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|results|[[TicketRequesterResponse](#schematicketrequesterresponse)]|true|none|none|
+|next_cursor|string \| null|true|none|none|
+|has_more|boolean|true|read-only|none|
+
+<h2 id="tocS_PaginatedResult_TicketSLAPolicyResponse_">PaginatedResult_TicketSLAPolicyResponse_</h2>
+<!-- backwards compatibility -->
+<a id="schemapaginatedresult_ticketslapolicyresponse_"></a>
+<a id="schema_PaginatedResult_TicketSLAPolicyResponse_"></a>
+<a id="tocSpaginatedresult_ticketslapolicyresponse_"></a>
+<a id="tocspaginatedresult_ticketslapolicyresponse_"></a>
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "targets": [
+        {
+          "metric": "first_response",
+          "priority": "low",
+          "duration_secs": 1
+        }
+      ],
+      "archived": true,
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|results|[[TicketSLAPolicyResponse](#schematicketslapolicyresponse)]|true|none|none|
+|next_cursor|string \| null|true|none|none|
+|has_more|boolean|true|read-only|none|
+
+<h2 id="tocS_PaginatedResult_TicketTagResponse_">PaginatedResult_TicketTagResponse_</h2>
+<!-- backwards compatibility -->
+<a id="schemapaginatedresult_tickettagresponse_"></a>
+<a id="schema_PaginatedResult_TicketTagResponse_"></a>
+<a id="tocSpaginatedresult_tickettagresponse_"></a>
+<a id="tocspaginatedresult_tickettagresponse_"></a>
+
+```json
+{
+  "results": [
+    {
+      "id": "string",
+      "name": "string",
+      "archived": true
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|results|[[TicketTagResponse](#schematickettagresponse)]|true|none|none|
+|next_cursor|string \| null|true|none|none|
+|has_more|boolean|true|read-only|none|
+
 <h2 id="tocS_PairedLanguagesResponse">PairedLanguagesResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemapairedlanguagesresponse"></a>
@@ -119040,7 +123250,10 @@ Every owner-editable field, working hours included.
   "can_use_mcp_servers": false,
   "rag_retention_period_days": 10,
   "conversation_embedding_retention_days": 1,
-  "default_livekit_stack": "standard"
+  "default_livekit_stack": "standard",
+  "user_memory": {
+    "retention_days": 1
+  }
 }
 ```
 
@@ -119054,6 +123267,7 @@ Every owner-editable field, working hours included.
 |rag_retention_period_days|integer|false|none|none|
 |conversation_embedding_retention_days|integer \| null|false|none|Days to retain conversation embeddings. None means use the system default (30 days).|
 |default_livekit_stack|[LivekitStackType](#schemalivekitstacktype)|false|none|none|
+|user_memory|[WorkspaceUserMemorySettings](#schemaworkspaceusermemorysettings)|false|none|User memory policy applied to the memory of every agent in the workspace with user memories on.|
 
 #### Enumerated Values
 
@@ -120575,6 +124789,7 @@ Whether a catalog item's price and duration are known up front.
 |apply_to_existing_conversations|boolean|false|none|Whether to apply the privacy settings to existing conversations|
 |zero_retention_mode|boolean|false|none|Whether to enable zero retention mode - no PII data is stored|
 |conversation_history_redaction|[ConversationHistoryRedactionConfig](#schemaconversationhistoryredactionconfig)|false|none|Config for PII redaction in the conversation history|
+|user_memory|[UserMemorySettings-Input](#schemausermemorysettings-input)|false|none|Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.|
 
 <h2 id="tocS_PrivacyConfig-Output">PrivacyConfig-Output</h2>
 <!-- backwards compatibility -->
@@ -120605,6 +124820,7 @@ Whether a catalog item's price and duration are known up front.
 |apply_to_existing_conversations|boolean|false|none|Whether to apply the privacy settings to existing conversations|
 |zero_retention_mode|boolean|false|none|Whether to enable zero retention mode - no PII data is stored|
 |conversation_history_redaction|[ConversationHistoryRedactionConfig](#schemaconversationhistoryredactionconfig)|false|none|Config for PII redaction in the conversation history|
+|user_memory|[UserMemorySettings-Output](#schemausermemorysettings-output)|false|none|Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.|
 
 <h2 id="tocS_PrivateKeyJWTResponse">PrivateKeyJWTResponse</h2>
 <!-- backwards compatibility -->
@@ -120711,9 +124927,10 @@ Response model for Private Key JWT auth connections
 |version_id|string \| null|false|none|Version ID of a version of the procedure. None for a procedure never versioned.|
 |name|string|true|none|Procedure name|
 |content|string|true|none|Procedure content|
-|type|[ProcedureType](#schemaproceduretype)|false|none|Procedure type|
+|type|[ProcedureType](#schemaproceduretype)|true|none|Procedure type|
 |trigger|string|false|none|When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.|
 |folder_parent_id|string \| null|false|none|Procedure ID of the folder this procedure is placed in. None means root.|
+|visibility|[ProcedureVisibility-Output](#schemaprocedurevisibility-output) \| null|false|none|The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.|
 
 #### Enumerated Values
 
@@ -120768,9 +124985,10 @@ Response model for Private Key JWT auth connections
 |procedure_id|string|true|none|Procedure ID|
 |name|string|true|none|Procedure name|
 |content|string|true|none|Procedure content|
-|type|[ProcedureType](#schemaproceduretype)|false|none|Procedure type|
+|type|[ProcedureType](#schemaproceduretype)|true|none|Procedure type|
 |trigger|string|false|none|When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.|
 |folder_parent_id|string \| null|false|none|Procedure ID of the folder this procedure is placed in. None means root.|
+|visibility|[ProcedureVisibility-Output](#schemaprocedurevisibility-output) \| null|false|none|The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.|
 
 #### Enumerated Values
 
@@ -120817,15 +125035,16 @@ Response model for Private Key JWT auth connections
 |procedure_id|string|true|none|Procedure ID|
 |version_id|string \| null|false|none|Version ID of a version of the procedure. None for a procedure never versioned.|
 |name|string|false|none|Procedure name|
-|type|[ProcedureType](#schemaproceduretype)|false|none|Procedure type|
+|type|[ProcedureType](#schemaproceduretype)|true|none|Procedure type|
 |trigger|string|false|none|When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.|
-|has_draft|boolean|true|none|True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.|
 |referenced_tool_ids|[string]|false|none|Tool IDs referenced in the procedure content|
 |referenced_kb_ids|[string]|false|none|Knowledge base IDs referenced in the procedure content|
 |referenced_procedure_ids|[string]|false|none|Procedure IDs referenced in the procedure content|
 |referenced_dynamic_variables|[string]|false|none|Dynamic variable names used in the procedure content|
 |written_dynamic_variables|[string]|false|none|Dynamic variable names written by Update state steps|
 |folder_parent_id|string \| null|false|none|Procedure ID of the folder this procedure is placed in. None means root.|
+|visibility|[ProcedureVisibility-Output](#schemaprocedurevisibility-output) \| null|false|none|The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.|
+|has_draft|boolean|true|none|True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.|
 
 #### Enumerated Values
 
@@ -120871,7 +125090,7 @@ Response model for Private Key JWT auth connections
 |procedure_id|string|true|none|Procedure ID|
 |version_id|string \| null|false|none|Version ID of a version of the procedure. None for a procedure never versioned.|
 |name|string|false|none|Procedure name|
-|type|[ProcedureType](#schemaproceduretype)|false|none|Procedure type|
+|type|[ProcedureType](#schemaproceduretype)|true|none|Procedure type|
 |trigger|string|false|none|When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.|
 |referenced_tool_ids|[string]|false|none|Tool IDs referenced in the procedure content|
 |referenced_kb_ids|[string]|false|none|Knowledge base IDs referenced in the procedure content|
@@ -120879,6 +125098,7 @@ Response model for Private Key JWT auth connections
 |referenced_dynamic_variables|[string]|false|none|Dynamic variable names used in the procedure content|
 |written_dynamic_variables|[string]|false|none|Dynamic variable names written by Update state steps|
 |folder_parent_id|string \| null|false|none|Procedure ID of the folder this procedure is placed in. None means root.|
+|visibility|[ProcedureVisibility-Output](#schemaprocedurevisibility-output) \| null|false|none|The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.|
 
 #### Enumerated Values
 
@@ -120940,6 +125160,50 @@ Response model for Private Key JWT auth connections
 |---|---|---|---|---|
 |procedure_id|string|true|none|Procedure ID|
 |version_id|string|true|none|Version ID of the procedure version.|
+
+<h2 id="tocS_ProcedureVisibility-Input">ProcedureVisibility-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemaprocedurevisibility-input"></a>
+<a id="schema_ProcedureVisibility-Input"></a>
+<a id="tocSprocedurevisibility-input"></a>
+<a id="tocsprocedurevisibility-input"></a>
+
+```json
+{
+  "expression": {
+    "type": "string_literal",
+    "value": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|expression|[ASTNode-Input](#schemaastnode-input)|true|none|Condition on dynamic variables. The procedure is visible to the agent in its procedure menu only while this evaluates to true.|
+
+<h2 id="tocS_ProcedureVisibility-Output">ProcedureVisibility-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemaprocedurevisibility-output"></a>
+<a id="schema_ProcedureVisibility-Output"></a>
+<a id="tocSprocedurevisibility-output"></a>
+<a id="tocsprocedurevisibility-output"></a>
+
+```json
+{
+  "expression": {
+    "type": "string_literal",
+    "value": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|expression|[ASTNode-Output](#schemaastnode-output)|true|none|Condition on dynamic variables. The procedure is visible to the agent in its procedure menu only while this evaluates to true.|
 
 <h2 id="tocS_ProjectCreationMetaResponseModel">ProjectCreationMetaResponseModel</h2>
 <!-- backwards compatibility -->
@@ -122775,14 +127039,18 @@ A pronunciation dictionary to apply during speech synthesis.
   "created_at_unix": 0,
   "subscription": {
     "tier_id": "string",
+    "subscription_price_usd": 0,
     "billing_period": "monthly_period",
     "billing_period_end_unix": 0,
     "cancel_at_unix": 0,
     "pending_downgrade_tier": "string",
     "pending_downgrade_at_unix": 0
   },
+  "charge_customer": false,
   "has_payment_issue": false,
+  "owner_email": "string",
   "onboarding_completed_at_unix": 0,
+  "metadata": {},
   "member_results": []
 }
 ```
@@ -122797,9 +127065,12 @@ A pronunciation dictionary to apply during speech synthesis.
 |receptionist_count|integer|true|none|none|
 |calls_last_30_days|integer|true|none|none|
 |created_at_unix|integer|true|none|none|
-|subscription|[ResellerWorkspaceSubscription](#schemaresellerworkspacesubscription) \| null|false|none|The reseller-managed subscription, when this workspace has one. None means nothing is sold here yet and a tier can be assigned.|
+|subscription|[ResellerWorkspaceSubscription](#schemaresellerworkspacesubscription) \| null|false|none|The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).|
+|charge_customer|boolean|false|none|The workspace pays for its own subscription, so its tier can't be assigned or changed here.|
 |has_payment_issue|boolean|false|none|A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.|
+|owner_email|string \| null|false|none|The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.|
 |onboarding_completed_at_unix|integer \| null|false|none|When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.|
+|metadata|object|false|none|Your own key-value pairs for the workspace.|
 |member_results|[[TeamInviteResult](#schemateaminviteresult)]|false|none|none|
 
 <h2 id="tocS_ProvisionResellerWorkspaceSubscription">ProvisionResellerWorkspaceSubscription</h2>
@@ -124765,7 +129036,7 @@ A receptionist.
 |record_after_transfers|boolean|false|none|Keep recording after a call is transferred and add that audio to the call recording.|
 |procedures|[[ReceptionProcedure](#schemareceptionprocedure)]|false|none|Standard operating procedures (SOPs) this agent can run on calls.|
 |enable_secure_mode|boolean|false|none|When enabled, the receptionist may only look up or modify appointments and client records tied to the caller's verified phone number.|
-|enable_spam_protection|boolean|false|none|When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected.|
+|enable_spam_protection|boolean|false|none|When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected. Forwarded calls often fail verification, so a failed forwarded call is challenged instead of rejected.|
 
 #### Enumerated Values
 
@@ -124841,7 +129112,7 @@ Rules, procedures and transfer rules are changed through their own endpoints, no
 |hide_caller_number_on_transfers|boolean|false|none|Show the business's own number, rather than the caller's, as the caller ID on transferred calls.|
 |record_after_transfers|boolean|false|none|Keep recording after a call is transferred and add that audio to the call recording.|
 |enable_secure_mode|boolean|false|none|When enabled, the receptionist may only look up or modify appointments and client records tied to the caller's verified phone number.|
-|enable_spam_protection|boolean|false|none|When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected.|
+|enable_spam_protection|boolean|false|none|When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected. Forwarded calls often fail verification, so a failed forwarded call is challenged instead of rejected.|
 
 #### Enumerated Values
 
@@ -125402,6 +129673,58 @@ Used for restaurants (menu), e-commerce (products), salons (retail items), etc.
 |allowed_fulfillment_types|delivery|
 |allowed_fulfillment_types|digital|
 
+<h2 id="tocS_ReceptionPronunciationRule">ReceptionPronunciationRule</h2>
+<!-- backwards compatibility -->
+<a id="schemareceptionpronunciationrule"></a>
+<a id="schema_ReceptionPronunciationRule"></a>
+<a id="tocSreceptionpronunciationrule"></a>
+<a id="tocsreceptionpronunciationrule"></a>
+
+```json
+{
+  "word": "string",
+  "pronunciation": "string"
+}
+```
+
+How the receptionist should say one word (or phrase) on calls.
+
+The rule rewrites only what the receptionist *says* — transcripts, messages
+and everything written keep the original spelling.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|word|[StrippedStr](#schemastrippedstr)|true|none|The word or phrase to rewrite, as the receptionist would spell it (e.g. "Frey Design").|
+|pronunciation|[StrippedStr](#schemastrippedstr)|true|none|Spelled-out text the receptionist should say instead, e.g. "fry design".|
+
+<h2 id="tocS_ReceptionPronunciationRulesResponse">ReceptionPronunciationRulesResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemareceptionpronunciationrulesresponse"></a>
+<a id="schema_ReceptionPronunciationRulesResponse"></a>
+<a id="tocSreceptionpronunciationrulesresponse"></a>
+<a id="tocsreceptionpronunciationrulesresponse"></a>
+
+```json
+{
+  "rules": [
+    {
+      "word": "string",
+      "pronunciation": "string"
+    }
+  ]
+}
+```
+
+The workspace's pronunciation rules, shared by every receptionist and the assistant.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rules|[[ReceptionPronunciationRule](#schemareceptionpronunciationrule)]|false|none|The full list of pronunciation rules; sending it replaces the stored list.|
+
 <h2 id="tocS_ReceptionProvisionResellerWorkspaceRequest">ReceptionProvisionResellerWorkspaceRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemareceptionprovisionresellerworkspacerequest"></a>
@@ -125413,6 +129736,7 @@ Used for restaurants (menu), e-commerce (products), salons (retail items), etc.
 {
   "business_name": "string",
   "vertical": "salon_barbershop",
+  "charge_customer": false,
   "subscription": {
     "tier_id": "string",
     "billing_period": "monthly_period"
@@ -125420,6 +129744,7 @@ Used for restaurants (menu), e-commerce (products), salons (retail items), etc.
   "phone_number": "string",
   "members": [],
   "complete_onboarding": false,
+  "metadata": {},
   "idempotency_key": "3c1d2b7e-8f4a-4e5b-9c6d-1a2b3c4d5e6f"
 }
 ```
@@ -125430,10 +129755,12 @@ Used for restaurants (menu), e-commerce (products), salons (retail items), etc.
 |---|---|---|---|---|
 |business_name|string|true|none|none|
 |vertical|[ReceptionVertical](#schemareceptionvertical) \| null|false|none|The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.|
+|charge_customer|boolean|false|none|Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.|
 |subscription|[ProvisionResellerWorkspaceSubscription](#schemaprovisionresellerworkspacesubscription) \| null|false|none|Paid tier to subscribe to. Omitted leaves the workspace with no subscription.|
 |phone_number|string \| null|false|none|A free number from the reseller's phone pool, reserved for the workspace until onboarding binds it to the receptionist.|
 |members|[[TeamInviteRequest](#schemateaminviterequest)]|false|none|People to invite once the workspace exists, capped by the tier's team size. Best-effort: each outcome is in `member_results`.|
 |complete_onboarding|boolean|false|none|Finish setup right away, as `POST /v1/reception/reseller/workspaces/{workspace_id}/complete-onboarding` does. Best-effort: `onboarding_completed_at_unix` stays null on failure, and that call can be retried.|
+|metadata|object|false|none|Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.|
 |idempotency_key|string \| null|false|none|Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.|
 
 <h2 id="tocS_ReceptionService">ReceptionService</h2>
@@ -125771,6 +130098,32 @@ A variant of a service identified by its duration, with optional price override.
 |duration_minutes|integer|true|none|How long this option takes, in minutes.|
 |price|number \| null|false|none|Price of this option in the workspace's currency; null means no listed price.|
 |is_active|boolean|false|none|Whether customers can book this option.|
+
+<h2 id="tocS_ReceptionSetPronunciationRulesRequest">ReceptionSetPronunciationRulesRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemareceptionsetpronunciationrulesrequest"></a>
+<a id="schema_ReceptionSetPronunciationRulesRequest"></a>
+<a id="tocSreceptionsetpronunciationrulesrequest"></a>
+<a id="tocsreceptionsetpronunciationrulesrequest"></a>
+
+```json
+{
+  "rules": [
+    {
+      "word": "string",
+      "pronunciation": "string"
+    }
+  ]
+}
+```
+
+Request model for replacing the workspace's pronunciation rules.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rules|[[ReceptionPronunciationRule](#schemareceptionpronunciationrule)]|true|none|The full list of pronunciation rules; sending it replaces the stored list.|
 
 <h2 id="tocS_ReceptionStaffResource">ReceptionStaffResource</h2>
 <!-- backwards compatibility -->
@@ -127071,6 +131424,108 @@ Register a client for a scheduled group session.
 "mp4"
 ```
 
+<h2 id="tocS_RenderedUserMemoryEntity">RenderedUserMemoryEntity</h2>
+<!-- backwards compatibility -->
+<a id="schemarenderedusermemoryentity"></a>
+<a id="schema_RenderedUserMemoryEntity"></a>
+<a id="tocSrenderedusermemoryentity"></a>
+<a id="tocsrenderedusermemoryentity"></a>
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "type": "string",
+  "is_user": true,
+  "relations": [
+    {
+      "id": "string",
+      "attribute": "string",
+      "text": "string",
+      "valid_from": "1970-01-01",
+      "valid_to": "1970-01-01",
+      "learned_at_unix_secs": 0,
+      "invalidated_at_unix_secs": 0,
+      "reference_count": 0,
+      "last_seen_conversation_id": "string"
+    }
+  ],
+  "facts": [
+    {
+      "id": "string",
+      "attribute": "string",
+      "text": "string",
+      "valid_from": "1970-01-01",
+      "valid_to": "1970-01-01",
+      "learned_at_unix_secs": 0,
+      "invalidated_at_unix_secs": 0,
+      "reference_count": 0,
+      "last_seen_conversation_id": "string"
+    }
+  ],
+  "events": [
+    {
+      "id": "string",
+      "attribute": "string",
+      "text": "string",
+      "valid_from": "1970-01-01",
+      "valid_to": "1970-01-01",
+      "learned_at_unix_secs": 0,
+      "invalidated_at_unix_secs": 0,
+      "reference_count": 0,
+      "last_seen_conversation_id": "string"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|ID of the entity, to delete it with everything known about it.|
+|name|string|true|none|e.g. `Piotr N`. The user themselves is `user`.|
+|type|string|true|none|e.g. `person`, `company`, `dog`.|
+|is_user|boolean|true|none|Whether this is the user themselves.|
+|relations|[[RenderedUserMemoryFact](#schemarenderedusermemoryfact)]|true|none|How the user relates to it, e.g. `colleague`.|
+|facts|[[RenderedUserMemoryFact](#schemarenderedusermemoryfact)]|true|none|What holds about it until something replaces it.|
+|events|[[RenderedUserMemoryFact](#schemarenderedusermemoryfact)]|true|none|Things that happened once.|
+
+<h2 id="tocS_RenderedUserMemoryFact">RenderedUserMemoryFact</h2>
+<!-- backwards compatibility -->
+<a id="schemarenderedusermemoryfact"></a>
+<a id="schema_RenderedUserMemoryFact"></a>
+<a id="tocSrenderedusermemoryfact"></a>
+<a id="tocsrenderedusermemoryfact"></a>
+
+```json
+{
+  "id": "string",
+  "attribute": "string",
+  "text": "string",
+  "valid_from": "1970-01-01",
+  "valid_to": "1970-01-01",
+  "learned_at_unix_secs": 0,
+  "invalidated_at_unix_secs": 0,
+  "reference_count": 0,
+  "last_seen_conversation_id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|ID of the fact, to delete it on its own.|
+|attribute|string|true|none|What the fact is about, e.g. `diet`.|
+|text|string|true|none|The fact itself, e.g. `Is vegetarian.`|
+|valid_from|string(date) \| null|false|none|When it became true, or for an event when it happened.|
+|valid_to|string(date) \| null|false|none|When it stopped being true.|
+|learned_at_unix_secs|integer|true|none|When agents learned it.|
+|invalidated_at_unix_secs|integer \| null|false|none|When agents stopped believing it. Unset while still believed.|
+|reference_count|integer|true|none|How many times the user has said it.|
+|last_seen_conversation_id|string|true|none|The latest conversation in which the user said it.|
+
 <h2 id="tocS_ReplaceWorkspaceConfigRequest">ReplaceWorkspaceConfigRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemareplaceworkspaceconfigrequest"></a>
@@ -127795,6 +132250,7 @@ A tier you can sell.
   "workspace_name": "string",
   "subscription": {
     "tier_id": "string",
+    "subscription_price_usd": 0,
     "billing_period": "monthly_period",
     "billing_period_end_unix": 0,
     "cancel_at_unix": 0,
@@ -127833,6 +132289,7 @@ A workspace's next renewal, estimated before its invoice is created.
       "workspace_name": "string",
       "subscription": {
         "tier_id": "string",
+        "subscription_price_usd": 0,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 0,
         "cancel_at_unix": 0,
@@ -127873,6 +132330,17 @@ A workspace's next renewal, estimated before its invoice is created.
 |onboarding_completed_at_unix|integer \| null|true|none|none|
 |customer_facing_agent_id|string|true|none|The receptionist onboarding created or promoted.|
 
+<h2 id="tocS_ResellerWorkspaceSort">ResellerWorkspaceSort</h2>
+<!-- backwards compatibility -->
+<a id="schemaresellerworkspacesort"></a>
+<a id="schema_ResellerWorkspaceSort"></a>
+<a id="tocSresellerworkspacesort"></a>
+<a id="tocsresellerworkspacesort"></a>
+
+```json
+"newest"
+```
+
 <h2 id="tocS_ResellerWorkspaceSubscription">ResellerWorkspaceSubscription</h2>
 <!-- backwards compatibility -->
 <a id="schemaresellerworkspacesubscription"></a>
@@ -127883,6 +132351,7 @@ A workspace's next renewal, estimated before its invoice is created.
 ```json
 {
   "tier_id": "string",
+  "subscription_price_usd": 0,
   "billing_period": "monthly_period",
   "billing_period_end_unix": 0,
   "cancel_at_unix": 0,
@@ -127902,6 +132371,7 @@ instead.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |tier_id|string|true|none|none|
+|subscription_price_usd|number \| null|false|none|Price frozen at grant for the current billing cadence, not the live catalog price.|
 |billing_period|string \| null|true|none|Cadence being billed. None only for a subscription mid-provisioning.|
 |billing_period_end_unix|integer|true|none|When the current period ends, and so when a deferred change lands.|
 |cancel_at_unix|integer \| null|false|none|When the subscription ends. Set means a pending unassignment the reseller can still undo.|
@@ -127925,14 +132395,18 @@ instead.
   "created_at_unix": 0,
   "subscription": {
     "tier_id": "string",
+    "subscription_price_usd": 0,
     "billing_period": "monthly_period",
     "billing_period_end_unix": 0,
     "cancel_at_unix": 0,
     "pending_downgrade_tier": "string",
     "pending_downgrade_at_unix": 0
   },
+  "charge_customer": false,
   "has_payment_issue": false,
-  "onboarding_completed_at_unix": 0
+  "owner_email": "string",
+  "onboarding_completed_at_unix": 0,
+  "metadata": {}
 }
 ```
 
@@ -127946,9 +132420,12 @@ instead.
 |receptionist_count|integer|true|none|none|
 |calls_last_30_days|integer|true|none|none|
 |created_at_unix|integer|true|none|none|
-|subscription|[ResellerWorkspaceSubscription](#schemaresellerworkspacesubscription) \| null|false|none|The reseller-managed subscription, when this workspace has one. None means nothing is sold here yet and a tier can be assigned.|
+|subscription|[ResellerWorkspaceSubscription](#schemaresellerworkspacesubscription) \| null|false|none|The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).|
+|charge_customer|boolean|false|none|The workspace pays for its own subscription, so its tier can't be assigned or changed here.|
 |has_payment_issue|boolean|false|none|A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.|
+|owner_email|string \| null|false|none|The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.|
 |onboarding_completed_at_unix|integer \| null|false|none|When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.|
+|metadata|object|false|none|Your own key-value pairs for the workspace.|
 
 <h2 id="tocS_ResellerWorkspacesResponse">ResellerWorkspacesResponse</h2>
 <!-- backwards compatibility -->
@@ -127969,16 +132446,21 @@ instead.
       "created_at_unix": 0,
       "subscription": {
         "tier_id": "string",
+        "subscription_price_usd": 0,
         "billing_period": "monthly_period",
         "billing_period_end_unix": 0,
         "cancel_at_unix": 0,
         "pending_downgrade_tier": "string",
         "pending_downgrade_at_unix": 0
       },
+      "charge_customer": false,
       "has_payment_issue": false,
-      "onboarding_completed_at_unix": 0
+      "owner_email": "string",
+      "onboarding_completed_at_unix": 0,
+      "metadata": {}
     }
   ],
+  "total": 0,
   "next_cursor": "string",
   "has_more": false
 }
@@ -127989,6 +132471,7 @@ instead.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |workspaces|[[ResellerWorkspaceSummary](#schemaresellerworkspacesummary)]|true|none|none|
+|total|integer|true|none|Workspaces matching the search, across every page.|
 |next_cursor|string \| null|false|none|none|
 |has_more|boolean|false|none|none|
 
@@ -128335,6 +132818,10 @@ Controls how tool responses are filtered before being visible to the agent.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -128351,6 +132838,10 @@ Controls how tool responses are filtered before being visible to the agent.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -128459,7 +132950,7 @@ Controls how tool responses are filtered before being visible to the agent.
           "hello",
           "world"
         ],
-        "provider": "scribe_realtime",
+        "provider": "scribe_v3_live",
         "quality": "high",
         "user_input_audio_format": "pcm_16000"
       },
@@ -129188,7 +133679,7 @@ How strictly the receptionist follows a rule.
           "hello",
           "world"
         ],
-        "provider": "scribe_realtime",
+        "provider": "scribe_v3_live",
         "quality": "high",
         "user_input_audio_format": "pcm_16000"
       },
@@ -129826,6 +134317,13 @@ How strictly the receptionist follows a rule.
 
 ```json
 {
+  "custom_sip_headers": [
+    {
+      "type": "static",
+      "key": "string",
+      "value": "string"
+    }
+  ],
   "transfer_destination": {
     "destination": "string",
     "type": "phone"
@@ -129838,6 +134336,7 @@ How strictly the receptionist follows a rule.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|custom_sip_headers|[[CustomSIPHeader](#schemacustomsipheader) \| [CustomSIPHeaderWithDynamicVariable](#schemacustomsipheaderwithdynamicvariable)]|false|none|Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.|
 |transfer_destination|[PhoneDestination-Input](#schemaphonedestination-input) \| [PhoneDynamicVariableDestination-Input](#schemaphonedynamicvariabledestination-input)|true|none|none|
 |type|string|false|none|none|
 
@@ -129850,6 +134349,13 @@ How strictly the receptionist follows a rule.
 
 ```json
 {
+  "custom_sip_headers": [
+    {
+      "type": "static",
+      "key": "string",
+      "value": "string"
+    }
+  ],
   "transfer_destination": {
     "destination": "string",
     "type": "phone"
@@ -129862,6 +134368,7 @@ How strictly the receptionist follows a rule.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|custom_sip_headers|[[CustomSIPHeader](#schemacustomsipheader) \| [CustomSIPHeaderWithDynamicVariable](#schemacustomsipheaderwithdynamicvariable)]|true|none|Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.|
 |transfer_destination|[PhoneDestination-Output](#schemaphonedestination-output) \| [PhoneDynamicVariableDestination-Output](#schemaphonedynamicvariabledestination-output)|true|none|none|
 |type|string|true|none|none|
 
@@ -130022,6 +134529,13 @@ How strictly the receptionist follows a rule.
 {
   "type": "sip_trunk",
   "config": {
+    "custom_sip_headers": [
+      {
+        "type": "static",
+        "key": "string",
+        "value": "string"
+      }
+    ],
     "transfer_destination": {
       "destination": "string",
       "type": "phone"
@@ -130049,6 +134563,13 @@ How strictly the receptionist follows a rule.
 {
   "type": "sip_trunk",
   "config": {
+    "custom_sip_headers": [
+      {
+        "type": "static",
+        "key": "string",
+        "value": "string"
+      }
+    ],
     "transfer_destination": {
       "destination": "string",
       "type": "phone"
@@ -130163,6 +134684,17 @@ How strictly the receptionist follows a rule.
 |---|---|---|---|---|
 |type|string|false|none|none|
 |sip_uri|string|true|none|none|
+
+<h2 id="tocS_SLAMetric">SLAMetric</h2>
+<!-- backwards compatibility -->
+<a id="schemaslametric"></a>
+<a id="schema_SLAMetric"></a>
+<a id="tocSslametric"></a>
+<a id="tocsslametric"></a>
+
+```json
+"first_response"
+```
 
 <h2 id="tocS_SMBAgentType">SMBAgentType</h2>
 <!-- backwards compatibility -->
@@ -130465,6 +134997,108 @@ The unsafe reason is provided from the evaluation
 |speaker_separation|[SpeakerSeparationResponseModel](#schemaspeakerseparationresponsemodel) \| null|false|none|none|
 |trim_start|integer \| null|false|none|none|
 |trim_end|integer \| null|false|none|none|
+
+<h2 id="tocS_SayNodeLiteralMessage-Input">SayNodeLiteralMessage-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemasaynodeliteralmessage-input"></a>
+<a id="schema_SayNodeLiteralMessage-Input"></a>
+<a id="tocSsaynodeliteralmessage-input"></a>
+<a id="tocssaynodeliteralmessage-input"></a>
+
+```json
+{
+  "type": "literal",
+  "text": "string",
+  "text_translations": {
+    "property1": {
+      "value": "string"
+    },
+    "property2": {
+      "value": "string"
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|text|string|true|none|Literal text message to be spoken by the agent.|
+|text_translations|object|false|none|Translations for the text field|
+
+<h2 id="tocS_SayNodeLiteralMessage-Output">SayNodeLiteralMessage-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemasaynodeliteralmessage-output"></a>
+<a id="schema_SayNodeLiteralMessage-Output"></a>
+<a id="tocSsaynodeliteralmessage-output"></a>
+<a id="tocssaynodeliteralmessage-output"></a>
+
+```json
+{
+  "type": "literal",
+  "text": "string",
+  "text_translations": {
+    "property1": {
+      "value": "string"
+    },
+    "property2": {
+      "value": "string"
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|text|string|true|none|Literal text message to be spoken by the agent.|
+|text_translations|object|true|none|Translations for the text field|
+
+<h2 id="tocS_SayNodePromptMessage-Input">SayNodePromptMessage-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemasaynodepromptmessage-input"></a>
+<a id="schema_SayNodePromptMessage-Input"></a>
+<a id="tocSsaynodepromptmessage-input"></a>
+<a id="tocssaynodepromptmessage-input"></a>
+
+```json
+{
+  "type": "prompt",
+  "prompt": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|prompt|string|true|none|LLM prompt describing what message should be generated.|
+
+<h2 id="tocS_SayNodePromptMessage-Output">SayNodePromptMessage-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemasaynodepromptmessage-output"></a>
+<a id="schema_SayNodePromptMessage-Output"></a>
+<a id="tocSsaynodepromptmessage-output"></a>
+<a id="tocssaynodepromptmessage-output"></a>
+
+```json
+{
+  "type": "prompt",
+  "prompt": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|prompt|string|true|none|LLM prompt describing what message should be generated.|
 
 <h2 id="tocS_ScheduleGroupSessionParams">ScheduleGroupSessionParams</h2>
 <!-- backwards compatibility -->
@@ -131450,6 +136084,10 @@ Context for sound effect clips.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -131466,6 +136104,10 @@ Context for sound effect clips.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -131887,6 +136529,37 @@ Response model for the internal Slack BYO bot auth connection.
 |status|refresh_failed|
 |status|revoked|
 |status|credential_invalid|
+
+<h2 id="tocS_SlackPlatformMetadata">SlackPlatformMetadata</h2>
+<!-- backwards compatibility -->
+<a id="schemaslackplatformmetadata"></a>
+<a id="schema_SlackPlatformMetadata"></a>
+<a id="tocSslackplatformmetadata"></a>
+<a id="tocsslackplatformmetadata"></a>
+
+```json
+{
+  "conversation_initiation_source": "slack_integration",
+  "channel_id": "string",
+  "thread_ts": "string",
+  "slack_user_id": "string",
+  "team_id": "string",
+  "trigger_message_ts": "string",
+  "channel_type": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|conversation_initiation_source|string|false|none|none|
+|channel_id|string|true|none|none|
+|thread_ts|string|true|none|none|
+|slack_user_id|string|true|none|none|
+|team_id|string|true|none|none|
+|trigger_message_ts|string|true|none|none|
+|channel_type|string \| null|true|none|none|
 
 <h2 id="tocS_SoftTimeoutConfig">SoftTimeoutConfig</h2>
 <!-- backwards compatibility -->
@@ -132714,6 +137387,7 @@ Chunk-level detail of the transcription with timing information.
 |entities|[[DetectedEntity](#schemadetectedentity)] \| null|false|none|List of detected entities with their text, type, and character positions in the transcript.|
 |audio_duration_secs|number \| null|false|none|The duration of the audio that was transcribed in seconds.|
 |edited_transcript|[EditedTranscript](#schemaeditedtranscript) \| [TranscriptEditError](#schematranscriptediterror) \| null|false|none|Result of the optional transcript edit: the edited text, or an error if it could not be produced. Absent when no edit was requested. On success, both `text` and `edited_text` hold the edited transcript; compare them with the top-level `text` to see what changed.|
+|speaker_names|object \| null|false|none|Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.|
 
 <h2 id="tocS_SpeechToTextWebhookResponseModel">SpeechToTextWebhookResponseModel</h2>
 <!-- backwards compatibility -->
@@ -132992,6 +137666,62 @@ Controls if the agent should be more patient when user is spelling numbers and n
 |---|---|---|---|---|
 |status|string|true|none|The status of the start speaker seperation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.|
 
+<h2 id="tocS_StateUpdate-Input">StateUpdate-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemastateupdate-input"></a>
+<a id="schema_StateUpdate-Input"></a>
+<a id="tocSstateupdate-input"></a>
+<a id="tocsstateupdate-input"></a>
+
+```json
+{
+  "type": "dynamic_variable",
+  "variable_name": "string",
+  "expression": {
+    "type": "string_literal",
+    "value": "string"
+  },
+  "required": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|variable_name|string|true|none|none|
+|expression|[ASTNode-Input](#schemaastnode-input)|true|none|none|
+|required|boolean|false|none|When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.|
+
+<h2 id="tocS_StateUpdate-Output">StateUpdate-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemastateupdate-output"></a>
+<a id="schema_StateUpdate-Output"></a>
+<a id="tocSstateupdate-output"></a>
+<a id="tocsstateupdate-output"></a>
+
+```json
+{
+  "type": "dynamic_variable",
+  "variable_name": "string",
+  "expression": {
+    "type": "string_literal",
+    "value": "string"
+  },
+  "required": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|variable_name|string|true|none|none|
+|expression|[ASTNode-Output](#schemaastnode-output)|true|none|none|
+|required|boolean|true|none|When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.|
+
 <h2 id="tocS_StaticAssetReference">StaticAssetReference</h2>
 <!-- backwards compatibility -->
 <a id="schemastaticassetreference"></a>
@@ -133054,6 +137784,25 @@ Spec: https://schema.ocsf.io/1.6.0/objects/status_id
 |---|---|---|---|---|
 |stopped_campaign_ids|[string]|true|none|none|
 |stopping_campaign_ids|[string]|true|none|Campaigns whose calls already placed are still finishing.|
+
+<h2 id="tocS_StopConversationTurnRequest">StopConversationTurnRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemastopconversationturnrequest"></a>
+<a id="schema_StopConversationTurnRequest"></a>
+<a id="tocSstopconversationturnrequest"></a>
+<a id="tocsstopconversationturnrequest"></a>
+
+```json
+{
+  "turn_id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|turn_id|string \| null|false|none|The turn to stop. If you omit it, the endpoint stops the latest turn of the conversation. Send it so that a late stop cannot stop a newer turn.|
 
 <h2 id="tocS_StoredUsagePlatformLimit">StoredUsagePlatformLimit</h2>
 <!-- backwards compatibility -->
@@ -133121,6 +137870,7 @@ Platform limit with usage stored in Firestore. Example: credit usage tracked in 
 |status|requires_action|
 |status|failed|
 |status|timed_out|
+|status|interrupted|
 
 <h2 id="tocS_StreamEndedEvent">StreamEndedEvent</h2>
 <!-- backwards compatibility -->
@@ -133536,6 +138286,10 @@ Coordinates of a clip inside a Studio project: the payload of a studio_clip refe
           ]
         }
       ]
+    },
+    "additional_properties": {
+      "description": "A user-provided message",
+      "type": "string"
     }
   }
 }
@@ -133607,6 +138361,10 @@ Coordinates of a clip inside a Studio project: the payload of a studio_clip refe
           ]
         }
       ]
+    },
+    "additional_properties": {
+      "description": "A user-provided message",
+      "type": "string"
     }
   }
 }
@@ -133681,6 +138439,10 @@ Coordinates of a clip inside a Studio project: the payload of a studio_clip refe
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "description": "A user-provided message",
+          "type": "string"
         }
       }
     }
@@ -133750,6 +138512,10 @@ Coordinates of a clip inside a Studio project: the payload of a studio_clip refe
               ]
             }
           ]
+        },
+        "additional_properties": {
+          "description": "A user-provided message",
+          "type": "string"
         }
       }
     }
@@ -134080,7 +138846,7 @@ Finalize the onboarding interview: create a text knowledge source and mark done.
         "mode": "voice"
       }
     },
-    "status": "active",
+    "status": "draft",
     "policy": {
       "timezone": "string",
       "retry": {
@@ -134602,6 +139368,48 @@ itself, so the client never supplies its components.
 |campaign_id|string|true|none|none|
 |lead_id|string|true|none|none|
 |has_calls_in_flight|boolean|true|none|Whether a call already handed off for dialing may still go through.|
+
+<h2 id="tocS_SyncSlackRequestersRequest">SyncSlackRequestersRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemasyncslackrequestersrequest"></a>
+<a id="schema_SyncSlackRequestersRequest"></a>
+<a id="tocSsyncslackrequestersrequest"></a>
+<a id="tocssyncslackrequestersrequest"></a>
+
+```json
+{
+  "integration_connection_id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|integration_connection_id|string|true|none|none|
+
+<h2 id="tocS_SyncSlackRequestersResponse">SyncSlackRequestersResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemasyncslackrequestersresponse"></a>
+<a id="schema_SyncSlackRequestersResponse"></a>
+<a id="tocSsyncslackrequestersresponse"></a>
+<a id="tocssyncslackrequestersresponse"></a>
+
+```json
+{
+  "created_count": 0,
+  "existing_count": 0,
+  "skipped_count": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|created_count|integer|true|none|none|
+|existing_count|integer|true|none|none|
+|skipped_count|integer|true|none|none|
 
 <h2 id="tocS_SystemDataCollectionId">SystemDataCollectionId</h2>
 <!-- backwards compatibility -->
@@ -136572,6 +141380,103 @@ Method for converting numbers to words before sending to TTS
 |is_enabled|boolean|false|none|none|
 |threshold|number|false|none|none|
 
+<h2 id="tocS_TicketAIAgentAssigneeRequest">TicketAIAgentAssigneeRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematicketaiagentassigneerequest"></a>
+<a id="schema_TicketAIAgentAssigneeRequest"></a>
+<a id="tocSticketaiagentassigneerequest"></a>
+<a id="tocsticketaiagentassigneerequest"></a>
+
+```json
+{
+  "type": "ai_agent",
+  "id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|id|string|true|none|none|
+
+<h2 id="tocS_TicketAIAgentAssigneeResponse">TicketAIAgentAssigneeResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketaiagentassigneeresponse"></a>
+<a id="schema_TicketAIAgentAssigneeResponse"></a>
+<a id="tocSticketaiagentassigneeresponse"></a>
+<a id="tocsticketaiagentassigneeresponse"></a>
+
+```json
+{
+  "type": "ai_agent",
+  "id": "string",
+  "name": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|id|string|true|none|none|
+|name|string \| null|true|none|none|
+
+<h2 id="tocS_TicketAssigneeChangedEventResponse">TicketAssigneeChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketassigneechangedeventresponse"></a>
+<a id="schema_TicketAssigneeChangedEventResponse"></a>
+<a id="tocSticketassigneechangedeventresponse"></a>
+<a id="tocsticketassigneechangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "assignee_changed",
+  "before": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "after": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+|after|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
 <h2 id="tocS_TicketCommentResponseModel">TicketCommentResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schematicketcommentresponsemodel"></a>
@@ -136595,6 +141500,433 @@ Method for converting numbers to words before sending to TTS
 |created_at_unix_secs|integer|true|none|none|
 |owner_user_id|string \| null|true|none|none|
 
+<h2 id="tocS_TicketCreatedEventResponse">TicketCreatedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketcreatedeventresponse"></a>
+<a id="schema_TicketCreatedEventResponse"></a>
+<a id="tocSticketcreatedeventresponse"></a>
+<a id="tocsticketcreatedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "ticket_created",
+  "priority": "low"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|priority|[TicketPriority](#schematicketpriority) \| null|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketDeadlineChangedEventResponse">TicketDeadlineChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketdeadlinechangedeventresponse"></a>
+<a id="schema_TicketDeadlineChangedEventResponse"></a>
+<a id="tocSticketdeadlinechangedeventresponse"></a>
+<a id="tocsticketdeadlinechangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "deadline_changed",
+  "before": 0,
+  "after": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|integer \| null|true|none|none|
+|after|integer \| null|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketDeadlineStatus">TicketDeadlineStatus</h2>
+<!-- backwards compatibility -->
+<a id="schematicketdeadlinestatus"></a>
+<a id="schema_TicketDeadlineStatus"></a>
+<a id="tocSticketdeadlinestatus"></a>
+<a id="tocsticketdeadlinestatus"></a>
+
+```json
+"overdue"
+```
+
+<h2 id="tocS_TicketDeletedEventResponse">TicketDeletedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketdeletedeventresponse"></a>
+<a id="schema_TicketDeletedEventResponse"></a>
+<a id="tocSticketdeletedeventresponse"></a>
+<a id="tocsticketdeletedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "ticket_deleted"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketEventAIAgentAuthorResponse">TicketEventAIAgentAuthorResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketeventaiagentauthorresponse"></a>
+<a id="schema_TicketEventAIAgentAuthorResponse"></a>
+<a id="tocSticketeventaiagentauthorresponse"></a>
+<a id="tocsticketeventaiagentauthorresponse"></a>
+
+```json
+{
+  "type": "ai_agent",
+  "id": "string",
+  "name": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|id|string|true|none|none|
+|name|string \| null|true|none|none|
+
+<h2 id="tocS_TicketEventHumanAgentAuthorResponse">TicketEventHumanAgentAuthorResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketeventhumanagentauthorresponse"></a>
+<a id="schema_TicketEventHumanAgentAuthorResponse"></a>
+<a id="tocSticketeventhumanagentauthorresponse"></a>
+<a id="tocsticketeventhumanagentauthorresponse"></a>
+
+```json
+{
+  "type": "human_agent",
+  "id": "string",
+  "name": "string",
+  "email": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|id|string|true|none|none|
+|name|string \| null|true|none|none|
+|email|string \| null|true|none|none|
+
+<h2 id="tocS_TicketEventRequesterAuthorResponse">TicketEventRequesterAuthorResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketeventrequesterauthorresponse"></a>
+<a id="schema_TicketEventRequesterAuthorResponse"></a>
+<a id="tocSticketeventrequesterauthorresponse"></a>
+<a id="tocsticketeventrequesterauthorresponse"></a>
+
+```json
+{
+  "id": "string",
+  "first_name": "string",
+  "last_name": "string",
+  "full_name": "string",
+  "email": "string",
+  "type": "requester"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|first_name|string \| null|true|none|none|
+|last_name|string \| null|true|none|none|
+|full_name|string \| null|true|none|none|
+|email|string \| null|true|none|none|
+|type|string|true|none|none|
+
+<h2 id="tocS_TicketEventVisibility">TicketEventVisibility</h2>
+<!-- backwards compatibility -->
+<a id="schematicketeventvisibility"></a>
+<a id="schema_TicketEventVisibility"></a>
+<a id="tocSticketeventvisibility"></a>
+<a id="tocsticketeventvisibility"></a>
+
+```json
+"public"
+```
+
+<h2 id="tocS_TicketHumanAgentAssigneeRequest">TicketHumanAgentAssigneeRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematickethumanagentassigneerequest"></a>
+<a id="schema_TicketHumanAgentAssigneeRequest"></a>
+<a id="tocStickethumanagentassigneerequest"></a>
+<a id="tocstickethumanagentassigneerequest"></a>
+
+```json
+{
+  "type": "human_agent",
+  "id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|id|string|true|none|none|
+
+<h2 id="tocS_TicketHumanAgentAssigneeResponse">TicketHumanAgentAssigneeResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematickethumanagentassigneeresponse"></a>
+<a id="schema_TicketHumanAgentAssigneeResponse"></a>
+<a id="tocStickethumanagentassigneeresponse"></a>
+<a id="tocstickethumanagentassigneeresponse"></a>
+
+```json
+{
+  "type": "human_agent",
+  "id": "string",
+  "name": "string",
+  "email": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|id|string|true|none|none|
+|name|string \| null|true|none|none|
+|email|string \| null|true|none|none|
+
+<h2 id="tocS_TicketHumanAgentAuthorRequest">TicketHumanAgentAuthorRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematickethumanagentauthorrequest"></a>
+<a id="schema_TicketHumanAgentAuthorRequest"></a>
+<a id="tocStickethumanagentauthorrequest"></a>
+<a id="tocstickethumanagentauthorrequest"></a>
+
+```json
+{
+  "type": "human_agent"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+
+<h2 id="tocS_TicketListItemResponse">TicketListItemResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketlistitemresponse"></a>
+<a id="schema_TicketListItemResponse"></a>
+<a id="tocSticketlistitemresponse"></a>
+<a id="tocsticketlistitemresponse"></a>
+
+```json
+{
+  "id": "string",
+  "subject": "string",
+  "status": "open",
+  "priority": "low",
+  "requester": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string"
+  },
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  ],
+  "tag_ids": [
+    "string"
+  ],
+  "sla": {
+    "metric": "first_response",
+    "duration_secs": 0,
+    "started_at_unix_secs": 0,
+    "due_at_unix_secs": 0
+  },
+  "deadline_at_unix_secs": 0,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|subject|string|true|none|none|
+|status|[TicketStatus](#schematicketstatus)|true|none|none|
+|priority|[TicketPriority](#schematicketpriority) \| null|true|none|none|
+|requester|[TicketRequesterResponse](#schematicketrequesterresponse)|true|none|none|
+|assignee|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+|secondary_assignee|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+|subscribers|[[TicketSubscriberResponse](#schematicketsubscriberresponse)]|true|none|none|
+|tag_ids|[string]|true|none|none|
+|sla|[TicketSLASummaryResponse](#schematicketslasummaryresponse) \| null|true|none|none|
+|deadline_at_unix_secs|integer \| null|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|updated_at_unix_secs|integer|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|open|
+|status|pending|
+|status|waiting|
+|status|resolved|
+
+<h2 id="tocS_TicketMessageEventResponse">TicketMessageEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketmessageeventresponse"></a>
+<a id="schema_TicketMessageEventResponse"></a>
+<a id="tocSticketmessageeventresponse"></a>
+<a id="tocsticketmessageeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "message",
+  "body": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|body|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketPriority">TicketPriority</h2>
+<!-- backwards compatibility -->
+<a id="schematicketpriority"></a>
+<a id="schema_TicketPriority"></a>
+<a id="tocSticketpriority"></a>
+<a id="tocsticketpriority"></a>
+
+```json
+"low"
+```
+
 <h2 id="tocS_TicketPriorityChangeResponseModel">TicketPriorityChangeResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schematicketprioritychangeresponsemodel"></a>
@@ -136617,6 +141949,309 @@ Method for converting numbers to words before sending to TTS
 |priority|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|true|none|none|
 |changed_by_user_id|string|true|none|none|
 |changed_at_unix_secs|integer|true|none|none|
+
+<h2 id="tocS_TicketPriorityChangedEventResponse">TicketPriorityChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketprioritychangedeventresponse"></a>
+<a id="schema_TicketPriorityChangedEventResponse"></a>
+<a id="tocSticketprioritychangedeventresponse"></a>
+<a id="tocsticketprioritychangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "priority_changed",
+  "before": "low",
+  "after": "low"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|[TicketPriority](#schematicketpriority) \| null|true|none|none|
+|after|[TicketPriority](#schematicketpriority) \| null|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketRequesterAuthorRequest">TicketRequesterAuthorRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematicketrequesterauthorrequest"></a>
+<a id="schema_TicketRequesterAuthorRequest"></a>
+<a id="tocSticketrequesterauthorrequest"></a>
+<a id="tocsticketrequesterauthorrequest"></a>
+
+```json
+{
+  "type": "requester"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+
+<h2 id="tocS_TicketRequesterByEmailRequest">TicketRequesterByEmailRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematicketrequesterbyemailrequest"></a>
+<a id="schema_TicketRequesterByEmailRequest"></a>
+<a id="tocSticketrequesterbyemailrequest"></a>
+<a id="tocsticketrequesterbyemailrequest"></a>
+
+```json
+{
+  "type": "email",
+  "value": "string",
+  "full_name": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|value|string|true|none|none|
+|full_name|string \| null|false|none|none|
+
+<h2 id="tocS_TicketRequesterBySlackRequest">TicketRequesterBySlackRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematicketrequesterbyslackrequest"></a>
+<a id="schema_TicketRequesterBySlackRequest"></a>
+<a id="tocSticketrequesterbyslackrequest"></a>
+<a id="tocsticketrequesterbyslackrequest"></a>
+
+```json
+{
+  "type": "slack",
+  "team_id": "string",
+  "user_id": "string",
+  "full_name": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|team_id|string|true|none|none|
+|user_id|string|true|none|none|
+|full_name|string \| null|false|none|none|
+
+<h2 id="tocS_TicketRequesterByUserIdRequest">TicketRequesterByUserIdRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematicketrequesterbyuseridrequest"></a>
+<a id="schema_TicketRequesterByUserIdRequest"></a>
+<a id="tocSticketrequesterbyuseridrequest"></a>
+<a id="tocsticketrequesterbyuseridrequest"></a>
+
+```json
+{
+  "type": "user_id",
+  "value": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|value|string|true|none|none|
+
+<h2 id="tocS_TicketRequesterResponse">TicketRequesterResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketrequesterresponse"></a>
+<a id="schema_TicketRequesterResponse"></a>
+<a id="tocSticketrequesterresponse"></a>
+<a id="tocsticketrequesterresponse"></a>
+
+```json
+{
+  "id": "string",
+  "first_name": "string",
+  "last_name": "string",
+  "full_name": "string",
+  "email": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|first_name|string \| null|true|none|none|
+|last_name|string \| null|true|none|none|
+|full_name|string \| null|true|none|none|
+|email|string \| null|true|none|none|
+
+<h2 id="tocS_TicketSLAPolicyResponse">TicketSLAPolicyResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketslapolicyresponse"></a>
+<a id="schema_TicketSLAPolicyResponse"></a>
+<a id="tocSticketslapolicyresponse"></a>
+<a id="tocsticketslapolicyresponse"></a>
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ],
+  "archived": true,
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|name|string|true|none|none|
+|description|string \| null|true|none|none|
+|targets|[[TicketSLAPolicyTarget-Output](#schematicketslapolicytarget-output)]|true|none|none|
+|archived|boolean|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|updated_at_unix_secs|integer|true|none|none|
+
+<h2 id="tocS_TicketSLAPolicyTarget-Input">TicketSLAPolicyTarget-Input</h2>
+<!-- backwards compatibility -->
+<a id="schematicketslapolicytarget-input"></a>
+<a id="schema_TicketSLAPolicyTarget-Input"></a>
+<a id="tocSticketslapolicytarget-input"></a>
+<a id="tocsticketslapolicytarget-input"></a>
+
+```json
+{
+  "metric": "first_response",
+  "priority": "low",
+  "duration_secs": 1
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metric|[SLAMetric](#schemaslametric)|true|none|none|
+|priority|[TicketPriority](#schematicketpriority) \| null|false|none|none|
+|duration_secs|integer|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|metric|first_response|
+|metric|resolution|
+|metric|next_response|
+
+<h2 id="tocS_TicketSLAPolicyTarget-Output">TicketSLAPolicyTarget-Output</h2>
+<!-- backwards compatibility -->
+<a id="schematicketslapolicytarget-output"></a>
+<a id="schema_TicketSLAPolicyTarget-Output"></a>
+<a id="tocSticketslapolicytarget-output"></a>
+<a id="tocsticketslapolicytarget-output"></a>
+
+```json
+{
+  "metric": "first_response",
+  "priority": "low",
+  "duration_secs": 1
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metric|[SLAMetric](#schemaslametric)|true|none|none|
+|priority|[TicketPriority](#schematicketpriority) \| null|true|none|none|
+|duration_secs|integer|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|metric|first_response|
+|metric|resolution|
+|metric|next_response|
+
+<h2 id="tocS_TicketSLAStatus">TicketSLAStatus</h2>
+<!-- backwards compatibility -->
+<a id="schematicketslastatus"></a>
+<a id="schema_TicketSLAStatus"></a>
+<a id="tocSticketslastatus"></a>
+<a id="tocsticketslastatus"></a>
+
+```json
+"overdue"
+```
+
+<h2 id="tocS_TicketSLASummaryResponse">TicketSLASummaryResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketslasummaryresponse"></a>
+<a id="schema_TicketSLASummaryResponse"></a>
+<a id="tocSticketslasummaryresponse"></a>
+<a id="tocsticketslasummaryresponse"></a>
+
+```json
+{
+  "metric": "first_response",
+  "duration_secs": 0,
+  "started_at_unix_secs": 0,
+  "due_at_unix_secs": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metric|[SLAMetric](#schemaslametric)|true|none|none|
+|duration_secs|integer|true|none|none|
+|started_at_unix_secs|integer|true|none|none|
+|due_at_unix_secs|integer|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|metric|first_response|
+|metric|resolution|
+|metric|next_response|
 
 <h2 id="tocS_TicketSearchMatchField">TicketSearchMatchField</h2>
 <!-- backwards compatibility -->
@@ -136665,6 +142300,81 @@ Method for converting numbers to words before sending to TTS
 |field|comment|
 |field|turn_comment|
 
+<h2 id="tocS_TicketSecondaryAssigneeChangedEventResponse">TicketSecondaryAssigneeChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketsecondaryassigneechangedeventresponse"></a>
+<a id="schema_TicketSecondaryAssigneeChangedEventResponse"></a>
+<a id="tocSticketsecondaryassigneechangedeventresponse"></a>
+<a id="tocsticketsecondaryassigneechangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "secondary_assignee_changed",
+  "before": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  },
+  "after": {
+    "type": "ai_agent",
+    "id": "string",
+    "name": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+|after|[TicketAIAgentAssigneeResponse](#schematicketaiagentassigneeresponse) \| [TicketHumanAgentAssigneeResponse](#schematickethumanagentassigneeresponse) \| null|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketSortBy">TicketSortBy</h2>
+<!-- backwards compatibility -->
+<a id="schematicketsortby"></a>
+<a id="schema_TicketSortBy"></a>
+<a id="tocSticketsortby"></a>
+<a id="tocsticketsortby"></a>
+
+```json
+"updated_at"
+```
+
+<h2 id="tocS_TicketStatus">TicketStatus</h2>
+<!-- backwards compatibility -->
+<a id="schematicketstatus"></a>
+<a id="schema_TicketStatus"></a>
+<a id="tocSticketstatus"></a>
+<a id="tocsticketstatus"></a>
+
+```json
+"open"
+```
+
 <h2 id="tocS_TicketStatusChangeResponseModel">TicketStatusChangeResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schematicketstatuschangeresponsemodel"></a>
@@ -136697,6 +142407,281 @@ Method for converting numbers to words before sending to TTS
 |status|resolved|
 |status|cancelled|
 |status|merged|
+
+<h2 id="tocS_TicketStatusChangedEventResponse">TicketStatusChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketstatuschangedeventresponse"></a>
+<a id="schema_TicketStatusChangedEventResponse"></a>
+<a id="tocSticketstatuschangedeventresponse"></a>
+<a id="tocsticketstatuschangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "status_changed",
+  "before": "open",
+  "after": "open"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|[TicketStatus](#schematicketstatus)|true|none|none|
+|after|[TicketStatus](#schematicketstatus)|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+|before|open|
+|before|pending|
+|before|waiting|
+|before|resolved|
+|after|open|
+|after|pending|
+|after|waiting|
+|after|resolved|
+
+<h2 id="tocS_TicketSubjectChangedEventResponse">TicketSubjectChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketsubjectchangedeventresponse"></a>
+<a id="schema_TicketSubjectChangedEventResponse"></a>
+<a id="tocSticketsubjectchangedeventresponse"></a>
+<a id="tocsticketsubjectchangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "subject_changed",
+  "before": "string",
+  "after": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|string|true|none|none|
+|after|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketSubscriberRequest">TicketSubscriberRequest</h2>
+<!-- backwards compatibility -->
+<a id="schematicketsubscriberrequest"></a>
+<a id="schema_TicketSubscriberRequest"></a>
+<a id="tocSticketsubscriberrequest"></a>
+<a id="tocsticketsubscriberrequest"></a>
+
+```json
+{
+  "type": "human_agent",
+  "id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|id|string|true|none|none|
+
+<h2 id="tocS_TicketSubscriberResponse">TicketSubscriberResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketsubscriberresponse"></a>
+<a id="schema_TicketSubscriberResponse"></a>
+<a id="tocSticketsubscriberresponse"></a>
+<a id="tocsticketsubscriberresponse"></a>
+
+```json
+{
+  "type": "human_agent",
+  "id": "string",
+  "name": "string",
+  "email": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|id|string|true|none|none|
+|name|string \| null|true|none|none|
+|email|string \| null|true|none|none|
+
+<h2 id="tocS_TicketSubscribersChangedEventResponse">TicketSubscribersChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematicketsubscriberschangedeventresponse"></a>
+<a id="schema_TicketSubscribersChangedEventResponse"></a>
+<a id="tocSticketsubscriberschangedeventresponse"></a>
+<a id="tocsticketsubscriberschangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "subscribers_changed",
+  "before": [
+    {
+      "type": "human_agent",
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  ],
+  "after": [
+    {
+      "type": "human_agent",
+      "id": "string",
+      "name": "string",
+      "email": "string"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|[[TicketSubscriberResponse](#schematicketsubscriberresponse)]|true|none|none|
+|after|[[TicketSubscriberResponse](#schematicketsubscriberresponse)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketTagIdsChangedEventResponse">TicketTagIdsChangedEventResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematickettagidschangedeventresponse"></a>
+<a id="schema_TicketTagIdsChangedEventResponse"></a>
+<a id="tocStickettagidschangedeventresponse"></a>
+<a id="tocstickettagidschangedeventresponse"></a>
+
+```json
+{
+  "id": "string",
+  "visibility": "public",
+  "author": {
+    "id": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "full_name": "string",
+    "email": "string",
+    "type": "requester"
+  },
+  "created_at_unix_secs": 0,
+  "type": "tag_ids_changed",
+  "before": [
+    "string"
+  ],
+  "after": [
+    "string"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|visibility|[TicketEventVisibility](#schematicketeventvisibility)|true|none|none|
+|author|[TicketEventRequesterAuthorResponse](#schematicketeventrequesterauthorresponse) \| [TicketEventAIAgentAuthorResponse](#schematicketeventaiagentauthorresponse) \| [TicketEventHumanAgentAuthorResponse](#schematicketeventhumanagentauthorresponse)|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|type|string|true|none|none|
+|before|[string]|true|none|none|
+|after|[string]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visibility|public|
+|visibility|internal|
+
+<h2 id="tocS_TicketTagResponse">TicketTagResponse</h2>
+<!-- backwards compatibility -->
+<a id="schematickettagresponse"></a>
+<a id="schema_TicketTagResponse"></a>
+<a id="tocStickettagresponse"></a>
+<a id="tocstickettagresponse"></a>
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "archived": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|name|string|true|none|none|
+|archived|boolean|true|none|none|
 
 <h2 id="tocS_TimeOffType">TimeOffType</h2>
 <!-- backwards compatibility -->
@@ -137061,6 +143046,10 @@ Predefined tool call sounds; ``None`` means no sound.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -137077,6 +143066,10 @@ Predefined tool call sounds; ``None`` means no sound.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -138117,7 +144110,8 @@ An error returned in place of an edited transcript when the edit could not be pr
   "result_type": "transfer_to_number_error",
   "status": "error",
   "error": "string",
-  "details": "string"
+  "details": "string",
+  "conference_transfer_sip_call_id": "string"
 }
 ```
 
@@ -138129,6 +144123,7 @@ An error returned in place of an edited transcript when the edit could not be pr
 |status|string|false|none|none|
 |error|string|true|none|none|
 |details|string \| null|false|none|none|
+|conference_transfer_sip_call_id|string \| null|false|none|none|
 
 <h2 id="tocS_TransferToNumberResultExotelSuccessModel">TransferToNumberResultExotelSuccessModel</h2>
 <!-- backwards compatibility -->
@@ -138172,7 +144167,8 @@ An error returned in place of an edited transcript when the edit could not be pr
   "status": "success",
   "transfer_number": "string",
   "reason": "string",
-  "note": "string"
+  "note": "string",
+  "conference_transfer_sip_call_id": "string"
 }
 ```
 
@@ -138185,6 +144181,7 @@ An error returned in place of an edited transcript when the edit could not be pr
 |transfer_number|string|true|none|none|
 |reason|string \| null|false|none|none|
 |note|string \| null|false|none|none|
+|conference_transfer_sip_call_id|string \| null|false|none|none|
 
 <h2 id="tocS_TransferToNumberResultTwilioSuccessModel">TransferToNumberResultTwilioSuccessModel</h2>
 <!-- backwards compatibility -->
@@ -138375,6 +144372,25 @@ An error returned in place of an edited transcript when the edit could not be pr
 ```json
 "conference"
 ```
+
+<h2 id="tocS_TranslatedString">TranslatedString</h2>
+<!-- backwards compatibility -->
+<a id="schematranslatedstring"></a>
+<a id="schema_TranslatedString"></a>
+<a id="tocStranslatedstring"></a>
+<a id="tocstranslatedstring"></a>
+
+```json
+{
+  "value": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|value|string|true|none|none|
 
 <h2 id="tocS_TriggerUserVerificationParams">TriggerUserVerificationParams</h2>
 <!-- backwards compatibility -->
@@ -139325,6 +145341,10 @@ here without touching the transfer model.
               "output_total": {
                 "tokens": 0,
                 "price": 0
+              },
+              "output_total_reasoning_portion": {
+                "tokens": 0,
+                "price": 0
               }
             },
             "property2": {
@@ -139341,6 +145361,10 @@ here without touching the transfer model.
                 "price": 0
               },
               "output_total": {
+                "tokens": 0,
+                "price": 0
+              },
+              "output_total_reasoning_portion": {
                 "tokens": 0,
                 "price": 0
               }
@@ -139528,6 +145552,10 @@ here without touching the transfer model.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -139544,6 +145572,10 @@ here without touching the transfer model.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -139637,6 +145669,10 @@ here without touching the transfer model.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -139653,6 +145689,10 @@ here without touching the transfer model.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -139677,6 +145717,10 @@ here without touching the transfer model.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -139693,6 +145737,10 @@ here without touching the transfer model.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -140760,6 +146808,30 @@ Change the seat count of an existing group session registration.
 |type|deterministic|
 |type|folder|
 
+<h2 id="tocS_UpdateProcedureVisibilityRequestModel">UpdateProcedureVisibilityRequestModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateprocedurevisibilityrequestmodel"></a>
+<a id="schema_UpdateProcedureVisibilityRequestModel"></a>
+<a id="tocSupdateprocedurevisibilityrequestmodel"></a>
+<a id="tocsupdateprocedurevisibilityrequestmodel"></a>
+
+```json
+{
+  "visibility": {
+    "expression": {
+      "type": "string_literal",
+      "value": "string"
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|visibility|[ProcedureVisibility-Input](#schemaprocedurevisibility-input) \| null|true|none|The condition that controls if the procedure is visible to the agent in its procedure menu. Null clears it, so the procedure is always visible.|
+
 <h2 id="tocS_UpdateProductParams">UpdateProductParams</h2>
 <!-- backwards compatibility -->
 <a id="schemaupdateproductparams"></a>
@@ -140801,6 +146873,28 @@ Only fields present in the request are applied; `description=None` clears it.
 |---|---|---|---|---|
 |title|string \| null|false|none|Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.|
 |description|string \| null|false|none|New description of the conversation group.|
+
+<h2 id="tocS_UpdateResellerWorkspaceRequest">UpdateResellerWorkspaceRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateresellerworkspacerequest"></a>
+<a id="schema_UpdateResellerWorkspaceRequest"></a>
+<a id="tocSupdateresellerworkspacerequest"></a>
+<a id="tocsupdateresellerworkspacerequest"></a>
+
+```json
+{
+  "metadata": {
+    "property1": "string",
+    "property2": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metadata|object|false|none|Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.|
 
 <h2 id="tocS_UpdateResponseUnitTestRequest">UpdateResponseUnitTestRequest</h2>
 <!-- backwards compatibility -->
@@ -140945,6 +147039,10 @@ Only fields present in the request are applied; `description=None` clears it.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -140961,6 +147059,10 @@ Only fields present in the request are applied; `description=None` clears it.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -141199,6 +147301,10 @@ Update an existing service's information.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -141215,6 +147321,10 @@ Update an existing service's information.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -141352,7 +147462,7 @@ Update an existing service's information.
       "hello",
       "world"
     ],
-    "provider": "scribe_realtime",
+    "provider": "scribe_v3_live",
     "quality": "high",
     "user_input_audio_format": "pcm_16000"
   },
@@ -141476,6 +147586,104 @@ Update an existing staff member's information.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string \| null|true|none|New name for the test invocation. Set to null to restore the generated title.|
+
+<h2 id="tocS_UpdateTicketRequest">UpdateTicketRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateticketrequest"></a>
+<a id="schema_UpdateTicketRequest"></a>
+<a id="tocSupdateticketrequest"></a>
+<a id="tocsupdateticketrequest"></a>
+
+```json
+{
+  "subject": "string",
+  "status": "open",
+  "priority": "low",
+  "deadline_at_unix_secs": 0,
+  "tag_ids": [
+    "string"
+  ],
+  "assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "secondary_assignee": {
+    "type": "ai_agent",
+    "id": "string"
+  },
+  "subscribers": [
+    {
+      "type": "human_agent",
+      "id": "string"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|subject|string \| null|false|none|none|
+|status|[TicketStatus](#schematicketstatus) \| null|false|none|none|
+|priority|[TicketPriority](#schematicketpriority) \| null|false|none|none|
+|deadline_at_unix_secs|integer \| null|false|none|none|
+|tag_ids|[string] \| null|false|none|none|
+|assignee|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|none|
+|secondary_assignee|[TicketAIAgentAssigneeRequest](#schematicketaiagentassigneerequest) \| [TicketHumanAgentAssigneeRequest](#schematickethumanagentassigneerequest) \| null|false|none|none|
+|subscribers|[[TicketSubscriberRequest](#schematicketsubscriberrequest)] \| null|false|none|none|
+
+<h2 id="tocS_UpdateTicketSLAPolicyRequest">UpdateTicketSLAPolicyRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateticketslapolicyrequest"></a>
+<a id="schema_UpdateTicketSLAPolicyRequest"></a>
+<a id="tocSupdateticketslapolicyrequest"></a>
+<a id="tocsupdateticketslapolicyrequest"></a>
+
+```json
+{
+  "name": "string",
+  "description": "string",
+  "targets": [
+    {
+      "metric": "first_response",
+      "priority": "low",
+      "duration_secs": 1
+    }
+  ],
+  "archived": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string \| null|false|none|none|
+|description|string \| null|false|none|none|
+|targets|[[TicketSLAPolicyTarget-Input](#schematicketslapolicytarget-input)] \| null|false|none|none|
+|archived|boolean \| null|false|none|none|
+
+<h2 id="tocS_UpdateTicketTagRequest">UpdateTicketTagRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatetickettagrequest"></a>
+<a id="schema_UpdateTicketTagRequest"></a>
+<a id="tocSupdatetickettagrequest"></a>
+<a id="tocsupdatetickettagrequest"></a>
+
+```json
+{
+  "name": "string",
+  "archived": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string \| null|false|none|none|
+|archived|boolean \| null|false|none|none|
 
 <h2 id="tocS_UpdateToolCallUnitTestRequest">UpdateToolCallUnitTestRequest</h2>
 <!-- backwards compatibility -->
@@ -141620,6 +147828,10 @@ Update an existing staff member's information.
             "output_total": {
               "tokens": 0,
               "price": 0
+            },
+            "output_total_reasoning_portion": {
+              "tokens": 0,
+              "price": 0
             }
           },
           "property2": {
@@ -141636,6 +147848,10 @@ Update an existing staff member's information.
               "price": 0
             },
             "output_total": {
+              "tokens": 0,
+              "price": 0
+            },
+            "output_total_reasoning_portion": {
               "tokens": 0,
               "price": 0
             }
@@ -142109,6 +148325,97 @@ Spec: https://schema.ocsf.io/1.6.0/classes/user_access_management
 ```json
 "like"
 ```
+
+<h2 id="tocS_UserMemoryScale">UserMemoryScale</h2>
+<!-- backwards compatibility -->
+<a id="schemausermemoryscale"></a>
+<a id="schema_UserMemoryScale"></a>
+<a id="tocSusermemoryscale"></a>
+<a id="tocsusermemoryscale"></a>
+
+```json
+"balanced"
+```
+
+How much of a user's history an agent carries into the prompt.
+
+<h2 id="tocS_UserMemorySettings-Input">UserMemorySettings-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemausermemorysettings-input"></a>
+<a id="schema_UserMemorySettings-Input"></a>
+<a id="tocSusermemorysettings-input"></a>
+<a id="tocsusermemorysettings-input"></a>
+
+```json
+{
+  "enabled": false,
+  "scale": "balanced",
+  "identity_policy": {
+    "rules": [
+      {
+        "verification_method": "unverified"
+      }
+    ]
+  }
+}
+```
+
+Whether an agent remembers its end users, and how much of it it carries.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|false|none|Whether this agent reads and writes what it remembers about its users. User memories are for business or professional use only, and their use is covered by the ElevenLabs Data Processing Addendum. Each agent remembers its users apart: no agent reads what another learned. Memories are built from the agent's stored conversations, so a value its conversation history redaction removes is never remembered. Keeping special category data in memories requires a lawful basis and the notices and consents the DPA and the ElevenAgent Terms require; health data also requires a HIPAA BAA that permits processing it. Tell end users that the agent remembers them across conversations and give them a way to opt out; erase a user's memories with the Erase User Memory endpoint.|
+|scale|[UserMemoryScale](#schemausermemoryscale)|false|none|How much of the user's history the agent carries into the prompt: remembered facts plus verbatim transcript from earlier conversations. `minimal` keeps the facts and a short window of recent conversation, for high-volume short conversations. `balanced` suits most agents. `maximum` carries as much recent conversation as fits. Larger scales cost more prompt tokens per turn, but tend to remember intricate details better.|
+|identity_policy|[IdentityPolicy-Input](#schemaidentitypolicy-input)|false|none|Which end users memories recognize. By default only ids your backend sends; `provider_asserted` (platform-provided ids, matched only within the workspace) can be added. `unverified` and `challenge_verified` are not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|scale|minimal|
+|scale|balanced|
+|scale|maximum|
+
+<h2 id="tocS_UserMemorySettings-Output">UserMemorySettings-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemausermemorysettings-output"></a>
+<a id="schema_UserMemorySettings-Output"></a>
+<a id="tocSusermemorysettings-output"></a>
+<a id="tocsusermemorysettings-output"></a>
+
+```json
+{
+  "enabled": false,
+  "scale": "balanced",
+  "identity_policy": {
+    "rules": [
+      {
+        "verification_method": "unverified"
+      }
+    ]
+  }
+}
+```
+
+Whether an agent remembers its end users, and how much of it it carries.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|false|none|Whether this agent reads and writes what it remembers about its users. User memories are for business or professional use only, and their use is covered by the ElevenLabs Data Processing Addendum. Each agent remembers its users apart: no agent reads what another learned. Memories are built from the agent's stored conversations, so a value its conversation history redaction removes is never remembered. Keeping special category data in memories requires a lawful basis and the notices and consents the DPA and the ElevenAgent Terms require; health data also requires a HIPAA BAA that permits processing it. Tell end users that the agent remembers them across conversations and give them a way to opt out; erase a user's memories with the Erase User Memory endpoint.|
+|scale|[UserMemoryScale](#schemausermemoryscale)|false|none|How much of the user's history the agent carries into the prompt: remembered facts plus verbatim transcript from earlier conversations. `minimal` keeps the facts and a short window of recent conversation, for high-volume short conversations. `balanced` suits most agents. `maximum` carries as much recent conversation as fits. Larger scales cost more prompt tokens per turn, but tend to remember intricate details better.|
+|identity_policy|[IdentityPolicy-Output](#schemaidentitypolicy-output)|false|none|Which end users memories recognize. By default only ids your backend sends; `provider_asserted` (platform-provided ids, matched only within the workspace) can be added. `unverified` and `challenge_verified` are not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|scale|minimal|
+|scale|balanced|
+|scale|maximum|
 
 <h2 id="tocS_UserMessageInputItem">UserMessageInputItem</h2>
 <!-- backwards compatibility -->
@@ -142860,6 +149167,7 @@ A reference image guiding a Veo generation, with its role.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*oneOf*|[CreatifyAuroraRequest](#schemacreatifyaurorarequest)|false|none|Request body for the Creatify Aurora lipsync video model.|
+|*oneOf*|[CreatifyAurora2Request](#schemacreatifyaurora2request)|false|none|Request body for the Creatify Aurora 2.0 lipsync video model.|
 |*oneOf*|[Veo3_1Request](#schemaveo3_1request)|false|none|Request body for the Google Veo 3.1 video model.|
 |*oneOf*|[Veo3_1FastRequest](#schemaveo3_1fastrequest)|false|none|Request body for the Google Veo 3.1 Fast video model.|
 |*oneOf*|[BytedanceSeedance2Request](#schemabytedanceseedance2request)|false|none|Request body for the ByteDance Seedance 2.0 video model.<br><br>ByteDance models are disabled by default and require explicit approval<br>before use. Contact support to request access.|
@@ -145181,6 +151489,7 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |end_confirmation_enabled|boolean|false|none|Whether to ask the user to confirm before ending a chat or call|
 |mobile_fullscreen|boolean|false|none|Whether the widget opens fullscreen on mobile|
 |transcript_speech_sync_enabled|boolean|false|none|Whether voice call transcripts are revealed as the agent speaks|
+|layout|[WidgetLayout](#schemawidgetlayout)|false|none|Whether the widget floats over a corner of the page or opens as a full-height side panel|
 |language_selector|boolean|false|none|Whether to show the language selector|
 |supports_text_only|boolean|false|none|Whether the widget can switch to text only mode|
 |custom_avatar_path|string \| null|false|none|The custom avatar path|
@@ -145207,6 +151516,8 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |feedback_mode|none|
 |feedback_mode|during|
 |feedback_mode|end|
+|layout|default|
+|layout|side-panel|
 
 <h2 id="tocS_WidgetConfig-Output">WidgetConfig-Output</h2>
 <!-- backwards compatibility -->
@@ -145274,6 +151585,7 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |end_confirmation_enabled|boolean|false|none|Whether to ask the user to confirm before ending a chat or call|
 |mobile_fullscreen|boolean|false|none|Whether the widget opens fullscreen on mobile|
 |transcript_speech_sync_enabled|boolean|false|none|Whether voice call transcripts are revealed as the agent speaks|
+|layout|[WidgetLayout](#schemawidgetlayout)|false|none|Whether the widget floats over a corner of the page or opens as a full-height side panel|
 |language_selector|boolean|false|none|Whether to show the language selector|
 |supports_text_only|boolean|false|none|Whether the widget can switch to text only mode|
 |custom_avatar_path|string \| null|false|none|The custom avatar path|
@@ -145300,6 +151612,8 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |feedback_mode|none|
 |feedback_mode|during|
 |feedback_mode|end|
+|layout|default|
+|layout|side-panel|
 
 <h2 id="tocS_WidgetConfigResponseModel">WidgetConfigResponseModel</h2>
 <!-- backwards compatibility -->
@@ -145380,6 +151694,7 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |end_confirmation_enabled|boolean|false|none|Whether to ask the user to confirm before ending a chat or call|
 |mobile_fullscreen|boolean|false|none|Whether the widget opens fullscreen on mobile|
 |transcript_speech_sync_enabled|boolean|false|none|Whether voice call transcripts are revealed as the agent speaks|
+|layout|[WidgetLayout](#schemawidgetlayout)|false|none|Whether the widget floats over a corner of the page or opens as a full-height side panel|
 |language|string|true|none|none|
 |supported_language_overrides|[string] \| null|false|none|none|
 |language_presets|object|false|none|Language presets for the widget|
@@ -145410,6 +151725,8 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |feedback_mode|none|
 |feedback_mode|during|
 |feedback_mode|end|
+|layout|default|
+|layout|side-panel|
 
 <h2 id="tocS_WidgetEndFeedbackConfig">WidgetEndFeedbackConfig</h2>
 <!-- backwards compatibility -->
@@ -145483,17 +151800,30 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
     "start_call": "string",
     "start_chat": "string",
     "new_call": "string",
+    "resume_call": "string",
     "end_call": "string",
+    "end_chat": "string",
     "mute_microphone": "string",
     "change_language": "string",
     "collapse": "string",
     "expand": "string",
+    "expand_widget": "string",
+    "collapse_widget": "string",
+    "dismiss": "string",
+    "open_chat": "string",
     "copied": "string",
     "accept_terms": "string",
     "dismiss_terms": "string",
+    "end_chat_confirmation_title": "string",
+    "end_chat_confirmation_description": "string",
+    "end_call_confirmation_title": "string",
+    "end_call_confirmation_description": "string",
+    "end_call_confirm": "string",
+    "cancel_end_confirmation": "string",
     "listening_status": "string",
     "speaking_status": "string",
     "connecting_status": "string",
+    "reconnecting_status": "string",
     "chatting_status": "string",
     "queue_waiting_status": "string",
     "queue_waiting_status_short": "string",
@@ -145517,6 +151847,8 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
     "send_message": "string",
     "text_mode": "string",
     "voice_mode": "string",
+    "voice_mode_label": "string",
+    "text_mode_label": "string",
     "switched_to_text_mode": "string",
     "switched_to_voice_mode": "string",
     "copy": "string",
@@ -145532,7 +151864,12 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
     "file_too_large": "string",
     "file_limit_reached": "string",
     "typing_indicator": "string",
-    "rich_content_unavailable": "string"
+    "thinking_status": "string",
+    "rich_content_unavailable": "string",
+    "carousel_previous": "string",
+    "carousel_next": "string",
+    "new_message": "string",
+    "new_messages": "string"
   },
   "text_contents_translation": {
     "source": {
@@ -145580,17 +151917,30 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
     "start_call": "string",
     "start_chat": "string",
     "new_call": "string",
+    "resume_call": "string",
     "end_call": "string",
+    "end_chat": "string",
     "mute_microphone": "string",
     "change_language": "string",
     "collapse": "string",
     "expand": "string",
+    "expand_widget": "string",
+    "collapse_widget": "string",
+    "dismiss": "string",
+    "open_chat": "string",
     "copied": "string",
     "accept_terms": "string",
     "dismiss_terms": "string",
+    "end_chat_confirmation_title": "string",
+    "end_chat_confirmation_description": "string",
+    "end_call_confirmation_title": "string",
+    "end_call_confirmation_description": "string",
+    "end_call_confirm": "string",
+    "cancel_end_confirmation": "string",
     "listening_status": "string",
     "speaking_status": "string",
     "connecting_status": "string",
+    "reconnecting_status": "string",
     "chatting_status": "string",
     "queue_waiting_status": "string",
     "queue_waiting_status_short": "string",
@@ -145614,6 +151964,8 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
     "send_message": "string",
     "text_mode": "string",
     "voice_mode": "string",
+    "voice_mode_label": "string",
+    "text_mode_label": "string",
     "switched_to_text_mode": "string",
     "switched_to_voice_mode": "string",
     "copy": "string",
@@ -145629,7 +151981,12 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
     "file_too_large": "string",
     "file_limit_reached": "string",
     "typing_indicator": "string",
-    "rich_content_unavailable": "string"
+    "thinking_status": "string",
+    "rich_content_unavailable": "string",
+    "carousel_previous": "string",
+    "carousel_next": "string",
+    "new_message": "string",
+    "new_messages": "string"
   },
   "terms_text": "string",
   "terms_html": "string",
@@ -145646,6 +152003,17 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |terms_text|string \| null|false|none|The text to display for terms and conditions in this language|
 |terms_html|string \| null|false|none|The HTML to display for terms and conditions in this language|
 |terms_key|string \| null|false|none|The key to display for terms and conditions in this language|
+
+<h2 id="tocS_WidgetLayout">WidgetLayout</h2>
+<!-- backwards compatibility -->
+<a id="schemawidgetlayout"></a>
+<a id="schema_WidgetLayout"></a>
+<a id="tocSwidgetlayout"></a>
+<a id="tocswidgetlayout"></a>
+
+```json
+"default"
+```
 
 <h2 id="tocS_WidgetPlacement">WidgetPlacement</h2>
 <!-- backwards compatibility -->
@@ -145749,17 +152117,30 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
   "start_call": "string",
   "start_chat": "string",
   "new_call": "string",
+  "resume_call": "string",
   "end_call": "string",
+  "end_chat": "string",
   "mute_microphone": "string",
   "change_language": "string",
   "collapse": "string",
   "expand": "string",
+  "expand_widget": "string",
+  "collapse_widget": "string",
+  "dismiss": "string",
+  "open_chat": "string",
   "copied": "string",
   "accept_terms": "string",
   "dismiss_terms": "string",
+  "end_chat_confirmation_title": "string",
+  "end_chat_confirmation_description": "string",
+  "end_call_confirmation_title": "string",
+  "end_call_confirmation_description": "string",
+  "end_call_confirm": "string",
+  "cancel_end_confirmation": "string",
   "listening_status": "string",
   "speaking_status": "string",
   "connecting_status": "string",
+  "reconnecting_status": "string",
   "chatting_status": "string",
   "queue_waiting_status": "string",
   "queue_waiting_status_short": "string",
@@ -145783,6 +152164,8 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
   "send_message": "string",
   "text_mode": "string",
   "voice_mode": "string",
+  "voice_mode_label": "string",
+  "text_mode_label": "string",
   "switched_to_text_mode": "string",
   "switched_to_voice_mode": "string",
   "copy": "string",
@@ -145798,7 +152181,12 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
   "file_too_large": "string",
   "file_limit_reached": "string",
   "typing_indicator": "string",
-  "rich_content_unavailable": "string"
+  "thinking_status": "string",
+  "rich_content_unavailable": "string",
+  "carousel_previous": "string",
+  "carousel_next": "string",
+  "new_message": "string",
+  "new_messages": "string"
 }
 ```
 
@@ -145810,17 +152198,30 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |start_call|string \| null|false|none|Text and ARIA label for the start call button.|
 |start_chat|string \| null|false|none|Text and ARIA label for the start chat button (text only)|
 |new_call|string \| null|false|none|Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.|
+|resume_call|string \| null|false|none|Text and ARIA label for the button that resumes the conversation.|
 |end_call|string \| null|false|none|Text and ARIA label for the end call button.|
+|end_chat|string \| null|false|none|Text and ARIA label for the end chat button.|
 |mute_microphone|string \| null|false|none|ARIA label for the mute microphone button.|
 |change_language|string \| null|false|none|ARIA label for the change language dropdown.|
 |collapse|string \| null|false|none|ARIA label for the collapse button.|
 |expand|string \| null|false|none|ARIA label for the expand button.|
+|expand_widget|string \| null|false|none|ARIA label for the header button that expands the widget.|
+|collapse_widget|string \| null|false|none|ARIA label for the header button that collapses the widget back to its compact size.|
+|dismiss|string \| null|false|none|ARIA label for the button that hides a dismissible widget.|
+|open_chat|string \| null|false|none|ARIA label for the launcher button that reopens a dismissed widget.|
 |copied|string \| null|false|none|Text displayed when the user copies a value using the copy button.|
 |accept_terms|string \| null|false|none|Text and ARIA label for the accept terms button.|
 |dismiss_terms|string \| null|false|none|Text and ARIA label for the cancel terms button.|
+|end_chat_confirmation_title|string \| null|false|none|Title displayed in the confirmation dialog before ending a chat.|
+|end_chat_confirmation_description|string \| null|false|none|Description displayed in the confirmation dialog before ending a chat.|
+|end_call_confirmation_title|string \| null|false|none|Title displayed in the confirmation dialog before ending a call.|
+|end_call_confirmation_description|string \| null|false|none|Description displayed in the confirmation dialog before ending a call.|
+|end_call_confirm|string \| null|false|none|Text and ARIA label for the button that confirms ending a call.|
+|cancel_end_confirmation|string \| null|false|none|Text and ARIA label for the button that cancels ending a chat or call.|
 |listening_status|string \| null|false|none|Status displayed when the agent is listening.|
 |speaking_status|string \| null|false|none|Status displayed when the agent is speaking.|
 |connecting_status|string \| null|false|none|Status displayed when the agent is connecting.|
+|reconnecting_status|string \| null|false|none|Status displayed when the agent is reconnecting.|
 |chatting_status|string \| null|false|none|Status displayed when the agent is chatting (text only)|
 |queue_waiting_status|string \| null|false|none|Status displayed while waiting in the queue for an available agent.|
 |queue_waiting_status_short|string \| null|false|none|Short status displayed while waiting for an available agent.|
@@ -145844,6 +152245,8 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |send_message|string \| null|false|none|Text and ARIA label for the send message button.|
 |text_mode|string \| null|false|none|Text and ARIA label for the switch to text mode button.|
 |voice_mode|string \| null|false|none|Text and ARIA label for the switch to voice mode button.|
+|voice_mode_label|string \| null|false|none|Label for the voice option in the conversation mode toggle.|
+|text_mode_label|string \| null|false|none|Label for the text option in the conversation mode toggle.|
 |switched_to_text_mode|string \| null|false|none|Toast notification displayed when switching to text mode.|
 |switched_to_voice_mode|string \| null|false|none|Toast notification displayed when switching to voice mode.|
 |copy|string \| null|false|none|Text and ARIA label for the copy button.|
@@ -145859,7 +152262,12 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |file_too_large|string \| null|false|none|Error message displayed when a file exceeds the maximum size limit.|
 |file_limit_reached|string \| null|false|none|Error message displayed when the maximum number of files for a conversation is reached.|
 |typing_indicator|string \| null|false|none|Status text displayed while the agent is typing.|
+|thinking_status|string \| null|false|none|Status text displayed while the agent is thinking.|
 |rich_content_unavailable|string \| null|false|none|Fallback message displayed when rich content cannot be rendered.|
+|carousel_previous|string \| null|false|none|ARIA label for the previous button in a rich content carousel.|
+|carousel_next|string \| null|false|none|ARIA label for the next button in a rich content carousel.|
+|new_message|string \| null|false|none|Label for the button that scrolls to one new message.|
+|new_messages|string \| null|false|none|Label for the button that scrolls to new messages. Keep the count placeholder from the default, which is replaced with the number of messages.|
 
 <h2 id="tocS_WidgetTextContentsTranslation">WidgetTextContentsTranslation</h2>
 <!-- backwards compatibility -->
@@ -146258,7 +152666,7 @@ Whether reaching an End node completes successfully or fails.
         "hello",
         "world"
       ],
-      "provider": "scribe_realtime",
+      "provider": "scribe_v3_live",
       "quality": "high",
       "user_input_audio_format": "pcm_16000"
     },
@@ -146385,7 +152793,7 @@ Whether reaching an End node completes successfully or fails.
         "hello",
         "world"
       ],
-      "provider": "scribe_realtime",
+      "provider": "scribe_v3_live",
       "quality": "high",
       "user_input_audio_format": "pcm_16000"
     },
@@ -146677,6 +153085,270 @@ Whether reaching an End node completes successfully or fails.
 |label|string \| null|true|none|Optional human-readable label for the condition used throughout the UI.|
 |type|string|true|none|none|
 |successful|boolean|true|none|Whether all tools in the previously executed tool node were executed successfully.|
+
+<h2 id="tocS_WorkflowSayNodeModel-Input">WorkflowSayNodeModel-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkflowsaynodemodel-input"></a>
+<a id="schema_WorkflowSayNodeModel-Input"></a>
+<a id="tocSworkflowsaynodemodel-input"></a>
+<a id="tocsworkflowsaynodemodel-input"></a>
+
+```json
+{
+  "type": "say",
+  "position": {
+    "x": 0,
+    "y": 0
+  },
+  "edge_order": [
+    "string"
+  ],
+  "conversation_config": {
+    "agent": {
+      "disable_first_message_interruptions": false,
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {
+          "user_name": "John Doe"
+        }
+      },
+      "first_message": "Hello, how can I help you today?",
+      "language": "en",
+      "prompt": {
+        "knowledge_base": [],
+        "llm": "gemini-2.0-flash-001",
+        "max_tokens": -1,
+        "prompt": "You are a helpful assistant that can answer questions about the topic of the conversation.",
+        "temperature": 0,
+        "tool_ids": [],
+        "tools": []
+      }
+    },
+    "asr": {
+      "keywords": [
+        "hello",
+        "world"
+      ],
+      "provider": "scribe_v3_live",
+      "quality": "high",
+      "user_input_audio_format": "pcm_16000"
+    },
+    "conversation": {
+      "client_events": [
+        "audio",
+        "interruption"
+      ],
+      "max_duration_seconds": 600
+    },
+    "tts": {
+      "agent_output_audio_format": "pcm_16000",
+      "model_id": "eleven_turbo_v2",
+      "optimize_streaming_latency": 3,
+      "pronunciation_dictionary_locators": [],
+      "similarity_boost": 0.8,
+      "speed": 1,
+      "stability": 0.5,
+      "voice_id": "cjVigY5qzO86Huf0OWal"
+    },
+    "turn": {
+      "interruption_ignore_term_languages": [],
+      "interruption_ignore_terms": [],
+      "merge_with_default_ignore_terms": false,
+      "mode": "turn",
+      "retranscribe_on_turn_timeout": false,
+      "silence_end_call_timeout": -1,
+      "soft_timeout_config": {
+        "message": "Hhmmmm...yeah.",
+        "timeout_seconds": -1,
+        "use_llm_generated_message": false
+      },
+      "speculative_turn": false,
+      "spelling_patience": "auto",
+      "transcribe_on_disabled_interruptions": false,
+      "turn_eagerness": "normal",
+      "turn_model": "turn_v3",
+      "turn_timeout": 7
+    },
+    "vad": {
+      "background_voice_detection": false
+    }
+  },
+  "additional_prompt": "string",
+  "additional_knowledge_base": [
+    {
+      "id": "123",
+      "name": "My Knowledge Base",
+      "type": "file",
+      "usage_mode": "auto"
+    }
+  ],
+  "additional_tool_ids": [
+    "string"
+  ],
+  "label": "string",
+  "message": {
+    "type": "literal",
+    "text": "string",
+    "text_translations": {
+      "property1": {
+        "value": "string"
+      },
+      "property2": {
+        "value": "string"
+      }
+    }
+  },
+  "wait_for_speech_completion": false,
+  "wait_for_user_response": false
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|position|[Position-Input](#schemaposition-input)|false|none|Position of the node in the workflow.|
+|edge_order|[string]|false|none|The ids of outgoing edges in the order they should be evaluated.|
+|conversation_config|[ConversationalConfigAPIModelWorkflowOverride-Input](#schemaconversationalconfigapimodelworkflowoverride-input)|false|none|Configuration overrides applied while the subagent is conducting the conversation.|
+|additional_prompt|string|false|none|Specific goal for this subagent. It will be added to the system prompt and can be used to further refine the agent's behavior in this specific context.|
+|additional_knowledge_base|[[KnowledgeBaseLocator](#schemaknowledgebaselocator)]|false|none|Additional knowledge base documents that the subagent has access to. These will be used in addition to the main agent's documents.|
+|additional_tool_ids|[string]|false|none|IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.|
+|label|string|true|none|Human-readable label for the node used throughout the UI.|
+|message|[SayNodeLiteralMessage-Input](#schemasaynodeliteralmessage-input) \| [SayNodePromptMessage-Input](#schemasaynodepromptmessage-input)|true|none|Message to be said by this node.|
+|wait_for_speech_completion|boolean|false|none|When enabled, the say node will wait for the speech output to be fully delivered before progressing to the next node in the workflow.|
+|wait_for_user_response|boolean|false|none|When enabled, the say node speaks its message and then waits for the user to respond before evaluating outgoing edges and progressing. On silence, advances after the conversation turn timeout.|
+
+<h2 id="tocS_WorkflowSayNodeModel-Output">WorkflowSayNodeModel-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkflowsaynodemodel-output"></a>
+<a id="schema_WorkflowSayNodeModel-Output"></a>
+<a id="tocSworkflowsaynodemodel-output"></a>
+<a id="tocsworkflowsaynodemodel-output"></a>
+
+```json
+{
+  "type": "say",
+  "position": {
+    "x": 0,
+    "y": 0
+  },
+  "edge_order": [
+    "string"
+  ],
+  "conversation_config": {
+    "agent": {
+      "disable_first_message_interruptions": false,
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {
+          "user_name": "John Doe"
+        }
+      },
+      "first_message": "Hello, how can I help you today?",
+      "language": "en",
+      "prompt": {
+        "knowledge_base": [],
+        "llm": "gemini-2.0-flash-001",
+        "max_tokens": -1,
+        "prompt": "You are a helpful assistant that can answer questions about the topic of the conversation.",
+        "temperature": 0,
+        "tool_ids": [],
+        "tools": []
+      }
+    },
+    "asr": {
+      "keywords": [
+        "hello",
+        "world"
+      ],
+      "provider": "scribe_v3_live",
+      "quality": "high",
+      "user_input_audio_format": "pcm_16000"
+    },
+    "conversation": {
+      "client_events": [
+        "audio",
+        "interruption"
+      ],
+      "max_duration_seconds": 600
+    },
+    "tts": {
+      "agent_output_audio_format": "pcm_16000",
+      "model_id": "eleven_turbo_v2",
+      "optimize_streaming_latency": 3,
+      "pronunciation_dictionary_locators": [],
+      "similarity_boost": 0.8,
+      "speed": 1,
+      "stability": 0.5,
+      "voice_id": "cjVigY5qzO86Huf0OWal"
+    },
+    "turn": {
+      "interruption_ignore_term_languages": [],
+      "interruption_ignore_terms": [],
+      "merge_with_default_ignore_terms": false,
+      "mode": "turn",
+      "retranscribe_on_turn_timeout": false,
+      "silence_end_call_timeout": -1,
+      "soft_timeout_config": {
+        "message": "Hhmmmm...yeah.",
+        "timeout_seconds": -1,
+        "use_llm_generated_message": false
+      },
+      "speculative_turn": false,
+      "spelling_patience": "auto",
+      "transcribe_on_disabled_interruptions": false,
+      "turn_eagerness": "normal",
+      "turn_model": "turn_v3",
+      "turn_timeout": 7
+    },
+    "vad": {
+      "background_voice_detection": false
+    }
+  },
+  "additional_prompt": "string",
+  "additional_knowledge_base": [
+    {
+      "id": "123",
+      "name": "My Knowledge Base",
+      "type": "file",
+      "usage_mode": "auto"
+    }
+  ],
+  "additional_tool_ids": [
+    "string"
+  ],
+  "label": "string",
+  "message": {
+    "type": "literal",
+    "text": "string",
+    "text_translations": {
+      "property1": {
+        "value": "string"
+      },
+      "property2": {
+        "value": "string"
+      }
+    }
+  },
+  "wait_for_speech_completion": false,
+  "wait_for_user_response": false
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|position|[Position-Output](#schemaposition-output)|true|none|Position of the node in the workflow.|
+|edge_order|[string]|true|none|The ids of outgoing edges in the order they should be evaluated.|
+|conversation_config|[ConversationalConfigAPIModelWorkflowOverride-Output](#schemaconversationalconfigapimodelworkflowoverride-output)|true|none|Configuration overrides applied while the subagent is conducting the conversation.|
+|additional_prompt|string|true|none|Specific goal for this subagent. It will be added to the system prompt and can be used to further refine the agent's behavior in this specific context.|
+|additional_knowledge_base|[[KnowledgeBaseLocator](#schemaknowledgebaselocator)]|true|none|Additional knowledge base documents that the subagent has access to. These will be used in addition to the main agent's documents.|
+|additional_tool_ids|[string]|true|none|IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.|
+|label|string|true|none|Human-readable label for the node used throughout the UI.|
+|message|[SayNodeLiteralMessage-Output](#schemasaynodeliteralmessage-output) \| [SayNodePromptMessage-Output](#schemasaynodepromptmessage-output)|true|none|Message to be said by this node.|
+|wait_for_speech_completion|boolean|true|none|When enabled, the say node will wait for the speech output to be fully delivered before progressing to the next node in the workflow.|
+|wait_for_user_response|boolean|true|none|When enabled, the say node speaks its message and then waits for the user to respond before evaluating outgoing edges and progressing. On silence, advances after the conversation turn timeout.|
 
 <h2 id="tocS_WorkflowStandaloneAgentNodeModel-Input">WorkflowStandaloneAgentNodeModel-Input</h2>
 <!-- backwards compatibility -->
@@ -147319,6 +153991,90 @@ A common model for workflow tool responses.
 |---|---|---|---|---|
 |label|string \| null|true|none|Optional human-readable label for the condition used throughout the UI.|
 |type|string|true|none|none|
+
+<h2 id="tocS_WorkflowUpdateStateNodeModel-Input">WorkflowUpdateStateNodeModel-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkflowupdatestatenodemodel-input"></a>
+<a id="schema_WorkflowUpdateStateNodeModel-Input"></a>
+<a id="tocSworkflowupdatestatenodemodel-input"></a>
+<a id="tocsworkflowupdatestatenodemodel-input"></a>
+
+```json
+{
+  "type": "update_state",
+  "position": {
+    "x": 0,
+    "y": 0
+  },
+  "edge_order": [
+    "string"
+  ],
+  "label": "string",
+  "updates": [
+    {
+      "type": "dynamic_variable",
+      "variable_name": "string",
+      "expression": {
+        "type": "string_literal",
+        "value": "string"
+      },
+      "required": true
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|position|[Position-Input](#schemaposition-input)|false|none|Position of the node in the workflow.|
+|edge_order|[string]|false|none|The ids of outgoing edges in the order they should be evaluated.|
+|label|string|true|none|Human-readable label for the node used throughout the UI.|
+|updates|[[StateUpdate-Input](#schemastateupdate-input)]|true|none|List of state updates to apply.|
+
+<h2 id="tocS_WorkflowUpdateStateNodeModel-Output">WorkflowUpdateStateNodeModel-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkflowupdatestatenodemodel-output"></a>
+<a id="schema_WorkflowUpdateStateNodeModel-Output"></a>
+<a id="tocSworkflowupdatestatenodemodel-output"></a>
+<a id="tocsworkflowupdatestatenodemodel-output"></a>
+
+```json
+{
+  "type": "update_state",
+  "position": {
+    "x": 0,
+    "y": 0
+  },
+  "edge_order": [
+    "string"
+  ],
+  "label": "string",
+  "updates": [
+    {
+      "type": "dynamic_variable",
+      "variable_name": "string",
+      "expression": {
+        "type": "string_literal",
+        "value": "string"
+      },
+      "required": true
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|position|[Position-Output](#schemaposition-output)|true|none|Position of the node in the workflow.|
+|edge_order|[string]|true|none|The ids of outgoing edges in the order they should be evaluated.|
+|label|string|true|none|Human-readable label for the node used throughout the UI.|
+|updates|[[StateUpdate-Output](#schemastateupdate-output)]|true|none|List of state updates to apply.|
 
 <h2 id="tocS_WorkingHours">WorkingHours</h2>
 <!-- backwards compatibility -->
@@ -148376,6 +155132,27 @@ Resource types that can be shared in the workspace. The name always need to matc
 |api-keys|[[WorkspaceApiKeyResponseModel](#schemaworkspaceapikeyresponsemodel)]|true|none|none|
 |default_sharing_groups|[[DefaultSharingGroupResponseModel](#schemadefaultsharinggroupresponsemodel)]|false|none|none|
 
+<h2 id="tocS_WorkspaceUserMemorySettings">WorkspaceUserMemorySettings</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkspaceusermemorysettings"></a>
+<a id="schema_WorkspaceUserMemorySettings"></a>
+<a id="tocSworkspaceusermemorysettings"></a>
+<a id="tocsworkspaceusermemorysettings"></a>
+
+```json
+{
+  "retention_days": 1
+}
+```
+
+Workspace-wide user memory policy, applied to the memory of every agent in it.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|retention_days|integer \| null|false|none|Days to retain a user's memories after their last conversation with an agent that has user memory on. None means the system default (365). A change applies to each user from their next such conversation. Unlimited retention is not expressible. Only a workspace admin can change it.|
+
 <h2 id="tocS_WorkspaceWebhookEventType">WorkspaceWebhookEventType</h2>
 <!-- backwards compatibility -->
 <a id="schemaworkspacewebhookeventtype"></a>
@@ -148507,6 +155284,7 @@ Resource types that can be shared in the workspace. The name always need to matc
 |usage_type|ConvAI Alerting|
 |usage_type|Flows|
 |usage_type|Dubbing|
+|usage_type|Support Tickets|
 
 <h2 id="tocS_ZendeskPlatformMetadata">ZendeskPlatformMetadata</h2>
 <!-- backwards compatibility -->

@@ -29,64 +29,71 @@ const DocumentSplitPageRangeSchema = z
   })
   .openapi('DocumentSplitPageRange')
 
-const DocumentSplitCreateRequestManualSchema = z
-  .object({
-    split_type: z
-      .literal('manual')
-      .exactOptional()
-      .openapi({
-        description: 'Discriminator. Must be `manual` for this variant.',
-        example: 'manual',
-      }),
-    version: z
-      .literal('v_1')
-      .exactOptional()
-      .openapi({
-        description:
-          'The version of the manual split input format. Omitted or `v_1` is the\nlegacy `split_definition` format. Existing clients may omit this field.',
-        example: 'v_1',
-      }),
-    split_definition: z
-      .array(DocumentSplitPageRangeSchema)
-      .min(1)
-      .exactOptional()
-      .openapi({
-        description:
-          'Page ranges that define the split. Each entry produces one output file\ncontaining the inclusive page range `[start, end]`.',
-        example: [
-          { start: 1, end: 5 },
-          { start: 6, end: 14 },
-        ],
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .union([
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'prompt')) {
-                  ctx.addIssue({ code: 'custom' })
+const DocumentSplitCreateRequestManualSchema = (() => {
+  const Schema = z
+    .object({
+      split_type: z
+        .literal('manual')
+        .openapi({
+          description: 'Discriminator. Must be `manual` for this variant.',
+          example: 'manual',
+        }),
+      version: z
+        .literal('v_1')
+        .exactOptional()
+        .openapi({
+          description:
+            'The version of the manual split input format. Omitted or `v_1` is the\nlegacy `split_definition` format. Existing clients may omit this field.',
+          example: 'v_1',
+        }),
+      split_definition: z
+        .array(DocumentSplitPageRangeSchema)
+        .min(1)
+        .openapi({
+          description:
+            'Page ranges that define the split. Each entry produces one output file\ncontaining the inclusive page range `[start, end]`.',
+          example: [
+            { start: 1, end: 5 },
+            { start: 6, end: 14 },
+          ],
+        }),
+    })
+    .openapi({ required: ['split_type', 'split_definition'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .union([
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'prompt')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['prompt'] }),
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'page_selection')) {
-                  ctx.addIssue({ code: 'custom' })
+              })
+              .openapi({ required: ['prompt'] }),
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'page_selection')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['page_selection'] }),
-        ])
-        .safeParse(val).success,
-  )
+              })
+              .openapi({ required: ['page_selection'] }),
+          ])
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'Validation rules for creating a Document Split job using caller-supplied page\nranges.',
@@ -204,53 +211,61 @@ const DocumentSplitPageSelectionSchema = z
   })
   .openapi('DocumentSplitPageSelection')
 
-const DocumentSplitCreateRequestPageSelectionSchema = z
-  .object({
-    split_type: z
-      .literal('page_selection')
-      .exactOptional()
-      .openapi({
-        description: 'Discriminator. Must be `page_selection` for this variant.',
-        example: 'page_selection',
-      }),
-    version: z
-      .literal('v_2')
-      .exactOptional()
-      .openapi({
-        description:
-          'The version of the page selection input format. Optional. When provided\nmust be `v_2`.',
-        example: 'v_2',
-      }),
-    page_selection: DocumentSplitPageSelectionSchema.exactOptional(),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .union([
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'prompt')) {
-                  ctx.addIssue({ code: 'custom' })
+const DocumentSplitCreateRequestPageSelectionSchema = (() => {
+  const Schema = z
+    .object({
+      split_type: z
+        .literal('page_selection')
+        .openapi({
+          description: 'Discriminator. Must be `page_selection` for this variant.',
+          example: 'page_selection',
+        }),
+      version: z
+        .literal('v_2')
+        .exactOptional()
+        .openapi({
+          description:
+            'The version of the page selection input format. Optional. When provided\nmust be `v_2`.',
+          example: 'v_2',
+        }),
+      page_selection: DocumentSplitPageSelectionSchema,
+    })
+    .openapi({ required: ['split_type', 'page_selection'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .union([
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'prompt')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['prompt'] }),
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'split_definition')) {
-                  ctx.addIssue({ code: 'custom' })
+              })
+              .openapi({ required: ['prompt'] }),
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'split_definition')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['split_definition'] }),
-        ])
-        .safeParse(val).success,
-  )
+              })
+              .openapi({ required: ['split_definition'] }),
+          ])
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'Validation rules for creating a Document Split job using non-linear page\nselections. Each item produces one output file from the declared page\nsegments.',
@@ -261,52 +276,59 @@ const DocumentSplitCreateRequestPageSelectionSchema = z
   })
   .openapi('DocumentSplitCreateRequestPageSelection')
 
-const DocumentSplitCreateRequestSmartSchema = z
-  .object({
-    split_type: z
-      .literal('smart')
-      .exactOptional()
-      .openapi({
-        description: 'Discriminator. Must be `smart` for this variant.',
-        example: 'smart',
-      }),
-    prompt: z
-      .string()
-      .min(1)
-      .exactOptional()
-      .openapi({
-        description: 'A natural language prompt that guides automatic page range detection.',
-        example: 'Split this contract into one file per signed section.',
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .union([
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'split_definition')) {
-                  ctx.addIssue({ code: 'custom' })
+const DocumentSplitCreateRequestSmartSchema = (() => {
+  const Schema = z
+    .object({
+      split_type: z
+        .literal('smart')
+        .openapi({
+          description: 'Discriminator. Must be `smart` for this variant.',
+          example: 'smart',
+        }),
+      prompt: z
+        .string()
+        .min(1)
+        .openapi({
+          description: 'A natural language prompt that guides automatic page range detection.',
+          example: 'Split this contract into one file per signed section.',
+        }),
+    })
+    .openapi({ required: ['split_type', 'prompt'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .union([
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'split_definition')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['split_definition'] }),
-          z
-            .unknown()
-            .superRefine((val, ctx) => {
-              if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                if (!Object.hasOwn(val, 'page_selection')) {
-                  ctx.addIssue({ code: 'custom' })
+              })
+              .openapi({ required: ['split_definition'] }),
+            z
+              .unknown()
+              .superRefine((val, ctx) => {
+                if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                  if (!Object.hasOwn(val, 'page_selection')) {
+                    ctx.addIssue({ code: 'custom' })
+                  }
                 }
-              }
-            })
-            .openapi({ required: ['page_selection'] }),
-        ])
-        .safeParse(val).success,
-  )
+              })
+              .openapi({ required: ['page_selection'] }),
+          ])
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'Validation rules for creating a Document Split job using Box-generated page\nranges guided by a caller-supplied prompt.',
