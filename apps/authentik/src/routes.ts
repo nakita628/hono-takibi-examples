@@ -681,6 +681,7 @@ const ContextualFlowInfoSchema = z
     cancel_url: z.string(),
     layout: ContextualFlowInfoLayoutEnumSchema,
     messages: z.array(FlowMessageSchema).exactOptional(),
+    continuous_login_hold: z.boolean().exactOptional(),
   })
   .openapi({
     description: 'Contextual flow information for a challenge',
@@ -3054,6 +3055,7 @@ const RedirectChallengeSchema = z
     response_errors: z.record(z.string(), z.array(ErrorDetailSchema)).exactOptional(),
     to: z.string(),
     final_redirect: z.boolean().default(false).exactOptional(),
+    continuous_login_hold: z.boolean().exactOptional(),
   })
   .openapi({ description: 'Challenge type to redirect the client', required: ['to'] })
   .openapi('RedirectChallenge')

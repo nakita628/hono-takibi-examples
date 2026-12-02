@@ -224,7 +224,7 @@ const MemoryConfigSchema = z
     mergeable: z.boolean().default(false).exactOptional(),
     hotplug_method: z
       .enum(['Acpi', 'VirtioMem'])
-      .default('Acpi')
+      .default('VirtioMem')
       .exactOptional()
       .openapi({
         description:
@@ -780,7 +780,7 @@ const PlatformConfigSchema = z
     system_sku_number: z.string().exactOptional(),
     chassis_asset_tag: z.string().exactOptional(),
     sev_snp: z.boolean().default(false).exactOptional(),
-    iommufd: z.boolean().default(false).exactOptional(),
+    iommufd: z.boolean().default(true).exactOptional(),
     vfio_p2p_dma: z.boolean().default(true).exactOptional(),
   })
   .openapi({ required: [] })

@@ -1,0 +1,105 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-02",
+    "generated": true,
+    "config": "9bc176ccdd64ba2e18c190061fac5cc4313eccc6ac1879791eb0a57f26388c0e",
+    "sources": {
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/apis/builder_config.yaml": {
+        "etag": "W/\"6fe2996710abc91d6b5a09c66621b3faddd0dca5a59ced6c8445ab99c8a6b5bb\"",
+        "sha256": "982bb9096d507538f3cfa113b7454fb76646f7795c7a4b654cd1f25345bcecc5"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/apis/fee_recipient.yaml": {
+        "etag": "W/\"5d92492cb9d13a368fff7e62ac0b9532f1dde6cb3e70bc14a51b19f017d3dc80\"",
+        "sha256": "bcae936bc56c51dab33e8360cb5c94322c2e2fd8236959eafcb64746ec1db72b"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/apis/gas_limit.yaml": {
+        "etag": "W/\"db645274d87ea9a7eaf6548ddd3e651be60daf684569521b957ec8d6078b77f6\"",
+        "sha256": "848a7a362b063ffa6efaf32a5623caf92f6510cbab0b4bc465e902448da6c01f"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/apis/graffiti.yaml": {
+        "etag": "W/\"20c92f3f9043d94c96bad5fbc6e5e2ce9aa3213e6fcbd75e74330a44b77a9633\"",
+        "sha256": "6d91647d130f1fdec8c0225d0e9066677d092ec30ad7443fa2338ae20e0d1d1e"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/apis/local_keystores.yaml": {
+        "etag": "W/\"7313e310a6ddb35cc26535c61577adb79c0c7f07cba624bbb70607de768c05fe\"",
+        "sha256": "1e660fac2bdc4892129fc21af88b707f87ecd55b9327b7cca1446144bbea8b89"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/apis/remote_keystores.yaml": {
+        "etag": "W/\"afd438bb082379d0451fcea5c57d229ae5b6de5c959d689894cdb2951d7bcc57\"",
+        "sha256": "0b9ca7e96f1f1de62e82a9f091d07db42e5567e4ba71aba831c19da6f20af426"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/apis/voluntary_exit.yaml": {
+        "etag": "W/\"4e97d98115141beeca6f5b3f45028ec868f3db34390c76acbab86b7b9a33ea55\"",
+        "sha256": "af3c23e68063063a9263cb23d6d3fb84a99c8a247178a08372bbf50865d9f49f"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/keymanager-oapi.yaml": {
+        "etag": "W/\"a1a3ae89e4f7dac591e61e571674d3f0280f2cb575f36aa470473e571a69913b\"",
+        "sha256": "5451d2f76b1821aec18a1046d33a078606bd6845fe2bda0142f3c7c7570115ea"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/builder_entry.yaml": {
+        "etag": "W/\"3ed0d6a4536c8e490c2b2f915237b4d509e85941b5284729bfd48e1e894a86de\"",
+        "sha256": "cf18805f79084fb6f0d37f73ed8290506b32bc08ea3d9b2886227a0407974507"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/error_response.yaml": {
+        "etag": "W/\"301d74b0ee1b7b8fe4eeacdb969b7dedf1477ed2d01d7bc28bcb17bcba6c7028\"",
+        "sha256": "f9f6c0000e1c42ff023992e5a1ce37e71d584e03aa2a86abf6c31c716fe2b43f"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/eth_address.yaml": {
+        "etag": "W/\"84fbeb0fcbd1ec0a65edd101f014ed6a63b9dd5380d1f7d0f41937504b3e6a6d\"",
+        "sha256": "06021c484622c97b6c7364f3640ddd027ec82c22881a671c49b7a49ff8c7c7e2"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/fee_recipient.yaml": {
+        "etag": "W/\"21e5b0ba4456278af4d62a69f81d6eeeac68dce0ae98fd8e39b118b4bce810ae\"",
+        "sha256": "38ded64665a448134760d956161b289756f401cd41fb5a53c636b748a7ed2cc6"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/gas_limit.yaml": {
+        "etag": "W/\"c7100ee54b2f61d9a28a945a5f639c5695ac9134bf8df5aba90d25a52ea55465\"",
+        "sha256": "d5223a79be231e468768840a40456d7f081e43e0bf17d0e4618fc03d5de2dcca"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/graffiti.yaml": {
+        "etag": "W/\"a0084b221deaa95e227258f85275ec3b3ef511dc0044f9a738de6a334e1b1daf\"",
+        "sha256": "616df907a8668c844c540484bb9800750a74d3875b5ce3ec39b717002f5cb209"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/import_remote_signer_definition.yaml": {
+        "etag": "W/\"452b0ddc165fa193cd9b7787367960c343bd1122444f2f45e275172ff781b025\"",
+        "sha256": "a26265e3030e300c8e2b389f063c56eb099dd4f3e01834ef9f2a546a48020aee"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/keystore.yaml": {
+        "etag": "W/\"87e284824a03949a36b14f2bf7b744511118fd32588768695f1387e0f3a906bd\"",
+        "sha256": "fc0c39534425b8f18a1219427ecdee8bbbea4ce953e0b7a1595c7f964d03c60d"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/public_key.yaml": {
+        "etag": "W/\"a5ea8dc3740d7dc3a05291cb81c2579053d5e12b24c14acfdd72f9a9147be531\"",
+        "sha256": "95b35ac567917e661cab2ab024476818b5b1ed69bcd259fb4b0c33dec6df7300"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/signature.yaml": {
+        "etag": "W/\"663ee2de3657ffc74d66566d9dbc80f760a9b173fb61064d2f80354ca3240fd5\"",
+        "sha256": "6527bb5181b89f6a0f5c547908a4c534413cc17fbce36ce4c9fb5e3576ef6367"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/signer_definition.yaml": {
+        "etag": "W/\"3abc48e45155b39af0600f46177edb18baea0b7c8c31bd252434be6875c42482\"",
+        "sha256": "9e57ea0463c984205df51d2466410526823a665e6e63344be1ba751bce7033ea"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/slashing_protection.yaml": {
+        "etag": "W/\"75a44b23d44727d187533ff82818a5f7510e2093f498ae28025e50d40c00d643\"",
+        "sha256": "1daffd5021402167d25712c2cc2cb2e27d3504befe87441bd516d3ce61d35aee"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/uint.yaml": {
+        "etag": "W/\"4651ba4a11a5c2cd6fb3ac4d2f83529c11838c45e388773abb805dac7340a95e\"",
+        "sha256": "951f748a7a5d104520974468cc79791e5c607ae174780a223edfabced8608006"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/url.yaml": {
+        "etag": "W/\"d2617dba6aea5f4d6932e74e0e7db9c5eb1a9d69310f982d31df6a469d906140\"",
+        "sha256": "350862473252539814f5a4a1182ae86bb6120ac4e0897b7725a80069c0cfe08a"
+      },
+      "https://raw.githubusercontent.com/ethereum/keymanager-APIs/master/types/voluntary_exit.yaml": {
+        "etag": "W/\"83e775a77d3d366d21b19b76751b444aa4ac5fccb4b96449703d063ae6169494\"",
+        "sha256": "0e8f8f29f7013e37f4dff5c7efbabb930df554ed54ff7cd0c394824e43159b1c"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

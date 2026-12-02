@@ -123,7 +123,7 @@ curl http://localhost/api/v1/vm.info \
       "hotplug_size": 0,
       "hotplugged_size": 0,
       "mergeable": false,
-      "hotplug_method": "Acpi",
+      "hotplug_method": "VirtioMem",
       "shared": false,
       "hugepages": false,
       "hugepage_size": 0,
@@ -437,7 +437,7 @@ curl http://localhost/api/v1/vm.info \
       "system_sku_number": "string",
       "chassis_asset_tag": "string",
       "sev_snp": false,
-      "iommufd": false,
+      "iommufd": true,
       "vfio_p2p_dma": true
     },
     "tpm": {
@@ -628,7 +628,7 @@ curl http://localhost/api/v1/vm.create \
       "hotplug_size": 0,
       "hotplugged_size": 0,
       "mergeable": false,
-      "hotplug_method": "Acpi",
+      "hotplug_method": "VirtioMem",
       "shared": false,
       "hugepages": false,
       "hugepage_size": 0,
@@ -942,7 +942,7 @@ curl http://localhost/api/v1/vm.create \
       "system_sku_number": "string",
       "chassis_asset_tag": "string",
       "sev_snp": false,
-      "iommufd": false,
+      "iommufd": true,
       "vfio_p2p_dma": true
     },
     "tpm": {
@@ -997,7 +997,7 @@ curl http://localhost/api/v1/vm.create \
     "hotplug_size": 0,
     "hotplugged_size": 0,
     "mergeable": false,
-    "hotplug_method": "Acpi",
+    "hotplug_method": "VirtioMem",
     "shared": false,
     "hugepages": false,
     "hugepage_size": 0,
@@ -1311,7 +1311,7 @@ curl http://localhost/api/v1/vm.create \
     "system_sku_number": "string",
     "chassis_asset_tag": "string",
     "sev_snp": false,
-    "iommufd": false,
+    "iommufd": true,
     "vfio_p2p_dma": true
   },
   "tpm": {
@@ -3291,7 +3291,7 @@ Virtual Machine Monitor information
       "hotplug_size": 0,
       "hotplugged_size": 0,
       "mergeable": false,
-      "hotplug_method": "Acpi",
+      "hotplug_method": "VirtioMem",
       "shared": false,
       "hugepages": false,
       "hugepage_size": 0,
@@ -3605,7 +3605,7 @@ Virtual Machine Monitor information
       "system_sku_number": "string",
       "chassis_asset_tag": "string",
       "sev_snp": false,
-      "iommufd": false,
+      "iommufd": true,
       "vfio_p2p_dma": true
     },
     "tpm": {
@@ -3913,7 +3913,7 @@ Payloads to boot in guest
     "hotplug_size": 0,
     "hotplugged_size": 0,
     "mergeable": false,
-    "hotplug_method": "Acpi",
+    "hotplug_method": "VirtioMem",
     "shared": false,
     "hugepages": false,
     "hugepage_size": 0,
@@ -4227,7 +4227,7 @@ Payloads to boot in guest
     "system_sku_number": "string",
     "chassis_asset_tag": "string",
     "sev_snp": false,
-    "iommufd": false,
+    "iommufd": true,
     "vfio_p2p_dma": true
   },
   "tpm": {
@@ -4549,7 +4549,7 @@ Virtual IOMMU the device is attached to.
   "system_sku_number": "string",
   "chassis_asset_tag": "string",
   "sev_snp": false,
-  "iommufd": false,
+  "iommufd": true,
   "vfio_p2p_dma": true
 }
 ```
@@ -4628,7 +4628,7 @@ Virtual IOMMU the device is attached to.
   "hotplug_size": 0,
   "hotplugged_size": 0,
   "mergeable": false,
-  "hotplug_method": "Acpi",
+  "hotplug_method": "VirtioMem",
   "shared": false,
   "hugepages": false,
   "hugepage_size": 0,

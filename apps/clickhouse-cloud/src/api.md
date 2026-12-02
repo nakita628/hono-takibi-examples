@@ -7,7 +7,7 @@ Base URLs:
 * <a href="https://api.clickhouse.cloud">https://api.clickhouse.cloud</a>
 
 Email: <a href="mailto:support@clickhouse.com">ClickHouse Support</a> 
-Web: <a href="https://clickhouse.com/docs/en/cloud/manage/openapi?referrer=openapi-1513344">ClickHouse Support</a> 
+Web: <a href="https://clickhouse.com/docs/en/cloud/manage/openapi?referrer=openapi-1513496">ClickHouse Support</a> 
 
 # Authentication
 
@@ -27515,7 +27515,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `POST /v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint`
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Creates the AWS private endpoint service of a Postgres service. Creation takes about 5 to 10 minutes: `state` is `creating` until the service is `available`. A VPC endpoint can connect only after its ID is approved with the update endpoint. Returns 409 if the service already has a private endpoint. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Creates the AWS private endpoint service of a Postgres service. Creation takes about 5 to 10 minutes: `state` is `creating` until the service is `available`. A VPC endpoint can connect only after its ID is approved with the update endpoint. Returns 409 if the service already has a private endpoint. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled. Available on the Scale and Enterprise plans; Basic organizations get a 403.
 
 > Body parameter
 
@@ -27750,7 +27750,7 @@ curl https://api.clickhouse.cloud/v1/organizations/497f6eca-6276-4993-bfeb-53cbb
 
 `PATCH /v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint`
 
-**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Approves VPC endpoints by ID and sets the supported regions. At least one of `allowedVpcEndpoints` and `supportedRegions` is required, and each one provided replaces the existing list in full, so include every entry to keep. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled.
+**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Approves VPC endpoints by ID and sets the supported regions. At least one of `allowedVpcEndpoints` and `supportedRegions` is required, and each one provided replaces the existing list in full, so include every entry to keep. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled. Available on the Scale and Enterprise plans; Basic organizations get a 403.
 
 > Body parameter
 

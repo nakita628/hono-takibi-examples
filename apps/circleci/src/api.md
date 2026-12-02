@@ -4250,6 +4250,8 @@ curl https://circleci.com/api/v2/project/gh/CircleCI-Public/api-preview-docs/pip
 
 `POST /project/{provider}/{organization}/{project}/pipeline/run`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server. To trigger a pipeline on Server, use [Trigger a new pipeline](https://circleci.com/docs/api/v2/index.html#tag/Pipeline/operation/triggerPipeline).
+
 Trigger a pipeline given a pipeline definition ID. Currently only supported for pipeline definitions where `config_source.provider` is `github_app`, `github_server`, `github_oauth`, or `bitbucket_oauth`.
 
 The slash-separated project slug is shown in Project Settings > Overview.
@@ -4702,6 +4704,8 @@ curl https://circleci.com/api/v2/jobs/fbb79891-2e30-4f51-b447-ce3a32f349fc \
 ```
 
 `GET /jobs/{job_id}`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server. To get job details on Server, use `GET /project/{project-slug}/job/{job-number}`.
 
 Gets a job's metadata by its unique ID, including its name, job number, type, status, and associated resource IDs.
 
@@ -7181,6 +7185,8 @@ api_key_header, bearer_auth, basic_auth, api_key_query
 
 <h1 id="circleci-api-deploy">Deploy</h1>
 
+**CircleCI Server:** These endpoints are not available on CircleCI Server.
+
 Endpoints related to deploy management.
 
 ## List Environments
@@ -7196,6 +7202,8 @@ curl 'https://circleci.com/api/v2/deploy/environments?org-id=b9291e0d-a11e-41fb-
 ```
 
 `GET /deploy/environments`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Allows listing environments for a given organization ID.
 
@@ -7304,6 +7312,8 @@ curl https://circleci.com/api/v2/deploy/environments/1c23d2cb-07b1-4a28-8af3-e36
 
 `GET /deploy/environments/{environment_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Allows getting an environment for a given environment ID.
 
 <h3 id="get-environment-parameters">Parameters</h3>
@@ -7403,6 +7413,8 @@ curl 'https://circleci.com/api/v2/deploy/components?org-id=b9291e0d-a11e-41fb-85
 ```
 
 `GET /deploy/components`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Allows for listing of components for a given organization ID.
 
@@ -7513,6 +7525,8 @@ curl https://circleci.com/api/v2/deploy/components/b9291e0d-a11e-41fb-8517-c5453
 
 `GET /deploy/components/{component_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Get the details of a component by ID.
 
 <h3 id="get-component-parameters">Parameters</h3>
@@ -7614,6 +7628,8 @@ curl https://circleci.com/api/v2/deploy/components/b9291e0d-a11e-41fb-8517-c5453
 
 `GET /deploy/components/{component_id}/versions`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 List the versions for a component.
 
 <h3 id="list-component-versions-parameters">Parameters</h3>
@@ -7706,6 +7722,8 @@ api_key_header, bearer_auth, basic_auth, api_key_query
 
 <h1 id="circleci-api-otel">OTel</h1>
 
+**CircleCI Server:** These endpoints are not available on CircleCI Server.
+
 [__EXPERIMENTAL__] Endpoints related to managing OpenTelemetry exporter configurations.
 
 ## 🧪 List OTLP exporters
@@ -7721,6 +7739,8 @@ curl 'https://circleci.com/api/v2/otel/exporters?org-id=b9291e0d-a11e-41fb-8517-
 ```
 
 `GET /otel/exporters`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 [__EXPERIMENTAL__] Returns a list of OTLP exporter configurations for the given organization.
 
@@ -7851,6 +7871,8 @@ curl https://circleci.com/api/v2/otel/exporters \
 ```
 
 `POST /otel/exporters`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 [__EXPERIMENTAL__] Creates a new OTLP exporter configuration for the given organization. A maximum of 5 exporter configurations are allowed per organization.
 
@@ -7997,6 +8019,8 @@ curl https://circleci.com/api/v2/otel/exporters/497f6eca-6276-4993-bfeb-53cbbbba
 
 `DELETE /otel/exporters/{otel_exporter_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 [__EXPERIMENTAL__] Deletes an OTLP exporter configuration by ID.
 
 <h3 id="-delete-an-otlp-exporter-parameters">Parameters</h3>
@@ -8082,6 +8106,8 @@ api_key_header, bearer_auth, basic_auth, api_key_query
 
 <h1 id="circleci-api-pipeline-definition">Pipeline Definition</h1>
 
+**CircleCI Server:** These endpoints are not available on CircleCI Server.
+
 Endpoints related to creating and managing pipeline definitions.
 
 ## List pipeline definitions
@@ -8097,6 +8123,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/p
 ```
 
 `GET /projects/{project_id}/pipeline-definitions`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 List all pipeline definitions for a given project. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
@@ -8243,6 +8271,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/p
 ```
 
 `POST /projects/{project_id}/pipeline-definitions`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Create a pipeline definition for a given project. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
@@ -8415,6 +8445,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/p
 
 `GET /projects/{project_id}/pipeline-definitions/{pipeline_definition_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Get details for a pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app`, `github_server`, `github_oauth`, `bitbucket_oauth` or `gitlab`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
 <h3 id="get-pipeline-definition-parameters">Parameters</h3>
@@ -8540,6 +8572,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/p
 
 `DELETE /projects/{project_id}/pipeline-definitions/{pipeline_definition_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Delete pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
 <h3 id="delete-pipeline-definition-parameters">Parameters</h3>
@@ -8660,6 +8694,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/p
 ```
 
 `PATCH /projects/{project_id}/pipeline-definitions/{pipeline_definition_id}`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Update pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
@@ -10070,6 +10106,8 @@ api_key_header, bearer_auth, basic_auth, api_key_query
 
 <h1 id="circleci-api-rollback">Rollback</h1>
 
+**CircleCI Server:** These endpoints are not available on CircleCI Server.
+
 Endpoints related to creating and managing a rollback.
 
 ## Rollback a project
@@ -10099,6 +10137,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/r
 ```
 
 `POST /projects/{project_id}/rollback`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Performs a rollback operation by triggering a rollback pipeline.
 
@@ -10220,6 +10260,8 @@ api_key_header, bearer_auth, basic_auth, api_key_query
 
 <h1 id="circleci-api-trigger">Trigger</h1>
 
+**CircleCI Server:** These endpoints are not available on CircleCI Server.
+
 Endpoints related to creating and managing triggers.
 
 ## List pipeline definition triggers
@@ -10235,6 +10277,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/p
 ```
 
 `GET /projects/{project_id}/pipeline-definitions/{pipeline_definition_id}/triggers`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 List all triggers for a given pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_oauth`, `github_app`, `github_server`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
@@ -10381,6 +10425,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/p
 ```
 
 `POST /projects/{project_id}/pipeline-definitions/{pipeline_definition_id}/triggers`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Create a trigger for a given pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_oauth`, `github_app`, `github_server`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
@@ -10537,6 +10583,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/t
 
 `GET /projects/{project_id}/triggers/{trigger_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Get details for a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
 <h3 id="get-trigger-parameters">Parameters</h3>
@@ -10669,6 +10717,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/t
 
 `DELETE /projects/{project_id}/triggers/{trigger_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Delete a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
 <h3 id="delete-trigger-parameters">Parameters</h3>
@@ -10795,6 +10845,8 @@ curl https://circleci.com/api/v2/projects/39723015-b399-4601-9ff6-bd1bfbed8fa8/t
 ```
 
 `PATCH /projects/{project_id}/triggers/{trigger_id}`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Update a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.
 
@@ -10972,6 +11024,8 @@ api_key_header, bearer_auth, basic_auth, api_key_query
 
 <h1 id="circleci-api-usage">Usage</h1>
 
+**CircleCI Server:** These endpoints are not available on CircleCI Server.
+
 Endpoints related to organization usage exports.
 
 The Usage API is an API provided by CircleCI to customers to access all of their usage data on CircleCI. It contains all the metadata (org, project, pipeline, workflow, and job dimensions) as well as credit consumption data. It is provided at the near lowest level of granularity (at the job run level).
@@ -11069,6 +11123,8 @@ curl https://circleci.com/api/v2/organizations/b9291e0d-a11e-41fb-8517-c545388b5
 ```
 
 `POST /organizations/{org_id}/usage_export_job`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server. On Server 4.8 and later, requests return a 500 error.
 
 Submits a request to create a usage export for an organization.
 
@@ -11211,6 +11267,8 @@ curl https://circleci.com/api/v2/organizations/b9291e0d-a11e-41fb-8517-c545388b5
 ```
 
 `GET /organizations/{org_id}/usage_export_job/{usage_export_job_id}`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server. On Server 4.8 and later, requests return a 500 error.
 
 Gets a usage export for an organization.
 
@@ -12523,7 +12581,9 @@ curl https://circleci.com/api/v2/project/gh%2FCircleCI-Public%2Fapi-preview-docs
 
 `GET /project/{project-slug}/schedule`
 
-For a given project, returns all schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions. Does not return schedule triggers associated with GitHub App pipelines. To fetch schedule triggers associated with GitHub App pipelines, use the [List pipeline definition triggers](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/listPipelineDefinitionTriggers] endpoint.
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
+For a given project, returns all schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions. Does not return schedule triggers associated with GitHub App pipelines. To fetch schedule triggers associated with GitHub App pipelines, use the [List pipeline definition triggers](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/listPipelineDefinitionTriggers) endpoint.
 
 <h3 id="list-schedule-triggers-parameters">Parameters</h3>
 
@@ -12723,6 +12783,8 @@ curl https://circleci.com/api/v2/project/gh%2FCircleCI-Public%2Fapi-preview-docs
 ```
 
 `POST /project/{project-slug}/schedule`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Creates a schedule and returns the created schedule. Available only on organizations of type `bitbucket` and `github`, and for the latter will exclusively create schedule triggers associated with the GitHub OAuth pipeline definition. For projects of type `circleci`, or to create schedule triggers for GitHub App pipeline definitions, use the [Create trigger](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/createTrigger) endpoint.
 
@@ -12987,6 +13049,8 @@ curl https://circleci.com/api/v2/schedule/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
 
 `GET /schedule/{schedule-id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Get a schedule by id.
 
 <h3 id="get-a-schedule-by-id-available-only-on-schedules-associated-with-github-oauth-or-bitbucket-cloud-pipeline-definitions-parameters">Parameters</h3>
@@ -13155,6 +13219,8 @@ curl https://circleci.com/api/v2/schedule/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
 
 `DELETE /schedule/{schedule-id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Deletes a schedule by ID. Available only on schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions.
 
 <h3 id="delete-a-schedule-parameters">Parameters</h3>
@@ -13246,6 +13312,8 @@ curl https://circleci.com/api/v2/schedule/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
 ```
 
 `PATCH /schedule/{schedule-id}`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Updates a schedule and returns the updated schedule. Available only on schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions. To update schedule triggers for GitHub App pipeline definitions, use the [Update trigger](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/updateTrigger) endpoint.
 
@@ -13486,6 +13554,8 @@ curl https://circleci.com/api/v2/organizations/b9291e0d-a11e-41fb-8517-c545388b5
 
 `GET /organizations/{org_id}/groups`
 
+**CircleCI Server:** Use this endpoint to get the ID of a security group (a GitHub Enterprise team) for a context restriction. Pass the returned `id` as `restriction_value`, with `restriction_type` set to `group`, to [Create context restriction](https://circleci.com/docs/api/v2/index.html#tag/Context/operation/createContextRestriction).
+
 Get all the groups in an organization.
 
 <h3 id="groups-in-an-organization-parameters">Parameters</h3>
@@ -13595,6 +13665,8 @@ curl https://circleci.com/api/v2/organizations/b9291e0d-a11e-41fb-8517-c545388b5
 ```
 
 `POST /organizations/{org_id}/groups`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Create a new group under the organization. Currently only supported for standalone organizations.
 
@@ -13745,6 +13817,8 @@ curl https://circleci.com/api/v2/organizations/b9291e0d-a11e-41fb-8517-c545388b5
 
 `GET /organizations/{org_id}/groups/{group_id}`
 
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
+
 Get details for a group in an organization. Currently only supported for standalone organizations.
 
 <h3 id="a-group-in-an-organization-parameters">Parameters</h3>
@@ -13838,6 +13912,8 @@ curl https://circleci.com/api/v2/organizations/b9291e0d-a11e-41fb-8517-c545388b5
 ```
 
 `DELETE /organizations/{org_id}/groups/{group_id}`
+
+**CircleCI Server:** This endpoint is not available on CircleCI Server.
 
 Delete a group in an organization. This will remove all members from the group as well, and the subsequent role grants tied to the group. Currently only supported for standalone organizations.
 

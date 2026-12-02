@@ -1,4 +1,4 @@
-type Application = { name: string; url?: string | undefined }
+type Application = { name: string; url?: string }
 type ApplicationOutput = {
   data: {
     name: string
@@ -8,8 +8,8 @@ type ApplicationOutput = {
     createdAt: string
     updatedAt: string
     version: string
-    tenantId?: string | undefined
-    lockedBy?: { [x: string]: unknown } | undefined
+    tenantId?: string
+    lockedBy?: { [key: string]: unknown }
   }
 }
 type DeploymentOutput = { data: { _id: string; status: 'SUCCESS' | 'FAILURE'; appUrl: string } }
@@ -24,119 +24,109 @@ type ApplicationSearch = {
     createdAt: string
     updatedAt: string
     version: string
-    tenantId?: string | undefined
-    lockedBy?: { [x: string]: unknown } | undefined
+    tenantId?: string
+    lockedBy?: { [key: string]: unknown }
   }[]
 }
 type ExecuteQuery = {
-  parameters?: { [x: string]: { [x: string]: unknown } } | undefined
-  pagination?: { page?: string | undefined; limit?: number | undefined } | undefined
+  parameters?: { [key: string]: any }
+  pagination?: { page?: string; limit?: number }
 }
 type ExecuteQueryOutput = {
-  data: { [x: string]: unknown }[]
-  extra?: { headers?: { [x: string]: unknown } | undefined; raw?: string | undefined } | undefined
-  pagination?: { [x: string]: unknown } | undefined
+  data: { [key: string]: unknown }[]
+  extra?: { headers?: { [key: string]: unknown }; raw?: string }
+  pagination?: { [key: string]: unknown }
 }
 type QuerySearch = {
   data: {
     _id: string
-    datasourceId?: string | undefined
-    parameters?: string[] | undefined
-    fields?: { [x: string]: unknown } | undefined
-    queryVerb?: 'create' | 'read' | 'update' | 'delete' | undefined
+    datasourceId?: string
+    parameters?: string[]
+    fields?: { [key: string]: unknown }
+    queryVerb?: 'create' | 'read' | 'update' | 'delete'
     name: string
-    schema: { [x: string]: unknown }
-    transformer?: string | undefined
-    readable?: boolean | undefined
+    schema: { [key: string]: unknown }
+    transformer?: string
+    readable?: boolean
   }[]
 }
 type RolesAssign = {
-  appBuilder?: { appId: string } | undefined
-  builder?: boolean | undefined
-  admin?: boolean | undefined
-  role?: { roleId: string; appId: string } | undefined
+  appBuilder?: { appId: string }
+  builder?: boolean
+  admin?: boolean
+  role?: { roleId: string; appId: string }
   userIds: string[]
 }
 type RolesOutput = { data: { userIds: string[] } }
 type RolesUnAssign = {
-  appBuilder?: { appId: string } | undefined
-  builder?: boolean | undefined
-  admin?: boolean | undefined
-  role?: { roleId: string; appId: string } | undefined
+  appBuilder?: { appId: string }
+  builder?: boolean
+  admin?: boolean
+  role?: { roleId: string; appId: string }
   userIds: string[]
 }
-type Row = { [x: string]: { [x: string]: unknown } }
+type Row = { [key: string]: any }
 type RowOutput = { data: { _id: string; tableId: string } }
 type RowSearch = {
   query: {
-    allOr?: boolean | undefined
-    string?: { [x: string]: string } | undefined
-    fuzzy?: { [x: string]: unknown } | undefined
-    range?: { [x: string]: unknown } | undefined
-    equal?: { [x: string]: unknown } | undefined
-    notEqual?: { [x: string]: unknown } | undefined
-    empty?: { [x: string]: unknown } | undefined
-    notEmpty?: { [x: string]: unknown } | undefined
-    oneOf?: { [x: string]: unknown } | undefined
-    contains?: { [x: string]: unknown } | undefined
-    notContains?: { [x: string]: unknown } | undefined
-    containsAny?: { [x: string]: unknown } | undefined
+    allOr?: boolean
+    string?: { [key: string]: string }
+    fuzzy?: { [key: string]: unknown }
+    range?: { [key: string]: unknown }
+    equal?: { [key: string]: unknown }
+    notEqual?: { [key: string]: unknown }
+    empty?: { [key: string]: unknown }
+    notEmpty?: { [key: string]: unknown }
+    oneOf?: { [key: string]: unknown }
+    contains?: { [key: string]: unknown }
+    notContains?: { [key: string]: unknown }
+    containsAny?: { [key: string]: unknown }
   }
-  paginate?: boolean | undefined
-  bookmark?: string | number | undefined
-  limit?: number | undefined
-  sort?:
-    | {
-        order?: 'ascending' | 'descending' | undefined
-        column?: string | undefined
-        type?: 'string' | 'number' | undefined
-      }
-    | undefined
+  paginate?: boolean
+  bookmark?: string | number
+  limit?: number
+  sort?: { order?: 'ascending' | 'descending'; column?: string; type?: 'string' | 'number' }
 }
 type SearchOutput = {
-  data: { [x: string]: unknown }[]
-  bookmark?: string | number | undefined
-  hasNextPage?: boolean | undefined
+  data: { [key: string]: unknown }[]
+  bookmark?: string | number
+  hasNextPage?: boolean
 }
 type Table = {
   name: string
-  primaryDisplay?: string | undefined
+  primaryDisplay?: string
   schema: {
-    [x: string]:
+    [key: string]:
       | {
-          type?: 'link' | undefined
-          constraints?:
-            | {
-                type?: string | undefined
-                presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                inclusion?: unknown[] | undefined
-              }
-            | undefined
-          name?: string | undefined
-          autocolumn?: boolean | undefined
-          width?: number | undefined
-          fieldName?: string | undefined
-          tableId?: string | undefined
-          relationshipType?: 'one-to-many' | 'many-to-one' | 'many-to-many' | undefined
-          through?: string | undefined
-          foreignKey?: string | undefined
-          throughFrom?: string | undefined
-          throughTo?: string | undefined
+          type?: 'link'
+          constraints?: {
+            type?: string
+            presence?: boolean | { allowEmpty?: boolean }
+            inclusion?: any[]
+          }
+          name?: string
+          autocolumn?: boolean
+          width?: number
+          fieldName?: string
+          tableId?: string
+          relationshipType?: 'one-to-many' | 'many-to-one' | 'many-to-many'
+          through?: string
+          foreignKey?: string
+          throughFrom?: string
+          throughTo?: string
         }
       | {
-          type?: 'formula' | undefined
-          constraints?:
-            | {
-                type?: string | undefined
-                presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                inclusion?: unknown[] | undefined
-              }
-            | undefined
-          name?: string | undefined
-          autocolumn?: boolean | undefined
-          width?: number | undefined
-          formula?: string | undefined
-          formulaType?: 'static' | 'dynamic' | undefined
+          type?: 'formula'
+          constraints?: {
+            type?: string
+            presence?: boolean | { allowEmpty?: boolean }
+            inclusion?: any[]
+          }
+          name?: string
+          autocolumn?: boolean
+          width?: number
+          formula?: string
+          formulaType?: 'static' | 'dynamic'
         }
       | {
           type?:
@@ -158,60 +148,53 @@ type Table = {
             | 'bigint'
             | 'bb_reference'
             | 'bb_reference_single'
-            | undefined
-          constraints?:
-            | {
-                type?: string | undefined
-                presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                inclusion?: unknown[] | undefined
-              }
-            | undefined
-          name?: string | undefined
-          autocolumn?: boolean | undefined
-          width?: number | undefined
+          constraints?: {
+            type?: string
+            presence?: boolean | { allowEmpty?: boolean }
+            inclusion?: any[]
+          }
+          name?: string
+          autocolumn?: boolean
+          width?: number
         }
   }
 }
 type TableOutput = {
   data: {
     name: string
-    primaryDisplay?: string | undefined
+    primaryDisplay?: string
     schema: {
-      [x: string]:
+      [key: string]:
         | {
-            type?: 'link' | undefined
-            constraints?:
-              | {
-                  type?: string | undefined
-                  presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                  inclusion?: unknown[] | undefined
-                }
-              | undefined
-            name?: string | undefined
-            autocolumn?: boolean | undefined
-            width?: number | undefined
-            fieldName?: string | undefined
-            tableId?: string | undefined
-            relationshipType?: 'one-to-many' | 'many-to-one' | 'many-to-many' | undefined
-            through?: string | undefined
-            foreignKey?: string | undefined
-            throughFrom?: string | undefined
-            throughTo?: string | undefined
+            type?: 'link'
+            constraints?: {
+              type?: string
+              presence?: boolean | { allowEmpty?: boolean }
+              inclusion?: any[]
+            }
+            name?: string
+            autocolumn?: boolean
+            width?: number
+            fieldName?: string
+            tableId?: string
+            relationshipType?: 'one-to-many' | 'many-to-one' | 'many-to-many'
+            through?: string
+            foreignKey?: string
+            throughFrom?: string
+            throughTo?: string
           }
         | {
-            type?: 'formula' | undefined
-            constraints?:
-              | {
-                  type?: string | undefined
-                  presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                  inclusion?: unknown[] | undefined
-                }
-              | undefined
-            name?: string | undefined
-            autocolumn?: boolean | undefined
-            width?: number | undefined
-            formula?: string | undefined
-            formulaType?: 'static' | 'dynamic' | undefined
+            type?: 'formula'
+            constraints?: {
+              type?: string
+              presence?: boolean | { allowEmpty?: boolean }
+              inclusion?: any[]
+            }
+            name?: string
+            autocolumn?: boolean
+            width?: number
+            formula?: string
+            formulaType?: 'static' | 'dynamic'
           }
         | {
             type?:
@@ -233,17 +216,14 @@ type TableOutput = {
               | 'bigint'
               | 'bb_reference'
               | 'bb_reference_single'
-              | undefined
-            constraints?:
-              | {
-                  type?: string | undefined
-                  presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                  inclusion?: unknown[] | undefined
-                }
-              | undefined
-            name?: string | undefined
-            autocolumn?: boolean | undefined
-            width?: number | undefined
+            constraints?: {
+              type?: string
+              presence?: boolean | { allowEmpty?: boolean }
+              inclusion?: any[]
+            }
+            name?: string
+            autocolumn?: boolean
+            width?: number
           }
     }
     _id: string
@@ -252,43 +232,39 @@ type TableOutput = {
 type TableSearch = {
   data: {
     name: string
-    primaryDisplay?: string | undefined
+    primaryDisplay?: string
     schema: {
-      [x: string]:
+      [key: string]:
         | {
-            type?: 'link' | undefined
-            constraints?:
-              | {
-                  type?: string | undefined
-                  presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                  inclusion?: unknown[] | undefined
-                }
-              | undefined
-            name?: string | undefined
-            autocolumn?: boolean | undefined
-            width?: number | undefined
-            fieldName?: string | undefined
-            tableId?: string | undefined
-            relationshipType?: 'one-to-many' | 'many-to-one' | 'many-to-many' | undefined
-            through?: string | undefined
-            foreignKey?: string | undefined
-            throughFrom?: string | undefined
-            throughTo?: string | undefined
+            type?: 'link'
+            constraints?: {
+              type?: string
+              presence?: boolean | { allowEmpty?: boolean }
+              inclusion?: any[]
+            }
+            name?: string
+            autocolumn?: boolean
+            width?: number
+            fieldName?: string
+            tableId?: string
+            relationshipType?: 'one-to-many' | 'many-to-one' | 'many-to-many'
+            through?: string
+            foreignKey?: string
+            throughFrom?: string
+            throughTo?: string
           }
         | {
-            type?: 'formula' | undefined
-            constraints?:
-              | {
-                  type?: string | undefined
-                  presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                  inclusion?: unknown[] | undefined
-                }
-              | undefined
-            name?: string | undefined
-            autocolumn?: boolean | undefined
-            width?: number | undefined
-            formula?: string | undefined
-            formulaType?: 'static' | 'dynamic' | undefined
+            type?: 'formula'
+            constraints?: {
+              type?: string
+              presence?: boolean | { allowEmpty?: boolean }
+              inclusion?: any[]
+            }
+            name?: string
+            autocolumn?: boolean
+            width?: number
+            formula?: string
+            formulaType?: 'static' | 'dynamic'
           }
         | {
             type?:
@@ -310,17 +286,14 @@ type TableSearch = {
               | 'bigint'
               | 'bb_reference'
               | 'bb_reference_single'
-              | undefined
-            constraints?:
-              | {
-                  type?: string | undefined
-                  presence?: boolean | { allowEmpty?: boolean | undefined } | undefined
-                  inclusion?: unknown[] | undefined
-                }
-              | undefined
-            name?: string | undefined
-            autocolumn?: boolean | undefined
-            width?: number | undefined
+            constraints?: {
+              type?: string
+              presence?: boolean | { allowEmpty?: boolean }
+              inclusion?: any[]
+            }
+            name?: string
+            autocolumn?: boolean
+            width?: number
           }
     }
     _id: string
@@ -328,144 +301,111 @@ type TableSearch = {
 }
 type User = {
   email: string
-  password?: string | undefined
-  status?: 'active' | undefined
-  firstName?: string | undefined
-  lastName?: string | undefined
-  forceResetPassword?: boolean | undefined
-  builder?: { global?: boolean | undefined } | undefined
-  admin?: { global?: boolean | undefined } | undefined
-  roles?: { [x: string]: string } | undefined
-  userGroups?: string[] | undefined
+  password?: string
+  status?: 'active'
+  firstName?: string
+  lastName?: string
+  forceResetPassword?: boolean
+  builder?: { global?: boolean }
+  admin?: { global?: boolean }
+  roles?: { [key: string]: string }
+  userGroups?: string[]
 }
 type UserOutput = {
   data: {
     email: string
-    password?: string | undefined
-    status?: 'active' | undefined
-    firstName?: string | undefined
-    lastName?: string | undefined
-    forceResetPassword?: boolean | undefined
-    builder?: { global?: boolean | undefined } | undefined
-    admin?: { global?: boolean | undefined } | undefined
-    roles?: { [x: string]: string } | undefined
-    userGroups?: string[] | undefined
+    password?: string
+    status?: 'active'
+    firstName?: string
+    lastName?: string
+    forceResetPassword?: boolean
+    builder?: { global?: boolean }
+    admin?: { global?: boolean }
+    roles?: { [key: string]: string }
+    userGroups?: string[]
     _id: string
   }
 }
 type UserSearch = {
   data: {
     email: string
-    password?: string | undefined
-    status?: 'active' | undefined
-    firstName?: string | undefined
-    lastName?: string | undefined
-    forceResetPassword?: boolean | undefined
-    builder?: { global?: boolean | undefined } | undefined
-    admin?: { global?: boolean | undefined } | undefined
-    roles?: { [x: string]: string } | undefined
-    userGroups?: string[] | undefined
+    password?: string
+    status?: 'active'
+    firstName?: string
+    lastName?: string
+    forceResetPassword?: boolean
+    builder?: { global?: boolean }
+    admin?: { global?: boolean }
+    roles?: { [key: string]: string }
+    userGroups?: string[]
     _id: string
   }[]
 }
 type View = {
   name: string
   tableId: string
-  type?: 'calculation' | undefined
-  primaryDisplay?: string | undefined
-  query?:
-    | {
-        logicalOperator?: 'all' | 'any' | undefined
-        onEmptyFilter?: 'all' | 'none' | undefined
-        groups?:
-          | {
-              logicalOperator?: 'all' | 'any' | undefined
-              filters?:
-                | {
-                    operator?:
-                      | 'equal'
-                      | 'notEqual'
-                      | 'empty'
-                      | 'notEmpty'
-                      | 'fuzzy'
-                      | 'string'
-                      | 'contains'
-                      | 'notContains'
-                      | 'containsAny'
-                      | 'oneOf'
-                      | 'notOneOf'
-                      | 'range'
-                      | undefined
-                    field?: string | undefined
-                    value?:
-                      | string
-                      | number
-                      | boolean
-                      | { [x: string]: unknown }
-                      | unknown[]
-                      | undefined
-                  }[]
-                | undefined
-              groups?:
-                | {
-                    logicalOperator?: 'all' | 'any' | undefined
-                    filters?:
-                      | {
-                          operator?:
-                            | 'equal'
-                            | 'notEqual'
-                            | 'empty'
-                            | 'notEmpty'
-                            | 'fuzzy'
-                            | 'string'
-                            | 'contains'
-                            | 'notContains'
-                            | 'containsAny'
-                            | 'oneOf'
-                            | 'notOneOf'
-                            | 'range'
-                            | undefined
-                          field?: string | undefined
-                          value?:
-                            | string
-                            | number
-                            | boolean
-                            | { [x: string]: unknown }
-                            | unknown[]
-                            | undefined
-                        }[]
-                      | undefined
-                  }[]
-                | undefined
-            }[]
-          | undefined
-      }
-    | undefined
-  sort?:
-    | {
-        field: string
-        order?: 'ascending' | 'descending' | undefined
-        type?: 'string' | 'number' | undefined
-      }
-    | {
-        field: string
-        order?: 'ascending' | 'descending' | undefined
-        type?: 'string' | 'number' | undefined
+  type?: 'calculation'
+  primaryDisplay?: string
+  query?: {
+    logicalOperator?: 'all' | 'any'
+    onEmptyFilter?: 'all' | 'none'
+    groups?: {
+      logicalOperator?: 'all' | 'any'
+      filters?: {
+        operator?:
+          | 'equal'
+          | 'notEqual'
+          | 'empty'
+          | 'notEmpty'
+          | 'fuzzy'
+          | 'string'
+          | 'contains'
+          | 'notContains'
+          | 'containsAny'
+          | 'oneOf'
+          | 'notOneOf'
+          | 'range'
+        field?: string
+        value?: string | number | boolean | { [key: string]: unknown } | any[]
       }[]
-    | undefined
+      groups?: {
+        logicalOperator?: 'all' | 'any'
+        filters?: {
+          operator?:
+            | 'equal'
+            | 'notEqual'
+            | 'empty'
+            | 'notEmpty'
+            | 'fuzzy'
+            | 'string'
+            | 'contains'
+            | 'notContains'
+            | 'containsAny'
+            | 'oneOf'
+            | 'notOneOf'
+            | 'range'
+          field?: string
+          value?: string | number | boolean | { [key: string]: unknown } | any[]
+        }[]
+      }[]
+    }[]
+  }
+  sort?:
+    | { field: string; order?: 'ascending' | 'descending'; type?: 'string' | 'number' }
+    | { field: string; order?: 'ascending' | 'descending'; type?: 'string' | 'number' }[]
   schema: {
-    [x: string]:
+    [key: string]:
       | {
-          visible?: boolean | undefined
-          readonly?: boolean | undefined
-          order?: number | undefined
-          width?: number | undefined
-          column?: { readonly?: boolean | undefined }[] | undefined
+          visible?: boolean
+          readonly?: boolean
+          order?: number
+          width?: number
+          column?: { readonly?: boolean }[]
         }
       | {
-          calculationType?: 'sum' | 'avg' | 'count' | 'min' | 'max' | undefined
-          field?: string | undefined
-          distinct?: boolean | undefined
+          calculationType?: 'sum' | 'avg' | 'count' | 'min' | 'max'
+          field?: string
+          distinct?: boolean
         }
   }
 }
@@ -473,101 +413,68 @@ type ViewOutput = {
   data: {
     name: string
     tableId: string
-    type?: 'calculation' | undefined
-    primaryDisplay?: string | undefined
-    query?:
-      | {
-          logicalOperator?: 'all' | 'any' | undefined
-          onEmptyFilter?: 'all' | 'none' | undefined
-          groups?:
-            | {
-                logicalOperator?: 'all' | 'any' | undefined
-                filters?:
-                  | {
-                      operator?:
-                        | 'equal'
-                        | 'notEqual'
-                        | 'empty'
-                        | 'notEmpty'
-                        | 'fuzzy'
-                        | 'string'
-                        | 'contains'
-                        | 'notContains'
-                        | 'containsAny'
-                        | 'oneOf'
-                        | 'notOneOf'
-                        | 'range'
-                        | undefined
-                      field?: string | undefined
-                      value?:
-                        | string
-                        | number
-                        | boolean
-                        | { [x: string]: unknown }
-                        | unknown[]
-                        | undefined
-                    }[]
-                  | undefined
-                groups?:
-                  | {
-                      logicalOperator?: 'all' | 'any' | undefined
-                      filters?:
-                        | {
-                            operator?:
-                              | 'equal'
-                              | 'notEqual'
-                              | 'empty'
-                              | 'notEmpty'
-                              | 'fuzzy'
-                              | 'string'
-                              | 'contains'
-                              | 'notContains'
-                              | 'containsAny'
-                              | 'oneOf'
-                              | 'notOneOf'
-                              | 'range'
-                              | undefined
-                            field?: string | undefined
-                            value?:
-                              | string
-                              | number
-                              | boolean
-                              | { [x: string]: unknown }
-                              | unknown[]
-                              | undefined
-                          }[]
-                        | undefined
-                    }[]
-                  | undefined
-              }[]
-            | undefined
-        }
-      | undefined
-    sort?:
-      | {
-          field: string
-          order?: 'ascending' | 'descending' | undefined
-          type?: 'string' | 'number' | undefined
-        }
-      | {
-          field: string
-          order?: 'ascending' | 'descending' | undefined
-          type?: 'string' | 'number' | undefined
+    type?: 'calculation'
+    primaryDisplay?: string
+    query?: {
+      logicalOperator?: 'all' | 'any'
+      onEmptyFilter?: 'all' | 'none'
+      groups?: {
+        logicalOperator?: 'all' | 'any'
+        filters?: {
+          operator?:
+            | 'equal'
+            | 'notEqual'
+            | 'empty'
+            | 'notEmpty'
+            | 'fuzzy'
+            | 'string'
+            | 'contains'
+            | 'notContains'
+            | 'containsAny'
+            | 'oneOf'
+            | 'notOneOf'
+            | 'range'
+          field?: string
+          value?: string | number | boolean | { [key: string]: unknown } | any[]
         }[]
-      | undefined
+        groups?: {
+          logicalOperator?: 'all' | 'any'
+          filters?: {
+            operator?:
+              | 'equal'
+              | 'notEqual'
+              | 'empty'
+              | 'notEmpty'
+              | 'fuzzy'
+              | 'string'
+              | 'contains'
+              | 'notContains'
+              | 'containsAny'
+              | 'oneOf'
+              | 'notOneOf'
+              | 'range'
+            field?: string
+            value?: string | number | boolean | { [key: string]: unknown } | any[]
+          }[]
+        }[]
+      }[]
+    }
+    sort?:
+      | { field: string; order?: 'ascending' | 'descending'; type?: 'string' | 'number' }
+      | { field: string; order?: 'ascending' | 'descending'; type?: 'string' | 'number' }[]
     schema: {
-      [x: string]:
+      [key: string]:
         | {
-            visible?: boolean | undefined
-            readonly?: boolean | undefined
-            order?: number | undefined
-            width?: number | undefined
-            column?: { readonly?: boolean | undefined }[] | undefined
+            visible?: boolean
+            readonly?: boolean
+            order?: number
+            width?: number
+            column?: { readonly?: boolean }[]
           }
         | {
-            calculationType?: 'sum' | 'avg' | 'count' | 'min' | 'max' | undefined
-            field?: string | undefined
-            distinct?: boolean | undefined
+            calculationType?: 'sum' | 'avg' | 'count' | 'min' | 'max'
+            field?: string
+            distinct?: boolean
           }
     }
     id: string
@@ -577,107 +484,74 @@ type ViewSearch = {
   data: {
     name: string
     tableId: string
-    type?: 'calculation' | undefined
-    primaryDisplay?: string | undefined
-    query?:
-      | {
-          logicalOperator?: 'all' | 'any' | undefined
-          onEmptyFilter?: 'all' | 'none' | undefined
-          groups?:
-            | {
-                logicalOperator?: 'all' | 'any' | undefined
-                filters?:
-                  | {
-                      operator?:
-                        | 'equal'
-                        | 'notEqual'
-                        | 'empty'
-                        | 'notEmpty'
-                        | 'fuzzy'
-                        | 'string'
-                        | 'contains'
-                        | 'notContains'
-                        | 'containsAny'
-                        | 'oneOf'
-                        | 'notOneOf'
-                        | 'range'
-                        | undefined
-                      field?: string | undefined
-                      value?:
-                        | string
-                        | number
-                        | boolean
-                        | { [x: string]: unknown }
-                        | unknown[]
-                        | undefined
-                    }[]
-                  | undefined
-                groups?:
-                  | {
-                      logicalOperator?: 'all' | 'any' | undefined
-                      filters?:
-                        | {
-                            operator?:
-                              | 'equal'
-                              | 'notEqual'
-                              | 'empty'
-                              | 'notEmpty'
-                              | 'fuzzy'
-                              | 'string'
-                              | 'contains'
-                              | 'notContains'
-                              | 'containsAny'
-                              | 'oneOf'
-                              | 'notOneOf'
-                              | 'range'
-                              | undefined
-                            field?: string | undefined
-                            value?:
-                              | string
-                              | number
-                              | boolean
-                              | { [x: string]: unknown }
-                              | unknown[]
-                              | undefined
-                          }[]
-                        | undefined
-                    }[]
-                  | undefined
-              }[]
-            | undefined
-        }
-      | undefined
-    sort?:
-      | {
-          field: string
-          order?: 'ascending' | 'descending' | undefined
-          type?: 'string' | 'number' | undefined
-        }
-      | {
-          field: string
-          order?: 'ascending' | 'descending' | undefined
-          type?: 'string' | 'number' | undefined
+    type?: 'calculation'
+    primaryDisplay?: string
+    query?: {
+      logicalOperator?: 'all' | 'any'
+      onEmptyFilter?: 'all' | 'none'
+      groups?: {
+        logicalOperator?: 'all' | 'any'
+        filters?: {
+          operator?:
+            | 'equal'
+            | 'notEqual'
+            | 'empty'
+            | 'notEmpty'
+            | 'fuzzy'
+            | 'string'
+            | 'contains'
+            | 'notContains'
+            | 'containsAny'
+            | 'oneOf'
+            | 'notOneOf'
+            | 'range'
+          field?: string
+          value?: string | number | boolean | { [key: string]: unknown } | any[]
         }[]
-      | undefined
+        groups?: {
+          logicalOperator?: 'all' | 'any'
+          filters?: {
+            operator?:
+              | 'equal'
+              | 'notEqual'
+              | 'empty'
+              | 'notEmpty'
+              | 'fuzzy'
+              | 'string'
+              | 'contains'
+              | 'notContains'
+              | 'containsAny'
+              | 'oneOf'
+              | 'notOneOf'
+              | 'range'
+            field?: string
+            value?: string | number | boolean | { [key: string]: unknown } | any[]
+          }[]
+        }[]
+      }[]
+    }
+    sort?:
+      | { field: string; order?: 'ascending' | 'descending'; type?: 'string' | 'number' }
+      | { field: string; order?: 'ascending' | 'descending'; type?: 'string' | 'number' }[]
     schema: {
-      [x: string]:
+      [key: string]:
         | {
-            visible?: boolean | undefined
-            readonly?: boolean | undefined
-            order?: number | undefined
-            width?: number | undefined
-            column?: { readonly?: boolean | undefined }[] | undefined
+            visible?: boolean
+            readonly?: boolean
+            order?: number
+            width?: number
+            column?: { readonly?: boolean }[]
           }
         | {
-            calculationType?: 'sum' | 'avg' | 'count' | 'min' | 'max' | undefined
-            field?: string | undefined
-            distinct?: boolean | undefined
+            calculationType?: 'sum' | 'avg' | 'count' | 'min' | 'max'
+            field?: string
+            distinct?: boolean
           }
     }
     id: string
   }[]
 }
-type Workspace = { name: string; url?: string | undefined }
+type Workspace = { name: string; url?: string }
 type WorkspaceOutput = {
   data: {
     name: string
@@ -687,8 +561,8 @@ type WorkspaceOutput = {
     createdAt: string
     updatedAt: string
     version: string
-    tenantId?: string | undefined
-    lockedBy?: { [x: string]: unknown } | undefined
+    tenantId?: string
+    lockedBy?: { [key: string]: unknown }
   }
 }
 type WorkspaceExport = { encryptPassword: string; excludeRows: boolean }
@@ -704,8 +578,8 @@ type WorkspaceSearch = {
     createdAt: string
     updatedAt: string
     version: string
-    tenantId?: string | undefined
-    lockedBy?: { [x: string]: unknown } | undefined
+    tenantId?: string
+    lockedBy?: { [key: string]: unknown }
   }[]
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
@@ -757,7 +631,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/applications/:appId/import': {
       $post: {
         input: { param: { appId: string } } & {
-          form: { encryptedPassword?: string | undefined; appExport: File }
+          form: { encryptedPassword?: string; appExport: File }
         }
         output: {}
         outputFormat: string
@@ -768,8 +642,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/applications/:appId/export': {
       $post: {
         input: { param: { appId: string } } & { json: AppExport }
-        output: File
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -1043,7 +917,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/workspaces/:workspaceId/import': {
       $post: {
         input: { param: { workspaceId: string } } & {
-          form: { encryptedPassword?: string | undefined; file: File }
+          form: { encryptedPassword?: string; file: File }
         }
         output: {}
         outputFormat: string
@@ -1054,8 +928,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/workspaces/:workspaceId/export': {
       $post: {
         input: { param: { workspaceId: string } } & { json: WorkspaceExport }
-        output: File
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
     }

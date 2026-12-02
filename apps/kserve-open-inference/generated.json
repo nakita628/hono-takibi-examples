@@ -1,0 +1,20 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-02",
+    "generated": true,
+    "config": "e31155b006d160b79e99cc52e5333ce5579605f988c1a8d16fee976d4f428171",
+    "sources": {
+      "https://raw.githubusercontent.com/kserve/open-inference-protocol/main/specification/protocol/open_inference_rest.yaml": {
+        "etag": "W/\"66c3ec3d3b326af04da99e32b051382f90f8f5b0aaa4e056ec44bf9dbc566acf\"",
+        "sha256": "719644d1cec52d1c98268ee16f3b75d6de7f523c6686463cbf06bf79134edbb2"
+      }
+    },
+    "typecheck": {
+      "errors": 1,
+      "where": "`client.ts`",
+      "codes": "TS2589 ×1",
+      "issue": "spec: `tensor_data` is a recursive array, so the client type is TS2589"
+    }
+  }
+}

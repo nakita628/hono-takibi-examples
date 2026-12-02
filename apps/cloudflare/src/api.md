@@ -638,8 +638,8 @@ depends on the organization's capabilities.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="move-account-to-organization-responseschema">Response Schema</h3>
 
@@ -648,8 +648,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_MoveAccountResult](#schemaorganizations-api_moveaccountresult)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_MoveAccountResult](#schemaorganizations_moveaccountresult)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -792,8 +792,8 @@ account.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="list-account-organizations-responseschema">Response Schema</h3>
 
@@ -802,8 +802,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[[organizations-api_Organization](#schemaorganizations-api_organization)]|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[[organizations_Organization](#schemaorganizations_organization)]|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -912,8 +912,8 @@ organizations. Only available to members of an organization that contains the ac
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="get-account-profile-responseschema">Response Schema</h3>
 
@@ -922,8 +922,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_Profile](#schemaorganizations-api_profile)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_Profile](#schemaorganizations_profile)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -983,7 +983,7 @@ UTF-8 bytes. Only available to members of an organization that contains the acco
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |account_id|path|string|true|The ID of the account whose business profile to update.|
-|body|body|[organizations-api_ModifyProfileRequest](#schemaorganizations-api_modifyprofilerequest)|true|none|
+|body|body|[organizations_ModifyProfileRequest](#schemaorganizations_modifyprofilerequest)|true|none|
 |» business_address|body|string \| null|false|none|
 |» business_email|body|string \| null|false|none|
 |» business_name|body|string \| null|false|none|
@@ -1039,8 +1039,8 @@ UTF-8 bytes. Only available to members of an organization that contains the acco
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|There is no content to send for this request, but the headers may be useful.|None|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2059,6 +2059,7 @@ List mitigations done to remediate the abuse report.
         "entity_id": "string",
         "entity_type": "url_pattern",
         "id": "string",
+        "scheduled_removal_date": "2009-11-10T23:00:00Z",
         "status": "pending",
         "type": "string"
       }
@@ -2290,6 +2291,7 @@ Request a review of mitigations applied because of an abuse report, or submit a 
       "entity_id": "string",
       "entity_type": "url_pattern",
       "id": "string",
+      "scheduled_removal_date": "2009-11-10T23:00:00Z",
       "status": "pending",
       "type": "string"
     }
@@ -2325,6 +2327,7 @@ Request a review of mitigations applied because of an abuse report, or submit a 
       "entity_id": "string",
       "entity_type": "url_pattern",
       "id": "string",
+      "scheduled_removal_date": "2009-11-10T23:00:00Z",
       "status": "pending",
       "type": "string"
     }
@@ -23496,7 +23499,7 @@ Fetches a single page of user results from an Access policy test.
 |account_id|path|[access_identifier](#schemaaccess_identifier)|true|none|
 |policy_test_id|path|[access_policy_test_id](#schemaaccess_policy_test_id)|true|none|
 |page|query|integer|false|none|
-|per_page|query|integer|false|none|
+|per_page|query|integer|false|Number of results per page.|
 |status|query|string|false|Filter users by their policy evaluation status.|
 
 #### Enumerated Values
@@ -48779,6 +48782,7 @@ Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instance
             "source": "all"
           },
           "parse_options": {
+            "browser_rendering_wait_until": "load",
             "content_selector": [
               {
                 "path": "string",
@@ -48944,6 +48948,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|none|
 |» » » » source|string|false|none|none|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|none|
 |» » » » content_selector|[object]|false|none|none|
 |» » » » » path|string|true|none|none|
 |» » » » » selector|string|true|none|none|
@@ -49021,6 +49026,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -49380,6 +49389,7 @@ Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instance
 |» » » » max_age|body|number|false|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|body|string|false|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|body|object|false|none|
+|» » » » browser_rendering_wait_until|body|string|false|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|body|[object]|false|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|body|string|true|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|body|string|true|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -49444,6 +49454,10 @@ Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instance
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -49746,6 +49760,7 @@ Status Code **201**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -49812,6 +49827,10 @@ Status Code **201**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -50186,6 +50205,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -50252,6 +50272,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -50615,6 +50639,7 @@ Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instance
 |» » » » max_age|body|number|false|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|body|string|false|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|body|object|false|none|
+|» » » » browser_rendering_wait_until|body|string|false|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|body|[object]|false|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|body|string|true|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|body|string|true|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -50683,6 +50708,10 @@ Deprecated: use /accounts/{account_id}/ai-search/namespaces/{namespace}/instance
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -50981,6 +51010,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -51047,6 +51077,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -51426,6 +51460,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -51492,6 +51527,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -52762,6 +52801,7 @@ Lists all AI Search instances in the account.
             "source": "all"
           },
           "parse_options": {
+            "browser_rendering_wait_until": "load",
             "content_selector": [
               {
                 "path": "string",
@@ -52927,6 +52967,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|none|
 |» » » » source|string|false|none|none|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|none|
 |» » » » content_selector|[object]|false|none|none|
 |» » » » » path|string|true|none|none|
 |» » » » » selector|string|true|none|none|
@@ -53004,6 +53045,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -53358,6 +53403,7 @@ Create a new AI Search instance with the given configuration. If type is omitted
 |» » » » max_age|body|number|false|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|body|string|false|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|body|object|false|none|
+|» » » » browser_rendering_wait_until|body|string|false|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|body|[object]|false|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|body|string|true|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|body|string|true|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -53422,6 +53468,10 @@ Create a new AI Search instance with the given configuration. If type is omitted
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -53724,6 +53774,7 @@ Status Code **201**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -53790,6 +53841,10 @@ Status Code **201**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -54159,6 +54214,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -54225,6 +54281,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -54583,6 +54643,7 @@ Updates the configuration of an AI Search instance.
 |» » » » max_age|body|number|false|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|body|string|false|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|body|object|false|none|
+|» » » » browser_rendering_wait_until|body|string|false|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|body|[object]|false|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|body|string|true|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|body|string|true|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -54651,6 +54712,10 @@ Updates the configuration of an AI Search instance.
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -54949,6 +55014,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -55015,6 +55081,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -55389,6 +55459,7 @@ Status Code **200**
 |» » » » max_age|number|false|none|Maximum content age in seconds to accept (0–604800).|
 |» » » » source|string|false|none|Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.|
 |» » » parse_options|object|false|none|none|
+|» » » » browser_rendering_wait_until|string|false|none|Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.|
 |» » » » content_selector|[object]|false|none|List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.|
 |» » » » » path|string|true|none|Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories.|
 |» » » » » selector|string|true|none|CSS selector to extract content from pages matching the path pattern. Disallowed characters: ;, `, $, {, }, \. Must target a single element; if multiple elements match, the crawler ignores the selector and uses the full page.|
@@ -55455,6 +55526,10 @@ Status Code **200**
 |» » » » source|all|
 |» » » » source|sitemaps|
 |» » » » source|links|
+|» » » » browser_rendering_wait_until|load|
+|» » » » browser_rendering_wait_until|domcontentloaded|
+|» » » » browser_rendering_wait_until|networkidle0|
+|» » » » browser_rendering_wait_until|networkidle2|
 |» » » parse_type|sitemap|
 |» » » parse_type|discover|
 |» » *anyOf*|900|
@@ -69167,13 +69242,13 @@ curl 'https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789ab
 
 `GET /accounts/{account_id}/analytics/sql`
 
-Executes a SQL query scoped to the account in the request path. API Gateway preserves the account path, and SQL API requires it to match the signed JWT account, so an accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any zone restrictions must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
 
 <h3 id="query-analytics-datasets-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|Account that authorizes and scopes the request.|
+|account_id|path|string|true|32-character hexadecimal account identifier (account tag).|
 |query|query|string|true|SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset.<br>|
 
 > Example responses
@@ -69283,7 +69358,7 @@ curl https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abc
 
 `POST /accounts/{account_id}/analytics/sql`
 
-Executes a SQL query scoped to the account in the request path. API Gateway preserves the account path, and SQL API requires it to match the signed JWT account, so an accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any zone restrictions must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
 
 > Body parameter
 
@@ -69307,7 +69382,7 @@ Executes a SQL query scoped to the account in the request path. API Gateway pres
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|Account that authorizes and scopes the request.|
+|account_id|path|string|true|32-character hexadecimal account identifier (account tag).|
 |body|body|[analytics-sql_SqlQueryRequest](#schemaanalytics-sql_sqlqueryrequest)|true|none|
 |» params|body|[string \| null \| number \| boolean] \| object|false|Positional array values for `$1`, `$2`, and similar placeholders, or named object values for placeholders such as `$status`.<br>|
 |» » *oneOf*|body|[string \| null \| number \| boolean]|false|none|
@@ -69413,13 +69488,13 @@ curl https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abc
 
 `GET /accounts/{account_id}/analytics/sql/introspection`
 
-Returns the dataset catalogue for the account in the request path. API Gateway preserves the account path, and SQL API requires it to match the signed JWT account; account_tag is not required as a query parameter. If supplied, it must match the path account. Dataset and column discovery options are identical to the legacy introspection endpoint.
+Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
 
 <h3 id="list-available-analytics-datasets-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|Account that authorizes and scopes the request.|
+|account_id|path|string|true|32-character hexadecimal account identifier (account tag).|
 |include_columns|query|boolean|false|Include column metadata for each returned dataset.|
 |include_custom_attributes|query|boolean|false|Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.<br>|
 |include_attributes|query|boolean|false|Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated.<br>|
@@ -90230,6 +90305,268 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_token, api_email & api_key
 </aside>
 
+## Get account or zone Media usage
+
+<a id="opIdgenerated:get:/account_or_zone/account_or_zone_id/media/usage"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/media/usage \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /{account_or_zone}/{account_or_zone_id}/media/usage`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+Retrieve Media usage analytics for an account or zone. This endpoint shares the same backend handler as the Stream usage endpoint and returns identical Stream metrics (streamMinutesViewed). The gateway rewrites this path to the shared usage handler.
+
+
+<h3 id="get-account-or-zone-media-usage-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_or_zone|path|string|true|Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).|
+|account_or_zone_id|path|[usage-analytics_identifier](#schemausage-analytics_identifier)|true|The account ID or zone ID, as selected by ${account_or_zone}.|
+|metrics|query|string|false|Comma-separated list of metrics to include in the response. Available metrics depend on the endpoint. Billing usage supports: streamMinutesViewed, rateLimitingRequestsAllowed, loadBalancingQueries, argoAcceleratedBytes, workersRequests, workersKVReads, imageResizingRequests, spectrumBytesTransferred, mediaUniqueTransformations. Stream/media usage supports: streamMinutesViewed.<br>|
+|since|query|string(date-time)|false|Start of the time range for the query (inclusive). ISO 8601 timestamp. Defaults to 6 hours before the current time.<br>|
+|until|query|string(date-time)|false|End of the time range for the query (inclusive). ISO 8601 timestamp. Defaults to the current time.<br>|
+|time_delta|query|string|false|Time unit to aggregate usage observations into. Data retention is approximately 18 months. The effective number of data points returned depends on the time range and granularity selected. For example, requesting hourly granularity over 18 months could produce up to ~13,000 data points; use the limit parameter to cap results and be aware that responses may be truncated.<br>|
+|limit|query|integer|false|Maximum number of data points to return. The actual number of results depends on the interaction between the time range (since/until) and time_delta granularity. Results are truncated to this limit without error if the time range produces more data points than the limit allows.<br>|
+|filters|query|string|false|Filter expressions to apply to the query. Format: field==value. Multiple filters can be combined.<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|account_or_zone|accounts|
+|account_or_zone|zones|
+|time_delta|hour|
+|time_delta|day|
+|time_delta|week|
+|time_delta|month|
+|time_delta|quarter|
+|time_delta|year|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "streamMinutesViewed": 125000,
+      "ts": 1693526400
+    },
+    {
+      "streamMinutesViewed": 98000,
+      "ts": 1693530000
+    }
+  ],
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10010,
+      "message": "Bad Request"
+    }
+  ],
+  "messages": [],
+  "result": [],
+  "success": false
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10000,
+      "message": "Authentication required"
+    }
+  ],
+  "messages": [],
+  "result": [],
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10001,
+      "message": "Forbidden"
+    }
+  ],
+  "messages": [],
+  "result": [],
+  "success": false
+}
+```
+
+<h3 id="get-account-or-zone-media-usage-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Usage analytics response.|[usage-analytics_stream_usage_response](#schemausage-analytics_stream_usage_response)|
+|400|Bad Request|Bad request - invalid parameters or query.|[usage-analytics_error_response](#schemausage-analytics_error_response)|
+|401|Unauthorized|Authentication required.|[usage-analytics_error_response](#schemausage-analytics_error_response)|
+|403|Forbidden|Insufficient permissions to access this resource.|[usage-analytics_error_response](#schemausage-analytics_error_response)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get account or zone Stream usage
+
+<a id="opIdgenerated:get:/account_or_zone/account_or_zone_id/stream/usage"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/stream/usage \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /{account_or_zone}/{account_or_zone_id}/stream/usage`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+Retrieve Stream usage analytics for an account or zone. Returns time-series data for Stream billable minutes viewed across all zones in the account or zone. The gateway rewrites this path before forwarding to the backend usage handler.
+
+
+<h3 id="get-account-or-zone-stream-usage-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_or_zone|path|string|true|Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).|
+|account_or_zone_id|path|[usage-analytics_identifier](#schemausage-analytics_identifier)|true|The account ID or zone ID, as selected by ${account_or_zone}.|
+|metrics|query|string|false|Comma-separated list of metrics to include in the response. Available metrics depend on the endpoint. Billing usage supports: streamMinutesViewed, rateLimitingRequestsAllowed, loadBalancingQueries, argoAcceleratedBytes, workersRequests, workersKVReads, imageResizingRequests, spectrumBytesTransferred, mediaUniqueTransformations. Stream/media usage supports: streamMinutesViewed.<br>|
+|since|query|string(date-time)|false|Start of the time range for the query (inclusive). ISO 8601 timestamp. Defaults to 6 hours before the current time.<br>|
+|until|query|string(date-time)|false|End of the time range for the query (inclusive). ISO 8601 timestamp. Defaults to the current time.<br>|
+|time_delta|query|string|false|Time unit to aggregate usage observations into. Data retention is approximately 18 months. The effective number of data points returned depends on the time range and granularity selected. For example, requesting hourly granularity over 18 months could produce up to ~13,000 data points; use the limit parameter to cap results and be aware that responses may be truncated.<br>|
+|limit|query|integer|false|Maximum number of data points to return. The actual number of results depends on the interaction between the time range (since/until) and time_delta granularity. Results are truncated to this limit without error if the time range produces more data points than the limit allows.<br>|
+|filters|query|string|false|Filter expressions to apply to the query. Format: field==value. Multiple filters can be combined.<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|account_or_zone|accounts|
+|account_or_zone|zones|
+|time_delta|hour|
+|time_delta|day|
+|time_delta|week|
+|time_delta|month|
+|time_delta|quarter|
+|time_delta|year|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "streamMinutesViewed": 125000,
+      "ts": 1693526400
+    },
+    {
+      "streamMinutesViewed": 98000,
+      "ts": 1693530000
+    }
+  ],
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10010,
+      "message": "Bad Request"
+    }
+  ],
+  "messages": [],
+  "result": [],
+  "success": false
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10000,
+      "message": "Authentication required"
+    }
+  ],
+  "messages": [],
+  "result": [],
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10001,
+      "message": "Forbidden"
+    }
+  ],
+  "messages": [],
+  "result": [],
+  "success": false
+}
+```
+
+<h3 id="get-account-or-zone-stream-usage-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Usage analytics response.|[usage-analytics_stream_usage_response](#schemausage-analytics_stream_usage_response)|
+|400|Bad Request|Bad request - invalid parameters or query.|[usage-analytics_error_response](#schemausage-analytics_error_response)|
+|401|Unauthorized|Authentication required.|[usage-analytics_error_response](#schemausage-analytics_error_response)|
+|403|Forbidden|Insufficient permissions to access this resource.|[usage-analytics_error_response](#schemausage-analytics_error_response)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
 <h1 id="cloudflare-api-botnet-threat-feed">Botnet Threat Feed</h1>
 
 ## Get daily report
@@ -103472,7 +103809,7 @@ Acquires a browser session and runs the provided code in it. The session stays o
 |404|Not Found|The new browser session has no open page to run the script in.|Inline|
 |408|Request Timeout|The script exceeded its timeout. The session stays open; its headers identify it for a retry or close.|Inline|
 |413|Payload Too Large|The script request body exceeds the 10 MiB limit.|Inline|
-|422|Unprocessable Entity|The script threw or failed to compile. The session stays open; its headers identify it for a retry or close.|Inline|
+|422|Unprocessable Entity|The script threw, failed to compile, or returned a `Response` with a JSON content type whose body is not valid JSON. The session stays open; its headers identify it for a retry or close.|Inline|
 |429|Too Many Requests|Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
 |502|Bad Gateway|The kitesurf browser failed to run the script (`browser=kitesurf` only).|Inline|
@@ -103589,12 +103926,15 @@ Status Code **503**
 
 |Status|Header|Type|Format|Description|
 |---|---|---|---|---|
+|200|cf-browser-script-library|string||Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.|
 |200|cf-browser-session-id|string||Browser session the script ran in.|
 |200|cf-browser-target-id|string||Page target the script ran in.|
+|408|cf-browser-script-library|string||Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.|
 |408|cf-browser-session-id|string||Browser session the script ran in.|
 |408|cf-browser-target-id|string||Page target the script ran in.|
 |413|cf-browser-session-id|string||Browser session the script ran in.|
 |413|cf-browser-target-id|string||Page target the script ran in.|
+|422|cf-browser-script-library|string||Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.|
 |422|cf-browser-session-id|string||Browser session the script ran in.|
 |422|cf-browser-target-id|string||Page target the script ran in.|
 |429|Retry-After|number||Number of seconds to wait before retrying the request.|
@@ -103780,7 +104120,7 @@ Runs the provided code in an existing browser session. The session stays open; c
 |408|Request Timeout|The script exceeded its timeout.|Inline|
 |410|Gone|The browser session has already been closed.|Inline|
 |413|Payload Too Large|The script request body exceeds the 10 MiB limit.|Inline|
-|422|Unprocessable Entity|The script threw or failed to compile.|Inline|
+|422|Unprocessable Entity|The script threw, failed to compile, or returned a `Response` with a JSON content type whose body is not valid JSON.|Inline|
 |500|Internal Server Error|Internal server error.|Inline|
 
 <h3 id="dynamic-script---execute-code-in-an-existing-browser-session-responseschema">Response Schema</h3>
@@ -103871,6 +104211,14 @@ Status Code **500**
 |» code|number|true|none|Error code.|
 |» message|string|true|none|Error message.|
 |success|boolean|true|none|Response status.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|cf-browser-script-library|string||Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.|
+|408|cf-browser-script-library|string||Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.|
+|422|cf-browser-script-library|string||Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -114642,7 +114990,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
         "rate_plan": {
           "currency": "USD",
           "externally_managed": false,
-          "id": "free",
+          "id": "business",
           "is_contract": false,
           "public_name": "Business Plan",
           "scope": "zone",
@@ -114684,7 +115032,7 @@ Creates multiple subscriptions for an account in a single request.
       "rate_plan": {
         "currency": "USD",
         "externally_managed": false,
-        "id": "free",
+        "id": "business",
         "is_contract": false,
         "public_name": "Business Plan",
         "scope": "zone",
@@ -114745,7 +115093,7 @@ Creates multiple subscriptions for an account in a single request.
         "rate_plan": {
           "currency": "USD",
           "externally_managed": false,
-          "id": "free",
+          "id": "business",
           "is_contract": false,
           "public_name": "Business Plan",
           "scope": "zone",
@@ -114847,7 +115195,7 @@ Lists all of an account's subscriptions.
       "rate_plan": {
         "currency": "USD",
         "externally_managed": false,
-        "id": "free",
+        "id": "business",
         "is_contract": false,
         "public_name": "Business Plan",
         "scope": "zone",
@@ -114930,7 +115278,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -114965,7 +115313,7 @@ Creates an account subscription.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -115028,7 +115376,7 @@ Creates an account subscription.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -115213,7 +115561,7 @@ Gets an account subscription by identifier.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -115306,7 +115654,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -115341,7 +115689,7 @@ Updates an account subscription.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -115405,7 +115753,7 @@ Updates an account subscription.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -115576,7 +115924,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -115611,7 +115959,7 @@ Smartly applies the incoming subscription into the lifecycle of the subscription
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -115675,7 +116023,7 @@ Smartly applies the incoming subscription into the lifecycle of the subscription
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -115953,7 +116301,7 @@ Lists all of an account or zone's subscriptions.
       "rate_plan": {
         "currency": "USD",
         "externally_managed": false,
-        "id": "free",
+        "id": "business",
         "is_contract": false,
         "public_name": "Business Plan",
         "scope": "zone",
@@ -116036,7 +116384,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -116071,7 +116419,7 @@ Creates an account or zone subscription.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -116137,7 +116485,7 @@ Creates an account or zone subscription.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -124499,7 +124847,7 @@ Status Code **200**
 |---|---|---|---|---|
 |*anonymous*|[object]|false|none|none|
 |» account_id|integer|true|none|Account ID|
-|» alert_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
+|» alert_enabled|boolean|true|none|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |» alert_rollup_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
 |» created_at|string|true|none|Creation timestamp|
 |» custom_threat_feed_id|integer \| null|false|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always null.|
@@ -124571,7 +124919,7 @@ Saves an event query under a unique `name`. `query_json` holds the query paramet
 |---|---|---|---|---|
 |account_id|path|string|true|Account ID.|
 |body|body|object|false|none|
-|» alert_enabled|body|boolean|false|**Deprecated.** Deprecated and ignored: saved-query alerting and rules were removed.|
+|» alert_enabled|body|boolean|false|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |» alert_rollup_enabled|body|boolean|false|**Deprecated.** Deprecated and ignored: saved-query alerting and rules were removed.|
 |» name|body|string|true|Unique name for the saved query|
 |» query_json|body|string|true|JSON string containing the query parameters|
@@ -124628,7 +124976,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |account_id|integer|true|none|Account ID|
-|alert_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
+|alert_enabled|boolean|true|none|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |alert_rollup_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
 |created_at|string|true|none|Creation timestamp|
 |custom_threat_feed_id|integer \| null|false|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always null.|
@@ -124728,7 +125076,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |account_id|integer|true|none|Account ID|
-|alert_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
+|alert_enabled|boolean|true|none|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |alert_rollup_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
 |created_at|string|true|none|Creation timestamp|
 |custom_threat_feed_id|integer \| null|false|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always null.|
@@ -124801,7 +125149,7 @@ Updates the given fields of a saved event query.
 |account_id|path|string|true|Account ID.|
 |query_id|path|integer|true|Event query ID|
 |body|body|object|false|none|
-|» alert_enabled|body|boolean|false|**Deprecated.** Deprecated and ignored: saved-query alerting and rules were removed.|
+|» alert_enabled|body|boolean|false|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |» alert_rollup_enabled|body|boolean|false|**Deprecated.** Deprecated and ignored: saved-query alerting and rules were removed.|
 |» name|body|string|false|Unique name for the saved query|
 |» query_json|body|string|false|JSON string containing the query parameters|
@@ -124873,7 +125221,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |account_id|integer|true|none|Account ID|
-|alert_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
+|alert_enabled|boolean|true|none|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |alert_rollup_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
 |created_at|string|true|none|Creation timestamp|
 |custom_threat_feed_id|integer \| null|false|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always null.|
@@ -125018,7 +125366,7 @@ Updates the given fields of a saved event query.
 |account_id|path|string|true|Account ID.|
 |query_id|path|integer|true|Event query ID|
 |body|body|object|false|none|
-|» alert_enabled|body|boolean|false|**Deprecated.** Deprecated and ignored: saved-query alerting and rules were removed.|
+|» alert_enabled|body|boolean|false|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |» alert_rollup_enabled|body|boolean|false|**Deprecated.** Deprecated and ignored: saved-query alerting and rules were removed.|
 |» name|body|string|false|Unique name for the saved query|
 |» query_json|body|string|false|JSON string containing the query parameters|
@@ -125090,7 +125438,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |account_id|integer|true|none|Account ID|
-|alert_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
+|alert_enabled|boolean|true|none|Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.|
 |alert_rollup_enabled|boolean|true|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always false.|
 |created_at|string|true|none|Creation timestamp|
 |custom_threat_feed_id|integer \| null|false|none|**Deprecated.** Deprecated: saved-query alerting and rules were removed. Always null.|
@@ -149522,27 +149870,21 @@ Translates a natural-language Priority Intelligence Requirement into Threat Even
   "errors": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -149632,20 +149974,14 @@ Status Code **200**
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» branches|[[object]]|true|none|Event List `searchBranches`: filters within a branch are ANDed, branches are ORed. Empty when coverage is `none`.|
 |» coverage|string|true|none|`full`: every term resolved. `partial`: some terms are unresolved. `none`: no filter could be generated.|
@@ -149680,20 +150016,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» coverage|full|
 |» coverage|partial|
 |» coverage|none|
@@ -154051,27 +154373,21 @@ Searches the articles, actors, tags, events, and indicators you can read and ret
   "errors": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -154115,20 +154431,14 @@ Status Code **200**
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» count|integer|true|none|none|
 |» items|[object]|true|none|none|
@@ -154174,20 +154484,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» » type|article|
 |» » type|actor|
 |» » type|tag|
@@ -154233,7 +154529,7 @@ Lists articles from the account's Threat Signals feeds.
 |account_id|path|string|true|none|
 |cursor|query|string|false|Opaque cursor from a previous response's `next_cursor`. When provided, pagination, ordering, totals, and article filters come from the cursor. Sending `per_page`, `sort`, `include_total`, or any article filter alongside it returns a 400 `CursorFilterConflictError`.|
 |per_page|query|integer|false|none|
-|feed_id|query|string(uuid)|false|none|
+|feed_id|query|[string(uuid)]|false|none|
 |article_id|query|[string(uuid)]|false|none|
 |read|query|boolean|false|none|
 |tag_id|query|[string(uuid)]|false|none|
@@ -154247,6 +154543,7 @@ Lists articles from the account's Threat Signals feeds.
 |fetched_after|query|string(date-time)|false|none|
 |fetched_before|query|string(date-time)|false|none|
 |feed_category|query|string|false|none|
+|feed_category_id|query|[string]|false|none|
 |source_type|query|string|false|none|
 |tag_applied_by|query|string|false|none|
 |pir_id|query|string(uuid)|false|none|
@@ -154258,6 +154555,14 @@ Lists articles from the account's Threat Signals feeds.
 
 |Parameter|Value|
 |---|---|
+|feed_category_id|b12a0fd6-f7b9-5393-9ef3-f888d506c550|
+|feed_category_id|d5b70eaa-626f-5761-b55b-6d9590df49fb|
+|feed_category_id|3b572d2b-890d-5286-9433-f18c85079030|
+|feed_category_id|17f90d3b-37d3-5241-8ad4-7d6abbc2006c|
+|feed_category_id|c68f28e9-7e8f-5d4b-853b-f3076893a9ee|
+|feed_category_id|bb0e4a94-38ab-5c14-80a7-28cee9f4b139|
+|feed_category_id|b1ef66d9-a73c-58dc-b269-22d34dfd11f4|
+|feed_category_id|ab02a976-0a20-5c76-a553-7f6325afacfe|
 |source_type|curated|
 |source_type|custom|
 |tag_applied_by|ai|
@@ -154468,14 +154773,11 @@ Marks up to 50 Threat Signals articles as read or unread.
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -154502,12 +154804,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» updated_count|number|true|none|none|
 |success|boolean|true|none|none|
@@ -154516,13 +154815,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|true|
 
 <aside class="warning">
@@ -155156,27 +155448,21 @@ Synchronously re-runs every processing step for a Threat Signals article: pull c
   "errors": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -155195,11 +155481,42 @@ Synchronously re-runs every processing step for a Threat Signals article: pull c
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_skill_run_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="reprocess-a-threat-signals-article-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="reprocess-a-threat-signals-article-responseschema">Response Schema</h3>
@@ -155210,20 +155527,14 @@ Status Code **200**
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» article_id|string(uuid)|true|none|none|
 |» event_id|string \| null|true|none|The article's Threat Event ID after the run, or null when it has none or its existence could not be confirmed. An existing Event is never updated by reprocessing.|
@@ -155238,20 +155549,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» outcome|completed|
 |» outcome|failed|
 |» outcome|superseded|
@@ -155269,6 +155566,31 @@ Status Code **200**
 |» » step|tags|
 |» » step|event|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_skill_run_disabled|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -155312,14 +155634,11 @@ Lists active custom skills currently assigned to the article's feed and whether 
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -155338,11 +155657,42 @@ Lists active custom skills currently assigned to the article's feed and whether 
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_custom_skills_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="list-threat-signals-article-custom-skills-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="list-threat-signals-article-custom-skills-responseschema">Response Schema</h3>
@@ -155355,12 +155705,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» count|integer|true|none|Number of returned custom skills, capped at 20.|
 |» skills|[object]|true|none|none|
@@ -155375,13 +155722,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» » output_status|available|
 |» » output_status|no_output|
 |» » output_validation_status|valid|
@@ -155389,6 +155729,31 @@ Status Code **200**
 |» » output_validation_status|schema_invalid|
 |» » output_validation_status|unknown|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_custom_skills_disabled|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -155433,14 +155798,11 @@ Retrieves the stored output of a skill for a Threat Signals article. The custom_
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -155456,11 +155818,42 @@ Retrieves the stored output of a skill for a Threat Signals article. The custom_
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_custom_skills_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="get-threat-signals-article-skill-output-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="get-threat-signals-article-skill-output-responseschema">Response Schema</h3>
@@ -155473,12 +155866,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» article_id|string(uuid)|true|none|Article UUID that received the skill output.|
 |» custom_output|string \| number \| boolean \| string \| null \| object \| [string \| number \| boolean \| string \| null \| object]|true|none|Untrusted model output: parsed JSON when the stored completion text is valid JSON, otherwise raw text. Consumers must safely render or escape it.|
@@ -155505,13 +155895,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» custom_output_parse_status|parsed|
 |» custom_output_parse_status|invalid_json|
 |» custom_output_validation_status|valid|
@@ -155519,6 +155902,31 @@ Status Code **200**
 |» custom_output_validation_status|schema_invalid|
 |» custom_output_validation_status|unknown|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_custom_skills_disabled|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -155568,27 +155976,21 @@ Run an active Custom Skill assigned to the article's feed, or run a managed defa
   "errors": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -155606,11 +156008,42 @@ Run an active Custom Skill assigned to the article's feed, or run a managed defa
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_skill_run_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="run-and-persist-skill-output-for-a-threat-signals-article-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="run-and-persist-skill-output-for-a-threat-signals-article-responseschema">Response Schema</h3>
@@ -155621,20 +156054,14 @@ Status Code **200**
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» *anyOf*|object|false|none|none|
 |» *oneOf*|object|false|none|none|
@@ -155720,20 +156147,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» persisted|true|
 |» skill_id|default-summary-skill|
 |» persisted|true|
@@ -155781,6 +156194,31 @@ Status Code **200**
 |» persisted|true|
 |success|true|
 
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_skill_run_disabled|
+|success|false|
+
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 api_token
@@ -155824,14 +156262,11 @@ Runs the default AI tagging skill on an article and replaces its AI-applied tags
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -155866,12 +156301,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» tag_skill_version|string|true|none|none|
 |» tags|[object]|true|none|Final hydrated assignment set; may be empty when no applicable tags are selected.|
@@ -155885,13 +156317,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» » applied_by|ai|
 |» » applied_by|analyst|
 |» » applied_by|system|
@@ -155954,14 +156379,11 @@ Applies a tag from the account's tag catalog to a Threat Signals article.
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -155991,12 +156413,9 @@ Status Code **201**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» applied_by|string|true|none|none|
 |» categoryId|string(uuid) \| null|true|none|none|
@@ -156008,13 +156427,6 @@ Status Code **201**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» applied_by|ai|
 |» applied_by|analyst|
 |» applied_by|system|
@@ -156064,14 +156476,11 @@ Removes a tag from a Threat Signals article.
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -156101,12 +156510,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» applied_by|string|true|none|none|
 |» categoryId|string(uuid) \| null|true|none|none|
@@ -156118,13 +156524,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» applied_by|ai|
 |» applied_by|analyst|
 |» applied_by|system|
@@ -156265,14 +156664,11 @@ Lists the account's Threat Signals feed subscriptions.
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -156314,27 +156710,21 @@ Lists the account's Threat Signals feed subscriptions.
   "errors": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {},
@@ -156360,12 +156750,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» count|integer|true|none|Number of feeds on this page.|
 |» custom_feed_count|integer|true|none|The current count of custom feeds for the account.|
@@ -156396,13 +156783,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|true|
 
 Status Code **503**
@@ -156411,20 +156791,14 @@ Status Code **503**
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |success|boolean|true|none|none|
 
@@ -156432,20 +156806,6 @@ Status Code **503**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|false|
 
 <aside class="warning">
@@ -156538,14 +156898,11 @@ Subscribes the account to a custom or curated Threat Signals feed. Adding a cust
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -156590,14 +156947,11 @@ Subscribes the account to a custom or curated Threat Signals feed. Adding a cust
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {},
@@ -156612,27 +156966,21 @@ Subscribes the account to a custom or curated Threat Signals feed. Adding a cust
   "errors": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {},
@@ -156647,27 +156995,21 @@ Subscribes the account to a custom or curated Threat Signals feed. Adding a cust
   "errors": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {},
@@ -156694,12 +157036,9 @@ Status Code **201**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» category_id|string \| null|true|none|Feed category identifier. Null when unset.|
 |» category_name|string \| null|true|none|Display name of the feed category. Null when unset or unresolvable.|
@@ -156723,13 +157062,6 @@ Status Code **201**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|true|
 
 Status Code **403**
@@ -156746,12 +157078,9 @@ Status Code **403**
 |» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |success|boolean|true|none|none|
 
@@ -156760,19 +157089,6 @@ Status Code **403**
 |Property|Value|
 |---|---|
 |» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|false|
 
 Status Code **503**
@@ -156781,20 +157097,14 @@ Status Code **503**
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |success|boolean|true|none|none|
 
@@ -156802,20 +157112,6 @@ Status Code **503**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|false|
 
 Status Code **4XX**
@@ -156824,20 +157120,14 @@ Status Code **4XX**
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |success|boolean|true|none|none|
 
@@ -156845,20 +157135,6 @@ Status Code **4XX**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|false|
 
 <aside class="warning">
@@ -156993,14 +157269,11 @@ Unsubscribes the account from a Threat Signals feed and deletes its articles.
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -157042,12 +157315,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» category_id|string \| null|true|none|Feed category identifier. Null when unset.|
 |» category_name|string \| null|true|none|Display name of the feed category. Null when unset or unresolvable.|
@@ -157071,13 +157341,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|true|
 
 <aside class="warning">
@@ -157165,14 +157428,11 @@ Updates a Threat Signals feed subscription.
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -157214,12 +157474,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» category_id|string \| null|true|none|Feed category identifier. Null when unset.|
 |» category_name|string \| null|true|none|Display name of the feed category. Null when unset or unresolvable.|
@@ -157243,13 +157500,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|true|
 
 <aside class="warning">
@@ -157335,14 +157585,11 @@ Retrieves active non-IOC-context Managed Default Skills followed by active Custo
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -157383,12 +157630,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» feed_id|string(uuid)|true|none|none|
 |» skills|[object]|true|none|none|
@@ -157408,13 +157652,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» » source|default|
 |» » source|custom|
 |success|true|
@@ -157445,7 +157682,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/v2/thre
 
 `PUT /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills`
 
-Replaces the ordered custom skills assigned to a Threat Signals feed. Requires a paid Threat Signals subscription.
+Replaces the ordered custom skills assigned to a Threat Signals feed. Requires a paid Threat Signals subscription. Adding an active Custom Skill that would put the feed above its per-feed limit (`cfone.threat.threat_signals_active_skills_per_feed`) returns 403 with `errors[0].reason` `threat_signals_feed_skill_limit`, and `errors[0].feed_custom_skill_limit` and `errors[0].feed_custom_skill_count` give the limit and current count. Removing or reordering skills is always allowed.
 
 > Body parameter
 
@@ -157480,14 +157717,11 @@ Replaces the ordered custom skills assigned to a Threat Signals feed. Requires a
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -157503,11 +157737,45 @@ Replaces the ordered custom skills assigned to a Threat Signals feed. Requires a
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "expected": "string",
+      "feed_custom_skill_count": 0,
+      "feed_custom_skill_limit": 0,
+      "feed_id": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_custom_skills_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="set-threat-signals-feed-skills-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="set-threat-signals-feed-skills-responseschema">Response Schema</h3>
@@ -157520,12 +157788,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» feed_id|string(uuid)|true|none|none|
 |» skills|[object]|true|none|none|
@@ -157537,14 +157802,36 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» feed_custom_skill_count|integer|false|none|The feed's current count of active Custom Skills.|
+|» feed_custom_skill_limit|integer|false|none|The active Custom Skill limit for one feed.|
+|» feed_id|string|false|none|The feed that is at its active Custom Skill limit.|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_custom_skills_disabled|
+|» reason|threat_signals_feed_skill_limit|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -157687,7 +157974,7 @@ Searches the account's Threat Signals articles using keyword and semantic retrie
 |account_id|path|string|true|none|
 |query|query|string|true|none|
 |max_results|query|string|false|none|
-|feed_id|query|string(uuid)|false|none|
+|feed_id|query|[string(uuid)]|false|none|
 
 > Example responses
 
@@ -157792,14 +158079,11 @@ Lists active Managed Default Skills and Custom Skills. Free Threat Signals accou
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -157844,12 +158128,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» count|integer|true|none|Number of skills on this page.|
 |» custom_skills_available|boolean|true|none|Whether Custom Skills are available to the account. False for Free Threat Signals accounts, which receive managed default skills only.|
@@ -157873,13 +158154,6 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» » source|default|
 |» » source|custom|
 |success|true|
@@ -157911,7 +158185,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/v2/thre
 
 `POST /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills`
 
-Creates a Custom Skill for the account. Free Threat Signals accounts cannot create Custom Skills.
+Creates an active Custom Skill for the account. Free Threat Signals accounts cannot create Custom Skills. When the account is at its active Custom Skill limit (`cfone.threat.threat_signals_skills`), returns 403 with `errors[0].reason` `threat_signals_skill_limit`, and `errors[0].custom_skill_limit` and `errors[0].custom_skill_count` give the limit and current count. Managed Default Skills do not count.
 
 > Body parameter
 
@@ -157956,14 +158230,11 @@ Creates a Custom Skill for the account. Free Threat Signals accounts cannot crea
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -157982,11 +158253,44 @@ Creates a Custom Skill for the account. Free Threat Signals accounts cannot crea
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "custom_skill_count": 0,
+      "custom_skill_limit": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_custom_skills_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="create-threat-signals-skill-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="create-threat-signals-skill-responseschema">Response Schema</h3>
@@ -157999,12 +158303,9 @@ Status Code **201**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» config|string \| null|true|none|JSON-encoded skill configuration. Always null for default skills.|
 |» created_at|string|true|none|none|
@@ -158022,16 +158323,37 @@ Status Code **201**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» source|default|
 |» source|custom|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» custom_skill_count|integer|false|none|The current count of active Custom Skills for the account.|
+|» custom_skill_limit|integer|false|none|The active Custom Skill limit for the account.|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_custom_skills_disabled|
+|» reason|threat_signals_skill_limit|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -158075,14 +158397,11 @@ Retrieves a Managed Default Skill or Custom Skill. Managed catalog definitions a
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -158101,11 +158420,42 @@ Retrieves a Managed Default Skill or Custom Skill. Managed catalog definitions a
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_custom_skills_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="get-threat-signals-skill-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="get-threat-signals-skill-responseschema">Response Schema</h3>
@@ -158118,12 +158468,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» config|string \| null|true|none|JSON-encoded skill configuration. Always null for default skills.|
 |» created_at|string|true|none|none|
@@ -158141,16 +158488,34 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» source|default|
 |» source|custom|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_custom_skills_disabled|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -158195,14 +158560,11 @@ Deletes a Custom Skill. The skill's stored outputs on articles are deleted with 
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -158221,11 +158583,42 @@ Deletes a Custom Skill. The skill's stored outputs on articles are deleted with 
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_custom_skills_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="delete-threat-signals-skill-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="delete-threat-signals-skill-responseschema">Response Schema</h3>
@@ -158238,12 +158631,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» config|string \| null|true|none|JSON-encoded skill configuration. Always null for default skills.|
 |» created_at|string|true|none|none|
@@ -158261,16 +158651,34 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» source|default|
 |» source|custom|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_custom_skills_disabled|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -158300,7 +158708,7 @@ curl https://api.cloudflare.com/client/v4/accounts/string/cloudforce-one/v2/thre
 
 `PATCH /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}`
 
-Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills.
+Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills. Activating an inactive skill (`is_active` true) returns 403 with `errors[0].reason` `threat_signals_skill_limit` when the account is at its active Custom Skill limit, or `threat_signals_feed_skill_limit` (with `errors[0].feed_id`, `errors[0].feed_custom_skill_limit`, and `errors[0].feed_custom_skill_count`) when a feed it is assigned to is at its per-feed limit.
 
 > Body parameter
 
@@ -158341,14 +158749,11 @@ Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Si
   "messages": [
     {
       "code": 0,
-      "custom_feed_count": 0,
-      "custom_feed_limit": 0,
       "expected": "string",
       "message": "string",
       "path": [
         "string"
-      ],
-      "reason": "threat_signals_feed_limit"
+      ]
     }
   ],
   "result": {
@@ -158367,11 +158772,47 @@ Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Si
 }
 ```
 
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "custom_skill_count": 0,
+      "custom_skill_limit": 0,
+      "expected": "string",
+      "feed_custom_skill_count": 0,
+      "feed_custom_skill_limit": 0,
+      "feed_id": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "free_custom_skills_disabled"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
 <h3 id="update-threat-signals-skill-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Threat Signals response.|Inline|
+|403|Forbidden|Access forbidden.|Inline|
 |4XX|Client Error|Client error response.|None|
 
 <h3 id="update-threat-signals-skill-responseschema">Response Schema</h3>
@@ -158384,12 +158825,9 @@ Status Code **200**
 |» message|string|true|none|none|
 |messages|[object]|true|none|none|
 |» code|number|false|none|none|
-|» custom_feed_count|integer|false|none|The current count of custom feeds for the account.|
-|» custom_feed_limit|integer|false|none|The custom feed limit for the account.|
 |» expected|string|false|none|none|
 |» message|string|true|none|none|
 |» path|[string]|false|none|none|
-|» reason|string|false|none|none|
 |result|object|true|none|none|
 |» config|string \| null|true|none|JSON-encoded skill configuration. Always null for default skills.|
 |» created_at|string|true|none|none|
@@ -158407,16 +158845,41 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
-|» reason|threat_signals_feed_limit|
-|» reason|free_custom_skills_disabled|
-|» reason|free_skill_run_disabled|
-|» reason|free_tier_reconciliation_in_progress|
-|» reason|free_tier_reconciliation_failed|
-|» reason|raw_content_expired|
-|» reason|curated_visibility_changed|
 |» source|default|
 |» source|custom|
 |success|true|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» code|number|false|none|none|
+|» custom_skill_count|integer|false|none|The current count of active Custom Skills for the account.|
+|» custom_skill_limit|integer|false|none|The active Custom Skill limit for the account.|
+|» expected|string|false|none|none|
+|» feed_custom_skill_count|integer|false|none|The feed's current count of active Custom Skills.|
+|» feed_custom_skill_limit|integer|false|none|The active Custom Skill limit for one feed.|
+|» feed_id|string|false|none|The feed that is at its active Custom Skill limit.|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|» reason|string|false|none|none|
+|messages|[object]|true|none|none|
+|» code|number|false|none|none|
+|» expected|string|false|none|none|
+|» message|string|true|none|none|
+|» path|[string]|false|none|none|
+|result|object|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» reason|free_custom_skills_disabled|
+|» reason|threat_signals_skill_limit|
+|» reason|threat_signals_feed_skill_limit|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -158751,7 +159214,7 @@ Cloudflare and your infrastructure. CNIs enable dedicated, high-performance netw
 |» bgp|body|object \| null|false|BGP Control settings. For GCP CNIs, omitting this field or setting it to null enables BGP with the Google ASN and AdvertiseOnly mode by default. For other CNI types, omission or null leaves BGP disabled.|
 |» » customer_asn|body|integer(int32)|true|ASN used on the customer end of the BGP session|
 |» » extra_prefixes|body|[string(A.B.C.D/N)]|true|Extra set of static prefixes to advertise to the customer's end of the session<br>Prefixes containing host bits will be normalized to contain network bits only.<br>Duplicates are not allowed.|
-|» » md5_key|body|string \| null|false|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline<br>(0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09),<br>form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one<br>or more of these disallowed characters will be rejected.|
+|» » md5_key|body|string \| null|false|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline<br>(0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09),<br>form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one<br>or more of these disallowed characters will be rejected.|
 |» interconnect|body|string|true|none|
 |» magic|body|[nsc_MagicSettings](#schemansc_magicsettings)|true|none|
 
@@ -158940,7 +159403,7 @@ connection parameters and routing settings.
 |» bgp|body|object \| null|false|BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration, so explicit null is rejected; omission preserves stored settings or repairs missing settings with the Google defaults.|
 |» » customer_asn|body|integer(int32)|true|ASN used on the customer end of the BGP session|
 |» » extra_prefixes|body|[string(A.B.C.D/N)]|true|Extra set of static prefixes to advertise to the customer's end of the session<br>Prefixes containing host bits will be normalized to contain network bits only.<br>Duplicates are not allowed.|
-|» » md5_key|body|string \| null|false|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline<br>(0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09),<br>form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one<br>or more of these disallowed characters will be rejected.|
+|» » md5_key|body|string \| null|false|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline<br>(0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09),<br>form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one<br>or more of these disallowed characters will be rejected.|
 |» bgp_mode|body|object \| null|false|Controls the customer-facing route exchange behavior. Omitting this field during an update preserves the current mode. When enabling BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the explicitly selected mode.|
 |» cust_ip|body|string(A.B.C.D/N)|true|Customer end of the point-to-point link<br><br>This should always be inside the same prefix as `p2p_ip`.|
 |» id|body|string(uuid)|true|none|
@@ -159534,6 +159997,219 @@ Updates configuration settings for the specified resource or service.
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 api_email & api_key & api_token
+</aside>
+
+## Get account Network Quality Test settings
+
+<a id="opIdnetwork-quality-get-settings"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/networkquality/settings \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/networkquality/settings`
+
+Returns Network Quality Test settings for an account.
+
+<h3 id="get-account-network-quality-test-settings-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account identifier.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "enabled": true,
+    "updated_at": "2026-01-01T00:00:00Z"
+  },
+  "success": true
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-account-network-quality-test-settings-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Current settings|[networkquality_SettingsSuccess](#schemanetworkquality_settingssuccess)|
+|403|Forbidden|Account is not entitled to Network Quality Test|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+|503|Service Unavailable|Account access could not be verified|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Update account Network Quality Test settings
+
+<a id="opIdnetwork-quality-update-settings"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/networkquality/settings \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "enabled": true
+  }'
+```
+
+`PUT /accounts/{account_id}/networkquality/settings`
+
+Updates Network Quality Test settings for an account.
+
+> Body parameter
+
+```json
+{
+  "enabled": true
+}
+```
+
+<h3 id="update-account-network-quality-test-settings-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account identifier.|
+|body|body|[networkquality_SettingsUpdate](#schemanetworkquality_settingsupdate)|true|none|
+|» enabled|body|boolean|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "enabled": true,
+    "updated_at": "2026-01-01T00:00:00Z"
+  },
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="update-account-network-quality-test-settings-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Updated settings|[networkquality_SettingsSuccess](#schemanetworkquality_settingssuccess)|
+|400|Bad Request|Invalid request body|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+|403|Forbidden|Account is not entitled to Network Quality Test|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+|503|Service Unavailable|Account access could not be verified|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
 </aside>
 
 <h1 id="cloudflare-api-slots">Slots</h1>
@@ -161300,9 +161976,8 @@ curl https://api.cloudflare.com/client/v4/accounts/account-123/containers/applic
 
 `GET /accounts/{account_id}/containers/applications/{application_id}/versions`
 
-Returns all versions for a scheduler-backed application with
-`scheduling_policy: "default"`. Versions and rollouts do not apply to
-applications with `scheduling_policy: "durable_object"`.
+Returns configuration history for applications with `scheduling_policy: "default"`
+and for Durable Object applications with versioning enabled.
 
 
 <h3 id="list-all-application-versions-parameters">Parameters</h3>
@@ -162961,6 +163636,110 @@ Replace the supplied network matchers for a custom application and create a new 
 |Status|Header|Type|Format|Description|
 |---|---|---|---|---|
 |429|Retry-After|integer||Minimum number of seconds to wait before retrying the request.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get application references
+
+<a id="opIdgetResourceLibraryApplicationReferences"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/resource-library/applications/498/references \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/resource-library/applications/{id}/references`
+
+List the resources in the account that reference a custom application, such as Gateway rules. This is the same list a delete of the application returns when it is rejected. A delete checks the references again, so the list can change before the delete runs.
+
+<h3 id="get-application-references-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Account ID.|
+|id|path|[alexandria_application_id](#schemaalexandria_application_id)|true|Application ID of a custom application in the account.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": [
+    {
+      "id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+      "name": "Allow Spotify",
+      "type": "Rule"
+    }
+  ]
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 502 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-application-references-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The resources that reference the application. The list is empty when nothing references it.|[alexandria_application_references_response](#schemaalexandria_application_references_response)|
+|403|Forbidden|The authenticated principal does not have access to the requested account.|[alexandria_api_response_common_failure](#schemaalexandria_api_response_common_failure)|
+|502|Bad Gateway|The references could not be listed because a required validation was unavailable.|[alexandria_api_response_common_failure](#schemaalexandria_api_response_common_failure)|
+|4XX|Client Error|Get application references response failure. The application ID must be a custom application in the account.|[alexandria_api_response_common_failure](#schemaalexandria_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -167979,6 +168758,15 @@ Returns a paginated list of basic-auth credentials in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -167988,6 +168776,15 @@ Returns a paginated list of basic-auth credentials in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168019,6 +168816,15 @@ Returns a paginated list of basic-auth credentials in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168028,6 +168834,15 @@ Returns a paginated list of basic-auth credentials in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168046,6 +168861,15 @@ Returns a paginated list of basic-auth credentials in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168055,6 +168879,15 @@ Returns a paginated list of basic-auth credentials in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168125,6 +168958,15 @@ Creates a basic-auth credential with the specified username.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168134,6 +168976,15 @@ Creates a basic-auth credential with the specified username.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168157,6 +169008,15 @@ Creates a basic-auth credential with the specified username.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168166,6 +169026,15 @@ Creates a basic-auth credential with the specified username.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168184,6 +169053,15 @@ Creates a basic-auth credential with the specified username.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168193,6 +169071,15 @@ Creates a basic-auth credential with the specified username.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168249,6 +169136,15 @@ Returns the basic-auth credential with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168258,6 +169154,15 @@ Returns the basic-auth credential with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168281,6 +169186,15 @@ Returns the basic-auth credential with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168290,6 +169204,15 @@ Returns the basic-auth credential with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168308,6 +169231,15 @@ Returns the basic-auth credential with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168317,6 +169249,15 @@ Returns the basic-auth credential with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168374,6 +169315,15 @@ Deletes the credential and its secrets if it is not attached to a deployment.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168383,6 +169333,15 @@ Deletes the credential and its secrets if it is not attached to a deployment.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168403,6 +169362,15 @@ Deletes the credential and its secrets if it is not attached to a deployment.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168412,6 +169380,15 @@ Deletes the credential and its secrets if it is not attached to a deployment.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168430,6 +169407,15 @@ Deletes the credential and its secrets if it is not attached to a deployment.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168439,6 +169425,15 @@ Deletes the credential and its secrets if it is not attached to a deployment.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168507,6 +169502,15 @@ Returns a paginated list of secrets belonging to the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168516,6 +169520,15 @@ Returns a paginated list of secrets belonging to the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168546,6 +169559,15 @@ Returns a paginated list of secrets belonging to the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168555,6 +169577,15 @@ Returns a paginated list of secrets belonging to the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168573,6 +169604,15 @@ Returns a paginated list of secrets belonging to the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168582,6 +169622,15 @@ Returns a paginated list of secrets belonging to the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168656,6 +169705,15 @@ Adds a password secret to the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168665,6 +169723,15 @@ Adds a password secret to the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168687,6 +169754,15 @@ Adds a password secret to the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168696,6 +169772,15 @@ Adds a password secret to the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168714,6 +169799,15 @@ Adds a password secret to the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168723,6 +169817,15 @@ Adds a password secret to the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168741,6 +169844,15 @@ Adds a password secret to the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168750,6 +169862,15 @@ Adds a password secret to the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168814,6 +169935,15 @@ Returns the specified secret's metadata without exposing its password or hash.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168823,6 +169953,15 @@ Returns the specified secret's metadata without exposing its password or hash.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168845,6 +169984,15 @@ Returns the specified secret's metadata without exposing its password or hash.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168854,6 +170002,15 @@ Returns the specified secret's metadata without exposing its password or hash.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168872,6 +170029,15 @@ Returns the specified secret's metadata without exposing its password or hash.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168881,6 +170047,15 @@ Returns the specified secret's metadata without exposing its password or hash.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168939,6 +170114,15 @@ Deletes the specified secret from the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168948,6 +170132,15 @@ Deletes the specified secret from the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168968,6 +170161,15 @@ Deletes the specified secret from the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168977,6 +170179,15 @@ Deletes the specified secret from the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -168995,6 +170206,15 @@ Deletes the specified secret from the credential.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169004,6 +170224,15 @@ Deletes the specified secret from the credential.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169076,6 +170305,15 @@ Returns a paginated list of deployments in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169085,6 +170323,15 @@ Returns a paginated list of deployments in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169131,6 +170378,15 @@ Returns a paginated list of deployments in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169140,6 +170396,15 @@ Returns a paginated list of deployments in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169158,6 +170423,15 @@ Returns a paginated list of deployments in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169167,6 +170441,15 @@ Returns a paginated list of deployments in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169285,6 +170568,15 @@ Creates a deployment with the specified policy sets, domain ACL, and basic-auth 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169294,6 +170586,15 @@ Creates a deployment with the specified policy sets, domain ACL, and basic-auth 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169332,6 +170633,15 @@ Creates a deployment with the specified policy sets, domain ACL, and basic-auth 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169341,6 +170651,15 @@ Creates a deployment with the specified policy sets, domain ACL, and basic-auth 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169359,6 +170678,15 @@ Creates a deployment with the specified policy sets, domain ACL, and basic-auth 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169368,6 +170696,15 @@ Creates a deployment with the specified policy sets, domain ACL, and basic-auth 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169424,6 +170761,15 @@ Returns the deployment with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169433,6 +170779,15 @@ Returns the deployment with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169471,6 +170826,15 @@ Returns the deployment with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169480,6 +170844,15 @@ Returns the deployment with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169498,6 +170871,15 @@ Returns the deployment with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169507,6 +170889,15 @@ Returns the deployment with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169626,6 +171017,15 @@ Replaces the deployment's mutable configuration and resource attachments.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169635,6 +171035,15 @@ Replaces the deployment's mutable configuration and resource attachments.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169673,6 +171082,15 @@ Replaces the deployment's mutable configuration and resource attachments.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169682,6 +171100,15 @@ Replaces the deployment's mutable configuration and resource attachments.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169700,6 +171127,15 @@ Replaces the deployment's mutable configuration and resource attachments.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169709,6 +171145,15 @@ Replaces the deployment's mutable configuration and resource attachments.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169766,6 +171211,15 @@ Deletes the deployment and detaches its associated resources. The resources are 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169775,6 +171229,15 @@ Deletes the deployment and detaches its associated resources. The resources are 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169795,6 +171258,15 @@ Deletes the deployment and detaches its associated resources. The resources are 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169804,6 +171276,15 @@ Deletes the deployment and detaches its associated resources. The resources are 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169822,6 +171303,15 @@ Deletes the deployment and detaches its associated resources. The resources are 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169831,6 +171321,15 @@ Deletes the deployment and detaches its associated resources. The resources are 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169904,6 +171403,15 @@ Returns a paginated list of domain access control lists in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169913,6 +171421,15 @@ Returns a paginated list of domain access control lists in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169951,6 +171468,15 @@ Returns a paginated list of domain access control lists in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169960,6 +171486,15 @@ Returns a paginated list of domain access control lists in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169978,6 +171513,15 @@ Returns a paginated list of domain access control lists in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -169987,6 +171531,15 @@ Returns a paginated list of domain access control lists in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170080,6 +171633,15 @@ Creates a domain access control list with its default action and entries.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170089,6 +171651,15 @@ Creates a domain access control list with its default action and entries.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170119,6 +171690,15 @@ Creates a domain access control list with its default action and entries.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170128,6 +171708,15 @@ Creates a domain access control list with its default action and entries.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170146,6 +171735,15 @@ Creates a domain access control list with its default action and entries.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170155,6 +171753,15 @@ Creates a domain access control list with its default action and entries.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170211,6 +171818,15 @@ Returns the domain access control list with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170220,6 +171836,15 @@ Returns the domain access control list with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170250,6 +171875,15 @@ Returns the domain access control list with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170259,6 +171893,15 @@ Returns the domain access control list with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170277,6 +171920,15 @@ Returns the domain access control list with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170286,6 +171938,15 @@ Returns the domain access control list with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170380,6 +172041,15 @@ Replaces the domain access control list's name, default action, and entries.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170389,6 +172059,15 @@ Replaces the domain access control list's name, default action, and entries.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170419,6 +172098,15 @@ Replaces the domain access control list's name, default action, and entries.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170428,6 +172116,15 @@ Replaces the domain access control list's name, default action, and entries.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170446,6 +172143,15 @@ Replaces the domain access control list's name, default action, and entries.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170455,6 +172161,15 @@ Replaces the domain access control list's name, default action, and entries.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170512,6 +172227,15 @@ Deletes the domain ACL if it is not attached to a deployment.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170521,6 +172245,15 @@ Deletes the domain ACL if it is not attached to a deployment.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170541,6 +172274,15 @@ Deletes the domain ACL if it is not attached to a deployment.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170550,6 +172292,15 @@ Deletes the domain ACL if it is not attached to a deployment.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170568,6 +172319,15 @@ Deletes the domain ACL if it is not attached to a deployment.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170577,6 +172337,15 @@ Deletes the domain ACL if it is not attached to a deployment.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170651,6 +172420,15 @@ Returns a paginated list of policies in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170660,6 +172438,15 @@ Returns a paginated list of policies in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170700,6 +172487,15 @@ Returns a paginated list of policies in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170709,6 +172505,15 @@ Returns a paginated list of policies in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170727,6 +172532,15 @@ Returns a paginated list of policies in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170736,6 +172550,15 @@ Returns a paginated list of policies in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170828,6 +172651,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170837,6 +172669,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170869,6 +172710,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170878,6 +172728,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170896,6 +172755,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170905,6 +172773,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170923,6 +172800,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170932,6 +172818,15 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -170995,6 +172890,15 @@ Returns the policy with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171004,6 +172908,15 @@ Returns the policy with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171036,6 +172949,15 @@ Returns the policy with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171045,6 +172967,15 @@ Returns the policy with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171063,6 +172994,15 @@ Returns the policy with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171072,6 +173012,15 @@ Returns the policy with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171165,6 +173114,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171174,6 +173132,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171206,6 +173173,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171215,6 +173191,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171233,6 +173218,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171242,6 +173236,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171260,6 +173263,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171269,6 +173281,15 @@ Replaces the policy's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171315,7 +173336,7 @@ curl https://api.cloudflare.com/client/v4/accounts/stringstringstringstringstrin
 
 `DELETE /accounts/{account_id}/cws/policies/{policy_id}`
 
-Deletes the policy and cascades its policy-set membership rows. The policy sets remain.
+Deletes the policy when no policy set references it. If referenced, the request is rejected with the policy set IDs and names; detach the policy first.
 
 <h3 id="delete-a-policy-parameters">Parameters</h3>
 
@@ -171333,6 +173354,15 @@ Deletes the policy and cascades its policy-set membership rows. The policy sets 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171342,6 +173372,15 @@ Deletes the policy and cascades its policy-set membership rows. The policy sets 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171362,6 +173401,15 @@ Deletes the policy and cascades its policy-set membership rows. The policy sets 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171371,6 +173419,15 @@ Deletes the policy and cascades its policy-set membership rows. The policy sets 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171389,6 +173446,15 @@ Deletes the policy and cascades its policy-set membership rows. The policy sets 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171398,6 +173464,15 @@ Deletes the policy and cascades its policy-set membership rows. The policy sets 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171471,6 +173546,15 @@ Returns a paginated list of policy sets in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171480,6 +173564,15 @@ Returns a paginated list of policy sets in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171528,6 +173621,15 @@ Returns a paginated list of policy sets in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171537,6 +173639,15 @@ Returns a paginated list of policy sets in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171555,6 +173666,15 @@ Returns a paginated list of policy sets in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171564,6 +173684,15 @@ Returns a paginated list of policy sets in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171666,6 +173795,15 @@ Creates a policy set containing the specified policies and workload targets.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171675,6 +173813,15 @@ Creates a policy set containing the specified policies and workload targets.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171715,6 +173862,15 @@ Creates a policy set containing the specified policies and workload targets.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171724,6 +173880,15 @@ Creates a policy set containing the specified policies and workload targets.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171742,6 +173907,15 @@ Creates a policy set containing the specified policies and workload targets.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171751,6 +173925,15 @@ Creates a policy set containing the specified policies and workload targets.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171807,6 +173990,15 @@ Returns the policy set with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171816,6 +174008,15 @@ Returns the policy set with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171856,6 +174057,15 @@ Returns the policy set with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171865,6 +174075,15 @@ Returns the policy set with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171883,6 +174102,15 @@ Returns the policy set with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171892,6 +174120,15 @@ Returns the policy set with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -171995,6 +174232,15 @@ Replaces the policy set's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172004,6 +174250,15 @@ Replaces the policy set's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172044,6 +174299,15 @@ Replaces the policy set's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172053,6 +174317,15 @@ Replaces the policy set's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172071,6 +174344,15 @@ Replaces the policy set's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172080,6 +174362,15 @@ Replaces the policy set's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172119,7 +174410,7 @@ curl https://api.cloudflare.com/client/v4/accounts/stringstringstringstringstrin
 
 `DELETE /accounts/{account_id}/cws/policy-sets/{policy_set_id}`
 
-Deletes the policy set and cascades its deployment attachment and policy and workload membership rows. The referenced deployments, policies, and workloads remain.
+Deletes the policy set if it is not attached to a deployment, then removes its policy and workload membership rows. When deployments still reference it, the error identifies each deployment by ID and name so those relationships can be removed first. Referenced policies and workloads remain.
 
 <h3 id="delete-a-policy-set-parameters">Parameters</h3>
 
@@ -172137,6 +174428,15 @@ Deletes the policy set and cascades its deployment attachment and policy and wor
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172146,6 +174446,15 @@ Deletes the policy set and cascades its deployment attachment and policy and wor
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172166,6 +174475,15 @@ Deletes the policy set and cascades its deployment attachment and policy and wor
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172175,6 +174493,15 @@ Deletes the policy set and cascades its deployment attachment and policy and wor
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172193,6 +174520,15 @@ Deletes the policy set and cascades its deployment attachment and policy and wor
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172202,6 +174538,15 @@ Deletes the policy set and cascades its deployment attachment and policy and wor
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172275,6 +174620,15 @@ Returns a paginated list of Rego metadata documents in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172284,6 +174638,15 @@ Returns a paginated list of Rego metadata documents in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172326,6 +174689,15 @@ Returns a paginated list of Rego metadata documents in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172335,6 +174707,15 @@ Returns a paginated list of Rego metadata documents in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172353,6 +174734,15 @@ Returns a paginated list of Rego metadata documents in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172362,6 +174752,15 @@ Returns a paginated list of Rego metadata documents in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172462,6 +174861,15 @@ Creates a JSON document that Rego can access through its import path.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172471,6 +174879,15 @@ Creates a JSON document that Rego can access through its import path.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172505,6 +174922,15 @@ Creates a JSON document that Rego can access through its import path.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172514,6 +174940,15 @@ Creates a JSON document that Rego can access through its import path.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172532,6 +174967,15 @@ Creates a JSON document that Rego can access through its import path.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172541,6 +174985,15 @@ Creates a JSON document that Rego can access through its import path.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172597,6 +175050,15 @@ Returns the Rego metadata document with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172606,6 +175068,15 @@ Returns the Rego metadata document with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172640,6 +175111,15 @@ Returns the Rego metadata document with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172649,6 +175129,15 @@ Returns the Rego metadata document with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172667,6 +175156,15 @@ Returns the Rego metadata document with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172676,6 +175174,15 @@ Returns the Rego metadata document with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172777,6 +175284,15 @@ Replaces the metadata document's name, import path, and JSON data.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172786,6 +175302,15 @@ Replaces the metadata document's name, import path, and JSON data.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172820,6 +175345,15 @@ Replaces the metadata document's name, import path, and JSON data.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172829,6 +175363,15 @@ Replaces the metadata document's name, import path, and JSON data.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172847,6 +175390,15 @@ Replaces the metadata document's name, import path, and JSON data.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172856,6 +175408,15 @@ Replaces the metadata document's name, import path, and JSON data.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172913,6 +175474,15 @@ Deletes the specified Rego metadata document.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172922,6 +175492,15 @@ Deletes the specified Rego metadata document.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172942,6 +175521,15 @@ Deletes the specified Rego metadata document.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172951,6 +175539,15 @@ Deletes the specified Rego metadata document.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172969,6 +175566,15 @@ Deletes the specified Rego metadata document.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -172978,6 +175584,15 @@ Deletes the specified Rego metadata document.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173051,6 +175666,15 @@ Returns a paginated list of library Rego modules in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173060,6 +175684,15 @@ Returns a paginated list of library Rego modules in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173093,6 +175726,15 @@ Returns a paginated list of library Rego modules in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173102,6 +175744,15 @@ Returns a paginated list of library Rego modules in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173120,6 +175771,15 @@ Returns a paginated list of library Rego modules in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173129,6 +175789,15 @@ Returns a paginated list of library Rego modules in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173202,6 +175871,15 @@ Creates a library Rego module and derives its package path from the source.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173211,6 +175889,15 @@ Creates a library Rego module and derives its package path from the source.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173236,6 +175923,15 @@ Creates a library Rego module and derives its package path from the source.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173245,6 +175941,15 @@ Creates a library Rego module and derives its package path from the source.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173263,6 +175968,15 @@ Creates a library Rego module and derives its package path from the source.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173272,6 +175986,15 @@ Creates a library Rego module and derives its package path from the source.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173290,6 +176013,15 @@ Creates a library Rego module and derives its package path from the source.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173299,6 +176031,15 @@ Creates a library Rego module and derives its package path from the source.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173362,6 +176103,15 @@ Returns the library Rego module with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173371,6 +176121,15 @@ Returns the library Rego module with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173396,6 +176155,15 @@ Returns the library Rego module with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173405,6 +176173,15 @@ Returns the library Rego module with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173423,6 +176200,15 @@ Returns the library Rego module with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173432,6 +176218,15 @@ Returns the library Rego module with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173506,6 +176301,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173515,6 +176319,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173540,6 +176353,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173549,6 +176371,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173567,6 +176398,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173576,6 +176416,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173594,6 +176443,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173603,6 +176461,15 @@ Replaces the module and validates policies and libraries that depend on it.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173667,6 +176534,15 @@ Deletes the module if no policy or library references its rules.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173676,6 +176552,15 @@ Deletes the module if no policy or library references its rules.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173696,6 +176581,15 @@ Deletes the module if no policy or library references its rules.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173705,6 +176599,15 @@ Deletes the module if no policy or library references its rules.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173723,6 +176626,15 @@ Deletes the module if no policy or library references its rules.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173732,6 +176644,15 @@ Deletes the module if no policy or library references its rules.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173805,6 +176726,15 @@ Returns a paginated list of tenant structures in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173814,6 +176744,15 @@ Returns a paginated list of tenant structures in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173847,6 +176786,15 @@ Returns a paginated list of tenant structures in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173856,6 +176804,15 @@ Returns a paginated list of tenant structures in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173874,6 +176831,15 @@ Returns a paginated list of tenant structures in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173883,6 +176849,15 @@ Returns a paginated list of tenant structures in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173966,6 +176941,15 @@ Creates an empty tenant hierarchy for the selected cloud application.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -173975,6 +176959,15 @@ Creates an empty tenant hierarchy for the selected cloud application.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174000,6 +176993,15 @@ Creates an empty tenant hierarchy for the selected cloud application.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174009,6 +177011,15 @@ Creates an empty tenant hierarchy for the selected cloud application.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174027,6 +177038,15 @@ Creates an empty tenant hierarchy for the selected cloud application.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174036,6 +177056,15 @@ Creates an empty tenant hierarchy for the selected cloud application.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174092,6 +177121,15 @@ Returns the tenant structure with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174101,6 +177139,15 @@ Returns the tenant structure with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174126,6 +177173,15 @@ Returns the tenant structure with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174135,6 +177191,15 @@ Returns the tenant structure with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174153,6 +177218,15 @@ Returns the tenant structure with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174162,6 +177236,15 @@ Returns the tenant structure with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174246,6 +177329,15 @@ Updates the tenant structure's name and import path; its application remains imm
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174255,6 +177347,15 @@ Updates the tenant structure's name and import path; its application remains imm
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174280,6 +177381,15 @@ Updates the tenant structure's name and import path; its application remains imm
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174289,6 +177399,15 @@ Updates the tenant structure's name and import path; its application remains imm
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174307,6 +177426,15 @@ Updates the tenant structure's name and import path; its application remains imm
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174316,6 +177444,15 @@ Updates the tenant structure's name and import path; its application remains imm
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174373,6 +177510,15 @@ Deletes the tenant structure and all nodes in its hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174382,6 +177528,15 @@ Deletes the tenant structure and all nodes in its hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174402,6 +177557,15 @@ Deletes the tenant structure and all nodes in its hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174411,6 +177575,15 @@ Deletes the tenant structure and all nodes in its hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174429,6 +177602,15 @@ Deletes the tenant structure and all nodes in its hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174438,6 +177620,15 @@ Deletes the tenant structure and all nodes in its hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174512,6 +177703,15 @@ Returns a paginated list of nodes in the tenant structure.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174521,6 +177721,15 @@ Returns a paginated list of nodes in the tenant structure.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174555,6 +177764,15 @@ Returns a paginated list of nodes in the tenant structure.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174564,6 +177782,15 @@ Returns a paginated list of nodes in the tenant structure.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174582,6 +177809,15 @@ Returns a paginated list of nodes in the tenant structure.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174591,6 +177827,15 @@ Returns a paginated list of nodes in the tenant structure.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174671,6 +177916,15 @@ Adds a validated cloud-native node to the tenant hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174680,6 +177934,15 @@ Adds a validated cloud-native node to the tenant hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174706,6 +177969,15 @@ Adds a validated cloud-native node to the tenant hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174715,6 +177987,15 @@ Adds a validated cloud-native node to the tenant hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174733,6 +178014,15 @@ Adds a validated cloud-native node to the tenant hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174742,6 +178032,15 @@ Adds a validated cloud-native node to the tenant hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174853,6 +178152,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174862,6 +178170,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174908,6 +178225,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174917,6 +178243,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174935,6 +178270,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174944,6 +178288,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174962,6 +178315,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -174971,6 +178333,15 @@ Atomically validates and applies 1 to 500 unordered node operations. Creates may
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175035,6 +178406,15 @@ Returns the tenant node with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175044,6 +178424,15 @@ Returns the tenant node with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175070,6 +178459,15 @@ Returns the tenant node with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175079,6 +178477,15 @@ Returns the tenant node with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175097,6 +178504,15 @@ Returns the tenant node with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175106,6 +178522,15 @@ Returns the tenant node with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175187,6 +178612,15 @@ Updates the node's display name or parent while preserving its immutable identit
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175196,6 +178630,15 @@ Updates the node's display name or parent while preserving its immutable identit
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175222,6 +178665,15 @@ Updates the node's display name or parent while preserving its immutable identit
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175231,6 +178683,15 @@ Updates the node's display name or parent while preserving its immutable identit
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175249,6 +178710,15 @@ Updates the node's display name or parent while preserving its immutable identit
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175258,6 +178728,15 @@ Updates the node's display name or parent while preserving its immutable identit
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175316,6 +178795,15 @@ Deletes a childless node from the tenant hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175325,6 +178813,15 @@ Deletes a childless node from the tenant hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175345,6 +178842,15 @@ Deletes a childless node from the tenant hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175354,6 +178860,15 @@ Deletes a childless node from the tenant hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175372,6 +178887,15 @@ Deletes a childless node from the tenant hierarchy.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175381,6 +178905,15 @@ Deletes a childless node from the tenant hierarchy.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175454,6 +178987,15 @@ Returns a paginated list of workloads in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175463,6 +179005,15 @@ Returns a paginated list of workloads in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175500,6 +179051,15 @@ Returns a paginated list of workloads in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175509,6 +179069,15 @@ Returns a paginated list of workloads in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175527,6 +179096,15 @@ Returns a paginated list of workloads in the account.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175536,6 +179114,15 @@ Returns a paginated list of workloads in the account.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175622,6 +179209,15 @@ Creates a reusable workload selector from a filter expression.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175631,6 +179227,15 @@ Creates a reusable workload selector from a filter expression.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175660,6 +179265,15 @@ Creates a reusable workload selector from a filter expression.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175669,6 +179283,15 @@ Creates a reusable workload selector from a filter expression.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175687,6 +179310,15 @@ Creates a reusable workload selector from a filter expression.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175696,6 +179328,15 @@ Creates a reusable workload selector from a filter expression.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175752,6 +179393,15 @@ Returns the workload with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175761,6 +179411,15 @@ Returns the workload with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175790,6 +179449,15 @@ Returns the workload with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175799,6 +179467,15 @@ Returns the workload with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175817,6 +179494,15 @@ Returns the workload with the specified ID.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175826,6 +179512,15 @@ Returns the workload with the specified ID.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175913,6 +179608,15 @@ Replaces the workload's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175922,6 +179626,15 @@ Replaces the workload's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175951,6 +179664,15 @@ Replaces the workload's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175960,6 +179682,15 @@ Replaces the workload's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175978,6 +179709,15 @@ Replaces the workload's configuration. Omit tags or use {} to clear them.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -175987,6 +179727,15 @@ Replaces the workload's configuration. Omit tags or use {} to clear them.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -176026,7 +179775,7 @@ curl https://api.cloudflare.com/client/v4/accounts/stringstringstringstringstrin
 
 `DELETE /accounts/{account_id}/cws/workloads/{workload_id}`
 
-Deletes the workload if it is not targeted by a policy set.
+Deletes the workload if it is not targeted by a policy set. When policy sets still reference it, the error identifies each policy set by ID and name so those relationships can be removed first.
 
 <h3 id="delete-a-workload-parameters">Parameters</h3>
 
@@ -176044,6 +179793,15 @@ Deletes the workload if it is not targeted by a policy set.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -176053,6 +179811,15 @@ Deletes the workload if it is not targeted by a policy set.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -176073,6 +179840,15 @@ Deletes the workload if it is not targeted by a policy set.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -176082,6 +179858,15 @@ Deletes the workload if it is not targeted by a policy set.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -176100,6 +179885,15 @@ Deletes the workload if it is not targeted by a policy set.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -176109,6 +179903,15 @@ Deletes the workload if it is not targeted by a policy set.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -176159,6 +179962,20 @@ List D1 databases in your account.
 |name|query|string|false|none|
 |page|query|number|false|none|
 |per_page|query|number|false|none|
+|fields|query|[string]|false|Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|fields|uuid|
+|fields|name|
+|fields|created_at|
+|fields|version|
+|fields|jurisdiction|
+|fields|num_tables|
+|fields|file_size|
+|fields|recommendation_count|
 
 > Example responses
 
@@ -176172,8 +179989,11 @@ List D1 databases in your account.
   "result": [
     {
       "created_at": "2022-11-15T18:25:44.442097Z",
+      "file_size": 12,
       "jurisdiction": "eu",
       "name": "my-database",
+      "num_tables": 12,
+      "recommendation_count": 2,
       "uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
       "version": "production"
     }
@@ -177999,6 +181819,304 @@ Status Code **200**
 |» order_by|rows_read|
 |» order_by|duration|
 |» order_by|executions|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## List D1 Index Recommendations
+
+<a id="opIdd1-list-insights-recommendations"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/d1/insights/recommendations \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/d1/insights/recommendations`
+
+List index recommendations for the databases in your account, or for the databases in
+`database_id`, from highest to lowest estimated impact.
+
+D1 generates recommendations in the background from recent query usage. Each run replaces
+the recommendations of the databases it analyzed. Recommendations that are not refreshed
+expire after 7 days. Not every database has recommendations.
+
+Recommendations are only generated and returned while `ai_enabled` is true in the account's
+D1 Insights settings. When it is false, the response is an empty list. To check or change the
+setting, use `GET` or `PUT /accounts/{account_id}/d1/insights/settings`.
+
+
+<h3 id="list-d1-index-recommendations-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[d1_account-identifier](#schemad1_account-identifier)|true|none|
+|database_id|query|[string(uuid)]|false|Only return recommendations for these databases, at most 50. Pass a comma-separated list or repeat the parameter. Defaults to all databases in the account. A database that is not in the account returns no recommendations.|
+|limit|query|integer|false|none|
+|cursor|query|string|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "recommendations": {
+      "items": [
+        {
+          "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "database_name": "orders-prod",
+          "generated_at": "2026-11-20T10:32:00Z",
+          "id": "9f8a7b6c-5d4e-4a21-9234-6f7890abcdef",
+          "impacted_queries": [
+            {
+              "metrics": {
+                "execution_count": 320,
+                "p95_query_duration_ms": 42.8,
+                "total_rows_read": 1250000,
+                "total_rows_written": 0
+              },
+              "query": "SELECT * FROM OrderDetail WHERE OrderId = ?"
+            }
+          ],
+          "priority": "high",
+          "query_window": {
+            "from": "2026-11-19T10:00:00Z",
+            "to": "2026-11-20T10:00:00Z"
+          },
+          "reasoning": "Two query patterns filter OrderDetail by OrderId and scan the whole table.",
+          "suggestions": [
+            {
+              "kind": "index_creation",
+              "sql": "CREATE INDEX idx_OrderDetail_OrderId ON OrderDetail(OrderId);"
+            }
+          ],
+          "summary": "Create an index on OrderDetail.OrderId",
+          "type": "index_suggestion"
+        }
+      ]
+    }
+  },
+  "result_info": {
+    "next_cursor": "string"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="list-d1-index-recommendations-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|List D1 index recommendations response|Inline|
+|4XX|Client Error|List D1 index recommendations response failure|[d1_api-response-common-failure](#schemad1_api-response-common-failure)|
+
+<h3 id="list-d1-index-recommendations-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[d1_messages](#schemad1_messages)|true|none|none|
+|messages|[d1_messages](#schemad1_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The page of recommendations.|
+|» recommendations|object|false|none|The recommendations in this page.|
+|» » items|[[d1_insights-recommendation](#schemad1_insights-recommendation)]|false|none|Recommendations, from highest to lowest estimated impact. Empty when there are none or `ai_enabled` is false.|
+|result_info|object|false|none|Pagination information.|
+|» next_cursor|string \| null|false|none|Pass as `cursor` to get the next page. Null on the last page.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get D1 Insights Settings
+
+<a id="opIdd1-get-insights-settings"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/d1/insights/settings \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/d1/insights/settings`
+
+Get whether D1 Insights uses AI on this account's query data.
+
+While `ai_enabled` is true, D1 sends the account's query statements, query usage and database
+schemas to Workers AI to generate index recommendations, and
+`GET /accounts/{account_id}/d1/insights/recommendations` returns them.
+
+Until the account changes the setting with `PUT`, the default depends on the account's plan.
+
+Requires the Account Settings Read permission.
+
+
+<h3 id="get-d1-insights-settings-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[d1_account-identifier](#schemad1_account-identifier)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "ai_enabled": true
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-d1-insights-settings-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Get D1 Insights settings response|[d1_insights-settings-response](#schemad1_insights-settings-response)|
+|4XX|Client Error|Get D1 Insights settings response failure|[d1_api-response-common-failure](#schemad1_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Update D1 Insights Settings
+
+<a id="opIdd1-update-insights-settings"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/d1/insights/settings \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "ai_enabled": true
+  }'
+```
+
+`PUT /accounts/{account_id}/d1/insights/settings`
+
+Turn AI use for D1 Insights on or off for every database in this account.
+
+When you turn it off, D1 stops generating index recommendations for the account and
+`GET /accounts/{account_id}/d1/insights/recommendations` returns an empty list. Existing
+recommendations are not deleted. They expire 7 days after they were generated, so any that
+have not expired are returned again if you turn it back on.
+
+Requires the Account Settings Write permission.
+
+
+> Body parameter
+
+```json
+{
+  "ai_enabled": true
+}
+```
+
+<h3 id="update-d1-insights-settings-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[d1_account-identifier](#schemad1_account-identifier)|true|none|
+|body|body|object|true|none|
+|» ai_enabled|body|boolean|true|Whether D1 Insights uses AI on this account's query data.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "ai_enabled": true
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="update-d1-insights-settings-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Update D1 Insights settings response|[d1_insights-settings-response](#schemad1_insights-settings-response)|
+|4XX|Client Error|Update D1 Insights settings response failure|[d1_api-response-common-failure](#schemad1_api-response-common-failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -198861,7 +202979,6 @@ Lists notification sendouts created for an account within the 31-day history ret
         "message": "string",
         "outcome_counts": {
           "delivered": 0,
-          "estimated": true,
           "expired": 0,
           "failed": 0
         },
@@ -198992,7 +203109,6 @@ Creates an account-wide notification or a notification for selected device regis
     "message": "string",
     "outcome_counts": {
       "delivered": 0,
-      "estimated": true,
       "expired": 0,
       "failed": 0
     },
@@ -199064,7 +203180,7 @@ curl https://api.cloudflare.com/client/v4/accounts/01a7362d577a6c3019a474fd6f485
 
 `GET /accounts/{account_id}/dex/notifications/{notification_id}/outcomes`
 
-Lists observed device outcomes for a notification sendout. Sampling may omit outcomes; each result includes its sampling interval.
+Lists observed device outcomes for a notification sendout.
 
 <h3 id="list-notification-outcomes-parameters">Parameters</h3>
 
@@ -199105,7 +203221,6 @@ Lists observed device outcomes for a notification sendout. Sampling may omit out
       {
         "duration_ms": 0,
         "registration_id": "string",
-        "sample_interval": 1,
         "status": "delivered",
         "timestamp": {}
       }
@@ -228100,7 +232215,7 @@ Rules consist of a set of criteria for matching emails (such as an email being s
 |body|body|[email_create_rule_properties](#schemaemail_create_rule_properties)|true|none|
 |» actions|body|[email_rule_actions](#schemaemail_rule_actions)|true|List actions patterns.|
 |» enabled|body|[email_rule_enabled](#schemaemail_rule_enabled)|false|Routing rule status.|
-|» matchers|body|[email_rule_matchers](#schemaemail_rule_matchers)|true|Matching patterns to forward to your actions.|
+|» matchers|body|[email_rule_matchers](#schemaemail_rule_matchers)|true|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |» name|body|[email_rule_name](#schemaemail_rule_name)|false|Routing rule name.|
 |» owner_worker_tag|body|[email_rule_owner_worker_tag](#schemaemail_rule_owner_worker_tag)|false|Public tag (script_tag) of the Worker that owns this rule. Required when<br>`source` is `wrangler`.<br>|
 |» priority|body|[email_rule_priority](#schemaemail_rule_priority)|false|Priority of the routing rule.|
@@ -228503,7 +232618,7 @@ Update actions and matches, or enable/disable specific routing rules. Forward ac
 |body|body|[email_update_rule_properties](#schemaemail_update_rule_properties)|true|none|
 |» actions|body|[email_rule_actions](#schemaemail_rule_actions)|true|List actions patterns.|
 |» enabled|body|[email_rule_enabled](#schemaemail_rule_enabled)|false|Routing rule status.|
-|» matchers|body|[email_rule_matchers](#schemaemail_rule_matchers)|true|Matching patterns to forward to your actions.|
+|» matchers|body|[email_rule_matchers](#schemaemail_rule_matchers)|true|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |» name|body|[email_rule_name](#schemaemail_rule_name)|false|Routing rule name.|
 |» owner_worker_tag|body|[email_rule_owner_worker_tag](#schemaemail_rule_owner_worker_tag)|false|Public tag (script_tag) of the Worker that owns this rule. Required when<br>`source` is `wrangler`.<br>|
 |» priority|body|[email_rule_priority](#schemaemail_rule_priority)|false|Priority of the routing rule.|
@@ -231115,6 +235230,252 @@ Returns the list of entitlements (features and their allocations) for a given ac
 |401|Unauthorized|Authentication required.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
 |403|Forbidden|Insufficient permissions.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
 |404|Not Found|Account not found or unknown route.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
+|405|Method Not Allowed|HTTP method not allowed.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
+|500|Internal Server Error|Internal server error.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
+|503|Service Unavailable|Upstream entitlements service unavailable or timed out.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get account or zone Entitlements
+
+<a id="opIdgenerated:get:/account_or_zone/account_or_zone_id/entitlements"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/entitlements \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /{account_or_zone}/{account_or_zone_id}/entitlements`
+
+Returns the list of entitlements (features and their allocations) for a given account or zone. Each entitlement describes a product feature the account or zone is permitted to use and the allocation value (boolean, count, range, enum, or string) that governs its behaviour.
+
+
+<h3 id="get-account-or-zone-entitlements-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_or_zone|path|string|true|Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).|
+|account_or_zone_id|path|[entitlements_identifier](#schemaentitlements_identifier)|true|The account ID or zone ID, as selected by ${account_or_zone}.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|account_or_zone|accounts|
+|account_or_zone|zones|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "allocation": {
+        "type": "string",
+        "value": "default"
+      },
+      "created_date": "2024-01-01T00:00:00.000000",
+      "deleted_date": "",
+      "edited_date": "2024-01-01T00:00:01.000000",
+      "feature": {
+        "feature_set": "deployment",
+        "id": 99,
+        "key": "deployment.cohort",
+        "name": "Deployment Cohort"
+      },
+      "id": "deployment.cohort"
+    },
+    {
+      "allocation": {
+        "type": "range",
+        "value": {
+          "max": 86400,
+          "min": 10
+        }
+      },
+      "created_date": "2021-09-17T21:02:02.000000",
+      "deleted_date": "",
+      "edited_date": "2021-09-17T21:02:10.000000",
+      "feature": {
+        "feature_set": "rate_limiting",
+        "id": 33,
+        "key": "rate_limiting.timeout_bounds",
+        "name": "rate_limiting.timeout_bounds"
+      },
+      "id": "rate_limiting.timeout_bounds"
+    }
+  ],
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "failed to fetch entitlements: internal server error"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "message": ""
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "failed to fetch entitlements: internal server error"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "message": ""
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "failed to fetch entitlements: internal server error"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "message": ""
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "failed to fetch entitlements: internal server error"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "message": ""
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+> 405 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "failed to fetch entitlements: internal server error"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "message": ""
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "failed to fetch entitlements: internal server error"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "message": ""
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "failed to fetch entitlements: internal server error"
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "message": ""
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+<h3 id="get-account-or-zone-entitlements-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|List of entitlements for the account or zone.|[entitlements_entitlements_response](#schemaentitlements_entitlements_response)|
+|204|No Content|Request canceled by the client before the upstream could respond. No response body.<br>|None|
+|400|Bad Request|Bad request — invalid account or zone identifier or object type.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
+|401|Unauthorized|Authentication required.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
+|403|Forbidden|Insufficient permissions.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
+|404|Not Found|account or zone not found or unknown route.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
 |405|Method Not Allowed|HTTP method not allowed.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
 |500|Internal Server Error|Internal server error.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
 |503|Service Unavailable|Upstream entitlements service unavailable or timed out.|[entitlements_api_response_failure](#schemaentitlements_api_response_failure)|
@@ -236578,7 +240939,11 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "jurisdiction": "eu",
-    "queue_name": "example-queue"
+    "queue_name": "example-queue",
+    "settings": {
+      "delivery_delay": 5,
+      "message_retention_period": 3600
+    }
   }'
 ```
 
@@ -236591,7 +240956,11 @@ Creates a Queue in the account.
 ```json
 {
   "jurisdiction": "eu",
-  "queue_name": "example-queue"
+  "queue_name": "example-queue",
+  "settings": {
+    "delivery_delay": 5,
+    "message_retention_period": 3600
+  }
 }
 ```
 
@@ -236603,6 +240972,9 @@ Creates a Queue in the account.
 |body|body|object|false|none|
 |» jurisdiction|body|[mq_jurisdiction](#schemamq_jurisdiction)|false|none|
 |» queue_name|body|[mq_queue-name](#schemamq_queue-name)|true|none|
+|» settings|body|object|false|Optional delivery and message retention settings for the new queue.|
+|» » delivery_delay|body|integer|false|Number of seconds to delay delivery of all messages to consumers.|
+|» » message_retention_period|body|integer|false|Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.|
 
 #### Enumerated Values
 
@@ -243163,6 +247535,338 @@ Evaluates a flag against the provided context, passed as a JSON request body (OF
 |404|Not Found|Flag or app not found.|[flagship_EvaluationError](#schemaflagship_evaluationerror)|
 |500|Internal Server Error|Evaluation error.|[flagship_EvaluationError](#schemaflagship_evaluationerror)|
 |503|Service Unavailable|Flag store temporarily unavailable.|[flagship_EvaluationError](#schemaflagship_evaluationerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Evaluate all flags (OFREP)
+
+<a id="opIdflagship_ofrep_evaluate_flags"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/string/flagship/apps/string/ofrep/v1/evaluate/flags \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "context": {}
+  }'
+```
+
+`POST /accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags`
+
+Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.
+
+> Body parameter
+
+```json
+{
+  "context": {}
+}
+```
+
+<h3 id="evaluate-all-flags-ofrep-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account ID that owns the Flagship app.|
+|app_id|path|string|true|Flagship app ID returned when the app was created.|
+|If-None-Match|header|string|false|Previously returned ETag, or `*`.|
+|body|body|[flagship_OfrepEvaluationRequest](#schemaflagship_ofrepevaluationrequest)|true|none|
+|» context|body|object|false|Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context.|
+|» » **additionalProperties**|body|[flagship_JsonValue](#schemaflagship_jsonvalue)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "flags": [
+    {
+      "key": "string",
+      "metadata": {
+        "property1": true,
+        "property2": true
+      },
+      "reason": "STATIC",
+      "value": "string",
+      "variant": "string"
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": "string",
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": "string",
+  "success": false
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+<h3 id="evaluate-all-flags-ofrep-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Evaluation results for every flag.|[flagship_OfrepBulkEvaluationResponse](#schemaflagship_ofrepbulkevaluationresponse)|
+|304|Not Modified|Evaluated results have not changed.|None|
+|400|Bad Request|Malformed JSON, non-object body, or invalid context.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+|401|Unauthorized|Unauthorized.|Inline|
+|403|Forbidden|Forbidden.|Inline|
+|404|Not Found|App not found.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+|500|Internal Server Error|Evaluation error.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+|503|Service Unavailable|Flag store temporarily unavailable.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+
+<h3 id="evaluate-all-flags-ofrep-responseschema">Response Schema</h3>
+
+Status Code **401**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|false|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|false|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ETag|string||Strong entity tag over the evaluated results (not the config and context).|
+|304|ETag|string||Strong entity tag over the evaluated results (not the config and context).|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Evaluate flag (OFREP)
+
+<a id="opIdflagship_ofrep_evaluate_flag"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/string/flagship/apps/string/ofrep/v1/evaluate/flags/string \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "context": {}
+  }'
+```
+
+`POST /accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags/{flag_key}`
+
+Evaluates a single flag following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP). Send the evaluation context as `{ "context": { ... } }`; it may be omitted. A disabled flag returns `reason: DISABLED` without `value` or `variant` so the client uses its own default. Failures use the OFREP error shape `{ key, errorCode, errorDetails }`.
+
+> Body parameter
+
+```json
+{
+  "context": {}
+}
+```
+
+<h3 id="evaluate-flag-ofrep-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account ID that owns the Flagship app.|
+|app_id|path|string|true|Flagship app ID returned when the app was created.|
+|flag_key|path|string|true|Case-sensitive key identifying the flag within the app.|
+|body|body|[flagship_OfrepEvaluationRequest](#schemaflagship_ofrepevaluationrequest)|true|none|
+|» context|body|object|false|Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context.|
+|» » **additionalProperties**|body|[flagship_JsonValue](#schemaflagship_jsonvalue)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "key": "string",
+  "metadata": {
+    "property1": true,
+    "property2": true
+  },
+  "reason": "STATIC",
+  "value": "string",
+  "variant": "string"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": "string",
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": "string",
+  "success": false
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+<h3 id="evaluate-flag-ofrep-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Flag evaluation result.|[flagship_OfrepEvaluationSuccess](#schemaflagship_ofrepevaluationsuccess)|
+|400|Bad Request|Malformed JSON, non-object body, or invalid context.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+|401|Unauthorized|Unauthorized.|Inline|
+|403|Forbidden|Forbidden.|Inline|
+|404|Not Found|Flag or app not found.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+|500|Internal Server Error|Evaluation error.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+|503|Service Unavailable|Flag store temporarily unavailable.|[flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)|
+
+<h3 id="evaluate-flag-ofrep-responseschema">Response Schema</h3>
+
+Status Code **401**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|false|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|false|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -253792,6 +258496,108 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_token, api_email & api_key
 </aside>
 
+## Bind mTLS Certificate
+
+<a id="opIdbind-hyperdrive-mtls-certificate"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/hyperdrive/mtls/bind \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "enabled": true,
+    "mtls_certificate_id": "00000000-0000-0000-0000-000000000000"
+  }'
+```
+
+`POST /accounts/{account_id}/hyperdrive/mtls/bind`
+
+Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write.
+
+> Body parameter
+
+```json
+{
+  "enabled": true,
+  "mtls_certificate_id": "00000000-0000-0000-0000-000000000000"
+}
+```
+
+<h3 id="bind-mtls-certificate-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[hyperdrive_identifier](#schemahyperdrive_identifier)|true|The Cloudflare account ID.|
+|body|body|[hyperdrive_hyperdrive-mtls-certificate-binding](#schemahyperdrive_hyperdrive-mtls-certificate-binding)|true|none|
+|» enabled|body|boolean|true|Set to true to enable the certificate for Hyperdrive, or false to disable it.|
+|» mtls_certificate_id|body|string(uuid)|true|Specifies the ID of the uploaded mTLS client or CA certificate.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "binding_status": "pending_deployment",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "mtls_certificate_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="bind-mtls-certificate-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Bind mTLS Certificate Response.|Inline|
+|4XX|Client Error|Bind mTLS Certificate Failure Response.|[hyperdrive_api-response-common-failure](#schemahyperdrive_api-response-common-failure)|
+
+<h3 id="bind-mtls-certificate-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[hyperdrive_messages](#schemahyperdrive_messages)|true|none|none|
+|messages|[hyperdrive_messages](#schemahyperdrive_messages)|true|none|none|
+|success|boolean|true|none|Return the status of the API call success.|
+|result|[hyperdrive_hyperdrive-mtls-certificate-binding-response](#schemahyperdrive_hyperdrive-mtls-certificate-binding-response)|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
 <h1 id="cloudflare-api-account-permission-groups">Account Permission Groups</h1>
 
 ## List Account Permission Groups
@@ -256752,6 +261558,170 @@ Lists filterable metadata keys used by images for an account.
 |---|---|---|---|
 |200|OK|Metadata key list response|[images_metadata_keys_response](#schemaimages_metadata_keys_response)|
 |4XX|Client Error|Metadata key list response failure|[images_api-response-common-failure](#schemaimages_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+<h1 id="cloudflare-api-cloudflare-images-config">Cloudflare Images Config</h1>
+
+## Get Images account configuration
+
+<a id="opIdcloudflare-images-config-get"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/images/v1/config \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/images/v1/config`
+
+Get account-level Cloudflare Images settings, such as flexible variants and Content Credentials preservation. Settings that are disabled may be omitted from the response.
+
+<h3 id="get-images-account-configuration-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[images_account_identifier](#schemaimages_account_identifier)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "flexible_variants": true,
+    "preserve_content_credentials": true
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "flexible_variants": true,
+    "preserve_content_credentials": true
+  },
+  "success": true
+}
+```
+
+<h3 id="get-images-account-configuration-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Images account configuration response|[images_images_config_response](#schemaimages_images_config_response)|
+|4XX|Client Error|Images account configuration response failure|Inline|
+
+<h3 id="get-images-account-configuration-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[images_images_config_response](#schemaimages_images_config_response)|false|none|none|
+|*anyOf*|[images_api-response-common-failure](#schemaimages_api-response-common-failure)|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Update Images account configuration
+
+<a id="opIdcloudflare-images-config-edit"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/images/v1/config \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "preserve_content_credentials": true
+  }'
+```
+
+`PATCH /accounts/{account_id}/images/v1/config`
+
+Update account-level Cloudflare Images settings. Only the settings included in the request are changed.
+
+> Body parameter
+
+```json
+{
+  "preserve_content_credentials": true
+}
+```
+
+<h3 id="update-images-account-configuration-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[images_account_identifier](#schemaimages_account_identifier)|true|none|
+|body|body|[images_images_config_edit_request](#schemaimages_images_config_edit_request)|true|none|
+|» flexible_variants|body|[images_images_config_flexible_variants](#schemaimages_images_config_flexible_variants)|false|Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested.<br>|
+|» preserve_content_credentials|body|[images_images_config_preserve_content_credentials](#schemaimages_images_config_preserve_content_credentials)|false|Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "flexible_variants": true,
+    "preserve_content_credentials": true
+  },
+  "success": true
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "flexible_variants": true,
+    "preserve_content_credentials": true
+  },
+  "success": true
+}
+```
+
+<h3 id="update-images-account-configuration-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Update Images account configuration response|[images_images_config_response](#schemaimages_images_config_response)|
+|4XX|Client Error|Update Images account configuration response failure|Inline|
+
+<h3 id="update-images-account-configuration-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[images_images_config_response](#schemaimages_images_config_response)|false|none|none|
+|*anyOf*|[images_api-response-common-failure](#schemaimages_api-response-common-failure)|false|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -265856,7 +270826,7 @@ Lists sinkholes owned by the account for redirecting malicious traffic.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_sinkhole_collection_response](#schemaintel-sinkholes_sinkhole_collection_response)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -265952,7 +270922,7 @@ Create a new sinkhole. Logs of large request bodies will be truncated, but the f
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Sinkhole created.|[intel-sinkholes_sinkhole_single_response](#schemaintel-sinkholes_sinkhole_single_response)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 ### Response Headers
 
@@ -266031,7 +271001,7 @@ Get the specified sinkhole by its unique identifier.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_sinkhole_single_response](#schemaintel-sinkholes_sinkhole_single_response)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -266120,7 +271090,7 @@ Replaces the name or R2 configuration of the specified sinkhole. This is a full 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_api_response_single_empty](#schemaintel-sinkholes_api_response_single_empty)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -266202,8 +271172,8 @@ Delete the specified sinkhole. The sinkhole must not have any active ingress rul
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_api_response_single_empty](#schemaintel-sinkholes_api_response_single_empty)|
-|409|Conflict|Conflict -- the sinkhole has active ingress rules that must be deleted first.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|409|Conflict|Conflict -- the sinkhole has active ingress rules that must be deleted first.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -266277,7 +271247,7 @@ Returns all ingress rules associated with the specified sinkhole.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_ingress_collection_response](#schemaintel-sinkholes_ingress_collection_response)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -266364,7 +271334,7 @@ Create a new ingress rule for the specified sinkhole. The CIDR block must be a C
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Ingress created.|[intel-sinkholes_ingress_single_response](#schemaintel-sinkholes_ingress_single_response)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 ### Response Headers
 
@@ -266443,7 +271413,7 @@ Get the specified ingress rule associated with a sinkhole. The sinkhole must bel
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_ingress_single_response](#schemaintel-sinkholes_ingress_single_response)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -266524,7 +271494,7 @@ Replaces the specified ingress rule. The sinkhole must belong to the same accoun
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_api_response_single_empty](#schemaintel-sinkholes_api_response_single_empty)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -266591,7 +271561,7 @@ Delete the specified ingress rule. The sinkhole must belong to the same account 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_api_response_single_empty](#schemaintel-sinkholes_api_response_single_empty)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -266673,7 +271643,7 @@ Returns all ingress rules associated with the specified sinkhole.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response.|[intel-sinkholes_ingress_collection_response](#schemaintel-sinkholes_ingress_collection_response)|
-|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure2](#schemaintel-sinkholes_api_response_common_failure2)|
+|4XX|Client Error|Error response.|[intel-sinkholes_api_response_common_failure](#schemaintel-sinkholes_api_response_common_failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -285279,6 +290249,27 @@ Run a SQL query against account-level datasets. The SQL query is passed as the `
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "messages": [
+    "string"
+  ],
+  "result": {},
+  "result_info": {
+    "dataset": "string"
+  },
+  "success": false
+}
+```
+
 > 507 Response
 
 ```json
@@ -285308,6 +290299,7 @@ Run a SQL query against account-level datasets. The SQL query is passed as the `
 |400|Bad Request|Invalid request or unsupported query.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |403|Forbidden|Missing permission to access the requested resource.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |404|Not Found|Requested resource not found.|[lex_ErrorResponse](#schemalex_errorresponse)|
+|422|Unprocessable Entity|The query needs more memory than a single query is allowed. Narrow the time range or simplify the aggregation.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |507|Insufficient Storage|Query exceeded internal memory or resource limits.|[lex_ErrorResponse](#schemalex_errorresponse)|
 
 <aside class="warning">
@@ -285441,6 +290433,27 @@ For more information about the datasets, and the meaning of each field, check ou
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "messages": [
+    "string"
+  ],
+  "result": {},
+  "result_info": {
+    "dataset": "string"
+  },
+  "success": false
+}
+```
+
 > 507 Response
 
 ```json
@@ -285470,6 +290483,7 @@ For more information about the datasets, and the meaning of each field, check ou
 |400|Bad Request|Invalid request or unsupported query.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |403|Forbidden|Missing permission to access the requested resource.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |404|Not Found|Requested resource not found.|[lex_ErrorResponse](#schemalex_errorresponse)|
+|422|Unprocessable Entity|The query needs more memory than a single query is allowed. Narrow the time range or simplify the aggregation.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |507|Insufficient Storage|Query exceeded internal memory or resource limits.|[lex_ErrorResponse](#schemalex_errorresponse)|
 
 <aside class="warning">
@@ -285592,6 +290606,27 @@ Run a SQL query against zone-level datasets. The SQL query is passed as the `que
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "messages": [
+    "string"
+  ],
+  "result": {},
+  "result_info": {
+    "dataset": "string"
+  },
+  "success": false
+}
+```
+
 > 507 Response
 
 ```json
@@ -285621,6 +290656,7 @@ Run a SQL query against zone-level datasets. The SQL query is passed as the `que
 |400|Bad Request|Invalid request or unsupported query.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |403|Forbidden|Missing permission to access the requested resource.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |404|Not Found|Requested resource not found.|[lex_ErrorResponse](#schemalex_errorresponse)|
+|422|Unprocessable Entity|The query needs more memory than a single query is allowed. Narrow the time range or simplify the aggregation.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |507|Insufficient Storage|Query exceeded internal memory or resource limits.|[lex_ErrorResponse](#schemalex_errorresponse)|
 
 <aside class="warning">
@@ -285753,6 +290789,27 @@ For more information about the datasets, and the meaning of each field, check ou
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "messages": [
+    "string"
+  ],
+  "result": {},
+  "result_info": {
+    "dataset": "string"
+  },
+  "success": false
+}
+```
+
 > 507 Response
 
 ```json
@@ -285782,6 +290839,7 @@ For more information about the datasets, and the meaning of each field, check ou
 |400|Bad Request|Invalid request or unsupported query.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |403|Forbidden|Missing permission to access the requested resource.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |404|Not Found|Requested resource not found.|[lex_ErrorResponse](#schemalex_errorresponse)|
+|422|Unprocessable Entity|The query needs more memory than a single query is allowed. Narrow the time range or simplify the aggregation.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |507|Insufficient Storage|Query exceeded internal memory or resource limits.|[lex_ErrorResponse](#schemalex_errorresponse)|
 
 <aside class="warning">
@@ -285912,6 +290970,27 @@ Run a SQL query against account or zone-level datasets. The SQL query is passed 
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "messages": [
+    "string"
+  ],
+  "result": {},
+  "result_info": {
+    "dataset": "string"
+  },
+  "success": false
+}
+```
+
 > 507 Response
 
 ```json
@@ -285941,6 +291020,7 @@ Run a SQL query against account or zone-level datasets. The SQL query is passed 
 |400|Bad Request|Invalid request or unsupported query.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |403|Forbidden|Missing permission to access the requested resource.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |404|Not Found|Requested resource not found.|[lex_ErrorResponse](#schemalex_errorresponse)|
+|422|Unprocessable Entity|The query needs more memory than a single query is allowed. Narrow the time range or simplify the aggregation.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |507|Insufficient Storage|Query exceeded internal memory or resource limits.|[lex_ErrorResponse](#schemalex_errorresponse)|
 
 <aside class="warning">
@@ -286082,6 +291162,27 @@ For more information about the datasets, and the meaning of each field, check ou
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "messages": [
+    "string"
+  ],
+  "result": {},
+  "result_info": {
+    "dataset": "string"
+  },
+  "success": false
+}
+```
+
 > 507 Response
 
 ```json
@@ -286111,6 +291212,7 @@ For more information about the datasets, and the meaning of each field, check ou
 |400|Bad Request|Invalid request or unsupported query.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |403|Forbidden|Missing permission to access the requested resource.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |404|Not Found|Requested resource not found.|[lex_ErrorResponse](#schemalex_errorresponse)|
+|422|Unprocessable Entity|The query needs more memory than a single query is allowed. Narrow the time range or simplify the aggregation.|[lex_ErrorResponse](#schemalex_errorresponse)|
 |507|Insufficient Storage|Query exceeded internal memory or resource limits.|[lex_ErrorResponse](#schemalex_errorresponse)|
 
 <aside class="warning">
@@ -303814,6 +308916,7 @@ Gets the repository projection of the active operator-reviewed scan report. `sca
           "location": {
             "file": "string",
             "line": 1,
+            "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
             "route": "string"
           },
           "open_question": "string",
@@ -304733,6 +309836,7 @@ Gets the active operator-reviewed scan report. Repository metadata records repor
               "location": {
                 "file": "string",
                 "line": 1,
+                "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
                 "route": "string"
               },
               "open_question": "string",
@@ -310908,6 +316012,173 @@ Status Code **4XX**
 |success|true|
 |result|null|
 |success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+<h1 id="cloudflare-api-tokens">Tokens</h1>
+
+## Create a Network Quality Test authorization token
+
+<a id="opIdnetwork-quality-create-authorization-token"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/networkquality/token \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "bytes": 1000000000,
+    "eyeball_id": "eyeball-7f3a",
+    "source_ips": [
+      "203.0.113.42",
+      "2001:db8::/32"
+    ]
+  }'
+```
+
+`POST /accounts/{account_id}/networkquality/token`
+
+Issues an authorization token for a Network Quality Test client.
+
+> Body parameter
+
+```json
+{
+  "bytes": 1000000000,
+  "eyeball_id": "eyeball-7f3a",
+  "source_ips": [
+    "203.0.113.42",
+    "2001:db8::/32"
+  ]
+}
+```
+
+<h3 id="create-a-network-quality-test-authorization-token-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account identifier.|
+|body|body|[networkquality_TokenRequest](#schemanetworkquality_tokenrequest)|true|none|
+|» bytes|body|integer|true|Customer-defined byte budget signed into the token for downstream enforcement and billing|
+|» eyeball_id|body|string|true|none|
+|» source_ips|body|[string(ipv4) \| string(ipv6) \| string(ipv4-cidr) \| string(ipv6-cidr)]|false|none|
+|» » *anyOf*|body|string(ipv4)|false|none|
+|» » *anyOf*|body|string(ipv6)|false|none|
+|» » *anyOf*|body|string(ipv4-cidr)|false|none|
+|» » *anyOf*|body|string(ipv6-cidr)|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImNmc3BlZWQrand0Iiwia2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDAiLCJleWViYWxsX2lkIjoiZXllYmFsbC03ZjNhIiwic291cmNlX2lwcyI6WyIyMDMuMC4xMTMuNDIiLCIyMDAxOmRiODo6LzMyIl0sImlzcyI6InVybjpjbG91ZGZsYXJlOmNmc3BlZWQtYXBpOnN0YWdpbmciLCJhdWQiOiJ1cm46Y2xvdWRmbGFyZTpzcGVlZHRlc3Q6c3RhZ2luZyIsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMCIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzY3MjI2MjAwLCJieXRlcyI6MTAwMDAwMDAwMH0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="create-a-network-quality-test-authorization-token-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Authorization token|[networkquality_TokenSuccess](#schemanetworkquality_tokensuccess)|
+|400|Bad Request|Invalid request body|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+|403|Forbidden|Account is not entitled to Network Quality Test, or has it disabled|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+|404|Not Found|Customer not found|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+|429|Too Many Requests|Too many authorization token requests|[networkquality_ErrorEnvelope](#schemanetworkquality_errorenvelope)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|429|Retry-After|integer||Seconds remaining before another token can be issued for this eyeball|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -332884,6 +338155,7 @@ Returns all meetings for the given App ID.
         },
         "storage_config": {
           "type": "aws",
+          "account_id": "string",
           "auth_method": "KEY",
           "bucket": "string",
           "host": "string",
@@ -333021,6 +338293,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
       "storage_config": {
         "type": "aws",
         "access_key": "string",
+        "account_id": "string",
         "auth_method": "KEY",
         "bucket": "string",
         "host": "string",
@@ -333097,6 +338370,7 @@ Create a meeting for the given App ID.
     "storage_config": {
       "type": "aws",
       "access_key": "string",
+      "account_id": "string",
       "auth_method": "KEY",
       "bucket": "string",
       "host": "string",
@@ -333389,6 +338663,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
       "storage_config": {
         "type": "aws",
         "access_key": "string",
+        "account_id": "string",
         "auth_method": "KEY",
         "bucket": "string",
         "host": "string",
@@ -333465,6 +338740,7 @@ Replaces all the details for the given meeting ID.
     "storage_config": {
       "type": "aws",
       "access_key": "string",
+      "account_id": "string",
       "auth_method": "KEY",
       "bucket": "string",
       "host": "string",
@@ -333638,6 +338914,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
       "storage_config": {
         "type": "aws",
         "access_key": "string",
+        "account_id": "string",
         "auth_method": "KEY",
         "bucket": "string",
         "host": "string",
@@ -333715,6 +338992,7 @@ Updates a meeting in an App for the given meeting ID.
     "storage_config": {
       "type": "aws",
       "access_key": "string",
+      "account_id": "string",
       "auth_method": "KEY",
       "bucket": "string",
       "host": "string",
@@ -338923,6 +344201,7 @@ Returns all recordings for an App. If the `meeting_id` parameter is passed, retu
       "stopped_time": "1970-01-01T00:00:00Z",
       "storage_config": {
         "type": "aws",
+        "account_id": "string",
         "auth_method": "KEY",
         "bucket": "string",
         "host": "string",
@@ -338953,6 +344232,7 @@ Returns all recordings for an App. If the `meeting_id` parameter is passed, retu
           },
           "storage_config": {
             "type": "aws",
+            "account_id": "string",
             "auth_method": "KEY",
             "bucket": "string",
             "host": "string",
@@ -339209,6 +344489,7 @@ Starts recording a meeting. The meeting can be started by an App admin directly,
     },
     "storage_config": {
       "type": "aws",
+      "account_id": "string",
       "auth_method": "KEY",
       "bucket": "string",
       "host": "string",
@@ -339554,6 +344835,7 @@ Returns details of a recording for the given recording ID.
     },
     "storage_config": {
       "type": "aws",
+      "account_id": "string",
       "auth_method": "KEY",
       "bucket": "string",
       "host": "string",
@@ -339655,9 +344937,7 @@ curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c
 
 `PUT /accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}`
 
-Pause/Resume/Stop a given recording ID.
-
-**Note:** A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.
+Pause/Resume/Stop a given recording ID. A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.
 
 > Body parameter
 
@@ -339722,6 +345002,7 @@ Pause/Resume/Stop a given recording ID.
     },
     "storage_config": {
       "type": "aws",
+      "account_id": "string",
       "auth_method": "KEY",
       "bucket": "string",
       "host": "string",
@@ -362569,6 +367850,274 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_token, api_email & api_key
 </aside>
 
+## Get Image Transformations setting for a Worker
+
+<a id="opIdaccount-settings-get-worker-transformations"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/settings/transformations/workers/my-worker \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/settings/transformations/workers/{script_name}`
+
+Returns the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker.
+The result is `null` when the Worker has no setting of its own, in which case the zone-level
+Image Transformations settings apply.
+
+
+<h3 id="get-image-transformations-setting-for-a-worker-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[speed_identifier](#schemaspeed_identifier)|true|none|
+|script_name|path|[speed_worker_script_name](#schemaspeed_worker_script_name)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "allowed_origins": [
+      "images.example.com"
+    ],
+    "enabled": true,
+    "id": "my-worker"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": {},
+  "success": false
+}
+```
+
+<h3 id="get-image-transformations-setting-for-a-worker-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Get Image Transformations setting for a Worker response.|Inline|
+|4XX|Client Error|Get Image Transformations setting for a Worker response failure.|[speed_api-response-common-failure](#schemaspeed_api-response-common-failure)|
+
+<h3 id="get-image-transformations-setting-for-a-worker-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[speed_messages](#schemaspeed_messages)|true|none|none|
+|messages|[speed_messages](#schemaspeed_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[speed_worker_transformations_result](#schemaspeed_worker_transformations_result)|false|none|The Worker's setting, or `null` when the zone-level settings apply.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Set Image Transformations setting for a Worker
+
+<a id="opIdaccount-settings-update-worker-transformations"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/settings/transformations/workers/my-worker \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "allowed_origins": [
+      "images.example.com"
+    ],
+    "enabled": true
+  }'
+```
+
+`PUT /accounts/{account_id}/settings/transformations/workers/{script_name}`
+
+Sets the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker.
+This overrides the zone-level Image Transformations and Allowed Origins settings for
+requests handled by the Worker.
+
+
+> Body parameter
+
+```json
+{
+  "allowed_origins": [
+    "images.example.com"
+  ],
+  "enabled": true
+}
+```
+
+<h3 id="set-image-transformations-setting-for-a-worker-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[speed_identifier](#schemaspeed_identifier)|true|none|
+|script_name|path|[speed_worker_script_name](#schemaspeed_worker_script_name)|true|none|
+|body|body|[speed_worker_transformations](#schemaspeed_worker_transformations)|true|none|
+|» allowed_origins|body|[speed_worker_transformations_allowed_origins](#schemaspeed_worker_transformations_allowed_origins)|false|Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,<br>`*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so<br>include the Worker's own hostname if it serves the images. Omit to allow only images from the<br>zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.<br>|
+|» enabled|body|[speed_worker_transformations_enabled](#schemaspeed_worker_transformations_enabled)|true|Whether URL transformations are enabled for the Worker. Set to `false` to disable them,<br>overriding the zone-level setting.<br>|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "allowed_origins": [
+      "images.example.com"
+    ],
+    "enabled": true,
+    "id": "my-worker"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": {},
+  "success": false
+}
+```
+
+<h3 id="set-image-transformations-setting-for-a-worker-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Set Image Transformations setting for a Worker response.|Inline|
+|4XX|Client Error|Set Image Transformations setting for a Worker response failure.|[speed_api-response-common-failure](#schemaspeed_api-response-common-failure)|
+
+<h3 id="set-image-transformations-setting-for-a-worker-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[speed_messages](#schemaspeed_messages)|true|none|none|
+|messages|[speed_messages](#schemaspeed_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[speed_worker_transformations_result](#schemaspeed_worker_transformations_result)|false|none|The Worker's setting, or `null` when the zone-level settings apply.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Delete Image Transformations setting for a Worker
+
+<a id="opIdaccount-settings-delete-worker-transformations"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/settings/transformations/workers/my-worker \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /accounts/{account_id}/settings/transformations/workers/{script_name}`
+
+Removes the Worker's `/cdn-cgi/image/` URL transformations setting, so the zone-level
+Image Transformations settings apply again.
+
+
+<h3 id="delete-image-transformations-setting-for-a-worker-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[speed_identifier](#schemaspeed_identifier)|true|none|
+|script_name|path|[speed_worker_script_name](#schemaspeed_worker_script_name)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {}
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": {},
+  "success": false
+}
+```
+
+<h3 id="delete-image-transformations-setting-for-a-worker-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Delete Image Transformations setting for a Worker response.|Inline|
+|4XX|Client Error|Delete Image Transformations setting for a Worker response failure.|[speed_api-response-common-failure](#schemaspeed_api-response-common-failure)|
+
+<h3 id="delete-image-transformations-setting-for-a-worker-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[speed_messages](#schemaspeed_messages)|true|none|none|
+|messages|[speed_messages](#schemaspeed_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[speed_worker_transformations_deleted](#schemaspeed_worker_transformations_deleted)|false|none|Always `null`, as the zone-level settings now apply.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
 ## Get Unique Transformations billing setting
 
 <a id="opIdaccount-settings-get-ut-billing-setting"></a>
@@ -368729,6 +374278,7 @@ Lists up to 1000 videos from a single request. For a specific range, refer to th
       "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
       "created": "2014-01-02T02:20:00Z",
       "creator": "creator-id_abcde12345",
+      "customerCode": "3rq1kvg6vb54mjjs",
       "duration": 0,
       "encodingMode": "default",
       "input": {
@@ -369002,6 +374552,7 @@ Uploads a video to Stream from a provided URL.
     "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
     "created": "2014-01-02T02:20:00Z",
     "creator": "creator-id_abcde12345",
+    "customerCode": "3rq1kvg6vb54mjjs",
     "duration": 0,
     "encodingMode": "default",
     "input": {
@@ -369345,6 +374896,7 @@ Fetches details for a single video.
     "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
     "created": "2014-01-02T02:20:00Z",
     "creator": "creator-id_abcde12345",
+    "customerCode": "3rq1kvg6vb54mjjs",
     "duration": 0,
     "encodingMode": "default",
     "input": {
@@ -369537,6 +375089,7 @@ Edit details for a single video.
     "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
     "created": "2014-01-02T02:20:00Z",
     "creator": "creator-id_abcde12345",
+    "customerCode": "3rq1kvg6vb54mjjs",
     "duration": 0,
     "encodingMode": "default",
     "input": {
@@ -369988,6 +375541,7 @@ Clips a video based on the specified start and end times provided in seconds.
     "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
     "created": "2014-01-02T02:20:00Z",
     "creator": "creator-id_abcde12345",
+    "customerCode": "3rq1kvg6vb54mjjs",
     "duration": 0,
     "encodingMode": "default",
     "input": {
@@ -384296,7 +389850,7 @@ Lists and filters the hostnames assigned to a tunnel.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|List tunnel hostnames response|[tunnel_tunnel_hostname_response_collection](#schematunnel_tunnel_hostname_response_collection)|
+|200|OK|List tunnel hostnames response|[tunnel_hostname_record_response_collection](#schematunnel_hostname_record_response_collection)|
 |4XX|Client Error|List tunnel hostnames response failure|Inline|
 
 <h3 id="list-tunnel-hostnames-responseschema">Response Schema</h3>
@@ -384313,7 +389867,7 @@ Status Code **4XX**
 |*anonymous*|[object]|false|none|none|
 |» *anyOf*|string|false|none|none|
 |success|boolean|true|none|Whether the API call was successful|
-|result|[[tunnel_tunnel_hostname](#schematunnel_tunnel_hostname)]|true|none|Tunnel hostnames on the requested page.|
+|result|[[tunnel_hostname_record](#schematunnel_hostname_record)]|true|none|Tunnel hostnames on the requested page.|
 |result_info|object|false|none|Pagination metadata for the requested page of tunnel hostnames.|
 |» count|number|false|none|Total number of results for the requested service|
 |» page|number|false|none|Current page within paginated list of results|
@@ -384383,9 +389937,9 @@ Assigns a hostname to a tunnel. If the tunnel has no active hostnames, the new h
 |---|---|---|---|---|
 |account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
 |tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|body|body|[tunnel_post_tunnel_hostname_body](#schematunnel_post_tunnel_hostname_body)|true|none|
+|body|body|[tunnel_post_hostname_record_body](#schematunnel_post_hostname_record_body)|true|none|
 |» canonical|body|boolean|false|Set to `true` to make the new hostname canonical, replacing any existing canonical hostname.<br>If `false` or omitted, the new hostname is canonical only if the tunnel has no active hostnames.<br>|
-|» hostname|body|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|true|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
 
 > Example responses
 
@@ -384426,7 +389980,7 @@ Assigns a hostname to a tunnel. If the tunnel has no active hostnames, the new h
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Create tunnel hostname response|[tunnel_tunnel_hostname_response_single](#schematunnel_tunnel_hostname_response_single)|
+|200|OK|Create tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
 |4XX|Client Error|Create tunnel hostname response failure|Inline|
 
 <h3 id="create-a-tunnel-hostname-responseschema">Response Schema</h3>
@@ -384444,10 +389998,10 @@ Status Code **4XX**
 |» *anyOf*|string|false|none|none|
 |success|boolean|true|none|Whether the API call was successful|
 |result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_tunnel_hostname_canonical](#schematunnel_tunnel_hostname_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
 |» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|UUID of the tunnel hostname.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
 |» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
 |errors|object|true|none|none|
 |*anonymous*|[object]|false|none|none|
@@ -384498,7 +390052,7 @@ Fetches a hostname assigned to a tunnel.
 |---|---|---|---|---|
 |account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
 |tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|hostname_id|path|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
 
 > Example responses
 
@@ -384539,7 +390093,7 @@ Fetches a hostname assigned to a tunnel.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Get tunnel hostname response|[tunnel_tunnel_hostname_response_single](#schematunnel_tunnel_hostname_response_single)|
+|200|OK|Get tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
 |4XX|Client Error|Get tunnel hostname response failure|Inline|
 
 <h3 id="get-a-tunnel-hostname-responseschema">Response Schema</h3>
@@ -384557,10 +390111,10 @@ Status Code **4XX**
 |» *anyOf*|string|false|none|none|
 |success|boolean|true|none|Whether the API call was successful|
 |result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_tunnel_hostname_canonical](#schematunnel_tunnel_hostname_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
 |» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|UUID of the tunnel hostname.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
 |» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
 |errors|object|true|none|none|
 |*anonymous*|[object]|false|none|none|
@@ -384612,7 +390166,7 @@ Deletes a hostname assigned to a tunnel.
 |---|---|---|---|---|
 |account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
 |tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|hostname_id|path|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
 
 > Example responses
 
@@ -384653,7 +390207,7 @@ Deletes a hostname assigned to a tunnel.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Delete tunnel hostname response|[tunnel_tunnel_hostname_response_single](#schematunnel_tunnel_hostname_response_single)|
+|200|OK|Delete tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
 |4XX|Client Error|Delete tunnel hostname response failure|Inline|
 
 <h3 id="delete-a-tunnel-hostname-responseschema">Response Schema</h3>
@@ -384671,10 +390225,10 @@ Status Code **4XX**
 |» *anyOf*|string|false|none|none|
 |success|boolean|true|none|Whether the API call was successful|
 |result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_tunnel_hostname_canonical](#schematunnel_tunnel_hostname_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
 |» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|UUID of the tunnel hostname.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
 |» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
 |errors|object|true|none|none|
 |*anonymous*|[object]|false|none|none|
@@ -384740,10 +390294,10 @@ Updates the hostname value or makes it canonical. To unset a canonical hostname,
 |---|---|---|---|---|
 |account_id|path|[tunnel_account_id](#schematunnel_account_id)|true|none|
 |tunnel_id|path|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|
-|hostname_id|path|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|
-|body|body|[tunnel_patch_tunnel_hostname_body](#schematunnel_patch_tunnel_hostname_body)|true|none|
+|hostname_id|path|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|
+|body|body|[tunnel_patch_hostname_record_body](#schematunnel_patch_hostname_record_body)|true|none|
 |» canonical|body|boolean|false|Makes this hostname canonical. `false` is not accepted; make a different hostname canonical to unset this one.|
-|» hostname|body|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|false|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» hostname|body|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|false|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
 
 #### Enumerated Values
 
@@ -384790,7 +390344,7 @@ Updates the hostname value or makes it canonical. To unset a canonical hostname,
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Update tunnel hostname response|[tunnel_tunnel_hostname_response_single](#schematunnel_tunnel_hostname_response_single)|
+|200|OK|Update tunnel hostname response|[tunnel_hostname_record_response_single](#schematunnel_hostname_record_response_single)|
 |4XX|Client Error|Update tunnel hostname response failure|Inline|
 
 <h3 id="update-a-tunnel-hostname-responseschema">Response Schema</h3>
@@ -384808,10 +390362,10 @@ Status Code **4XX**
 |» *anyOf*|string|false|none|none|
 |success|boolean|true|none|Whether the API call was successful|
 |result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-|» canonical|[tunnel_tunnel_hostname_canonical](#schematunnel_tunnel_hostname_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|» canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
 |» created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|» hostname|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|» id|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|UUID of the tunnel hostname.|
+|» hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|» id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
 |» tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
 |errors|object|true|none|none|
 |*anonymous*|[object]|false|none|none|
@@ -385172,14 +390726,12 @@ Submit a URL to scan. You can also set some options, like the visibility level a
 |» country|BW|
 |» country|BY|
 |» country|CA|
-|» country|CD|
 |» country|CH|
 |» country|CI|
 |» country|CL|
 |» country|CM|
 |» country|CO|
 |» country|CR|
-|» country|CW|
 |» country|CY|
 |» country|CZ|
 |» country|DE|
@@ -385196,17 +390748,14 @@ Submit a URL to scan. You can also set some options, like the visibility level a
 |» country|FJ|
 |» country|FR|
 |» country|GB|
-|» country|GD|
 |» country|GE|
 |» country|GH|
 |» country|GR|
 |» country|GT|
-|» country|GU|
 |» country|GY|
 |» country|HK|
 |» country|HN|
 |» country|HR|
-|» country|HT|
 |» country|HU|
 |» country|ID|
 |» country|IE|
@@ -385227,21 +390776,17 @@ Submit a URL to scan. You can also set some options, like the visibility level a
 |» country|LA|
 |» country|LB|
 |» country|LK|
-|» country|LR|
 |» country|LT|
 |» country|LU|
 |» country|LV|
-|» country|MA|
 |» country|MD|
 |» country|MG|
 |» country|MK|
-|» country|MM|
 |» country|MN|
 |» country|MO|
 |» country|MT|
 |» country|MU|
 |» country|MV|
-|» country|MW|
 |» country|MX|
 |» country|MY|
 |» country|MZ|
@@ -385277,7 +390822,6 @@ Submit a URL to scan. You can also set some options, like the visibility level a
 |» country|SN|
 |» country|SR|
 |» country|TH|
-|» country|TJ|
 |» country|TN|
 |» country|TR|
 |» country|TT|
@@ -385286,7 +390830,6 @@ Submit a URL to scan. You can also set some options, like the visibility level a
 |» country|UA|
 |» country|UG|
 |» country|US|
-|» country|UZ|
 |» country|VN|
 |» country|ZA|
 |» country|ZM|
@@ -389855,14 +395398,12 @@ Submit a URL to scan. Check limits at https://developers.cloudflare.com/security
 |» country|BW|
 |» country|BY|
 |» country|CA|
-|» country|CD|
 |» country|CH|
 |» country|CI|
 |» country|CL|
 |» country|CM|
 |» country|CO|
 |» country|CR|
-|» country|CW|
 |» country|CY|
 |» country|CZ|
 |» country|DE|
@@ -389879,17 +395420,14 @@ Submit a URL to scan. Check limits at https://developers.cloudflare.com/security
 |» country|FJ|
 |» country|FR|
 |» country|GB|
-|» country|GD|
 |» country|GE|
 |» country|GH|
 |» country|GR|
 |» country|GT|
-|» country|GU|
 |» country|GY|
 |» country|HK|
 |» country|HN|
 |» country|HR|
-|» country|HT|
 |» country|HU|
 |» country|ID|
 |» country|IE|
@@ -389910,21 +395448,17 @@ Submit a URL to scan. Check limits at https://developers.cloudflare.com/security
 |» country|LA|
 |» country|LB|
 |» country|LK|
-|» country|LR|
 |» country|LT|
 |» country|LU|
 |» country|LV|
-|» country|MA|
 |» country|MD|
 |» country|MG|
 |» country|MK|
-|» country|MM|
 |» country|MN|
 |» country|MO|
 |» country|MT|
 |» country|MU|
 |» country|MV|
-|» country|MW|
 |» country|MX|
 |» country|MY|
 |» country|MZ|
@@ -389960,7 +395494,6 @@ Submit a URL to scan. Check limits at https://developers.cloudflare.com/security
 |» country|SN|
 |» country|SR|
 |» country|TH|
-|» country|TJ|
 |» country|TN|
 |» country|TR|
 |» country|TT|
@@ -389969,7 +395502,6 @@ Submit a URL to scan. Check limits at https://developers.cloudflare.com/security
 |» country|UA|
 |» country|UG|
 |» country|US|
-|» country|UZ|
 |» country|VN|
 |» country|ZA|
 |» country|ZM|
@@ -398687,6 +404219,171 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_token, api_email & api_key
 </aside>
 
+## List waiting rooms for account or zone
+
+<a id="opIdgenerated:get:/account_or_zone/account_or_zone_id/waiting_rooms"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/waiting_rooms \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /{account_or_zone}/{account_or_zone_id}/waiting_rooms`
+
+Lists waiting rooms for account or zone.
+
+<h3 id="list-waiting-rooms-for-account-or-zone-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_or_zone|path|string|true|Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).|
+|account_or_zone_id|path|[waitingroom_identifier](#schemawaitingroom_identifier)|true|The account ID or zone ID, as selected by ${account_or_zone}.|
+|page|query|number|false|Page number of paginated results.|
+|per_page|query|number|false|Maximum number of results per page. Must be a multiple of 5.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|account_or_zone|accounts|
+|account_or_zone|zones|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000,
+    "total_pages": 100
+  },
+  "result": [
+    {
+      "additional_routes": [
+        {
+          "host": "shop2.example.com",
+          "path": "/shop2/checkout"
+        }
+      ],
+      "cookie_attributes": {
+        "samesite": "auto",
+        "secure": "auto"
+      },
+      "cookie_suffix": "abcd",
+      "created_on": "2014-01-01T05:20:00.12345Z",
+      "custom_page_html": "{{#waitTimeKnown}} {{waitTime}} mins {{/waitTimeKnown}} {{^waitTimeKnown}} Queue all enabled {{/waitTimeKnown}}",
+      "default_template_language": "es-ES",
+      "description": "Production - DO NOT MODIFY",
+      "disable_session_renewal": false,
+      "enabled_origin_commands": [],
+      "host": "shop.example.com",
+      "id": "699d98642c564d2e855e9661899b7252",
+      "json_response_enabled": false,
+      "modified_on": "2014-01-01T05:20:00.12345Z",
+      "name": "production_webinar",
+      "new_users_per_minute": 200,
+      "next_event_prequeue_start_time": "2021-09-28T15:00:00Z",
+      "next_event_start_time": "2021-09-28T15:00:00Z",
+      "path": "/shop/checkout",
+      "queue_all": true,
+      "queueing_method": "fifo",
+      "queueing_status_code": 202,
+      "session_duration": 5,
+      "suspended": false,
+      "total_active_users": 200,
+      "turnstile_action": "log",
+      "turnstile_mode": "invisible"
+    }
+  ]
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "success": false,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000,
+    "total_pages": 100
+  },
+  "result": null
+}
+```
+
+<h3 id="list-waiting-rooms-for-account-or-zone-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|List waiting rooms for account or zone response|[waitingroom_response_collection](#schemawaitingroom_response_collection)|
+|4XX|Client Error|List waiting rooms for account or zone response failure|Inline|
+
+<h3 id="list-waiting-rooms-for-account-or-zone-responseschema">Response Schema</h3>
+
+Status Code **4XX**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[waitingroom_messages](#schemawaitingroom_messages)|true|none|none|
+|messages|[waitingroom_messages](#schemawaitingroom_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result_info|object|false|none|none|
+|» count|number|false|none|Total number of results for the requested service.|
+|» page|number|false|none|Current page within paginated list of results.|
+|» per_page|number|false|none|Number of results per page of results.|
+|» total_count|number|false|none|Total results available without any search parameters.|
+|» total_pages|number|false|none|The number of total pages in the entire result set.|
+|result|[[waitingroom_waitingroom](#schemawaitingroom_waitingroom)]|true|none|none|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|result|null|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
 <h1 id="cloudflare-api-workers-account-settings">Workers Account Settings</h1>
 
 ## Fetch Workers Account Settings
@@ -399966,14 +405663,6 @@ Fetch Worker script content only.
 |200|OK|Fetch script content.|Inline|
 |204|No Content|The Worker has no script content, such as a Worker that only serves static assets.|None|
 |4XX|Client Error|Fetch script content failure.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
-
-<h3 id="get-worker-script-content-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|**additionalProperties**|string(binary)|false|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -403186,14 +408875,6 @@ Fetch content from a script uploaded to a Workers for Platforms dispatch namespa
 |200|OK|Get script content.|Inline|
 |204|No Content|The Worker has no script content, such as a Worker that only serves static assets.|None|
 |4XX|Client Error|Get script content failure.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
-
-<h3 id="get-workers-for-platforms-script-content-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|**additionalProperties**|string(binary)|false|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -407524,6 +413205,238 @@ Status Code **403**
 |Property|Value|
 |---|---|
 |» message|Forbidden|
+|success|false|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» detail|string|false|none|none|
+|» message|string|true|none|none|
+|messages|[object]|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» message|Internal error|
+|success|false|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key, api_token, user_service_key
+</aside>
+
+## Get Destination
+
+<a id="opIddestination.get"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/string/workers/observability/destinations/string \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}"
+```
+
+`GET /accounts/{account_id}/workers/observability/destinations/{slug}`
+
+Get a Workers Observability Telemetry Destination.
+
+<h3 id="get-destination-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|slug|path|string|true|The destination's slug, which is its name.|
+|account_id|path|string|true|Your Cloudflare account ID.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "Successful request"
+    }
+  ],
+  "result": {
+    "configuration": {
+      "headers": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "jobStatus": {
+        "error_message": "string",
+        "last_complete": "string",
+        "last_error": "string"
+      },
+      "logpushDataset": "opentelemetry-traces",
+      "type": "logpush",
+      "url": "string"
+    },
+    "enabled": true,
+    "name": "string",
+    "scripts": [
+      "string"
+    ],
+    "slug": "string"
+  },
+  "success": true
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "detail": "string",
+      "message": "Unauthorized"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "success": false
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "detail": "string",
+      "message": "Not found"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "success": false
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "detail": "string",
+      "message": "Internal error"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "success": false
+}
+```
+
+<h3 id="get-destination-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful request|Inline|
+|401|Unauthorized|Unauthorized|Inline|
+|404|Not Found|Not found|Inline|
+|500|Internal Server Error|Internal error|Inline|
+
+<h3 id="get-destination-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» message|string|true|none|none|
+|messages|[object]|true|none|none|
+|» message|string|true|none|none|
+|result|object|true|none|none|
+|» configuration|object|true|none|none|
+|» » headers|object|true|none|none|
+|» » » **additionalProperties**|string \| null|false|none|none|
+|» » jobStatus|object|true|none|none|
+|» » » error_message|string|true|none|none|
+|» » » last_complete|string|true|none|none|
+|» » » last_error|string|true|none|none|
+|» » logpushDataset|string|true|none|none|
+|» » » *anyOf*|string|false|none|none|
+|» » » *anyOf*|string|false|none|none|
+|» » » *anyOf*|string|false|none|none|
+|» » type|string|true|none|none|
+|» » url|string|true|none|none|
+|» enabled|boolean|true|none|none|
+|» name|string|true|none|none|
+|» scripts|[string]|true|none|none|
+|» slug|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» message|Successful request|
+|» » » *anyOf*|opentelemetry-traces|
+|» » » *anyOf*|opentelemetry-logs|
+|» » » *anyOf*|opentelemetry-metrics|
+|» » type|logpush|
+|success|true|
+
+Status Code **401**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» detail|string|false|none|none|
+|» message|string|true|none|none|
+|messages|[object]|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» message|Unauthorized|
+|success|false|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|» detail|string|false|none|none|
+|» message|string|true|none|none|
+|messages|[object]|true|none|none|
+|» message|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» message|Not found|
 |success|false|
 
 Status Code **500**
@@ -420348,14 +426261,6 @@ Get Worker script content for an environment.
 |204|No Content|The Worker has no script content, such as a Worker that only serves static assets.|None|
 |4XX|Client Error|Get script content failure.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
 
-<h3 id="get-worker-environment-script-content-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|**additionalProperties**|string(binary)|false|none|none|
-
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 api_token, api_email & api_key
@@ -423672,6 +429577,583 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_token, api_email & api_key
 </aside>
 
+<h1 id="cloudflare-api-worker-profiling">Worker Profiling</h1>
+
+## Profile Preview Deployment
+
+<a id="opIdprofileWorkerPreviewDeployment"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/workers/workers/string/previews/string/deployments/string/profile \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "actor_id": "string",
+    "duration_ms": 1000,
+    "namespace_id": "string",
+    "profile_type": "cpu"
+  }'
+```
+
+`POST /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}/profile`
+
+Captures a CPU or heap profile from a recently active isolate running the specified Preview deployment. This endpoint requires the Worker Preview profiling feature to be enabled for the account. If the deployment's bundle is identical to another deployed Worker version in the account, the profile may be captured from an isolate running that version.
+
+> Body parameter
+
+```json
+{
+  "actor_id": "string",
+  "duration_ms": 1000,
+  "namespace_id": "string",
+  "profile_type": "cpu"
+}
+```
+
+<h3 id="profile-preview-deployment-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[workers_identifier](#schemaworkers_identifier)|true|none|
+|worker_id|path|string|true|none|
+|preview_id|path|string|true|none|
+|deployment_id|path|string|true|none|
+|body|body|object|true|none|
+|» actor_id|body|string|false|Identifies the exact Durable Object actor to profile. Must be specified together with namespace_id. The actor must currently be active and running the requested version.|
+|» duration_ms|body|integer(int32)|true|Profile duration in milliseconds.|
+|» namespace_id|body|string|false|Identifies the Durable Object namespace containing the actor to profile. Must be specified together with actor_id.|
+|» profile_type|body|string|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» profile_type|cpu|
+|» profile_type|heap|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10023,
+      "message": "string"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10023,
+      "message": "string"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10002,
+      "message": "string"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="profile-preview-deployment-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Compressed pprof profile data.|Inline|
+|400|Bad Request|Invalid profiling request or unsupported Worker.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+|401|Unauthorized|Authentication required or insufficient permissions.|Inline|
+|403|Forbidden|Authentication required or insufficient permissions.|Inline|
+|404|Not Found|The Worker, Preview, deployment, a recent execution location, or a loaded isolate was not found.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+|429|Too Many Requests|The profiling request rate limit was exceeded.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+|500|Internal Server Error|Internal Server Error - An unexpected server error occurred.|Inline|
+|503|Service Unavailable|Worker profiling is temporarily unavailable.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+
+<h3 id="profile-preview-deployment-responseschema">Response Schema</h3>
+
+Status Code **401**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|errors|[[workers_ErrorAuth](#schemaworkers_errorauth)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|errors|[[workers_ErrorAuth](#schemaworkers_errorauth)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|errors|[[workers_ErrorInternalServer](#schemaworkers_errorinternalserver)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Content-Disposition|string||none|
+|200|Content-Encoding|string||none|
+|429|Retry-After|integer||none|
+|429|X-RateLimit-Limit|integer||none|
+|429|X-RateLimit-Remaining|integer||none|
+|429|X-RateLimit-Reset|integer||none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Profile Worker Version
+
+<a id="opIdprofileWorkerVersion"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/workers/workers/string/versions/string/profile \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "actor_id": "string",
+    "duration_ms": 1000,
+    "namespace_id": "string",
+    "profile_type": "cpu"
+  }'
+```
+
+`POST /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}/profile`
+
+Captures a CPU or heap profile from a recently active isolate running the specified Worker version. This endpoint requires the Worker profiling feature to be enabled for the account.
+
+> Body parameter
+
+```json
+{
+  "actor_id": "string",
+  "duration_ms": 1000,
+  "namespace_id": "string",
+  "profile_type": "cpu"
+}
+```
+
+<h3 id="profile-worker-version-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|[workers_identifier](#schemaworkers_identifier)|true|none|
+|worker_id|path|string|true|none|
+|version_id|path|string|true|none|
+|body|body|object|true|none|
+|» actor_id|body|string|false|Identifies the exact Durable Object actor to profile. Must be specified together with namespace_id. The actor must currently be active and running the requested version.|
+|» duration_ms|body|integer(int32)|true|Profile duration in milliseconds.|
+|» namespace_id|body|string|false|Identifies the Durable Object namespace containing the actor to profile. Must be specified together with actor_id.|
+|» profile_type|body|string|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» profile_type|cpu|
+|» profile_type|heap|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 401 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10023,
+      "message": "string"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 403 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10023,
+      "message": "string"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 429 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 500 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 10002,
+      "message": "string"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 503 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="profile-worker-version-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Compressed pprof profile data.|Inline|
+|400|Bad Request|Invalid profiling request or unsupported Worker.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+|401|Unauthorized|Authentication required or insufficient permissions.|Inline|
+|403|Forbidden|Authentication required or insufficient permissions.|Inline|
+|404|Not Found|The Worker, an active deployment, a recent execution location, or a loaded isolate was not found.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+|429|Too Many Requests|The profiling request rate limit was exceeded.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+|500|Internal Server Error|Internal Server Error - An unexpected server error occurred.|Inline|
+|503|Service Unavailable|Worker profiling is temporarily unavailable.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
+
+<h3 id="profile-worker-version-responseschema">Response Schema</h3>
+
+Status Code **401**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|errors|[[workers_ErrorAuth](#schemaworkers_errorauth)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|errors|[[workers_ErrorAuth](#schemaworkers_errorauth)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|messages|object|true|none|none|
+|*anonymous*|[object]|false|none|none|
+|» code|integer|true|none|none|
+|» documentation_url|string|false|none|none|
+|» message|string|true|none|none|
+|» source|object|false|none|none|
+|» » pointer|string|false|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|errors|[[workers_ErrorInternalServer](#schemaworkers_errorinternalserver)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Content-Disposition|string||none|
+|200|Content-Encoding|string||none|
+|429|Retry-After|integer||none|
+|429|X-RateLimit-Limit|integer||none|
+|429|X-RateLimit-Remaining|integer||none|
+|429|X-RateLimit-Reset|integer||none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
 <h1 id="cloudflare-api-versions">Versions</h1>
 
 ## List Worker Versions
@@ -425673,295 +432155,6 @@ Delete a Worker version.
 |---|---|---|---|
 |200|OK|Delete version success.|[workers_api-response-common](#schemaworkers_api-response-common)|
 |4XX|Client Error|Delete version failure.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-api_token, api_email & api_key
-</aside>
-
-<h1 id="cloudflare-api-worker-profiling">Worker Profiling</h1>
-
-## Profile Worker Version
-
-<a id="opIdprofileWorkerVersion"></a>
-
-> Code samples
-
-```bash
-curl https://api.cloudflare.com/client/v4/accounts/023e105f4ecef8ad9ca31a8372d0c353/workers/workers/string/versions/string/profile \
-  -X POST \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  -d '{
-    "actor_id": "string",
-    "duration_ms": 1000,
-    "namespace_id": "string",
-    "profile_type": "cpu"
-  }'
-```
-
-`POST /accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}/profile`
-
-Captures a CPU or heap profile from a recently active isolate running the specified Worker version. This endpoint requires the Worker profiling feature to be enabled for the account.
-
-> Body parameter
-
-```json
-{
-  "actor_id": "string",
-  "duration_ms": 1000,
-  "namespace_id": "string",
-  "profile_type": "cpu"
-}
-```
-
-<h3 id="profile-worker-version-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|account_id|path|[workers_identifier](#schemaworkers_identifier)|true|none|
-|worker_id|path|string|true|none|
-|version_id|path|string|true|none|
-|body|body|object|true|none|
-|» actor_id|body|string|false|Identifies the exact Durable Object actor to profile. Must be specified together with namespace_id. The actor must currently be active and running the requested version.|
-|» duration_ms|body|integer(int32)|true|Profile duration in milliseconds.|
-|» namespace_id|body|string|false|Identifies the Durable Object namespace containing the actor to profile. Must be specified together with actor_id.|
-|» profile_type|body|string|false|none|
-
-#### Enumerated Values
-
-|Parameter|Value|
-|---|---|
-|» profile_type|cpu|
-|» profile_type|heap|
-
-> Example responses
-
-> 400 Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-> 401 Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 10023,
-      "message": "string"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-> 403 Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 10023,
-      "message": "string"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-> 404 Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-> 429 Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-> 500 Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 10002,
-      "message": "string"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-> 503 Response
-
-```json
-{
-  "errors": [
-    {
-      "code": 7003,
-      "message": "No route for the URI"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-<h3 id="profile-worker-version-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Compressed pprof profile data.|Inline|
-|400|Bad Request|Invalid profiling request or unsupported Worker.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
-|401|Unauthorized|Authentication required or insufficient permissions.|Inline|
-|403|Forbidden|Authentication required or insufficient permissions.|Inline|
-|404|Not Found|The Worker, an active deployment, a recent execution location, or a loaded isolate was not found.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
-|429|Too Many Requests|The profiling request rate limit was exceeded.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
-|500|Internal Server Error|Internal Server Error - An unexpected server error occurred.|Inline|
-|503|Service Unavailable|Worker profiling is temporarily unavailable.|[workers_api-response-common-failure](#schemaworkers_api-response-common-failure)|
-
-<h3 id="profile-worker-version-responseschema">Response Schema</h3>
-
-Status Code **401**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» documentation_url|string|false|none|none|
-|» message|string|true|none|none|
-|» source|object|false|none|none|
-|» » pointer|string|false|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» documentation_url|string|false|none|none|
-|» message|string|true|none|none|
-|» source|object|false|none|none|
-|» » pointer|string|false|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|errors|[[workers_ErrorAuth](#schemaworkers_errorauth)]|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|result|null|
-|success|false|
-
-Status Code **403**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» documentation_url|string|false|none|none|
-|» message|string|true|none|none|
-|» source|object|false|none|none|
-|» » pointer|string|false|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» documentation_url|string|false|none|none|
-|» message|string|true|none|none|
-|» source|object|false|none|none|
-|» » pointer|string|false|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|errors|[[workers_ErrorAuth](#schemaworkers_errorauth)]|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|result|null|
-|success|false|
-
-Status Code **500**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» documentation_url|string|false|none|none|
-|» message|string|true|none|none|
-|» source|object|false|none|none|
-|» » pointer|string|false|none|none|
-|messages|object|true|none|none|
-|*anonymous*|[object]|false|none|none|
-|» code|integer|true|none|none|
-|» documentation_url|string|false|none|none|
-|» message|string|true|none|none|
-|» source|object|false|none|none|
-|» » pointer|string|false|none|none|
-|result|object \| null|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|errors|[[workers_ErrorInternalServer](#schemaworkers_errorinternalserver)]|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|result|null|
-|success|false|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|200|Content-Disposition|string||none|
-|200|Content-Encoding|string||none|
-|429|Retry-After|integer||none|
-|429|X-RateLimit-Limit|integer||none|
-|429|X-RateLimit-Remaining|integer||none|
-|429|X-RateLimit-Reset|integer||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -428241,22 +434434,22 @@ api_email & api_key, api_token, user_service_key
 > Code samples
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/string/zt_risk_scoring/behaviors \
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/behaviors \
   -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
 `GET /accounts/{account_id}/zt_risk_scoring/behaviors`
 
-Retrieves configured risk score behaviors that define how user actions affect their overall risk score.
+Gets all risk behaviors for an account and their configuration. The response omits a disabled
+behavior when the account does not have the gates or entitlements for that behavior.
+
 
 <h3 id="get-all-behaviors-and-associated-configuration-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|none|
+|account_id|path|string|true|Cloudflare account tag.|
 
 > Example responses
 
@@ -428270,15 +434463,17 @@ Retrieves configured risk score behaviors that define how user actions affect th
   "result": {
     "behaviors": {
       "property1": {
-        "description": "string",
+        "description": "A user signed in from two locations that are too far apart for the time between them.",
         "enabled": true,
-        "name": "string",
+        "name": "Impossible travel",
+        "points": 85,
         "risk_level": "info"
       },
       "property2": {
-        "description": "string",
+        "description": "A user signed in from two locations that are too far apart for the time between them.",
         "enabled": true,
-        "name": "string",
+        "name": "Impossible travel",
+        "points": 85,
         "risk_level": "info"
       }
     }
@@ -428306,29 +434501,12 @@ Retrieves configured risk score behaviors that define how user actions affect th
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Risk scoring behaviors.|Inline|
-|4XX|Client Error|Failed to get risk scoring behaviors.|[dlp_api-response-common-failure](#schemadlp_api-response-common-failure)|
-
-<h3 id="get-all-behaviors-and-associated-configuration-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[dlp_messages](#schemadlp_messages)|true|none|none|
-|messages|[dlp_messages](#schemadlp_messages)|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|result|[dlp_Behaviors](#schemadlp_behaviors)|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
+|200|OK|Risk behaviors for the account.|[risk-scoring_BehaviorsResponse](#schemarisk-scoring_behaviorsresponse)|
+|4XX|Client Error|Failed to get risk behaviors.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key & api_token
+api_token, api_email & api_key
 </aside>
 
 ## Update configuration for risk behaviors
@@ -428338,21 +434516,21 @@ api_email & api_key & api_token
 > Code samples
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/string/zt_risk_scoring/behaviors \
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/behaviors \
   -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "behaviors": {
       "property1": {
         "enabled": true,
+        "points": 50,
         "risk_level": "info"
       },
       "property2": {
         "enabled": true,
+        "points": 50,
         "risk_level": "info"
       }
     }
@@ -428361,7 +434539,10 @@ curl https://api.cloudflare.com/client/v4/accounts/string/zt_risk_scoring/behavi
 
 `PUT /accounts/{account_id}/zt_risk_scoring/behaviors`
 
-Updates risk score behavior configurations, defining weights and thresholds for risk calculation.
+Updates the configuration of one or more risk behaviors for an account. The server skips an
+unknown behavior, and a behavior that the account does not have the gates or entitlements for.
+The response contains all behaviors for the account.
+
 
 > Body parameter
 
@@ -428370,10 +434551,12 @@ Updates risk score behavior configurations, defining weights and thresholds for 
   "behaviors": {
     "property1": {
       "enabled": true,
+      "points": 50,
       "risk_level": "info"
     },
     "property2": {
       "enabled": true,
+      "points": 50,
       "risk_level": "info"
     }
   }
@@ -428384,10 +434567,10 @@ Updates risk score behavior configurations, defining weights and thresholds for 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|Account ID.|
-|body|body|[dlp_UpdateBehaviors](#schemadlp_updatebehaviors)|true|Behaviors.|
-|» behaviors|body|object|true|none|
-|» » **additionalProperties**|body|[dlp_UpdateBehavior](#schemadlp_updatebehavior)|false|none|
+|account_id|path|string|true|Cloudflare account tag.|
+|body|body|[risk-scoring_UpdateBehaviors](#schemarisk-scoring_updatebehaviors)|true|none|
+|» behaviors|body|object|true|Settings for each behavior to update, keyed by behavior ID.|
+|» » **additionalProperties**|body|[risk-scoring_UpdateBehavior](#schemarisk-scoring_updatebehavior)|false|Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,<br>points must be in the range of risk_level. When you supply only one, the server derives the<br>other.<br>|
 
 > Example responses
 
@@ -428401,11 +434584,17 @@ Updates risk score behavior configurations, defining weights and thresholds for 
   "result": {
     "behaviors": {
       "property1": {
+        "description": "A user signed in from two locations that are too far apart for the time between them.",
         "enabled": true,
+        "name": "Impossible travel",
+        "points": 85,
         "risk_level": "info"
       },
       "property2": {
+        "description": "A user signed in from two locations that are too far apart for the time between them.",
         "enabled": true,
+        "name": "Impossible travel",
+        "points": 85,
         "risk_level": "info"
       }
     }
@@ -428433,54 +434622,37 @@ Updates risk score behavior configurations, defining weights and thresholds for 
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Dataset created successfully.|Inline|
-|4XX|Client Error|Dataset creation failed.|[dlp_api-response-common-failure](#schemadlp_api-response-common-failure)|
-
-<h3 id="update-configuration-for-risk-behaviors-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[dlp_messages](#schemadlp_messages)|true|none|none|
-|messages|[dlp_messages](#schemadlp_messages)|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|result|[dlp_UpdateBehaviors](#schemadlp_updatebehaviors)|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
+|200|OK|Risk behaviors for the account after the update.|[risk-scoring_BehaviorsResponse](#schemarisk-scoring_behaviorsresponse)|
+|4XX|Client Error|Failed to update risk behaviors.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key & api_token
+api_token, api_email & api_key
 </aside>
 
-## Get risk score info for all users in the account
+## Get the high_dlp risk behavior
 
-<a id="opIddlp-risk-score-summary-get"></a>
+<a id="opIddlp-risk-score-behaviors-high-dlp-get"></a>
 
 > Code samples
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/string/zt_risk_scoring/summary \
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/behaviors/high_dlp \
   -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
-`GET /accounts/{account_id}/zt_risk_scoring/summary`
+`GET /accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp`
 
-Gets an aggregate summary of risk scores across the account, including distribution and trends.
+Gets the high_dlp risk behavior and its DLP configuration. Returns 404 when the behavior is
+disabled and the account does not have the gates or entitlements for it.
 
-<h3 id="get-risk-score-info-for-all-users-in-the-account-parameters">Parameters</h3>
+
+<h3 id="get-the-highdlp-risk-behavior-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|none|
+|account_id|path|string|true|Cloudflare account tag.|
 
 > Example responses
 
@@ -428491,24 +434663,445 @@ Gets an aggregate summary of risk scores across the account, including distribut
   "errors": [],
   "messages": [],
   "success": true,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000,
-    "total_pages": 100
+  "result": {
+    "config": {
+      "duration_secs": 3600,
+      "hits": 15
+    },
+    "description": "string",
+    "enabled": true,
+    "name": "High number of DLP policies triggered",
+    "points": 85,
+    "risk_level": "info"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-the-highdlp-risk-behavior-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The high_dlp risk behavior.|[risk-scoring_HighDlpBehaviorResponse](#schemarisk-scoring_highdlpbehaviorresponse)|
+|4XX|Client Error|Failed to get the high_dlp risk behavior.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Update the high_dlp risk behavior
+
+<a id="opIddlp-risk-score-behaviors-high-dlp-put"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/behaviors/high_dlp \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "config": {
+      "duration_secs": 3600,
+      "hits": 15
+    },
+    "enabled": true,
+    "points": 1,
+    "risk_level": "info"
+  }'
+```
+
+`PUT /accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp`
+
+Updates the high_dlp risk behavior and its DLP configuration. Returns 404 when the account does
+not have the gates or entitlements for the behavior.
+
+
+> Body parameter
+
+```json
+{
+  "config": {
+    "duration_secs": 3600,
+    "hits": 15
   },
+  "enabled": true,
+  "points": 1,
+  "risk_level": "info"
+}
+```
+
+<h3 id="update-the-highdlp-risk-behavior-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account tag.|
+|body|body|[risk-scoring_UpdateHighDlpBehavior](#schemarisk-scoring_updatehighdlpbehavior)|true|none|
+|» config|body|object \| null|false|DLP configuration of the behavior. A null value is the same as an omitted value.|
+|» » duration_secs|body|integer(int64)|true|Rolling window in seconds, from 60 to 172800.|
+|» » hits|body|integer(int64)|true|Number of DLP policy matches that triggers the behavior.|
+|» enabled|body|boolean|true|Whether the behavior counts toward the risk score.|
+|» points|body|integer \| null|false|Risk score points of the behavior. A null value is the same as an omitted value.|
+|» risk_level|body|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|false|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» risk_level|info|
+|» risk_level|low|
+|» risk_level|medium|
+|» risk_level|high|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "config": {
+      "duration_secs": 3600,
+      "hits": 15
+    },
+    "description": "string",
+    "enabled": true,
+    "name": "High number of DLP policies triggered",
+    "points": 85,
+    "risk_level": "info"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="update-the-highdlp-risk-behavior-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The high_dlp risk behavior after the update.|[risk-scoring_HighDlpBehaviorResponse](#schemarisk-scoring_highdlpbehaviorresponse)|
+|4XX|Client Error|Failed to update the high_dlp risk behavior.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get a risk behavior
+
+<a id="opIddlp-risk-score-behavior-get"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/behaviors/imp_travel \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/zt_risk_scoring/behaviors/{behavior_id}`
+
+Gets one risk behavior that has no additional configuration. Returns 404 when the behavior is
+disabled and the account does not have the gates or entitlements for it.
+
+
+<h3 id="get-a-risk-behavior-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account tag.|
+|behavior_id|path|string|true|ID of a risk behavior that has no additional configuration.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|behavior_id|imp_travel|
+|behavior_id|malware|
+|behavior_id|sentinel_one|
+|behavior_id|crowdstrike_low|
+|behavior_id|crowdstrike_med|
+|behavior_id|suspicious_domain_visited|
+|behavior_id|high_risk_domain_visited|
+|behavior_id|unusual_access_login|
+|behavior_id|new_domain_rotating_ips|
+|behavior_id|beaconing|
+|behavior_id|novel_mcp_usage|
+|behavior_id|cloud_storage_upload_anomaly|
+|behavior_id|new_access_app|
+|behavior_id|new_access_device|
+|behavior_id|new_access_country|
+|behavior_id|new_access_location|
+|behavior_id|unusual_access_day|
+|behavior_id|unusual_access_hour|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "description": "A user signed in from two locations that are too far apart for the time between them.",
+    "enabled": true,
+    "name": "Impossible travel",
+    "points": 85,
+    "risk_level": "info"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-a-risk-behavior-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The risk behavior.|[risk-scoring_BehaviorResponse](#schemarisk-scoring_behaviorresponse)|
+|4XX|Client Error|Failed to get the risk behavior.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Update a risk behavior
+
+<a id="opIddlp-risk-score-behavior-put"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/behaviors/imp_travel \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "enabled": true,
+    "points": 50,
+    "risk_level": "info"
+  }'
+```
+
+`PUT /accounts/{account_id}/zt_risk_scoring/behaviors/{behavior_id}`
+
+Updates one risk behavior that has no additional configuration. Returns 404 when the account
+does not have the gates or entitlements for the behavior.
+
+
+> Body parameter
+
+```json
+{
+  "enabled": true,
+  "points": 50,
+  "risk_level": "info"
+}
+```
+
+<h3 id="update-a-risk-behavior-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account tag.|
+|behavior_id|path|string|true|ID of a risk behavior that has no additional configuration.|
+|body|body|[risk-scoring_UpdateBehavior](#schemarisk-scoring_updatebehavior)|true|none|
+|» enabled|body|boolean|true|Whether the behavior counts toward the risk score.|
+|» points|body|integer \| null|false|Risk score points of the behavior. A null value is the same as an omitted value.|
+|» risk_level|body|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|false|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|behavior_id|imp_travel|
+|behavior_id|malware|
+|behavior_id|sentinel_one|
+|behavior_id|crowdstrike_low|
+|behavior_id|crowdstrike_med|
+|behavior_id|suspicious_domain_visited|
+|behavior_id|high_risk_domain_visited|
+|behavior_id|unusual_access_login|
+|behavior_id|new_domain_rotating_ips|
+|behavior_id|beaconing|
+|behavior_id|novel_mcp_usage|
+|behavior_id|cloud_storage_upload_anomaly|
+|behavior_id|new_access_app|
+|behavior_id|new_access_device|
+|behavior_id|new_access_country|
+|behavior_id|new_access_location|
+|behavior_id|unusual_access_day|
+|behavior_id|unusual_access_hour|
+|» risk_level|info|
+|» risk_level|low|
+|» risk_level|medium|
+|» risk_level|high|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "description": "A user signed in from two locations that are too far apart for the time between them.",
+    "enabled": true,
+    "name": "Impossible travel",
+    "points": 85,
+    "risk_level": "info"
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="update-a-risk-behavior-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The risk behavior after the update.|[risk-scoring_BehaviorResponse](#schemarisk-scoring_behaviorresponse)|
+|4XX|Client Error|Failed to update the risk behavior.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
+</aside>
+
+## Get risk score info for all users in the account
+
+<a id="opIddlp-risk-score-summary-get"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/summary \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/zt_risk_scoring/summary`
+
+Gets the users in an account that have risk events, with the highest risk level, the event
+count, and the time of the last event for each user. The server reads risk events from at most
+180 days before the current time, and after the last reset of each user.
+Returns 404 when the request reaches a server outside of the configured region of the account.
+
+
+<h3 id="get-risk-score-info-for-all-users-in-the-account-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account tag.|
+|page|query|integer|false|Page number, starting at 1.|
+|per_page|query|integer|false|Number of results per page. The server uses 100 for a larger value.|
+|order_by|query|string|false|Field to sort the users by.|
+|direction|query|string|false|Sort direction.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|order_by|last_event|
+|order_by|event_count|
+|order_by|max_risk_level|
+|direction|asc|
+|direction|desc|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
   "result": {
     "users": [
       {
         "email": "string",
         "event_count": 0,
         "last_event": "1970-01-01T00:00:00Z",
-        "max_risk_level": "info",
+        "max_risk_level": "unset",
         "name": "string",
         "user_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
       }
     ]
+  },
+  "result_info": {
+    "count": 25,
+    "page": 1,
+    "per_page": 25,
+    "total_count": 2000
   }
 }
 ```
@@ -428533,35 +435126,12 @@ Gets an aggregate summary of risk scores across the account, including distribut
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Risk score for all users in the account.|Inline|
-|4XX|Client Error|Failed to get risk scores.|[dlp_api-response-common-failure](#schemadlp_api-response-common-failure)|
-
-<h3 id="get-risk-score-info-for-all-users-in-the-account-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[dlp_messages](#schemadlp_messages)|true|none|none|
-|messages|[dlp_messages](#schemadlp_messages)|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|result_info|object|false|none|none|
-|» count|number|false|none|Total number of results for the requested service.|
-|» page|number|false|none|Current page within paginated list of results.|
-|» per_page|number|false|none|Number of results per page of results.|
-|» total_count|number|false|none|Total results available without any search parameters.|
-|» total_pages|number|false|none|The number of total pages in the entire result set.|
-|result|[dlp_RiskSummary](#schemadlp_risksummary)|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
+|200|OK|Risk score summary for the account.|[risk-scoring_RiskSummaryResponse](#schemarisk-scoring_risksummaryresponse)|
+|4XX|Client Error|Failed to get the risk score summary.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key & api_token
+api_token, api_email & api_key
 </aside>
 
 ## Get risk event/score information for a specific user
@@ -428571,23 +435141,39 @@ api_email & api_key & api_token
 > Code samples
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/string/zt_risk_scoring/497f6eca-6276-4993-bfeb-53cbbbba6f08 \
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/f174e90a-fafe-4643-bbbc-4a0ed4fc8415 \
   -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
 `GET /accounts/{account_id}/zt_risk_scoring/{user_id}`
 
-Retrieves the detailed risk score breakdown for a specific user, including contributing factors.
+Gets the risk level, the last reset time, and the risk events of one user. The server reads
+risk events from at most 180 days before the current time, and after the last reset of the user.
+Returns 404 when the request reaches a server outside of the configured region of the account.
+
 
 <h3 id="get-risk-eventscore-information-for-a-specific-user-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|none|
-|user_id|path|string(uuid)|true|none|
+|account_id|path|string|true|Cloudflare account tag.|
+|user_id|path|string(uuid)|true|User ID (UUID v4).|
+|timestamp.between|query|string|false|Time range as <start_seconds>:<end_seconds> in Unix epoch seconds. The start must be before<br>the end.<br>|
+|time_zone|query|string|false|IANA time zone name. The server validates the value. The value does not change the response.|
+|page|query|integer|false|Page number, starting at 1.|
+|per_page|query|integer|false|Number of results per page. The server uses 100 for a larger value.|
+|order_by|query|string|false|Field to sort the events by.|
+|direction|query|string|false|Sort direction.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|order_by|timestamp|
+|order_by|risk_level|
+|direction|asc|
+|direction|desc|
 
 > Example responses
 
@@ -428598,27 +435184,27 @@ Retrieves the detailed risk score breakdown for a specific user, including contr
   "errors": [],
   "messages": [],
   "success": true,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000,
-    "total_pages": 100
-  },
   "result": {
-    "email": "string",
+    "email": "jdoe@example.com",
     "events": [
       {
         "event_details": {},
-        "id": "string",
-        "name": "string",
+        "id": "high_dlp",
+        "name": "High number of DLP policies triggered",
+        "points": 85,
         "risk_level": "info",
-        "timestamp": "1970-01-01T00:00:00Z"
+        "timestamp": "2026-04-08T13:48:01Z"
       }
     ],
     "last_reset_time": "1970-01-01T00:00:00Z",
-    "name": "string",
-    "risk_level": {}
+    "name": "John Doe",
+    "risk_level": "info"
+  },
+  "result_info": {
+    "count": 25,
+    "page": 1,
+    "per_page": 25,
+    "total_count": 2000
   }
 }
 ```
@@ -428643,35 +435229,117 @@ Retrieves the detailed risk score breakdown for a specific user, including contr
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Risk events.|Inline|
-|4XX|Client Error|Failed to get risk events.|[dlp_api-response-common-failure](#schemadlp_api-response-common-failure)|
-
-<h3 id="get-risk-eventscore-information-for-a-specific-user-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[dlp_messages](#schemadlp_messages)|true|none|none|
-|messages|[dlp_messages](#schemadlp_messages)|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|result_info|object|false|none|none|
-|» count|number|false|none|Total number of results for the requested service.|
-|» page|number|false|none|Current page within paginated list of results.|
-|» per_page|number|false|none|Number of results per page of results.|
-|» total_count|number|false|none|Total results available without any search parameters.|
-|» total_pages|number|false|none|The number of total pages in the entire result set.|
-|result|[dlp_RiskEvents](#schemadlp_riskevents)|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
+|200|OK|Risk events for the user.|[risk-scoring_RiskEventsResponse](#schemarisk-scoring_riskeventsresponse)|
+|4XX|Client Error|Failed to get the risk events for the user.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key & api_token
+api_token, api_email & api_key
+</aside>
+
+## List risk event clusters for a specific user
+
+<a id="opIddlp-risk-score-event-clusters-list-for-user"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/f174e90a-fafe-4643-bbbc-4a0ed4fc8415/event_clusters \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /accounts/{account_id}/zt_risk_scoring/{user_id}/event_clusters`
+
+Lists the risk events of one user, grouped by calendar day in the requested time zone. Each
+cluster contains at most 25 events, oldest first. The time range is at most 30 days. The server
+reads risk events from at most 180 days before the current time.
+Returns 404 when the request reaches a server outside of the configured region of the account.
+
+
+<h3 id="list-risk-event-clusters-for-a-specific-user-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|account_id|path|string|true|Cloudflare account tag.|
+|user_id|path|string(uuid)|true|User ID (UUID v4).|
+|timestamp.between|query|string|false|Time range as <start_seconds>:<end_seconds> in Unix epoch seconds. The default is the last<br>7 days. The server returns 400 when the range is longer than 30 days.<br>|
+|time_zone|query|string|false|IANA time zone name that sets the calendar day of each cluster.|
+|page|query|integer|false|Page number, starting at 1.|
+|per_page|query|integer|false|Number of clusters per page. The server uses 10 for a larger value.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "clusters": [
+      {
+        "end_time": "1970-01-01T00:00:00Z",
+        "event_count": 0,
+        "events": [
+          {
+            "event_details": {},
+            "id": "high_dlp",
+            "name": "High number of DLP policies triggered",
+            "points": 85,
+            "risk_level": "info",
+            "timestamp": "2026-04-08T13:48:01Z"
+          }
+        ],
+        "first_event_time": "1970-01-01T00:00:00Z",
+        "highest_risk_level": "unset",
+        "last_event_time": "1970-01-01T00:00:00Z",
+        "points": 0,
+        "start_time": "1970-01-01T00:00:00Z"
+      }
+    ],
+    "email": "alice@example.com",
+    "last_reset_time": "1970-01-01T00:00:00Z",
+    "name": "Alice Johnson",
+    "range_event_count": 0,
+    "risk_level": "info"
+  },
+  "result_info": {
+    "count": 25,
+    "page": 1,
+    "per_page": 25,
+    "total_count": 2000
+  }
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="list-risk-event-clusters-for-a-specific-user-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Risk event clusters for the user.|[risk-scoring_RiskEventClustersResponse](#schemarisk-scoring_riskeventclustersresponse)|
+|4XX|Client Error|Failed to get the risk event clusters for the user.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_token, api_email & api_key
 </aside>
 
 ## Clear the risk score for a particular user
@@ -428681,24 +435349,24 @@ api_email & api_key & api_token
 > Code samples
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/string/zt_risk_scoring/497f6eca-6276-4993-bfeb-53cbbbba6f08/reset \
+curl https://api.cloudflare.com/client/v4/accounts/0ee7ea44703746e777422a5a11d797b9/zt_risk_scoring/f174e90a-fafe-4643-bbbc-4a0ed4fc8415/reset \
   -X POST \
   -H 'Accept: application/json' \
-  -H "X-Auth-Email: ${API_KEY}" \
-  -H "X-Auth-Key: ${API_KEY}" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
 `POST /accounts/{account_id}/zt_risk_scoring/{user_id}/reset`
 
-Resets risk scores for specified users, clearing their accumulated risk history.
+Resets the risk score of one user. Risk events before the reset do not count toward the score
+of the user.
+
 
 <h3 id="clear-the-risk-score-for-a-particular-user-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|account_id|path|string|true|none|
-|user_id|path|string(uuid)|true|none|
+|account_id|path|string|true|Cloudflare account tag.|
+|user_id|path|string(uuid)|true|User ID (UUID v4).|
 
 > Example responses
 
@@ -428733,29 +435401,12 @@ Resets risk scores for specified users, clearing their accumulated risk history.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Dataset created successfully.|Inline|
-|4XX|Client Error|Dataset creation failed.|[dlp_api-response-common-failure](#schemadlp_api-response-common-failure)|
-
-<h3 id="clear-the-risk-score-for-a-particular-user-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[dlp_messages](#schemadlp_messages)|true|none|none|
-|messages|[dlp_messages](#schemadlp_messages)|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|result|[dlp_Empty](#schemadlp_empty)|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
+|200|OK|The risk score of the user is reset. The result is null.|[risk-scoring_EmptyResponse](#schemarisk-scoring_emptyresponse)|
+|4XX|Client Error|Failed to reset the risk score of the user.|[risk-scoring_api-response-common-failure](#schemarisk-scoring_api-response-common-failure)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-api_email & api_key & api_token
+api_token, api_email & api_key
 </aside>
 
 <h1 id="cloudflare-api-zero-trust-risk-scoring-integrations">Zero Trust Risk Scoring Integrations</h1>
@@ -430172,6 +436823,15 @@ Returns distinct active API names across every application or beneath an exact a
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430181,6 +436841,15 @@ Returns distinct active API names across every application or beneath an exact a
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430222,6 +436891,15 @@ Returns distinct active API names across every application or beneath an exact a
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430231,6 +436909,15 @@ Returns distinct active API names across every application or beneath an exact a
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430249,6 +436936,15 @@ Returns distinct active API names across every application or beneath an exact a
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430258,6 +436954,15 @@ Returns distinct active API names across every application or beneath an exact a
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430315,6 +437020,15 @@ Returns active applications and their stable keys.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430324,6 +437038,15 @@ Returns active applications and their stable keys.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430353,6 +437076,15 @@ Returns active applications and their stable keys.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430362,6 +437094,15 @@ Returns active applications and their stable keys.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430380,6 +437121,15 @@ Returns active applications and their stable keys.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430389,6 +437139,15 @@ Returns active applications and their stable keys.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430446,6 +437205,15 @@ Lists immutable category bundle versions for an application.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430455,6 +437223,15 @@ Lists immutable category bundle versions for an application.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430500,6 +437277,15 @@ Lists immutable category bundle versions for an application.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430509,6 +437295,15 @@ Lists immutable category bundle versions for an application.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430527,6 +437322,15 @@ Lists immutable category bundle versions for an application.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430536,6 +437340,15 @@ Lists immutable category bundle versions for an application.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430592,6 +437405,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430601,6 +437423,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430696,6 +437527,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430705,6 +437545,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430723,6 +437572,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430732,6 +437590,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430750,6 +437617,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430759,6 +437635,15 @@ Returns the latest immutable category bundle and supports conditional retrieval 
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430827,6 +437712,15 @@ Returns a pinned immutable category bundle version.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430836,6 +437730,15 @@ Returns a pinned immutable category bundle version.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430931,6 +437834,15 @@ Returns a pinned immutable category bundle version.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430940,6 +437852,15 @@ Returns a pinned immutable category bundle version.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430958,6 +437879,15 @@ Returns a pinned immutable category bundle version.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430967,6 +437897,15 @@ Returns a pinned immutable category bundle version.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430985,6 +437924,15 @@ Returns a pinned immutable category bundle version.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -430994,6 +437942,15 @@ Returns a pinned immutable category bundle version.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431063,6 +438020,15 @@ Returns distinct active operation names across every path and supports independe
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431072,6 +438038,15 @@ Returns distinct active operation names across every path and supports independe
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431113,6 +438088,15 @@ Returns distinct active operation names across every path and supports independe
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431122,6 +438106,15 @@ Returns distinct active operation names across every path and supports independe
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431140,6 +438133,15 @@ Returns distinct active operation names across every path and supports independe
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431149,6 +438151,15 @@ Returns distinct active operation names across every path and supports independe
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431200,6 +438211,15 @@ Returns separate policy and workload field catalogs with metadata and UI hints f
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431209,6 +438229,15 @@ Returns separate policy and workload field catalogs with metadata and UI hints f
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431264,6 +438293,15 @@ Returns separate policy and workload field catalogs with metadata and UI hints f
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431273,6 +438311,15 @@ Returns separate policy and workload field catalogs with metadata and UI hints f
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431291,6 +438338,15 @@ Returns separate policy and workload field catalogs with metadata and UI hints f
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431300,6 +438356,15 @@ Returns separate policy and workload field catalogs with metadata and UI hints f
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -431371,7 +438436,7 @@ Returns the Cloudflare team's whole-project feedback prompt. An agent follows `i
   "success": true,
   "result": {
     "instructions": "string",
-    "prompt_version": "2026-11-20T00:00:00Z",
+    "prompt_version": "2026-11-24T00:00:00Z",
     "schema_version": 1,
     "submit": {
       "method": "POST",
@@ -432636,7 +439701,7 @@ Retrieve a list of organizations a particular user has access to. At most one of
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|query|[[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)]|false|Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements<br>by repeating the query value.|
+|id|query|[[organizations_OrganizationID](#schemaorganizations_organizationid)]|false|Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements<br>by repeating the query value.|
 |name|query|string|false|(case-sensitive) Filter the list of organizations to where the name is equal to a<br>particular string.|
 |name.startsWith|query|string|false|(case-insensitive) Filter the list of organizations to where the name starts with a<br>particular string.|
 |name.endsWith|query|string|false|(case-insensitive) Filter the list of organizations to where the name ends with a particular<br>string.|
@@ -432644,7 +439709,7 @@ Retrieve a list of organizations a particular user has access to. At most one of
 |containing.account|query|string|false|Filter the list of organizations to the ones that contain this particular<br>account.|
 |containing.user|query|string|false|Filter the list of organizations to the ones that contain this particular<br>user.<br><br>IMPORTANT: Just because an organization "contains" a user is not a<br>representation of any authorization or privilege to manage any resources<br>therein. An organization "containing" a user simply means the user is managed by<br>that organization.|
 |containing.organization|query|string|false|Filter the list of organizations to the ones that contain this particular<br>organization.|
-|parent.id|query|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid) \| string|false|Filter the list of organizations to the ones that are a sub-organization<br>of the specified organization.<br><br>"null" is a valid value to provide for this parameter. It means "where<br>an organization has no parent (i.e. it is a 'root' organization)."|
+|parent.id|query|[organizations_OrganizationID](#schemaorganizations_organizationid) \| string|false|Filter the list of organizations to the ones that are a sub-organization<br>of the specified organization.<br><br>"null" is a valid value to provide for this parameter. It means "where<br>an organization has no parent (i.e. it is a 'root' organization)."|
 |member.email|query|string|false|Filter organizations to those where the given user, by email, is an active member of<br>that exact organization. This does not include hierarchy-derived access.|
 |order_by|query|string|false|Field to order results by. Currently supported values: `name`.<br>When not specified, results are ordered by hierarchy.|
 |direction|query|string|false|Sort direction for the `order_by` field. Defaults to `asc` when `order_by` is<br>specified.|
@@ -432765,8 +439830,8 @@ Retrieve a list of organizations a particular user has access to. At most one of
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="list-organizations-the-user-has-access-to-responseschema">Response Schema</h3>
 
@@ -432775,9 +439840,9 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[[organizations-api_Organization](#schemaorganizations-api_organization)]|true|none|none|
-|result_info|[organizations-api_PageTokenResultInfo](#schemaorganizations-api_pagetokenresultinfo)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[[organizations_Organization](#schemaorganizations_organization)]|true|none|none|
+|result_info|[organizations_PageTokenResultInfo](#schemaorganizations_pagetokenresultinfo)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -432849,11 +439914,11 @@ non-empty to persist a profile.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[organizations-api_CreateOrganizationRequest](#schemaorganizations-api_createorganizationrequest)|true|none|
+|body|body|[organizations_CreateOrganizationRequest](#schemaorganizations_createorganizationrequest)|true|none|
 |» name|body|string|true|The Organization name, limited to 65 UTF-8 bytes.|
 |» parent|body|object|false|none|
-|» » id|body|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|none|
-|» profile|body|[organizations-api_CreateOrganizationProfileRequest](#schemaorganizations-api_createorganizationprofilerequest)|false|Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored.|
+|» » id|body|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|none|
+|» profile|body|[organizations_CreateOrganizationProfileRequest](#schemaorganizations_createorganizationprofilerequest)|false|Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored.|
 
 > Example responses
 
@@ -432955,8 +440020,8 @@ non-empty to persist a profile.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="create-organization-responseschema">Response Schema</h3>
 
@@ -432965,8 +440030,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_Organization](#schemaorganizations-api_organization)|true|none|References an Organization in the Cloudflare data model.|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_Organization](#schemaorganizations_organization)|true|none|References an Organization in the Cloudflare data model.|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -433001,7 +440066,7 @@ Retrieve the details of a certain organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|The ID of the organization to retrieve.|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|The ID of the organization to retrieve.|
 
 > Example responses
 
@@ -433103,8 +440168,8 @@ Retrieve the details of a certain organization.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="get-organization-responseschema">Response Schema</h3>
 
@@ -433113,8 +440178,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_Organization](#schemaorganizations-api_organization)|true|none|References an Organization in the Cloudflare data model.|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_Organization](#schemaorganizations_organization)|true|none|References an Organization in the Cloudflare data model.|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -433165,8 +440230,8 @@ endpoint cannot move an organization. Organization names are limited to 65 UTF-8
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|The ID of the organization to modify.|
-|body|body|[organizations-api_ModifyOrganizationRequest](#schemaorganizations-api_modifyorganizationrequest)|true|The Organization fields to update or verify.|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|The ID of the organization to modify.|
+|body|body|[organizations_ModifyOrganizationRequest](#schemaorganizations_modifyorganizationrequest)|true|The Organization fields to update or verify.|
 |» name|body|string|false|The Organization name, limited to 65 UTF-8 bytes. An omitted, empty, or unchanged value is a no-op.|
 |» parent_id|body|object|false|The current parent Organization ID. A different value is rejected; this endpoint cannot move an Organization.|
 
@@ -433270,8 +440335,8 @@ endpoint cannot move an organization. Organization names are limited to 65 UTF-8
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="update-organization-responseschema">Response Schema</h3>
 
@@ -433280,8 +440345,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_Organization](#schemaorganizations-api_organization)|true|none|References an Organization in the Cloudflare data model.|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_Organization](#schemaorganizations_organization)|true|none|References an Organization in the Cloudflare data model.|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -433321,7 +440386,7 @@ depends on the organization's capabilities.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|The ID of the organization to delete.|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|The ID of the organization to delete.|
 
 > Example responses
 
@@ -433390,8 +440455,8 @@ depends on the organization's capabilities.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="delete-organization-responseschema">Response Schema</h3>
 
@@ -433400,8 +440465,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_DeleteOrganizationResult](#schemaorganizations-api_deleteorganizationresult)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_DeleteOrganizationResult](#schemaorganizations_deleteorganizationresult)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -433440,7 +440505,7 @@ pagination. The default response uses Account fields;
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |Accept|header|string|false|Request `application/json; legacy=true` for the LegacyAccount representation.|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|The ID of the organization to retrieve a list of accounts for.|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|The ID of the organization to retrieve a list of accounts for.|
 |account_pubname|query|string|false|**Deprecated.** (case-sensitive) Filter the list of accounts to where the account_pubname is equal to<br>a particular string.|
 |account_pubname.startsWith|query|string|false|**Deprecated.** (case-insensitive) Filter the list of accounts to where the account_pubname starts with<br>a particular string.|
 |account_pubname.endsWith|query|string|false|**Deprecated.** (case-insensitive) Filter the list of accounts to where the account_pubname ends with<br>a particular string.|
@@ -433483,8 +440548,10 @@ pagination. The default response uses Account fields;
   "result": [
     {
       "created_on": "1970-01-01T00:00:00Z",
+      "enterprise_provisioning_status": "pending",
       "id": "string",
       "name": "string",
+      "provisioning_mode": "assisted",
       "settings": {
         "abuse_contact_email": "string",
         "access_approval_expiry": "1970-01-01T00:00:00Z",
@@ -433555,8 +440622,8 @@ pagination. The default response uses Account fields;
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="list-organization-accounts-responseschema">Response Schema</h3>
 
@@ -433565,11 +440632,11 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[[organizations-api_Account](#schemaorganizations-api_account) \| [organizations-api_LegacyAccount](#schemaorganizations-api_legacyaccount)]|true|none|none|
-|» *anyOf*|[organizations-api_Account](#schemaorganizations-api_account)|false|none|none|
-|» *anyOf*|[organizations-api_LegacyAccount](#schemaorganizations-api_legacyaccount)|false|none|none|
-|result_info|[organizations-api_PageTokenResultInfo](#schemaorganizations-api_pagetokenresultinfo)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[[organizations_Account](#schemaorganizations_account) \| [organizations_LegacyAccount](#schemaorganizations_legacyaccount)]|true|none|none|
+|» *anyOf*|[organizations_Account](#schemaorganizations_account)|false|none|none|
+|» *anyOf*|[organizations_LegacyAccount](#schemaorganizations_legacyaccount)|false|none|none|
+|result_info|[organizations_PageTokenResultInfo](#schemaorganizations_pagetokenresultinfo)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -433619,9 +440686,9 @@ required.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|The ID of the organization associated with the invitation.|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|The ID of the organization associated with the invitation.|
 |member_code|path|string|true|The invitation code to accept or reject.|
-|body|body|[organizations-api_HandleOrganizationInviteRequest](#schemaorganizations-api_handleorganizationinviterequest)|true|The invitation action. Use `accept` to join the organization or `reject` to decline the invitation.|
+|body|body|[organizations_HandleOrganizationInviteRequest](#schemaorganizations_handleorganizationinviterequest)|true|The invitation action. Use `accept` to join the organization or `reject` to decline the invitation.|
 |» status|body|string|true|none|
 
 #### Enumerated Values
@@ -433711,8 +440778,8 @@ required.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="handle-organization-invite-responseschema">Response Schema</h3>
 
@@ -433721,8 +440788,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_OrganizationInviteMember](#schemaorganizations-api_organizationinvitemember)|true|none|Membership returned after handling an Organization invitation. Invite handling populates<br>user ID and email; name, two-factor status, and timestamps contain placeholder values.|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_OrganizationInviteMember](#schemaorganizations_organizationinvitemember)|true|none|Membership returned after handling an Organization invitation. Invite handling populates<br>user ID and email; name, two-factor status, and timestamps contain placeholder values.|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -433759,7 +440826,7 @@ accounts and organizations. Only available to members of the organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|The ID of the organization to retrieve a profile for.|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|The ID of the organization to retrieve a profile for.|
 
 > Example responses
 
@@ -433831,9 +440898,9 @@ accounts and organizations. Only available to members of the organization.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|The request has succeeded.|[organizations-api_ProfileResponse](#schemaorganizations-api_profileresponse)|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|200|OK|The request has succeeded.|[organizations_ProfileResponse](#schemaorganizations_profileresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -433886,8 +440953,8 @@ bytes. Only available to members of the organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|none|
-|body|body|[organizations-api_ModifyProfileRequest](#schemaorganizations-api_modifyprofilerequest)|true|none|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|none|
+|body|body|[organizations_ModifyProfileRequest](#schemaorganizations_modifyprofilerequest)|true|none|
 |» business_address|body|string \| null|false|none|
 |» business_email|body|string \| null|false|none|
 |» business_name|body|string \| null|false|none|
@@ -433943,8 +441010,8 @@ bytes. Only available to members of the organization.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|There is no content to send for this request, but the headers may be useful.|None|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -433974,7 +441041,7 @@ List memberships for an Organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|none|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|none|
 |status|query|[string]|false|Filter the list of memberships by membership status. Defaults to `active`, `pending`, and `rejected`; pass `canceled` explicitly to include canceled memberships.|
 |user.email|query|string|false|Filter the list of memberships for a specific email.|
 |user.email.contains|query|string|false|Filter the list of memberships for a specific email that contains a substring.|
@@ -434096,8 +441163,8 @@ List memberships for an Organization.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="list-organization-members-responseschema">Response Schema</h3>
 
@@ -434106,9 +441173,9 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[[organizations-api_Member](#schemaorganizations-api_member)]|true|none|none|
-|result_info|[organizations-api_PageTokenResultInfo](#schemaorganizations-api_pagetokenresultinfo)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[[organizations_Member](#schemaorganizations_member)]|true|none|none|
+|result_info|[organizations_PageTokenResultInfo](#schemaorganizations_pagetokenresultinfo)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -434164,9 +441231,9 @@ Create a membership that grants access to a specific Organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|none|
-|body|body|[organizations-api_CreateMemberRequest](#schemaorganizations-api_creatememberrequest)|true|none|
-|» member|body|[organizations-api_CreateSingleMember](#schemaorganizations-api_createsinglemember)|true|none|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|none|
+|body|body|[organizations_CreateMemberRequest](#schemaorganizations_creatememberrequest)|true|none|
+|» member|body|[organizations_CreateSingleMember](#schemaorganizations_createsinglemember)|true|none|
 
 > Example responses
 
@@ -434266,8 +441333,8 @@ Create a membership that grants access to a specific Organization.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="create-organization-member-responseschema">Response Schema</h3>
 
@@ -434276,8 +441343,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_Member](#schemaorganizations-api_member)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_Member](#schemaorganizations_member)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -434312,8 +441379,8 @@ Retrieve a single membership from an Organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|none|
-|member_id|path|[organizations-api_MemberID](#schemaorganizations-api_memberid)|true|none|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|none|
+|member_id|path|[organizations_MemberID](#schemaorganizations_memberid)|true|none|
 
 > Example responses
 
@@ -434413,8 +441480,8 @@ Retrieve a single membership from an Organization.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="get-organization-member-responseschema">Response Schema</h3>
 
@@ -434423,8 +441490,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_Member](#schemaorganizations-api_member)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_Member](#schemaorganizations_member)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -434460,8 +441527,8 @@ Delete a membership to a particular Organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|none|
-|member_id|path|[organizations-api_MemberID](#schemaorganizations-api_memberid)|true|none|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|none|
+|member_id|path|[organizations_MemberID](#schemaorganizations_memberid)|true|none|
 
 > Example responses
 
@@ -434530,8 +441597,8 @@ Delete a membership to a particular Organization.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="delete-organization-member-responseschema">Response Schema</h3>
 
@@ -434540,8 +441607,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_DeleteOrganizationMemberResult](#schemaorganizations-api_deleteorganizationmemberresult)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_DeleteOrganizationMemberResult](#schemaorganizations_deleteorganizationmemberresult)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -434601,9 +441668,9 @@ Batch create multiple memberships that grant access to a specific Organization.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|organization_id|path|[organizations-api_OrganizationID](#schemaorganizations-api_organizationid)|true|none|
-|body|body|[organizations-api_BatchCreateMembersRequest](#schemaorganizations-api_batchcreatemembersrequest)|true|none|
-|» members|body|[[organizations-api_CreateSingleMember](#schemaorganizations-api_createsinglemember)]|false|Omitted or null members are treated as an empty batch.|
+|organization_id|path|[organizations_OrganizationID](#schemaorganizations_organizationid)|true|none|
+|body|body|[organizations_BatchCreateMembersRequest](#schemaorganizations_batchcreatemembersrequest)|true|none|
+|» members|body|[[organizations_CreateSingleMember](#schemaorganizations_createsinglemember)]|false|Omitted or null members are treated as an empty batch.|
 
 > Example responses
 
@@ -434705,8 +441772,8 @@ Batch create multiple memberships that grant access to a specific Organization.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="batch-create-organization-members-responseschema">Response Schema</h3>
 
@@ -434715,8 +441782,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[[organizations-api_Member](#schemaorganizations-api_member)]|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[[organizations_Member](#schemaorganizations_member)]|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -498199,8 +505266,8 @@ Use `page_token` and `page_size` for cursor pagination.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="list-tenant-accounts-responseschema">Response Schema</h3>
 
@@ -498209,9 +505276,9 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[[organizations-api_LegacyAccount](#schemaorganizations-api_legacyaccount)]|true|none|none|
-|result_info|[organizations-api_PageTokenResultInfo](#schemaorganizations-api_pagetokenresultinfo)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[[organizations_LegacyAccount](#schemaorganizations_legacyaccount)]|true|none|none|
+|result_info|[organizations_PageTokenResultInfo](#schemaorganizations_pagetokenresultinfo)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -498976,8 +506043,8 @@ access, including through hierarchy, using the modern Organization response shap
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The request has succeeded.|Inline|
-|4XX|Client Error|The request failed due to a client error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
-|5XX|Server Error|The request failed due to a server error.|[organizations-api_V4ErrorResponse](#schemaorganizations-api_v4errorresponse)|
+|4XX|Client Error|The request failed due to a client error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
+|5XX|Server Error|The request failed due to a server error.|[organizations_V4ErrorResponse](#schemaorganizations_v4errorresponse)|
 
 <h3 id="list-user-tenants-responseschema">Response Schema</h3>
 
@@ -498986,8 +506053,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[[organizations-api_LegacyTenant](#schemaorganizations-api_legacytenant)]|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[[organizations_LegacyTenant](#schemaorganizations_legacytenant)]|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -503985,7 +511052,7 @@ Lists all of a user's subscriptions.
       "rate_plan": {
         "currency": "USD",
         "externally_managed": false,
-        "id": "free",
+        "id": "business",
         "is_contract": false,
         "public_name": "Business Plan",
         "scope": "zone",
@@ -504068,7 +511135,7 @@ curl https://api.cloudflare.com/client/v4/user/subscriptions \
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -504103,7 +511170,7 @@ Creates a user subscription.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -504175,6 +511242,122 @@ To perform this operation, you must be authenticated by means of one of the foll
 api_email & api_key & api_token
 </aside>
 
+## Get User Subscription
+
+<a id="opIduser-subscription-get-user-subscription"></a>
+
+> Code samples
+
+```bash
+curl https://api.cloudflare.com/client/v4/user/subscriptions/506e3185e9c882d175a2d0cb0093d9f2 \
+  -H 'Accept: application/json' \
+  -H "X-Auth-Email: ${API_KEY}" \
+  -H "X-Auth-Key: ${API_KEY}" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /user/subscriptions/{identifier}`
+
+Gets a user's subscription by identifier.
+
+<h3 id="get-user-subscription-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|identifier|path|[bill-subs_schemas-identifier](#schemabill-subs_schemas-identifier)|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "app": {
+      "install_id": "string"
+    },
+    "component_values": [
+      {
+        "default": 5,
+        "display_name": "Page Rules",
+        "kind": "sum",
+        "name": "page_rules",
+        "price": 5,
+        "value": 20
+      }
+    ],
+    "currency": "USD",
+    "current_period_end": "2014-03-31T12:20:00Z",
+    "current_period_start": "2014-05-11T12:20:00Z",
+    "frequency": "monthly",
+    "id": "506e3185e9c882d175a2d0cb0093d9f2",
+    "price": 20,
+    "rate_plan": {
+      "currency": "USD",
+      "externally_managed": false,
+      "id": "business",
+      "is_contract": false,
+      "public_name": "Business Plan",
+      "scope": "zone",
+      "sets": []
+    },
+    "state": "Paid",
+    "zone": {
+      "id": "023e105f4ecef8ad9ca31a8372d0c353",
+      "name": "example.com"
+    }
+  },
+  "success": true
+}
+```
+
+> 404 Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+> 4XX Response
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+<h3 id="get-user-subscription-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Get User Subscription response.|[bill-subs_account_subscription_response_single](#schemabill-subs_account_subscription_response_single)|
+|404|Not Found|Subscription not found.|[bill-subs_api-response-common-failure](#schemabill-subs_api-response-common-failure)|
+|4XX|Client Error|Get User Subscription response failure.|[bill-subs_api-response-common-failure](#schemabill-subs_api-response-common-failure)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api_email & api_key & api_token
+</aside>
+
 ## Update User Subscription
 
 <a id="opIduser-subscription-update-user-subscription"></a>
@@ -504207,7 +511390,7 @@ curl https://api.cloudflare.com/client/v4/user/subscriptions/506e3185e9c882d175a
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -504242,7 +511425,7 @@ Updates a user's subscriptions.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -520047,6 +527230,7 @@ Retrieve a zone's Bot Management Config
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
+    "site_insights_sharing_enabled": true,
     "using_latest_model": true,
     "fight_mode": true,
     "stale_zone_configuration": {
@@ -520121,6 +527305,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
+    "site_insights_sharing_enabled": true,
     "fight_mode": true
   }'
 ```
@@ -520199,6 +527384,7 @@ It is strongly recommended that you ensure you have [custom rules](https://devel
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
+  "site_insights_sharing_enabled": true,
   "fight_mode": true
 }
 ```
@@ -520243,6 +527429,7 @@ It is strongly recommended that you ensure you have [custom rules](https://devel
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
+    "site_insights_sharing_enabled": true,
     "using_latest_model": true,
     "fight_mode": true,
     "stale_zone_configuration": {
@@ -530783,6 +537970,8 @@ List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `
 |order|content|
 |order|ttl|
 |order|proxied|
+|order|created_on|
+|order|modified_on|
 |direction|asc|
 |direction|desc|
 
@@ -531490,7 +538679,10 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
 
 You can upload your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. It assumes that cURL is called from a location with bind_config.txt (valid BIND config) present.
 
+Each import accepts zone files up to 32 MiB and parses at most the zone or account record quota plus a small buffer for skipped records, including records expanded by `$GENERATE` directives, which may expand to at most 1,000,000 records in total. Up to 1,000 warning or error messages are returned per import, followed by a warning with the number of messages left out, if any.
+
 See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information.
+
 
 > Body parameter
 
@@ -563326,7 +570518,7 @@ Edit settings for a zone.
 |» *anyOf*|body|[zones_response_buffering-2](#schemazones_response_buffering-2)|false|**Deprecated.** Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones.|
 |» *anyOf*|body|[zones_rocket_loader-2](#schemazones_rocket_loader-2)|false|Rocket Loader is a general-purpose asynchronous JavaScript optimisation that prioritises rendering your content while loading your site's Javascript asynchronously. Turning on Rocket Loader will immediately improve a web page's rendering time sometimes measured as Time to First Paint (TTFP), and also the `window.onload` time (assuming there is JavaScript on the page). This can have a positive impact on your Google search ranking. When turned on, Rocket Loader will automatically defer the loading of all Javascript referenced in your HTML, with no configuration required. Refer to [Understanding Rocket Loader](https://support.cloudflare.com/hc/articles/200168056) for more information.|
 |» *anyOf*|body|[zones_schemas-automatic_platform_optimization](#schemazones_schemas-automatic_platform_optimization)|false|[Automatic Platform Optimization for WordPress](https://developers.cloudflare.com/automatic-platform-optimization/) serves your WordPress site from Cloudflare's edge network and caches third-party fonts.|
-|» *anyOf*|body|[zones_search_for_agents](#schemazones_search_for_agents)|false|When enabled, Cloudflare provisions an AI Search instance for the zone<br>and exposes a /.well-known/ai-search endpoint that AI agents can query.<br>Markdown responses also receive an agent: YAML capability block advertising<br>the search endpoint.|
+|» *anyOf*|body|[zones_search_for_agents](#schemazones_search_for_agents)|false|When enabled, Cloudflare provisions an AI Search instance for the zone<br>and exposes a /.well-known/search endpoint that AI agents can query.<br>Available on all plans.<br>Markdown responses also receive an agent: YAML capability block advertising<br>the search endpoint.|
 |» *anyOf*|body|[zones_security_header](#schemazones_security_header)|false|Cloudflare security header for a zone.|
 |» *anyOf*|body|[zones_security_level-2](#schemazones_security_level-2)|false|Choose the appropriate security profile for your website, which will automatically adjust each of the security settings. If you choose to customize an individual security setting, the profile will become Custom. (https://support.cloudflare.com/hc/en-us/articles/200170056).|
 |» *anyOf*|body|[zones_server_side_exclude](#schemazones_server_side_exclude)|false|If there is sensitive content on your website that you want visible to real visitors, but that you want to hide from suspicious visitors, all you have to do is wrap the content with Cloudflare SSE tags. Wrap any content that you want to be excluded from suspicious visitors in the following SSE tags: <!--sse--><!--/sse-->. For example: <!--sse-->  Bad visitors won't see my phone number, 555-555-5555 <!--/sse-->. Note: SSE only will work with HTML. If you have HTML minification enabled, you won't see the SSE tags in your HTML source when it's served through Cloudflare. SSE will still function in this case, as Cloudflare's HTML minification and SSE functionality occur on-the-fly as the resource moves through our network to the visitor's computer. (https://support.cloudflare.com/hc/en-us/articles/200170036).|
@@ -571796,6 +578988,9 @@ Retrieves a list of currently existing Spectrum applications inside a zone.
         "name": "ssh.example.com",
         "type": "CNAME"
       },
+      "edge_alpn_protocols": [
+        "h2"
+      ],
       "edge_ips": {
         "connectivity": "all",
         "type": "dynamic"
@@ -571869,6 +579064,9 @@ curl 'https://api.cloudflare.com/client/v4/zones/{zone_id}/spectrum/apps' \
       "name": "ssh.example.com",
       "type": "CNAME"
     },
+    "edge_alpn_protocols": [
+      "h2"
+    ],
     "edge_ips": {
       "connectivity": "all",
       "type": "dynamic"
@@ -571905,6 +579103,9 @@ Creates a new Spectrum application from a configuration using a name for the ori
     "name": "ssh.example.com",
     "type": "CNAME"
   },
+  "edge_alpn_protocols": [
+    "h2"
+  ],
   "edge_ips": {
     "connectivity": "all",
     "type": "dynamic"
@@ -571955,6 +579156,9 @@ Creates a new Spectrum application from a configuration using a name for the ori
       "name": "ssh.example.com",
       "type": "CNAME"
     },
+    "edge_alpn_protocols": [
+      "h2"
+    ],
     "edge_ips": {
       "connectivity": "all",
       "type": "dynamic"
@@ -572050,6 +579254,9 @@ Gets the application configuration of a specific application inside a zone.
       "name": "ssh.example.com",
       "type": "CNAME"
     },
+    "edge_alpn_protocols": [
+      "h2"
+    ],
     "edge_ips": {
       "connectivity": "all",
       "type": "dynamic"
@@ -572122,6 +579329,9 @@ curl 'https://api.cloudflare.com/client/v4/zones/{zone_id}/spectrum/apps/{app_id
       "name": "ssh.example.com",
       "type": "CNAME"
     },
+    "edge_alpn_protocols": [
+      "h2"
+    ],
     "edge_ips": {
       "connectivity": "all",
       "type": "dynamic"
@@ -572158,6 +579368,9 @@ Updates a previously existing application's configuration that uses a name for t
     "name": "ssh.example.com",
     "type": "CNAME"
   },
+  "edge_alpn_protocols": [
+    "h2"
+  ],
   "edge_ips": {
     "connectivity": "all",
     "type": "dynamic"
@@ -572209,6 +579422,9 @@ Updates a previously existing application's configuration that uses a name for t
       "name": "ssh.example.com",
       "type": "CNAME"
     },
+    "edge_alpn_protocols": [
+      "h2"
+    ],
     "edge_ips": {
       "connectivity": "all",
       "type": "dynamic"
@@ -575075,7 +582291,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
 
 `GET /zones/{zone_id}/subscription`
 
-Lists zone subscription details.
+Lists zone subscription details. Zones on the Free plan normally have no zone subscription, so this returns 404 with error code 1207.
 
 <h3 id="zone-subscription-details-parameters">Parameters</h3>
 
@@ -575114,7 +582330,7 @@ Lists zone subscription details.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575190,7 +582406,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575202,7 +582418,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
 
 `PUT /zones/{zone_id}/subscription`
 
-Updates zone subscriptions, either plan or add-ons.
+Updates zone subscriptions, either plan or add-ons. Updating to the `free` rate plan downgrades the zone to the Free plan, after which the zone has no zone subscription.
 
 > Body parameter
 
@@ -575225,7 +582441,7 @@ Updates zone subscriptions, either plan or add-ons.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -575288,7 +582504,7 @@ Updates zone subscriptions, either plan or add-ons.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575364,7 +582580,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575376,7 +582592,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
 
 `POST /zones/{zone_id}/subscription`
 
-Create a zone subscription, either plan or add-ons.
+Create a zone subscription, either plan or add-ons. Requesting the `free` rate plan does not create a subscription.
 
 > Body parameter
 
@@ -575399,7 +582615,7 @@ Create a zone subscription, either plan or add-ons.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -575462,7 +582678,7 @@ Create a zone subscription, either plan or add-ons.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575632,7 +582848,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575667,7 +582883,7 @@ Updates zone subscriptions, either plan or add-ons. Retained for audit-log cover
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -575730,7 +582946,7 @@ Updates zone subscriptions, either plan or add-ons. Retained for audit-log cover
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575806,7 +583022,7 @@ curl https://api.cloudflare.com/client/v4/zones/023e105f4ecef8ad9ca31a8372d0c353
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -575841,7 +583057,7 @@ Create a zone subscription, either plan or add-ons. Retained for audit-log cover
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -575904,7 +583120,7 @@ Create a zone subscription, either plan or add-ons. Retained for audit-log cover
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -581733,6 +588949,10 @@ Optional filters that allow you to be alerted only on a subset of events for tha
 |affected_locations|[string]|false|none|Used for configuring radar_notification|
 |airport_code|[string]|false|none|Used for configuring maintenance_event_notification|
 |alert_trigger_preferences|[string]|false|none|Usage depends on specific alert type|
+|alert_trigger_preferences_long_window|[string]|false|none|Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom_analytics requires it when alert_trigger_preferences is slo, zscore_spike, zscore_drop or zscore_spike_and_drop. There it must be at most 24h, and for the z-score types at least six times alert_trigger_preferences_short_window.|
+|alert_trigger_preferences_minimum_threshold|[string]|false|none|Usage depends on specific alert type. Takes at most one value, a number as a string.|
+|alert_trigger_preferences_operator|[string]|false|none|Used for configuring custom_analytics, which requires it. Takes exactly one value, the operator that compares the result with alert_trigger_preferences_value. It must be `<` unless alert_trigger_preferences is threshold.|
+|alert_trigger_preferences_short_window|[string]|false|none|Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom_analytics requires it, and it must be at least 1m there. queues_lag_alert requires it, at least 5m.|
 |alert_trigger_preferences_value|[string]|false|none|Usage depends on specific alert type|
 |check_id|[string(uuid)]|false|none|Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures.|
 |enabled|[string]|false|none|Used for configuring load_balancing_pool_enablement_alert|
@@ -581740,6 +588960,7 @@ Optional filters that allow you to be alerted only on a subset of events for tha
 |event|[string]|false|none|Used for configuring pages_event_alert|
 |event_source|[string]|false|none|Used for configuring load_balancing_health_alert|
 |event_type|[string]|false|none|Usage depends on specific alert type|
+|execution_interval|[string]|false|none|Used for configuring custom_analytics when source is sql_api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.|
 |group_by|[string]|false|none|Usage depends on specific alert type|
 |health_check_id|[string]|false|none|Used for configuring health_check_status_notification|
 |incident_impact|[string]|false|none|Used for configuring incident_alert|
@@ -581762,6 +588983,7 @@ Optional filters that allow you to be alerted only on a subset of events for tha
 |selectors|[string]|false|none|Usage depends on specific alert type|
 |services|[string]|false|none|Used for configuring clickhouse_alert_fw_ent_anomaly|
 |slo|[string]|false|none|Usage depends on specific alert type|
+|source|[string]|false|none|Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.|
 |status|[string]|false|none|Used for configuring health_check_status_notification|
 |target_hostname|[string]|false|none|Used for configuring advanced_ddos_attack_l7_alert|
 |target_ip|[string]|false|none|Used for configuring advanced_ddos_attack_l4_alert|
@@ -581779,10 +589001,18 @@ Optional filters that allow you to be alerted only on a subset of events for tha
 
 |Property|Value|
 |---|---|
+|alert_trigger_preferences_operator|<|
+|alert_trigger_preferences_operator|>|
+|alert_trigger_preferences_operator|<=|
+|alert_trigger_preferences_operator|>=|
+|alert_trigger_preferences_operator|==|
+|alert_trigger_preferences_operator|!=|
 |incident_impact|INCIDENT_IMPACT_NONE|
 |incident_impact|INCIDENT_IMPACT_MINOR|
 |incident_impact|INCIDENT_IMPACT_MAJOR|
 |incident_impact|INCIDENT_IMPACT_CRITICAL|
+|source|workers_analytics_engine|
+|source|sql_api|
 |traffic_exclusions|security_events|
 
 <h2 id="tocS_aaa_history">aaa_history</h2>
@@ -584186,6 +591416,7 @@ Submit an appeal for a report. Provide either a list of mitigations to appeal, o
       "entity_id": "string",
       "entity_type": "url_pattern",
       "id": "string",
+      "scheduled_removal_date": "2009-11-10T23:00:00Z",
       "status": "pending",
       "type": "string"
     }
@@ -584224,6 +591455,7 @@ Submit an appeal for a report. Provide either a list of mitigations to appeal, o
   "entity_id": "string",
   "entity_type": "url_pattern",
   "id": "string",
+  "scheduled_removal_date": "2009-11-10T23:00:00Z",
   "status": "pending",
   "type": "string"
 }
@@ -584237,6 +591469,7 @@ Submit an appeal for a report. Provide either a list of mitigations to appeal, o
 |entity_id|string|true|none|none|
 |entity_type|[abuse-reports_MitigatedEntityType](#schemaabuse-reports_mitigatedentitytype)|true|none|The type of entity targeted by a mitigation.|
 |id|string|true|none|ID of remediation.|
+|scheduled_removal_date|string(date-time)|false|none|Date when the mitigation is scheduled to be removed. Present only when a removal is scheduled, for example after an approved counter notice. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html)|
 |status|[abuse-reports_MitigationStatus](#schemaabuse-reports_mitigationstatus)|true|none|The status of a mitigation|
 |type|[abuse-reports_MitigationType](#schemaabuse-reports_mitigationtype)|true|none|The type of mitigation applied to a reported entity.|
 
@@ -586092,8 +593325,8 @@ The URL of the Access application.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*oneOf*|[access_identifier](#schemaaccess_identifier)|false|none|Identifier.|
-|*oneOf*|[access_uuid](#schemaaccess_uuid)|false|none|UUID.|
+|*anyOf*|[access_identifier](#schemaaccess_identifier)|false|none|Identifier.|
+|*anyOf*|[access_uuid](#schemaaccess_uuid)|false|none|UUID.|
 
 <h2 id="tocS_access_app_launcher_logo_url">access_app_launcher_logo_url</h2>
 <!-- backwards compatibility -->
@@ -591166,7 +598399,7 @@ An end user application is a public self-hosted application backed by exactly on
 |---|---|---|---|---|
 |overrides|[access_destination_overrides](#schemaaccess_destination_overrides)|false|none|Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.<br>|
 |type|string|false|none|none|
-|uri|string|true|none|The public hostname and optional path to secure.|
+|uri|string|true|none|The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.<br>|
 
 #### Enumerated Values
 
@@ -610798,6 +618031,43 @@ Ports matched by the application, in `protocol/port` or inclusive `protocol/star
 |name|string|true|none|The name of the referencing resource.|
 |type|string|true|none|The resource type, such as Rule or Profile. Additional types may be returned.|
 
+<h2 id="tocS_alexandria_application_references_response">alexandria_application_references_response</h2>
+<!-- backwards compatibility -->
+<a id="schemaalexandria_application_references_response"></a>
+<a id="schema_alexandria_application_references_response"></a>
+<a id="tocSalexandria_application_references_response"></a>
+<a id="tocsalexandria_application_references_response"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": [
+    {
+      "id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+      "name": "Allow Spotify",
+      "type": "Rule"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[alexandria_messages](#schemaalexandria_messages)|true|none|none|
+|messages|[alexandria_messages](#schemaalexandria_messages)|true|none|none|
+|success|boolean|true|none|Indicates whether the API call was successful.|
+|result|[[alexandria_application_reference](#schemaalexandria_application_reference)]|true|none|The complete list of resources in the account that reference the application.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
 <h2 id="tocS_alexandria_application_score_composition">alexandria_application_score_composition</h2>
 <!-- backwards compatibility -->
 <a id="schemaalexandria_application_score_composition"></a>
@@ -617353,7 +624623,7 @@ Maps field names to values. Keys represent stat names and group-by column names.
       "rate_plan": {
         "currency": "USD",
         "externally_managed": false,
-        "id": "free",
+        "id": "business",
         "is_contract": false,
         "public_name": "Business Plan",
         "scope": "zone",
@@ -617428,7 +624698,7 @@ Maps field names to values. Keys represent stat names and group-by column names.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -618101,7 +625371,7 @@ Request body for creating or updating a billing profile.
         "rate_plan": {
           "currency": "USD",
           "externally_managed": false,
-          "id": "free",
+          "id": "business",
           "is_contract": false,
           "public_name": "Business Plan",
           "scope": "zone",
@@ -619004,7 +626274,7 @@ Plan identifier tag.
 {
   "currency": "USD",
   "externally_managed": false,
-  "id": "free",
+  "id": "business",
   "is_contract": false,
   "public_name": "Business Plan",
   "scope": "zone",
@@ -619269,7 +626539,7 @@ The state that the subscription is in.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -619346,7 +626616,7 @@ The state that the subscription is in.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -619423,7 +626693,7 @@ The state that the subscription is in.
   "rate_plan": {
     "currency": "USD",
     "externally_managed": false,
-    "id": "free",
+    "id": "business",
     "is_contract": false,
     "public_name": "Business Plan",
     "scope": "zone",
@@ -619584,7 +626854,7 @@ The unit price of the component.
       "rate_plan": {
         "currency": "USD",
         "externally_managed": false,
-        "id": "free",
+        "id": "business",
         "is_contract": false,
         "public_name": "Business Plan",
         "scope": "zone",
@@ -619746,7 +627016,7 @@ A simple zone object. May have null properties if not a zone subscription.
     "rate_plan": {
       "currency": "USD",
       "externally_managed": false,
-      "id": "free",
+      "id": "business",
       "is_contract": false,
       "public_name": "Business Plan",
       "scope": "zone",
@@ -621582,6 +628852,7 @@ Automatically update to the newest bot detection models created by Cloudflare as
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
+  "site_insights_sharing_enabled": true,
   "using_latest_model": true
 }
 ```
@@ -621603,6 +628874,7 @@ Automatically update to the newest bot detection models created by Cloudflare as
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
+|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 
 #### Enumerated Values
@@ -621670,6 +628942,7 @@ Indicates that the bot management cookie can be placed on end user devices acces
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
+  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "auto_update_model": true,
   "bm_cookie_enabled": true,
@@ -621702,6 +628975,7 @@ Indicates that the bot management cookie can be placed on end user devices acces
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
+|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |auto_update_model|[bot-management_auto_update_model](#schemabot-management_auto_update_model)|false|none|Automatically update to the newest bot detection models created by Cloudflare as they are released. [Learn more.](https://developers.cloudflare.com/bots/reference/machine-learning-models#model-versions-and-release-notes)|
 |bm_cookie_enabled|[bot-management_bm_cookie_enabled](#schemabot-management_bm_cookie_enabled)|false|none|Indicates that the bot management cookie can be placed on end user devices accessing the site. Defaults to true|
@@ -621760,6 +629034,7 @@ Indicates that the bot management cookie can be placed on end user devices acces
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
+  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "fight_mode": true,
   "stale_zone_configuration": {
@@ -621790,6 +629065,7 @@ Indicates that the bot management cookie can be placed on end user devices acces
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
+|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |fight_mode|[bot-management_fight_mode](#schemabot-management_fight_mode)|false|none|Whether to enable Bot Fight Mode.|
 |stale_zone_configuration|object|false|read-only|A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades.|
@@ -621850,6 +629126,7 @@ Indicates that the bot management cookie can be placed on end user devices acces
     "enable_js": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
+    "site_insights_sharing_enabled": true,
     "using_latest_model": true,
     "fight_mode": true,
     "stale_zone_configuration": {
@@ -621933,6 +629210,7 @@ Specifies the Robots Access Control License variant to use.
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
+  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "fight_mode": true,
   "stale_zone_configuration": {
@@ -622325,6 +629603,7 @@ Indicates that the zone's definitely automated requests are being blocked or cha
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
+  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "optimize_wordpress": true,
   "sbfm_definitely_automated": "allow",
@@ -622354,6 +629633,7 @@ Indicates that the zone's definitely automated requests are being blocked or cha
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
+|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |optimize_wordpress|[bot-management_optimize_wordpress](#schemabot-management_optimize_wordpress)|false|none|Whether to optimize Super Bot Fight Mode protections for Wordpress.|
 |sbfm_definitely_automated|[bot-management_sbfm_definitely_automated](#schemabot-management_sbfm_definitely_automated)|false|none|Super Bot Fight Mode (SBFM) action to take on definitely automated requests.|
@@ -622444,6 +629724,7 @@ Indicates that the zone's likely automated requests are being blocked or challen
   "enable_js": true,
   "is_robots_txt_managed": false,
   "jsd_api_results_enabled": true,
+  "site_insights_sharing_enabled": true,
   "using_latest_model": true,
   "optimize_wordpress": true,
   "sbfm_definitely_automated": "allow",
@@ -622473,6 +629754,7 @@ Indicates that the zone's likely automated requests are being blocked or challen
 |enable_js|[bot-management_enable_js](#schemabot-management_enable_js)|false|none|Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).|
 |is_robots_txt_managed|[bot-management_is_robots_txt_managed](#schemabot-management_is_robots_txt_managed)|false|none|Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.|
 |jsd_api_results_enabled|[bot-management_jsd_api_results_enabled](#schemabot-management_jsd_api_results_enabled)|false|none|Whether to use JavaScript Detection results submitted through the API for this zone.|
+|site_insights_sharing_enabled|[bot-management_site_insights_sharing_enabled](#schemabot-management_site_insights_sharing_enabled)|false|none|Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.|
 |using_latest_model|[bot-management_using_latest_model](#schemabot-management_using_latest_model)|false|read-only|A read-only field that indicates whether the zone currently is running the latest ML model.<br>|
 |optimize_wordpress|[bot-management_optimize_wordpress](#schemabot-management_optimize_wordpress)|false|none|Whether to optimize Super Bot Fight Mode protections for Wordpress.|
 |sbfm_definitely_automated|[bot-management_sbfm_definitely_automated](#schemabot-management_sbfm_definitely_automated)|false|none|Super Bot Fight Mode (SBFM) action to take on definitely automated requests.|
@@ -622566,6 +629848,19 @@ Super Bot Fight Mode (SBFM) action to take on verified bots requests.
 ```
 
 Indicates that the zone's verified bot requests are being blocked.
+
+<h2 id="tocS_bot-management_site_insights_sharing_enabled">bot-management_site_insights_sharing_enabled</h2>
+<!-- backwards compatibility -->
+<a id="schemabot-management_site_insights_sharing_enabled"></a>
+<a id="schema_bot-management_site_insights_sharing_enabled"></a>
+<a id="tocSbot-management_site_insights_sharing_enabled"></a>
+<a id="tocsbot-management_site_insights_sharing_enabled"></a>
+
+```json
+true
+```
+
+Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
 
 <h2 id="tocS_bot-management_suppress_session_score">bot-management_suppress_session_score</h2>
 <!-- backwards compatibility -->
@@ -630662,6 +637957,26 @@ Request body to create a new rollout for a scheduler-backed application.
         "public_key": "string"
       }
     ],
+    "command": [
+      "myapp",
+      "--default-option"
+    ],
+    "disk": {
+      "size_mb": 2000
+    },
+    "entrypoint": [
+      "/bin/bash"
+    ],
+    "environment_variables": [
+      {
+        "name": "string",
+        "value": "string"
+      }
+    ],
+    "image": {},
+    "instance_type": {},
+    "memory_mib": 256,
+    "vcpu": 0.0625,
     "wrangler_ssh": {
       "enabled": true,
       "port": 22
@@ -631227,6 +638542,7 @@ A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc
 ```json
 {
   "account_id": "string",
+  "active_rollout_id": "string",
   "configuration": {
     "authorized_keys": [
       {
@@ -631234,6 +638550,26 @@ A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc
         "public_key": "string"
       }
     ],
+    "command": [
+      "myapp",
+      "--default-option"
+    ],
+    "disk": {
+      "size_mb": 2000
+    },
+    "entrypoint": [
+      "/bin/bash"
+    ],
+    "environment_variables": [
+      {
+        "name": "string",
+        "value": "string"
+      }
+    ],
+    "image": {},
+    "instance_type": {},
+    "memory_mib": 256,
+    "vcpu": 0.0625,
     "wrangler_ssh": {
       "enabled": true,
       "port": 22
@@ -631261,7 +638597,8 @@ A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc
     }
   },
   "scheduling_policy": "durable_object",
-  "updated_at": "2021-04-01T12:32:41.488Z"
+  "updated_at": "2021-04-01T12:32:41.488Z",
+  "version": 0
 }
 ```
 
@@ -631272,6 +638609,7 @@ Each Durable Object creates and manages the lifecycle of its container instance.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |account_id|[cc_AccountID](#schemacc_accountid)|true|none|A unique identifier for the user's account.|
+|active_rollout_id|[cc_RolloutID](#schemacc_rolloutid)|false|none|An identifier for a specific rollout within an application.|
 |configuration|[cc_DurableObjectApplicationConfiguration](#schemacc_durableobjectapplicationconfiguration)|false|none|Application-wide settings for a Durable Object-managed application.|
 |constraints|[cc_DurableObjectApplicationConstraints](#schemacc_durableobjectapplicationconstraints)|false|none|The jurisdiction of a Durable Object-managed application's primary control-plane object.<br>Set this when creating the application; it cannot be changed afterwards.<br>Other placement constraints are not supported by this scheduling policy.<br>|
 |created_at|[cc_ISO8601Timestamp](#schemacc_iso8601timestamp)|true|none|UTC timestamp string in ISO 8601 format.|
@@ -631282,6 +638620,7 @@ Each Durable Object creates and manages the lifecycle of its container instance.
 |observability|[cc_DurableObjectApplicationObservability](#schemacc_durableobjectapplicationobservability)|false|none|Application-wide logging settings for a Durable Object-managed application.<br>The application publishes these settings to its runtime metadata. Updating<br>them does not create a deployment or rollout.<br>|
 |scheduling_policy|[cc_DurableObjectApplicationSchedulingPolicy](#schemacc_durableobjectapplicationschedulingpolicy)|true|none|Selects a Durable Object-managed application. Each Durable Object creates and<br>manages the lifecycle of its container instance. Configure application-wide<br>observability settings here. Deployment configuration, scaling, placement<br>constraints, versions, and rollouts do not apply.<br>|
 |updated_at|[cc_ISO8601Timestamp](#schemacc_iso8601timestamp)|true|none|UTC timestamp string in ISO 8601 format.|
+|version|integer|false|none|The latest application configuration version.|
 
 #### Enumerated Values
 
@@ -631304,6 +638643,26 @@ Each Durable Object creates and manages the lifecycle of its container instance.
       "public_key": "string"
     }
   ],
+  "command": [
+    "myapp",
+    "--default-option"
+  ],
+  "disk": {
+    "size_mb": 2000
+  },
+  "entrypoint": [
+    "/bin/bash"
+  ],
+  "environment_variables": [
+    {
+      "name": "string",
+      "value": "string"
+    }
+  ],
+  "image": {},
+  "instance_type": {},
+  "memory_mib": 256,
+  "vcpu": 0.0625,
   "wrangler_ssh": {
     "enabled": true,
     "port": 22
@@ -631318,6 +638677,14 @@ Application-wide settings for a Durable Object-managed application.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |authorized_keys|[[cc_UserSSHPublicKey](#schemacc_usersshpublickey)]|false|none|none|
+|command|[cc_Command](#schemacc_command)|false|none|The command that runs when the container starts, passed to the entrypoint.<br>You can override this at run-time. If you override only the command,<br>it gets passed to the default entrypoint specified in the image.<br>|
+|disk|object|false|none|Default disk allocation. Cannot be combined with instance_type.|
+|entrypoint|[cc_Entrypoint](#schemacc_entrypoint)|false|none|The entry point for the container, specifying the executable to run when the container starts.<br>You can override this at run-time. If you do, the default command from the image is ignored.<br>Specify both entrypoint and command at run-time to completely replace the image defaults.<br>|
+|environment_variables|[[cc_EnvironmentVariable](#schemacc_environmentvariable)]|false|none|Container environment variables. Start options override matching application variable names.|
+|image|object|false|none|Default image for a container started without an explicit image or guest snapshot.|
+|instance_type|object|false|none|Default resource allocation for a container started without an explicit instance.|
+|memory_mib|integer|false|none|Default memory allocation, in MiB. Cannot be combined with instance_type.|
+|vcpu|number(float)|false|none|Default vCPU allocation. Cannot be combined with instance_type.|
 |wrangler_ssh|[cc_WranglerSSHConfig](#schemacc_wranglersshconfig)|false|none|Configuration properties for connecting with SSH to a container using Wrangler.|
 
 <h2 id="tocS_cc_DurableObjectApplicationConstraints">cc_DurableObjectApplicationConstraints</h2>
@@ -643006,6 +650373,31 @@ The URL associated with the custom page.
 |action|ALLOW|
 |action|BLOCK|
 
+<h2 id="tocS_cws_ErrorDetails">cws_ErrorDetails</h2>
+<!-- backwards compatibility -->
+<a id="schemacws_errordetails"></a>
+<a id="schema_cws_ErrorDetails"></a>
+<a id="tocScws_errordetails"></a>
+<a id="tocscws_errordetails"></a>
+
+```json
+{
+  "references": [
+    {
+      "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+      "name": "string",
+      "resource_type": "deployment"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|references|[[cws_ResourceReference](#schemacws_resourcereference)]|false|none|none|
+
 <h2 id="tocS_cws_ErrorResponse">cws_ErrorResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemacws_errorresponse"></a>
@@ -643018,6 +650410,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643027,6 +650428,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643243,6 +650653,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643252,6 +650671,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643298,6 +650726,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643307,6 +650744,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643352,6 +650798,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643361,6 +650816,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643405,6 +650869,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643414,6 +650887,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643470,6 +650952,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643479,6 +650970,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643539,6 +651039,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643548,6 +651057,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643609,6 +651127,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643618,6 +651145,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643671,6 +651207,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643680,6 +651225,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643735,6 +651289,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643744,6 +651307,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643807,6 +651379,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643816,6 +651397,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643873,6 +651463,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643882,6 +651481,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643930,6 +651538,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643939,6 +651556,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643987,6 +651613,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -643996,6 +651631,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644045,6 +651689,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644054,6 +651707,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644322,6 +651984,38 @@ The URL associated with the custom page.
 |rego_source|string|true|none|Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes.|
 |updated_at|string(date-time)|true|read-only|none|
 
+<h2 id="tocS_cws_ResourceReference">cws_ResourceReference</h2>
+<!-- backwards compatibility -->
+<a id="schemacws_resourcereference"></a>
+<a id="schema_cws_ResourceReference"></a>
+<a id="tocScws_resourcereference"></a>
+<a id="tocscws_resourcereference"></a>
+
+```json
+{
+  "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "name": "string",
+  "resource_type": "deployment"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(uuid)|true|none|none|
+|name|string|true|none|none|
+|resource_type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|resource_type|deployment|
+|resource_type|policy_set|
+|resource_type|policy|
+|resource_type|rego_module|
+
 <h2 id="tocS_cws_ResponseBasicAuthCredential">cws_ResponseBasicAuthCredential</h2>
 <!-- backwards compatibility -->
 <a id="schemacws_responsebasicauthcredential"></a>
@@ -644334,6 +652028,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644343,6 +652046,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644380,6 +652092,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644389,6 +652110,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644425,6 +652155,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644434,6 +652173,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644543,6 +652291,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644552,6 +652309,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644586,6 +652352,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644595,6 +652370,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644647,6 +652431,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644656,6 +652449,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644700,6 +652502,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644709,6 +652520,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644776,6 +652596,15 @@ The URL associated with the custom page.
 ```json
 {
   "code": 0,
+  "details": {
+    "references": [
+      {
+        "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "name": "string",
+        "resource_type": "deployment"
+      }
+    ]
+  },
   "message": "string",
   "source": {
     "pointer": "string"
@@ -644788,6 +652617,7 @@ The URL associated with the custom page.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |code|integer(int64)|true|none|none|
+|details|[cws_ErrorDetails](#schemacws_errordetails)|false|none|none|
 |message|string|true|none|none|
 |source|[cws_MessageSource](#schemacws_messagesource)|false|none|none|
 
@@ -644803,6 +652633,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644812,6 +652651,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644858,6 +652706,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644867,6 +652724,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644921,6 +652787,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644930,6 +652805,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644978,6 +652862,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -644987,6 +652880,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645026,6 +652928,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645035,6 +652946,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645095,6 +653015,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645104,6 +653033,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645143,6 +653081,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645152,6 +653099,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645192,6 +653148,15 @@ The URL associated with the custom page.
   "errors": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645201,6 +653166,15 @@ The URL associated with the custom page.
   "messages": [
     {
       "code": 0,
+      "details": {
+        "references": [
+          {
+            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+            "name": "string",
+            "resource_type": "deployment"
+          }
+        ]
+      },
       "message": "string",
       "source": {
         "pointer": "string"
@@ -645906,8 +653880,11 @@ D1 database name.
 ```json
 {
   "created_at": "2022-11-15T18:25:44.442097Z",
+  "file_size": 12,
   "jurisdiction": "eu",
   "name": "my-database",
+  "num_tables": 12,
+  "recommendation_count": 2,
   "uuid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
   "version": "production"
 }
@@ -645918,8 +653895,11 @@ D1 database name.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |created_at|[d1_created-at](#schemad1_created-at)|false|read-only|Specifies the timestamp the resource was created as an ISO8601 string.|
+|file_size|[d1_file-size](#schemad1_file-size)|false|none|The D1 database's size, in bytes.|
 |jurisdiction|[d1_jurisdiction-nullable](#schemad1_jurisdiction-nullable)|false|none|Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored.|
 |name|[d1_database-name](#schemad1_database-name)|false|none|D1 database name.|
+|num_tables|[d1_table-count](#schemad1_table-count)|false|none|**Deprecated.** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.|
+|recommendation_count|integer|false|none|Number of current index recommendations for the database. To list them, use<br>`GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.<br><br>Only returned when requested with `fields`. Left out of every database when D1 Insights<br>is turned off for the account, or when the count is unavailable, so a missing value<br>means unknown, not `0`.<br>|
 |uuid|[d1_database-identifier](#schemad1_database-identifier)|false|read-only|D1 database identifier (UUID).|
 |version|[d1_database-version](#schemad1_database-version)|false|none|none|
 
@@ -646056,6 +654036,104 @@ The D1 database's size, in bytes.
 |rows_returned|integer|false|none|Estimated number of rows returned in the window.|
 |rows_written|integer|false|none|Estimated number of rows written in the window.|
 |total_duration_ms|number|false|none|Estimated total execution time in the window, in milliseconds.|
+
+<h2 id="tocS_d1_insights-recommendation">d1_insights-recommendation</h2>
+<!-- backwards compatibility -->
+<a id="schemad1_insights-recommendation"></a>
+<a id="schema_d1_insights-recommendation"></a>
+<a id="tocSd1_insights-recommendation"></a>
+<a id="tocsd1_insights-recommendation"></a>
+
+```json
+{
+  "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "database_name": "orders-prod",
+  "generated_at": "2026-11-20T10:32:00Z",
+  "id": "9f8a7b6c-5d4e-4a21-9234-6f7890abcdef",
+  "impacted_queries": [
+    {
+      "metrics": {
+        "execution_count": 320,
+        "p95_query_duration_ms": 42.8,
+        "total_rows_read": 1250000,
+        "total_rows_written": 0
+      },
+      "query": "SELECT * FROM OrderDetail WHERE OrderId = ?"
+    }
+  ],
+  "priority": "high",
+  "query_window": {
+    "from": "2026-11-19T10:00:00Z",
+    "to": "2026-11-20T10:00:00Z"
+  },
+  "reasoning": "Two query patterns filter OrderDetail by OrderId and scan the whole table.",
+  "suggestions": [
+    {
+      "kind": "index_creation",
+      "sql": "CREATE INDEX idx_OrderDetail_OrderId ON OrderDetail(OrderId);"
+    }
+  ],
+  "summary": "Create an index on OrderDetail.OrderId",
+  "type": "index_suggestion"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|database_id|[d1_database-identifier](#schemad1_database-identifier)|true|read-only|D1 database identifier (UUID).|
+|database_name|string|true|none|The current name of the database.|
+|generated_at|string(date-time)|true|none|When D1 generated the recommendation.|
+|id|string(uuid)|true|none|Recommendation identifier.|
+|impacted_queries|[object]|true|none|The queries the change is expected to speed up, with their usage in `query_window`.|
+|priority|string|true|none|`high` when the impacted queries spend a large amount of time scanning rows they do not return.|
+|query_window|object|true|none|The window of query usage the recommendation is based on, in UTC. `from` is inclusive, `to` is exclusive.|
+|reasoning|string|true|none|Why the change is recommended.|
+|suggestions|[object]|true|none|The changes to make.|
+|summary|string|true|none|A short description of the recommended change.|
+|type|string|true|none|The kind of recommendation.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|priority|high|
+|priority|low|
+|type|index_suggestion|
+
+<h2 id="tocS_d1_insights-settings-response">d1_insights-settings-response</h2>
+<!-- backwards compatibility -->
+<a id="schemad1_insights-settings-response"></a>
+<a id="schema_d1_insights-settings-response"></a>
+<a id="tocSd1_insights-settings-response"></a>
+<a id="tocsd1_insights-settings-response"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "ai_enabled": true
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[d1_messages](#schemad1_messages)|true|none|none|
+|messages|[d1_messages](#schemad1_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The account's D1 Insights settings.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
 
 <h2 id="tocS_d1_jurisdiction">d1_jurisdiction</h2>
 <!-- backwards compatibility -->
@@ -646711,7 +654789,6 @@ Unique identifier linked to an account.
   "message": "string",
   "outcome_counts": {
     "delivered": 0,
-    "estimated": true,
     "expired": 0,
     "failed": 0
   },
@@ -646730,7 +654807,7 @@ Unique identifier linked to an account.
 |created_at|object|true|none|Time at which the notification sendout was created.|
 |id|object|true|none|Unique identifier for the notification sendout.|
 |message|string|true|none|Plain-text notification message.|
-|outcome_counts|object|false|none|Weighted delivery outcome counts derived from sampled delivery events.|
+|outcome_counts|object|false|none|Exact delivery outcome counts.|
 |recipient_count|integer|false|none|Number of targeted device registrations. Omitted for account-wide notifications.|
 |scope|string|true|none|Whether the notification was sent account-wide or to selected device registrations.|
 |status|string|true|none|Dispatch status indicating whether the notification was accepted for delivery, not a device delivery outcome.|
@@ -648494,7 +656571,6 @@ Time-bucketed device metrics.
     {
       "duration_ms": 0,
       "registration_id": "string",
-      "sample_interval": 1,
       "status": "delivered",
       "timestamp": {}
     }
@@ -648524,7 +656600,6 @@ Time-bucketed device metrics.
       "message": "string",
       "outcome_counts": {
         "delivered": 0,
-        "estimated": true,
         "expired": 0,
         "failed": 0
       },
@@ -648903,7 +656978,6 @@ The mode under which the WARP client is run.
 {
   "duration_ms": 0,
   "registration_id": "string",
-  "sample_interval": 1,
   "status": "delivered",
   "timestamp": {}
 }
@@ -648915,7 +656989,6 @@ The mode under which the WARP client is run.
 |---|---|---|---|---|
 |duration_ms|integer(int64)|true|none|Active notification duration in milliseconds. Expired outcomes report zero.|
 |registration_id|string|true|none|Registration ID of the device that produced the outcome.|
-|sample_interval|integer(int64)|true|none|Sampling interval for this event. Values above one indicate a sampled result.|
 |status|string|true|none|Observed notification delivery status.|
 |timestamp|object|true|none|Time when the outcome was observed.|
 
@@ -648937,7 +657010,6 @@ The mode under which the WARP client is run.
 ```json
 {
   "delivered": 0,
-  "estimated": true,
   "expired": 0,
   "failed": 0
 }
@@ -648948,7 +657020,6 @@ The mode under which the WARP client is run.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |delivered|integer(int64)|true|none|Number of delivered outcomes.|
-|estimated|boolean|true|none|Whether these weighted counts may be affected by equitable sampling before full-resolution storage.|
 |expired|integer(int64)|true|none|Number of expired outcomes.|
 |failed|integer(int64)|true|none|Number of failed outcomes.|
 
@@ -650395,72 +658466,6 @@ A detection entry that uses a validator.
 |type|exact_data|
 |type|document_fingerprint|
 |type|word_list|
-
-<h2 id="tocS_dlp_Behavior">dlp_Behavior</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_behavior"></a>
-<a id="schema_dlp_Behavior"></a>
-<a id="tocSdlp_behavior"></a>
-<a id="tocsdlp_behavior"></a>
-
-```json
-{
-  "description": "string",
-  "enabled": true,
-  "name": "string",
-  "risk_level": "info"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|description|string|true|none|none|
-|enabled|boolean|true|none|none|
-|name|string|true|none|none|
-|risk_level|[dlp_RiskLevel](#schemadlp_risklevel)|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|risk_level|info|
-|risk_level|low|
-|risk_level|medium|
-|risk_level|high|
-
-<h2 id="tocS_dlp_Behaviors">dlp_Behaviors</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_behaviors"></a>
-<a id="schema_dlp_Behaviors"></a>
-<a id="tocSdlp_behaviors"></a>
-<a id="tocsdlp_behaviors"></a>
-
-```json
-{
-  "behaviors": {
-    "property1": {
-      "description": "string",
-      "enabled": true,
-      "name": "string",
-      "risk_level": "info"
-    },
-    "property2": {
-      "description": "string",
-      "enabled": true,
-      "name": "string",
-      "risk_level": "info"
-    }
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|behaviors|object|true|none|none|
 
 <h2 id="tocS_dlp_Confidence">dlp_Confidence</h2>
 <!-- backwards compatibility -->
@@ -654222,88 +662227,6 @@ A data class that references an entry owned by an integration profile.
 |---|---|---|---|---|
 |valid|boolean|true|none|none|
 
-<h2 id="tocS_dlp_RiskEvent">dlp_RiskEvent</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_riskevent"></a>
-<a id="schema_dlp_RiskEvent"></a>
-<a id="tocSdlp_riskevent"></a>
-<a id="tocsdlp_riskevent"></a>
-
-```json
-{
-  "event_details": {},
-  "id": "string",
-  "name": "string",
-  "risk_level": "info",
-  "timestamp": "1970-01-01T00:00:00Z"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|event_details|object|false|none|none|
-|id|string|true|none|none|
-|name|string|true|none|none|
-|risk_level|[dlp_RiskLevel](#schemadlp_risklevel)|true|none|none|
-|timestamp|string(date-time)|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|risk_level|info|
-|risk_level|low|
-|risk_level|medium|
-|risk_level|high|
-
-<h2 id="tocS_dlp_RiskEvents">dlp_RiskEvents</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_riskevents"></a>
-<a id="schema_dlp_RiskEvents"></a>
-<a id="tocSdlp_riskevents"></a>
-<a id="tocsdlp_riskevents"></a>
-
-```json
-{
-  "email": "string",
-  "events": [
-    {
-      "event_details": {},
-      "id": "string",
-      "name": "string",
-      "risk_level": "info",
-      "timestamp": "1970-01-01T00:00:00Z"
-    }
-  ],
-  "last_reset_time": "1970-01-01T00:00:00Z",
-  "name": "string",
-  "risk_level": {}
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|email|string|true|none|none|
-|events|[[dlp_RiskEvent](#schemadlp_riskevent)]|true|none|none|
-|last_reset_time|string(date-time) \| null|false|none|none|
-|name|string|true|none|none|
-|risk_level|object|false|none|none|
-
-<h2 id="tocS_dlp_RiskLevel">dlp_RiskLevel</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_risklevel"></a>
-<a id="schema_dlp_RiskLevel"></a>
-<a id="tocSdlp_risklevel"></a>
-<a id="tocsdlp_risklevel"></a>
-
-```json
-"info"
-```
-
 <h2 id="tocS_dlp_RiskScoreIntegration">dlp_RiskScoreIntegration</h2>
 <!-- backwards compatibility -->
 <a id="schemadlp_riskscoreintegration"></a>
@@ -654375,34 +662298,6 @@ A data class that references an entry owned by an integration profile.
 ```json
 "Okta"
 ```
-
-<h2 id="tocS_dlp_RiskSummary">dlp_RiskSummary</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_risksummary"></a>
-<a id="schema_dlp_RiskSummary"></a>
-<a id="tocSdlp_risksummary"></a>
-<a id="tocsdlp_risksummary"></a>
-
-```json
-{
-  "users": [
-    {
-      "email": "string",
-      "event_count": 0,
-      "last_event": "1970-01-01T00:00:00Z",
-      "max_risk_level": "info",
-      "name": "string",
-      "user_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
-    }
-  ]
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|users|[[dlp_UserRiskInfo](#schemadlp_userriskinfo)]|true|none|none|
 
 <h2 id="tocS_dlp_SensitivityGroup">dlp_SensitivityGroup</h2>
 <!-- backwards compatibility -->
@@ -654778,64 +662673,6 @@ Content types to exclude from context analysis and return all matches.
 |---|---|---|---|---|
 |auth_requirements|[dlp_AddinAuth](#schemadlp_addinauth)|true|none|none|
 
-<h2 id="tocS_dlp_UpdateBehavior">dlp_UpdateBehavior</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_updatebehavior"></a>
-<a id="schema_dlp_UpdateBehavior"></a>
-<a id="tocSdlp_updatebehavior"></a>
-<a id="tocsdlp_updatebehavior"></a>
-
-```json
-{
-  "enabled": true,
-  "risk_level": "info"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|enabled|boolean|true|none|none|
-|risk_level|[dlp_RiskLevel](#schemadlp_risklevel)|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|risk_level|info|
-|risk_level|low|
-|risk_level|medium|
-|risk_level|high|
-
-<h2 id="tocS_dlp_UpdateBehaviors">dlp_UpdateBehaviors</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_updatebehaviors"></a>
-<a id="schema_dlp_UpdateBehaviors"></a>
-<a id="tocSdlp_updatebehaviors"></a>
-<a id="tocsdlp_updatebehaviors"></a>
-
-```json
-{
-  "behaviors": {
-    "property1": {
-      "enabled": true,
-      "risk_level": "info"
-    },
-    "property2": {
-      "enabled": true,
-      "risk_level": "info"
-    }
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|behaviors|object|true|none|none|
-
 <h2 id="tocS_dlp_UpdateDocumentFingerprint">dlp_UpdateDocumentFingerprint</h2>
 <!-- backwards compatibility -->
 <a id="schemadlp_updatedocumentfingerprint"></a>
@@ -654906,44 +662743,6 @@ to support patterns such as swapping the priorities of two email rules.
 |active|boolean|true|none|Whether this integration is enabled. If disabled, no risk changes will be exported to the third-party.|
 |reference_id|string \| null|false|none|A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4).<br>https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider|
 |tenant_url|string(uri)|true|none|The base url of the tenant, e.g. "https://tenant.okta.com".|
-
-<h2 id="tocS_dlp_UserRiskInfo">dlp_UserRiskInfo</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_userriskinfo"></a>
-<a id="schema_dlp_UserRiskInfo"></a>
-<a id="tocSdlp_userriskinfo"></a>
-<a id="tocsdlp_userriskinfo"></a>
-
-```json
-{
-  "email": "string",
-  "event_count": 0,
-  "last_event": "1970-01-01T00:00:00Z",
-  "max_risk_level": "info",
-  "name": "string",
-  "user_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|email|string|true|none|none|
-|event_count|integer|true|none|none|
-|last_event|string(date-time)|true|none|none|
-|max_risk_level|[dlp_RiskLevel](#schemadlp_risklevel)|true|none|none|
-|name|string|true|none|none|
-|user_id|string(uuid)|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|max_risk_level|info|
-|max_risk_level|low|
-|max_risk_level|medium|
-|max_risk_level|high|
 
 <h2 id="tocS_dlp_Validation">dlp_Validation</h2>
 <!-- backwards compatibility -->
@@ -655294,43 +663093,6 @@ The attributes of a worker validator.
 |default|object|false|none|none|
 |name|string|true|none|A name for this validator, at most 50 characters.|
 |script_tag|string|true|none|The public script tag of the customer's Worker that scores matches.|
-
-<h2 id="tocS_dlp_api-response-collection">dlp_api-response-collection</h2>
-<!-- backwards compatibility -->
-<a id="schemadlp_api-response-collection"></a>
-<a id="schema_dlp_api-response-collection"></a>
-<a id="tocSdlp_api-response-collection"></a>
-<a id="tocsdlp_api-response-collection"></a>
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "success": true,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000,
-    "total_pages": 100
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[dlp_messages](#schemadlp_messages)|true|none|none|
-|messages|[dlp_messages](#schemadlp_messages)|true|none|none|
-|success|boolean|true|none|Whether the API call was successful.|
-|result_info|object|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
 
 <h2 id="tocS_dlp_api-response-common">dlp_api-response-common</h2>
 <!-- backwards compatibility -->
@@ -667988,7 +675750,7 @@ Identifier.
 |actions|[email_rule_actions](#schemaemail_rule_actions)|false|none|List actions patterns.|
 |enabled|[email_rule_enabled](#schemaemail_rule_enabled)|false|none|Routing rule status.|
 |id|[email_rule_identifier](#schemaemail_rule_identifier)|false|read-only|Routing rule identifier.|
-|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions.|
+|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |name|[email_rule_name](#schemaemail_rule_name)|false|none|Routing rule name.|
 |priority|[email_rule_priority](#schemaemail_rule_priority)|false|none|Priority of the routing rule.|
 |source|[email_rule_source](#schemaemail_rule_source)|false|none|Who manages the rule. `api` covers dashboard, generic API, and Terraform;<br>`wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults<br>to `api` when omitted on write.<br>|
@@ -668296,7 +676058,7 @@ Identifier.
 |actions|[email_rule_actions](#schemaemail_rule_actions)|false|none|List actions patterns.|
 |enabled|[email_rule_enabled](#schemaemail_rule_enabled)|false|none|Routing rule status.|
 |id|[email_rule_identifier](#schemaemail_rule_identifier)|false|read-only|Routing rule identifier.|
-|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions.|
+|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |owner_worker_name|string|false|none|Name of the Wrangler-owned Worker that owns the remote rule, when available for display.|
 |source|[email_rule_source](#schemaemail_rule_source)|false|none|Who manages the rule. `api` covers dashboard, generic API, and Terraform;<br>`wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults<br>to `api` when omitted on write.<br>|
 
@@ -668576,7 +676338,7 @@ Identifier.
 |---|---|---|---|---|
 |actions|[email_rule_actions](#schemaemail_rule_actions)|true|none|List actions patterns.|
 |enabled|[email_rule_enabled](#schemaemail_rule_enabled)|false|none|Routing rule status.|
-|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|true|none|Matching patterns to forward to your actions.|
+|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|true|none|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 
 #### Enumerated Values
 
@@ -668983,7 +676745,7 @@ Identifier.
 |---|---|---|---|---|
 |actions|[email_rule_actions](#schemaemail_rule_actions)|true|none|List actions patterns.|
 |enabled|[email_rule_enabled](#schemaemail_rule_enabled)|false|none|Routing rule status.|
-|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|true|none|Matching patterns to forward to your actions.|
+|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|true|none|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |name|[email_rule_name](#schemaemail_rule_name)|false|none|Routing rule name.|
 |owner_worker_tag|[email_rule_owner_worker_tag](#schemaemail_rule_owner_worker_tag)|false|write-only|Public tag (script_tag) of the Worker that owns this rule. Required when<br>`source` is `wrangler`.<br>|
 |priority|[email_rule_priority](#schemaemail_rule_priority)|false|none|Priority of the routing rule.|
@@ -669745,7 +677507,7 @@ Matching pattern to forward your actions.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|field|string|false|none|Field for type matcher.|
+|field|string|false|none|Field for type matcher. Required for `literal` matchers, and must be `to`.|
 |type|string|true|none|Type of matcher.|
 |value|string|false|none|Value for matcher.|
 
@@ -669774,7 +677536,7 @@ Matching pattern to forward your actions.
 ]
 ```
 
-Matching patterns to forward to your actions.
+Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
 
 <h2 id="tocS_email_rule_name">email_rule_name</h2>
 <!-- backwards compatibility -->
@@ -669856,7 +677618,7 @@ Priority of the routing rule.
 |actions|[email_rule_actions](#schemaemail_rule_actions)|false|none|List actions patterns.|
 |enabled|[email_rule_enabled](#schemaemail_rule_enabled)|false|none|Routing rule status.|
 |id|[email_rule_identifier](#schemaemail_rule_identifier)|false|read-only|Routing rule identifier.|
-|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions.|
+|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |name|[email_rule_name](#schemaemail_rule_name)|false|none|Routing rule name.|
 |priority|[email_rule_priority](#schemaemail_rule_priority)|false|none|Priority of the routing rule.|
 |source|[email_rule_source](#schemaemail_rule_source)|false|none|Who manages the rule. `api` covers dashboard, generic API, and Terraform;<br>`wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults<br>to `api` when omitted on write.<br>|
@@ -669992,7 +677754,7 @@ Routing rule tag. (Deprecated, replaced by routing rule identifier)
 |actions|[email_rule_actions](#schemaemail_rule_actions)|false|none|List actions patterns.|
 |enabled|[email_rule_enabled](#schemaemail_rule_enabled)|false|none|Routing rule status.|
 |id|[email_rule_identifier](#schemaemail_rule_identifier)|false|read-only|Routing rule identifier.|
-|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions.|
+|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|false|none|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |name|[email_rule_name](#schemaemail_rule_name)|false|none|Routing rule name.|
 |priority|[email_rule_priority](#schemaemail_rule_priority)|false|none|Priority of the routing rule.|
 |source|[email_rule_source](#schemaemail_rule_source)|false|none|Who manages the rule. `api` covers dashboard, generic API, and Terraform;<br>`wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults<br>to `api` when omitted on write.<br>|
@@ -670888,7 +678650,7 @@ Sending subdomain identifier.
 |---|---|---|---|---|
 |actions|[email_rule_actions](#schemaemail_rule_actions)|true|none|List actions patterns.|
 |enabled|[email_rule_enabled](#schemaemail_rule_enabled)|false|none|Routing rule status.|
-|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|true|none|Matching patterns to forward to your actions.|
+|matchers|[email_rule_matchers](#schemaemail_rule_matchers)|true|none|Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.|
 |name|[email_rule_name](#schemaemail_rule_name)|false|none|Routing rule name.|
 |owner_worker_tag|[email_rule_owner_worker_tag](#schemaemail_rule_owner_worker_tag)|false|write-only|Public tag (script_tag) of the Worker that owns this rule. Required when<br>`source` is `wrangler`.<br>|
 |priority|[email_rule_priority](#schemaemail_rule_priority)|false|none|Priority of the routing rule.|
@@ -671436,7 +679198,7 @@ Context the cf CLI attaches: its version and mode, the platform, the detected ag
 ```json
 {
   "instructions": "string",
-  "prompt_version": "2026-11-20T00:00:00Z",
+  "prompt_version": "2026-11-24T00:00:00Z",
   "schema_version": 1,
   "submit": {
     "method": "POST",
@@ -675830,6 +683592,130 @@ The WAF rule action to apply.
 |logical_operator|AND|
 |logical_operator|OR|
 
+<h2 id="tocS_flagship_OfrepBulkEvaluationResponse">flagship_OfrepBulkEvaluationResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaflagship_ofrepbulkevaluationresponse"></a>
+<a id="schema_flagship_OfrepBulkEvaluationResponse"></a>
+<a id="tocSflagship_ofrepbulkevaluationresponse"></a>
+<a id="tocsflagship_ofrepbulkevaluationresponse"></a>
+
+```json
+{
+  "flags": [
+    {
+      "key": "string",
+      "metadata": {
+        "property1": true,
+        "property2": true
+      },
+      "reason": "STATIC",
+      "value": "string",
+      "variant": "string"
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|flags|[[flagship_OfrepEvaluationSuccess](#schemaflagship_ofrepevaluationsuccess) \| [flagship_OfrepEvaluationFailure](#schemaflagship_ofrepevaluationfailure)]|true|none|One entry per flag in the app. A flag with an invalid config is reported as a failure entry.|
+
+<h2 id="tocS_flagship_OfrepEvaluationFailure">flagship_OfrepEvaluationFailure</h2>
+<!-- backwards compatibility -->
+<a id="schemaflagship_ofrepevaluationfailure"></a>
+<a id="schema_flagship_OfrepEvaluationFailure"></a>
+<a id="tocSflagship_ofrepevaluationfailure"></a>
+<a id="tocsflagship_ofrepevaluationfailure"></a>
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errorCode|string|true|none|OpenFeature error code for the failed evaluation.|
+|errorDetails|string|false|none|Human-readable description of the failure.|
+|key|string|false|none|Key of the flag that failed. Omitted on request-level errors.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|errorCode|PROVIDER_NOT_READY|
+|errorCode|FLAG_NOT_FOUND|
+|errorCode|PARSE_ERROR|
+|errorCode|TYPE_MISMATCH|
+|errorCode|TARGETING_KEY_MISSING|
+|errorCode|INVALID_CONTEXT|
+|errorCode|GENERAL|
+
+<h2 id="tocS_flagship_OfrepEvaluationRequest">flagship_OfrepEvaluationRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaflagship_ofrepevaluationrequest"></a>
+<a id="schema_flagship_OfrepEvaluationRequest"></a>
+<a id="tocSflagship_ofrepevaluationrequest"></a>
+<a id="tocsflagship_ofrepevaluationrequest"></a>
+
+```json
+{
+  "context": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|context|object|false|none|Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context.|
+
+<h2 id="tocS_flagship_OfrepEvaluationSuccess">flagship_OfrepEvaluationSuccess</h2>
+<!-- backwards compatibility -->
+<a id="schemaflagship_ofrepevaluationsuccess"></a>
+<a id="schema_flagship_OfrepEvaluationSuccess"></a>
+<a id="tocSflagship_ofrepevaluationsuccess"></a>
+<a id="tocsflagship_ofrepevaluationsuccess"></a>
+
+```json
+{
+  "key": "string",
+  "metadata": {
+    "property1": true,
+    "property2": true
+  },
+  "reason": "STATIC",
+  "value": "string",
+  "variant": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|key|string|true|none|Key of the evaluated flag.|
+|metadata|object|false|none|Key-value metadata associated with the flag. Returned only when the flag has metadata.|
+|reason|string|true|none|Reason the evaluator selected this variation.|
+|value|[flagship_JsonValue](#schemaflagship_jsonvalue)|false|none|none|
+|variant|string|false|none|Name of the variation that supplied the resolved value. Omitted when the flag is disabled.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|reason|STATIC|
+|reason|TARGETING_MATCH|
+|reason|DEFAULT|
+|reason|DISABLED|
+|reason|SPLIT|
+
 <h2 id="tocS_flagship_ResultInfo">flagship_ResultInfo</h2>
 <!-- backwards compatibility -->
 <a id="schemaflagship_resultinfo"></a>
@@ -677961,6 +685847,60 @@ mTLS configuration for the origin connection. Cannot be used with VPC Service or
 |ca_certificate_id|string|false|none|Define CA certificate ID obtained after uploading CA cert.|
 |mtls_certificate_id|string|false|none|Define mTLS certificate ID obtained after uploading client cert.|
 |sslmode|string|false|none|PostgreSQL accepts `require`, `verify-ca`, and `verify-full`. MySQL accepts `REQUIRED`, `VERIFY_CA`, and `VERIFY_IDENTITY`. The verify modes require a CA certificate; the require modes cannot be used with a CA certificate.|
+
+<h2 id="tocS_hyperdrive_hyperdrive-mtls-certificate-binding">hyperdrive_hyperdrive-mtls-certificate-binding</h2>
+<!-- backwards compatibility -->
+<a id="schemahyperdrive_hyperdrive-mtls-certificate-binding"></a>
+<a id="schema_hyperdrive_hyperdrive-mtls-certificate-binding"></a>
+<a id="tocShyperdrive_hyperdrive-mtls-certificate-binding"></a>
+<a id="tocshyperdrive_hyperdrive-mtls-certificate-binding"></a>
+
+```json
+{
+  "enabled": true,
+  "mtls_certificate_id": "00000000-0000-0000-0000-000000000000"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|true|none|Set to true to enable the certificate for Hyperdrive, or false to disable it.|
+|mtls_certificate_id|string(uuid)|true|none|Specifies the ID of the uploaded mTLS client or CA certificate.|
+
+<h2 id="tocS_hyperdrive_hyperdrive-mtls-certificate-binding-response">hyperdrive_hyperdrive-mtls-certificate-binding-response</h2>
+<!-- backwards compatibility -->
+<a id="schemahyperdrive_hyperdrive-mtls-certificate-binding-response"></a>
+<a id="schema_hyperdrive_hyperdrive-mtls-certificate-binding-response"></a>
+<a id="tocShyperdrive_hyperdrive-mtls-certificate-binding-response"></a>
+<a id="tocshyperdrive_hyperdrive-mtls-certificate-binding-response"></a>
+
+```json
+{
+  "binding_status": "pending_deployment",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "mtls_certificate_id": "00000000-0000-0000-0000-000000000000"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|binding_status|string|true|none|Defines the deployment status of the certificate for Hyperdrive.|
+|id|string|true|read-only|Defines the ID of the certificate.|
+|mtls_certificate_id|string|true|none|Defines the ID of the certificate.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|binding_status|active|
+|binding_status|inactive|
+|binding_status|pending_deployment|
+|binding_status|pending_deletion|
+|binding_status|deleted|
 
 <h2 id="tocS_hyperdrive_hyperdrive-name">hyperdrive_hyperdrive-name</h2>
 <!-- backwards compatibility -->
@@ -686104,6 +694044,114 @@ Object specifying available variants for an image.
 |---|---|---|---|---|
 |variants|[images_image_variant_public_request](#schemaimages_image_variant_public_request)|false|none|none|
 
+<h2 id="tocS_images_images_config">images_images_config</h2>
+<!-- backwards compatibility -->
+<a id="schemaimages_images_config"></a>
+<a id="schema_images_images_config"></a>
+<a id="tocSimages_images_config"></a>
+<a id="tocsimages_images_config"></a>
+
+```json
+{
+  "flexible_variants": true,
+  "preserve_content_credentials": true
+}
+```
+
+Account-level Cloudflare Images settings. Settings that are `false` may be omitted from responses; treat an absent setting as `false`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|flexible_variants|[images_images_config_flexible_variants](#schemaimages_images_config_flexible_variants)|false|none|Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested.<br>|
+|preserve_content_credentials|[images_images_config_preserve_content_credentials](#schemaimages_images_config_preserve_content_credentials)|false|none|Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery.|
+
+<h2 id="tocS_images_images_config_edit_request">images_images_config_edit_request</h2>
+<!-- backwards compatibility -->
+<a id="schemaimages_images_config_edit_request"></a>
+<a id="schema_images_images_config_edit_request"></a>
+<a id="tocSimages_images_config_edit_request"></a>
+<a id="tocsimages_images_config_edit_request"></a>
+
+```json
+{
+  "flexible_variants": true,
+  "preserve_content_credentials": true
+}
+```
+
+Settings to change. Settings omitted from the request are left unchanged.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|flexible_variants|[images_images_config_flexible_variants](#schemaimages_images_config_flexible_variants)|false|none|Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested.<br>|
+|preserve_content_credentials|[images_images_config_preserve_content_credentials](#schemaimages_images_config_preserve_content_credentials)|false|none|Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery.|
+
+<h2 id="tocS_images_images_config_flexible_variants">images_images_config_flexible_variants</h2>
+<!-- backwards compatibility -->
+<a id="schemaimages_images_config_flexible_variants"></a>
+<a id="schema_images_images_config_flexible_variants"></a>
+<a id="tocSimages_images_config_flexible_variants"></a>
+<a id="tocsimages_images_config_flexible_variants"></a>
+
+```json
+true
+```
+
+Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested.
+
+<h2 id="tocS_images_images_config_preserve_content_credentials">images_images_config_preserve_content_credentials</h2>
+<!-- backwards compatibility -->
+<a id="schemaimages_images_config_preserve_content_credentials"></a>
+<a id="schema_images_images_config_preserve_content_credentials"></a>
+<a id="tocSimages_images_config_preserve_content_credentials"></a>
+<a id="tocsimages_images_config_preserve_content_credentials"></a>
+
+```json
+true
+```
+
+Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery.
+
+<h2 id="tocS_images_images_config_response">images_images_config_response</h2>
+<!-- backwards compatibility -->
+<a id="schemaimages_images_config_response"></a>
+<a id="schema_images_images_config_response"></a>
+<a id="tocSimages_images_config_response"></a>
+<a id="tocsimages_images_config_response"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "flexible_variants": true,
+    "preserve_content_credentials": true
+  },
+  "success": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[images_messages](#schemaimages_messages)|true|none|none|
+|messages|[images_messages](#schemaimages_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object \| string|true|none|none|
+|result|[images_images_config](#schemaimages_images_config)|true|none|Account-level Cloudflare Images settings. Settings that are `false` may be omitted from responses; treat an absent setting as `false`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
 <h2 id="tocS_images_images_list_continuation_token">images_images_list_continuation_token</h2>
 <!-- backwards compatibility -->
 <a id="schemaimages_images_list_continuation_token"></a>
@@ -687930,12 +695978,12 @@ Target identifier
 |result|null|
 |success|false|
 
-<h2 id="tocS_intel-sinkholes_api_response_common_failure2">intel-sinkholes_api_response_common_failure2</h2>
+<h2 id="tocS_intel-sinkholes_api_response_common_failure">intel-sinkholes_api_response_common_failure</h2>
 <!-- backwards compatibility -->
-<a id="schemaintel-sinkholes_api_response_common_failure2"></a>
-<a id="schema_intel-sinkholes_api_response_common_failure2"></a>
-<a id="tocSintel-sinkholes_api_response_common_failure2"></a>
-<a id="tocsintel-sinkholes_api_response_common_failure2"></a>
+<a id="schemaintel-sinkholes_api_response_common_failure"></a>
+<a id="schema_intel-sinkholes_api_response_common_failure"></a>
+<a id="tocSintel-sinkholes_api_response_common_failure"></a>
+<a id="tocsintel-sinkholes_api_response_common_failure"></a>
 
 ```json
 {
@@ -690487,6 +698535,27 @@ The Account ID for this resource.
 |result|null|
 |success|false|
 
+<h2 id="tocS_lists_async-operation">lists_async-operation</h2>
+<!-- backwards compatibility -->
+<a id="schemalists_async-operation"></a>
+<a id="schema_lists_async-operation"></a>
+<a id="tocSlists_async-operation"></a>
+<a id="tocslists_async-operation"></a>
+
+```json
+{
+  "operation_id": "4da8780eeb215e6cb7f48dd981c4ea02"
+}
+```
+
+Identifies the asynchronous operation started by a list items request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|operation_id|[lists_operation_id](#schemalists_operation_id)|true|read-only|The unique operation ID of the asynchronous action.|
+
 <h2 id="tocS_lists_bulk-operation-response-single">lists_bulk-operation-response-single</h2>
 <!-- backwards compatibility -->
 <a id="schemalists_bulk-operation-response-single"></a>
@@ -690632,6 +698701,29 @@ The RFC 3339 timestamp of when the operation was completed.
 ```
 
 The RFC 3339 timestamp of when the list was created.
+
+<h2 id="tocS_lists_cursors">lists_cursors</h2>
+<!-- backwards compatibility -->
+<a id="schemalists_cursors"></a>
+<a id="schema_lists_cursors"></a>
+<a id="tocSlists_cursors"></a>
+<a id="tocslists_cursors"></a>
+
+```json
+{
+  "after": "yyy",
+  "before": "xxx"
+}
+```
+
+Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|after|string|false|none|The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.|
+|before|string|false|none|The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.|
 
 <h2 id="tocS_lists_description">lists_description</h2>
 <!-- backwards compatibility -->
@@ -691393,7 +699485,7 @@ The unique ID of the list.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|result|object|true|none|none|
+|result|[lists_async-operation](#schemalists_async-operation)|true|none|Identifies the asynchronous operation started by a list items request.|
 |errors|[lists_messages](#schemalists_messages)|true|none|none|
 |messages|[lists_messages](#schemalists_messages)|true|none|none|
 |result|object \| [object]|true|none|none|
@@ -702075,7 +710167,7 @@ True if automatic stateful return routing should be enabled for a tunnel, false 
 |export_filter_id|string|false|none|ID of the BGP filter profile applied to routes advertised to the customer.|
 |extra_prefixes|[string(cidr)]|false|none|Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table.<br>Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not<br>`192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an<br>`interface_address6`.<br>|
 |import_filter_id|string|false|none|ID of the BGP filter profile applied to routes received from the customer.|
-|md5_key|string|false|none|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),<br>quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed<br>(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of<br>these disallowed characters will be rejected.|
+|md5_key|string|false|none|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),<br>quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed<br>(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of<br>these disallowed characters will be rejected.|
 
 <h2 id="tocS_magic_bgp_filter_match_action">magic_bgp_filter_match_action</h2>
 <!-- backwards compatibility -->
@@ -703880,7 +711972,7 @@ Identifier
 |export_filter_id|string|false|none|ID of the BGP filter profile applied to routes advertised to the customer.|
 |extra_prefixes|[string(cidr)]|false|none|IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic<br>routing table. Each entry must be a network address in CIDR notation with no host bits set (for example<br>`192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry.<br>|
 |import_filter_id|string|false|none|ID of the BGP filter profile applied to routes received from the customer.|
-|md5_key|string|false|none|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),<br>quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed<br>(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of<br>these disallowed characters will be rejected.|
+|md5_key|string|false|none|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A),<br>quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed<br>(0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of<br>these disallowed characters will be rejected.|
 
 <h2 id="tocS_magic_interconnect_components-schemas-description">magic_interconnect_components-schemas-description</h2>
 <!-- backwards compatibility -->
@@ -708451,6 +716543,7 @@ Optional weight of the ECMP scope - if provided.
               "location": {
                 "file": "string",
                 "line": 1,
+                "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
                 "route": "string"
               },
               "open_question": "string",
@@ -708689,6 +716782,7 @@ Optional weight of the ECMP scope - if provided.
             "location": {
               "file": "string",
               "line": 1,
+              "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
               "route": "string"
             },
             "open_question": "string",
@@ -709181,6 +717275,7 @@ Optional weight of the ECMP scope - if provided.
           "location": {
             "file": "string",
             "line": 1,
+            "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
             "route": "string"
           },
           "open_question": "string",
@@ -709403,6 +717498,7 @@ Optional weight of the ECMP scope - if provided.
         "location": {
           "file": "string",
           "line": 1,
+          "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
           "route": "string"
         },
         "open_question": "string",
@@ -709725,6 +717821,7 @@ Optional weight of the ECMP scope - if provided.
           "location": {
             "file": "string",
             "line": 1,
+            "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
             "route": "string"
           },
           "open_question": "string",
@@ -709988,6 +718085,7 @@ Optional weight of the ECMP scope - if provided.
   "location": {
     "file": "string",
     "line": 1,
+    "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "route": "string"
   },
   "open_question": "string",
@@ -710062,9 +718160,9 @@ Optional weight of the ECMP scope - if provided.
 |impact|string|true|none|none|
 |impact_ids|[string]|false|none|Accepted settled impact-charter premises cited by the finding. Optional on legacy report revisions.|
 |location|object|true|none|none|
-|open_question|string \| null|false|none|One bounded unresolved proof question. Optional on legacy report revisions.|
+|open_question|string \| null|false|none|One bounded unresolved proof question. For a finding in a pending proof state, it names what must be checked, in the source, public information, a measurement or with the owning team that `proof_state` names, to prove or refute the finding. Optional on legacy report revisions.|
 |proof_method|string \| null|false|none|Method used or needed to close the proof. Optional on legacy report revisions.|
-|proof_state|string \| null|false|none|Current proof lifecycle state. Optional on legacy report revisions.|
+|proof_state|string \| null|false|none|Current proof lifecycle state. `closed` means the finding is proven. A pending state means the path through the scanned repository is confirmed and one question the scanned source cannot settle, stated in `open_question`, is still open: `pending_source` waits on a dependency's or runtime's source, `pending_public` on public information, `pending_experiment` on a measurement, and `pending_team` on a fact the owning team knows, such as a deployment or consumer detail. The report's conditions and severity assume it resolves in the attacker's favour. Optional on legacy report revisions.|
 |reachability|[[managed-defense-vulnerability-discovery_ReportReachability](#schemamanaged-defense-vulnerability-discovery_reportreachability)]|true|none|none|
 |remediation|object|true|none|none|
 |root_cause|string|true|none|none|
@@ -710764,6 +718862,7 @@ Optional weight of the ECMP scope - if provided.
       "location": {
         "file": "string",
         "line": 1,
+        "repo": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
         "route": "string"
       },
       "open_question": "string",
@@ -718062,6 +726161,198 @@ The NEL configuration value.
 
 Identifier of the zone.
 
+<h2 id="tocS_networkquality_ErrorEnvelope">networkquality_ErrorEnvelope</h2>
+<!-- backwards compatibility -->
+<a id="schemanetworkquality_errorenvelope"></a>
+<a id="schema_networkquality_ErrorEnvelope"></a>
+<a id="tocSnetworkquality_errorenvelope"></a>
+<a id="tocsnetworkquality_errorenvelope"></a>
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ]
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[object]|true|none|none|
+|messages|[string]|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+<h2 id="tocS_networkquality_SettingsResult">networkquality_SettingsResult</h2>
+<!-- backwards compatibility -->
+<a id="schemanetworkquality_settingsresult"></a>
+<a id="schema_networkquality_SettingsResult"></a>
+<a id="tocSnetworkquality_settingsresult"></a>
+<a id="tocsnetworkquality_settingsresult"></a>
+
+```json
+{
+  "enabled": true,
+  "updated_at": "2026-01-01T00:00:00Z"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|true|none|none|
+|updated_at|string(date-time)|false|none|none|
+
+<h2 id="tocS_networkquality_SettingsSuccess">networkquality_SettingsSuccess</h2>
+<!-- backwards compatibility -->
+<a id="schemanetworkquality_settingssuccess"></a>
+<a id="schema_networkquality_SettingsSuccess"></a>
+<a id="tocSnetworkquality_settingssuccess"></a>
+<a id="tocsnetworkquality_settingssuccess"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "enabled": true,
+    "updated_at": "2026-01-01T00:00:00Z"
+  },
+  "success": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[string]|true|none|none|
+|messages|[string]|true|none|none|
+|result|[networkquality_SettingsResult](#schemanetworkquality_settingsresult)|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_networkquality_SettingsUpdate">networkquality_SettingsUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemanetworkquality_settingsupdate"></a>
+<a id="schema_networkquality_SettingsUpdate"></a>
+<a id="tocSnetworkquality_settingsupdate"></a>
+<a id="tocsnetworkquality_settingsupdate"></a>
+
+```json
+{
+  "enabled": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|true|none|none|
+
+<h2 id="tocS_networkquality_TokenRequest">networkquality_TokenRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemanetworkquality_tokenrequest"></a>
+<a id="schema_networkquality_TokenRequest"></a>
+<a id="tocSnetworkquality_tokenrequest"></a>
+<a id="tocsnetworkquality_tokenrequest"></a>
+
+```json
+{
+  "bytes": 1000000000,
+  "eyeball_id": "eyeball-7f3a",
+  "source_ips": [
+    "203.0.113.42",
+    "2001:db8::/32"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|bytes|integer|true|none|Customer-defined byte budget signed into the token for downstream enforcement and billing|
+|eyeball_id|string|true|none|none|
+|source_ips|[string(ipv4) \| string(ipv6) \| string(ipv4-cidr) \| string(ipv6-cidr)]|false|none|none|
+
+<h2 id="tocS_networkquality_TokenResult">networkquality_TokenResult</h2>
+<!-- backwards compatibility -->
+<a id="schemanetworkquality_tokenresult"></a>
+<a id="schema_networkquality_TokenResult"></a>
+<a id="tocSnetworkquality_tokenresult"></a>
+<a id="tocsnetworkquality_tokenresult"></a>
+
+```json
+{
+  "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImNmc3BlZWQrand0Iiwia2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDAiLCJleWViYWxsX2lkIjoiZXllYmFsbC03ZjNhIiwic291cmNlX2lwcyI6WyIyMDMuMC4xMTMuNDIiLCIyMDAxOmRiODo6LzMyIl0sImlzcyI6InVybjpjbG91ZGZsYXJlOmNmc3BlZWQtYXBpOnN0YWdpbmciLCJhdWQiOiJ1cm46Y2xvdWRmbGFyZTpzcGVlZHRlc3Q6c3RhZ2luZyIsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMCIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzY3MjI2MjAwLCJieXRlcyI6MTAwMDAwMDAwMH0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|token|string|true|none|none|
+
+<h2 id="tocS_networkquality_TokenSuccess">networkquality_TokenSuccess</h2>
+<!-- backwards compatibility -->
+<a id="schemanetworkquality_tokensuccess"></a>
+<a id="schema_networkquality_TokenSuccess"></a>
+<a id="tocSnetworkquality_tokensuccess"></a>
+<a id="tocsnetworkquality_tokensuccess"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImNmc3BlZWQrand0Iiwia2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDAiLCJleWViYWxsX2lkIjoiZXllYmFsbC03ZjNhIiwic291cmNlX2lwcyI6WyIyMDMuMC4xMTMuNDIiLCIyMDAxOmRiODo6LzMyIl0sImlzcyI6InVybjpjbG91ZGZsYXJlOmNmc3BlZWQtYXBpOnN0YWdpbmciLCJhdWQiOiJ1cm46Y2xvdWRmbGFyZTpzcGVlZHRlc3Q6c3RhZ2luZyIsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMCIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzY3MjI2MjAwLCJieXRlcyI6MTAwMDAwMDAwMH0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "success": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[string]|true|none|none|
+|messages|[string]|true|none|none|
+|result|[networkquality_TokenResult](#schemanetworkquality_tokenresult)|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
 <h2 id="tocS_nsc_AccountTag">nsc_AccountTag</h2>
 <!-- backwards compatibility -->
 <a id="schemansc_accounttag"></a>
@@ -718111,7 +726402,7 @@ Bandwidth structure as visible through the customer-facing API.
 |---|---|---|---|---|
 |customer_asn|integer(int32)|true|none|ASN used on the customer end of the BGP session|
 |extra_prefixes|[string(A.B.C.D/N)]|true|none|Extra set of static prefixes to advertise to the customer's end of the session<br>Prefixes containing host bits will be normalized to contain network bits only.<br>Duplicates are not allowed.|
-|md5_key|string \| null|false|none|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \\|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline<br>(0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09),<br>form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one<br>or more of these disallowed characters will be rejected.|
+|md5_key|string \| null|false|none|MD5 key to use for session authentication.<br><br>Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the<br>key is not treated as a secret value. This is *only* supported for preventing<br>misconfiguration, not for defending against malicious attacks.<br><br>The MD5 key, if set, must be of non-zero length and consist only of the following types of<br>character:<br><br>* ASCII alphanumerics: `[a-zA-Z0-9]`<br>* Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|`<br><br>In other words, MD5 keys may contain any printable ASCII character aside from newline<br>(0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09),<br>form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one<br>or more of these disallowed characters will be rejected.|
 
 <h2 id="tocS_nsc_BgpMode">nsc_BgpMode</h2>
 <!-- backwards compatibility -->
@@ -721926,18 +730217,20 @@ Lightweight use case for list endpoint.
 |display_name|string|true|none|Human-readable use case name.|
 |id|string|true|none|Use case identifier (e.g. casb, ces).|
 
-<h2 id="tocS_organizations-api_Account">organizations-api_Account</h2>
+<h2 id="tocS_organizations_Account">organizations_Account</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_account"></a>
-<a id="schema_organizations-api_Account"></a>
-<a id="tocSorganizations-api_account"></a>
-<a id="tocsorganizations-api_account"></a>
+<a id="schemaorganizations_account"></a>
+<a id="schema_organizations_Account"></a>
+<a id="tocSorganizations_account"></a>
+<a id="tocsorganizations_account"></a>
 
 ```json
 {
   "created_on": "1970-01-01T00:00:00Z",
+  "enterprise_provisioning_status": "pending",
   "id": "string",
   "name": "string",
+  "provisioning_mode": "assisted",
   "settings": {
     "abuse_contact_email": "string",
     "access_approval_expiry": "1970-01-01T00:00:00Z",
@@ -721959,8 +730252,10 @@ Lightweight use case for list endpoint.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |created_on|string(date-time)|true|none|none|
+|enterprise_provisioning_status|string|false|none|none|
 |id|string|true|none|none|
 |name|string \| null|true|none|none|
+|provisioning_mode|string|false|none|none|
 |settings|object|true|none|none|
 |tags|object|false|none|Account tags, present only when `include_tags=true` is requested.|
 |type|string|true|none|none|
@@ -721969,15 +730264,20 @@ Lightweight use case for list endpoint.
 
 |Property|Value|
 |---|---|
+|enterprise_provisioning_status|pending|
+|enterprise_provisioning_status|completed|
+|enterprise_provisioning_status|rejected|
+|enterprise_provisioning_status|cancelled|
+|provisioning_mode|assisted|
 |type|standard|
 |type|enterprise|
 
-<h2 id="tocS_organizations-api_AccountListResultInfo">organizations-api_AccountListResultInfo</h2>
+<h2 id="tocS_organizations_AccountListResultInfo">organizations_AccountListResultInfo</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_accountlistresultinfo"></a>
-<a id="schema_organizations-api_AccountListResultInfo"></a>
-<a id="tocSorganizations-api_accountlistresultinfo"></a>
-<a id="tocsorganizations-api_accountlistresultinfo"></a>
+<a id="schemaorganizations_accountlistresultinfo"></a>
+<a id="schema_organizations_AccountListResultInfo"></a>
+<a id="tocSorganizations_accountlistresultinfo"></a>
+<a id="tocsorganizations_accountlistresultinfo"></a>
 
 ```json
 {
@@ -721993,12 +730293,12 @@ Lightweight use case for list endpoint.
 |next_page_token|string|false|none|Use this opaque token in the next request to retrieve the<br>next page.<br><br>Parameters used to filter the retrieved list must remain in subsequent<br>requests with a page token.|
 |total_size|integer|false|none|Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.|
 
-<h2 id="tocS_organizations-api_BatchCreateMembersRequest">organizations-api_BatchCreateMembersRequest</h2>
+<h2 id="tocS_organizations_BatchCreateMembersRequest">organizations_BatchCreateMembersRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_batchcreatemembersrequest"></a>
-<a id="schema_organizations-api_BatchCreateMembersRequest"></a>
-<a id="tocSorganizations-api_batchcreatemembersrequest"></a>
-<a id="tocsorganizations-api_batchcreatemembersrequest"></a>
+<a id="schemaorganizations_batchcreatemembersrequest"></a>
+<a id="schema_organizations_BatchCreateMembersRequest"></a>
+<a id="tocSorganizations_batchcreatemembersrequest"></a>
+<a id="tocsorganizations_batchcreatemembersrequest"></a>
 
 ```json
 {
@@ -722016,14 +730316,14 @@ Lightweight use case for list endpoint.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|members|[[organizations-api_CreateSingleMember](#schemaorganizations-api_createsinglemember)]|false|none|Omitted or null members are treated as an empty batch.|
+|members|[[organizations_CreateSingleMember](#schemaorganizations_createsinglemember)]|false|none|Omitted or null members are treated as an empty batch.|
 
-<h2 id="tocS_organizations-api_CreateMemberRequest">organizations-api_CreateMemberRequest</h2>
+<h2 id="tocS_organizations_CreateMemberRequest">organizations_CreateMemberRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_creatememberrequest"></a>
-<a id="schema_organizations-api_CreateMemberRequest"></a>
-<a id="tocSorganizations-api_creatememberrequest"></a>
-<a id="tocsorganizations-api_creatememberrequest"></a>
+<a id="schemaorganizations_creatememberrequest"></a>
+<a id="schema_organizations_CreateMemberRequest"></a>
+<a id="tocSorganizations_creatememberrequest"></a>
+<a id="tocsorganizations_creatememberrequest"></a>
 
 ```json
 {
@@ -722039,14 +730339,14 @@ Lightweight use case for list endpoint.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|member|[organizations-api_CreateSingleMember](#schemaorganizations-api_createsinglemember)|true|none|none|
+|member|[organizations_CreateSingleMember](#schemaorganizations_createsinglemember)|true|none|none|
 
-<h2 id="tocS_organizations-api_CreateOrganizationProfileRequest">organizations-api_CreateOrganizationProfileRequest</h2>
+<h2 id="tocS_organizations_CreateOrganizationProfileRequest">organizations_CreateOrganizationProfileRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_createorganizationprofilerequest"></a>
-<a id="schema_organizations-api_CreateOrganizationProfileRequest"></a>
-<a id="tocSorganizations-api_createorganizationprofilerequest"></a>
-<a id="tocsorganizations-api_createorganizationprofilerequest"></a>
+<a id="schemaorganizations_createorganizationprofilerequest"></a>
+<a id="schema_organizations_CreateOrganizationProfileRequest"></a>
+<a id="tocSorganizations_createorganizationprofilerequest"></a>
+<a id="tocsorganizations_createorganizationprofilerequest"></a>
 
 ```json
 {
@@ -722070,12 +730370,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |business_phone|string|false|none|none|
 |external_metadata|string|false|none|none|
 
-<h2 id="tocS_organizations-api_CreateOrganizationRequest">organizations-api_CreateOrganizationRequest</h2>
+<h2 id="tocS_organizations_CreateOrganizationRequest">organizations_CreateOrganizationRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_createorganizationrequest"></a>
-<a id="schema_organizations-api_CreateOrganizationRequest"></a>
-<a id="tocSorganizations-api_createorganizationrequest"></a>
-<a id="tocsorganizations-api_createorganizationrequest"></a>
+<a id="schemaorganizations_createorganizationrequest"></a>
+<a id="schema_organizations_CreateOrganizationRequest"></a>
+<a id="tocSorganizations_createorganizationrequest"></a>
+<a id="tocsorganizations_createorganizationrequest"></a>
 
 ```json
 {
@@ -722099,14 +730399,14 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |---|---|---|---|---|
 |name|string|true|none|The Organization name, limited to 65 UTF-8 bytes.|
 |parent|object|false|none|none|
-|profile|[organizations-api_CreateOrganizationProfileRequest](#schemaorganizations-api_createorganizationprofilerequest)|false|none|Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored.|
+|profile|[organizations_CreateOrganizationProfileRequest](#schemaorganizations_createorganizationprofilerequest)|false|none|Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored.|
 
-<h2 id="tocS_organizations-api_CreateSingleMember">organizations-api_CreateSingleMember</h2>
+<h2 id="tocS_organizations_CreateSingleMember">organizations_CreateSingleMember</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_createsinglemember"></a>
-<a id="schema_organizations-api_CreateSingleMember"></a>
-<a id="tocSorganizations-api_createsinglemember"></a>
-<a id="tocsorganizations-api_createsinglemember"></a>
+<a id="schemaorganizations_createsinglemember"></a>
+<a id="schema_organizations_CreateSingleMember"></a>
+<a id="tocSorganizations_createsinglemember"></a>
+<a id="tocsorganizations_createsinglemember"></a>
 
 ```json
 {
@@ -722122,12 +730422,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |---|---|---|---|---|
 |user|object|true|none|none|
 
-<h2 id="tocS_organizations-api_DeleteOrganizationMemberResult">organizations-api_DeleteOrganizationMemberResult</h2>
+<h2 id="tocS_organizations_DeleteOrganizationMemberResult">organizations_DeleteOrganizationMemberResult</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_deleteorganizationmemberresult"></a>
-<a id="schema_organizations-api_DeleteOrganizationMemberResult"></a>
-<a id="tocSorganizations-api_deleteorganizationmemberresult"></a>
-<a id="tocsorganizations-api_deleteorganizationmemberresult"></a>
+<a id="schemaorganizations_deleteorganizationmemberresult"></a>
+<a id="schema_organizations_DeleteOrganizationMemberResult"></a>
+<a id="tocSorganizations_deleteorganizationmemberresult"></a>
+<a id="tocsorganizations_deleteorganizationmemberresult"></a>
 
 ```json
 {
@@ -722141,12 +730441,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |---|---|---|---|---|
 |id|string|true|none|none|
 
-<h2 id="tocS_organizations-api_DeleteOrganizationResult">organizations-api_DeleteOrganizationResult</h2>
+<h2 id="tocS_organizations_DeleteOrganizationResult">organizations_DeleteOrganizationResult</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_deleteorganizationresult"></a>
-<a id="schema_organizations-api_DeleteOrganizationResult"></a>
-<a id="tocSorganizations-api_deleteorganizationresult"></a>
-<a id="tocsorganizations-api_deleteorganizationresult"></a>
+<a id="schemaorganizations_deleteorganizationresult"></a>
+<a id="schema_organizations_DeleteOrganizationResult"></a>
+<a id="tocSorganizations_deleteorganizationresult"></a>
+<a id="tocsorganizations_deleteorganizationresult"></a>
 
 ```json
 {
@@ -722160,12 +730460,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |---|---|---|---|---|
 |id|string|true|none|none|
 
-<h2 id="tocS_organizations-api_Feature">organizations-api_Feature</h2>
+<h2 id="tocS_organizations_Feature">organizations_Feature</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_feature"></a>
-<a id="schema_organizations-api_Feature"></a>
-<a id="tocSorganizations-api_feature"></a>
-<a id="tocsorganizations-api_feature"></a>
+<a id="schemaorganizations_feature"></a>
+<a id="schema_organizations_Feature"></a>
+<a id="tocSorganizations_feature"></a>
+<a id="tocsorganizations_feature"></a>
 
 ```json
 {
@@ -722179,12 +730479,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |---|---|---|---|---|
 |key|string|true|none|none|
 
-<h2 id="tocS_organizations-api_HandleOrganizationInviteRequest">organizations-api_HandleOrganizationInviteRequest</h2>
+<h2 id="tocS_organizations_HandleOrganizationInviteRequest">organizations_HandleOrganizationInviteRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_handleorganizationinviterequest"></a>
-<a id="schema_organizations-api_HandleOrganizationInviteRequest"></a>
-<a id="tocSorganizations-api_handleorganizationinviterequest"></a>
-<a id="tocsorganizations-api_handleorganizationinviterequest"></a>
+<a id="schemaorganizations_handleorganizationinviterequest"></a>
+<a id="schema_organizations_HandleOrganizationInviteRequest"></a>
+<a id="tocSorganizations_handleorganizationinviterequest"></a>
+<a id="tocsorganizations_handleorganizationinviterequest"></a>
 
 ```json
 {
@@ -722205,12 +730505,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |status|accept|
 |status|reject|
 
-<h2 id="tocS_organizations-api_LegacyAccount">organizations-api_LegacyAccount</h2>
+<h2 id="tocS_organizations_LegacyAccount">organizations_LegacyAccount</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_legacyaccount"></a>
-<a id="schema_organizations-api_LegacyAccount"></a>
-<a id="tocSorganizations-api_legacyaccount"></a>
-<a id="tocsorganizations-api_legacyaccount"></a>
+<a id="schemaorganizations_legacyaccount"></a>
+<a id="schema_organizations_LegacyAccount"></a>
+<a id="tocSorganizations_legacyaccount"></a>
+<a id="tocsorganizations_legacyaccount"></a>
 
 ```json
 {
@@ -722244,12 +730544,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |account_type|standard|
 |account_type|enterprise|
 
-<h2 id="tocS_organizations-api_LegacyTenant">organizations-api_LegacyTenant</h2>
+<h2 id="tocS_organizations_LegacyTenant">organizations_LegacyTenant</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_legacytenant"></a>
-<a id="schema_organizations-api_LegacyTenant"></a>
-<a id="tocSorganizations-api_legacytenant"></a>
-<a id="tocsorganizations-api_legacytenant"></a>
+<a id="schemaorganizations_legacytenant"></a>
+<a id="schema_organizations_LegacyTenant"></a>
+<a id="tocSorganizations_legacytenant"></a>
+<a id="tocsorganizations_legacytenant"></a>
 
 ```json
 {
@@ -722347,15 +730647,15 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |tenant_status|string|true|none|none|
 |tenant_tag|string|true|none|none|
 |tenant_type|string|true|none|none|
-|tenant_units|[[organizations-api_TenantUnit](#schemaorganizations-api_tenantunit)]|true|none|none|
+|tenant_units|[[organizations_TenantUnit](#schemaorganizations_tenantunit)]|true|none|none|
 |ui_flags|object|true|none|Which top-level dashboard experiences to render for this tenant; both may be true.|
 
-<h2 id="tocS_organizations-api_Member">organizations-api_Member</h2>
+<h2 id="tocS_organizations_Member">organizations_Member</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_member"></a>
-<a id="schema_organizations-api_Member"></a>
-<a id="tocSorganizations-api_member"></a>
-<a id="tocsorganizations-api_member"></a>
+<a id="schemaorganizations_member"></a>
+<a id="schema_organizations_Member"></a>
+<a id="tocSorganizations_member"></a>
+<a id="tocsorganizations_member"></a>
 
 ```json
 {
@@ -722399,12 +730699,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |create_time|string(date-time)|true|none|none|
-|id|[organizations-api_MemberID](#schemaorganizations-api_memberid)|true|none|Organization Member ID|
+|id|[organizations_MemberID](#schemaorganizations_memberid)|true|none|Organization Member ID|
 |meta|object|true|none|none|
-|policies|[[organizations-api_MemberPolicy](#schemaorganizations-api_memberpolicy)]|false|none|Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.|
+|policies|[[organizations_MemberPolicy](#schemaorganizations_memberpolicy)]|false|none|Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.|
 |status|string|true|none|none|
 |update_time|string(date-time)|true|none|none|
-|user|[organizations-api_MemberSubjectUser](#schemaorganizations-api_membersubjectuser)|true|none|none|
+|user|[organizations_MemberSubjectUser](#schemaorganizations_membersubjectuser)|true|none|none|
 
 #### Enumerated Values
 
@@ -722415,12 +730715,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 |status|rejected|
 |status|canceled|
 
-<h2 id="tocS_organizations-api_MemberID">organizations-api_MemberID</h2>
+<h2 id="tocS_organizations_MemberID">organizations_MemberID</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_memberid"></a>
-<a id="schema_organizations-api_MemberID"></a>
-<a id="tocSorganizations-api_memberid"></a>
-<a id="tocsorganizations-api_memberid"></a>
+<a id="schemaorganizations_memberid"></a>
+<a id="schema_organizations_MemberID"></a>
+<a id="tocSorganizations_memberid"></a>
+<a id="tocsorganizations_memberid"></a>
 
 ```json
 "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"
@@ -722428,12 +730728,12 @@ Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is 
 
 Organization Member ID
 
-<h2 id="tocS_organizations-api_MemberPolicy">organizations-api_MemberPolicy</h2>
+<h2 id="tocS_organizations_MemberPolicy">organizations_MemberPolicy</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_memberpolicy"></a>
-<a id="schema_organizations-api_MemberPolicy"></a>
-<a id="tocSorganizations-api_memberpolicy"></a>
-<a id="tocsorganizations-api_memberpolicy"></a>
+<a id="schemaorganizations_memberpolicy"></a>
+<a id="schema_organizations_MemberPolicy"></a>
+<a id="tocSorganizations_memberpolicy"></a>
+<a id="tocsorganizations_memberpolicy"></a>
 
 ```json
 {
@@ -722459,15 +730759,15 @@ Organization Member ID
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|string|false|none|Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.|
-|roles|[[organizations-api_MemberPolicyRole](#schemaorganizations-api_memberpolicyrole)]|true|none|none|
-|scopes|[[organizations-api_MemberPolicyScope](#schemaorganizations-api_memberpolicyscope)]|true|none|none|
+|roles|[[organizations_MemberPolicyRole](#schemaorganizations_memberpolicyrole)]|true|none|none|
+|scopes|[[organizations_MemberPolicyScope](#schemaorganizations_memberpolicyscope)]|true|none|none|
 
-<h2 id="tocS_organizations-api_MemberPolicyRole">organizations-api_MemberPolicyRole</h2>
+<h2 id="tocS_organizations_MemberPolicyRole">organizations_MemberPolicyRole</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_memberpolicyrole"></a>
-<a id="schema_organizations-api_MemberPolicyRole"></a>
-<a id="tocSorganizations-api_memberpolicyrole"></a>
-<a id="tocsorganizations-api_memberpolicyrole"></a>
+<a id="schemaorganizations_memberpolicyrole"></a>
+<a id="schema_organizations_MemberPolicyRole"></a>
+<a id="tocSorganizations_memberpolicyrole"></a>
+<a id="tocsorganizations_memberpolicyrole"></a>
 
 ```json
 {
@@ -722481,12 +730781,12 @@ Organization Member ID
 |---|---|---|---|---|
 |id|string|true|none|none|
 
-<h2 id="tocS_organizations-api_MemberPolicyScope">organizations-api_MemberPolicyScope</h2>
+<h2 id="tocS_organizations_MemberPolicyScope">organizations_MemberPolicyScope</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_memberpolicyscope"></a>
-<a id="schema_organizations-api_MemberPolicyScope"></a>
-<a id="tocSorganizations-api_memberpolicyscope"></a>
-<a id="tocsorganizations-api_memberpolicyscope"></a>
+<a id="schemaorganizations_memberpolicyscope"></a>
+<a id="schema_organizations_MemberPolicyScope"></a>
+<a id="tocSorganizations_memberpolicyscope"></a>
+<a id="tocsorganizations_memberpolicyscope"></a>
 
 ```json
 {
@@ -722507,14 +730807,14 @@ Organization Member ID
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |key|string|true|none|An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.|
-|subset_of|[[organizations-api_MemberPolicyScope](#schemaorganizations-api_memberpolicyscope)]|false|none|The route Organization for Account scopes. Optional in requests and always returned for Account scopes.|
+|subset_of|[[organizations_MemberPolicyScope](#schemaorganizations_memberpolicyscope)]|false|none|The route Organization for Account scopes. Optional in requests and always returned for Account scopes.|
 
-<h2 id="tocS_organizations-api_MemberSubjectUser">organizations-api_MemberSubjectUser</h2>
+<h2 id="tocS_organizations_MemberSubjectUser">organizations_MemberSubjectUser</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_membersubjectuser"></a>
-<a id="schema_organizations-api_MemberSubjectUser"></a>
-<a id="tocSorganizations-api_membersubjectuser"></a>
-<a id="tocsorganizations-api_membersubjectuser"></a>
+<a id="schemaorganizations_membersubjectuser"></a>
+<a id="schema_organizations_MemberSubjectUser"></a>
+<a id="tocSorganizations_membersubjectuser"></a>
+<a id="tocsorganizations_membersubjectuser"></a>
 
 ```json
 {
@@ -722534,12 +730834,12 @@ Organization Member ID
 |name|string|true|none|none|
 |two_factor_authentication_enabled|boolean|true|none|none|
 
-<h2 id="tocS_organizations-api_ModifyOrganizationRequest">organizations-api_ModifyOrganizationRequest</h2>
+<h2 id="tocS_organizations_ModifyOrganizationRequest">organizations_ModifyOrganizationRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_modifyorganizationrequest"></a>
-<a id="schema_organizations-api_ModifyOrganizationRequest"></a>
-<a id="tocSorganizations-api_modifyorganizationrequest"></a>
-<a id="tocsorganizations-api_modifyorganizationrequest"></a>
+<a id="schemaorganizations_modifyorganizationrequest"></a>
+<a id="schema_organizations_ModifyOrganizationRequest"></a>
+<a id="tocSorganizations_modifyorganizationrequest"></a>
+<a id="tocsorganizations_modifyorganizationrequest"></a>
 
 ```json
 {
@@ -722555,12 +730855,12 @@ Organization Member ID
 |name|string|false|none|The Organization name, limited to 65 UTF-8 bytes. An omitted, empty, or unchanged value is a no-op.|
 |parent_id|object|false|none|The current parent Organization ID. A different value is rejected; this endpoint cannot move an Organization.|
 
-<h2 id="tocS_organizations-api_ModifyProfileRequest">organizations-api_ModifyProfileRequest</h2>
+<h2 id="tocS_organizations_ModifyProfileRequest">organizations_ModifyProfileRequest</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_modifyprofilerequest"></a>
-<a id="schema_organizations-api_ModifyProfileRequest"></a>
-<a id="tocSorganizations-api_modifyprofilerequest"></a>
-<a id="tocsorganizations-api_modifyprofilerequest"></a>
+<a id="schemaorganizations_modifyprofilerequest"></a>
+<a id="schema_organizations_ModifyProfileRequest"></a>
+<a id="tocSorganizations_modifyprofilerequest"></a>
+<a id="tocsorganizations_modifyprofilerequest"></a>
 
 ```json
 {
@@ -722585,12 +730885,12 @@ one of business name, address, phone, or email must be non-empty.
 |business_phone|string \| null|false|none|none|
 |external_metadata|string \| null|false|none|none|
 
-<h2 id="tocS_organizations-api_MoveAccountResult">organizations-api_MoveAccountResult</h2>
+<h2 id="tocS_organizations_MoveAccountResult">organizations_MoveAccountResult</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_moveaccountresult"></a>
-<a id="schema_organizations-api_MoveAccountResult"></a>
-<a id="tocSorganizations-api_moveaccountresult"></a>
-<a id="tocsorganizations-api_moveaccountresult"></a>
+<a id="schemaorganizations_moveaccountresult"></a>
+<a id="schema_organizations_MoveAccountResult"></a>
+<a id="tocSorganizations_moveaccountresult"></a>
+<a id="tocsorganizations_moveaccountresult"></a>
 
 ```json
 {
@@ -722608,12 +730908,12 @@ one of business name, address, phone, or email must be non-empty.
 |destination_organization_id|string|true|none|none|
 |source_organization_id|string|true|none|Empty string when the account did not belong to an organization before the move.|
 
-<h2 id="tocS_organizations-api_Organization">organizations-api_Organization</h2>
+<h2 id="tocS_organizations_Organization">organizations_Organization</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_organization"></a>
-<a id="schema_organizations-api_Organization"></a>
-<a id="tocSorganizations-api_organization"></a>
-<a id="tocsorganizations-api_organization"></a>
+<a id="schemaorganizations_organization"></a>
+<a id="schema_organizations_Organization"></a>
+<a id="tocSorganizations_organization"></a>
+<a id="tocsorganizations_organization"></a>
 
 ```json
 {
@@ -722665,14 +730965,14 @@ References an Organization in the Cloudflare data model.
 |meta|object|true|read-only|none|
 |name|string|true|none|none|
 |parent|object|false|none|none|
-|profile|[organizations-api_Profile](#schemaorganizations-api_profile)|false|none|none|
+|profile|[organizations_Profile](#schemaorganizations_profile)|false|none|none|
 
-<h2 id="tocS_organizations-api_OrganizationFlags">organizations-api_OrganizationFlags</h2>
+<h2 id="tocS_organizations_OrganizationFlags">organizations_OrganizationFlags</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_organizationflags"></a>
-<a id="schema_organizations-api_OrganizationFlags"></a>
-<a id="tocSorganizations-api_organizationflags"></a>
-<a id="tocsorganizations-api_organizationflags"></a>
+<a id="schemaorganizations_organizationflags"></a>
+<a id="schema_organizations_OrganizationFlags"></a>
+<a id="tocSorganizations_organizationflags"></a>
+<a id="tocsorganizations_organizationflags"></a>
 
 ```json
 {
@@ -722702,23 +731002,23 @@ Enable features for Organizations.
 |member_management|string|true|none|none|
 |sub_org_creation|string|true|none|none|
 
-<h2 id="tocS_organizations-api_OrganizationID">organizations-api_OrganizationID</h2>
+<h2 id="tocS_organizations_OrganizationID">organizations_OrganizationID</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_organizationid"></a>
-<a id="schema_organizations-api_OrganizationID"></a>
-<a id="tocSorganizations-api_organizationid"></a>
-<a id="tocsorganizations-api_organizationid"></a>
+<a id="schemaorganizations_organizationid"></a>
+<a id="schema_organizations_OrganizationID"></a>
+<a id="tocSorganizations_organizationid"></a>
+<a id="tocsorganizations_organizationid"></a>
 
 ```json
 "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"
 ```
 
-<h2 id="tocS_organizations-api_OrganizationInviteMember">organizations-api_OrganizationInviteMember</h2>
+<h2 id="tocS_organizations_OrganizationInviteMember">organizations_OrganizationInviteMember</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_organizationinvitemember"></a>
-<a id="schema_organizations-api_OrganizationInviteMember"></a>
-<a id="tocSorganizations-api_organizationinvitemember"></a>
-<a id="tocsorganizations-api_organizationinvitemember"></a>
+<a id="schemaorganizations_organizationinvitemember"></a>
+<a id="schema_organizations_OrganizationInviteMember"></a>
+<a id="tocSorganizations_organizationinvitemember"></a>
+<a id="tocsorganizations_organizationinvitemember"></a>
 
 ```json
 {
@@ -722747,11 +731047,11 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |create_time|string(date-time)|true|none|none|
-|id|[organizations-api_MemberID](#schemaorganizations-api_memberid)|true|none|Organization Member ID|
+|id|[organizations_MemberID](#schemaorganizations_memberid)|true|none|Organization Member ID|
 |meta|object \| null|true|none|none|
 |status|string|true|none|none|
 |update_time|string(date-time)|true|none|none|
-|user|[organizations-api_MemberSubjectUser](#schemaorganizations-api_membersubjectuser)|true|none|none|
+|user|[organizations_MemberSubjectUser](#schemaorganizations_membersubjectuser)|true|none|none|
 
 #### Enumerated Values
 
@@ -722762,12 +731062,12 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |status|rejected|
 |status|canceled|
 
-<h2 id="tocS_organizations-api_PageTokenResultInfo">organizations-api_PageTokenResultInfo</h2>
+<h2 id="tocS_organizations_PageTokenResultInfo">organizations_PageTokenResultInfo</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_pagetokenresultinfo"></a>
-<a id="schema_organizations-api_PageTokenResultInfo"></a>
-<a id="tocSorganizations-api_pagetokenresultinfo"></a>
-<a id="tocsorganizations-api_pagetokenresultinfo"></a>
+<a id="schemaorganizations_pagetokenresultinfo"></a>
+<a id="schema_organizations_PageTokenResultInfo"></a>
+<a id="tocSorganizations_pagetokenresultinfo"></a>
+<a id="tocsorganizations_pagetokenresultinfo"></a>
 
 ```json
 {
@@ -722783,12 +731083,12 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |next_page_token|string|false|none|Use this opaque token in the next request to retrieve the<br>next page.<br><br>Parameters used to filter the retrieved list must remain in subsequent<br>requests with a page token.|
 |total_size|integer|false|none|Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.|
 
-<h2 id="tocS_organizations-api_Profile">organizations-api_Profile</h2>
+<h2 id="tocS_organizations_Profile">organizations_Profile</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_profile"></a>
-<a id="schema_organizations-api_Profile"></a>
-<a id="tocSorganizations-api_profile"></a>
-<a id="tocsorganizations-api_profile"></a>
+<a id="schemaorganizations_profile"></a>
+<a id="schema_organizations_Profile"></a>
+<a id="tocSorganizations_profile"></a>
+<a id="tocsorganizations_profile"></a>
 
 ```json
 {
@@ -722810,12 +731110,12 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |business_phone|string|true|none|none|
 |external_metadata|string|true|none|none|
 
-<h2 id="tocS_organizations-api_ProfileResponse">organizations-api_ProfileResponse</h2>
+<h2 id="tocS_organizations_ProfileResponse">organizations_ProfileResponse</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_profileresponse"></a>
-<a id="schema_organizations-api_ProfileResponse"></a>
-<a id="tocSorganizations-api_profileresponse"></a>
-<a id="tocsorganizations-api_profileresponse"></a>
+<a id="schemaorganizations_profileresponse"></a>
+<a id="schema_organizations_ProfileResponse"></a>
+<a id="tocSorganizations_profileresponse"></a>
+<a id="tocsorganizations_profileresponse"></a>
 
 ```json
 {
@@ -722842,8 +731142,8 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |errors|[object]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|result|[organizations-api_Profile](#schemaorganizations-api_profile)|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|result|[organizations_Profile](#schemaorganizations_profile)|true|none|none|
 |success|boolean|true|none|none|
 
 #### Enumerated Values
@@ -722852,12 +731152,12 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |---|---|
 |success|true|
 
-<h2 id="tocS_organizations-api_TenantUnit">organizations-api_TenantUnit</h2>
+<h2 id="tocS_organizations_TenantUnit">organizations_TenantUnit</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_tenantunit"></a>
-<a id="schema_organizations-api_TenantUnit"></a>
-<a id="tocSorganizations-api_tenantunit"></a>
-<a id="tocsorganizations-api_tenantunit"></a>
+<a id="schemaorganizations_tenantunit"></a>
+<a id="schema_organizations_TenantUnit"></a>
+<a id="tocSorganizations_tenantunit"></a>
+<a id="tocsorganizations_tenantunit"></a>
 
 ```json
 {
@@ -722879,18 +731179,18 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|unit_memberships|[[organizations-api_TenantUnitMembership](#schemaorganizations-api_tenantunitmembership)]|true|none|none|
+|unit_memberships|[[organizations_TenantUnitMembership](#schemaorganizations_tenantunitmembership)]|true|none|none|
 |unit_metadata|object|true|none|none|
 |unit_name|string|true|none|none|
 |unit_status|string|true|none|none|
 |unit_tag|string|true|none|none|
 
-<h2 id="tocS_organizations-api_TenantUnitMembership">organizations-api_TenantUnitMembership</h2>
+<h2 id="tocS_organizations_TenantUnitMembership">organizations_TenantUnitMembership</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_tenantunitmembership"></a>
-<a id="schema_organizations-api_TenantUnitMembership"></a>
-<a id="tocSorganizations-api_tenantunitmembership"></a>
-<a id="tocsorganizations-api_tenantunitmembership"></a>
+<a id="schemaorganizations_tenantunitmembership"></a>
+<a id="schema_organizations_TenantUnitMembership"></a>
+<a id="tocSorganizations_tenantunitmembership"></a>
+<a id="tocsorganizations_tenantunitmembership"></a>
 
 ```json
 {
@@ -722908,12 +731208,12 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |member_status|string|true|none|none|
 |member_tag|string|true|none|none|
 
-<h2 id="tocS_organizations-api_UserTenantAllocation">organizations-api_UserTenantAllocation</h2>
+<h2 id="tocS_organizations_UserTenantAllocation">organizations_UserTenantAllocation</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_usertenantallocation"></a>
-<a id="schema_organizations-api_UserTenantAllocation"></a>
-<a id="tocSorganizations-api_usertenantallocation"></a>
-<a id="tocsorganizations-api_usertenantallocation"></a>
+<a id="schemaorganizations_usertenantallocation"></a>
+<a id="schema_organizations_UserTenantAllocation"></a>
+<a id="tocSorganizations_usertenantallocation"></a>
+<a id="tocsorganizations_usertenantallocation"></a>
 
 ```json
 {
@@ -722927,14 +731227,14 @@ user ID and email; name, two-factor status, and timestamps contain placeholder v
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|true|none|none|
-|value|[organizations-api_UserTenantAllocationValue](#schemaorganizations-api_usertenantallocationvalue)|true|none|none|
+|value|[organizations_UserTenantAllocationValue](#schemaorganizations_usertenantallocationvalue)|true|none|none|
 
-<h2 id="tocS_organizations-api_UserTenantAllocationValue">organizations-api_UserTenantAllocationValue</h2>
+<h2 id="tocS_organizations_UserTenantAllocationValue">organizations_UserTenantAllocationValue</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_usertenantallocationvalue"></a>
-<a id="schema_organizations-api_UserTenantAllocationValue"></a>
-<a id="tocSorganizations-api_usertenantallocationvalue"></a>
-<a id="tocsorganizations-api_usertenantallocationvalue"></a>
+<a id="schemaorganizations_usertenantallocationvalue"></a>
+<a id="schema_organizations_UserTenantAllocationValue"></a>
+<a id="tocSorganizations_usertenantallocationvalue"></a>
+<a id="tocsorganizations_usertenantallocationvalue"></a>
 
 ```json
 true
@@ -722948,14 +731248,14 @@ true
 |*anyOf*|number|false|none|none|
 |*anyOf*|string|false|none|none|
 |*anyOf*|object \| null|false|none|none|
-|*anyOf*|[[organizations-api_UserTenantAllocationValue](#schemaorganizations-api_usertenantallocationvalue)]|false|none|none|
+|*anyOf*|[[organizations_UserTenantAllocationValue](#schemaorganizations_usertenantallocationvalue)]|false|none|none|
 
-<h2 id="tocS_organizations-api_UserTenantEntitlement">organizations-api_UserTenantEntitlement</h2>
+<h2 id="tocS_organizations_UserTenantEntitlement">organizations_UserTenantEntitlement</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_usertenantentitlement"></a>
-<a id="schema_organizations-api_UserTenantEntitlement"></a>
-<a id="tocSorganizations-api_usertenantentitlement"></a>
-<a id="tocsorganizations-api_usertenantentitlement"></a>
+<a id="schemaorganizations_usertenantentitlement"></a>
+<a id="schema_organizations_UserTenantEntitlement"></a>
+<a id="tocSorganizations_usertenantentitlement"></a>
+<a id="tocsorganizations_usertenantentitlement"></a>
 
 ```json
 {
@@ -722973,15 +731273,15 @@ true
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|allocation|[organizations-api_UserTenantAllocation](#schemaorganizations-api_usertenantallocation)|true|none|none|
-|feature|[organizations-api_Feature](#schemaorganizations-api_feature)|true|none|none|
+|allocation|[organizations_UserTenantAllocation](#schemaorganizations_usertenantallocation)|true|none|none|
+|feature|[organizations_Feature](#schemaorganizations_feature)|true|none|none|
 
-<h2 id="tocS_organizations-api_V4ErrorResponse">organizations-api_V4ErrorResponse</h2>
+<h2 id="tocS_organizations_V4ErrorResponse">organizations_V4ErrorResponse</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_v4errorresponse"></a>
-<a id="schema_organizations-api_V4ErrorResponse"></a>
-<a id="tocSorganizations-api_v4errorresponse"></a>
-<a id="tocsorganizations-api_v4errorresponse"></a>
+<a id="schemaorganizations_v4errorresponse"></a>
+<a id="schema_organizations_V4ErrorResponse"></a>
+<a id="tocSorganizations_v4errorresponse"></a>
+<a id="tocsorganizations_v4errorresponse"></a>
 
 ```json
 {
@@ -723006,8 +731306,8 @@ true
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|errors|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
-|messages|[[organizations-api_V4Message](#schemaorganizations-api_v4message)]|true|none|none|
+|errors|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
+|messages|[[organizations_V4Message](#schemaorganizations_v4message)]|true|none|none|
 |result|object \| null|false|none|none|
 |success|boolean|true|none|none|
 
@@ -723017,12 +731317,12 @@ true
 |---|---|
 |success|false|
 
-<h2 id="tocS_organizations-api_V4Message">organizations-api_V4Message</h2>
+<h2 id="tocS_organizations_V4Message">organizations_V4Message</h2>
 <!-- backwards compatibility -->
-<a id="schemaorganizations-api_v4message"></a>
-<a id="schema_organizations-api_V4Message"></a>
-<a id="tocSorganizations-api_v4message"></a>
-<a id="tocsorganizations-api_v4message"></a>
+<a id="schemaorganizations_v4message"></a>
+<a id="schema_organizations_V4Message"></a>
+<a id="tocSorganizations_v4message"></a>
+<a id="tocsorganizations_v4message"></a>
 
 ```json
 {
@@ -738387,6 +746687,7 @@ Cumulative latency distribution (milliseconds-based thresholds).
     "storage_config": {
       "type": "aws",
       "access_key": "string",
+      "account_id": "string",
       "auth_method": "KEY",
       "bucket": "string",
       "host": "string",
@@ -741180,6 +749481,7 @@ Plugin configuration keyed by plugin UUID.
   "storage_config": {
     "type": "aws",
     "access_key": "string",
+    "account_id": "string",
     "auth_method": "KEY",
     "bucket": "string",
     "host": "string",
@@ -741233,6 +749535,7 @@ Recording Configurations to be used for this meeting. This level of configs take
 {
   "type": "aws",
   "access_key": "string",
+  "account_id": "string",
   "auth_method": "KEY",
   "bucket": "string",
   "host": "string",
@@ -741251,6 +749554,7 @@ Recording Configurations to be used for this meeting. This level of configs take
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |access_key|string|false|write-only|Access key of the storage medium. Access key is not required for the `gcs` storage media type.<br><br>Note that this field is not readable by clients, only writeable.|
+|account_id|string|false|none|Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage.|
 |auth_method|string|false|none|Authentication method used for "sftp" type storage medium<br>|
 |bucket|string|true|none|Name of the storage medium's bucket.|
 |host|string|false|none|SSH destination server host for SFTP type storage medium|
@@ -741281,6 +749585,8 @@ Recording Configurations to be used for this meeting. This level of configs take
 |auth_method|string|true|none|none|
 |*oneOf*|object|false|none|none|
 |auth_method|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
 
 #### Enumerated Values
 
@@ -741293,6 +749599,7 @@ Recording Configurations to be used for this meeting. This level of configs take
 |type|digitalocean|
 |type|gcs|
 |type|sftp|
+|type|cloudflare|
 |type|gcs|
 |type|aws|
 |type|azure|
@@ -741300,6 +749607,7 @@ Recording Configurations to be used for this meeting. This level of configs take
 |type|sftp|
 |auth_method|KEY|
 |auth_method|PASSWORD|
+|type|cloudflare|
 
 <h2 id="tocS_realtimekit_SummarizationConfig">realtimekit_SummarizationConfig</h2>
 <!-- backwards compatibility -->
@@ -750362,6 +758670,1036 @@ Enum for access_application_policy resource type.
 ```
 
 Enum for base zone-level resource types (those with no extra required fields).
+
+<h2 id="tocS_risk-scoring_Behavior">risk-scoring_Behavior</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_behavior"></a>
+<a id="schema_risk-scoring_Behavior"></a>
+<a id="tocSrisk-scoring_behavior"></a>
+<a id="tocsrisk-scoring_behavior"></a>
+
+```json
+{
+  "description": "A user signed in from two locations that are too far apart for the time between them.",
+  "enabled": true,
+  "name": "Impossible travel",
+  "points": 85,
+  "risk_level": "info"
+}
+```
+
+A risk behavior and its configuration.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|description|string|true|none|Explains what the behavior detects.|
+|enabled|boolean|true|none|Whether the behavior counts toward the risk score.|
+|name|string|true|none|Display name of the behavior.|
+|points|[risk-scoring_Points](#schemarisk-scoring_points)|true|none|Risk score points of a behavior.|
+|risk_level|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|true|none|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|risk_level|info|
+|risk_level|low|
+|risk_level|medium|
+|risk_level|high|
+
+<h2 id="tocS_risk-scoring_BehaviorResponse">risk-scoring_BehaviorResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_behaviorresponse"></a>
+<a id="schema_risk-scoring_BehaviorResponse"></a>
+<a id="tocSrisk-scoring_behaviorresponse"></a>
+<a id="tocsrisk-scoring_behaviorresponse"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "description": "A user signed in from two locations that are too far apart for the time between them.",
+    "enabled": true,
+    "name": "Impossible travel",
+    "points": 85,
+    "risk_level": "info"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[risk-scoring_Behavior](#schemarisk-scoring_behavior)|false|none|A risk behavior and its configuration.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_Behaviors">risk-scoring_Behaviors</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_behaviors"></a>
+<a id="schema_risk-scoring_Behaviors"></a>
+<a id="tocSrisk-scoring_behaviors"></a>
+<a id="tocsrisk-scoring_behaviors"></a>
+
+```json
+{
+  "behaviors": {
+    "property1": {
+      "description": "A user signed in from two locations that are too far apart for the time between them.",
+      "enabled": true,
+      "name": "Impossible travel",
+      "points": 85,
+      "risk_level": "info"
+    },
+    "property2": {
+      "description": "A user signed in from two locations that are too far apart for the time between them.",
+      "enabled": true,
+      "name": "Impossible travel",
+      "points": 85,
+      "risk_level": "info"
+    }
+  }
+}
+```
+
+Risk behaviors, keyed by behavior ID.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|behaviors|object|true|none|Risk behaviors, keyed by behavior ID.|
+
+<h2 id="tocS_risk-scoring_BehaviorsResponse">risk-scoring_BehaviorsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_behaviorsresponse"></a>
+<a id="schema_risk-scoring_BehaviorsResponse"></a>
+<a id="tocSrisk-scoring_behaviorsresponse"></a>
+<a id="tocsrisk-scoring_behaviorsresponse"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "behaviors": {
+      "property1": {
+        "description": "A user signed in from two locations that are too far apart for the time between them.",
+        "enabled": true,
+        "name": "Impossible travel",
+        "points": 85,
+        "risk_level": "info"
+      },
+      "property2": {
+        "description": "A user signed in from two locations that are too far apart for the time between them.",
+        "enabled": true,
+        "name": "Impossible travel",
+        "points": 85,
+        "risk_level": "info"
+      }
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[risk-scoring_Behaviors](#schemarisk-scoring_behaviors)|false|none|Risk behaviors, keyed by behavior ID.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_DlpBehaviorConfig">risk-scoring_DlpBehaviorConfig</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_dlpbehaviorconfig"></a>
+<a id="schema_risk-scoring_DlpBehaviorConfig"></a>
+<a id="tocSrisk-scoring_dlpbehaviorconfig"></a>
+<a id="tocsrisk-scoring_dlpbehaviorconfig"></a>
+
+```json
+{
+  "duration_secs": 3600,
+  "hits": 15
+}
+```
+
+DLP configuration of the high_dlp behavior.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|duration_secs|integer(int64)|true|none|Rolling window in seconds, from 60 to 172800.|
+|hits|integer(int64)|true|none|Number of DLP policy matches that triggers the behavior.|
+
+<h2 id="tocS_risk-scoring_Empty">risk-scoring_Empty</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_empty"></a>
+<a id="schema_risk-scoring_Empty"></a>
+<a id="tocSrisk-scoring_empty"></a>
+<a id="tocsrisk-scoring_empty"></a>
+
+```json
+{}
+```
+
+Empty result.
+
+<h2 id="tocS_risk-scoring_EmptyResponse">risk-scoring_EmptyResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_emptyresponse"></a>
+<a id="schema_risk-scoring_EmptyResponse"></a>
+<a id="tocSrisk-scoring_emptyresponse"></a>
+<a id="tocsrisk-scoring_emptyresponse"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[risk-scoring_Empty](#schemarisk-scoring_empty)|false|none|Empty result.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_HighDlpBehavior">risk-scoring_HighDlpBehavior</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_highdlpbehavior"></a>
+<a id="schema_risk-scoring_HighDlpBehavior"></a>
+<a id="tocSrisk-scoring_highdlpbehavior"></a>
+<a id="tocsrisk-scoring_highdlpbehavior"></a>
+
+```json
+{
+  "config": {
+    "duration_secs": 3600,
+    "hits": 15
+  },
+  "description": "string",
+  "enabled": true,
+  "name": "High number of DLP policies triggered",
+  "points": 85,
+  "risk_level": "info"
+}
+```
+
+The high_dlp risk behavior and its DLP configuration.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|config|[risk-scoring_DlpBehaviorConfig](#schemarisk-scoring_dlpbehaviorconfig)|true|none|DLP configuration of the high_dlp behavior.|
+|description|string|true|none|Explains what the behavior detects.|
+|enabled|boolean|true|none|Whether the behavior counts toward the risk score.|
+|name|string|true|none|Display name of the behavior.|
+|points|[risk-scoring_Points](#schemarisk-scoring_points)|true|none|Risk score points of a behavior.|
+|risk_level|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|true|none|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|risk_level|info|
+|risk_level|low|
+|risk_level|medium|
+|risk_level|high|
+
+<h2 id="tocS_risk-scoring_HighDlpBehaviorResponse">risk-scoring_HighDlpBehaviorResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_highdlpbehaviorresponse"></a>
+<a id="schema_risk-scoring_HighDlpBehaviorResponse"></a>
+<a id="tocSrisk-scoring_highdlpbehaviorresponse"></a>
+<a id="tocsrisk-scoring_highdlpbehaviorresponse"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "config": {
+      "duration_secs": 3600,
+      "hits": 15
+    },
+    "description": "string",
+    "enabled": true,
+    "name": "High number of DLP policies triggered",
+    "points": 85,
+    "risk_level": "info"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[risk-scoring_HighDlpBehavior](#schemarisk-scoring_highdlpbehavior)|false|none|The high_dlp risk behavior and its DLP configuration.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_MaxRiskLevel">risk-scoring_MaxRiskLevel</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_maxrisklevel"></a>
+<a id="schema_risk-scoring_MaxRiskLevel"></a>
+<a id="tocSrisk-scoring_maxrisklevel"></a>
+<a id="tocsrisk-scoring_maxrisklevel"></a>
+
+```json
+"unset"
+```
+
+Highest risk level. The value is unset when no event maps to a configured behavior.
+
+<h2 id="tocS_risk-scoring_Points">risk-scoring_Points</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_points"></a>
+<a id="schema_risk-scoring_Points"></a>
+<a id="tocSrisk-scoring_points"></a>
+<a id="tocsrisk-scoring_points"></a>
+
+```json
+85
+```
+
+Risk score points of a behavior.
+
+<h2 id="tocS_risk-scoring_ResultInfo">risk-scoring_ResultInfo</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_resultinfo"></a>
+<a id="schema_risk-scoring_ResultInfo"></a>
+<a id="tocSrisk-scoring_resultinfo"></a>
+<a id="tocsrisk-scoring_resultinfo"></a>
+
+```json
+{
+  "count": 25,
+  "page": 1,
+  "per_page": 25,
+  "total_count": 2000
+}
+```
+
+Pagination information. The server always returns every field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|true|none|Number of results on this page.|
+|page|integer|true|none|Current page within the paginated list of results.|
+|per_page|integer|true|none|Number of results per page.|
+|total_count|integer|true|none|Total number of results that match the request.|
+
+<h2 id="tocS_risk-scoring_RiskEvent">risk-scoring_RiskEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_riskevent"></a>
+<a id="schema_risk-scoring_RiskEvent"></a>
+<a id="tocSrisk-scoring_riskevent"></a>
+<a id="tocsrisk-scoring_riskevent"></a>
+
+```json
+{
+  "event_details": {},
+  "id": "high_dlp",
+  "name": "High number of DLP policies triggered",
+  "points": 85,
+  "risk_level": "info",
+  "timestamp": "2026-04-08T13:48:01Z"
+}
+```
+
+One risk event of a user.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|event_details|object|false|none|Details of the event. The fields depend on the behavior. The server omits the field when the details are not valid JSON.|
+|id|string|true|none|ID of the behavior that caused the event.|
+|name|string|true|none|Name of the behavior that caused the event.|
+|points|[risk-scoring_Points](#schemarisk-scoring_points)|true|none|Risk score points of a behavior.|
+|risk_level|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|true|none|Risk level of a behavior or an event.|
+|timestamp|string(date-time)|true|none|Time of the event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|risk_level|info|
+|risk_level|low|
+|risk_level|medium|
+|risk_level|high|
+
+<h2 id="tocS_risk-scoring_RiskEventCluster">risk-scoring_RiskEventCluster</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_riskeventcluster"></a>
+<a id="schema_risk-scoring_RiskEventCluster"></a>
+<a id="tocSrisk-scoring_riskeventcluster"></a>
+<a id="tocsrisk-scoring_riskeventcluster"></a>
+
+```json
+{
+  "end_time": "1970-01-01T00:00:00Z",
+  "event_count": 0,
+  "events": [
+    {
+      "event_details": {},
+      "id": "high_dlp",
+      "name": "High number of DLP policies triggered",
+      "points": 85,
+      "risk_level": "info",
+      "timestamp": "2026-04-08T13:48:01Z"
+    }
+  ],
+  "first_event_time": "1970-01-01T00:00:00Z",
+  "highest_risk_level": "unset",
+  "last_event_time": "1970-01-01T00:00:00Z",
+  "points": 0,
+  "start_time": "1970-01-01T00:00:00Z"
+}
+```
+
+The risk events of one user on one calendar day.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|end_time|string(date-time)|true|none|End of the calendar day of the cluster, in the requested time zone.|
+|event_count|integer|true|none|Number of events in the cluster.|
+|events|[[risk-scoring_RiskEvent](#schemarisk-scoring_riskevent)]|true|none|At most 25 events of the cluster, oldest first.|
+|first_event_time|string(date-time)|true|none|Time of the first event in the cluster.|
+|highest_risk_level|[risk-scoring_MaxRiskLevel](#schemarisk-scoring_maxrisklevel)|true|none|Highest risk level. The value is unset when no event maps to a configured behavior.|
+|last_event_time|string(date-time)|true|none|Time of the last event in the cluster.|
+|points|integer|true|none|Sum of the points of all events in the cluster.|
+|start_time|string(date-time)|true|none|Start of the calendar day of the cluster, in the requested time zone.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|highest_risk_level|unset|
+|highest_risk_level|info|
+|highest_risk_level|low|
+|highest_risk_level|medium|
+|highest_risk_level|high|
+
+<h2 id="tocS_risk-scoring_RiskEventClusters">risk-scoring_RiskEventClusters</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_riskeventclusters"></a>
+<a id="schema_risk-scoring_RiskEventClusters"></a>
+<a id="tocSrisk-scoring_riskeventclusters"></a>
+<a id="tocsrisk-scoring_riskeventclusters"></a>
+
+```json
+{
+  "clusters": [
+    {
+      "end_time": "1970-01-01T00:00:00Z",
+      "event_count": 0,
+      "events": [
+        {
+          "event_details": {},
+          "id": "high_dlp",
+          "name": "High number of DLP policies triggered",
+          "points": 85,
+          "risk_level": "info",
+          "timestamp": "2026-04-08T13:48:01Z"
+        }
+      ],
+      "first_event_time": "1970-01-01T00:00:00Z",
+      "highest_risk_level": "unset",
+      "last_event_time": "1970-01-01T00:00:00Z",
+      "points": 0,
+      "start_time": "1970-01-01T00:00:00Z"
+    }
+  ],
+  "email": "alice@example.com",
+  "last_reset_time": "1970-01-01T00:00:00Z",
+  "name": "Alice Johnson",
+  "range_event_count": 0,
+  "risk_level": "info"
+}
+```
+
+Risk level, last reset time, and daily risk event clusters of one user.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|clusters|[[risk-scoring_RiskEventCluster](#schemarisk-scoring_riskeventcluster)]|true|none|Daily risk event clusters on this page.|
+|email|string|true|none|Email address of the user.|
+|last_reset_time|string(date-time) \| null|true|none|Time of the last risk score reset of the user. The value is null when the score was never reset.|
+|name|string|true|none|Name of the user.|
+|range_event_count|integer|true|none|Number of events in the requested time range.|
+|risk_level|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|false|none|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|risk_level|info|
+|risk_level|low|
+|risk_level|medium|
+|risk_level|high|
+
+<h2 id="tocS_risk-scoring_RiskEventClustersResponse">risk-scoring_RiskEventClustersResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_riskeventclustersresponse"></a>
+<a id="schema_risk-scoring_RiskEventClustersResponse"></a>
+<a id="tocSrisk-scoring_riskeventclustersresponse"></a>
+<a id="tocsrisk-scoring_riskeventclustersresponse"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "clusters": [
+      {
+        "end_time": "1970-01-01T00:00:00Z",
+        "event_count": 0,
+        "events": [
+          {
+            "event_details": {},
+            "id": "high_dlp",
+            "name": "High number of DLP policies triggered",
+            "points": 85,
+            "risk_level": "info",
+            "timestamp": "2026-04-08T13:48:01Z"
+          }
+        ],
+        "first_event_time": "1970-01-01T00:00:00Z",
+        "highest_risk_level": "unset",
+        "last_event_time": "1970-01-01T00:00:00Z",
+        "points": 0,
+        "start_time": "1970-01-01T00:00:00Z"
+      }
+    ],
+    "email": "alice@example.com",
+    "last_reset_time": "1970-01-01T00:00:00Z",
+    "name": "Alice Johnson",
+    "range_event_count": 0,
+    "risk_level": "info"
+  },
+  "result_info": {
+    "count": 25,
+    "page": 1,
+    "per_page": 25,
+    "total_count": 2000
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[risk-scoring_RiskEventClusters](#schemarisk-scoring_riskeventclusters)|false|none|Risk level, last reset time, and daily risk event clusters of one user.|
+|result_info|[risk-scoring_ResultInfo](#schemarisk-scoring_resultinfo)|false|none|Pagination information. The server always returns every field.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_RiskEvents">risk-scoring_RiskEvents</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_riskevents"></a>
+<a id="schema_risk-scoring_RiskEvents"></a>
+<a id="tocSrisk-scoring_riskevents"></a>
+<a id="tocsrisk-scoring_riskevents"></a>
+
+```json
+{
+  "email": "jdoe@example.com",
+  "events": [
+    {
+      "event_details": {},
+      "id": "high_dlp",
+      "name": "High number of DLP policies triggered",
+      "points": 85,
+      "risk_level": "info",
+      "timestamp": "2026-04-08T13:48:01Z"
+    }
+  ],
+  "last_reset_time": "1970-01-01T00:00:00Z",
+  "name": "John Doe",
+  "risk_level": "info"
+}
+```
+
+Risk level, last reset time, and risk events of one user.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|email|string|true|none|Email address of the user.|
+|events|[[risk-scoring_RiskEvent](#schemarisk-scoring_riskevent)]|true|none|Risk events of the user on this page.|
+|last_reset_time|string(date-time) \| null|true|none|Time of the last risk score reset of the user. The value is null when the score was never reset.|
+|name|string|true|none|Name of the user.|
+|risk_level|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|false|none|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|risk_level|info|
+|risk_level|low|
+|risk_level|medium|
+|risk_level|high|
+
+<h2 id="tocS_risk-scoring_RiskEventsResponse">risk-scoring_RiskEventsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_riskeventsresponse"></a>
+<a id="schema_risk-scoring_RiskEventsResponse"></a>
+<a id="tocSrisk-scoring_riskeventsresponse"></a>
+<a id="tocsrisk-scoring_riskeventsresponse"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "email": "jdoe@example.com",
+    "events": [
+      {
+        "event_details": {},
+        "id": "high_dlp",
+        "name": "High number of DLP policies triggered",
+        "points": 85,
+        "risk_level": "info",
+        "timestamp": "2026-04-08T13:48:01Z"
+      }
+    ],
+    "last_reset_time": "1970-01-01T00:00:00Z",
+    "name": "John Doe",
+    "risk_level": "info"
+  },
+  "result_info": {
+    "count": 25,
+    "page": 1,
+    "per_page": 25,
+    "total_count": 2000
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[risk-scoring_RiskEvents](#schemarisk-scoring_riskevents)|false|none|Risk level, last reset time, and risk events of one user.|
+|result_info|[risk-scoring_ResultInfo](#schemarisk-scoring_resultinfo)|false|none|Pagination information. The server always returns every field.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_RiskLevel">risk-scoring_RiskLevel</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_risklevel"></a>
+<a id="schema_risk-scoring_RiskLevel"></a>
+<a id="tocSrisk-scoring_risklevel"></a>
+<a id="tocsrisk-scoring_risklevel"></a>
+
+```json
+"info"
+```
+
+Risk level of a behavior or an event.
+
+<h2 id="tocS_risk-scoring_RiskSummary">risk-scoring_RiskSummary</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_risksummary"></a>
+<a id="schema_risk-scoring_RiskSummary"></a>
+<a id="tocSrisk-scoring_risksummary"></a>
+<a id="tocsrisk-scoring_risksummary"></a>
+
+```json
+{
+  "users": [
+    {
+      "email": "string",
+      "event_count": 0,
+      "last_event": "1970-01-01T00:00:00Z",
+      "max_risk_level": "unset",
+      "name": "string",
+      "user_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+    }
+  ]
+}
+```
+
+Risk summary of the users in an account.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|users|[[risk-scoring_UserRiskInfo](#schemarisk-scoring_userriskinfo)]|true|none|Users on this page, with their risk summary.|
+
+<h2 id="tocS_risk-scoring_RiskSummaryResponse">risk-scoring_RiskSummaryResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_risksummaryresponse"></a>
+<a id="schema_risk-scoring_RiskSummaryResponse"></a>
+<a id="tocSrisk-scoring_risksummaryresponse"></a>
+<a id="tocsrisk-scoring_risksummaryresponse"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "users": [
+      {
+        "email": "string",
+        "event_count": 0,
+        "last_event": "1970-01-01T00:00:00Z",
+        "max_risk_level": "unset",
+        "name": "string",
+        "user_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+      }
+    ]
+  },
+  "result_info": {
+    "count": 25,
+    "page": 1,
+    "per_page": 25,
+    "total_count": 2000
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+|result|[risk-scoring_RiskSummary](#schemarisk-scoring_risksummary)|false|none|Risk summary of the users in an account.|
+|result_info|[risk-scoring_ResultInfo](#schemarisk-scoring_resultinfo)|false|none|Pagination information. The server always returns every field.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_UpdateBehavior">risk-scoring_UpdateBehavior</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_updatebehavior"></a>
+<a id="schema_risk-scoring_UpdateBehavior"></a>
+<a id="tocSrisk-scoring_updatebehavior"></a>
+<a id="tocsrisk-scoring_updatebehavior"></a>
+
+```json
+{
+  "enabled": true,
+  "points": 50,
+  "risk_level": "info"
+}
+```
+
+Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,
+points must be in the range of risk_level. When you supply only one, the server derives the
+other.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|enabled|boolean|true|none|Whether the behavior counts toward the risk score.|
+|points|integer \| null|false|none|Risk score points of the behavior. A null value is the same as an omitted value.|
+|risk_level|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|false|none|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|risk_level|info|
+|risk_level|low|
+|risk_level|medium|
+|risk_level|high|
+
+<h2 id="tocS_risk-scoring_UpdateBehaviors">risk-scoring_UpdateBehaviors</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_updatebehaviors"></a>
+<a id="schema_risk-scoring_UpdateBehaviors"></a>
+<a id="tocSrisk-scoring_updatebehaviors"></a>
+<a id="tocsrisk-scoring_updatebehaviors"></a>
+
+```json
+{
+  "behaviors": {
+    "property1": {
+      "enabled": true,
+      "points": 50,
+      "risk_level": "info"
+    },
+    "property2": {
+      "enabled": true,
+      "points": 50,
+      "risk_level": "info"
+    }
+  }
+}
+```
+
+Settings for one or more risk behaviors, keyed by behavior ID.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|behaviors|object|true|none|Settings for each behavior to update, keyed by behavior ID.|
+
+<h2 id="tocS_risk-scoring_UpdateHighDlpBehavior">risk-scoring_UpdateHighDlpBehavior</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_updatehighdlpbehavior"></a>
+<a id="schema_risk-scoring_UpdateHighDlpBehavior"></a>
+<a id="tocSrisk-scoring_updatehighdlpbehavior"></a>
+<a id="tocsrisk-scoring_updatehighdlpbehavior"></a>
+
+```json
+{
+  "config": {
+    "duration_secs": 3600,
+    "hits": 15
+  },
+  "enabled": true,
+  "points": 1,
+  "risk_level": "info"
+}
+```
+
+Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply
+both, points must be in the range of risk_level. An omitted or null config keeps the stored
+configuration.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|config|object \| null|false|none|DLP configuration of the behavior. A null value is the same as an omitted value.|
+|enabled|boolean|true|none|Whether the behavior counts toward the risk score.|
+|points|integer \| null|false|none|Risk score points of the behavior. A null value is the same as an omitted value.|
+|risk_level|[risk-scoring_RiskLevel](#schemarisk-scoring_risklevel)|false|none|Risk level of a behavior or an event.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|risk_level|info|
+|risk_level|low|
+|risk_level|medium|
+|risk_level|high|
+
+<h2 id="tocS_risk-scoring_UserRiskInfo">risk-scoring_UserRiskInfo</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_userriskinfo"></a>
+<a id="schema_risk-scoring_UserRiskInfo"></a>
+<a id="tocSrisk-scoring_userriskinfo"></a>
+<a id="tocsrisk-scoring_userriskinfo"></a>
+
+```json
+{
+  "email": "string",
+  "event_count": 0,
+  "last_event": "1970-01-01T00:00:00Z",
+  "max_risk_level": "unset",
+  "name": "string",
+  "user_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08"
+}
+```
+
+Risk summary of one user.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|email|string|true|none|Email address of the user.|
+|event_count|integer|true|none|Number of risk events of the user.|
+|last_event|string(date-time)|true|none|Time of the most recent risk event of the user.|
+|max_risk_level|[risk-scoring_MaxRiskLevel](#schemarisk-scoring_maxrisklevel)|true|none|Highest risk level. The value is unset when no event maps to a configured behavior.|
+|name|string|true|none|Name of the user.|
+|user_id|string(uuid)|true|none|User ID (UUID v4).|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|max_risk_level|unset|
+|max_risk_level|info|
+|max_risk_level|low|
+|max_risk_level|medium|
+|max_risk_level|high|
+
+<h2 id="tocS_risk-scoring_api-response-common">risk-scoring_api-response-common</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_api-response-common"></a>
+<a id="schema_risk-scoring_api-response-common"></a>
+<a id="tocSrisk-scoring_api-response-common"></a>
+<a id="tocsrisk-scoring_api-response-common"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_api-response-common-failure">risk-scoring_api-response-common-failure</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_api-response-common-failure"></a>
+<a id="schema_risk-scoring_api-response-common-failure"></a>
+<a id="tocSrisk-scoring_api-response-common-failure"></a>
+<a id="tocsrisk-scoring_api-response-common-failure"></a>
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|object|true|none|none|
+|messages|object|true|none|none|
+|result|object \| null|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|result|null|
+|success|false|
+
+<h2 id="tocS_risk-scoring_api-response-single">risk-scoring_api-response-single</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_api-response-single"></a>
+<a id="schema_risk-scoring_api-response-single"></a>
+<a id="tocSrisk-scoring_api-response-single"></a>
+<a id="tocsrisk-scoring_api-response-single"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|messages|[risk-scoring_messages](#schemarisk-scoring_messages)|true|none|none|
+|success|boolean|true|none|Whether the API call was successful.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_risk-scoring_messages">risk-scoring_messages</h2>
+<!-- backwards compatibility -->
+<a id="schemarisk-scoring_messages"></a>
+<a id="schema_risk-scoring_messages"></a>
+<a id="tocSrisk-scoring_messages"></a>
+<a id="tocsrisk-scoring_messages"></a>
+
+```json
+[]
+```
 
 <h2 id="tocS_rlanalytics_api-response-common-failure">rlanalytics_api-response-common-failure</h2>
 <!-- backwards compatibility -->
@@ -761205,6 +770543,9 @@ The sort order for the result set; sort fields must be included in `metrics` or 
     "name": "ssh.example.com",
     "type": "CNAME"
   },
+  "edge_alpn_protocols": [
+    "h2"
+  ],
   "edge_ips": {
     "connectivity": "all",
     "type": "dynamic"
@@ -761239,6 +770580,7 @@ The sort order for the result set; sort fields must be included in `metrics` or 
 |modified_on|[spectrum-config_modified](#schemaspectrum-config_modified)|true|read-only|When the Application was last modified.|
 |argo_smart_routing|[spectrum-config_argo_smart_routing](#schemaspectrum-config_argo_smart_routing)|false|none|Enables Argo Smart Routing for this application.<br>Notes: Only available for TCP or UDP applications with traffic_type set to "direct".|
 |dns|[spectrum-config_dns](#schemaspectrum-config_dns)|true|none|The name and type of DNS record for the Spectrum application.|
+|edge_alpn_protocols|[spectrum-config_edge_alpn_protocols](#schemaspectrum-config_edge_alpn_protocols)|false|none|ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.<br>Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.|
 |edge_ips|[spectrum-config_edge_ips](#schemaspectrum-config_edge_ips)|false|none|The anycast edge IP configuration for the hostname of this application.|
 |ip_firewall|[spectrum-config_ip_firewall](#schemaspectrum-config_ip_firewall)|false|none|Enables IP Access Rules for this application.<br>Notes: Only available for TCP applications.|
 |origin_direct|[spectrum-config_origin_direct](#schemaspectrum-config_origin_direct)|false|none|List of origin IP addresses. Array may contain multiple IP addresses for load balancing.|
@@ -761302,6 +770644,9 @@ The sort order for the result set; sort fields must be included in `metrics` or 
         "name": "ssh.example.com",
         "type": "CNAME"
       },
+      "edge_alpn_protocols": [
+        "h2"
+      ],
       "edge_ips": {
         "connectivity": "all",
         "type": "dynamic"
@@ -761366,6 +770711,9 @@ The sort order for the result set; sort fields must be included in `metrics` or 
       "name": "ssh.example.com",
       "type": "CNAME"
     },
+    "edge_alpn_protocols": [
+      "h2"
+    ],
     "edge_ips": {
       "connectivity": "all",
       "type": "dynamic"
@@ -761565,6 +770913,22 @@ The TTL of our resolution of your DNS record in seconds.
 ```
 
 The type of DNS record associated with the application.
+
+<h2 id="tocS_spectrum-config_edge_alpn_protocols">spectrum-config_edge_alpn_protocols</h2>
+<!-- backwards compatibility -->
+<a id="schemaspectrum-config_edge_alpn_protocols"></a>
+<a id="schema_spectrum-config_edge_alpn_protocols"></a>
+<a id="tocSspectrum-config_edge_alpn_protocols"></a>
+<a id="tocsspectrum-config_edge_alpn_protocols"></a>
+
+```json
+[
+  "h2"
+]
+```
+
+ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
 
 <h2 id="tocS_spectrum-config_edge_ips">spectrum-config_edge_ips</h2>
 <!-- backwards compatibility -->
@@ -761967,6 +771331,9 @@ Determines how data travels from the edge to your origin. When set to "direct", 
     "name": "ssh.example.com",
     "type": "CNAME"
   },
+  "edge_alpn_protocols": [
+    "h2"
+  ],
   "edge_ips": {
     "connectivity": "all",
     "type": "dynamic"
@@ -762781,6 +772148,116 @@ Controls Unique Transformations billing for the account.
 Enables Unique Transformations billing for the account.
 Note: once enabled, this setting cannot be set back to "off".
 
+<h2 id="tocS_speed_worker_script_name">speed_worker_script_name</h2>
+<!-- backwards compatibility -->
+<a id="schemaspeed_worker_script_name"></a>
+<a id="schema_speed_worker_script_name"></a>
+<a id="tocSspeed_worker_script_name"></a>
+<a id="tocsspeed_worker_script_name"></a>
+
+```json
+"my-worker"
+```
+
+Name of the Worker script.
+
+<h2 id="tocS_speed_worker_transformations">speed_worker_transformations</h2>
+<!-- backwards compatibility -->
+<a id="schemaspeed_worker_transformations"></a>
+<a id="schema_speed_worker_transformations"></a>
+<a id="tocSspeed_worker_transformations"></a>
+<a id="tocsspeed_worker_transformations"></a>
+
+```json
+{
+  "allowed_origins": [
+    "images.example.com"
+  ],
+  "enabled": true
+}
+```
+
+Controls `/cdn-cgi/image/` URL transformations for requests served by a Worker.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|allowed_origins|[speed_worker_transformations_allowed_origins](#schemaspeed_worker_transformations_allowed_origins)|false|none|Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,<br>`*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so<br>include the Worker's own hostname if it serves the images. Omit to allow only images from the<br>zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.<br>|
+|enabled|[speed_worker_transformations_enabled](#schemaspeed_worker_transformations_enabled)|true|none|Whether URL transformations are enabled for the Worker. Set to `false` to disable them,<br>overriding the zone-level setting.<br>|
+
+<h2 id="tocS_speed_worker_transformations_allowed_origins">speed_worker_transformations_allowed_origins</h2>
+<!-- backwards compatibility -->
+<a id="schemaspeed_worker_transformations_allowed_origins"></a>
+<a id="schema_speed_worker_transformations_allowed_origins"></a>
+<a id="tocSspeed_worker_transformations_allowed_origins"></a>
+<a id="tocsspeed_worker_transformations_allowed_origins"></a>
+
+```json
+[
+  "images.example.com"
+]
+```
+
+Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,
+`*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so
+include the Worker's own hostname if it serves the images. Omit to allow only images from the
+zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.
+
+<h2 id="tocS_speed_worker_transformations_deleted">speed_worker_transformations_deleted</h2>
+<!-- backwards compatibility -->
+<a id="schemaspeed_worker_transformations_deleted"></a>
+<a id="schema_speed_worker_transformations_deleted"></a>
+<a id="tocSspeed_worker_transformations_deleted"></a>
+<a id="tocsspeed_worker_transformations_deleted"></a>
+
+```json
+{}
+```
+
+Always `null`, as the zone-level settings now apply.
+
+<h2 id="tocS_speed_worker_transformations_enabled">speed_worker_transformations_enabled</h2>
+<!-- backwards compatibility -->
+<a id="schemaspeed_worker_transformations_enabled"></a>
+<a id="schema_speed_worker_transformations_enabled"></a>
+<a id="tocSspeed_worker_transformations_enabled"></a>
+<a id="tocsspeed_worker_transformations_enabled"></a>
+
+```json
+true
+```
+
+Whether URL transformations are enabled for the Worker. Set to `false` to disable them,
+overriding the zone-level setting.
+
+<h2 id="tocS_speed_worker_transformations_result">speed_worker_transformations_result</h2>
+<!-- backwards compatibility -->
+<a id="schemaspeed_worker_transformations_result"></a>
+<a id="schema_speed_worker_transformations_result"></a>
+<a id="tocSspeed_worker_transformations_result"></a>
+<a id="tocsspeed_worker_transformations_result"></a>
+
+```json
+{
+  "allowed_origins": [
+    "images.example.com"
+  ],
+  "enabled": true,
+  "id": "my-worker"
+}
+```
+
+The Worker's setting, or `null` when the zone-level settings apply.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|allowed_origins|[speed_worker_transformations_allowed_origins](#schemaspeed_worker_transformations_allowed_origins)|false|none|Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,<br>`*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so<br>include the Worker's own hostname if it serves the images. Omit to allow only images from the<br>zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.<br>|
+|enabled|[speed_worker_transformations_enabled](#schemaspeed_worker_transformations_enabled)|true|none|Whether URL transformations are enabled for the Worker. Set to `false` to disable them,<br>overriding the zone-level setting.<br>|
+|id|string|true|read-only|Name of the Worker script the setting applies to.|
+
 <h2 id="tocS_speed_zone_config_item">speed_zone_config_item</h2>
 <!-- backwards compatibility -->
 <a id="schemaspeed_zone_config_item"></a>
@@ -763192,6 +772669,7 @@ The status of a generated caption.
     "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
     "created": "2014-01-02T02:20:00Z",
     "creator": "creator-id_abcde12345",
+    "customerCode": "3rq1kvg6vb54mjjs",
     "duration": 0,
     "encodingMode": "default",
     "input": {
@@ -764261,12 +773739,12 @@ The language tag in BCP 47 format.
 
 The live input ID used to upload a video with Stream Live.
 
-<h2 id="tocS_stream_live_input2">stream_live_input2</h2>
+<h2 id="tocS_stream_live_input">stream_live_input</h2>
 <!-- backwards compatibility -->
-<a id="schemastream_live_input2"></a>
-<a id="schema_stream_live_input2"></a>
-<a id="tocSstream_live_input2"></a>
-<a id="tocsstream_live_input2"></a>
+<a id="schemastream_live_input"></a>
+<a id="schema_stream_live_input"></a>
+<a id="tocSstream_live_input"></a>
+<a id="tocsstream_live_input"></a>
 
 ```json
 {
@@ -764746,7 +774224,7 @@ Determines the amount of time a live input configured in `automatic` mode should
 |errors|[stream_messages](#schemastream_messages)|true|none|none|
 |messages|[stream_messages](#schemastream_messages)|true|none|none|
 |success|boolean|true|none|Whether the API call was successful.|
-|result|[stream_live_input2](#schemastream_live_input2)|false|none|Details about a live input.|
+|result|[stream_live_input](#schemastream_live_input)|false|none|Details about a live input.|
 
 #### Enumerated Values
 
@@ -765886,6 +775364,7 @@ Provides a fast, exact string match on the `name` key in the `meta` field.
       "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
       "created": "2014-01-02T02:20:00Z",
       "creator": "creator-id_abcde12345",
+      "customerCode": "3rq1kvg6vb54mjjs",
       "duration": 0,
       "encodingMode": "default",
       "input": {
@@ -765984,6 +775463,7 @@ Provides a fast, exact string match on the `name` key in the `meta` field.
     "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
     "created": "2014-01-02T02:20:00Z",
     "creator": "creator-id_abcde12345",
+    "customerCode": "3rq1kvg6vb54mjjs",
     "duration": 0,
     "encodingMode": "default",
     "input": {
@@ -766119,6 +775599,7 @@ Provides a fast, exact string match on the `name` key in the `meta` field.
   "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
   "created": "2014-01-02T02:20:00Z",
   "creator": "creator-id_abcde12345",
+  "customerCode": "3rq1kvg6vb54mjjs",
   "duration": 0,
   "encodingMode": "default",
   "input": {
@@ -766185,6 +775666,7 @@ Provides a fast, exact string match on the `name` key in the `meta` field.
 |clippedFrom|string|false|none|The unique identifier of the source video this video was clipped from.|
 |created|[stream_created](#schemastream_created)|false|none|The date and time the media item was created.|
 |creator|[stream_creator](#schemastream_creator)|false|none|A user-defined identifier for the media creator.|
+|customerCode|string|false|none|The account's unique customer code.|
 |duration|[stream_duration](#schemastream_duration)|false|none|The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.|
 |encodingMode|[stream_encodingMode](#schemastream_encodingmode)|false|none|Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.|
 |input|[stream_input](#schemastream_input)|false|none|none|
@@ -780999,6 +790481,157 @@ An optional description of the hostname route.
 
 If set, only list hostname routes with the given comment.
 
+<h2 id="tocS_tunnel_hostname_record">tunnel_hostname_record</h2>
+<!-- backwards compatibility -->
+<a id="schematunnel_hostname_record"></a>
+<a id="schema_tunnel_hostname_record"></a>
+<a id="tocStunnel_hostname_record"></a>
+<a id="tocstunnel_hostname_record"></a>
+
+```json
+{
+  "canonical": true,
+  "created_at": "2021-01-25T18:22:34.317854Z",
+  "hostname": "branch-office-1",
+  "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+  "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|canonical|[tunnel_hostname_record_canonical](#schematunnel_hostname_record_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
+|created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
+|hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|id|[tunnel_hostname_record_id](#schematunnel_hostname_record_id)|true|none|UUID of the tunnel hostname.|
+|tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
+
+<h2 id="tocS_tunnel_hostname_record_canonical">tunnel_hostname_record_canonical</h2>
+<!-- backwards compatibility -->
+<a id="schematunnel_hostname_record_canonical"></a>
+<a id="schema_tunnel_hostname_record_canonical"></a>
+<a id="tocStunnel_hostname_record_canonical"></a>
+<a id="tocstunnel_hostname_record_canonical"></a>
+
+```json
+true
+```
+
+Whether this is the canonical hostname for the tunnel.
+
+<h2 id="tocS_tunnel_hostname_record_id">tunnel_hostname_record_id</h2>
+<!-- backwards compatibility -->
+<a id="schematunnel_hostname_record_id"></a>
+<a id="schema_tunnel_hostname_record_id"></a>
+<a id="tocStunnel_hostname_record_id"></a>
+<a id="tocstunnel_hostname_record_id"></a>
+
+```json
+"6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8"
+```
+
+UUID of the tunnel hostname.
+
+<h2 id="tocS_tunnel_hostname_record_response_collection">tunnel_hostname_record_response_collection</h2>
+<!-- backwards compatibility -->
+<a id="schematunnel_hostname_record_response_collection"></a>
+<a id="schema_tunnel_hostname_record_response_collection"></a>
+<a id="tocStunnel_hostname_record_response_collection"></a>
+<a id="tocstunnel_hostname_record_response_collection"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "canonical": true,
+      "created_at": "2021-01-25T18:22:34.317854Z",
+      "hostname": "branch-office-1",
+      "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+      "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+    }
+  ],
+  "success": true,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|[[tunnel_hostname_record](#schematunnel_hostname_record)]|true|none|Tunnel hostnames on the requested page.|
+|result_info|object|false|none|Pagination metadata for the requested page of tunnel hostnames.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_tunnel_hostname_record_response_single">tunnel_hostname_record_response_single</h2>
+<!-- backwards compatibility -->
+<a id="schematunnel_hostname_record_response_single"></a>
+<a id="schema_tunnel_hostname_record_response_single"></a>
+<a id="tocStunnel_hostname_record_response_single"></a>
+<a id="tocstunnel_hostname_record_response_single"></a>
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "canonical": true,
+    "created_at": "2021-01-25T18:22:34.317854Z",
+    "hostname": "branch-office-1",
+    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
+    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
+  },
+  "success": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
+|result|object \| [object] \| string|true|none|none|
+|success|boolean|true|none|Whether the API call was successful|
+|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+
+<h2 id="tocS_tunnel_hostname_record_value">tunnel_hostname_record_value</h2>
+<!-- backwards compatibility -->
+<a id="schematunnel_hostname_record_value"></a>
+<a id="schema_tunnel_hostname_record_value"></a>
+<a id="tocStunnel_hostname_record_value"></a>
+<a id="tocstunnel_hostname_record_value"></a>
+
+```json
+"branch-office-1"
+```
+
+A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.
+
 <h2 id="tocS_tunnel_hostname_route">tunnel_hostname_route</h2>
 <!-- backwards compatibility -->
 <a id="schematunnel_hostname_route"></a>
@@ -781609,12 +791242,12 @@ Configuration parameters for the public hostname specific connection settings be
 
 Page number of paginated results.
 
-<h2 id="tocS_tunnel_patch_tunnel_hostname_body">tunnel_patch_tunnel_hostname_body</h2>
+<h2 id="tocS_tunnel_patch_hostname_record_body">tunnel_patch_hostname_record_body</h2>
 <!-- backwards compatibility -->
-<a id="schematunnel_patch_tunnel_hostname_body"></a>
-<a id="schema_tunnel_patch_tunnel_hostname_body"></a>
-<a id="tocStunnel_patch_tunnel_hostname_body"></a>
-<a id="tocstunnel_patch_tunnel_hostname_body"></a>
+<a id="schematunnel_patch_hostname_record_body"></a>
+<a id="schema_tunnel_patch_hostname_record_body"></a>
+<a id="tocStunnel_patch_hostname_record_body"></a>
+<a id="tocstunnel_patch_hostname_record_body"></a>
 
 ```json
 {
@@ -781628,7 +791261,7 @@ Page number of paginated results.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |canonical|boolean|false|none|Makes this hostname canonical. `false` is not accepted; make a different hostname canonical to unset this one.|
-|hostname|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|false|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|false|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
 
 #### Enumerated Values
 
@@ -781649,12 +791282,12 @@ Page number of paginated results.
 
 Number of results to display.
 
-<h2 id="tocS_tunnel_post_tunnel_hostname_body">tunnel_post_tunnel_hostname_body</h2>
+<h2 id="tocS_tunnel_post_hostname_record_body">tunnel_post_hostname_record_body</h2>
 <!-- backwards compatibility -->
-<a id="schematunnel_post_tunnel_hostname_body"></a>
-<a id="schema_tunnel_post_tunnel_hostname_body"></a>
-<a id="tocStunnel_post_tunnel_hostname_body"></a>
-<a id="tocstunnel_post_tunnel_hostname_body"></a>
+<a id="schematunnel_post_hostname_record_body"></a>
+<a id="schema_tunnel_post_hostname_record_body"></a>
+<a id="tocStunnel_post_hostname_record_body"></a>
+<a id="tocstunnel_post_hostname_record_body"></a>
 
 ```json
 {
@@ -781668,7 +791301,7 @@ Number of results to display.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |canonical|boolean|false|none|Set to `true` to make the new hostname canonical, replacing any existing canonical hostname.<br>If `false` or omitted, the new hostname is canonical only if the tunnel has no active hostnames.<br>|
-|hostname|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
+|hostname|[tunnel_hostname_record_value](#schematunnel_hostname_record_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
 
 <h2 id="tocS_tunnel_put_account_region_body">tunnel_put_account_region_body</h2>
 <!-- backwards compatibility -->
@@ -782627,157 +792260,6 @@ A client (typically cloudflared) that maintains connections to a Cloudflare data
 |Property|Value|
 |---|---|
 |success|true|
-
-<h2 id="tocS_tunnel_tunnel_hostname">tunnel_tunnel_hostname</h2>
-<!-- backwards compatibility -->
-<a id="schematunnel_tunnel_hostname"></a>
-<a id="schema_tunnel_tunnel_hostname"></a>
-<a id="tocStunnel_tunnel_hostname"></a>
-<a id="tocstunnel_tunnel_hostname"></a>
-
-```json
-{
-  "canonical": true,
-  "created_at": "2021-01-25T18:22:34.317854Z",
-  "hostname": "branch-office-1",
-  "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-  "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|canonical|[tunnel_tunnel_hostname_canonical](#schematunnel_tunnel_hostname_canonical)|true|none|Whether this is the canonical hostname for the tunnel.|
-|created_at|[tunnel_created_at](#schematunnel_created_at)|true|read-only|Timestamp of when the resource was created.|
-|hostname|[tunnel_tunnel_hostname_value](#schematunnel_tunnel_hostname_value)|true|none|A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.|
-|id|[tunnel_tunnel_hostname_id](#schematunnel_tunnel_hostname_id)|true|none|UUID of the tunnel hostname.|
-|tunnel_id|[tunnel_tunnel_id-2](#schematunnel_tunnel_id-2)|true|none|UUID of the tunnel.|
-
-<h2 id="tocS_tunnel_tunnel_hostname_canonical">tunnel_tunnel_hostname_canonical</h2>
-<!-- backwards compatibility -->
-<a id="schematunnel_tunnel_hostname_canonical"></a>
-<a id="schema_tunnel_tunnel_hostname_canonical"></a>
-<a id="tocStunnel_tunnel_hostname_canonical"></a>
-<a id="tocstunnel_tunnel_hostname_canonical"></a>
-
-```json
-true
-```
-
-Whether this is the canonical hostname for the tunnel.
-
-<h2 id="tocS_tunnel_tunnel_hostname_id">tunnel_tunnel_hostname_id</h2>
-<!-- backwards compatibility -->
-<a id="schematunnel_tunnel_hostname_id"></a>
-<a id="schema_tunnel_tunnel_hostname_id"></a>
-<a id="tocStunnel_tunnel_hostname_id"></a>
-<a id="tocstunnel_tunnel_hostname_id"></a>
-
-```json
-"6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8"
-```
-
-UUID of the tunnel hostname.
-
-<h2 id="tocS_tunnel_tunnel_hostname_response_collection">tunnel_tunnel_hostname_response_collection</h2>
-<!-- backwards compatibility -->
-<a id="schematunnel_tunnel_hostname_response_collection"></a>
-<a id="schema_tunnel_tunnel_hostname_response_collection"></a>
-<a id="tocStunnel_tunnel_hostname_response_collection"></a>
-<a id="tocstunnel_tunnel_hostname_response_collection"></a>
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "result": [
-    {
-      "canonical": true,
-      "created_at": "2021-01-25T18:22:34.317854Z",
-      "hostname": "branch-office-1",
-      "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-      "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-    }
-  ],
-  "success": true,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|result|object \| [object] \| string|true|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-|result|[[tunnel_tunnel_hostname](#schematunnel_tunnel_hostname)]|true|none|Tunnel hostnames on the requested page.|
-|result_info|object|false|none|Pagination metadata for the requested page of tunnel hostnames.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
-
-<h2 id="tocS_tunnel_tunnel_hostname_response_single">tunnel_tunnel_hostname_response_single</h2>
-<!-- backwards compatibility -->
-<a id="schematunnel_tunnel_hostname_response_single"></a>
-<a id="schema_tunnel_tunnel_hostname_response_single"></a>
-<a id="tocStunnel_tunnel_hostname_response_single"></a>
-<a id="tocstunnel_tunnel_hostname_response_single"></a>
-
-```json
-{
-  "errors": [],
-  "messages": [],
-  "result": {
-    "canonical": true,
-    "created_at": "2021-01-25T18:22:34.317854Z",
-    "hostname": "branch-office-1",
-    "id": "6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8",
-    "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
-  },
-  "success": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|errors|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|messages|[tunnel_messages](#schematunnel_messages)|true|none|none|
-|result|object \| [object] \| string|true|none|none|
-|success|boolean|true|none|Whether the API call was successful|
-|result|object|true|none|The tunnel hostname created, retrieved, updated, or deleted by the operation.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|success|true|
-
-<h2 id="tocS_tunnel_tunnel_hostname_value">tunnel_tunnel_hostname_value</h2>
-<!-- backwards compatibility -->
-<a id="schematunnel_tunnel_hostname_value"></a>
-<a id="schema_tunnel_tunnel_hostname_value"></a>
-<a id="tocStunnel_tunnel_hostname_value"></a>
-<a id="tocstunnel_tunnel_hostname_value"></a>
-
-```json
-"branch-office-1"
-```
-
-A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.
 
 <h2 id="tocS_tunnel_tunnel_id">tunnel_tunnel_id</h2>
 <!-- backwards compatibility -->
@@ -813860,7 +823342,8 @@ Value of the zone setting.
 ```
 
 When enabled, Cloudflare provisions an AI Search instance for the zone
-and exposes a /.well-known/ai-search endpoint that AI agents can query.
+and exposes a /.well-known/search endpoint that AI agents can query.
+Available on all plans.
 Markdown responses also receive an agent: YAML capability block advertising
 the search endpoint.
 
@@ -814176,7 +823659,7 @@ Value of the zone setting.
 |*oneOf*|[zones_response_buffering-2](#schemazones_response_buffering-2)|false|none|**Deprecated.** Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones.|
 |*oneOf*|[zones_rocket_loader-2](#schemazones_rocket_loader-2)|false|none|Rocket Loader is a general-purpose asynchronous JavaScript optimisation that prioritises rendering your content while loading your site's Javascript asynchronously. Turning on Rocket Loader will immediately improve a web page's rendering time sometimes measured as Time to First Paint (TTFP), and also the `window.onload` time (assuming there is JavaScript on the page). This can have a positive impact on your Google search ranking. When turned on, Rocket Loader will automatically defer the loading of all Javascript referenced in your HTML, with no configuration required. Refer to [Understanding Rocket Loader](https://support.cloudflare.com/hc/articles/200168056) for more information.|
 |*oneOf*|[zones_schemas-automatic_platform_optimization](#schemazones_schemas-automatic_platform_optimization)|false|none|[Automatic Platform Optimization for WordPress](https://developers.cloudflare.com/automatic-platform-optimization/) serves your WordPress site from Cloudflare's edge network and caches third-party fonts.|
-|*oneOf*|[zones_search_for_agents](#schemazones_search_for_agents)|false|none|When enabled, Cloudflare provisions an AI Search instance for the zone<br>and exposes a /.well-known/ai-search endpoint that AI agents can query.<br>Markdown responses also receive an agent: YAML capability block advertising<br>the search endpoint.|
+|*oneOf*|[zones_search_for_agents](#schemazones_search_for_agents)|false|none|When enabled, Cloudflare provisions an AI Search instance for the zone<br>and exposes a /.well-known/search endpoint that AI agents can query.<br>Available on all plans.<br>Markdown responses also receive an agent: YAML capability block advertising<br>the search endpoint.|
 |*oneOf*|[zones_security_header](#schemazones_security_header)|false|none|Cloudflare security header for a zone.|
 |*oneOf*|[zones_security_level-2](#schemazones_security_level-2)|false|none|Choose the appropriate security profile for your website, which will automatically adjust each of the security settings. If you choose to customize an individual security setting, the profile will become Custom. (https://support.cloudflare.com/hc/en-us/articles/200170056).|
 |*oneOf*|[zones_server_side_exclude](#schemazones_server_side_exclude)|false|none|If there is sensitive content on your website that you want visible to real visitors, but that you want to hide from suspicious visitors, all you have to do is wrap the content with Cloudflare SSE tags. Wrap any content that you want to be excluded from suspicious visitors in the following SSE tags: <!--sse--><!--/sse-->. For example: <!--sse-->  Bad visitors won't see my phone number, 555-555-5555 <!--/sse-->. Note: SSE only will work with HTML. If you have HTML minification enabled, you won't see the SSE tags in your HTML source when it's served through Cloudflare. SSE will still function in this case, as Cloudflare's HTML minification and SSE functionality occur on-the-fly as the resource moves through our network to the visitor's computer. (https://support.cloudflare.com/hc/en-us/articles/200170036).|

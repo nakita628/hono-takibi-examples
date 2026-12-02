@@ -2555,10 +2555,8 @@ export function createV2ActorsActorIdRunsRunId<
   }, queryClient)
 }
 
-export function getV2ActorTasksQueryKey(
-  args: InferRequestType<(typeof client.v2)['actor-tasks']['$get']>,
-) {
-  return ['v2', '/v2/actor-tasks', args] as const
+export function getV2ActorTasksQueryKey() {
+  return ['v2', '/v2/actor-tasks'] as const
 }
 
 export function getV2ActorTasksQueryOptions<
@@ -2566,10 +2564,7 @@ export function getV2ActorTasksQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-tasks']['$get']>>>>
   >,
   TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.v2)['actor-tasks']['$get']>,
-  options?: ClientRequestOptions,
-) {
+>(options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<
       ReturnType<
@@ -2580,10 +2575,13 @@ export function getV2ActorTasksQueryOptions<
     TData,
     ReturnType<typeof getV2ActorTasksQueryKey>
   >({
-    queryKey: getV2ActorTasksQueryKey(args),
+    queryKey: getV2ActorTasksQueryKey(),
     queryFn({ signal }) {
       return parseResponse(
-        client.v2['actor-tasks'].$get(args, { ...options, init: { ...options?.init, signal } }),
+        client.v2['actor-tasks'].$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
       )
     },
   })
@@ -2595,7 +2593,6 @@ export function createV2ActorTasks<
   >,
   TError = DefaultError,
 >(
-  args: () => InferRequestType<(typeof client.v2)['actor-tasks']['$get']>,
   options?: () => {
     query?: Omit<
       ReturnType<
@@ -2618,7 +2615,7 @@ export function createV2ActorTasks<
 ) {
   return createQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getV2ActorTasksQueryOptions<TData, TError>(args(), clientOptions), ...query }
+    return { ...getV2ActorTasksQueryOptions<TData, TError>(clientOptions), ...query }
   }, queryClient)
 }
 
@@ -4105,10 +4102,8 @@ export function createPostV2ActorRunsRunIdCharge<TError = DefaultError, TOnMutat
   }, queryClient)
 }
 
-export function getV2ActorBuildsQueryKey(
-  args: InferRequestType<(typeof client.v2)['actor-builds']['$get']>,
-) {
-  return ['v2', '/v2/actor-builds', args] as const
+export function getV2ActorBuildsQueryKey() {
+  return ['v2', '/v2/actor-builds'] as const
 }
 
 export function getV2ActorBuildsQueryOptions<
@@ -4118,10 +4113,7 @@ export function getV2ActorBuildsQueryOptions<
     >
   >,
   TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.v2)['actor-builds']['$get']>,
-  options?: ClientRequestOptions,
-) {
+>(options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<
       ReturnType<
@@ -4132,10 +4124,13 @@ export function getV2ActorBuildsQueryOptions<
     TData,
     ReturnType<typeof getV2ActorBuildsQueryKey>
   >({
-    queryKey: getV2ActorBuildsQueryKey(args),
+    queryKey: getV2ActorBuildsQueryKey(),
     queryFn({ signal }) {
       return parseResponse(
-        client.v2['actor-builds'].$get(args, { ...options, init: { ...options?.init, signal } }),
+        client.v2['actor-builds'].$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
       )
     },
   })
@@ -4149,7 +4144,6 @@ export function createV2ActorBuilds<
   >,
   TError = DefaultError,
 >(
-  args: () => InferRequestType<(typeof client.v2)['actor-builds']['$get']>,
   options?: () => {
     query?: Omit<
       ReturnType<
@@ -4172,7 +4166,7 @@ export function createV2ActorBuilds<
 ) {
   return createQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getV2ActorBuildsQueryOptions<TData, TError>(args(), clientOptions), ...query }
+    return { ...getV2ActorBuildsQueryOptions<TData, TError>(clientOptions), ...query }
   }, queryClient)
 }
 
@@ -5220,8 +5214,8 @@ export function createPostV2RequestQueues<TError = DefaultError, TOnMutateResult
   }, queryClient)
 }
 
-export function getV2WebhooksQueryKey(args: InferRequestType<typeof client.v2.webhooks.$get>) {
-  return ['v2', '/v2/webhooks', args] as const
+export function getV2WebhooksQueryKey() {
+  return ['v2', '/v2/webhooks'] as const
 }
 
 export function getV2WebhooksQueryOptions<
@@ -5229,17 +5223,17 @@ export function getV2WebhooksQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.webhooks.$get>>>>
   >,
   TError = DefaultError,
->(args: InferRequestType<typeof client.v2.webhooks.$get>, options?: ClientRequestOptions) {
+>(options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.webhooks.$get>>>>>,
     TError,
     TData,
     ReturnType<typeof getV2WebhooksQueryKey>
   >({
-    queryKey: getV2WebhooksQueryKey(args),
+    queryKey: getV2WebhooksQueryKey(),
     queryFn({ signal }) {
       return parseResponse(
-        client.v2.webhooks.$get(args, { ...options, init: { ...options?.init, signal } }),
+        client.v2.webhooks.$get(undefined, { ...options, init: { ...options?.init, signal } }),
       )
     },
   })
@@ -5251,7 +5245,6 @@ export function createV2Webhooks<
   >,
   TError = DefaultError,
 >(
-  args: () => InferRequestType<typeof client.v2.webhooks.$get>,
   options?: () => {
     query?: Omit<
       ReturnType<
@@ -5272,7 +5265,7 @@ export function createV2Webhooks<
 ) {
   return createQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getV2WebhooksQueryOptions<TData, TError>(args(), clientOptions), ...query }
+    return { ...getV2WebhooksQueryOptions<TData, TError>(clientOptions), ...query }
   }, queryClient)
 }
 
@@ -5680,10 +5673,8 @@ export function createV2WebhooksWebhookIdDispatches<
   }, queryClient)
 }
 
-export function getV2WebhookDispatchesQueryKey(
-  args: InferRequestType<(typeof client.v2)['webhook-dispatches']['$get']>,
-) {
-  return ['v2', '/v2/webhook-dispatches', args] as const
+export function getV2WebhookDispatchesQueryKey() {
+  return ['v2', '/v2/webhook-dispatches'] as const
 }
 
 export function getV2WebhookDispatchesQueryOptions<
@@ -5693,10 +5684,7 @@ export function getV2WebhookDispatchesQueryOptions<
     >
   >,
   TError = DefaultError,
->(
-  args: InferRequestType<(typeof client.v2)['webhook-dispatches']['$get']>,
-  options?: ClientRequestOptions,
-) {
+>(options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<
       ReturnType<
@@ -5707,10 +5695,10 @@ export function getV2WebhookDispatchesQueryOptions<
     TData,
     ReturnType<typeof getV2WebhookDispatchesQueryKey>
   >({
-    queryKey: getV2WebhookDispatchesQueryKey(args),
+    queryKey: getV2WebhookDispatchesQueryKey(),
     queryFn({ signal }) {
       return parseResponse(
-        client.v2['webhook-dispatches'].$get(args, {
+        client.v2['webhook-dispatches'].$get(undefined, {
           ...options,
           init: { ...options?.init, signal },
         }),
@@ -5727,7 +5715,6 @@ export function createV2WebhookDispatches<
   >,
   TError = DefaultError,
 >(
-  args: () => InferRequestType<(typeof client.v2)['webhook-dispatches']['$get']>,
   options?: () => {
     query?: Omit<
       ReturnType<
@@ -5752,7 +5739,7 @@ export function createV2WebhookDispatches<
 ) {
   return createQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getV2WebhookDispatchesQueryOptions<TData, TError>(args(), clientOptions), ...query }
+    return { ...getV2WebhookDispatchesQueryOptions<TData, TError>(clientOptions), ...query }
   }, queryClient)
 }
 
@@ -5841,8 +5828,8 @@ export function createV2WebhookDispatchesDispatchId<
   }, queryClient)
 }
 
-export function getV2SchedulesQueryKey(args: InferRequestType<typeof client.v2.schedules.$get>) {
-  return ['v2', '/v2/schedules', args] as const
+export function getV2SchedulesQueryKey() {
+  return ['v2', '/v2/schedules'] as const
 }
 
 export function getV2SchedulesQueryOptions<
@@ -5850,17 +5837,17 @@ export function getV2SchedulesQueryOptions<
     ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.schedules.$get>>>>
   >,
   TError = DefaultError,
->(args: InferRequestType<typeof client.v2.schedules.$get>, options?: ClientRequestOptions) {
+>(options?: ClientRequestOptions) {
   return queryOptions<
     Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.schedules.$get>>>>>,
     TError,
     TData,
     ReturnType<typeof getV2SchedulesQueryKey>
   >({
-    queryKey: getV2SchedulesQueryKey(args),
+    queryKey: getV2SchedulesQueryKey(),
     queryFn({ signal }) {
       return parseResponse(
-        client.v2.schedules.$get(args, { ...options, init: { ...options?.init, signal } }),
+        client.v2.schedules.$get(undefined, { ...options, init: { ...options?.init, signal } }),
       )
     },
   })
@@ -5872,7 +5859,6 @@ export function createV2Schedules<
   >,
   TError = DefaultError,
 >(
-  args: () => InferRequestType<typeof client.v2.schedules.$get>,
   options?: () => {
     query?: Omit<
       ReturnType<
@@ -5893,7 +5879,7 @@ export function createV2Schedules<
 ) {
   return createQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getV2SchedulesQueryOptions<TData, TError>(args(), clientOptions), ...query }
+    return { ...getV2SchedulesQueryOptions<TData, TError>(clientOptions), ...query }
   }, queryClient)
 }
 

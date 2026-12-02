@@ -3301,7 +3301,7 @@ const EndUserIdParamsSchema = z
   .openapi({
     param: {
       description:
-        'For Broker API partners that make requests on behalf of their end users. It\nidentifies the end user so usage can be reported per end user. It is not used\nfor authentication or authorization.\n\nThe value must be a UUID. Requests with a malformed value are rejected with\n`400`.\n',
+        'For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.\n\nThe value must be a UUID. Requests with a malformed value are rejected with `400`.\n',
       example: '6f1c3a52-8d4e-4b7a-9c21-3e8f0d4b6a17',
       in: 'header',
       name: 'End-User-Id',

@@ -463,7 +463,10 @@ curl 'https://{appId}.algolia.net/1/indexes/ALGOLIA_INDEX_NAME/query' \
   -H "x-algolia-application-id: ${API_KEY}" \
   -H "x-algolia-api-key: ${API_KEY}" \
   -d '{
-    "params": "hitsPerPage=2&getRankingInfo=1"
+    "query": "myQuery",
+    "facetFilters": [
+      "tags:algolia"
+    ]
   }'
 ```
 
@@ -479,7 +482,10 @@ If you need more, use the [`browse` operation](https://www.algolia.com/doc/rest-
 
 ```json
 {
-  "params": "hitsPerPage=2&getRankingInfo=1"
+  "query": "myQuery",
+  "facetFilters": [
+    "tags:algolia"
+  ]
 }
 ```
 
@@ -760,18 +766,21 @@ curl 'https://{appId}.algolia.net/1/indexes/*/queries' \
   -d '{
     "requests": [
       {
-        "params": "hitsPerPage=2&getRankingInfo=1",
-        "indexName": "products",
-        "type": "default",
-        "extensions": {
-          "queryCategorization": {
-            "enableCategoriesRetrieval": false,
-            "enableAutoFiltering": false
-          }
-        }
+        "indexName": "theIndexName",
+        "type": "facet",
+        "facet": "theFacet",
+        "facetQuery": "theFacetQuery",
+        "query": "theQuery",
+        "maxFacetHits": 50
+      },
+      {
+        "indexName": "theIndexName",
+        "query": "myQuery",
+        "hitsPerPage": 50,
+        "type": "default"
       }
     ],
-    "strategy": "none"
+    "strategy": "stopIfEnoughMatches"
   }'
 ```
 
@@ -793,18 +802,21 @@ If you know the expected result type, use the `searchForHits` or `searchForFacet
 {
   "requests": [
     {
-      "params": "hitsPerPage=2&getRankingInfo=1",
-      "indexName": "products",
-      "type": "default",
-      "extensions": {
-        "queryCategorization": {
-          "enableCategoriesRetrieval": false,
-          "enableAutoFiltering": false
-        }
-      }
+      "indexName": "theIndexName",
+      "type": "facet",
+      "facet": "theFacet",
+      "facetQuery": "theFacetQuery",
+      "query": "theQuery",
+      "maxFacetHits": 50
+    },
+    {
+      "indexName": "theIndexName",
+      "query": "myQuery",
+      "hitsPerPage": 50,
+      "type": "default"
     }
   ],
-  "strategy": "none"
+  "strategy": "stopIfEnoughMatches"
 }
 ```
 
@@ -1101,9 +1113,7 @@ curl 'https://{appId}.algolia.net/1/indexes/ALGOLIA_INDEX_NAME/facets/string/que
   -H "x-algolia-application-id: ${API_KEY}" \
   -H "x-algolia-api-key: ${API_KEY}" \
   -d '{
-    "params": "hitsPerPage=2&getRankingInfo=1",
-    "facetQuery": "george",
-    "maxFacetHits": 10
+    "facetQuery": "stephen"
   }'
 ```
 
@@ -1120,9 +1130,7 @@ Searches for values of a specified facet attribute.
 
 ```json
 {
-  "params": "hitsPerPage=2&getRankingInfo=1",
-  "facetQuery": "george",
-  "maxFacetHits": 10
+  "facetQuery": "stephen"
 }
 ```
 
@@ -1222,225 +1230,10 @@ curl 'https://{appId}.algolia.net/1/indexes/ALGOLIA_INDEX_NAME/browse' \
   -H "x-algolia-application-id: ${API_KEY}" \
   -H "x-algolia-api-key: ${API_KEY}" \
   -d '{
-    "query": "",
-    "similarQuery": "comedy drama crime Macy Buscemi",
-    "filters": "(category:Book OR category:Ebook) AND _tags:published",
+    "query": "myQuery",
     "facetFilters": [
-      [
-        "category:Book",
-        "category:-Movie"
-      ],
-      "author:John Doe"
-    ],
-    "optionalFilters": [
-      "category:Book",
-      "author:John Doe"
-    ],
-    "numericFilters": [
-      [
-        "inStock = 1",
-        "deliveryDate < 1441755506"
-      ],
-      "price < 1000"
-    ],
-    "tagFilters": [
-      [
-        "Book",
-        "Movie"
-      ],
-      "SciFi"
-    ],
-    "sumOrFiltersScores": false,
-    "restrictSearchableAttributes": [
-      "title",
-      "author"
-    ],
-    "facets": [
-      "*"
-    ],
-    "facetingAfterDistinct": false,
-    "page": 0,
-    "offset": 0,
-    "length": 0,
-    "aroundLatLng": "40.71,-74.01",
-    "aroundLatLngViaIP": false,
-    "aroundRadius": 1,
-    "aroundPrecision": 10,
-    "minimumAroundRadius": 1,
-    "insideBoundingBox": "string",
-    "insidePolygon": [
-      [
-        47.3165,
-        4.9665,
-        47.3424,
-        5.0201,
-        47.32,
-        4.9
-      ],
-      [
-        40.9234,
-        2.1185,
-        38.643,
-        1.9916,
-        39.2587,
-        2.0104
-      ]
-    ],
-    "naturalLanguages": [],
-    "ruleContexts": [
-      "mobile"
-    ],
-    "personalizationImpact": 100,
-    "userToken": "test-user-123",
-    "getRankingInfo": false,
-    "synonyms": true,
-    "clickAnalytics": false,
-    "analytics": true,
-    "analyticsTags": [],
-    "percentileComputation": true,
-    "enableABTest": true,
-    "attributesToRetrieve": [
-      "author",
-      "title",
-      "content"
-    ],
-    "ranking": [
-      "typo",
-      "geo",
-      "words",
-      "filters",
-      "proximity",
-      "attribute",
-      "exact",
-      "custom"
-    ],
-    "relevancyStrictness": 90,
-    "attributesToHighlight": [
-      "author",
-      "title",
-      "conten",
-      "content"
-    ],
-    "attributesToSnippet": [
-      "content:80",
-      "description"
-    ],
-    "highlightPreTag": "<em>",
-    "highlightPostTag": "</em>",
-    "snippetEllipsisText": "…",
-    "restrictHighlightAndSnippetArrays": false,
-    "hitsPerPage": 20,
-    "minWordSizefor1Typo": 4,
-    "minWordSizefor2Typos": 8,
-    "typoTolerance": true,
-    "allowTyposOnNumericTokens": true,
-    "disableTypoToleranceOnAttributes": [
-      "sku"
-    ],
-    "ignorePlurals": [
-      "ca",
-      "es"
-    ],
-    "removeStopWords": [
-      "ca",
-      "es"
-    ],
-    "queryLanguages": [
-      "es"
-    ],
-    "decompoundQuery": true,
-    "enableRules": true,
-    "enablePersonalization": false,
-    "queryType": "prefixLast",
-    "removeWordsIfNoResults": "firstWords",
-    "mode": "keywordSearch",
-    "semanticSearch": {
-      "eventSources": [
-        "string"
-      ]
-    },
-    "advancedSyntax": false,
-    "optionalWords": "string",
-    "disableExactOnAttributes": [
-      "description"
-    ],
-    "exactOnSingleWordQuery": "attribute",
-    "alternativesAsExact": [
-      "ignorePlurals",
-      "singleWordSynonym"
-    ],
-    "advancedSyntaxFeatures": [
-      "exactPhrase",
-      "excludeWords"
-    ],
-    "distinct": 1,
-    "replaceSynonymsInHighlight": false,
-    "minProximity": 1,
-    "responseFields": [
-      "*"
-    ],
-    "maxValuesPerFacet": 100,
-    "sortFacetValuesBy": "count",
-    "attributeCriteriaComputedByMinProximity": false,
-    "attributeCriteriaComputedBy": "best",
-    "renderingContent": {
-      "facetOrdering": {
-        "facets": {
-          "order": [
-            "string"
-          ]
-        },
-        "values": {
-          "property1": {
-            "order": [
-              "string"
-            ],
-            "sortRemainingBy": "count",
-            "hide": [
-              "string"
-            ]
-          },
-          "property2": {
-            "order": [
-              "string"
-            ],
-            "sortRemainingBy": "count",
-            "hide": [
-              "string"
-            ]
-          }
-        }
-      },
-      "redirect": {
-        "url": "string"
-      },
-      "widgets": {
-        "banners": [
-          {
-            "image": {
-              "urls": [
-                {
-                  "url": "string"
-                }
-              ],
-              "title": "string"
-            },
-            "link": {
-              "url": "string"
-            }
-          }
-        ],
-        "resultCard": {
-          "enabled": true
-        }
-      }
-    },
-    "enableReRanking": true,
-    "reRankingApplyFilter": [
-      {}
-    ],
-    "allowReRankingOnPersonalization": false,
-    "cursor": "jMDY3M2MwM2QwMWUxMmQwYWI0ZTN"
+      "tags:algolia"
+    ]
   }'
 ```
 
@@ -1477,225 +1270,10 @@ If you send these parameters with your browse requests, they're ignored.
 
 ```json
 {
-  "query": "",
-  "similarQuery": "comedy drama crime Macy Buscemi",
-  "filters": "(category:Book OR category:Ebook) AND _tags:published",
+  "query": "myQuery",
   "facetFilters": [
-    [
-      "category:Book",
-      "category:-Movie"
-    ],
-    "author:John Doe"
-  ],
-  "optionalFilters": [
-    "category:Book",
-    "author:John Doe"
-  ],
-  "numericFilters": [
-    [
-      "inStock = 1",
-      "deliveryDate < 1441755506"
-    ],
-    "price < 1000"
-  ],
-  "tagFilters": [
-    [
-      "Book",
-      "Movie"
-    ],
-    "SciFi"
-  ],
-  "sumOrFiltersScores": false,
-  "restrictSearchableAttributes": [
-    "title",
-    "author"
-  ],
-  "facets": [
-    "*"
-  ],
-  "facetingAfterDistinct": false,
-  "page": 0,
-  "offset": 0,
-  "length": 0,
-  "aroundLatLng": "40.71,-74.01",
-  "aroundLatLngViaIP": false,
-  "aroundRadius": 1,
-  "aroundPrecision": 10,
-  "minimumAroundRadius": 1,
-  "insideBoundingBox": "string",
-  "insidePolygon": [
-    [
-      47.3165,
-      4.9665,
-      47.3424,
-      5.0201,
-      47.32,
-      4.9
-    ],
-    [
-      40.9234,
-      2.1185,
-      38.643,
-      1.9916,
-      39.2587,
-      2.0104
-    ]
-  ],
-  "naturalLanguages": [],
-  "ruleContexts": [
-    "mobile"
-  ],
-  "personalizationImpact": 100,
-  "userToken": "test-user-123",
-  "getRankingInfo": false,
-  "synonyms": true,
-  "clickAnalytics": false,
-  "analytics": true,
-  "analyticsTags": [],
-  "percentileComputation": true,
-  "enableABTest": true,
-  "attributesToRetrieve": [
-    "author",
-    "title",
-    "content"
-  ],
-  "ranking": [
-    "typo",
-    "geo",
-    "words",
-    "filters",
-    "proximity",
-    "attribute",
-    "exact",
-    "custom"
-  ],
-  "relevancyStrictness": 90,
-  "attributesToHighlight": [
-    "author",
-    "title",
-    "conten",
-    "content"
-  ],
-  "attributesToSnippet": [
-    "content:80",
-    "description"
-  ],
-  "highlightPreTag": "<em>",
-  "highlightPostTag": "</em>",
-  "snippetEllipsisText": "…",
-  "restrictHighlightAndSnippetArrays": false,
-  "hitsPerPage": 20,
-  "minWordSizefor1Typo": 4,
-  "minWordSizefor2Typos": 8,
-  "typoTolerance": true,
-  "allowTyposOnNumericTokens": true,
-  "disableTypoToleranceOnAttributes": [
-    "sku"
-  ],
-  "ignorePlurals": [
-    "ca",
-    "es"
-  ],
-  "removeStopWords": [
-    "ca",
-    "es"
-  ],
-  "queryLanguages": [
-    "es"
-  ],
-  "decompoundQuery": true,
-  "enableRules": true,
-  "enablePersonalization": false,
-  "queryType": "prefixLast",
-  "removeWordsIfNoResults": "firstWords",
-  "mode": "keywordSearch",
-  "semanticSearch": {
-    "eventSources": [
-      "string"
-    ]
-  },
-  "advancedSyntax": false,
-  "optionalWords": "string",
-  "disableExactOnAttributes": [
-    "description"
-  ],
-  "exactOnSingleWordQuery": "attribute",
-  "alternativesAsExact": [
-    "ignorePlurals",
-    "singleWordSynonym"
-  ],
-  "advancedSyntaxFeatures": [
-    "exactPhrase",
-    "excludeWords"
-  ],
-  "distinct": 1,
-  "replaceSynonymsInHighlight": false,
-  "minProximity": 1,
-  "responseFields": [
-    "*"
-  ],
-  "maxValuesPerFacet": 100,
-  "sortFacetValuesBy": "count",
-  "attributeCriteriaComputedByMinProximity": false,
-  "attributeCriteriaComputedBy": "best",
-  "renderingContent": {
-    "facetOrdering": {
-      "facets": {
-        "order": [
-          "string"
-        ]
-      },
-      "values": {
-        "property1": {
-          "order": [
-            "string"
-          ],
-          "sortRemainingBy": "count",
-          "hide": [
-            "string"
-          ]
-        },
-        "property2": {
-          "order": [
-            "string"
-          ],
-          "sortRemainingBy": "count",
-          "hide": [
-            "string"
-          ]
-        }
-      }
-    },
-    "redirect": {
-      "url": "string"
-    },
-    "widgets": {
-      "banners": [
-        {
-          "image": {
-            "urls": [
-              {
-                "url": "string"
-              }
-            ],
-            "title": "string"
-          },
-          "link": {
-            "url": "string"
-          }
-        }
-      ],
-      "resultCard": {
-        "enabled": true
-      }
-    }
-  },
-  "enableReRanking": true,
-  "reRankingApplyFilter": [
-    {}
-  ],
-  "allowReRankingOnPersonalization": false,
-  "cursor": "jMDY3M2MwM2QwMWUxMmQwYWI0ZTN"
+    "tags:algolia"
+  ]
 }
 ```
 
@@ -3724,211 +3302,20 @@ curl 'https://{appId}.algolia.net/1/indexes/ALGOLIA_INDEX_NAME/settings' \
   -H "x-algolia-application-id: ${API_KEY}" \
   -H "x-algolia-api-key: ${API_KEY}" \
   -d '{
-    "attributesForFaceting": [
-      "author",
-      "filterOnly(isbn)",
-      "searchable(edition)",
-      "afterDistinct(category)",
-      "afterDistinct(searchable(publisher))"
-    ],
-    "replicas": [
-      "virtual(prod_products_price_asc)",
-      "dev_products_replica"
-    ],
-    "paginationLimitedTo": 100,
-    "unretrievableAttributes": [
-      "total_sales"
-    ],
-    "disableTypoToleranceOnWords": [
-      "wheel",
-      "1X2BCD"
-    ],
-    "attributesToTransliterate": [
-      "name",
-      "description"
-    ],
-    "camelCaseAttributes": [
-      "description"
-    ],
-    "decompoundedAttributes": {
-      "de": [
-        "name"
-      ]
-    },
-    "indexLanguages": [
-      "ja"
-    ],
-    "disablePrefixOnAttributes": [
-      "sku"
-    ],
-    "allowCompressionOfIntegerArray": false,
-    "numericAttributesForFiltering": [
-      "equalOnly(quantity)",
-      "popularity"
-    ],
-    "separatorsToIndex": "+#",
     "searchableAttributes": [
-      "title,alternative_title",
-      "author",
-      "unordered(text)",
-      "emails.personal"
+      "brand",
+      "name",
+      "categories",
+      "unordered(description)"
     ],
-    "userData": {
-      "settingID": "f2a7b51e3503acc6a39b3784ffb84300",
-      "pluginVersion": "1.6.0"
-    },
-    "customNormalization": {
-      "default": {
-        "ä": "ae",
-        "ü": "ue"
-      }
-    },
-    "attributeForDistinct": "url",
-    "maxFacetHits": 10,
-    "keepDiacriticsOnCharacters": "øé",
     "customRanking": [
-      "desc(popularity)",
-      "asc(price)"
+      "desc(popularity)"
     ],
-    "attributesToRetrieve": [
-      "author",
-      "title",
-      "content"
-    ],
-    "ranking": [
-      "typo",
-      "geo",
-      "words",
-      "filters",
-      "proximity",
-      "attribute",
-      "exact",
-      "custom"
-    ],
-    "relevancyStrictness": 90,
-    "attributesToHighlight": [
-      "author",
-      "title",
-      "conten",
-      "content"
-    ],
-    "attributesToSnippet": [
-      "content:80",
-      "description"
-    ],
-    "highlightPreTag": "<em>",
-    "highlightPostTag": "</em>",
-    "snippetEllipsisText": "…",
-    "restrictHighlightAndSnippetArrays": false,
-    "hitsPerPage": 20,
-    "minWordSizefor1Typo": 4,
-    "minWordSizefor2Typos": 8,
-    "typoTolerance": true,
-    "allowTyposOnNumericTokens": true,
-    "disableTypoToleranceOnAttributes": [
-      "sku"
-    ],
-    "ignorePlurals": [
-      "ca",
-      "es"
-    ],
-    "removeStopWords": [
-      "ca",
-      "es"
-    ],
-    "queryLanguages": [
-      "es"
-    ],
-    "decompoundQuery": true,
-    "enableRules": true,
-    "enablePersonalization": false,
-    "queryType": "prefixLast",
-    "removeWordsIfNoResults": "firstWords",
-    "mode": "keywordSearch",
-    "semanticSearch": {
-      "eventSources": [
-        "string"
-      ]
-    },
-    "advancedSyntax": false,
-    "optionalWords": "string",
-    "disableExactOnAttributes": [
-      "description"
-    ],
-    "exactOnSingleWordQuery": "attribute",
-    "alternativesAsExact": [
-      "ignorePlurals",
-      "singleWordSynonym"
-    ],
-    "advancedSyntaxFeatures": [
-      "exactPhrase",
-      "excludeWords"
-    ],
-    "distinct": 1,
-    "replaceSynonymsInHighlight": false,
-    "minProximity": 1,
-    "responseFields": [
-      "*"
-    ],
-    "maxValuesPerFacet": 100,
-    "sortFacetValuesBy": "count",
-    "attributeCriteriaComputedByMinProximity": false,
-    "attributeCriteriaComputedBy": "best",
-    "renderingContent": {
-      "facetOrdering": {
-        "facets": {
-          "order": [
-            "string"
-          ]
-        },
-        "values": {
-          "property1": {
-            "order": [
-              "string"
-            ],
-            "sortRemainingBy": "count",
-            "hide": [
-              "string"
-            ]
-          },
-          "property2": {
-            "order": [
-              "string"
-            ],
-            "sortRemainingBy": "count",
-            "hide": [
-              "string"
-            ]
-          }
-        }
-      },
-      "redirect": {
-        "url": "string"
-      },
-      "widgets": {
-        "banners": [
-          {
-            "image": {
-              "urls": [
-                {
-                  "url": "string"
-                }
-              ],
-              "title": "string"
-            },
-            "link": {
-              "url": "string"
-            }
-          }
-        ],
-        "resultCard": {
-          "enabled": true
-        }
-      }
-    },
-    "enableReRanking": true,
-    "reRankingApplyFilter": [
-      {}
+    "attributesForFaceting": [
+      "searchable(brand)",
+      "type",
+      "categories",
+      "price"
     ]
   }'
 ```
@@ -3947,211 +3334,20 @@ For best performance, update the index settings before you add new records to yo
 
 ```json
 {
-  "attributesForFaceting": [
-    "author",
-    "filterOnly(isbn)",
-    "searchable(edition)",
-    "afterDistinct(category)",
-    "afterDistinct(searchable(publisher))"
-  ],
-  "replicas": [
-    "virtual(prod_products_price_asc)",
-    "dev_products_replica"
-  ],
-  "paginationLimitedTo": 100,
-  "unretrievableAttributes": [
-    "total_sales"
-  ],
-  "disableTypoToleranceOnWords": [
-    "wheel",
-    "1X2BCD"
-  ],
-  "attributesToTransliterate": [
-    "name",
-    "description"
-  ],
-  "camelCaseAttributes": [
-    "description"
-  ],
-  "decompoundedAttributes": {
-    "de": [
-      "name"
-    ]
-  },
-  "indexLanguages": [
-    "ja"
-  ],
-  "disablePrefixOnAttributes": [
-    "sku"
-  ],
-  "allowCompressionOfIntegerArray": false,
-  "numericAttributesForFiltering": [
-    "equalOnly(quantity)",
-    "popularity"
-  ],
-  "separatorsToIndex": "+#",
   "searchableAttributes": [
-    "title,alternative_title",
-    "author",
-    "unordered(text)",
-    "emails.personal"
+    "brand",
+    "name",
+    "categories",
+    "unordered(description)"
   ],
-  "userData": {
-    "settingID": "f2a7b51e3503acc6a39b3784ffb84300",
-    "pluginVersion": "1.6.0"
-  },
-  "customNormalization": {
-    "default": {
-      "ä": "ae",
-      "ü": "ue"
-    }
-  },
-  "attributeForDistinct": "url",
-  "maxFacetHits": 10,
-  "keepDiacriticsOnCharacters": "øé",
   "customRanking": [
-    "desc(popularity)",
-    "asc(price)"
+    "desc(popularity)"
   ],
-  "attributesToRetrieve": [
-    "author",
-    "title",
-    "content"
-  ],
-  "ranking": [
-    "typo",
-    "geo",
-    "words",
-    "filters",
-    "proximity",
-    "attribute",
-    "exact",
-    "custom"
-  ],
-  "relevancyStrictness": 90,
-  "attributesToHighlight": [
-    "author",
-    "title",
-    "conten",
-    "content"
-  ],
-  "attributesToSnippet": [
-    "content:80",
-    "description"
-  ],
-  "highlightPreTag": "<em>",
-  "highlightPostTag": "</em>",
-  "snippetEllipsisText": "…",
-  "restrictHighlightAndSnippetArrays": false,
-  "hitsPerPage": 20,
-  "minWordSizefor1Typo": 4,
-  "minWordSizefor2Typos": 8,
-  "typoTolerance": true,
-  "allowTyposOnNumericTokens": true,
-  "disableTypoToleranceOnAttributes": [
-    "sku"
-  ],
-  "ignorePlurals": [
-    "ca",
-    "es"
-  ],
-  "removeStopWords": [
-    "ca",
-    "es"
-  ],
-  "queryLanguages": [
-    "es"
-  ],
-  "decompoundQuery": true,
-  "enableRules": true,
-  "enablePersonalization": false,
-  "queryType": "prefixLast",
-  "removeWordsIfNoResults": "firstWords",
-  "mode": "keywordSearch",
-  "semanticSearch": {
-    "eventSources": [
-      "string"
-    ]
-  },
-  "advancedSyntax": false,
-  "optionalWords": "string",
-  "disableExactOnAttributes": [
-    "description"
-  ],
-  "exactOnSingleWordQuery": "attribute",
-  "alternativesAsExact": [
-    "ignorePlurals",
-    "singleWordSynonym"
-  ],
-  "advancedSyntaxFeatures": [
-    "exactPhrase",
-    "excludeWords"
-  ],
-  "distinct": 1,
-  "replaceSynonymsInHighlight": false,
-  "minProximity": 1,
-  "responseFields": [
-    "*"
-  ],
-  "maxValuesPerFacet": 100,
-  "sortFacetValuesBy": "count",
-  "attributeCriteriaComputedByMinProximity": false,
-  "attributeCriteriaComputedBy": "best",
-  "renderingContent": {
-    "facetOrdering": {
-      "facets": {
-        "order": [
-          "string"
-        ]
-      },
-      "values": {
-        "property1": {
-          "order": [
-            "string"
-          ],
-          "sortRemainingBy": "count",
-          "hide": [
-            "string"
-          ]
-        },
-        "property2": {
-          "order": [
-            "string"
-          ],
-          "sortRemainingBy": "count",
-          "hide": [
-            "string"
-          ]
-        }
-      }
-    },
-    "redirect": {
-      "url": "string"
-    },
-    "widgets": {
-      "banners": [
-        {
-          "image": {
-            "urls": [
-              {
-                "url": "string"
-              }
-            ],
-            "title": "string"
-          },
-          "link": {
-            "url": "string"
-          }
-        }
-      ],
-      "resultCard": {
-        "enabled": true
-      }
-    }
-  },
-  "enableReRanking": true,
-  "reRankingApplyFilter": [
-    {}
+  "attributesForFaceting": [
+    "searchable(brand)",
+    "type",
+    "categories",
+    "price"
   ]
 }
 ```

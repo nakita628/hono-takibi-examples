@@ -2285,30 +2285,25 @@ export function useImmutableGetV2ActorsActorIdRunsRunId<TError = unknown>(
   }
 }
 
-export function getGetV2ActorTasksKey(
-  args: InferRequestType<(typeof client.v2)['actor-tasks']['$get']>,
-) {
-  return ['v2', '/v2/actor-tasks', args] as const
+export function getGetV2ActorTasksKey() {
+  return ['v2', '/v2/actor-tasks'] as const
 }
 
-export function useGetV2ActorTasks<TError = unknown>(
-  args: InferRequestType<(typeof client.v2)['actor-tasks']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-tasks']['$get']>>>
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useGetV2ActorTasks<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-tasks']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2ActorTasksKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2ActorTasksKey() : customKey) : null
   return {
     swrKey,
     ...useSWR<
@@ -2320,30 +2315,27 @@ export function useGetV2ActorTasks<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2['actor-tasks'].$get(args, clientOptions)),
+      async () => parseResponse(client.v2['actor-tasks'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetV2ActorTasks<TError = unknown>(
-  args: InferRequestType<(typeof client.v2)['actor-tasks']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-tasks']['$get']>>>
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useImmutableGetV2ActorTasks<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-tasks']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2ActorTasksKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2ActorTasksKey() : customKey) : null
   return {
     swrKey,
     ...useSWRImmutable<
@@ -2355,7 +2347,7 @@ export function useImmutableGetV2ActorTasks<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2['actor-tasks'].$get(args, clientOptions)),
+      async () => parseResponse(client.v2['actor-tasks'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
@@ -3638,30 +3630,25 @@ export function usePostV2ActorRunsRunIdCharge<TError = unknown>(options?: {
   }
 }
 
-export function getGetV2ActorBuildsKey(
-  args: InferRequestType<(typeof client.v2)['actor-builds']['$get']>,
-) {
-  return ['v2', '/v2/actor-builds', args] as const
+export function getGetV2ActorBuildsKey() {
+  return ['v2', '/v2/actor-builds'] as const
 }
 
-export function useGetV2ActorBuilds<TError = unknown>(
-  args: InferRequestType<(typeof client.v2)['actor-builds']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-builds']['$get']>>>
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useGetV2ActorBuilds<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-builds']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2ActorBuildsKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2ActorBuildsKey() : customKey) : null
   return {
     swrKey,
     ...useSWR<
@@ -3673,30 +3660,27 @@ export function useGetV2ActorBuilds<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2['actor-builds'].$get(args, clientOptions)),
+      async () => parseResponse(client.v2['actor-builds'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetV2ActorBuilds<TError = unknown>(
-  args: InferRequestType<(typeof client.v2)['actor-builds']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-builds']['$get']>>>
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useImmutableGetV2ActorBuilds<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['actor-builds']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2ActorBuildsKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2ActorBuildsKey() : customKey) : null
   return {
     swrKey,
     ...useSWRImmutable<
@@ -3708,7 +3692,7 @@ export function useImmutableGetV2ActorBuilds<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2['actor-builds'].$get(args, clientOptions)),
+      async () => parseResponse(client.v2['actor-builds'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
@@ -4617,26 +4601,21 @@ export function usePostV2RequestQueues<TError = unknown>(options?: {
   }
 }
 
-export function getGetV2WebhooksKey(args: InferRequestType<typeof client.v2.webhooks.$get>) {
-  return ['v2', '/v2/webhooks', args] as const
+export function getGetV2WebhooksKey() {
+  return ['v2', '/v2/webhooks'] as const
 }
 
-export function useGetV2Webhooks<TError = unknown>(
-  args: InferRequestType<typeof client.v2.webhooks.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.webhooks.$get>>>>
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useGetV2Webhooks<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.webhooks.$get>>>>>,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2WebhooksKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2WebhooksKey() : customKey) : null
   return {
     swrKey,
     ...useSWR<
@@ -4646,28 +4625,23 @@ export function useGetV2Webhooks<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2.webhooks.$get(args, clientOptions)),
+      async () => parseResponse(client.v2.webhooks.$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetV2Webhooks<TError = unknown>(
-  args: InferRequestType<typeof client.v2.webhooks.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.webhooks.$get>>>>
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useImmutableGetV2Webhooks<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.webhooks.$get>>>>>,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2WebhooksKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2WebhooksKey() : customKey) : null
   return {
     swrKey,
     ...useSWRImmutable<
@@ -4677,7 +4651,7 @@ export function useImmutableGetV2Webhooks<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2.webhooks.$get(args, clientOptions)),
+      async () => parseResponse(client.v2.webhooks.$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
@@ -5002,34 +4976,27 @@ export function useImmutableGetV2WebhooksWebhookIdDispatches<TError = unknown>(
   }
 }
 
-export function getGetV2WebhookDispatchesKey(
-  args: InferRequestType<(typeof client.v2)['webhook-dispatches']['$get']>,
-) {
-  return ['v2', '/v2/webhook-dispatches', args] as const
+export function getGetV2WebhookDispatchesKey() {
+  return ['v2', '/v2/webhook-dispatches'] as const
 }
 
-export function useGetV2WebhookDispatches<TError = unknown>(
-  args: InferRequestType<(typeof client.v2)['webhook-dispatches']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.v2)['webhook-dispatches']['$get']>>
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useGetV2WebhookDispatches<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['webhook-dispatches']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetV2WebhookDispatchesKey(args)
+        ? getGetV2WebhookDispatchesKey()
         : customKey
       : null
   return {
@@ -5045,34 +5012,29 @@ export function useGetV2WebhookDispatches<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2['webhook-dispatches'].$get(args, clientOptions)),
+      async () => parseResponse(client.v2['webhook-dispatches'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetV2WebhookDispatches<TError = unknown>(
-  args: InferRequestType<(typeof client.v2)['webhook-dispatches']['$get']>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<
-          typeof parseResponse<
-            Awaited<ReturnType<(typeof client.v2)['webhook-dispatches']['$get']>>
-          >
-        >
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useImmutableGetV2WebhookDispatches<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.v2)['webhook-dispatches']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetV2WebhookDispatchesKey(args)
+        ? getGetV2WebhookDispatchesKey()
         : customKey
       : null
   return {
@@ -5088,7 +5050,7 @@ export function useImmutableGetV2WebhookDispatches<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2['webhook-dispatches'].$get(args, clientOptions)),
+      async () => parseResponse(client.v2['webhook-dispatches'].$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
@@ -5188,26 +5150,21 @@ export function useImmutableGetV2WebhookDispatchesDispatchId<TError = unknown>(
   }
 }
 
-export function getGetV2SchedulesKey(args: InferRequestType<typeof client.v2.schedules.$get>) {
-  return ['v2', '/v2/schedules', args] as const
+export function getGetV2SchedulesKey() {
+  return ['v2', '/v2/schedules'] as const
 }
 
-export function useGetV2Schedules<TError = unknown>(
-  args: InferRequestType<typeof client.v2.schedules.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.schedules.$get>>>>
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useGetV2Schedules<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.schedules.$get>>>>>,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2SchedulesKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2SchedulesKey() : customKey) : null
   return {
     swrKey,
     ...useSWR<
@@ -5217,28 +5174,23 @@ export function useGetV2Schedules<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2.schedules.$get(args, clientOptions)),
+      async () => parseResponse(client.v2.schedules.$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }
 }
 
-export function useImmutableGetV2Schedules<TError = unknown>(
-  args: InferRequestType<typeof client.v2.schedules.$get>,
-  options?: {
-    swr?: SWRConfiguration<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.schedules.$get>>>>
-      >,
-      TError
-    > & { swrKey?: Key; enabled?: boolean }
-    options?: ClientRequestOptions
-  },
-) {
+export function useImmutableGetV2Schedules<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.schedules.$get>>>>>,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
   const { swr: swrOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
   const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetV2SchedulesKey(args) : customKey) : null
+    enabled !== false ? (customKey === undefined ? getGetV2SchedulesKey() : customKey) : null
   return {
     swrKey,
     ...useSWRImmutable<
@@ -5248,7 +5200,7 @@ export function useImmutableGetV2Schedules<TError = unknown>(
       TError
     >(
       swrKey,
-      async () => parseResponse(client.v2.schedules.$get(args, clientOptions)),
+      async () => parseResponse(client.v2.schedules.$get(undefined, clientOptions)),
       restSwrOptions,
     ),
   }

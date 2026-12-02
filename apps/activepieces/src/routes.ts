@@ -11927,6 +11927,40 @@ const SsoSamlDisabledSchema = z
   .openapi({ required: ['id', 'created', 'updated', 'platformId', 'action', 'data'] })
   .openapi('SsoSamlDisabled')
 
+const SsoSamlEnabledSchema = z
+  .strictObject({
+    id: z.string(),
+    created: z.string(),
+    updated: z.string(),
+    platformId: z.string(),
+    projectId: z.string().exactOptional(),
+    projectDisplayName: z.string().exactOptional(),
+    userId: z.string().exactOptional(),
+    userEmail: z.string().exactOptional(),
+    ip: z.string().exactOptional(),
+    action: z.literal('sso.saml.enabled'),
+    data: z.strictObject({}),
+  })
+  .openapi({ required: ['id', 'created', 'updated', 'platformId', 'action', 'data'] })
+  .openapi('SsoSamlEnabled')
+
+const SsoSamlRemovedSchema = z
+  .strictObject({
+    id: z.string(),
+    created: z.string(),
+    updated: z.string(),
+    platformId: z.string(),
+    projectId: z.string().exactOptional(),
+    projectDisplayName: z.string().exactOptional(),
+    userId: z.string().exactOptional(),
+    userEmail: z.string().exactOptional(),
+    ip: z.string().exactOptional(),
+    action: z.literal('sso.saml.removed'),
+    data: z.strictObject({}),
+  })
+  .openapi({ required: ['id', 'created', 'updated', 'platformId', 'action', 'data'] })
+  .openapi('SsoSamlRemoved')
+
 const AgentActionExecutedSchema = z
   .strictObject({
     id: z.string(),

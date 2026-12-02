@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
     "hono-takibi": "0.35.24",
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "generated": true,
     "config": "fc52151459f1da60b32203a700bf06d37379163a3e14be485af8c9ea52486532",
     "sources": {
       "https://raw.githubusercontent.com/goauthentik/authentik/main/schema.yml": {
-        "etag": "W/\"e9c4f1cd4290cf55d93973346ac874fd15e12e38306b8bf5963718b93ed424d9\"",
-        "sha256": "3cdaea983e006db2eddc7c566a86f7ab883b7a94d6141db3b8b4017e32f46c2f"
+        "etag": "W/\"2422afad1f5c7f3cce35afcbf3bab1a87af3710ee4e8c96eac848a31f722f913\"",
+        "sha256": "34883a5564a15832eb399f396011de2a553315afe6adf4f69f6e319af6c0a25f"
       }
     },
     "typecheck": {

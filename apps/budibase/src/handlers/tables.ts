@@ -1,15 +1,15 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTablesTableIdRoute,
-  deleteTablesTableIdRowsRowIdRoute,
-  getTablesTableIdRoute,
-  getTablesTableIdRowsRowIdRoute,
-  postTablesRoute,
-  postTablesSearchRoute,
   postTablesTableIdRowsRoute,
-  postTablesTableIdRowsSearchRoute,
-  putTablesTableIdRoute,
   putTablesTableIdRowsRowIdRoute,
+  deleteTablesTableIdRowsRowIdRoute,
+  getTablesTableIdRowsRowIdRoute,
+  postTablesTableIdRowsSearchRoute,
+  postTablesRoute,
+  putTablesTableIdRoute,
+  deleteTablesTableIdRoute,
+  getTablesTableIdRoute,
+  postTablesSearchRoute,
 } from '../routes'
 
 export const postTablesTableIdRowsRouteHandler: RouteHandler<

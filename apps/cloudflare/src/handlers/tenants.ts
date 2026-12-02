@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTenantsTenantIdCustomNsCustomNsIdRoute,
   getTenantsTenantIdAccountsRoute,
   getTenantsTenantIdCustomNsRoute,
   postTenantsTenantIdCustomNsRoute,
+  deleteTenantsTenantIdCustomNsCustomNsIdRoute,
 } from '../routes'
 
 export const getTenantsTenantIdAccountsRouteHandler: RouteHandler<

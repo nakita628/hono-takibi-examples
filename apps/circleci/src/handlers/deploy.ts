@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getDeployEnvironmentsRoute,
+  getDeployEnvironmentsEnvironmentIdRoute,
+  getDeployComponentsRoute,
   getDeployComponentsComponentIdRoute,
   getDeployComponentsComponentIdVersionsRoute,
-  getDeployComponentsRoute,
-  getDeployEnvironmentsEnvironmentIdRoute,
-  getDeployEnvironmentsRoute,
 } from '../routes'
 
 export const getDeployEnvironmentsRouteHandler: RouteHandler<

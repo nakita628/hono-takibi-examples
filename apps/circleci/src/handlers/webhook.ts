@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteWebhookWebhookIdRoute,
   getWebhookRoute,
-  getWebhookWebhookIdRoute,
   postWebhookRoute,
+  getWebhookWebhookIdRoute,
   putWebhookWebhookIdRoute,
+  deleteWebhookWebhookIdRoute,
 } from '../routes'
 
 export const getWebhookRouteHandler: RouteHandler<typeof getWebhookRoute> = async (c) => {

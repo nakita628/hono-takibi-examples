@@ -733,7 +733,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query": "catalog:",
+        "@tanstack/angular-query-experimental": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -1183,7 +1183,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -1393,7 +1393,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -1423,7 +1423,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -1483,7 +1483,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -1543,7 +1543,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -2409,6 +2409,36 @@
     },
     "apps/ethereum-beacon-api": {
       "name": "@apps/ethereum-beacon-api",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
+    "apps/ethereum-keymanager": {
+      "name": "@apps/ethereum-keymanager",
       "dependencies": {
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
@@ -4329,6 +4359,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/kserve-open-inference": {
+      "name": "@apps/kserve-open-inference",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/kuberhealthy": {
       "name": "@apps/kuberhealthy",
       "dependencies": {
@@ -5982,6 +6042,36 @@
     },
     "apps/open-banking-uk-pisp": {
       "name": "@apps/open-banking-uk-pisp",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
+    "apps/open-banking-uk-vrp": {
+      "name": "@apps/open-banking-uk-vrp",
       "dependencies": {
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
@@ -9159,6 +9249,8 @@
 
     "@apps/ethereum-beacon-api": ["@apps/ethereum-beacon-api@workspace:apps/ethereum-beacon-api"],
 
+    "@apps/ethereum-keymanager": ["@apps/ethereum-keymanager@workspace:apps/ethereum-keymanager"],
+
     "@apps/exa": ["@apps/exa@workspace:apps/exa"],
 
     "@apps/exoscale": ["@apps/exoscale@workspace:apps/exoscale"],
@@ -9285,6 +9377,8 @@
 
     "@apps/kong": ["@apps/kong@workspace:apps/kong"],
 
+    "@apps/kserve-open-inference": ["@apps/kserve-open-inference@workspace:apps/kserve-open-inference"],
+
     "@apps/kuberhealthy": ["@apps/kuberhealthy@workspace:apps/kuberhealthy"],
 
     "@apps/kubernetes": ["@apps/kubernetes@workspace:apps/kubernetes"],
@@ -9396,6 +9490,8 @@
     "@apps/open-banking-uk-aisp": ["@apps/open-banking-uk-aisp@workspace:apps/open-banking-uk-aisp"],
 
     "@apps/open-banking-uk-pisp": ["@apps/open-banking-uk-pisp@workspace:apps/open-banking-uk-pisp"],
+
+    "@apps/open-banking-uk-vrp": ["@apps/open-banking-uk-vrp@workspace:apps/open-banking-uk-vrp"],
 
     "@apps/openai": ["@apps/openai@workspace:apps/openai"],
 

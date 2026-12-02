@@ -1,15 +1,15 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute,
-  deleteProjectsProjectIdTriggersTriggerIdRoute,
-  getProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute,
-  getProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdTriggersRoute,
   getProjectsProjectIdPipelineDefinitionsRoute,
-  getProjectsProjectIdTriggersTriggerIdRoute,
-  patchProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute,
-  patchProjectsProjectIdTriggersTriggerIdRoute,
-  postProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdTriggersRoute,
   postProjectsProjectIdPipelineDefinitionsRoute,
+  getProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute,
+  patchProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute,
+  deleteProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute,
+  getProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdTriggersRoute,
+  postProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdTriggersRoute,
+  getProjectsProjectIdTriggersTriggerIdRoute,
+  patchProjectsProjectIdTriggersTriggerIdRoute,
+  deleteProjectsProjectIdTriggersTriggerIdRoute,
   postProjectsProjectIdRollbackRoute,
 } from '../routes'
 

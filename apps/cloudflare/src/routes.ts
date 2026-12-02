@@ -1279,7 +1279,8 @@ const AccessEndUserPublicDestinationSchema = z
     uri: z
       .string()
       .openapi({
-        description: 'The public hostname and optional path to secure.',
+        description:
+          'The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.\n',
         'x-auditable': true,
       }),
   })
@@ -1555,7 +1556,7 @@ const AccessDestinationsSchema = z
             .exactOptional()
             .openapi({
               description:
-                "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).\n",
+                "The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.\n",
               'x-auditable': true,
             }),
         })
@@ -3622,39 +3623,56 @@ const AccessTargetAttributesSchema = z
 
 const AccessTargetCriteriaBaseSchema = z
   .xor([
-    z
-      .looseObject({})
-      .refine(
-        (val) =>
-          !z
-            .union([
-              z.looseObject({}).openapi({ required: ['include'] }),
-              z.looseObject({}).openapi({ required: ['require'] }),
-              z.looseObject({}).openapi({ required: ['exclude'] }),
-            ])
-            .safeParse(val).success,
-      )
-      .openapi({
-        required: ['target_attributes'],
-        not: {
-          anyOf: [
-            { required: ['include'], type: 'object' },
-            { required: ['require'], type: 'object' },
-            { required: ['exclude'], type: 'object' },
-          ],
-          type: 'object',
-        },
-      }),
-    z
-      .looseObject({})
-      .refine(
-        (val) =>
-          !z
-            .looseObject({})
-            .openapi({ required: ['target_attributes'] })
-            .safeParse(val).success,
-      )
-      .openapi({ required: ['include'], not: { required: ['target_attributes'], type: 'object' } }),
+    (() => {
+      const Schema = z.looseObject({}).openapi({ required: ['target_attributes'] })
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .union([
+                z.looseObject({}).openapi({ required: ['include'] }),
+                z.looseObject({}).openapi({ required: ['require'] }),
+                z.looseObject({}).openapi({ required: ['exclude'] }),
+              ])
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      required: ['target_attributes'],
+      not: {
+        anyOf: [
+          { required: ['include'], type: 'object' },
+          { required: ['require'], type: 'object' },
+          { required: ['exclude'], type: 'object' },
+        ],
+        type: 'object',
+      },
+    }),
+    (() => {
+      const Schema = z.looseObject({}).openapi({ required: ['include'] })
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .looseObject({})
+              .openapi({ required: ['target_attributes'] })
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      required: ['include'],
+      not: { required: ['target_attributes'], type: 'object' },
+    }),
   ])
   .and(
     z
@@ -4739,6 +4757,20 @@ type CwsJSONValueType =
   | number
   | boolean
 
+const CwsResourceReferenceSchema = z
+  .strictObject({
+    id: z.uuid(),
+    name: z.string(),
+    resource_type: z.enum(['deployment', 'policy_set', 'policy', 'rego_module']),
+  })
+  .openapi({ required: ['resource_type', 'id', 'name'] })
+  .openapi('CwsResourceReference')
+
+const CwsErrorDetailsSchema = z
+  .strictObject({ references: z.array(CwsResourceReferenceSchema).nullable().exactOptional() })
+  .openapi({ required: [] })
+  .openapi('CwsErrorDetails')
+
 const CwsMessageSourceSchema = z
   .strictObject({ pointer: z.string() })
   .openapi({ required: ['pointer'] })
@@ -4757,6 +4789,7 @@ const CwsResponseMessageSchema = z
         z.int64(),
       )
       .openapi({ type: 'integer', format: 'int64' }),
+    details: CwsErrorDetailsSchema.exactOptional(),
     message: z.string(),
     source: CwsMessageSourceSchema.exactOptional(),
   })
@@ -5180,7 +5213,11 @@ const EmailRuleMatcherSchema = z
     field: z
       .literal('to')
       .exactOptional()
-      .openapi({ description: 'Field for type matcher.', example: 'to', 'x-auditable': true }),
+      .openapi({
+        description: 'Field for type matcher. Required for `literal` matchers, and must be `to`.',
+        example: 'to',
+        'x-auditable': true,
+      }),
     type: z
       .enum(['all', 'literal'])
       .openapi({ description: 'Type of matcher.', example: 'literal', 'x-auditable': true }),
@@ -5199,7 +5236,10 @@ const EmailRuleMatcherSchema = z
 
 const EmailRuleMatchersSchema = z
   .array(EmailRuleMatcherSchema)
-  .openapi({ description: 'Matching patterns to forward to your actions.' })
+  .openapi({
+    description:
+      'Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.',
+  })
   .openapi('EmailRuleMatchers')
 
 const EmailRuleSourceSchema = z
@@ -7811,7 +7851,18 @@ const ManagedDefenseVulnerabilityDiscoveryReportFindingSchema = z
           'Accepted settled impact-charter premises cited by the finding. Optional on legacy report revisions.',
       }),
     location: z
-      .strictObject({ file: z.string().min(1), line: z.int().min(1), route: z.string().nullable() })
+      .strictObject({
+        file: z.string().min(1),
+        line: z.int().min(1),
+        repo: z
+          .uuid()
+          .exactOptional()
+          .openapi({
+            description:
+              "Repository the file is in, present only when it is not the finding's repository (another repository of the same report). `file` is then relative to that repository.",
+          }),
+        route: z.string().nullable(),
+      })
       .openapi({ required: ['file', 'line', 'route'] }),
     open_question: z
       .string()
@@ -7819,7 +7870,8 @@ const ManagedDefenseVulnerabilityDiscoveryReportFindingSchema = z
       .nullable()
       .exactOptional()
       .openapi({
-        description: 'One bounded unresolved proof question. Optional on legacy report revisions.',
+        description:
+          'One bounded unresolved proof question. For a finding in a pending proof state, it names what must be checked, in the source, public information, a measurement or with the owning team that `proof_state` names, to prove or refute the finding. Optional on legacy report revisions.',
       }),
     proof_method: z
       .enum(['structural', 'experimental', 'acquired_source', 'public_knowledge', 'team_question'])
@@ -7834,7 +7886,8 @@ const ManagedDefenseVulnerabilityDiscoveryReportFindingSchema = z
       .nullable()
       .exactOptional()
       .openapi({
-        description: 'Current proof lifecycle state. Optional on legacy report revisions.',
+        description:
+          "Current proof lifecycle state. `closed` means the finding is proven. A pending state means the path through the scanned repository is confirmed and one question the scanned source cannot settle, stated in `open_question`, is still open: `pending_source` waits on a dependency's or runtime's source, `pending_public` on public information, `pending_experiment` on a measurement, and `pending_team` on a fact the owning team knows, such as a deployment or consumer detail. The report's conditions and severity assume it resolves in the attacker's favour. Optional on legacy report revisions.",
       }),
     reachability: z.array(ManagedDefenseVulnerabilityDiscoveryReportReachabilitySchema),
     remediation: z
@@ -9797,17 +9850,17 @@ type OnePaginatedSetupFlowListType = {
   success: boolean
 }
 
-type OrganizationsApiMemberPolicyScopeType = {
+type OrganizationsMemberPolicyScopeType = {
   key: string
-  subset_of?: OrganizationsApiMemberPolicyScopeType[]
+  subset_of?: OrganizationsMemberPolicyScopeType[]
 }
 
-type OrganizationsApiUserTenantAllocationValueType =
+type OrganizationsUserTenantAllocationValueType =
   | boolean
   | number
   | string
   | ({ [key: string]: unknown } | null)
-  | OrganizationsApiUserTenantAllocationValueType[]
+  | OrganizationsUserTenantAllocationValueType[]
 
 const PayPerCrawlSourceSchema = z
   .object({
@@ -15061,6 +15114,7 @@ const WorkersBindingKindSecretTextSchema = z
         description: 'The secret value to use.',
         example: 'My secret.',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -15275,6 +15329,7 @@ const WorkersBindingKindSecretKeySchema = z
       .openapi({
         description: 'Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki".',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -15285,6 +15340,7 @@ const WorkersBindingKindSecretKeySchema = z
         description:
           'Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk".',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -15766,9 +15822,1265 @@ const WorkersVersionItemFullSchema = WorkersVersionItemShortSchema.and(
     .object({
       resources: z
         .object({
-          bindings: WorkersBindingsSchema.and(
-            z.array(WorkersBindingItemSchema).openapi({ readOnly: true }),
-          ).exactOptional(),
+          bindings: (() => {
+            const Schema = WorkersBindingsSchema.and(
+              z.array(WorkersBindingItemSchema).openapi({ readOnly: true }),
+            )
+            return z
+              .transform((val: z.input<typeof Schema>) => val)
+              .check((ctx: z.core.ParsePayload) => {
+                const reported = ctx.issues.length
+                try {
+                  return ((ctx) => {
+                    const val = ctx.value
+                    if (Array.isArray(val)) {
+                      {
+                        const Schema = WorkersBindingItemSchema
+                        for (let i = 0; i < val.length; i++) {
+                          if (!Schema.safeParse(val[i]).success) {
+                            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                          }
+                        }
+                      }
+                    }
+                  })(ctx)
+                } catch (error) {
+                  if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                  ctx.issues.length = reported
+                  return (async (ctx) => {
+                    const val = ctx.value
+                    if (Array.isArray(val)) {
+                      {
+                        const Schema = WorkersBindingItemSchema
+                        for (let i = 0; i < val.length; i++) {
+                          if (!(await Schema.safeParseAsync(val[i])).success) {
+                            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                          }
+                        }
+                      }
+                    }
+                  })(ctx)
+                }
+              })
+              .pipe(Schema)
+          })()
+            .openapi({
+              items: {
+                description: 'A binding to allow the Worker to communicate with resources.',
+                type: 'object',
+                discriminator: {
+                  propertyName: 'type',
+                  mapping: {
+                    ai: '#/components/schemas/workers_binding_kind_ai',
+                    ai_search: '#/components/schemas/workers_binding_kind_ai_search',
+                    ai_search_namespace:
+                      '#/components/schemas/workers_binding_kind_ai_search_namespace',
+                    analytics_engine: '#/components/schemas/workers_binding_kind_analytics_engine',
+                    artifacts: '#/components/schemas/workers_binding_kind_artifacts',
+                    assets: '#/components/schemas/workers_binding_kind_assets',
+                    browser: '#/components/schemas/workers_binding_kind_browser',
+                    d1: '#/components/schemas/workers_binding_kind_d1',
+                    data_blob: '#/components/schemas/workers_binding_kind_data_blob',
+                    dispatch_namespace:
+                      '#/components/schemas/workers_binding_kind_dispatch_namespace',
+                    durable_object_namespace:
+                      '#/components/schemas/workers_binding_kind_durable_object_namespace',
+                    flagship: '#/components/schemas/workers_binding_kind_flagship',
+                    hyperdrive: '#/components/schemas/workers_binding_kind_hyperdrive',
+                    images: '#/components/schemas/workers_binding_kind_images',
+                    inherit: '#/components/schemas/workers_binding_kind_inherit',
+                    json: '#/components/schemas/workers_binding_kind_json',
+                    k2: '#/components/schemas/workers_binding_kind_k2',
+                    kv_namespace: '#/components/schemas/workers_binding_kind_kv_namespace',
+                    media: '#/components/schemas/workers_binding_kind_media',
+                    messaging: '#/components/schemas/workers_binding_kind_messaging',
+                    mtls_certificate: '#/components/schemas/workers_binding_kind_mtls_certificate',
+                    pipelines: '#/components/schemas/workers_binding_kind_pipelines',
+                    plain_text: '#/components/schemas/workers_binding_kind_plain_text',
+                    queue: '#/components/schemas/workers_binding_kind_queue',
+                    r2_bucket: '#/components/schemas/workers_binding_kind_r2_bucket',
+                    ratelimit: '#/components/schemas/workers_binding_kind_ratelimit',
+                    secret_key: '#/components/schemas/workers_binding_kind_secret_key',
+                    secret_text: '#/components/schemas/workers_binding_kind_secret_text',
+                    secrets_store_secret:
+                      '#/components/schemas/workers_binding_kind_secrets_store_secret',
+                    send_email: '#/components/schemas/workers_binding_kind_send_email',
+                    service: '#/components/schemas/workers_binding_kind_service',
+                    text_blob: '#/components/schemas/workers_binding_kind_text_blob',
+                    vectorize: '#/components/schemas/workers_binding_kind_vectorize',
+                    version_metadata: '#/components/schemas/workers_binding_kind_version_metadata',
+                    vpc_network: '#/components/schemas/workers_binding_kind_vpc_network',
+                    vpc_service: '#/components/schemas/workers_binding_kind_vpc_service',
+                    wasm_module: '#/components/schemas/workers_binding_kind_wasm_module',
+                    worker_loader: '#/components/schemas/workers_binding_kind_worker_loader',
+                    workflow: '#/components/schemas/workers_binding_kind_workflow',
+                  },
+                },
+                oneOf: [
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['ai'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      instance_name: {
+                        description:
+                          'The user-chosen instance name. Must exist at deploy time. The worker can search, chat, update, and manage items/jobs on this instance.',
+                        type: 'string',
+                        example: 'cloudflare-blog',
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace: {
+                        description:
+                          'The namespace the instance belongs to. Defaults to "default" if omitted. Customers who don\'t use namespaces can simply omit this field.',
+                        type: 'string',
+                        example: 'production',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['ai_search'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'instance_name'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace: {
+                        description:
+                          'The user-chosen namespace name. Must exist before deploy -- Wrangler handles auto-creation on deploy failure (R2 bucket pattern). The "default" namespace is auto-created by config-api for new accounts. Grants full access (CRUD + search + chat) to all instances within the namespace.',
+                        type: 'string',
+                        example: 'production',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['ai_search_namespace'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'namespace'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace: {
+                        description: 'The Messaging namespace to bind to.',
+                        type: 'string',
+                        example: 'production',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['messaging'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'namespace'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      dataset: {
+                        description: 'The name of the dataset to bind to.',
+                        type: 'string',
+                        example: 'some_dataset',
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['analytics_engine'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'dataset'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace: {
+                        description:
+                          "The Artifacts namespace exposed to the Worker in the Worker's account. Must be 2-63 characters, start with an ASCII alphanumeric character, contain only ASCII alphanumeric characters, dots, underscores, and hyphens, and must not end with a hyphen. The namespace does not need to be created before binding it.",
+                        type: 'string',
+                        example: 'agent-workspace',
+                        maxLength: 63,
+                        minLength: 2,
+                        pattern: '^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['artifacts'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'namespace'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['assets'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['browser'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      database_id: {
+                        description: 'Identifier of the D1 database to bind to.',
+                        type: 'string',
+                        example: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
+                        'x-auditable': true,
+                      },
+                      id: {
+                        description: 'Identifier of the D1 database to bind to.',
+                        type: 'string',
+                        example: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
+                        deprecated: true,
+                        'x-auditable': true,
+                        'x-stainless-deprecation-message':
+                          'This property has been renamed to `database_id`.',
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['d1'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'database_id'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      part: {
+                        description:
+                          'The name of the file containing the data content. Only accepted for `service worker syntax` Workers.',
+                        type: 'string',
+                        example: 'my-module.bin',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['data_blob'],
+                        deprecated: true,
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'part'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace: {
+                        description: 'The name of the dispatch namespace.',
+                        type: 'string',
+                        example: 'my-namespace',
+                        'x-auditable': true,
+                      },
+                      outbound: {
+                        description: 'Outbound worker.',
+                        type: 'object',
+                        properties: {
+                          params: {
+                            description:
+                              'Pass information from the Dispatch Worker to the Outbound Worker through the parameters.',
+                            type: 'array',
+                            items: {
+                              properties: {
+                                name: {
+                                  description: 'Name of the parameter.',
+                                  type: 'string',
+                                  example: 'customer_name',
+                                  'x-auditable': true,
+                                },
+                              },
+                              required: ['name'],
+                              type: 'object',
+                            },
+                          },
+                          worker: {
+                            description: 'Outbound worker.',
+                            type: 'object',
+                            properties: {
+                              entrypoint: {
+                                description: 'Entrypoint to invoke on the outbound worker.',
+                                type: 'string',
+                                'x-auditable': true,
+                              },
+                              environment: {
+                                description: 'Environment of the outbound worker.',
+                                type: 'string',
+                                'x-auditable': true,
+                              },
+                              service: {
+                                description: 'Name of the outbound worker.',
+                                type: 'string',
+                                'x-auditable': true,
+                              },
+                            },
+                          },
+                        },
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['dispatch_namespace'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'namespace'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      class_name: {
+                        description: 'The exported class name of the Durable Object.',
+                        type: 'string',
+                        example: 'MyDurableObject',
+                        'x-auditable': true,
+                        'x-stainless-terraform-configurability': 'computed_optional',
+                      },
+                      dispatch_namespace: {
+                        description: 'The dispatch namespace the Durable Object script belongs to.',
+                        type: 'string',
+                        example: 'my-dispatch-namespace',
+                        'x-auditable': true,
+                      },
+                      environment: {
+                        description: 'The environment of the script_name to bind to.',
+                        type: 'string',
+                        example: 'production',
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace_id: {
+                        allOf: [
+                          {
+                            description: 'Namespace identifier tag.',
+                            type: 'string',
+                            example: '0f2ac74b498b48028cb68387c421e279',
+                            maxLength: 32,
+                            'x-auditable': true,
+                          },
+                          {
+                            type: 'string',
+                            'x-auditable': true,
+                            'x-stainless-terraform-configurability': 'computed_optional',
+                          },
+                        ],
+                      },
+                      script_name: {
+                        description:
+                          'The script where the Durable Object is defined, if it is external to this Worker.',
+                        type: 'string',
+                        example: 'my-other-worker',
+                        'x-auditable': true,
+                        'x-stainless-terraform-configurability': 'computed_optional',
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['durable_object_namespace'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      id: {
+                        description: 'Identifier of the Hyperdrive connection to bind to.',
+                        type: 'string',
+                        example: '57b7076f58be42419276f058a8968187',
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['hyperdrive'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'id'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'The name of the inherited binding.',
+                        type: 'string',
+                        example: 'MY_BINDING',
+                        'x-auditable': true,
+                      },
+                      old_name: {
+                        description:
+                          'The old name of the inherited binding. If set, the binding will be renamed from `old_name` to `name` in the new version. If not set, the binding will keep the same name between versions.',
+                        type: 'string',
+                        example: 'MY_OLD_BINDING',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['inherit'],
+                        'x-auditable': true,
+                      },
+                      version_id: {
+                        description:
+                          'Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under `/accounts/{account_id}/workers/workers/{worker_id}/versions` accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057.',
+                        type: 'string',
+                        example: 'latest',
+                        default: 'latest',
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['images'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      json: {
+                        description: 'JSON data to use.',
+                        type: 'object',
+                        'x-stainless-any': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['json'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'json'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace_id: {
+                        description: 'Namespace identifier tag.',
+                        type: 'string',
+                        example: '0f2ac74b498b48028cb68387c421e279',
+                        maxLength: 32,
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['kv_namespace'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'namespace_id'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['media'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      certificate_id: {
+                        description: 'Identifier of the certificate to bind to.',
+                        type: 'string',
+                        example: 'efwu2n6s-q69d-2kr9-184j-4913e8h391k6',
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['mtls_certificate'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'certificate_id'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      text: {
+                        description: 'The text value to use.',
+                        type: 'string',
+                        example: 'Hello, world!',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['plain_text'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'text'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      pipeline: {
+                        description: 'Name of the Pipeline to bind to.',
+                        type: 'string',
+                        example: 'my-pipeline',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['pipelines'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'pipeline'],
+                  },
+                  {
+                    description: 'A K2 stream binding. Available only to accounts enabled for K2.',
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      stream: {
+                        description: 'ID of a K2 stream owned by the account deploying the Worker.',
+                        type: 'string',
+                        example: '0123456789abcdef0123456789abcdef',
+                        pattern: '^[a-f0-9]{32}$',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['k2'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'stream'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      queue_name: {
+                        description: 'Name of the Queue to bind to.',
+                        type: 'string',
+                        example: 'my-queue',
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['queue'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'queue_name'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      namespace_id: {
+                        description: 'Identifier of the rate limit namespace to bind to.',
+                        type: 'string',
+                        example: '1234',
+                        'x-auditable': true,
+                      },
+                      simple: {
+                        description: 'The rate limit configuration.',
+                        type: 'object',
+                        properties: {
+                          limit: {
+                            description: 'The limit (requests per period).',
+                            type: 'number',
+                            example: 100,
+                            'x-auditable': true,
+                          },
+                          mitigation_timeout: {
+                            description:
+                              'Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero.\n',
+                            type: 'integer',
+                            example: 60,
+                            'x-auditable': true,
+                          },
+                          period: {
+                            description: 'The period in seconds.',
+                            type: 'integer',
+                            example: 60,
+                            'x-auditable': true,
+                          },
+                        },
+                        required: ['limit', 'period'],
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['ratelimit'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'namespace_id', 'simple'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      bucket_name: {
+                        description: 'R2 bucket to bind to.',
+                        type: 'string',
+                        example: 'my-r2-bucket',
+                        'x-auditable': true,
+                      },
+                      jurisdiction: {
+                        description:
+                          'The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket.',
+                        type: 'string',
+                        example: 'eu',
+                        enum: ['eu', 'fedramp', 'fedramp-high', 'us'],
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['r2_bucket'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'bucket_name'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      text: {
+                        description: 'The secret value to use.',
+                        type: 'string',
+                        example: 'My secret.',
+                        writeOnly: true,
+                        'x-auditable': false,
+                        'x-forge-sensitive': true,
+                        'x-sensitive': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['secret_text'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'text'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      allowed_destination_addresses: {
+                        description: 'List of allowed destination addresses.',
+                        type: 'array',
+                        items: { format: 'email', type: 'string' },
+                        example: ['user1@example.com', 'user2@example.com'],
+                        'x-auditable': true,
+                      },
+                      allowed_sender_addresses: {
+                        description: 'List of allowed sender addresses.',
+                        type: 'array',
+                        items: { format: 'email', type: 'string' },
+                        example: ['user1@example.com', 'user2@example.com'],
+                        'x-auditable': true,
+                      },
+                      destination_address: {
+                        description: 'Destination address for the email.',
+                        type: 'string',
+                        format: 'email',
+                        example: 'user@example.com',
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['send_email'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      entrypoint: {
+                        description: 'Entrypoint to invoke on the target Worker.',
+                        type: 'string',
+                        example: 'MyHandler',
+                        'x-auditable': true,
+                      },
+                      environment: {
+                        description: 'Optional environment if the Worker utilizes one.',
+                        type: 'string',
+                        example: 'production',
+                        default: 'production',
+                        'x-auditable': true,
+                        'x-stainless-terraform-configurability': 'computed_optional',
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      service: {
+                        description: 'Name of Worker to bind to.',
+                        type: 'string',
+                        example: 'my-worker',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['service'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'service'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      part: {
+                        description:
+                          'The name of the file containing the text content. Only accepted for `service worker syntax` Workers.',
+                        type: 'string',
+                        example: 'my-module.txt',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['text_blob'],
+                        deprecated: true,
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'part'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      index_name: {
+                        description: 'Name of the Vectorize index to bind to.',
+                        type: 'string',
+                        example: 'my-index-name',
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['vectorize'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'index_name'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['version_metadata'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      secret_name: {
+                        description: 'Name of the secret in the store.',
+                        type: 'string',
+                        example: 'my_secret',
+                        'x-auditable': true,
+                      },
+                      store_id: {
+                        description: 'ID of the store containing the secret.',
+                        type: 'string',
+                        example: '8c8b1387108e49be85669169793e7bd2',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['secrets_store_secret'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'store_id', 'secret_name'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      app_id: {
+                        description:
+                          'ID of the Flagship app to bind to for feature flag evaluation.',
+                        type: 'string',
+                        example: 'app-12345678-1234-1234-1234-123456789012',
+                        maxLength: 128,
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['flagship'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'app_id'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      algorithm: {
+                        description:
+                          'Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm).',
+                        type: 'object',
+                        'x-auditable': true,
+                      },
+                      format: {
+                        description:
+                          'Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format).',
+                        type: 'string',
+                        example: 'raw',
+                        enum: ['raw', 'pkcs8', 'spki', 'jwk'],
+                        'x-auditable': true,
+                      },
+                      key_base64: {
+                        description:
+                          'Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki".',
+                        type: 'string',
+                        writeOnly: true,
+                        'x-auditable': false,
+                        'x-forge-sensitive': true,
+                        'x-sensitive': true,
+                      },
+                      key_jwk: {
+                        description:
+                          'Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk".',
+                        type: 'object',
+                        writeOnly: true,
+                        'x-auditable': false,
+                        'x-forge-sensitive': true,
+                        'x-sensitive': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['secret_key'],
+                        'x-auditable': true,
+                      },
+                      usages: {
+                        description:
+                          'Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).',
+                        type: 'array',
+                        items: {
+                          enum: [
+                            'encrypt',
+                            'decrypt',
+                            'sign',
+                            'verify',
+                            'deriveKey',
+                            'deriveBits',
+                            'wrapKey',
+                            'unwrapKey',
+                          ],
+                          type: 'string',
+                        },
+                        example: ['encrypt', 'decrypt'],
+                        'x-auditable': true,
+                        'x-stainless-collection-type': 'set',
+                      },
+                    },
+                    required: ['name', 'type', 'format', 'algorithm', 'usages'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      class_name: {
+                        description:
+                          'Class name of the Workflow. Should only be provided if the Workflow belongs to this script.',
+                        type: 'string',
+                        example: 'my-workflow',
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      script_name: {
+                        description:
+                          'Script name that contains the Workflow. If not provided, defaults to this script name.',
+                        type: 'string',
+                        example: 'my-workflow',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['workflow'],
+                      },
+                      workflow_name: {
+                        description: 'Name of the Workflow to bind to.',
+                        type: 'string',
+                        example: 'my-workflow',
+                      },
+                    },
+                    required: ['name', 'type', 'workflow_name'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      part: {
+                        description:
+                          'The name of the file containing the WebAssembly module content. Only accepted for `service worker syntax` Workers.',
+                        type: 'string',
+                        example: 'my-module.wasm',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['wasm_module'],
+                        deprecated: true,
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'part'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      service_id: {
+                        description: 'Identifier of the VPC service to bind to.',
+                        type: 'string',
+                        example: '8c8b1387108e49be85669169793e7bd2',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['vpc_service'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type', 'service_id'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      identity: {
+                        description:
+                          'Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id.\n',
+                        type: 'string',
+                        enum: ['runtime-email-alpha'],
+                        'x-auditable': true,
+                      },
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      network_id: {
+                        description:
+                          'Identifier of the network to bind to. Use "cf1:network" to select the account\'s default virtual network at runtime, or "cf1:vnet:<UUID>" to select an explicit virtual network in the Worker\'s account. Mutually exclusive with tunnel_id.\n',
+                        type: 'string',
+                        example: 'cf1:network',
+                        'x-auditable': true,
+                      },
+                      tunnel_id: {
+                        description:
+                          'UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.\n',
+                        type: 'string',
+                        example: 'abcd1234-5678-90ef-ghij-klmnopqrstuv',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['vpc_network'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                  {
+                    type: 'object',
+                    properties: {
+                      name: {
+                        description: 'A JavaScript variable name for the binding.',
+                        type: 'string',
+                        example: 'myBinding',
+                        'x-auditable': true,
+                      },
+                      type: {
+                        description: 'The kind of resource that the binding provides.',
+                        type: 'string',
+                        enum: ['worker_loader'],
+                        'x-auditable': true,
+                      },
+                    },
+                    required: ['name', 'type'],
+                  },
+                ],
+              },
+            })
+            .exactOptional(),
           script: z
             .object({
               etag: z
@@ -17120,9 +18432,22 @@ const AaaApiResponseCommonSchema = z
 
 const AaaApiResponseCommonFailureSchema = z
   .object({
-    errors: AaaMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = AaaMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: AaaMessagesSchema,
     success: z
       .literal(false)
@@ -17160,9 +18485,22 @@ const AaaApiResponseCommonFailure_2Schema = z
 
 const AaaApiResponseCommonFailure_3Schema = z
   .object({
-    errors: AaaMessages_3Schema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = AaaMessages_3Schema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: AaaMessages_3Schema.openapi({ example: [] }),
     success: z
       .literal(false)
@@ -17907,6 +19245,41 @@ const AaaFiltersSchema = z
       .array(z.string().openapi({ 'x-auditable': true }))
       .exactOptional()
       .openapi({ description: 'Usage depends on specific alert type' }),
+    alert_trigger_preferences_long_window: z
+      .array(z.string().openapi({ 'x-auditable': true }))
+      .max(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom_analytics requires it when alert_trigger_preferences is slo, zscore_spike, zscore_drop or zscore_spike_and_drop. There it must be at most 24h, and for the z-score types at least six times alert_trigger_preferences_short_window.',
+        example: ['4h'],
+      }),
+    alert_trigger_preferences_minimum_threshold: z
+      .array(z.string().openapi({ 'x-auditable': true }))
+      .max(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Usage depends on specific alert type. Takes at most one value, a number as a string.',
+      }),
+    alert_trigger_preferences_operator: z
+      .array(z.enum(['<', '>', '<=', '>=', '==', '!=']).openapi({ 'x-auditable': true }))
+      .length(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Used for configuring custom_analytics, which requires it. Takes exactly one value, the operator that compares the result with alert_trigger_preferences_value. It must be `<` unless alert_trigger_preferences is threshold.',
+        example: ['>'],
+      }),
+    alert_trigger_preferences_short_window: z
+      .array(z.string().openapi({ 'x-auditable': true }))
+      .max(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom_analytics requires it, and it must be at least 1m there. queues_lag_alert requires it, at least 5m.',
+        example: ['5m'],
+      }),
     alert_trigger_preferences_value: z
       .array(z.string().openapi({ 'x-auditable': true }))
       .exactOptional()
@@ -17940,6 +19313,16 @@ const AaaFiltersSchema = z
       .array(z.string().openapi({ 'x-auditable': true }))
       .exactOptional()
       .openapi({ description: 'Usage depends on specific alert type' }),
+    execution_interval: z
+      .array(z.string().openapi({ 'x-auditable': true }))
+      .max(1)
+      .exactOptional()
+      .openapi({
+        description:
+          "Used for configuring custom_analytics when source is sql_api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.",
+        example: ['5m'],
+        'x-stainless-terraform-configurability': 'computed_optional',
+      }),
     group_by: z
       .array(z.string().openapi({ 'x-auditable': true }))
       .exactOptional()
@@ -18041,6 +19424,15 @@ const AaaFiltersSchema = z
       .array(z.string().openapi({ 'x-auditable': true }))
       .exactOptional()
       .openapi({ description: 'Usage depends on specific alert type' }),
+    source: z
+      .array(z.enum(['workers_analytics_engine', 'sql_api']).openapi({ 'x-auditable': true }))
+      .length(1)
+      .exactOptional()
+      .openapi({
+        description:
+          'Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.',
+        example: ['sql_api'],
+      }),
     status: z
       .array(z.string().openapi({ 'x-auditable': true }))
       .exactOptional()
@@ -18390,6 +19782,7 @@ const AaaSecretSchema = z
     description:
       'Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body.',
     writeOnly: true,
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -18400,6 +19793,7 @@ const AaaUrlSchema = z
   .openapi({
     description: 'The POST endpoint to call when dispatching a notification.',
     example: 'https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd',
+    'x-auditable': false,
   })
   .openapi('AaaUrl')
 
@@ -18427,6 +19821,7 @@ const AaaTokenSchema = z
   .openapi({
     description: 'token in form of UUID',
     example: 'a313ba7d3e464c0ea40808fafbc3816a',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -18557,7 +19952,10 @@ const AaaUnsubscribeEmailSchema = z
     email: z.email().exactOptional(),
     id: AaaPolicyIdSchema.exactOptional(),
     name: AaaSchemasNameSchema.exactOptional(),
-    token: z.string().exactOptional().openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
+    token: z
+      .string()
+      .exactOptional()
+      .openapi({ 'x-auditable': false, 'x-forge-sensitive': true, 'x-sensitive': true }),
   })
   .openapi({
     description:
@@ -19413,6 +20811,14 @@ const AbuseReportsMitigationListItemSchema = z
     entity_id: z.string(),
     entity_type: AbuseReportsMitigatedEntityTypeSchema,
     id: z.string().openapi({ description: 'ID of remediation.' }),
+    scheduled_removal_date: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'Date when the mitigation is scheduled to be removed. Present only when a removal is scheduled, for example after an approved counter notice. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html)',
+        example: '2009-11-10T23:00:00Z',
+      }),
     status: AbuseReportsMitigationStatusSchema,
     type: AbuseReportsMitigationTypeSchema,
   })
@@ -20180,9 +21586,22 @@ const AccessAllowAuthenticateViaWarpSchema = z
 
 const AccessApiResponseCommonFailureSchema = z
   .object({
-    errors: AccessMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = AccessMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: AccessMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -20211,7 +21630,7 @@ const AccessAppCount_2Schema = z
   })
   .openapi('AccessAppCount_2')
 
-const AccessAppIdSchema = z.xor([AccessIdentifierSchema, AccessUuidSchema]).openapi('AccessAppId')
+const AccessAppIdSchema = z.union([AccessIdentifierSchema, AccessUuidSchema]).openapi('AccessAppId')
 
 const AccessAppLauncherVisible_2Schema = z
   .boolean()
@@ -25139,9 +26558,22 @@ const AddressingApiResponseCollectionSchema = AddressingApiResponseCommonSchema.
 
 const AddressingApiResponseCommonFailureSchema = z
   .object({
-    errors: AddressingMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = AddressingMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: AddressingMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -26598,9 +28030,22 @@ const AdvancedDdosProtectionApiResponseCollectionSchema =
 
 const AdvancedDdosProtectionApiResponseCommonFailureSchema = z
   .object({
-    errors: AdvancedDdosProtectionMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = AdvancedDdosProtectionMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: AdvancedDdosProtectionMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -26821,7 +28266,10 @@ const AigBillingCreateTopupResultSchema = z
     client_secret: z
       .string()
       .nullable()
-      .openapi({ description: 'Client secret used to complete payment authentication.' }),
+      .openapi({
+        description: 'Client secret used to complete payment authentication.',
+        'x-auditable': false,
+      }),
     last4: z.string().exactOptional().openapi({ description: 'Last 4 digits of card.' }),
     onboarding: z.boolean().openapi({ description: 'Whether the user was already onboarded.' }),
     payment_intent_id: z.string().openapi({ description: 'Top-up payment identifier.' }),
@@ -27748,19 +29196,24 @@ const AigBillingGetTopupEligibilityV2ResultSchema = z
             brand: z
               .string()
               .exactOptional()
-              .openapi({ description: 'Card brand. Present for cards.', example: 'visa' }),
+              .openapi({
+                description: 'Card brand. Present for cards, including cards saved in a wallet.',
+                example: 'visa',
+              }),
             exp_month: z
               .int()
               .exactOptional()
               .openapi({
-                description: 'Expiration month, 1 to 12. Present for cards.',
+                description:
+                  'Expiration month, 1 to 12. Present for cards, including cards saved in a wallet.',
                 example: 12,
               }),
             exp_year: z
               .int()
               .exactOptional()
               .openapi({
-                description: 'Four-digit expiration year. Present for cards.',
+                description:
+                  'Four-digit expiration year. Present for cards, including cards saved in a wallet.',
                 example: 2030,
               }),
             id: z
@@ -27772,10 +29225,17 @@ const AigBillingGetTopupEligibilityV2ResultSchema = z
             last4: z
               .string()
               .exactOptional()
-              .openapi({ description: 'Last 4 digits. Present for cards.', example: '4242' }),
+              .openapi({
+                description: 'Last 4 digits. Present for cards, including cards saved in a wallet.',
+                example: '4242',
+              }),
             type: z
               .enum(['card', 'apple_pay', 'google_pay', 'link', 'paypal', 'other'])
-              .openapi({ description: 'Payment method type.', example: 'card' }),
+              .openapi({
+                description:
+                  'Payment method type. A card saved in a wallet has the wallet type and its card details. `link` is a card saved with Link, which has card details, or a Link payment that no card funds, which has none.',
+                example: 'card',
+              }),
             unusable_reason: z
               .enum([
                 'payment_method_not_supported',
@@ -28018,7 +29478,10 @@ const AigBillingSetTopupConfigResultSchema = z
           .openapi({ description: 'Auto top-up amount in cents from the request.', example: 5000 }),
         client_secret: z
           .string()
-          .openapi({ description: 'Client secret used to complete card authentication.' }),
+          .openapi({
+            description: 'Client secret used to complete card authentication.',
+            'x-auditable': false,
+          }),
         setup_intent_id: z
           .string()
           .openapi({
@@ -28196,9 +29659,22 @@ const AlexandriaApiResponseCollectionSchema = AlexandriaApiResponseCommonSchema.
 
 const AlexandriaApiResponseCommonFailureSchema = z
   .object({
-    errors: AlexandriaMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = AlexandriaMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: AlexandriaMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -28466,6 +29942,19 @@ const AlexandriaApplicationReferenceSchema = z
   })
   .openapi({ required: ['id', 'name', 'type'] })
   .openapi('AlexandriaApplicationReference')
+
+const AlexandriaApplicationReferencesResponseSchema = AlexandriaApiResponseCommonSchema.and(
+  z
+    .object({
+      result: z
+        .array(AlexandriaApplicationReferenceSchema)
+        .openapi({
+          description:
+            'The complete list of resources in the account that reference the application.',
+        }),
+    })
+    .openapi({ required: ['result'] }),
+).openapi('AlexandriaApplicationReferencesResponse')
 
 const AlexandriaApplicationsSchema = z
   .array(AlexandriaApplicationListItemSchema)
@@ -29405,9 +30894,22 @@ const ApiShieldAfterSchema = z
 
 const ApiShieldApiResponseCommonFailureSchema = z
   .object({
-    errors: ApiShieldMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ApiShieldMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ApiShieldMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -30610,9 +32112,22 @@ const ArgoAnalyticsApiResponseCommonSchema = z
 
 const ArgoAnalyticsApiResponseCommonFailureSchema = z
   .object({
-    errors: ArgoAnalyticsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ArgoAnalyticsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ArgoAnalyticsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -30655,9 +32170,22 @@ const ArgoConfigMessagesSchema = z
 
 const ArgoConfigApiResponseCommonFailureSchema = z
   .object({
-    errors: ArgoConfigMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ArgoConfigMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ArgoConfigMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -31476,7 +33004,11 @@ const BillSubsRatePlanSchema = z
     id: z
       .string()
       .exactOptional()
-      .openapi({ description: 'The ID of the rate plan.', example: 'free', 'x-auditable': true }),
+      .openapi({
+        description: 'The ID of the rate plan.',
+        example: 'business',
+        'x-auditable': true,
+      }),
     is_contract: z
       .boolean()
       .exactOptional()
@@ -31667,9 +33199,22 @@ const BillSubsAmountSchema = z
 
 const BillSubsApiResponseCommonFailureSchema = z
   .object({
-    errors: BillSubsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = BillSubsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: BillSubsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -31881,7 +33426,10 @@ const BillSubsBillingProfileRequestSchema = z
     captcha_challenge_jwt: z
       .string()
       .exactOptional()
-      .openapi({ description: 'Captcha challenge JWT issued during onboarding.' }),
+      .openapi({
+        description: 'Captcha challenge JWT issued during onboarding.',
+        'x-auditable': false,
+      }),
     cf_turnstile_response: z
       .string()
       .exactOptional()
@@ -32088,6 +33636,7 @@ const BillSubsClientSecretResponseSingleSchema = BillSubsApiResponseSingleSchema
             .exactOptional()
             .openapi({
               description: 'The Stripe client secret for frontend payment confirmation.',
+              'x-auditable': false,
             }),
         })
         .exactOptional()
@@ -32135,6 +33684,7 @@ const BillSubsPaymentIntentResponseSingleSchema = BillSubsApiResponseSingleSchem
             .exactOptional()
             .openapi({
               description: 'The Stripe client secret for frontend payment method collection.',
+              'x-auditable': false,
             }),
           intent_type: z
             .string()
@@ -33875,9 +35425,22 @@ const BotManagementApiResponseCommonSchema = z
 
 const BotManagementApiResponseCommonFailureSchema = z
   .object({
-    errors: BotManagementMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = BotManagementMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: BotManagementMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -33979,6 +35542,17 @@ const BotManagementJsdApiResultsEnabledSchema = z
   })
   .openapi('BotManagementJsdApiResultsEnabled')
 
+const BotManagementSiteInsightsSharingEnabledSchema = z
+  .boolean()
+  .openapi({
+    description:
+      'Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.',
+    example: true,
+    'x-auditable': true,
+    'x-stainless-terraform-configurability': 'computed_optional',
+  })
+  .openapi('BotManagementSiteInsightsSharingEnabled')
+
 const BotManagementUsingLatestModelSchema = z
   .boolean()
   .openapi({
@@ -34006,6 +35580,7 @@ const BotManagementBaseConfigSchema = z
     enable_js: BotManagementEnableJsSchema.exactOptional(),
     is_robots_txt_managed: BotManagementIsRobotsTxtManagedSchema.exactOptional(),
     jsd_api_results_enabled: BotManagementJsdApiResultsEnabledSchema.exactOptional(),
+    site_insights_sharing_enabled: BotManagementSiteInsightsSharingEnabledSchema.exactOptional(),
     using_latest_model: BotManagementUsingLatestModelSchema.exactOptional(),
   })
   .openapi({ required: [] })
@@ -34450,9 +36025,22 @@ const BotnetFeedApiResponseCommonSchema = z
 
 const BotnetFeedApiResponseCommonFailureSchema = z
   .object({
-    errors: BotnetFeedMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = BotnetFeedMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: BotnetFeedMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -35467,7 +37055,7 @@ const BuildsCloudflareTokenIdSchema = z
 const BuildsCreateBuildTokenRequestSchema = z
   .object({
     build_token_name: BuildsBuildTokenNameSchema,
-    build_token_secret: z.string().openapi({ example: 'super-secret-token' }),
+    build_token_secret: z.string().openapi({ example: 'super-secret-token', 'x-auditable': false }),
     cloudflare_token_id: BuildsCloudflareTokenIdSchema,
   })
   .openapi({ required: ['build_token_name', 'build_token_secret', 'cloudflare_token_id'] })
@@ -35543,6 +37131,7 @@ const BuildsEnvironmentVariablesRequestSchema = z
           .openapi({
             description: 'Value made available to the build. Maximum length is 5000 characters.',
             example: 'production',
+            'x-auditable': false,
           }),
       })
       .openapi({ required: ['is_secret', 'value'] }),
@@ -35925,6 +37514,7 @@ const BuildsUpdateWorkerBuildSettingsInputSchema = z
               .openapi({
                 description:
                   'Value made available to the build. Maximum length is 5000 characters.',
+                'x-auditable': false,
               }),
           })
           .nullable()
@@ -36235,9 +37825,22 @@ const CachePurgeMessagesSchema = z
 
 const CachePurgeApiResponseCommonFailureSchema = z
   .object({
-    errors: CachePurgeMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CachePurgeMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CachePurgeMessagesSchema.openapi({ example: [] }),
     result: z.looseObject({}).nullable(),
     success: z
@@ -36350,10 +37953,100 @@ const CacheSettingsApiResponseCommonSchema = z
 
 const CacheSettingsApiResponseCommonFailureSchema = z
   .object({
-    errors: CacheSettingsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
-    messages: CacheSettingsMessagesSchema.openapi({ example: [] }),
+    errors: (() => {
+      const Schema = CacheSettingsMessagesSchema
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (Array.isArray(val)) {
+                {
+                  const Schema = z.looseObject({})
+                  for (let i = 0; i < val.length; i++) {
+                    if (!Schema.safeParse(val[i]).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              }
+              if (typeof val === 'string') {
+                if ([...val].length < 1) {
+                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                }
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (Array.isArray(val)) {
+                {
+                  const Schema = z.looseObject({})
+                  for (let i = 0; i < val.length; i++) {
+                    if (!(await Schema.safeParseAsync(val[i])).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              }
+              if (typeof val === 'string') {
+                if ([...val].length < 1) {
+                  ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                }
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
+    })()
+      .openapi({ items: { type: 'object' }, minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
+    messages: (() => {
+      const Schema = CacheSettingsMessagesSchema
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (Array.isArray(val)) {
+                {
+                  const Schema = z.looseObject({})
+                  for (let i = 0; i < val.length; i++) {
+                    if (!Schema.safeParse(val[i]).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (Array.isArray(val)) {
+                {
+                  const Schema = z.looseObject({})
+                  for (let i = 0; i < val.length; i++) {
+                    if (!(await Schema.safeParseAsync(val[i])).success) {
+                      ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                    }
+                  }
+                }
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
+    })()
+      .openapi({ items: { type: 'object' } })
+      .openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
       .literal(false)
@@ -37436,9 +39129,22 @@ const CacheResultSchema = z
 
 const CacheApiResponseCommonFailureSchema = z
   .object({
-    errors: CacheMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CacheMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CacheMessagesSchema.openapi({ example: [] }),
     result: CacheResultSchema,
     success: z
@@ -37488,7 +39194,20 @@ const CacheAutoOriginTlsKexResultSchema = z
 
 const CacheAutoOriginTlsKexFailureResponseSchema = z
   .object({
-    errors: CacheMessagesSchema,
+    errors: (() => {
+      const Schema = CacheMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({ minLength: 1 }),
     messages: CacheMessagesSchema,
     result: CacheAutoOriginTlsKexResultSchema,
     success: z
@@ -37574,9 +39293,22 @@ const CallsApiResponseCommonSchema = z
 
 const CallsApiResponseCommonFailureSchema = z
   .object({
-    errors: CallsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CallsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CallsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -37653,6 +39385,7 @@ const CallsSecretSchema = z
   .openapi({
     description: 'Bearer token',
     example: '66bcf64aa8907b9f9d90ac17746a77ce394c393b92b3916633dc02846e608ad4',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -37679,6 +39412,7 @@ const CallsTurnKeySchema = z
   .openapi({
     description: 'Bearer token',
     example: '66bcf64aa8907b9f9d90ac17746a77ce394c393b92b3916633dc02846e608ad4',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
     'x-stainless-naming': { terraform: { property_name: 'key' } },
@@ -38531,6 +40265,42 @@ const CcWranglerSSHConfigSchema = z
 const CcDurableObjectApplicationConfigurationSchema = z
   .strictObject({
     authorized_keys: z.array(CcUserSSHPublicKeySchema).exactOptional(),
+    command: CcCommandSchema.exactOptional(),
+    disk: z
+      .object({ size_mb: z.int().min(2000) })
+      .exactOptional()
+      .openapi({
+        description: 'Default disk allocation. Cannot be combined with instance_type.',
+        required: ['size_mb'],
+      }),
+    entrypoint: CcEntrypointSchema.exactOptional(),
+    environment_variables: z
+      .array(CcEnvironmentVariableSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Container environment variables. Start options override matching application variable names.',
+      }),
+    image: CcImageSchema.exactOptional().openapi({
+      description:
+        'Default image for a container started without an explicit image or guest snapshot.',
+    }),
+    instance_type: CcInstanceTypeSchema.exactOptional().openapi({
+      description:
+        'Default resource allocation for a container started without an explicit instance.',
+    }),
+    memory_mib: z
+      .int()
+      .min(256)
+      .exactOptional()
+      .openapi({
+        description: 'Default memory allocation, in MiB. Cannot be combined with instance_type.',
+      }),
+    vcpu: z
+      .float32()
+      .min(0.0625)
+      .exactOptional()
+      .openapi({ description: 'Default vCPU allocation. Cannot be combined with instance_type.' }),
     wrangler_ssh: CcWranglerSSHConfigSchema.exactOptional(),
   })
   .openapi({
@@ -38607,6 +40377,7 @@ const CcDurableObjectApplicationSchedulingPolicySchema = z
 const CcDurableObjectApplicationSchema = z
   .object({
     account_id: CcAccountIDSchema,
+    active_rollout_id: CcRolloutIDSchema.exactOptional(),
     configuration: CcDurableObjectApplicationConfigurationSchema.exactOptional(),
     constraints: CcDurableObjectApplicationConstraintsSchema.exactOptional(),
     created_at: CcISO8601TimestampSchema,
@@ -38617,6 +40388,10 @@ const CcDurableObjectApplicationSchema = z
     observability: CcDurableObjectApplicationObservabilitySchema.exactOptional(),
     scheduling_policy: CcDurableObjectApplicationSchedulingPolicySchema,
     updated_at: CcISO8601TimestampSchema,
+    version: z
+      .int()
+      .exactOptional()
+      .openapi({ description: 'The latest application configuration version.' }),
   })
   .openapi({
     description: 'Each Durable Object creates and manages the lifecycle of its container instance.',
@@ -39061,9 +40836,22 @@ const CcPrepareContainerImageRequestBodySchema = z
 
 const CcV4BaseErrorResponseSchema = z
   .object({
-    errors: CcMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CcMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CcMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z.boolean().openapi({ description: 'Whether the API call was successful.' }),
@@ -39156,9 +40944,22 @@ const ClientSideSecurityApiListResponseCollectionSchema =
 
 const ClientSideSecurityApiResponseCommonFailureSchema = z
   .object({
-    errors: ClientSideSecurityMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ClientSideSecurityMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (Array.isArray(val)) {
+            if (val.length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minItems: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ClientSideSecurityMessagesSchema.exactOptional().openapi({ example: [] }),
     result: z.literal(null).nullable().exactOptional(),
     success: z
@@ -39654,9 +41455,22 @@ const CloudConnectorApiResponseCommonSchema = z
 
 const CloudConnectorApiResponseCommonFailureSchema = z
   .object({
-    errors: CloudConnectorMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CloudConnectorMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CloudConnectorMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -39780,46 +41594,54 @@ const CloudflareK2K2StreamWorkerBindingInputSchema = z
   })
   .openapi('CloudflareK2K2StreamWorkerBindingInput')
 
-const CloudflareK2CreateK2StreamRequestSchema = z
-  .strictObject({
-    http: CloudflareK2K2StreamHttpInputSchema.default({ enabled: false }).exactOptional(),
-    name: z
-      .string()
-      .regex(/^[a-zA-Z0-9_]+$/)
-      .min(1)
-      .max(128)
-      .exactOptional()
-      .openapi({ description: 'Specifies the name of the K2 stream.', example: 'my_k2_stream' }),
-    retention_seconds: z
-      .int()
-      .min(3600)
-      .max(2592000)
-      .default(604800)
-      .exactOptional()
-      .openapi({
-        description:
-          'Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive.',
-      }),
-    worker_binding: CloudflareK2K2StreamWorkerBindingInputSchema.default({
-      enabled: true,
-    }).exactOptional(),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .object({
-          http: z
-            .object({ enabled: z.literal(false) })
-            .exactOptional()
-            .openapi({ required: ['enabled'] }),
-          worker_binding: z
-            .object({ enabled: z.literal(false) })
-            .openapi({ required: ['enabled'] }),
-        })
-        .openapi({ required: ['worker_binding'] })
-        .safeParse(val).success,
-  )
+const CloudflareK2CreateK2StreamRequestSchema = (() => {
+  const Schema = z
+    .strictObject({
+      http: CloudflareK2K2StreamHttpInputSchema.default({ enabled: false }).exactOptional(),
+      name: z
+        .string()
+        .regex(/^[a-zA-Z0-9_]+$/)
+        .min(1)
+        .max(128)
+        .openapi({ description: 'Specifies the name of the K2 stream.', example: 'my_k2_stream' }),
+      retention_seconds: z
+        .int()
+        .min(3600)
+        .max(2592000)
+        .default(604800)
+        .exactOptional()
+        .openapi({
+          description:
+            'Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive.',
+        }),
+      worker_binding: CloudflareK2K2StreamWorkerBindingInputSchema.default({
+        enabled: true,
+      }).exactOptional(),
+    })
+    .openapi({ required: ['name'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .object({
+            http: z
+              .object({ enabled: z.literal(false) })
+              .exactOptional()
+              .openapi({ required: ['enabled'] }),
+            worker_binding: z
+              .object({ enabled: z.literal(false) })
+              .openapi({ required: ['enabled'] }),
+          })
+          .openapi({ required: ['worker_binding'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     required: ['name'],
     not: {
@@ -40222,34 +42044,43 @@ const CloudflareK2K2V4ErrorSchema = z
   .openapi({ required: ['result', 'success', 'errors', 'messages'] })
   .openapi('CloudflareK2K2V4Error')
 
-const CloudflareK2UpdateK2StreamRequestSchema = z
-  .strictObject({
-    http: CloudflareK2K2StreamHttpInputSchema.exactOptional(),
-    retention_seconds: z
-      .int()
-      .min(3600)
-      .max(2592000)
-      .exactOptional()
-      .openapi({
-        description:
-          'Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive.',
-      }),
-    worker_binding: CloudflareK2K2StreamWorkerBindingInputSchema.exactOptional(),
-  })
-  .refine((val) => Object.keys(val).length >= 1)
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .object({
-          http: z.object({ enabled: z.literal(false) }).openapi({ required: ['enabled'] }),
-          worker_binding: z
-            .object({ enabled: z.literal(false) })
-            .openapi({ required: ['enabled'] }),
-        })
-        .openapi({ required: ['http', 'worker_binding'] })
-        .safeParse(val).success,
-  )
+const CloudflareK2UpdateK2StreamRequestSchema = (() => {
+  const Schema = z
+    .strictObject({
+      http: CloudflareK2K2StreamHttpInputSchema.exactOptional(),
+      retention_seconds: z
+        .int()
+        .min(3600)
+        .max(2592000)
+        .exactOptional()
+        .openapi({
+          description:
+            'Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive.',
+        }),
+      worker_binding: CloudflareK2K2StreamWorkerBindingInputSchema.exactOptional(),
+    })
+    .refine((val) => Object.keys(val).length >= 1)
+    .openapi({ required: [] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .object({
+            http: z.object({ enabled: z.literal(false) }).openapi({ required: ['enabled'] }),
+            worker_binding: z
+              .object({ enabled: z.literal(false) })
+              .openapi({ required: ['enabled'] }),
+          })
+          .openapi({ required: ['http', 'worker_binding'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     not: {
       properties: {
@@ -40717,6 +42548,7 @@ const CloudflarePipelinesBasinCatalogTableUpdateSchema = z
       .openapi({
         description: 'Authentication token',
         example: '"asdfkj2h34kjhkj"',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -40745,6 +42577,7 @@ const CloudflarePipelinesR2TableSchema = z
           .openapi({
             description: 'Cloudflare Account ID for the bucket',
             title: 'Access Key ID',
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
           }),
@@ -40822,6 +42655,7 @@ const CloudflarePipelinesR2TableUpdateSchema = z
           .openapi({
             description: 'R2 Secret Access Key',
             title: 'Secret Access Key',
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
           }),
@@ -40863,6 +42697,7 @@ const CloudflarePipelinesR2DataCatalogTableSchema = z
       .openapi({
         description: 'Authentication token',
         example: '"asdfkj2h34kjhkj"',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -42381,9 +44216,22 @@ const CloudforceOneWhoisMessagesSchema = z
 
 const CloudforceOneWhoisApiResponseCommonFailureSchema = z
   .object({
-    errors: CloudforceOneWhoisMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CloudforceOneWhoisMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CloudforceOneWhoisMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -44006,9 +45854,22 @@ const CustomIndicatorFeedsMessagesSchema = z
 
 const CustomIndicatorFeedsApiResponseCommonFailureSchema = z
   .object({
-    errors: CustomIndicatorFeedsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CustomIndicatorFeedsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CustomIndicatorFeedsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -44762,9 +46623,22 @@ const CustomPagesApiResponseCollectionSchema = CustomPagesApiResponseCommonSchem
 
 const CustomPagesApiResponseCommonFailureSchema = z
   .object({
-    errors: CustomPagesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = CustomPagesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: CustomPagesMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -44948,6 +46822,7 @@ const CustomPagesPreviewTokenSchema = z
         description: 'A signed JWT token used to authenticate the preview request.',
         example:
           'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ6b25lIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9lcnJvci5odG1sIiwiZW5kcG9pbnQiOiJibG9jazp3YWYiLCJleHAiOjE3MTYyMzkwMjJ9.example',
+        'x-auditable': false,
       }),
   })
   .openapi({ required: ['cep_jwt'] })
@@ -45190,6 +47065,7 @@ const CwsCreateBasicAuthSecretBodySchema = z
         description:
           'Password stored only as a one-way hash and never returned. Maximum 72 UTF-8 bytes.',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
         'x-stainless-terraform-configurability': 'optional',
@@ -46592,9 +48468,22 @@ const D1ApiResponseCommonSchema = z
 
 const D1ApiResponseCommonFailureSchema = z
   .object({
-    errors: D1MessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = D1MessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: D1MessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -46727,8 +48616,20 @@ const D1DatabaseDetailsResponseSchema = z
 const D1DatabaseResponseSchema = z
   .object({
     created_at: D1CreatedAtSchema.exactOptional(),
+    file_size: D1FileSizeSchema.exactOptional(),
     jurisdiction: D1JurisdictionNullableSchema.exactOptional(),
     name: D1DatabaseNameSchema.exactOptional(),
+    num_tables: D1TableCountSchema.exactOptional(),
+    recommendation_count: z
+      .int()
+      .min(0)
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of current index recommendations for the database. To list them, use\n`GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`.\n\nOnly returned when requested with `fields`. Left out of every database when D1 Insights\nis turned off for the account, or when the count is unavailable, so a missing value\nmeans unknown, not `0`.\n',
+        example: 2,
+        'x-auditable': true,
+      }),
     uuid: D1DatabaseIdentifierSchema.exactOptional(),
     version: D1DatabaseVersionSchema.exactOptional(),
   })
@@ -46837,6 +48738,189 @@ const D1InsightsQueryUsageSchema = z
   })
   .openapi({ required: [] })
   .openapi('D1InsightsQueryUsage')
+
+const D1InsightsRecommendationSchema = z
+  .object({
+    database_id: D1DatabaseIdentifierSchema,
+    database_name: z
+      .string()
+      .openapi({
+        description: 'The current name of the database.',
+        example: 'orders-prod',
+        'x-auditable': true,
+      }),
+    generated_at: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'When D1 generated the recommendation.',
+        example: '2026-11-20T10:32:00Z',
+        'x-auditable': true,
+      }),
+    id: z
+      .uuid()
+      .openapi({
+        description: 'Recommendation identifier.',
+        example: '9f8a7b6c-5d4e-4a21-9234-6f7890abcdef',
+        'x-auditable': true,
+      }),
+    impacted_queries: z
+      .array(
+        z
+          .object({
+            metrics: z
+              .object({
+                execution_count: z
+                  .number()
+                  .openapi({
+                    description: 'Estimated number of times the query ran in `query_window`.',
+                    example: 320,
+                    'x-auditable': true,
+                  }),
+                p95_query_duration_ms: z
+                  .number()
+                  .openapi({
+                    description:
+                      '95th percentile execution time in `query_window`, in milliseconds.',
+                    example: 42.8,
+                    'x-auditable': true,
+                  }),
+                total_rows_read: z
+                  .number()
+                  .openapi({
+                    description: 'Estimated number of rows the query read in `query_window`.',
+                    example: 1250000,
+                    'x-auditable': true,
+                  }),
+                total_rows_written: z
+                  .number()
+                  .openapi({
+                    description: 'Estimated number of rows the query wrote in `query_window`.',
+                    example: 0,
+                    'x-auditable': true,
+                  }),
+              })
+              .openapi({
+                required: [
+                  'execution_count',
+                  'total_rows_read',
+                  'total_rows_written',
+                  'p95_query_duration_ms',
+                ],
+              }),
+            query: z
+              .string()
+              .openapi({
+                description: 'The SQL statement text, as sent to the database.',
+                example: 'SELECT * FROM OrderDetail WHERE OrderId = ?',
+              }),
+          })
+          .openapi({ required: ['query', 'metrics'] }),
+      )
+      .openapi({
+        description:
+          'The queries the change is expected to speed up, with their usage in `query_window`.',
+      }),
+    priority: z
+      .enum(['high', 'low'])
+      .openapi({
+        description:
+          '`high` when the impacted queries spend a large amount of time scanning rows they do not return.',
+        'x-auditable': true,
+      }),
+    query_window: z
+      .object({
+        from: z.iso
+          .datetime({ offset: true })
+          .openapi({
+            description: 'Start of the window (inclusive).',
+            example: '2026-11-19T10:00:00Z',
+            'x-auditable': true,
+          }),
+        to: z.iso
+          .datetime({ offset: true })
+          .openapi({
+            description: 'End of the window (exclusive).',
+            example: '2026-11-20T10:00:00Z',
+            'x-auditable': true,
+          }),
+      })
+      .openapi({
+        description:
+          'The window of query usage the recommendation is based on, in UTC. `from` is inclusive, `to` is exclusive.',
+        required: ['from', 'to'],
+      }),
+    reasoning: z
+      .string()
+      .openapi({
+        description: 'Why the change is recommended.',
+        example: 'Two query patterns filter OrderDetail by OrderId and scan the whole table.',
+      }),
+    suggestions: z
+      .array(
+        z
+          .object({
+            kind: z
+              .literal('index_creation')
+              .openapi({
+                description: 'The kind of change. Always `index_creation`.',
+                'x-auditable': true,
+              }),
+            sql: z
+              .string()
+              .openapi({
+                description:
+                  'The statement to run, for example in a migration. D1 checks that it parses as one `CREATE INDEX` statement. It does not check it against the database schema or run it.',
+                example: 'CREATE INDEX idx_OrderDetail_OrderId ON OrderDetail(OrderId);',
+              }),
+          })
+          .openapi({ required: ['kind', 'sql'] }),
+      )
+      .openapi({ description: 'The changes to make.' }),
+    summary: z
+      .string()
+      .openapi({
+        description: 'A short description of the recommended change.',
+        example: 'Create an index on OrderDetail.OrderId',
+      }),
+    type: z
+      .literal('index_suggestion')
+      .openapi({ description: 'The kind of recommendation.', 'x-auditable': true }),
+  })
+  .openapi({
+    required: [
+      'id',
+      'database_id',
+      'database_name',
+      'generated_at',
+      'query_window',
+      'type',
+      'priority',
+      'summary',
+      'reasoning',
+      'suggestions',
+      'impacted_queries',
+    ],
+  })
+  .openapi('D1InsightsRecommendation')
+
+const D1InsightsSettingsResponseSchema = D1ApiResponseCommonSchema.and(
+  z
+    .object({
+      result: z
+        .object({
+          ai_enabled: z
+            .boolean()
+            .openapi({
+              description: "Whether D1 Insights uses AI on this account's query data.",
+              example: true,
+              'x-auditable': true,
+            }),
+        })
+        .exactOptional()
+        .openapi({ description: "The account's D1 Insights settings.", required: ['ai_enabled'] }),
+    })
+    .openapi({ required: [] }),
+).openapi('D1InsightsSettingsResponse')
 
 const D1JurisdictionSchema = z
   .enum(['eu', 'fedramp', 'us'])
@@ -47125,9 +49209,22 @@ const DigitalExperienceMonitoringApiResponseCollectionCommonSchema =
 
 const DigitalExperienceMonitoringApiResponseCommonFailureSchema = z
   .object({
-    errors: DigitalExperienceMonitoringMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DigitalExperienceMonitoringMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DigitalExperienceMonitoringMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -47168,12 +49265,6 @@ const DigitalExperienceMonitoringNotificationOutcomeCountsSchema = z
         minimum: 0,
         description: 'Number of delivered outcomes.',
       }),
-    estimated: z
-      .boolean()
-      .openapi({
-        description:
-          'Whether these weighted counts may be affected by equitable sampling before full-resolution storage.',
-      }),
     expired: z
       .preprocess(
         (val) =>
@@ -47207,7 +49298,7 @@ const DigitalExperienceMonitoringNotificationOutcomeCountsSchema = z
         description: 'Number of failed outcomes.',
       }),
   })
-  .openapi({ required: ['delivered', 'failed', 'expired', 'estimated'] })
+  .openapi({ required: ['delivered', 'failed', 'expired'] })
   .openapi('DigitalExperienceMonitoringNotificationOutcomeCounts')
 
 const DigitalExperienceMonitoringClientNotificationSchema = z
@@ -47221,7 +49312,7 @@ const DigitalExperienceMonitoringClientNotificationSchema = z
     message: z.string().openapi({ description: 'Plain-text notification message.' }),
     outcome_counts:
       DigitalExperienceMonitoringNotificationOutcomeCountsSchema.exactOptional().openapi({
-        description: 'Weighted delivery outcome counts derived from sampled delivery events.',
+        description: 'Exact delivery outcome counts.',
       }),
     recipient_count: z
       .int()
@@ -48341,23 +50432,6 @@ const DigitalExperienceMonitoringNotificationOutcomeSchema = z
     registration_id: z
       .string()
       .openapi({ description: 'Registration ID of the device that produced the outcome.' }),
-    sample_interval: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64().min(1n),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        minimum: 1,
-        description:
-          'Sampling interval for this event. Values above one indicate a sampled result.',
-      }),
     status: z
       .enum(['delivered', 'failed', 'expired'])
       .openapi({ description: 'Observed notification delivery status.' }),
@@ -48365,9 +50439,7 @@ const DigitalExperienceMonitoringNotificationOutcomeSchema = z
       description: 'Time when the outcome was observed.',
     }),
   })
-  .openapi({
-    required: ['registration_id', 'status', 'timestamp', 'duration_ms', 'sample_interval'],
-  })
+  .openapi({ required: ['registration_id', 'status', 'timestamp', 'duration_ms'] })
   .openapi('DigitalExperienceMonitoringNotificationOutcome')
 
 const DigitalExperienceMonitoringGetNotificationOutcomesResponseSchema = z
@@ -49223,23 +51295,6 @@ const DlpAttachedEntrySchema = z
   })
   .openapi('DlpAttachedEntry')
 
-const DlpRiskLevelSchema = z.enum(['info', 'low', 'medium', 'high']).openapi('DlpRiskLevel')
-
-const DlpBehaviorSchema = z
-  .object({
-    description: z.string(),
-    enabled: z.boolean(),
-    name: z.string(),
-    risk_level: DlpRiskLevelSchema,
-  })
-  .openapi({ required: ['name', 'description', 'risk_level', 'enabled'] })
-  .openapi('DlpBehavior')
-
-const DlpBehaviorsSchema = z
-  .object({ behaviors: z.record(z.string(), DlpBehaviorSchema) })
-  .openapi({ required: ['behaviors'] })
-  .openapi('DlpBehaviors')
-
 const DlpConfidenceSchema = z.enum(['low', 'medium', 'high', 'very_high']).openapi('DlpConfidence')
 
 const DlpSkipConfigSchema = z
@@ -50002,6 +52057,7 @@ const DlpDatasetCreationSchema = z
       .openapi({
         description:
           'The secret to use for Exact Data Match datasets.\n\nThis is not present in Custom Wordlists.',
+        'x-auditable': false,
       }),
     version: z
       .preprocess(
@@ -50038,7 +52094,7 @@ const DlpDatasetNewVersionSchema = z
         z.int64().min(0n),
       )
       .openapi({ type: 'integer', format: 'int64', minimum: 0 }),
-    secret: z.string().exactOptional(),
+    secret: z.string().exactOptional().openapi({ 'x-auditable': false }),
     version: z
       .preprocess(
         (val) =>
@@ -51064,28 +53120,6 @@ const DlpRegexValidationResultSchema = z
   .openapi({ required: ['valid'] })
   .openapi('DlpRegexValidationResult')
 
-const DlpRiskEventSchema = z
-  .object({
-    event_details: z.looseObject({}).exactOptional(),
-    id: z.string(),
-    name: z.string(),
-    risk_level: DlpRiskLevelSchema,
-    timestamp: z.iso.datetime({ offset: true }),
-  })
-  .openapi({ required: ['id', 'risk_level', 'name', 'timestamp'] })
-  .openapi('DlpRiskEvent')
-
-const DlpRiskEventsSchema = z
-  .object({
-    email: z.string(),
-    events: z.array(DlpRiskEventSchema),
-    last_reset_time: z.iso.datetime({ offset: true }).nullable().exactOptional(),
-    name: z.string(),
-    risk_level: DlpRiskLevelSchema.exactOptional(),
-  })
-  .openapi({ required: ['name', 'email', 'events'] })
-  .openapi('DlpRiskEvents')
-
 const DlpRiskScoreIntegrationSchema = z
   .object({
     account_tag: z.string().openapi({ description: 'The Cloudflare account tag.' }),
@@ -51132,25 +53166,6 @@ const DlpRiskScoreIntegrationSchema = z
 const DlpRiskScoreIntegrationArraySchema = z
   .array(DlpRiskScoreIntegrationSchema)
   .openapi('DlpRiskScoreIntegrationArray')
-
-const DlpUserRiskInfoSchema = z
-  .object({
-    email: z.string(),
-    event_count: z.int().min(0),
-    last_event: z.iso.datetime({ offset: true }),
-    max_risk_level: DlpRiskLevelSchema,
-    name: z.string(),
-    user_id: z.uuid(),
-  })
-  .openapi({
-    required: ['user_id', 'name', 'email', 'max_risk_level', 'event_count', 'last_event'],
-  })
-  .openapi('DlpUserRiskInfo')
-
-const DlpRiskSummarySchema = z
-  .object({ users: z.array(DlpUserRiskInfoSchema) })
-  .openapi({ required: ['users'] })
-  .openapi('DlpRiskSummary')
 
 const DlpSensitivityLevelSchema = z
   .object({
@@ -51256,16 +53271,6 @@ const DlpUpdateAddinAccountMappingSchema = z
   .object({ auth_requirements: DlpAddinAuthSchema })
   .openapi({ required: ['auth_requirements'] })
   .openapi('DlpUpdateAddinAccountMapping')
-
-const DlpUpdateBehaviorSchema = z
-  .object({ enabled: z.boolean(), risk_level: DlpRiskLevelSchema })
-  .openapi({ required: ['risk_level', 'enabled'] })
-  .openapi('DlpUpdateBehavior')
-
-const DlpUpdateBehaviorsSchema = z
-  .object({ behaviors: z.record(z.string(), DlpUpdateBehaviorSchema) })
-  .openapi({ required: ['behaviors'] })
-  .openapi('DlpUpdateBehaviors')
 
 const DlpUpdateDocumentFingerprintSchema = z
   .object({
@@ -51442,52 +53447,24 @@ const DlpApiResponseCommonSchema = z
   .openapi({ required: ['success', 'errors', 'messages'] })
   .openapi('DlpApiResponseCommon')
 
-const DlpApiResponseCollectionSchema = DlpApiResponseCommonSchema.and(
-  z
-    .object({
-      result_info: z
-        .object({
-          count: z
-            .number()
-            .exactOptional()
-            .openapi({
-              description: 'Total number of results for the requested service.',
-              example: 1,
-            }),
-          page: z
-            .number()
-            .exactOptional()
-            .openapi({ description: 'Current page within paginated list of results.', example: 1 }),
-          per_page: z
-            .number()
-            .exactOptional()
-            .openapi({ description: 'Number of results per page of results.', example: 20 }),
-          total_count: z
-            .number()
-            .exactOptional()
-            .openapi({
-              description: 'Total results available without any search parameters.',
-              example: 2000,
-            }),
-          total_pages: z
-            .number()
-            .exactOptional()
-            .openapi({
-              description: 'The number of total pages in the entire result set.',
-              example: 100,
-            }),
-        })
-        .exactOptional()
-        .openapi({ required: [] }),
-    })
-    .openapi({ required: [] }),
-).openapi('DlpApiResponseCollection')
-
 const DlpApiResponseCommonFailureSchema = z
   .object({
-    errors: DlpMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DlpMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DlpMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -51742,9 +53719,22 @@ const DlsApiResponseCollectionSchema = DlsApiResponseCommonSchema.and(
 
 const DlsApiResponseCommonFailureSchema = z
   .object({
-    errors: DlsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DlsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DlsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -51844,9 +53834,22 @@ const DnsAnalyticsApiResponseCommonSchema = z
 
 const DnsAnalyticsApiResponseCommonFailureSchema = z
   .object({
-    errors: DnsAnalyticsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DnsAnalyticsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DnsAnalyticsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -52302,9 +54305,22 @@ const DnsCustomNameserversAcnsResponseSingleSchema =
 
 const DnsCustomNameserversApiResponseCommonFailureSchema = z
   .object({
-    errors: DnsCustomNameserversMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DnsCustomNameserversMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DnsCustomNameserversMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -52484,9 +54500,22 @@ const DnsFirewallApiResponseCollectionSchema = DnsFirewallApiResponseCommonSchem
 
 const DnsFirewallApiResponseCommonFailureSchema = z
   .object({
-    errors: DnsFirewallMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DnsFirewallMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DnsFirewallMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -53912,9 +55941,22 @@ const DnsRecordsApiResponseCollectionSchema = DnsRecordsApiResponseCommonSchema.
 
 const DnsRecordsApiResponseCommonFailureSchema = z
   .object({
-    errors: DnsRecordsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DnsRecordsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DnsRecordsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -54369,7 +56411,7 @@ const DnsRecordsMatchSchema = z
   .openapi('DnsRecordsMatch')
 
 const DnsRecordsOrderSchema = z
-  .enum(['type', 'name', 'content', 'ttl', 'proxied'])
+  .enum(['type', 'name', 'content', 'ttl', 'proxied', 'created_on', 'modified_on'])
   .default('type')
   .openapi({ description: 'Field to order DNS records by.' })
   .openapi('DnsRecordsOrder')
@@ -54795,9 +56837,22 @@ const DnsSettingsApiResponseCollectionSchema = DnsSettingsApiResponseCommonSchem
 
 const DnsSettingsApiResponseCommonFailureSchema = z
   .object({
-    errors: DnsSettingsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DnsSettingsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DnsSettingsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -55349,9 +57404,22 @@ const DnssecApiResponseCommonSchema = z
 
 const DnssecApiResponseCommonFailureSchema = z
   .object({
-    errors: DnssecMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = DnssecMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: DnssecMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -55985,9 +58053,22 @@ const EmailAuthApiResponseCommonSchema = z
 
 const EmailAuthApiResponseCommonFailureSchema = z
   .object({
-    errors: EmailAuthMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = EmailAuthMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: EmailAuthMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -58220,17 +60301,59 @@ const EmailSecurityTrustedDomainListSchema = z
   .array(EmailSecurityTrustedDomainSchema)
   .openapi('EmailSecurityTrustedDomainList')
 
-const EmailSecurityUpdateAllowPolicySchema = EmailSecurityAllowPolicySchema.openapi({
-  description: 'Update an allow policy.',
-}).openapi('EmailSecurityUpdateAllowPolicy')
+const EmailSecurityUpdateAllowPolicySchema = (() => {
+  const Schema = EmailSecurityAllowPolicySchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.keys(val).length < 1) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minProperties: 1 })
+  .openapi({ description: 'Update an allow policy.' })
+  .openapi('EmailSecurityUpdateAllowPolicy')
 
-const EmailSecurityUpdateBlockedSenderSchema = EmailSecurityBlockedSenderSchema.openapi({
-  description: 'Update a blocked sender pattern.',
-}).openapi('EmailSecurityUpdateBlockedSender')
+const EmailSecurityUpdateBlockedSenderSchema = (() => {
+  const Schema = EmailSecurityBlockedSenderSchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.keys(val).length < 1) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minProperties: 1 })
+  .openapi({ description: 'Update a blocked sender pattern.' })
+  .openapi('EmailSecurityUpdateBlockedSender')
 
-const EmailSecurityUpdateContentPolicySchema = EmailSecurityContentPolicySchema.openapi({
-  description: 'Update a content policy.',
-}).openapi('EmailSecurityUpdateContentPolicy')
+const EmailSecurityUpdateContentPolicySchema = (() => {
+  const Schema = EmailSecurityContentPolicySchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.keys(val).length < 1) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minProperties: 1 })
+  .openapi({ description: 'Update a content policy.' })
+  .openapi('EmailSecurityUpdateContentPolicy')
 
 const EmailSecurityUpdateDomainSchema = z
   .object({
@@ -58316,19 +60439,59 @@ const EmailSecurityUpdateDomainSchema = z
   .openapi({ required: [] })
   .openapi('EmailSecurityUpdateDomain')
 
-const EmailSecurityUpdateImpersonationRegistrySchema =
-  EmailSecurityImpersonationRegistrySchema.openapi({
-    description: 'Update an impersonation registry entry.',
-  }).openapi('EmailSecurityUpdateImpersonationRegistry')
+const EmailSecurityUpdateImpersonationRegistrySchema = (() => {
+  const Schema = EmailSecurityImpersonationRegistrySchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.keys(val).length < 1) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minProperties: 1 })
+  .openapi({ description: 'Update an impersonation registry entry.' })
+  .openapi('EmailSecurityUpdateImpersonationRegistry')
 
-const EmailSecurityUpdateSendingDomainRestrictionSchema =
-  EmailSecuritySendingDomainRestrictionSchema.openapi({
-    description: 'Update a sending domain restriction.',
-  }).openapi('EmailSecurityUpdateSendingDomainRestriction')
+const EmailSecurityUpdateSendingDomainRestrictionSchema = (() => {
+  const Schema = EmailSecuritySendingDomainRestrictionSchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.keys(val).length < 1) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minProperties: 1 })
+  .openapi({ description: 'Update a sending domain restriction.' })
+  .openapi('EmailSecurityUpdateSendingDomainRestriction')
 
-const EmailSecurityUpdateTrustedDomainSchema = EmailSecurityTrustedDomainSchema.openapi({
-  description: 'Update a trusted domain.',
-}).openapi('EmailSecurityUpdateTrustedDomain')
+const EmailSecurityUpdateTrustedDomainSchema = (() => {
+  const Schema = EmailSecurityTrustedDomainSchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+        if (Object.keys(val).length < 1) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minProperties: 1 })
+  .openapi({ description: 'Update a trusted domain.' })
+  .openapi('EmailSecurityUpdateTrustedDomain')
 
 const EmailSecurityUpdateUrlIgnorePatternSchema = z
   .strictObject({
@@ -58470,9 +60633,22 @@ const EmailSecurityApiResponseCollectionSchema = EmailSecurityApiResponseCommonS
 
 const EmailSecurityApiResponseCommonFailureSchema = z
   .object({
-    errors: EmailSecurityMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = EmailSecurityMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: EmailSecurityMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -60449,7 +62625,7 @@ const FeedbackFeedbackDiagnosisSchema = z
       .string()
       .openapi({
         description: 'Version of the prompt in `instructions`.',
-        example: '2026-11-20T00:00:00Z',
+        example: '2026-11-24T00:00:00Z',
       }),
     schema_version: z.literal(1).openapi({ description: 'Version of this response format.' }),
     submit: z
@@ -60998,9 +63174,22 @@ const FirewallApiResponseCollectionSchema = FirewallApiResponseCommonSchema.and(
 
 const FirewallApiResponseCommonFailureSchema = z
   .object({
-    errors: FirewallMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = FirewallMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: FirewallMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -62238,6 +64427,83 @@ const FlagshipFlagsPageSchema: z.ZodType<FlagshipFlagsPageType> = z
   .array(FlagshipFlagSchema)
   .openapi('FlagshipFlagsPage')
 
+const FlagshipOfrepEvaluationSuccessSchema = z
+  .object({
+    key: z.string().openapi({ description: 'Key of the evaluated flag.' }),
+    metadata: z
+      .record(z.string(), z.union([z.boolean(), z.string(), z.number()]))
+      .refine((val) => Object.keys(val).length <= 32)
+      .exactOptional()
+      .openapi({
+        description:
+          'Key-value metadata associated with the flag. Returned only when the flag has metadata.',
+      }),
+    reason: z
+      .enum(['STATIC', 'TARGETING_MATCH', 'DEFAULT', 'DISABLED', 'SPLIT'])
+      .openapi({ description: 'Reason the evaluator selected this variation.' }),
+    value: FlagshipJsonValueSchema.exactOptional(),
+    variant: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the variation that supplied the resolved value. Omitted when the flag is disabled.',
+      }),
+  })
+  .openapi({ required: ['key', 'reason'] })
+  .openapi('FlagshipOfrepEvaluationSuccess')
+
+const FlagshipOfrepEvaluationFailureSchema = z
+  .object({
+    errorCode: z
+      .enum([
+        'PROVIDER_NOT_READY',
+        'FLAG_NOT_FOUND',
+        'PARSE_ERROR',
+        'TYPE_MISMATCH',
+        'TARGETING_KEY_MISSING',
+        'INVALID_CONTEXT',
+        'GENERAL',
+      ])
+      .openapi({ description: 'OpenFeature error code for the failed evaluation.' }),
+    errorDetails: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Human-readable description of the failure.' }),
+    key: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Key of the flag that failed. Omitted on request-level errors.' }),
+  })
+  .openapi({ required: ['errorCode'] })
+  .openapi('FlagshipOfrepEvaluationFailure')
+
+const FlagshipOfrepBulkEvaluationResponseSchema = z
+  .object({
+    flags: z
+      .array(z.union([FlagshipOfrepEvaluationSuccessSchema, FlagshipOfrepEvaluationFailureSchema]))
+      .openapi({
+        description:
+          'One entry per flag in the app. A flag with an invalid config is reported as a failure entry.',
+      }),
+  })
+  .openapi({ required: ['flags'] })
+  .openapi('FlagshipOfrepBulkEvaluationResponse')
+
+const FlagshipOfrepEvaluationRequestSchema = z
+  .object({
+    context: z
+      .record(z.string(), FlagshipJsonValueSchema)
+      .default({})
+      .exactOptional()
+      .openapi({
+        description:
+          'Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context.',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('FlagshipOfrepEvaluationRequest')
+
 const FlagshipResultInfoSchema = z
   .object({
     count: z.int().min(0).openapi({ description: 'Number of items returned in this page.' }),
@@ -62282,9 +64548,22 @@ const FraudApiResponseCommonSchema = z
 
 const FraudApiResponseCommonFailureSchema = z
   .object({
-    errors: FraudMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = FraudMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: FraudMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -62414,9 +64693,22 @@ const GoogleTagGatewayApiResponseCommonSchema = z
 
 const GoogleTagGatewayApiResponseCommonFailureSchema = z
   .object({
-    errors: GoogleTagGatewayMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = GoogleTagGatewayMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: GoogleTagGatewayMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -62563,9 +64855,22 @@ const HealthchecksApiResponseCollectionSchema = HealthchecksApiResponseCommonSch
 
 const HealthchecksApiResponseCommonFailureSchema = z
   .object({
-    errors: HealthchecksMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = HealthchecksMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: HealthchecksMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -62961,9 +65266,22 @@ const HyperdriveApiResponseCollectionSchema = HyperdriveApiResponseCommonSchema.
 
 const HyperdriveApiResponseCommonFailureSchema = z
   .object({
-    errors: HyperdriveMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = HyperdriveMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: HyperdriveMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -63025,24 +65343,33 @@ const HyperdriveHyperdriveCachingSchema = z
   .xor([HyperdriveHyperdriveCachingDisabledSchema, HyperdriveHyperdriveCachingEnabledSchema])
   .openapi('HyperdriveHyperdriveCaching')
 
-const HyperdriveHyperdriveCachingCreateDisabledSchema = z
-  .object({
-    disabled: z.literal(true).exactOptional(),
-    max_age: z.int().nullable().exactOptional(),
-    stale_while_revalidate: z.int().nullable().exactOptional(),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .union([
-          z.object({ max_age: z.int() }).openapi({ required: ['max_age'] }),
-          z
-            .object({ stale_while_revalidate: z.int() })
-            .openapi({ required: ['stale_while_revalidate'] }),
-        ])
-        .safeParse(val).success,
-  )
+const HyperdriveHyperdriveCachingCreateDisabledSchema = (() => {
+  const Schema = z
+    .object({
+      disabled: z.literal(true),
+      max_age: z.int().nullable().exactOptional(),
+      stale_while_revalidate: z.int().nullable().exactOptional(),
+    })
+    .openapi({ required: ['disabled'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .union([
+            z.object({ max_age: z.int() }).openapi({ required: ['max_age'] }),
+            z
+              .object({ stale_while_revalidate: z.int() })
+              .openapi({ required: ['stale_while_revalidate'] }),
+          ])
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     required: ['disabled'],
     title: 'Caching disabled',
@@ -63202,6 +65529,7 @@ const HyperdriveHyperdriveDatabaseSchema = z
         description:
           'Set the password needed to access your origin database. The API never returns this write-only value.',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -63282,6 +65610,7 @@ const HyperdriveOverAccessOriginSchema = z
           'Defines the Client Secret of the Access Token to use when connecting to the origin database. The API never returns this write-only value.',
         example: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
         writeOnly: true,
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -63399,27 +65728,35 @@ const HyperdriveHyperdriveConfigCreateCommonSchema = z
 
 const HyperdriveHyperdriveConfigCreateWithOriginSchema =
   HyperdriveHyperdriveConfigCreateCommonSchema.and(
-    z
-      .object({
-        integration: z.looseObject({}).nullable().exactOptional(),
-        origin: HyperdriveHyperdriveOriginFullSchema.exactOptional(),
-      })
-      .openapi({ required: [] })
-      .refine(
-        (val) =>
-          !z
-            .object({ integration: z.looseObject({}) })
-            .openapi({ required: ['integration'] })
-            .safeParse(val).success,
-      )
-      .openapi({
-        required: ['origin'],
-        not: {
-          properties: { integration: { type: 'object' } },
-          required: ['integration'],
-          type: 'object',
-        },
-      }),
+    (() => {
+      const Schema = z
+        .object({
+          integration: z.looseObject({}).nullable().exactOptional(),
+          origin: HyperdriveHyperdriveOriginFullSchema,
+        })
+        .openapi({ required: ['origin'] })
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .object({ integration: z.looseObject({}) })
+              .openapi({ required: ['integration'] })
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      required: ['origin'],
+      not: {
+        properties: { integration: { type: 'object' } },
+        required: ['integration'],
+        type: 'object',
+      },
+    }),
   )
     .openapi({ title: 'Connect using origin credentials' })
     .openapi('HyperdriveHyperdriveConfigCreateWithOrigin')
@@ -63475,27 +65812,35 @@ const HyperdriveHyperdrivePlanetScaleIntegrationSchema = z
 
 const HyperdriveHyperdriveConfigCreateWithIntegrationSchema =
   HyperdriveHyperdriveConfigCreateCommonSchema.and(
-    z
-      .object({
-        integration: HyperdriveHyperdrivePlanetScaleIntegrationSchema.exactOptional(),
-        origin: z.looseObject({}).nullable().exactOptional(),
-      })
-      .openapi({ required: [] })
-      .refine(
-        (val) =>
-          !z
-            .object({ origin: z.looseObject({}).refine((val) => Object.keys(val).length >= 1) })
-            .openapi({ required: ['origin'] })
-            .safeParse(val).success,
-      )
-      .openapi({
-        required: ['integration'],
-        not: {
-          properties: { origin: { type: 'object', minProperties: 1 } },
-          required: ['origin'],
-          type: 'object',
-        },
-      }),
+    (() => {
+      const Schema = z
+        .object({
+          integration: HyperdriveHyperdrivePlanetScaleIntegrationSchema,
+          origin: z.looseObject({}).nullable().exactOptional(),
+        })
+        .openapi({ required: ['integration'] })
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .object({ origin: z.looseObject({}).refine((val) => Object.keys(val).length >= 1) })
+              .openapi({ required: ['origin'] })
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      required: ['integration'],
+      not: {
+        properties: { origin: { type: 'object', minProperties: 1 } },
+        required: ['origin'],
+        type: 'object',
+      },
+    }),
   )
     .openapi({ title: 'Connect using a PlanetScale integration' })
     .openapi('HyperdriveHyperdriveConfigCreateWithIntegration')
@@ -63601,6 +65946,9 @@ const HyperdriveHyperdriveDatabaseSignatureResponseSchema = z
       .openapi({
         description: 'Hex-encoded signature authorizing the database creation.',
         example: '9f2b8c1d4e6a7b3c5d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
       }),
     timestamp: z
       .string()
@@ -63614,6 +65962,55 @@ const HyperdriveHyperdriveDatabaseSignatureResponseSchema = z
   .openapi({ required: ['account_id', 'timestamp', 'signature'] })
   .openapi('HyperdriveHyperdriveDatabaseSignatureResponse')
 
+const HyperdriveHyperdriveMtlsCertificateBindingSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .openapi({
+        description:
+          'Set to true to enable the certificate for Hyperdrive, or false to disable it.',
+        example: true,
+        'x-auditable': true,
+      }),
+    mtls_certificate_id: z
+      .uuid()
+      .openapi({
+        description: 'Specifies the ID of the uploaded mTLS client or CA certificate.',
+        example: '00000000-0000-0000-0000-000000000000',
+        'x-auditable': true,
+      }),
+  })
+  .openapi({ required: ['mtls_certificate_id', 'enabled'] })
+  .openapi('HyperdriveHyperdriveMtlsCertificateBinding')
+
+const HyperdriveHyperdriveMtlsCertificateBindingResponseSchema = z
+  .object({
+    binding_status: z
+      .enum(['active', 'inactive', 'pending_deployment', 'pending_deletion', 'deleted'])
+      .openapi({
+        description: 'Defines the deployment status of the certificate for Hyperdrive.',
+        example: 'pending_deployment',
+        'x-auditable': true,
+      }),
+    id: z
+      .string()
+      .openapi({
+        description: 'Defines the ID of the certificate.',
+        example: '00000000-0000-0000-0000-000000000000',
+        readOnly: true,
+        'x-auditable': true,
+      }),
+    mtls_certificate_id: z
+      .string()
+      .openapi({
+        description: 'Defines the ID of the certificate.',
+        example: '00000000-0000-0000-0000-000000000000',
+        'x-auditable': true,
+      }),
+  })
+  .openapi({ required: ['id', 'mtls_certificate_id', 'binding_status'] })
+  .openapi('HyperdriveHyperdriveMtlsCertificateBindingResponse')
+
 const IamAccountIdentifierSchema = IamCommonComponentsSchemasIdentifierSchema.openapi({
   description: 'Account identifier tag.',
   title: 'Account Identifier',
@@ -63621,9 +66018,22 @@ const IamAccountIdentifierSchema = IamCommonComponentsSchemasIdentifierSchema.op
 
 const IamApiResponseCommonFailureSchema = z
   .object({
-    errors: IamMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = IamMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: IamMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -64017,59 +66427,65 @@ const IamCountrySchema = z
   .openapi({ description: 'The country in which the user lives.', example: 'US' })
   .openapi('IamCountry')
 
-const IamCreateAccountSchema = z
-  .object({
-    name: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'Account name, limited to 65 UTF-8 bytes.' }),
-    standalone: z
-      .literal(true)
-      .exactOptional()
-      .openapi({
-        description:
-          'Set to `true` and omit `unit` to create a standalone Free Account. If provided, this field must be `true`.',
-        'x-stainless-terraform-configurability': 'computed_optional',
-      }),
-    type: IamAccountTypeSchema.default('standard')
-      .exactOptional()
-      .openapi({
-        description:
-          'the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.',
-        example: 'standard',
-        deprecated: true,
-        'x-stainless-deprecation-message':
-          "The 'type' field should no longer be set through the API.",
-        'x-stainless-terraform-configurability': 'computed_optional',
-      }),
-    unit: z
-      .object({
-        id: z
-          .string()
-          .exactOptional()
-          .openapi({
-            description: 'Tenant unit ID',
-            example: 'f267e341f3dd4697bd3b9f71dd96247f',
-            'x-auditable': true,
-            'x-stainless-terraform-configurability': 'computed_optional',
-          }),
-      })
-      .exactOptional()
-      .openapi({
-        description:
-          'Information related to the tenant unit. Provide its ID and omit `standalone` to create the Account within an Organization. See https://developers.cloudflare.com/tenant/how-to/manage-accounts/.',
-        'x-stainless-terraform-configurability': 'computed_optional',
-        required: [],
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .looseObject({})
-        .openapi({ required: ['unit', 'standalone'] })
-        .safeParse(val).success,
-  )
+const IamCreateAccountSchema = (() => {
+  const Schema = z
+    .object({
+      name: z.string().openapi({ description: 'Account name, limited to 65 UTF-8 bytes.' }),
+      standalone: z
+        .literal(true)
+        .exactOptional()
+        .openapi({
+          description:
+            'Set to `true` and omit `unit` to create a standalone Free Account. If provided, this field must be `true`.',
+          'x-stainless-terraform-configurability': 'computed_optional',
+        }),
+      type: IamAccountTypeSchema.default('standard')
+        .exactOptional()
+        .openapi({
+          description:
+            'the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.',
+          example: 'standard',
+          deprecated: true,
+          'x-stainless-deprecation-message':
+            "The 'type' field should no longer be set through the API.",
+          'x-stainless-terraform-configurability': 'computed_optional',
+        }),
+      unit: z
+        .object({
+          id: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description: 'Tenant unit ID',
+              example: 'f267e341f3dd4697bd3b9f71dd96247f',
+              'x-auditable': true,
+              'x-stainless-terraform-configurability': 'computed_optional',
+            }),
+        })
+        .exactOptional()
+        .openapi({
+          description:
+            'Information related to the tenant unit. Provide its ID and omit `standalone` to create the Account within an Organization. See https://developers.cloudflare.com/tenant/how-to/manage-accounts/.',
+          'x-stainless-terraform-configurability': 'computed_optional',
+          required: [],
+        }),
+    })
+    .openapi({ required: ['name'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .looseObject({})
+          .openapi({ required: ['unit', 'standalone'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     required: ['name'],
     title: 'Create Account',
@@ -66208,9 +68624,22 @@ const ImagesApiResponseCollectionV2Schema = ImagesApiResponseCommonSchema.and(
 
 const ImagesApiResponseCommonFailureSchema = z
   .object({
-    errors: ImagesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ImagesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (Array.isArray(val)) {
+            if (val.length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minItems: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ImagesMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -66547,7 +68976,7 @@ const ImagesImageKeyValueSchema = z
     description: 'Key value.',
     example: 'Oix0bbNaT8Rge9PuyxUBrjI6zrgnsyJ5=',
     readOnly: true,
-    'x-auditable': true,
+    'x-auditable': false,
   })
   .openapi('ImagesImageKeyValue')
 
@@ -66720,6 +69149,57 @@ const ImagesImageVariantSimpleResponseSchema = ImagesApiResponseSingleSchema.and
   z.object({ result: ImagesImageVariantResponseSchema.exactOptional() }).openapi({ required: [] }),
 ).openapi('ImagesImageVariantSimpleResponse')
 
+const ImagesImagesConfigFlexibleVariantsSchema = z
+  .boolean()
+  .default(false)
+  .openapi({
+    description:
+      'Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested.\n',
+    example: true,
+    'x-auditable': true,
+  })
+  .openapi('ImagesImagesConfigFlexibleVariants')
+
+const ImagesImagesConfigPreserveContentCredentialsSchema = z
+  .boolean()
+  .default(false)
+  .openapi({
+    description:
+      'Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery.',
+    example: true,
+    'x-auditable': true,
+  })
+  .openapi('ImagesImagesConfigPreserveContentCredentials')
+
+const ImagesImagesConfigSchema = z
+  .object({
+    flexible_variants: ImagesImagesConfigFlexibleVariantsSchema.exactOptional(),
+    preserve_content_credentials:
+      ImagesImagesConfigPreserveContentCredentialsSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Account-level Cloudflare Images settings. Settings that are `false` may be omitted from responses; treat an absent setting as `false`.',
+    required: [],
+  })
+  .openapi('ImagesImagesConfig')
+
+const ImagesImagesConfigEditRequestSchema = z
+  .strictObject({
+    flexible_variants: ImagesImagesConfigFlexibleVariantsSchema.exactOptional(),
+    preserve_content_credentials:
+      ImagesImagesConfigPreserveContentCredentialsSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Settings to change. Settings omitted from the request are left unchanged.',
+    required: [],
+  })
+  .openapi('ImagesImagesConfigEditRequest')
+
+const ImagesImagesConfigResponseSchema = ImagesApiResponseSingleSchema.and(
+  z.object({ result: ImagesImagesConfigSchema.exactOptional() }).openapi({ required: [] }),
+).openapi('ImagesImagesConfigResponse')
+
 const ImagesImagesListResponseSchema = ImagesApiResponseCommonSchema.and(
   z
     .object({
@@ -66861,7 +69341,11 @@ const ImagesSourcingkitConnectivityPrecheckRequestSchema = z
       .openapi({ description: 'The region hint for the bucket (S3 only).' }),
     secret: z
       .looseObject({})
-      .openapi({ description: 'Storage credentials for accessing the bucket.', writeOnly: true }),
+      .openapi({
+        description: 'Storage credentials for accessing the bucket.',
+        writeOnly: true,
+        'x-auditable': false,
+      }),
     vendor: ImagesSourcingkitVendorSchema,
   })
   .openapi({ required: ['bucket', 'vendor', 'secret'] })
@@ -67137,6 +69621,7 @@ const ImagesSourcingkitSourceCreateRequestSchema = z
       .openapi({
         description: 'Storage credentials for accessing the bucket. Shape depends on vendor.',
         writeOnly: true,
+        'x-auditable': false,
       }),
     vendor: ImagesSourcingkitVendorSchema,
   })
@@ -67552,9 +70037,22 @@ const InfraApiResponseCollectionSchema = InfraApiResponseCommonSchema.and(
 
 const InfraApiResponseCommonFailureSchema = z
   .object({
-    errors: InfraMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = InfraMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: InfraMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -67596,9 +70094,22 @@ const IntelSinkholesApiResponseCommonSchema = z
 
 const IntelSinkholesApiResponseCommonFailureSchema = z
   .object({
-    errors: IntelSinkholesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = IntelSinkholesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: IntelSinkholesMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -67839,9 +70350,22 @@ const IntelApiResponseCollectionSchema = IntelApiResponseCommonSchema.and(
 
 const IntelApiResponseCommonFailureSchema = z
   .object({
-    errors: IntelMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = IntelMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: IntelMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -68836,9 +71360,22 @@ const ListsApiResponseCollectionSchema = z
 
 const ListsApiResponseCommonFailureSchema = z
   .object({
-    errors: ListsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ListsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ListsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -68857,6 +71394,14 @@ const ListsOperationIdSchema = z
     'x-auditable': true,
   })
   .openapi('ListsOperationId')
+
+const ListsAsyncOperationSchema = z
+  .object({ operation_id: ListsOperationIdSchema })
+  .openapi({
+    description: 'Identifies the asynchronous operation started by a list items request.',
+    required: ['operation_id'],
+  })
+  .openapi('ListsAsyncOperation')
 
 const ListsBulkOperationPendingOrRunningSchema = z
   .object({
@@ -68946,6 +71491,34 @@ const ListsCreatedOnSchema = z
     'x-auditable': true,
   })
   .openapi('ListsCreatedOn')
+
+const ListsCursorsSchema = z
+  .object({
+    after: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.',
+        example: 'yyy',
+        'x-auditable': true,
+      }),
+    before: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.',
+        example: 'xxx',
+        'x-auditable': true,
+      }),
+  })
+  .openapi({
+    description:
+      'Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.',
+    required: [],
+  })
+  .openapi('ListsCursors')
 
 const ListsDescriptionSchema = z
   .string()
@@ -69130,15 +71703,7 @@ const ListsItemsListResponseCollectionSchema = z
   .object({
     result: ListsItemsSchema.exactOptional(),
     result_info: z
-      .object({
-        cursors: z
-          .object({
-            after: z.string().exactOptional().openapi({ example: 'yyy', 'x-auditable': true }),
-            before: z.string().exactOptional().openapi({ example: 'xxx', 'x-auditable': true }),
-          })
-          .exactOptional()
-          .openapi({ required: [] }),
-      })
+      .object({ cursors: ListsCursorsSchema.exactOptional() })
       .exactOptional()
       .openapi({ required: [] }),
   })
@@ -69266,12 +71831,7 @@ const ListsListResponseCollectionSchema = z
   .openapi('ListsListResponseCollection')
 
 const ListsListsAsyncResponseSchema = z
-  .object({
-    result: z
-      .object({ operation_id: ListsOperationIdSchema })
-      .exactOptional()
-      .openapi({ required: ['operation_id'] }),
-  })
+  .object({ result: ListsAsyncOperationSchema.exactOptional() })
   .openapi({ required: [] })
   .and(ListsApiResponseCommonSchema)
   .openapi('ListsListsAsyncResponse')
@@ -69423,9 +71983,22 @@ const LoadBalancingAnalyticsSchema = z
 
 const LoadBalancingApiResponseCommonFailureSchema = z
   .object({
-    errors: LoadBalancingMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = LoadBalancingMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: LoadBalancingMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -70865,9 +73438,22 @@ const LogcontrolApiResponseCommonSchema = z
 
 const LogcontrolApiResponseCommonFailureSchema = z
   .object({
-    errors: LogcontrolMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = LogcontrolMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: LogcontrolMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -70996,9 +73582,22 @@ const LogpushApiResponseCommonSchema = z
 
 const LogpushApiResponseCommonFailureSchema = z
   .object({
-    errors: LogpushMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = LogpushMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: LogpushMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -71070,6 +73669,7 @@ const LogpushDestinationConfSchema = z
     description:
       'Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.',
     example: 's3://mybucket/logs?region=us-west-2',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -71512,6 +74112,7 @@ const LogpushOwnershipChallengeSchema = z
   .openapi({
     description: 'Ownership challenge token to prove destination ownership.',
     example: '00000000000000000000',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -71794,9 +74395,22 @@ const LogshareMessagesSchema = z
 
 const LogshareApiResponseCommonFailureSchema = z
   .object({
-    errors: LogshareMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = LogshareMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: LogshareMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -71905,9 +74519,22 @@ const LogshareZoneIdentifierSchema = z
 
 const MagicTransitApiResponseCommonFailureSchema = z
   .object({
-    errors: MagicTransitMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = MagicTransitMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (Array.isArray(val)) {
+            if (val.length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minItems: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: MagicTransitMessagesSchema,
     result: z.looseObject({}).nullable(),
     success: z
@@ -72132,9 +74759,22 @@ const MagicVisibilityMnmApiResponseCollectionSchema = MagicVisibilityMnmApiRespo
 
 const MagicVisibilityMnmApiResponseCommonFailureSchema = z
   .object({
-    errors: MagicVisibilityMnmMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = MagicVisibilityMnmMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: MagicVisibilityMnmMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -72486,9 +75126,22 @@ const MagicVisibilityPcapsApiResponseCollectionSchema =
 
 const MagicVisibilityPcapsApiResponseCommonFailureSchema = z
   .object({
-    errors: MagicVisibilityPcapsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = MagicVisibilityPcapsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: MagicVisibilityPcapsMessagesSchema.exactOptional().openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -73170,9 +75823,22 @@ const MagicAllowNullCipherSchema = z
 
 const MagicApiResponseCommonFailureSchema = z
   .object({
-    errors: MagicMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = MagicMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: MagicMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -76488,7 +79154,10 @@ const MconnCustomerConnectorSchema = z
     license_key: z
       .string()
       .exactOptional()
-      .openapi({ 'x-stainless-terraform-configurability': 'computed_optional' }),
+      .openapi({
+        'x-auditable': false,
+        'x-stainless-terraform-configurability': 'computed_optional',
+      }),
     notes: z
       .string()
       .openapi({
@@ -77094,6 +79763,7 @@ const MoqCloudflareJwtTokenSchema = z
         description:
           'The signed JWT. Present ONLY in create / auto-create responses (shown\nonce); never returned by list, never stored.\n',
         example: 'eyJhbGciOiJFZDI1NTE5...',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -77996,6 +80666,106 @@ const NelConfigZoneIdentifierSchema = z
   })
   .openapi('NelConfigZoneIdentifier')
 
+const NetworkqualityErrorEnvelopeSchema = z
+  .object({
+    errors: z.array(
+      z
+        .object({
+          code: z.number(),
+          message: z.string(),
+          path: z.array(z.string()).exactOptional(),
+        })
+        .openapi({ required: ['code', 'message'] }),
+    ),
+    messages: z.array(z.string()).max(0).openapi({ example: [] }),
+    result: z.literal(null).nullable(),
+    success: z.literal(false),
+  })
+  .openapi({ required: ['success', 'errors', 'messages', 'result'] })
+  .openapi('NetworkqualityErrorEnvelope')
+
+const NetworkqualitySettingsResultSchema = z
+  .object({
+    enabled: z.boolean().openapi({ example: true }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ example: '2026-01-01T00:00:00Z' }),
+  })
+  .openapi({ required: ['enabled'] })
+  .openapi('NetworkqualitySettingsResult')
+
+const NetworkqualitySettingsSuccessSchema = z
+  .object({
+    errors: z.array(z.string()).max(0).openapi({ example: [] }),
+    messages: z.array(z.string()).max(0).openapi({ example: [] }),
+    result: NetworkqualitySettingsResultSchema,
+    success: z.literal(true),
+  })
+  .openapi({ required: ['success', 'errors', 'messages', 'result'] })
+  .openapi('NetworkqualitySettingsSuccess')
+
+const NetworkqualitySettingsUpdateSchema = z
+  .strictObject({ enabled: z.boolean().openapi({ example: true }) })
+  .openapi({ required: ['enabled'] })
+  .openapi('NetworkqualitySettingsUpdate')
+
+const NetworkqualityTokenRequestSchema = z
+  .strictObject({
+    bytes: z
+      .int()
+      .positive()
+      .max(34359738368)
+      .openapi({
+        description:
+          'Customer-defined byte budget signed into the token for downstream enforcement and billing',
+        example: 1000000000,
+      }),
+    eyeball_id: z
+      .string()
+      .regex(/^[A-Za-z0-9_.:-]{8,128}$/)
+      .openapi({ example: 'eyeball-7f3a' }),
+    source_ips: z
+      .array(
+        z
+          .union([z.ipv4(), z.ipv6(), z.string(), z.string()])
+          .openapi({
+            description:
+              'An IPv4 or IPv6 address or CIDR, excluding unspecified addresses and catch-all CIDRs.',
+          }),
+      )
+      .max(8)
+      .default([])
+      .exactOptional()
+      .openapi({ example: ['203.0.113.42', '2001:db8::/32'] }),
+  })
+  .openapi({ required: ['bytes', 'eyeball_id'] })
+  .openapi('NetworkqualityTokenRequest')
+
+const NetworkqualityTokenResultSchema = z
+  .object({
+    token: z
+      .string()
+      .openapi({
+        example:
+          'eyJhbGciOiJFUzI1NiIsInR5cCI6ImNmc3BlZWQrand0Iiwia2lkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDAiLCJleWViYWxsX2lkIjoiZXllYmFsbC03ZjNhIiwic291cmNlX2lwcyI6WyIyMDMuMC4xMTMuNDIiLCIyMDAxOmRiODo6LzMyIl0sImlzcyI6InVybjpjbG91ZGZsYXJlOmNmc3BlZWQtYXBpOnN0YWdpbmciLCJhdWQiOiJ1cm46Y2xvdWRmbGFyZTpzcGVlZHRlc3Q6c3RhZ2luZyIsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMCIsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzY3MjI2MjAwLCJieXRlcyI6MTAwMDAwMDAwMH0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
+  })
+  .openapi({ required: ['token'] })
+  .openapi('NetworkqualityTokenResult')
+
+const NetworkqualityTokenSuccessSchema = z
+  .object({
+    errors: z.array(z.string()).max(0).openapi({ example: [] }),
+    messages: z.array(z.string()).max(0).openapi({ example: [] }),
+    result: NetworkqualityTokenResultSchema,
+    success: z.literal(true),
+  })
+  .openapi({ required: ['success', 'errors', 'messages', 'result'] })
+  .openapi('NetworkqualityTokenSuccess')
+
 const NscAccountTagSchema = z
   .string()
   .openapi({ description: 'Customer account tag' })
@@ -78296,9 +81066,22 @@ const ObservatoryApiResponseCollectionSchema = ObservatoryApiResponseCommonSchem
 
 const ObservatoryApiResponseCommonFailureSchema = z
   .object({
-    errors: ObservatoryMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ObservatoryMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ObservatoryMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -79394,11 +82177,15 @@ const OnePatchedUpdateIntegrationV2RequestSchema = z
   .openapi({ description: 'Serializer for v2 integration PATCH requests.', required: [] })
   .openapi('OnePatchedUpdateIntegrationV2Request')
 
-const OrganizationsApiAccountSchema = z
+const OrganizationsAccountSchema = z
   .object({
     created_on: z.iso.datetime({ offset: true }),
+    enterprise_provisioning_status: z
+      .enum(['pending', 'completed', 'rejected', 'cancelled'])
+      .exactOptional(),
     id: z.string(),
     name: z.string().nullable(),
+    provisioning_mode: z.literal('assisted').exactOptional(),
     settings: z
       .object({
         abuse_contact_email: z.string().nullable(),
@@ -79441,9 +82228,9 @@ const OrganizationsApiAccountSchema = z
     type: z.enum(['standard', 'enterprise']),
   })
   .openapi({ required: ['id', 'name', 'type', 'settings', 'created_on'] })
-  .openapi('OrganizationsApiAccount')
+  .openapi('OrganizationsAccount')
 
-const OrganizationsApiPageTokenResultInfoSchema = z
+const OrganizationsPageTokenResultInfoSchema = z
   .object({
     next_page_token: z
       .string()
@@ -79461,38 +82248,39 @@ const OrganizationsApiPageTokenResultInfoSchema = z
       }),
   })
   .openapi({ required: [] })
-  .openapi('OrganizationsApiPageTokenResultInfo')
+  .openapi('OrganizationsPageTokenResultInfo')
 
-const OrganizationsApiAccountListResultInfoSchema =
-  OrganizationsApiPageTokenResultInfoSchema.openapi('OrganizationsApiAccountListResultInfo')
+const OrganizationsAccountListResultInfoSchema = OrganizationsPageTokenResultInfoSchema.openapi(
+  'OrganizationsAccountListResultInfo',
+)
 
-const OrganizationsApiCreateSingleMemberSchema = z
+const OrganizationsCreateSingleMemberSchema = z
   .object({
     user: z
       .object({ email: z.string().openapi({ 'x-auditable': true }) })
       .openapi({ required: ['email'] }),
   })
   .openapi({ required: ['user'] })
-  .openapi('OrganizationsApiCreateSingleMember')
+  .openapi('OrganizationsCreateSingleMember')
 
-const OrganizationsApiBatchCreateMembersRequestSchema = z
+const OrganizationsBatchCreateMembersRequestSchema = z
   .object({
     members: z
-      .array(OrganizationsApiCreateSingleMemberSchema)
+      .array(OrganizationsCreateSingleMemberSchema)
       .max(10)
       .nullable()
       .exactOptional()
       .openapi({ description: 'Omitted or null members are treated as an empty batch.' }),
   })
   .openapi({ required: [] })
-  .openapi('OrganizationsApiBatchCreateMembersRequest')
+  .openapi('OrganizationsBatchCreateMembersRequest')
 
-const OrganizationsApiCreateMemberRequestSchema = z
-  .object({ member: OrganizationsApiCreateSingleMemberSchema })
+const OrganizationsCreateMemberRequestSchema = z
+  .object({ member: OrganizationsCreateSingleMemberSchema })
   .openapi({ required: ['member'] })
-  .openapi('OrganizationsApiCreateMemberRequest')
+  .openapi('OrganizationsCreateMemberRequest')
 
-const OrganizationsApiCreateOrganizationProfileRequestSchema = z
+const OrganizationsCreateOrganizationProfileRequestSchema = z
   .object({
     business_address: z.string().exactOptional().openapi({ 'x-auditable': true }),
     business_email: z.string().exactOptional().openapi({ 'x-auditable': true }),
@@ -79505,9 +82293,9 @@ const OrganizationsApiCreateOrganizationProfileRequestSchema = z
       'Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored.',
     required: [],
   })
-  .openapi('OrganizationsApiCreateOrganizationProfileRequest')
+  .openapi('OrganizationsCreateOrganizationProfileRequest')
 
-const OrganizationsApiOrganizationIDSchema = z
+const OrganizationsOrganizationIDSchema = z
   .string()
   .regex(/^[a-f0-9]{32}$/)
   .openapi({
@@ -79515,9 +82303,9 @@ const OrganizationsApiOrganizationIDSchema = z
     title: 'Organization ID',
     'x-auditable': true,
   })
-  .openapi('OrganizationsApiOrganizationID')
+  .openapi('OrganizationsOrganizationID')
 
-const OrganizationsApiCreateOrganizationRequestSchema = z
+const OrganizationsCreateOrganizationRequestSchema = z
   .object({
     name: z
       .string()
@@ -79527,35 +82315,35 @@ const OrganizationsApiCreateOrganizationRequestSchema = z
         'x-auditable': true,
       }),
     parent: z
-      .object({ id: OrganizationsApiOrganizationIDSchema })
+      .object({ id: OrganizationsOrganizationIDSchema })
       .exactOptional()
       .openapi({ required: ['id'] }),
-    profile: OrganizationsApiCreateOrganizationProfileRequestSchema.exactOptional(),
+    profile: OrganizationsCreateOrganizationProfileRequestSchema.exactOptional(),
   })
   .openapi({ required: ['name'] })
-  .openapi('OrganizationsApiCreateOrganizationRequest')
+  .openapi('OrganizationsCreateOrganizationRequest')
 
-const OrganizationsApiDeleteOrganizationMemberResultSchema = z
+const OrganizationsDeleteOrganizationMemberResultSchema = z
   .object({ id: z.string().openapi({ 'x-auditable': true }) })
   .openapi({ required: ['id'] })
-  .openapi('OrganizationsApiDeleteOrganizationMemberResult')
+  .openapi('OrganizationsDeleteOrganizationMemberResult')
 
-const OrganizationsApiDeleteOrganizationResultSchema = z
+const OrganizationsDeleteOrganizationResultSchema = z
   .object({ id: z.string().openapi({ 'x-auditable': true }) })
   .openapi({ required: ['id'] })
-  .openapi('OrganizationsApiDeleteOrganizationResult')
+  .openapi('OrganizationsDeleteOrganizationResult')
 
-const OrganizationsApiFeatureSchema = z
+const OrganizationsFeatureSchema = z
   .object({ key: z.string() })
   .openapi({ required: ['key'] })
-  .openapi('OrganizationsApiFeature')
+  .openapi('OrganizationsFeature')
 
-const OrganizationsApiHandleOrganizationInviteRequestSchema = z
+const OrganizationsHandleOrganizationInviteRequestSchema = z
   .object({ status: z.enum(['accept', 'reject']).openapi({ 'x-auditable': true }) })
   .openapi({ required: ['status'] })
-  .openapi('OrganizationsApiHandleOrganizationInviteRequest')
+  .openapi('OrganizationsHandleOrganizationInviteRequest')
 
-const OrganizationsApiLegacyAccountSchema = z
+const OrganizationsLegacyAccountSchema = z
   .object({
     account_pubname: z.string().nullable(),
     account_tag: z.string(),
@@ -79580,9 +82368,9 @@ const OrganizationsApiLegacyAccountSchema = z
   .openapi({
     required: ['account_tag', 'account_pubname', 'account_type', 'created_on', 'settings'],
   })
-  .openapi('OrganizationsApiLegacyAccount')
+  .openapi('OrganizationsLegacyAccount')
 
-const OrganizationsApiUserTenantAllocationValueSchema: z.ZodType<OrganizationsApiUserTenantAllocationValueType> =
+const OrganizationsUserTenantAllocationValueSchema: z.ZodType<OrganizationsUserTenantAllocationValueType> =
   z
     .lazy(() =>
       z.union([
@@ -79590,32 +82378,32 @@ const OrganizationsApiUserTenantAllocationValueSchema: z.ZodType<OrganizationsAp
         z.number(),
         z.string(),
         z.looseObject({}).nullable(),
-        z.array(OrganizationsApiUserTenantAllocationValueSchema),
+        z.array(OrganizationsUserTenantAllocationValueSchema),
       ]),
     )
-    .openapi('OrganizationsApiUserTenantAllocationValue')
+    .openapi('OrganizationsUserTenantAllocationValue')
 
-const OrganizationsApiUserTenantAllocationSchema = z
-  .object({ type: z.string(), value: OrganizationsApiUserTenantAllocationValueSchema })
+const OrganizationsUserTenantAllocationSchema = z
+  .object({ type: z.string(), value: OrganizationsUserTenantAllocationValueSchema })
   .openapi({ required: ['type', 'value'] })
-  .openapi('OrganizationsApiUserTenantAllocation')
+  .openapi('OrganizationsUserTenantAllocation')
 
-const OrganizationsApiUserTenantEntitlementSchema = z
+const OrganizationsUserTenantEntitlementSchema = z
   .object({
-    allocation: OrganizationsApiUserTenantAllocationSchema,
-    feature: OrganizationsApiFeatureSchema,
+    allocation: OrganizationsUserTenantAllocationSchema,
+    feature: OrganizationsFeatureSchema,
   })
   .openapi({ required: ['feature', 'allocation'] })
-  .openapi('OrganizationsApiUserTenantEntitlement')
+  .openapi('OrganizationsUserTenantEntitlement')
 
-const OrganizationsApiTenantUnitMembershipSchema = z
+const OrganizationsTenantUnitMembershipSchema = z
   .object({ member_metadata: z.looseObject({}), member_status: z.string(), member_tag: z.string() })
   .openapi({ required: ['member_tag', 'member_status', 'member_metadata'] })
-  .openapi('OrganizationsApiTenantUnitMembership')
+  .openapi('OrganizationsTenantUnitMembership')
 
-const OrganizationsApiTenantUnitSchema = z
+const OrganizationsTenantUnitSchema = z
   .object({
-    unit_memberships: z.array(OrganizationsApiTenantUnitMembershipSchema).nullable(),
+    unit_memberships: z.array(OrganizationsTenantUnitMembershipSchema).nullable(),
     unit_metadata: z.looseObject({}),
     unit_name: z.string(),
     unit_status: z.string(),
@@ -79624,9 +82412,9 @@ const OrganizationsApiTenantUnitSchema = z
   .openapi({
     required: ['unit_tag', 'unit_name', 'unit_status', 'unit_metadata', 'unit_memberships'],
   })
-  .openapi('OrganizationsApiTenantUnit')
+  .openapi('OrganizationsTenantUnit')
 
-const OrganizationsApiLegacyTenantSchema = z
+const OrganizationsLegacyTenantSchema = z
   .object({
     cdate: z.iso.datetime({ offset: true }),
     customer_id: z.string().nullable(),
@@ -79650,9 +82438,9 @@ const OrganizationsApiLegacyTenantSchema = z
           .openapi({ required: ['ns_pool'] }),
         flags: z.record(z.string(), z.string()).exactOptional(),
         innate_account_entitlements: z
-          .array(OrganizationsApiUserTenantEntitlementSchema)
+          .array(OrganizationsUserTenantEntitlementSchema)
           .exactOptional(),
-        tenant_entitlements: z.array(OrganizationsApiUserTenantEntitlementSchema).exactOptional(),
+        tenant_entitlements: z.array(OrganizationsUserTenantEntitlementSchema).exactOptional(),
       })
       .openapi({ required: [] }),
     tenant_name: z.string(),
@@ -79662,7 +82450,7 @@ const OrganizationsApiLegacyTenantSchema = z
     tenant_status: z.string(),
     tenant_tag: z.string(),
     tenant_type: z.string(),
-    tenant_units: z.array(OrganizationsApiTenantUnitSchema).nullable(),
+    tenant_units: z.array(OrganizationsTenantUnitSchema).nullable(),
     ui_flags: z
       .object({
         show_orgs_ui: z
@@ -79695,9 +82483,9 @@ const OrganizationsApiLegacyTenantSchema = z
       'ui_flags',
     ],
   })
-  .openapi('OrganizationsApiLegacyTenant')
+  .openapi('OrganizationsLegacyTenant')
 
-const OrganizationsApiMemberIDSchema = z
+const OrganizationsMemberIDSchema = z
   .string()
   .regex(/^[a-f0-9]{32}$/)
   .openapi({
@@ -79705,14 +82493,14 @@ const OrganizationsApiMemberIDSchema = z
     example: 'a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8',
     'x-auditable': true,
   })
-  .openapi('OrganizationsApiMemberID')
+  .openapi('OrganizationsMemberID')
 
-const OrganizationsApiMemberPolicyRoleSchema = z
+const OrganizationsMemberPolicyRoleSchema = z
   .object({ id: z.string() })
   .openapi({ required: ['id'] })
-  .openapi('OrganizationsApiMemberPolicyRole')
+  .openapi('OrganizationsMemberPolicyRole')
 
-const OrganizationsApiMemberPolicyScopeSchema: z.ZodType<OrganizationsApiMemberPolicyScopeType> = z
+const OrganizationsMemberPolicyScopeSchema: z.ZodType<OrganizationsMemberPolicyScopeType> = z
   .lazy(() =>
     z
       .object({
@@ -79723,7 +82511,7 @@ const OrganizationsApiMemberPolicyScopeSchema: z.ZodType<OrganizationsApiMemberP
               'An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.',
           }),
         subset_of: z
-          .array(OrganizationsApiMemberPolicyScopeSchema)
+          .array(OrganizationsMemberPolicyScopeSchema)
           .exactOptional()
           .openapi({
             description:
@@ -79732,9 +82520,9 @@ const OrganizationsApiMemberPolicyScopeSchema: z.ZodType<OrganizationsApiMemberP
       })
       .openapi({ required: ['key'] }),
   )
-  .openapi('OrganizationsApiMemberPolicyScope')
+  .openapi('OrganizationsMemberPolicyScope')
 
-const OrganizationsApiMemberPolicySchema = z
+const OrganizationsMemberPolicySchema = z
   .object({
     id: z
       .string()
@@ -79743,13 +82531,13 @@ const OrganizationsApiMemberPolicySchema = z
         description:
           'Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.',
       }),
-    roles: z.array(OrganizationsApiMemberPolicyRoleSchema).min(1).max(10),
-    scopes: z.array(OrganizationsApiMemberPolicyScopeSchema).min(1).max(10),
+    roles: z.array(OrganizationsMemberPolicyRoleSchema).min(1).max(10),
+    scopes: z.array(OrganizationsMemberPolicyScopeSchema).min(1).max(10),
   })
   .openapi({ required: ['roles', 'scopes'] })
-  .openapi('OrganizationsApiMemberPolicy')
+  .openapi('OrganizationsMemberPolicy')
 
-const OrganizationsApiMemberSubjectUserSchema = z
+const OrganizationsMemberSubjectUserSchema = z
   .object({
     email: z.string().openapi({ 'x-auditable': true }),
     id: z.string().openapi({ 'x-auditable': true }),
@@ -79757,15 +82545,15 @@ const OrganizationsApiMemberSubjectUserSchema = z
     two_factor_authentication_enabled: z.boolean().openapi({ 'x-auditable': true }),
   })
   .openapi({ required: ['id', 'email', 'name', 'two_factor_authentication_enabled'] })
-  .openapi('OrganizationsApiMemberSubjectUser')
+  .openapi('OrganizationsMemberSubjectUser')
 
-const OrganizationsApiMemberSchema = z
+const OrganizationsMemberSchema = z
   .object({
     create_time: z.iso.datetime({ offset: true }),
-    id: OrganizationsApiMemberIDSchema,
+    id: OrganizationsMemberIDSchema,
     meta: z.record(z.string(), z.looseObject({})),
     policies: z
-      .array(OrganizationsApiMemberPolicySchema)
+      .array(OrganizationsMemberPolicySchema)
       .exactOptional()
       .openapi({
         description:
@@ -79773,12 +82561,12 @@ const OrganizationsApiMemberSchema = z
       }),
     status: z.enum(['active', 'pending', 'rejected', 'canceled']).openapi({ 'x-auditable': true }),
     update_time: z.iso.datetime({ offset: true }),
-    user: OrganizationsApiMemberSubjectUserSchema,
+    user: OrganizationsMemberSubjectUserSchema,
   })
   .openapi({ required: ['id', 'status', 'user', 'meta', 'create_time', 'update_time'] })
-  .openapi('OrganizationsApiMember')
+  .openapi('OrganizationsMember')
 
-const OrganizationsApiModifyOrganizationRequestSchema = z
+const OrganizationsModifyOrganizationRequestSchema = z
   .object({
     name: z
       .string()
@@ -79788,15 +82576,15 @@ const OrganizationsApiModifyOrganizationRequestSchema = z
           'The Organization name, limited to 65 UTF-8 bytes. An omitted, empty, or unchanged value is a no-op.',
         'x-auditable': true,
       }),
-    parent_id: OrganizationsApiOrganizationIDSchema.exactOptional().openapi({
+    parent_id: OrganizationsOrganizationIDSchema.exactOptional().openapi({
       description:
         'The current parent Organization ID. A different value is rejected; this endpoint cannot move an Organization.',
     }),
   })
   .openapi({ required: [] })
-  .openapi('OrganizationsApiModifyOrganizationRequest')
+  .openapi('OrganizationsModifyOrganizationRequest')
 
-const OrganizationsApiModifyProfileRequestSchema = z
+const OrganizationsModifyProfileRequestSchema = z
   .object({
     business_address: z.string().nullable().exactOptional().openapi({ 'x-auditable': true }),
     business_email: z.string().nullable().exactOptional().openapi({ 'x-auditable': true }),
@@ -79809,9 +82597,9 @@ const OrganizationsApiModifyProfileRequestSchema = z
       'Partial business profile update. Omitted, empty, or null fields remain unchanged. At least\none of business name, address, phone, or email must be non-empty.',
     required: [],
   })
-  .openapi('OrganizationsApiModifyProfileRequest')
+  .openapi('OrganizationsModifyProfileRequest')
 
-const OrganizationsApiMoveAccountResultSchema = z
+const OrganizationsMoveAccountResultSchema = z
   .object({
     account_id: z.string().openapi({ 'x-auditable': true }),
     destination_organization_id: z.string().openapi({ 'x-auditable': true }),
@@ -79824,9 +82612,9 @@ const OrganizationsApiMoveAccountResultSchema = z
       }),
   })
   .openapi({ required: ['account_id', 'source_organization_id', 'destination_organization_id'] })
-  .openapi('OrganizationsApiMoveAccountResult')
+  .openapi('OrganizationsMoveAccountResult')
 
-const OrganizationsApiOrganizationFlagsSchema = z
+const OrganizationsOrganizationFlagsSchema = z
   .object({
     account_creation: z.string(),
     account_creation_applies_tenant_defaults: z.string(),
@@ -79850,9 +82638,9 @@ const OrganizationsApiOrganizationFlagsSchema = z
       'sub_org_creation',
     ],
   })
-  .openapi('OrganizationsApiOrganizationFlags')
+  .openapi('OrganizationsOrganizationFlags')
 
-const OrganizationsApiProfileSchema = z
+const OrganizationsProfileSchema = z
   .object({
     business_address: z.string().openapi({ 'x-auditable': true }),
     business_email: z.string().openapi({ 'x-auditable': true }),
@@ -79869,12 +82657,12 @@ const OrganizationsApiProfileSchema = z
       'external_metadata',
     ],
   })
-  .openapi('OrganizationsApiProfile')
+  .openapi('OrganizationsProfile')
 
-const OrganizationsApiOrganizationSchema = z
+const OrganizationsOrganizationSchema = z
   .object({
     create_time: z.iso.datetime({ offset: true }).openapi({ readOnly: true }),
-    id: OrganizationsApiOrganizationIDSchema.openapi({ readOnly: true }),
+    id: OrganizationsOrganizationIDSchema.openapi({ readOnly: true }),
     meta: z
       .object({
         are_child_accounts_accessible_by_org_members: z
@@ -79889,7 +82677,7 @@ const OrganizationsApiOrganizationSchema = z
               'Ordered chain of organization tags from the root organization down to\n(and including) this organization itself. Root organizations return a\nsingle-element array containing their own tag; sub-organizations return\n`[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for\nconstructing authorization scopes that need to cover every ancestor\nin the hierarchy.',
           }),
         managed_by: z.string().exactOptional(),
-        tenant_flags: OrganizationsApiOrganizationFlagsSchema.exactOptional(),
+        tenant_flags: OrganizationsOrganizationFlagsSchema.exactOptional(),
         tenant_type: z.string().exactOptional(),
       })
       .catchall(z.looseObject({}))
@@ -79897,59 +82685,59 @@ const OrganizationsApiOrganizationSchema = z
     name: z.string().openapi({ 'x-auditable': true }),
     parent: z
       .object({
-        id: OrganizationsApiOrganizationIDSchema,
+        id: OrganizationsOrganizationIDSchema,
         name: z.string().openapi({ readOnly: true, 'x-auditable': true }),
       })
       .exactOptional()
       .openapi({ required: ['id', 'name'] }),
-    profile: OrganizationsApiProfileSchema.exactOptional(),
+    profile: OrganizationsProfileSchema.exactOptional(),
   })
   .openapi({
     description: 'References an Organization in the Cloudflare data model.',
     required: ['id', 'name', 'create_time', 'meta'],
   })
-  .openapi('OrganizationsApiOrganization')
+  .openapi('OrganizationsOrganization')
 
-const OrganizationsApiOrganizationInviteMemberSchema = z
+const OrganizationsOrganizationInviteMemberSchema = z
   .object({
     create_time: z.iso.datetime({ offset: true }),
-    id: OrganizationsApiMemberIDSchema,
+    id: OrganizationsMemberIDSchema,
     meta: z.record(z.string(), z.looseObject({})).nullable(),
     status: z.enum(['active', 'pending', 'rejected', 'canceled']).openapi({ 'x-auditable': true }),
     update_time: z.iso.datetime({ offset: true }),
-    user: OrganizationsApiMemberSubjectUserSchema,
+    user: OrganizationsMemberSubjectUserSchema,
   })
   .openapi({
     description:
       'Membership returned after handling an Organization invitation. Invite handling populates\nuser ID and email; name, two-factor status, and timestamps contain placeholder values.',
     required: ['id', 'status', 'user', 'meta', 'create_time', 'update_time'],
   })
-  .openapi('OrganizationsApiOrganizationInviteMember')
+  .openapi('OrganizationsOrganizationInviteMember')
 
-const OrganizationsApiV4MessageSchema = z
+const OrganizationsV4MessageSchema = z
   .object({ code: z.int(), message: z.string() })
   .openapi({ required: ['code', 'message'] })
-  .openapi('OrganizationsApiV4Message')
+  .openapi('OrganizationsV4Message')
 
-const OrganizationsApiProfileResponseSchema = z
+const OrganizationsProfileResponseSchema = z
   .object({
     errors: z.array(z.looseObject({})).max(0),
-    messages: z.array(OrganizationsApiV4MessageSchema),
-    result: OrganizationsApiProfileSchema,
+    messages: z.array(OrganizationsV4MessageSchema),
+    result: OrganizationsProfileSchema,
     success: z.literal(true),
   })
   .openapi({ required: ['success', 'errors', 'messages', 'result'] })
-  .openapi('OrganizationsApiProfileResponse')
+  .openapi('OrganizationsProfileResponse')
 
-const OrganizationsApiV4ErrorResponseSchema = z
+const OrganizationsV4ErrorResponseSchema = z
   .object({
-    errors: z.array(OrganizationsApiV4MessageSchema),
-    messages: z.array(OrganizationsApiV4MessageSchema),
+    errors: z.array(OrganizationsV4MessageSchema),
+    messages: z.array(OrganizationsV4MessageSchema),
     result: z.looseObject({}).nullable().exactOptional(),
     success: z.literal(false),
   })
   .openapi({ required: ['success', 'errors', 'messages'] })
-  .openapi('OrganizationsApiV4ErrorResponse')
+  .openapi('OrganizationsV4ErrorResponse')
 
 const PagesMessagesSchema = z
   .array(
@@ -80022,9 +82810,22 @@ const PagesApiResponseCollectionSchema = PagesApiResponseCommonSchema.and(
 
 const PagesApiResponseCommonFailureSchema = z
   .object({
-    errors: PagesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = PagesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: PagesMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -80082,6 +82883,7 @@ const PagesBuildConfigSchema = z
       .openapi({
         description: 'The auth token for analytics.',
         example: '021e1057c18547eca7b79f2516f06o7x',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -80095,7 +82897,7 @@ const PagesBuildConfigSchema = z
 const PagesPlainTextEnvVarSchema = z
   .object({
     type: z.literal('plain_text').openapi({ 'x-auditable': true }),
-    value: z.string().openapi({ description: 'Environment variable value.' }),
+    value: z.string().openapi({ description: 'Environment variable value.', 'x-auditable': false }),
   })
   .nullable()
   .openapi({
@@ -80110,7 +82912,12 @@ const PagesSecretTextEnvVarSchema = z
     type: z.literal('secret_text').openapi({ 'x-auditable': true }),
     value: z
       .string()
-      .openapi({ description: 'Secret value.', 'x-forge-sensitive': true, 'x-sensitive': true }),
+      .openapi({
+        description: 'Secret value.',
+        'x-auditable': false,
+        'x-forge-sensitive': true,
+        'x-sensitive': true,
+      }),
   })
   .nullable()
   .openapi({
@@ -81417,6 +84224,7 @@ const PagesPagesUploadTokenResponseSchema = z
       .string()
       .openapi({
         description: 'Short-lived JWT used to authenticate Pages Direct Upload asset operations.',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -82211,16 +85019,23 @@ const PayPerCrawlPPUProposalsResponseSchema = z
   .openapi({ required: [] })
   .openapi('PayPerCrawlPPUProposalsResponse')
 
-const PayPerCrawlPPUPublisherPriceAcceptDefaultRequestSchema = z
-  .object({ action: z.literal('accept_default').exactOptional() })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .looseObject({})
-        .openapi({ required: ['price_usd_microcents'] })
-        .safeParse(val).success,
-  )
+const PayPerCrawlPPUPublisherPriceAcceptDefaultRequestSchema = (() => {
+  const Schema = z.object({ action: z.literal('accept_default') }).openapi({ required: ['action'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .looseObject({})
+          .openapi({ required: ['price_usd_microcents'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({ required: ['action'], not: { required: ['price_usd_microcents'], type: 'object' } })
   .openapi('PayPerCrawlPPUPublisherPriceAcceptDefaultRequest')
 
@@ -82250,29 +85065,43 @@ const PayPerCrawlPPUPublisherPriceProposeRequestSchema = z
   .openapi({ required: ['action', 'price_usd_microcents'] })
   .openapi('PayPerCrawlPPUPublisherPriceProposeRequest')
 
-const PayPerCrawlPPUPublisherPriceWithdrawRequestSchema = z
-  .object({ action: z.literal('withdraw').exactOptional() })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .looseObject({})
-        .openapi({ required: ['price_usd_microcents'] })
-        .safeParse(val).success,
-  )
+const PayPerCrawlPPUPublisherPriceWithdrawRequestSchema = (() => {
+  const Schema = z.object({ action: z.literal('withdraw') }).openapi({ required: ['action'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .looseObject({})
+          .openapi({ required: ['price_usd_microcents'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({ required: ['action'], not: { required: ['price_usd_microcents'], type: 'object' } })
   .openapi('PayPerCrawlPPUPublisherPriceWithdrawRequest')
 
-const PayPerCrawlPPUPublisherPriceResumeRequestSchema = z
-  .object({ action: z.literal('resume').exactOptional() })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .looseObject({})
-        .openapi({ required: ['price_usd_microcents'] })
-        .safeParse(val).success,
-  )
+const PayPerCrawlPPUPublisherPriceResumeRequestSchema = (() => {
+  const Schema = z.object({ action: z.literal('resume') }).openapi({ required: ['action'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .looseObject({})
+          .openapi({ required: ['price_usd_microcents'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({ required: ['action'], not: { required: ['price_usd_microcents'], type: 'object' } })
   .openapi('PayPerCrawlPPUPublisherPriceResumeRequest')
 
@@ -86347,9 +89176,22 @@ const PrecursorApiResponseCommonSchema = z
 
 const PrecursorApiResponseCommonFailureSchema = z
   .object({
-    errors: PrecursorMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = PrecursorMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: PrecursorMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -86498,9 +89340,22 @@ const PublicIpApiResponseCommonSchema = z
 
 const PublicIpApiResponseCommonFailureSchema = z
   .object({
-    errors: PublicIpMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = PublicIpMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: PublicIpMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -86631,12 +89486,20 @@ const R2DataCatalogBucketNameSchema = z
 
 const R2DataCatalogCredentialStatusSchema = z
   .enum(['present', 'absent'])
-  .openapi({ description: 'Shows the credential configuration status.', example: 'present' })
+  .openapi({
+    description: 'Shows the credential configuration status.',
+    example: 'present',
+    'x-auditable': true,
+  })
   .openapi('R2DataCatalogCredentialStatus')
 
 const R2DataCatalogCatalogMaintenanceStateSchema = z
   .enum(['enabled', 'disabled'])
-  .openapi({ description: 'Specifies the state of maintenance operations.', example: 'enabled' })
+  .openapi({
+    description: 'Specifies the state of maintenance operations.',
+    example: 'enabled',
+    'x-auditable': true,
+  })
   .openapi('R2DataCatalogCatalogMaintenanceState')
 
 const R2DataCatalogCatalogTargetFileSizeSchema = z
@@ -86644,6 +89507,7 @@ const R2DataCatalogCatalogTargetFileSizeSchema = z
   .openapi({
     description: 'Sets the target file size for compaction in megabytes. Defaults to "128".',
     example: '128',
+    'x-auditable': true,
   })
   .openapi('R2DataCatalogCatalogTargetFileSize')
 
@@ -86664,6 +89528,7 @@ const R2DataCatalogMaintenanceIntervalSchema = z
   .openapi({
     description: 'Scheduling interval between normal table maintenance runs.',
     example: '1h',
+    'x-auditable': true,
   })
   .openapi('R2DataCatalogMaintenanceInterval')
 
@@ -86676,6 +89541,7 @@ const R2DataCatalogSnapshotExpirationConfigSchema = z
         description:
           'Specifies the maximum age for snapshots. The system deletes snapshots older than this age.\nFormat: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds).\nExamples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes).\nDefaults to "7d".\n',
         example: '7d',
+        'x-auditable': true,
       }),
     min_snapshots_to_keep: z
       .preprocess(
@@ -86693,6 +89559,7 @@ const R2DataCatalogSnapshotExpirationConfigSchema = z
         minimum: 1,
         description: 'Specifies the minimum number of snapshots to retain. Defaults to 100.',
         example: 100,
+        'x-auditable': true,
       }),
     state: R2DataCatalogCatalogMaintenanceStateSchema,
   })
@@ -86713,7 +89580,11 @@ const R2DataCatalogCatalogMaintenanceConfigSchema = z
 
 const R2DataCatalogCatalogStatusSchema = z
   .enum(['active', 'inactive'])
-  .openapi({ description: 'Indicates the status of the catalog.', example: 'active' })
+  .openapi({
+    description: 'Indicates the status of the catalog.',
+    example: 'active',
+    'x-auditable': true,
+  })
   .openapi('R2DataCatalogCatalogStatus')
 
 const R2DataCatalogCatalogSchema = z
@@ -86723,6 +89594,7 @@ const R2DataCatalogCatalogSchema = z
       .openapi({
         description: 'Specifies the associated R2 bucket name.',
         example: 'my-data-bucket',
+        'x-auditable': true,
       }),
     catalog_uri: z
       .url()
@@ -86731,6 +89603,7 @@ const R2DataCatalogCatalogSchema = z
         description:
           'Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.',
         example: 'https://catalog.cloudflarestorage.com/account123/my-data-bucket',
+        'x-auditable': true,
       }),
     credential_status: R2DataCatalogCredentialStatusSchema.nullable()
       .exactOptional()
@@ -86740,6 +89613,7 @@ const R2DataCatalogCatalogSchema = z
       .openapi({
         description: 'Use this to uniquely identify the catalog.',
         example: '550e8400-e29b-41d4-a716-446655440000',
+        'x-auditable': true,
       }),
     jurisdiction: z
       .string()
@@ -86748,6 +89622,7 @@ const R2DataCatalogCatalogSchema = z
         description:
           'Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`.',
         example: 'default',
+        'x-auditable': true,
       }),
     maintenance_config: R2DataCatalogCatalogMaintenanceConfigSchema.nullable()
       .exactOptional()
@@ -86757,6 +89632,7 @@ const R2DataCatalogCatalogSchema = z
       .openapi({
         description: 'Specifies the catalog name (generated from account and bucket name).',
         example: 'account123_my-bucket',
+        'x-auditable': true,
       }),
     status: R2DataCatalogCatalogStatusSchema,
   })
@@ -86773,6 +89649,7 @@ const R2DataCatalogCatalogCredentialRequestSchema = z
       .openapi({
         description: 'Provides the Cloudflare API token for accessing R2.',
         example: 'your-cloudflare-api-token-here',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -86798,18 +89675,21 @@ const R2DataCatalogCatalogActivationResponseSchema = z
         description:
           'Specifies the Iceberg REST catalog URI that clients use to connect to the catalog.',
         example: 'https://catalog.cloudflarestorage.com/account123/my-bucket',
+        'x-auditable': true,
       }),
     id: z
       .uuid()
       .openapi({
         description: 'Use this to uniquely identify the activated catalog.',
         example: '550e8400-e29b-41d4-a716-446655440000',
+        'x-auditable': true,
       }),
     name: z
       .string()
       .openapi({
         description: 'Specifies the name of the activated catalog.',
         example: 'account123_my-bucket',
+        'x-auditable': true,
       }),
   })
   .openapi({
@@ -86852,7 +89732,10 @@ const R2DataCatalogSnapshotExpirationUpdateParamsSchema = z
       .string()
       .regex(/^\d+(d|h|m|s)$/)
       .exactOptional()
-      .openapi({ description: 'Updates the maximum age for snapshots optionally.' }),
+      .openapi({
+        description: 'Updates the maximum age for snapshots optionally.',
+        'x-auditable': true,
+      }),
     min_snapshots_to_keep: z
       .preprocess(
         (val) =>
@@ -86869,6 +89752,7 @@ const R2DataCatalogSnapshotExpirationUpdateParamsSchema = z
         format: 'int64',
         minimum: 1,
         description: 'Updates the minimum number of snapshots to retain optionally.',
+        'x-auditable': true,
       }),
     state: R2DataCatalogCatalogMaintenanceStateSchema.exactOptional(),
   })
@@ -86896,11 +89780,12 @@ const R2DataCatalogCredentialProbeStatusSchema = z
   .openapi({
     description: 'Shows the verified credential status probed against the catalog.',
     example: 'valid',
+    'x-auditable': true,
   })
   .openapi('R2DataCatalogCredentialProbeStatus')
 
 const R2DataCatalogNamespaceIdentifierSchema = z
-  .array(z.string())
+  .array(z.string().openapi({ 'x-auditable': true }))
   .min(1)
   .max(16)
   .openapi({
@@ -86912,7 +89797,13 @@ const R2DataCatalogNamespaceIdentifierSchema = z
 
 const R2DataCatalogTableIdentifierSchema = z
   .object({
-    name: z.string().openapi({ description: 'Specifies the table name.', example: 'events' }),
+    name: z
+      .string()
+      .openapi({
+        description: 'Specifies the table name.',
+        example: 'events',
+        'x-auditable': true,
+      }),
     namespace: R2DataCatalogNamespaceIdentifierSchema,
   })
   .openapi({
@@ -86987,6 +89878,7 @@ const R2DataCatalogGetTableResponseSchema = z
         description:
           'Specifies the S3-compatible URI to the current Iceberg metadata file\nin R2. Omitted for staged tables that have not yet been committed.\n',
         example: 's3://my-bucket/__r2_data_catalog/wh-id/table-id/metadata/00001-abc.metadata.json',
+        'x-auditable': true,
       }),
     returned_snapshots: z
       .int()
@@ -86995,12 +89887,14 @@ const R2DataCatalogGetTableResponseSchema = z
         description:
           'Describes the number of snapshots that appear in `metadata.snapshots`. Caps the\nlist at 10 (the most recent by `timestamp-ms`), but if the current\nsnapshot falls outside the recent window, the result includes it in the\nset, leading to a possible total of 11.\n',
         example: 10,
+        'x-auditable': true,
       }),
     table_uuid: z
       .uuid()
       .openapi({
         description: 'Contains the Iceberg table UUID, stable across renames.',
         example: '550e8400-e29b-41d4-a716-446655440000',
+        'x-auditable': true,
       }),
     total_snapshots: z
       .int()
@@ -87009,6 +89903,7 @@ const R2DataCatalogGetTableResponseSchema = z
         description:
           'Indicates the total number of snapshots stored for the table, before pruning.',
         example: 122113,
+        'x-auditable': true,
       }),
   })
   .openapi({
@@ -87030,19 +89925,27 @@ const R2DataCatalogMaintenanceRunOperationSchema = z
               : val,
         z.int64(),
       )
-      .openapi({ type: 'integer', format: 'int64' }),
-    error_code: z.int32().nullable().exactOptional(),
+      .openapi({ type: 'integer', format: 'int64', 'x-auditable': true }),
+    error_code: z.int32().nullable().exactOptional().openapi({ 'x-auditable': true }),
     metrics: z.looseObject({}).nullable().exactOptional(),
-    operation: z.enum(['rewrite_manifests', 'compaction', 'snapshot_expiration']),
-    status: z.enum(['succeeded', 'failed', 'skipped', 'not_run']),
+    operation: z
+      .enum(['rewrite_manifests', 'compaction', 'snapshot_expiration'])
+      .openapi({ 'x-auditable': true }),
+    status: z.enum(['succeeded', 'failed', 'skipped', 'not_run']).openapi({ 'x-auditable': true }),
   })
   .openapi({ required: ['operation', 'status', 'duration_ms'] })
   .openapi('R2DataCatalogMaintenanceRunOperation')
 
 const R2DataCatalogMaintenanceRunRecordSchema = z
   .object({
-    completed_at: z.iso.datetime({ offset: true }).nullable().exactOptional(),
-    configuration_type: z.enum(['compaction', 'snapshot_expiration']),
+    completed_at: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .exactOptional()
+      .openapi({ 'x-auditable': true }),
+    configuration_type: z
+      .enum(['compaction', 'snapshot_expiration'])
+      .openapi({ 'x-auditable': true }),
     customer_message: z.string().nullable().exactOptional(),
     duration_ms: z
       .preprocess(
@@ -87056,10 +89959,10 @@ const R2DataCatalogMaintenanceRunRecordSchema = z
       )
       .nullable()
       .exactOptional()
-      .openapi({ type: ['integer', 'null'], format: 'int64' }),
+      .openapi({ type: ['integer', 'null'], format: 'int64', 'x-auditable': true }),
     operation_results: z.array(R2DataCatalogMaintenanceRunOperationSchema),
-    outcome: z.string().nullable().exactOptional(),
-    primary_error_code: z.int32().nullable().exactOptional(),
+    outcome: z.string().nullable().exactOptional().openapi({ 'x-auditable': true }),
+    primary_error_code: z.int32().nullable().exactOptional().openapi({ 'x-auditable': true }),
     request_id: z
       .uuid()
       .nullable()
@@ -87067,6 +89970,7 @@ const R2DataCatalogMaintenanceRunRecordSchema = z
       .openapi({
         description:
           'The request ID supplied when this run was queued via the manual queue endpoint, so customers can locate their manually-triggered run in this history listing. Absent for runs picked up by normal polling.',
+        'x-auditable': true,
       }),
     run_id: z
       .preprocess(
@@ -87078,9 +89982,11 @@ const R2DataCatalogMaintenanceRunRecordSchema = z
               : val,
         z.int64(),
       )
-      .openapi({ type: 'integer', format: 'int64' }),
-    started_at: z.iso.datetime({ offset: true }),
-    status: z.enum(['running', 'succeeded', 'failed', 'interrupted', 'timed_out', 'cancelled']),
+      .openapi({ type: 'integer', format: 'int64', 'x-auditable': true }),
+    started_at: z.iso.datetime({ offset: true }).openapi({ 'x-auditable': true }),
+    status: z
+      .enum(['running', 'succeeded', 'failed', 'interrupted', 'timed_out', 'cancelled'])
+      .openapi({ 'x-auditable': true }),
   })
   .openapi({
     required: ['run_id', 'configuration_type', 'status', 'started_at', 'operation_results'],
@@ -87101,17 +90007,24 @@ const R2DataCatalogNamespaceDetailsSchema = z
       .datetime({ offset: true })
       .nullable()
       .exactOptional()
-      .openapi({ description: 'Indicates the creation timestamp in ISO 8601 format.' }),
+      .openapi({
+        description: 'Indicates the creation timestamp in ISO 8601 format.',
+        'x-auditable': true,
+      }),
     namespace: R2DataCatalogNamespaceIdentifierSchema,
     namespace_uuid: z
       .uuid()
-      .openapi({ description: 'Contains the UUID that persists across renames.' }),
+      .openapi({
+        description: 'Contains the UUID that persists across renames.',
+        'x-auditable': true,
+      }),
     updated_at: z.iso
       .datetime({ offset: true })
       .nullable()
       .exactOptional()
       .openapi({
         description: 'Shows the last update timestamp in ISO 8601 format. Null if never updated.',
+        'x-auditable': true,
       }),
   })
   .openapi({
@@ -87131,7 +90044,7 @@ const R2DataCatalogNamespaceListResponseSchema = z
           'Contains detailed metadata for each namespace when return_details is true.\nEach object includes the namespace, UUID, and timestamps.\n',
       }),
     namespace_uuids: z
-      .array(z.uuid())
+      .array(z.uuid().openapi({ 'x-auditable': true }))
       .nullable()
       .exactOptional()
       .openapi({
@@ -87164,19 +90077,20 @@ const R2DataCatalogNextEligibleReasonSchema = z
     description:
       'Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. `held_after_user_error` means a customer-caused failure holds the lease until it expires.',
     readOnly: true,
+    'x-auditable': true,
   })
   .openapi('R2DataCatalogNextEligibleReason')
 
 const R2DataCatalogQueueMaintenanceRequestSchema = z
-  .object({ request_id: z.uuid().nullable().exactOptional() })
+  .object({ request_id: z.uuid().nullable().exactOptional().openapi({ 'x-auditable': true }) })
   .openapi({ required: [] })
   .openapi('R2DataCatalogQueueMaintenanceRequest')
 
 const R2DataCatalogQueueMaintenanceResponseSchema = z
   .object({
-    message: z.string(),
-    queued: z.boolean(),
-    request_id: z.uuid().nullable().exactOptional(),
+    message: z.string().openapi({ 'x-auditable': true }),
+    queued: z.boolean().openapi({ 'x-auditable': true }),
+    request_id: z.uuid().nullable().exactOptional().openapi({ 'x-auditable': true }),
   })
   .openapi({ required: ['queued', 'message'] })
   .openapi('R2DataCatalogQueueMaintenanceResponse')
@@ -87191,6 +90105,7 @@ const R2DataCatalogTableCompactionConfigSchema = z
         description:
           'Earliest time when the scheduler can claim this operation. Null when disabled.',
         readOnly: true,
+        'x-auditable': true,
       }),
     next_eligible_reason: R2DataCatalogNextEligibleReasonSchema.exactOptional(),
     state: R2DataCatalogCatalogMaintenanceStateSchema,
@@ -87219,29 +90134,40 @@ const R2DataCatalogTableDetailsSchema = z
       .datetime({ offset: true })
       .nullable()
       .exactOptional()
-      .openapi({ description: 'Indicates the creation timestamp in ISO 8601 format.' }),
+      .openapi({
+        description: 'Indicates the creation timestamp in ISO 8601 format.',
+        'x-auditable': true,
+      }),
     identifier: R2DataCatalogTableIdentifierSchema,
     location: z
       .string()
       .nullable()
       .exactOptional()
-      .openapi({ description: 'Specifies the base S3 URI for table storage location.' }),
+      .openapi({
+        description: 'Specifies the base S3 URI for table storage location.',
+        'x-auditable': true,
+      }),
     metadata_location: z
       .string()
       .nullable()
       .exactOptional()
       .openapi({
         description: 'Contains the S3 URI to table metadata file. Null for staged tables.',
+        'x-auditable': true,
       }),
     table_uuid: z
       .uuid()
-      .openapi({ description: 'Contains the UUID that persists across renames.' }),
+      .openapi({
+        description: 'Contains the UUID that persists across renames.',
+        'x-auditable': true,
+      }),
     updated_at: z.iso
       .datetime({ offset: true })
       .nullable()
       .exactOptional()
       .openapi({
         description: 'Shows the last update timestamp in ISO 8601 format. Null if never updated.',
+        'x-auditable': true,
       }),
   })
   .openapi({ description: 'Contains table with metadata.', required: ['identifier', 'table_uuid'] })
@@ -87270,7 +90196,7 @@ const R2DataCatalogTableListResponseSchema = z
         example: 'MSYxNzU5NzU2MTI4NTU2Njk2JjAxOTliOWEzLTkxMmUtN2ZhMS05YzllLTg5MTAxMGQzYTg0MQ',
       }),
     table_uuids: z
-      .array(z.uuid())
+      .array(z.uuid().openapi({ 'x-auditable': true }))
       .nullable()
       .exactOptional()
       .openapi({
@@ -87290,7 +90216,11 @@ const R2DataCatalogTableSnapshotExpirationConfigSchema = z
     max_snapshot_age: z
       .string()
       .regex(/^\d+(d|h|m|s)$/)
-      .openapi({ description: 'Specifies the maximum age for snapshots.', example: '7d' }),
+      .openapi({
+        description: 'Specifies the maximum age for snapshots.',
+        example: '7d',
+        'x-auditable': true,
+      }),
     min_snapshots_to_keep: z
       .preprocess(
         (val) =>
@@ -87307,6 +90237,7 @@ const R2DataCatalogTableSnapshotExpirationConfigSchema = z
         minimum: 1,
         description: 'Specifies the minimum number of snapshots to retain. Defaults to 100.',
         example: 100,
+        'x-auditable': true,
       }),
     next_eligible_at: z.iso
       .datetime({ offset: true })
@@ -87316,6 +90247,7 @@ const R2DataCatalogTableSnapshotExpirationConfigSchema = z
         description:
           'Earliest time when the scheduler can claim this operation. Null when disabled.',
         readOnly: true,
+        'x-auditable': true,
       }),
     next_eligible_reason: R2DataCatalogNextEligibleReasonSchema.exactOptional(),
     state: R2DataCatalogCatalogMaintenanceStateSchema,
@@ -87359,7 +90291,9 @@ const R2SlurperConnectivityResponseSchema = z
 const R2SlurperS3LikeCredsSchemaSchema = z
   .object({
     accessKeyId: z.string(),
-    secretAccessKey: z.string().openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
+    secretAccessKey: z
+      .string()
+      .openapi({ 'x-auditable': false, 'x-forge-sensitive': true, 'x-sensitive': true }),
   })
   .openapi({ required: ['accessKeyId', 'secretAccessKey'] })
   .openapi('R2SlurperS3LikeCredsSchema')
@@ -87384,7 +90318,9 @@ const R2SlurperS3SourceSchemaSchema = z
 const R2SlurperGCSLikeCredsSchemaSchema = z
   .object({
     clientEmail: z.string(),
-    privateKey: z.string().openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
+    privateKey: z
+      .string()
+      .openapi({ 'x-auditable': false, 'x-forge-sensitive': true, 'x-sensitive': true }),
   })
   .openapi({ required: ['clientEmail', 'privateKey'] })
   .openapi('R2SlurperGCSLikeCredsSchema')
@@ -89726,6 +92662,7 @@ const RealtimekitLivestreamSchema = z
       .openapi({
         description:
           'Unique key for accessing each livestream. Empty if the livestream is disabled.',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -89912,6 +92849,9 @@ const RealtimekitStorageConfigSchema = z
           }),
       )
       .openapi({ required: ['access_key', 'region', 'auth_method', 'username', 'host', 'port'] }),
+    z
+      .object({ type: z.literal('cloudflare').exactOptional() })
+      .openapi({ required: ['access_key', 'account_id'] }),
   ])
   .and(
     z
@@ -89923,8 +92863,16 @@ const RealtimekitStorageConfigSchema = z
             description:
               'Access key of the storage medium. Access key is not required for the `gcs` storage media type.\n\nNote that this field is not readable by clients, only writeable.',
             writeOnly: true,
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
+          }),
+        account_id: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage.',
           }),
         auth_method: z
           .enum(['KEY', 'PASSWORD'])
@@ -89942,6 +92890,7 @@ const RealtimekitStorageConfigSchema = z
             description:
               'SSH destination server password for SFTP type storage medium when auth_method is "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh private key.',
             writeOnly: true,
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
           }),
@@ -89962,6 +92911,7 @@ const RealtimekitStorageConfigSchema = z
             description:
               'Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY"',
             writeOnly: true,
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
           }),
@@ -89976,11 +92926,12 @@ const RealtimekitStorageConfigSchema = z
             description:
               'Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable.',
             writeOnly: true,
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
           }),
         type: z
-          .enum(['aws', 'azure', 'digitalocean', 'gcs', 'sftp'])
+          .enum(['aws', 'azure', 'digitalocean', 'gcs', 'sftp', 'cloudflare'])
           .openapi({ description: 'Type of storage media.' }),
         username: z
           .string()
@@ -90087,6 +93038,7 @@ const RealtimekitMeetingSipSchema = z
       .openapi({
         description: 'Password for SIP digest authentication. Keep it secret.',
         readOnly: true,
+        'x-auditable': false,
       }),
     sip_uri: z
       .string()
@@ -90377,6 +93329,7 @@ const RealtimekitPatchWebhookRequestSchema = z
       .openapi({
         description: 'URL the webhook will send events to',
         example: 'https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e',
+        'x-auditable': false,
       }),
   })
   .openapi({ required: [] })
@@ -91605,6 +94558,7 @@ const RealtimekitWebhookRequestSchema = z
       .openapi({
         description: 'URL this webhook will send events to',
         example: 'https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e',
+        'x-auditable': false,
       }),
   })
   .openapi({ required: ['name', 'url', 'events'] })
@@ -91753,9 +94707,22 @@ const RegistrarSandboxApiResponseCommonSchema = z
 
 const RegistrarSandboxApiResponseCommonFailureSchema = z
   .object({
-    errors: RegistrarSandboxMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = RegistrarSandboxMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (Array.isArray(val)) {
+            if (val.length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minItems: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: RegistrarSandboxMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -92440,9 +95407,22 @@ const RegistrarApiResponseCommonSchema = z
 
 const RegistrarApiResponseCommonFailureSchema = z
   .object({
-    errors: RegistrarMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = RegistrarMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (Array.isArray(val)) {
+            if (val.length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minItems: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: RegistrarMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -95823,9 +98803,22 @@ const RequestTracerApiResponseCommonSchema = z
 
 const RequestTracerApiResponseCommonFailureSchema = z
   .object({
-    errors: RequestTracerMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = RequestTracerMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: RequestTracerMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -95996,9 +98989,22 @@ const ResourceSharingApiResponseCollectionSchema = ResourceSharingApiResponseCom
 
 const ResourceSharingApiResponseCommonFailureSchema = z
   .object({
-    errors: ResourceSharingV4errorsSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ResourceSharingV4errorsSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (Array.isArray(val)) {
+            if (val.length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minItems: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     result: z.looseObject({}).nullable(),
     success: z
       .boolean()
@@ -96529,9 +99535,22 @@ const ResourceTaggingIdentifierSchema = z
   })
   .openapi('ResourceTaggingIdentifier')
 
-const ResourceTaggingAccountIdSchema = ResourceTaggingIdentifierSchema.openapi(
-  'ResourceTaggingAccountId',
-)
+const ResourceTaggingAccountIdSchema = (() => {
+  const Schema = ResourceTaggingIdentifierSchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'string') {
+        if ([...val].length < 32) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minLength: 32 })
+  .openapi('ResourceTaggingAccountId')
 
 const ResourceTaggingAccountResourceTypeSchema = z
   .enum([
@@ -96664,9 +99683,22 @@ const ResourceTaggingApiResponseCommonSchema = z
 
 const ResourceTaggingApiResponseCommonFailureSchema = z
   .object({
-    errors: ResourceTaggingMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ResourceTaggingMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ResourceTaggingMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -97111,9 +100143,23 @@ const ResourceTaggingTaggedResourceObjectAccessApplicationSchema = z
   .openapi({ description: 'Response for access_application resources' })
   .openapi('ResourceTaggingTaggedResourceObjectAccessApplication')
 
-const ResourceTaggingZoneIdSchema = ResourceTaggingIdentifierSchema.openapi({
-  description: 'Zone ID is required only for zone-level resources',
-}).openapi('ResourceTaggingZoneId')
+const ResourceTaggingZoneIdSchema = (() => {
+  const Schema = ResourceTaggingIdentifierSchema
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'string') {
+        if ([...val].length < 32) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minLength: 32 })
+  .openapi({ description: 'Zone ID is required only for zone-level resources' })
+  .openapi('ResourceTaggingZoneId')
 
 const ResourceTaggingTaggedResourceObjectAccessApplicationPolicyBaseSchema = z
   .object({
@@ -97655,6 +100701,476 @@ const ResourceTaggingZoneResourceTypeSchema = z
   })
   .openapi('ResourceTaggingZoneResourceType')
 
+const RiskScoringPointsSchema = z
+  .int()
+  .min(1)
+  .max(100)
+  .openapi({ description: 'Risk score points of a behavior.', example: 85 })
+  .openapi('RiskScoringPoints')
+
+const RiskScoringRiskLevelSchema = z
+  .enum(['info', 'low', 'medium', 'high'])
+  .openapi({ description: 'Risk level of a behavior or an event.' })
+  .openapi('RiskScoringRiskLevel')
+
+const RiskScoringBehaviorSchema = z
+  .object({
+    description: z
+      .string()
+      .openapi({
+        description: 'Explains what the behavior detects.',
+        example:
+          'A user signed in from two locations that are too far apart for the time between them.',
+      }),
+    enabled: z
+      .boolean()
+      .openapi({
+        description: 'Whether the behavior counts toward the risk score.',
+        example: true,
+      }),
+    name: z
+      .string()
+      .openapi({ description: 'Display name of the behavior.', example: 'Impossible travel' }),
+    points: RiskScoringPointsSchema,
+    risk_level: RiskScoringRiskLevelSchema,
+  })
+  .openapi({
+    description: 'A risk behavior and its configuration.',
+    required: ['name', 'description', 'risk_level', 'points', 'enabled'],
+  })
+  .openapi('RiskScoringBehavior')
+
+const RiskScoringMessagesSchema = z
+  .array(
+    z
+      .object({
+        code: z.int().min(1000),
+        documentation_url: z.string().exactOptional(),
+        message: z.string(),
+        source: z
+          .object({ pointer: z.string().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+      })
+      .openapi({ required: ['code', 'message'] }),
+  )
+  .openapi({ example: [] })
+  .openapi('RiskScoringMessages')
+
+const RiskScoringApiResponseCommonSchema = z
+  .object({
+    errors: RiskScoringMessagesSchema,
+    messages: RiskScoringMessagesSchema,
+    success: z
+      .literal(true)
+      .openapi({ description: 'Whether the API call was successful.', example: true }),
+  })
+  .openapi({ required: ['success', 'errors', 'messages'] })
+  .openapi('RiskScoringApiResponseCommon')
+
+const RiskScoringApiResponseSingleSchema = RiskScoringApiResponseCommonSchema.openapi(
+  'RiskScoringApiResponseSingle',
+)
+
+const RiskScoringBehaviorResponseSchema = RiskScoringApiResponseSingleSchema.and(
+  z.object({ result: RiskScoringBehaviorSchema.exactOptional() }).openapi({ required: [] }),
+).openapi('RiskScoringBehaviorResponse')
+
+const RiskScoringBehaviorsSchema = z
+  .object({
+    behaviors: z
+      .record(z.string(), RiskScoringBehaviorSchema)
+      .openapi({ description: 'Risk behaviors, keyed by behavior ID.' }),
+  })
+  .openapi({ description: 'Risk behaviors, keyed by behavior ID.', required: ['behaviors'] })
+  .openapi('RiskScoringBehaviors')
+
+const RiskScoringBehaviorsResponseSchema = RiskScoringApiResponseSingleSchema.and(
+  z.object({ result: RiskScoringBehaviorsSchema.exactOptional() }).openapi({ required: [] }),
+).openapi('RiskScoringBehaviorsResponse')
+
+const RiskScoringDlpBehaviorConfigSchema = z
+  .object({
+    duration_secs: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64().min(60n).max(172800n),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        minimum: 60,
+        maximum: 172800,
+        description: 'Rolling window in seconds, from 60 to 172800.',
+        example: 3600,
+      }),
+    hits: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64().min(1n),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        minimum: 1,
+        description: 'Number of DLP policy matches that triggers the behavior.',
+        example: 15,
+      }),
+  })
+  .openapi({
+    description: 'DLP configuration of the high_dlp behavior.',
+    required: ['hits', 'duration_secs'],
+  })
+  .openapi('RiskScoringDlpBehaviorConfig')
+
+const RiskScoringEmptySchema = z
+  .looseObject({})
+  .nullable()
+  .openapi({ description: 'Empty result.' })
+  .openapi('RiskScoringEmpty')
+
+const RiskScoringEmptyResponseSchema = RiskScoringApiResponseSingleSchema.and(
+  z.object({ result: RiskScoringEmptySchema.exactOptional() }).openapi({ required: [] }),
+).openapi('RiskScoringEmptyResponse')
+
+const RiskScoringHighDlpBehaviorSchema = z
+  .object({
+    config: RiskScoringDlpBehaviorConfigSchema,
+    description: z.string().openapi({ description: 'Explains what the behavior detects.' }),
+    enabled: z
+      .boolean()
+      .openapi({ description: 'Whether the behavior counts toward the risk score.' }),
+    name: z
+      .string()
+      .openapi({
+        description: 'Display name of the behavior.',
+        example: 'High number of DLP policies triggered',
+      }),
+    points: RiskScoringPointsSchema,
+    risk_level: RiskScoringRiskLevelSchema,
+  })
+  .openapi({
+    description: 'The high_dlp risk behavior and its DLP configuration.',
+    required: ['name', 'description', 'risk_level', 'points', 'enabled', 'config'],
+  })
+  .openapi('RiskScoringHighDlpBehavior')
+
+const RiskScoringHighDlpBehaviorResponseSchema = RiskScoringApiResponseSingleSchema.and(
+  z.object({ result: RiskScoringHighDlpBehaviorSchema.exactOptional() }).openapi({ required: [] }),
+).openapi('RiskScoringHighDlpBehaviorResponse')
+
+const RiskScoringMaxRiskLevelSchema = z
+  .enum(['unset', 'info', 'low', 'medium', 'high'])
+  .openapi({
+    description:
+      'Highest risk level. The value is unset when no event maps to a configured behavior.',
+  })
+  .openapi('RiskScoringMaxRiskLevel')
+
+const RiskScoringResultInfoSchema = z
+  .object({
+    count: z.int().openapi({ description: 'Number of results on this page.', example: 25 }),
+    page: z
+      .int()
+      .openapi({ description: 'Current page within the paginated list of results.', example: 1 }),
+    per_page: z.int().openapi({ description: 'Number of results per page.', example: 25 }),
+    total_count: z
+      .int()
+      .openapi({ description: 'Total number of results that match the request.', example: 2000 }),
+  })
+  .openapi({
+    description: 'Pagination information. The server always returns every field.',
+    required: ['page', 'per_page', 'count', 'total_count'],
+  })
+  .openapi('RiskScoringResultInfo')
+
+const RiskScoringRiskEventSchema = z
+  .object({
+    event_details: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({
+        description:
+          'Details of the event. The fields depend on the behavior. The server omits the field when the details are not valid JSON.',
+      }),
+    id: z
+      .string()
+      .openapi({ description: 'ID of the behavior that caused the event.', example: 'high_dlp' }),
+    name: z
+      .string()
+      .openapi({
+        description: 'Name of the behavior that caused the event.',
+        example: 'High number of DLP policies triggered',
+      }),
+    points: RiskScoringPointsSchema,
+    risk_level: RiskScoringRiskLevelSchema,
+    timestamp: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Time of the event.', example: '2026-04-08T13:48:01Z' }),
+  })
+  .openapi({
+    description: 'One risk event of a user.',
+    required: ['id', 'risk_level', 'points', 'name', 'timestamp'],
+  })
+  .openapi('RiskScoringRiskEvent')
+
+const RiskScoringRiskEventClusterSchema = z
+  .object({
+    end_time: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'End of the calendar day of the cluster, in the requested time zone.',
+      }),
+    event_count: z.int().min(0).openapi({ description: 'Number of events in the cluster.' }),
+    events: z
+      .array(RiskScoringRiskEventSchema)
+      .openapi({ description: 'At most 25 events of the cluster, oldest first.' }),
+    first_event_time: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Time of the first event in the cluster.' }),
+    highest_risk_level: RiskScoringMaxRiskLevelSchema,
+    last_event_time: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Time of the last event in the cluster.' }),
+    points: z
+      .int()
+      .min(0)
+      .openapi({ description: 'Sum of the points of all events in the cluster.' }),
+    start_time: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'Start of the calendar day of the cluster, in the requested time zone.',
+      }),
+  })
+  .openapi({
+    description: 'The risk events of one user on one calendar day.',
+    required: [
+      'start_time',
+      'end_time',
+      'event_count',
+      'points',
+      'first_event_time',
+      'last_event_time',
+      'highest_risk_level',
+      'events',
+    ],
+  })
+  .openapi('RiskScoringRiskEventCluster')
+
+const RiskScoringRiskEventClustersSchema = z
+  .object({
+    clusters: z
+      .array(RiskScoringRiskEventClusterSchema)
+      .openapi({ description: 'Daily risk event clusters on this page.' }),
+    email: z
+      .string()
+      .openapi({ description: 'Email address of the user.', example: 'alice@example.com' }),
+    last_reset_time: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .openapi({
+        description:
+          'Time of the last risk score reset of the user. The value is null when the score was never reset.',
+      }),
+    name: z.string().openapi({ description: 'Name of the user.', example: 'Alice Johnson' }),
+    range_event_count: z
+      .int()
+      .min(0)
+      .openapi({ description: 'Number of events in the requested time range.' }),
+    risk_level: RiskScoringRiskLevelSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Risk level, last reset time, and daily risk event clusters of one user.',
+    required: ['name', 'email', 'last_reset_time', 'range_event_count', 'clusters'],
+  })
+  .openapi('RiskScoringRiskEventClusters')
+
+const RiskScoringRiskEventClustersResponseSchema = RiskScoringApiResponseSingleSchema.and(
+  z
+    .object({
+      result: RiskScoringRiskEventClustersSchema.exactOptional(),
+      result_info: RiskScoringResultInfoSchema.exactOptional(),
+    })
+    .openapi({ required: [] }),
+).openapi('RiskScoringRiskEventClustersResponse')
+
+const RiskScoringRiskEventsSchema = z
+  .object({
+    email: z
+      .string()
+      .openapi({ description: 'Email address of the user.', example: 'jdoe@example.com' }),
+    events: z
+      .array(RiskScoringRiskEventSchema)
+      .openapi({ description: 'Risk events of the user on this page.' }),
+    last_reset_time: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .openapi({
+        description:
+          'Time of the last risk score reset of the user. The value is null when the score was never reset.',
+      }),
+    name: z.string().openapi({ description: 'Name of the user.', example: 'John Doe' }),
+    risk_level: RiskScoringRiskLevelSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Risk level, last reset time, and risk events of one user.',
+    required: ['name', 'email', 'last_reset_time', 'events'],
+  })
+  .openapi('RiskScoringRiskEvents')
+
+const RiskScoringRiskEventsResponseSchema = RiskScoringApiResponseSingleSchema.and(
+  z
+    .object({
+      result: RiskScoringRiskEventsSchema.exactOptional(),
+      result_info: RiskScoringResultInfoSchema.exactOptional(),
+    })
+    .openapi({ required: [] }),
+).openapi('RiskScoringRiskEventsResponse')
+
+const RiskScoringUserRiskInfoSchema = z
+  .object({
+    email: z.string().openapi({ description: 'Email address of the user.' }),
+    event_count: z.int().min(0).openapi({ description: 'Number of risk events of the user.' }),
+    last_event: z.iso
+      .datetime({ offset: true })
+      .openapi({ description: 'Time of the most recent risk event of the user.' }),
+    max_risk_level: RiskScoringMaxRiskLevelSchema,
+    name: z.string().openapi({ description: 'Name of the user.' }),
+    user_id: z.uuid().openapi({ description: 'User ID (UUID v4).' }),
+  })
+  .openapi({
+    description: 'Risk summary of one user.',
+    required: ['user_id', 'name', 'email', 'max_risk_level', 'event_count', 'last_event'],
+  })
+  .openapi('RiskScoringUserRiskInfo')
+
+const RiskScoringRiskSummarySchema = z
+  .object({
+    users: z
+      .array(RiskScoringUserRiskInfoSchema)
+      .openapi({ description: 'Users on this page, with their risk summary.' }),
+  })
+  .openapi({ description: 'Risk summary of the users in an account.', required: ['users'] })
+  .openapi('RiskScoringRiskSummary')
+
+const RiskScoringRiskSummaryResponseSchema = RiskScoringApiResponseSingleSchema.and(
+  z
+    .object({
+      result: RiskScoringRiskSummarySchema.exactOptional(),
+      result_info: RiskScoringResultInfoSchema.exactOptional(),
+    })
+    .openapi({ required: [] }),
+).openapi('RiskScoringRiskSummaryResponse')
+
+const RiskScoringUpdateBehaviorSchema = z
+  .object({
+    enabled: z
+      .boolean()
+      .openapi({
+        description: 'Whether the behavior counts toward the risk score.',
+        example: true,
+      }),
+    points: z
+      .int()
+      .min(1)
+      .max(100)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Risk score points of the behavior. A null value is the same as an omitted value.',
+        example: 50,
+      }),
+    risk_level: RiskScoringRiskLevelSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,\npoints must be in the range of risk_level. When you supply only one, the server derives the\nother.\n',
+    required: ['enabled'],
+  })
+  .openapi('RiskScoringUpdateBehavior')
+
+const RiskScoringUpdateBehaviorsSchema = z
+  .object({
+    behaviors: z
+      .record(z.string(), RiskScoringUpdateBehaviorSchema)
+      .openapi({ description: 'Settings for each behavior to update, keyed by behavior ID.' }),
+  })
+  .openapi({
+    description: 'Settings for one or more risk behaviors, keyed by behavior ID.',
+    required: ['behaviors'],
+  })
+  .openapi('RiskScoringUpdateBehaviors')
+
+const RiskScoringUpdateHighDlpBehaviorSchema = z
+  .object({
+    config: RiskScoringDlpBehaviorConfigSchema.nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'DLP configuration of the behavior. A null value is the same as an omitted value.',
+        'x-fern-property-name': 'dlp-config',
+        'x-forge-property-name': 'dlp-config',
+      }),
+    enabled: z
+      .boolean()
+      .openapi({ description: 'Whether the behavior counts toward the risk score.' }),
+    points: z
+      .int()
+      .min(1)
+      .max(100)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Risk score points of the behavior. A null value is the same as an omitted value.',
+      }),
+    risk_level: RiskScoringRiskLevelSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply\nboth, points must be in the range of risk_level. An omitted or null config keeps the stored\nconfiguration.\n',
+    required: ['enabled'],
+  })
+  .openapi('RiskScoringUpdateHighDlpBehavior')
+
+const RiskScoringApiResponseCommonFailureSchema = z
+  .object({
+    errors: (() => {
+      const Schema = RiskScoringMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
+    messages: RiskScoringMessagesSchema.openapi({ example: [] }),
+    result: z.literal(null).nullable(),
+    success: z
+      .literal(false)
+      .openapi({ description: 'Whether the API call was successful.', example: false }),
+  })
+  .openapi({ required: ['success', 'errors', 'messages', 'result'] })
+  .openapi('RiskScoringApiResponseCommonFailure')
+
 const RlanalyticsMessagesSchema = z
   .object({ code: z.int().min(1000), message: z.string() })
   .openapi({ required: ['code', 'message'] })
@@ -97974,9 +101490,22 @@ const RumMessages_2Schema = z
 
 const RumApiResponseCommonFailureSchema = z
   .object({
-    errors: RumMessages_2Schema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = RumMessages_2Schema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: RumMessages_2Schema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -98509,9 +102038,22 @@ const SecondaryDnsApiResponseCollectionSchema = SecondaryDnsApiResponseCommonSch
 
 const SecondaryDnsApiResponseCommonFailureSchema = z
   .object({
-    errors: SecondaryDnsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = SecondaryDnsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: SecondaryDnsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -98728,6 +102270,7 @@ const SecondaryDnsSecretSchema = z
     description: 'TSIG secret.',
     example:
       'caf79a7804b04337c9c66ccd7bef9190a1e1679b5dd03d8aa10f7ad45e1a9dab92b417896c15d4d007c7c14194538d2a5d0feffdecc5a7f0e1c570cfa700837c',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -98919,9 +102462,22 @@ const SecretsStoreApiResponseCollectionSchema = SecretsStoreApiResponseCommonSch
 
 const SecretsStoreApiResponseCommonFailureSchema = z
   .object({
-    errors: SecretsStoreMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = SecretsStoreMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: SecretsStoreMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -99198,9 +102754,22 @@ const SecurityCenterExternalApiResponseCommonSchema = SecurityCenterApiResponseC
 
 const SecurityCenterApiResponseCommonFailureSchema = z
   .object({
-    errors: SecurityCenterMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = SecurityCenterMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: SecurityCenterMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -100133,9 +103702,22 @@ const SmartshieldApiResponseCollectionSchema = SmartshieldApiResponseCommonSchem
 
 const SmartshieldApiResponseCommonFailureSchema = z
   .object({
-    errors: SmartshieldMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = SmartshieldMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: SmartshieldMessagesSchema.exactOptional().openapi({ example: [] }),
     result: z.literal(null).nullable().exactOptional(),
     success: z
@@ -101223,9 +104805,22 @@ const SpectrumAnalyticsApiResponseCollectionSchema = SpectrumAnalyticsApiRespons
 
 const SpectrumAnalyticsApiResponseCommonFailureSchema = z
   .object({
-    errors: SpectrumAnalyticsMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = SpectrumAnalyticsMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: SpectrumAnalyticsMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -101521,9 +105116,22 @@ const SpectrumConfigApiResponseCollectionSchema = SpectrumConfigApiResponseCommo
 
 const SpectrumConfigApiResponseCommonFailureSchema = z
   .object({
-    errors: SpectrumConfigMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = SpectrumConfigMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: SpectrumConfigMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -101624,6 +105232,23 @@ const SpectrumConfigDnsSchema = z
     required: [],
   })
   .openapi('SpectrumConfigDns')
+
+const SpectrumConfigEdgeAlpnProtocolsSchema = z
+  .array(z.string().min(1).max(255))
+  .superRefine((items, ctx) => {
+    const seen = new Map()
+    for (const [i, val] of items.entries()) {
+      const key = JSON.stringify(val)
+      if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+      else seen.set(key, i)
+    }
+  })
+  .openapi({
+    description:
+      'ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.\nNotes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.',
+    example: ['h2'],
+  })
+  .openapi('SpectrumConfigEdgeAlpnProtocols')
 
 const SpectrumConfigEdgeIpsSchema = z
   .xor([
@@ -101727,8 +105352,24 @@ const SpectrumConfigOriginDnsSchema = z
   })
   .openapi('SpectrumConfigOriginDns')
 
-const SpectrumConfigOriginPortSchema = z
-  .union([z.int(), z.string()])
+const SpectrumConfigOriginPortSchema = (() => {
+  const Schema = z.union([z.int(), z.string()])
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'number') {
+        if (val < 1) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+        if (val > 65535) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ maximum: 65535, minimum: 1 })
   .openapi({
     description:
       'The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.\nNotes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.',
@@ -101816,6 +105457,7 @@ const SpectrumConfigAppConfigSchema = SpectrumConfigBaseAppConfigSchema.and(
     .object({
       argo_smart_routing: SpectrumConfigArgoSmartRoutingSchema.exactOptional(),
       dns: SpectrumConfigDnsSchema,
+      edge_alpn_protocols: SpectrumConfigEdgeAlpnProtocolsSchema.exactOptional(),
       edge_ips: SpectrumConfigEdgeIpsSchema.exactOptional(),
       ip_firewall: SpectrumConfigIpFirewallSchema.exactOptional(),
       origin_direct: SpectrumConfigOriginDirectSchema.exactOptional(),
@@ -101951,9 +105593,22 @@ const SpeedApiResponseCommonSchema = z
 
 const SpeedApiResponseCommonFailureSchema = z
   .object({
-    errors: SpeedMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = SpeedMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: SpeedMessagesSchema.openapi({ example: [] }),
     result: z.looseObject({}).nullable(),
     success: z
@@ -102458,6 +106113,72 @@ const SpeedUtBillingResponseSchema = SpeedBaseSchema.and(
   })
   .openapi('SpeedUtBillingResponse')
 
+const SpeedWorkerScriptNameSchema = z
+  .string()
+  .regex(/^[a-z0-9_][a-z0-9-_]{0,255}$/)
+  .openapi({ description: 'Name of the Worker script.', example: 'my-worker', 'x-auditable': true })
+  .openapi('SpeedWorkerScriptName')
+
+const SpeedWorkerTransformationsAllowedOriginsSchema = z
+  .array(z.string().openapi({ 'x-auditable': true }))
+  .min(1)
+  .max(10)
+  .openapi({
+    description:
+      'Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,\n`*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so\ninclude the Worker\'s own hostname if it serves the images. Omit to allow only images from the\nzone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.\n',
+    example: ['images.example.com'],
+  })
+  .openapi('SpeedWorkerTransformationsAllowedOrigins')
+
+const SpeedWorkerTransformationsEnabledSchema = z
+  .boolean()
+  .openapi({
+    description:
+      'Whether URL transformations are enabled for the Worker. Set to `false` to disable them,\noverriding the zone-level setting.\n',
+    example: true,
+    'x-auditable': true,
+  })
+  .openapi('SpeedWorkerTransformationsEnabled')
+
+const SpeedWorkerTransformationsSchema = z
+  .strictObject({
+    allowed_origins: SpeedWorkerTransformationsAllowedOriginsSchema.exactOptional(),
+    enabled: SpeedWorkerTransformationsEnabledSchema,
+  })
+  .openapi({
+    description: 'Controls `/cdn-cgi/image/` URL transformations for requests served by a Worker.',
+    required: ['enabled'],
+    title: 'Worker Image Transformations setting',
+  })
+  .openapi('SpeedWorkerTransformations')
+
+const SpeedWorkerTransformationsDeletedSchema = z
+  .looseObject({})
+  .nullable()
+  .openapi({ description: 'Always `null`, as the zone-level settings now apply.' })
+  .openapi('SpeedWorkerTransformationsDeleted')
+
+const SpeedWorkerTransformationsResultSchema = z
+  .object({
+    allowed_origins: SpeedWorkerTransformationsAllowedOriginsSchema.exactOptional(),
+    enabled: SpeedWorkerTransformationsEnabledSchema,
+    id: z
+      .string()
+      .openapi({
+        description: 'Name of the Worker script the setting applies to.',
+        example: 'my-worker',
+        readOnly: true,
+        'x-auditable': true,
+      }),
+  })
+  .nullable()
+  .openapi({
+    description: "The Worker's setting, or `null` when the zone-level settings apply.",
+    required: ['id', 'enabled'],
+    title: 'Worker Image Transformations setting',
+  })
+  .openapi('SpeedWorkerTransformationsResult')
+
 const SpeedZoneConfigItemSchema = z
   .object({
     cf_zone_tag: z
@@ -102649,9 +106370,22 @@ const StreamAllowedOriginsSchema = z
 
 const StreamApiResponseCommonFailureSchema = z
   .object({
-    errors: StreamMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = StreamMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: StreamMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -103178,6 +106912,10 @@ const StreamVideosSchema = z
       }),
     created: StreamCreatedSchema.exactOptional(),
     creator: StreamCreatorSchema.exactOptional(),
+    customerCode: z
+      .string()
+      .exactOptional()
+      .openapi({ description: "The account's unique customer code.", example: '3rq1kvg6vb54mjjs' }),
     duration: StreamDurationSchema.exactOptional(),
     encodingMode: StreamEncodingModeSchema.exactOptional(),
     input: StreamInputSchema.exactOptional(),
@@ -103258,7 +106996,7 @@ const StreamCopyAudioTrackSchema = z
         description:
           'An audio track URL. The server must be publicly routable and support `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD` requests with a `content-range` header that includes the size of the file.',
         example: 'https://www.examplestorage.com/audio_file.mp3',
-        'x-auditable': true,
+        'x-auditable': false,
       }),
   })
   .openapi({ required: ['label'] })
@@ -103414,6 +107152,7 @@ const StreamOutputStreamKeySchema = z
   .openapi({
     description: "The streamKey used to authenticate against an output's target.",
     example: 'uzya-f19y-g2g9-a2ee-51j2',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103424,6 +107163,7 @@ const StreamOutputUrlSchema = z
   .openapi({
     description: 'The URL an output uses to restream.',
     example: 'rtmp://a.rtmp.youtube.com/live2',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103634,6 +107374,7 @@ const StreamInputRtmpsStreamKeySchema = z
   .openapi({
     description: 'The secret key to use when streaming via RTMPS to a live input.',
     example: '2fb3cb9f17e68a2568d6ebed8d5505eak3ceaf8c9b1f395e1b76b79332497cada',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103644,6 +107385,7 @@ const StreamInputRtmpsUrlSchema = z
   .openapi({
     description: 'The RTMPS URL you provide to the broadcaster, which they stream live video to.',
     example: 'rtmps://live.cloudflare.com:443/live/',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103662,6 +107404,7 @@ const StreamInputSrtStreamPassphraseSchema = z
   .openapi({
     description: 'The secret key to use when streaming via SRT to a live input.',
     example: '2fb3cb9f17e68a2568d6ebed8d5505eak3ceaf8c9b1f395e1b76b79332497cada',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103681,6 +107424,7 @@ const StreamInputSrtUrlSchema = z
   .openapi({
     description: 'The SRT URL you provide to the broadcaster, which they stream live video to.',
     example: 'srt://live.cloudflare.com:778',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103701,6 +107445,7 @@ const StreamInputWebrtcUrlSchema = z
     description: 'The WebRTC URL you provide to the broadcaster, which they stream live video to.',
     example:
       'https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/publish',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103717,6 +107462,7 @@ const StreamJwkSchema = z
     description: 'The signing key in JWK format.',
     example:
       'eyJ1c2UiOiJzaWciLCJrdHkiOiJSU0EiLCJraWQiOiI1MjEzY2ZhMTIxZjcwYjhjMTM4MDY4NmZmYzM3MWJhMyIsImFsZyI6IlJTMjU2IiwibiI6IjBUandqT2laV21KNDN2ZjNUbzREb1htWFd0SkdOR3lYZmh5dHRMYUJnRjEtRVFXUURLaG9LYm9hS21xakNBc21za3V0YkxVN1BVOGRrUU5ER1p3S3VWczA4elNaNGt4aTR0RWdQUFp5dDdkWEMtbFlSWW95ckFHRjRBWGh5MzI5YkhDUDFJbHJCQl9Ba0dnbmRMQWd1bnhZMHJSZ2N2T3ppYXc2S0p4Rm5jMlVLMFdVOGIwcDRLS0hHcDFLTDlkazBXVDhkVllxYmVSaUpqQ2xVRW1oOHl2OUNsT1ZhUzRLeGlYNnhUUTREWnc2RGFKZklWM1F0Tmd2cG1ieWxOSmFQSG5zc3JodDJHS1A5NjJlS2poUVJsaWd2SFhKTE9uSm9KZkxlSUVIWi1peFdmY1RETUg5MnNHdm93MURPanhMaUNOMXpISy1oN2JMb1hUaUxnYzRrdyIsImUiOiJBUUFCIiwiZCI6IndpQWEwaU5mWnNYSGNOcVMxSWhnUmdzVHJHay1TcFlYV2lReDZHTU9kWlJKekhGazN0bkRERFJvNHNKZTBxX0dEOWkzNlEyZkVadS15elpEcEJkc3U5OHNtaHhNU19Ta0s5X3VFYUo1Zm96V2IyN3JRRnFoLVliUU9MUThkUnNPRHZmQl9Hb2txWWJzblJDR3kzWkFaOGZJZ25ocXBUNEpiOHdsaWxpMUgxeFpzM3RnTWtkTEluTm1yMFAtcTYxZEtNd3JYZVRoSWNEc0kyb2Z1LTFtRm1MWndQb2ZGbmxaTW9QN1pfRU5pUGNfWGtWNzFhaHBOZE9pcW5ablZtMHBCNE5QS1UweDRWTjQyYlAzWEhMUmpkV2hJOGt3SC1BdXhqb3BLaHJ0R2tvcG1jZFRkM1ZRdElaOGRpZHByMXpBaEpvQi16ZVlIaTFUel9ZSFFld0FRUSIsInAiOiIyVTZFVUJka3U3TndDYXoyNzZuWGMxRXgwVHpNZjU4U0UtU2M2eUNaYWk2TkwzVURpWi1mNHlIdkRLYnFGUXdLWDNwZ0l2aVE3Y05QYUpkbE9NeS1mU21GTXU3V3hlbVZYamFlTjJCMkRDazhQY0NEOVgxU2hhR3E1ZUdSSHNObVUtSDNxTG1FRGpjLWliazRHZ0RNb2lVYjQ2OGxFZHAwU2pIOXdsOUdsYTgiLCJxIjoiOW5ucXg5ZnNNY2dIZ29DemhfVjJmaDhoRUxUSUM5aFlIOVBCTG9aQjZIaE1TWG1ja1BSazVnUlpPWlFEN002TzlMaWZjNmFDVXdEbjBlQzU2YkFDNUNrcWxjODJsVDhzTWlMeWJyTjh3bWotcjNjSTBGQTlfSGQySEY1ZkgycnJmenVqd0NWM3czb09Ud3p4d1g3c2xKbklRanphel91SzEyWEtucVZZcUYwIiwiZHAiOiJxQklTUTlfVUNWaV9Ucng0UU9VYnZoVU9jc2FUWkNHajJiNzNudU9YeElnOHFuZldSSnN4RG5zd2FKaXdjNWJjYnZ3M1h0VGhRd1BNWnhpeE1UMHFGNlFGWVY5WXZibnJ6UEp4YkdNdTZqajZYc2lIUjFlbWU3U09lVDM4Xzg0aFZyOXV6UkN2RWstb0R0MHlodW9YVzFGWVFNRTE2cGtMV0ZkUjdRUERsQUUiLCJkcSI6Im5zQUp3eXZFbW8tdW5wU01qYjVBMHB6MExCRjBZNFMxeGRJYXNfLVBSYzd0dThsVFdWMl8teExEOFR6dmhqX0lmY0RJR3JJZGNKNjlzVVZnR1M3ZnZkcng3Y21uNjFyai1XcmU0UVJFRC1lV1dxZDlpc2FVRmg5UGVKZ2tCbFZVVnYtdnladVlWdFF2a1NUU05ZR3RtVXl2V2xKZDBPWEFHRm9jdGlfak9aVSIsInFpIjoib0dYaWxLQ2NKRXNFdEE1eG54WUdGQW5UUjNwdkZLUXR5S0F0UGhHaHkybm5ya2VzN1RRaEFxMGhLRWZtU1RzaE1hNFhfd05aMEstX1F0dkdoNDhpeHdTTDVLTEwxZnFsY0k2TF9XUnF0cFQxS21LRERlUHR2bDVCUzFGbjgwSGFwR215cmZRWUU4S09QR2UwUl82S1BOZE1vc3dYQ3Nfd0RYMF92ZzNoNUxRIn0=',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103737,6 +107483,7 @@ const StreamPemSchema = z
     description: 'The signing key in PEM format.',
     example:
       'LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcGdJQkFBS0NBUUVBMFRqd2pPaVpXbUo0M3ZmM1RvNERvWG1YV3RKR05HeVhmaHl0dExhQmdGMStFUVdRCkRLaG9LYm9hS21xakNBc21za3V0YkxVN1BVOGRrUU5ER1p3S3VWczA4elNaNGt4aTR0RWdQUFp5dDdkWEMrbFkKUllveXJBR0Y0QVhoeTMyOWJIQ1AxSWxyQkIvQWtHZ25kTEFndW54WTByUmdjdk96aWF3NktKeEZuYzJVSzBXVQo4YjBwNEtLSEdwMUtMOWRrMFdUOGRWWXFiZVJpSmpDbFVFbWg4eXY5Q2xPVmFTNEt4aVg2eFRRNERadzZEYUpmCklWM1F0Tmd2cG1ieWxOSmFQSG5zc3JodDJHS1A5NjJlS2poUVJsaWd2SFhKTE9uSm9KZkxlSUVIWitpeFdmY1QKRE1IOTJzR3ZvdzFET2p4TGlDTjF6SEsraDdiTG9YVGlMZ2M0a3dJREFRQUJBb0lCQVFEQ0lCclNJMTlteGNkdwoycExVaUdCR0N4T3NhVDVLbGhkYUpESG9ZdzUxbEVuTWNXVGUyY01NTkdqaXdsN1NyOFlQMkxmcERaOFJtNzdMCk5rT2tGMnk3M3l5YUhFeEw5S1FyMys0Um9ubCtqTlp2YnV0QVdxSDVodEE0dER4MUd3NE85OEg4YWlTcGh1eWQKRUliTGRrQm54OGlDZUdxbFBnbHZ6Q1dLV0xVZlhGbXplMkF5UjBzaWMyYXZRLzZyclYwb3pDdGQ1T0Vod093agphaCs3N1dZV1l0bkEraDhXZVZreWcvdG44UTJJOXo5ZVJYdlZxR2sxMDZLcWRtZFdiU2tIZzA4cFRUSGhVM2paCnMvZGNjdEdOMWFFanlUQWY0QzdHT2lrcUd1MGFTaW1aeDFOM2RWQzBobngySjJtdlhNQ0VtZ0g3TjVnZUxWUFAKOWdkQjdBQkJBb0dCQU5sT2hGQVhaTHV6Y0Ftczl1K3AxM05STWRFOHpIK2ZFaFBrbk9zZ21Xb3VqUzkxQTRtZgpuK01oN3d5bTZoVU1DbDk2WUNMNGtPM0RUMmlYWlRqTXZuMHBoVEx1MXNYcGxWNDJuamRnZGd3cFBEM0FnL1Y5ClVvV2hxdVhoa1I3RFpsUGg5Nmk1aEE0M1BvbTVPQm9BektJbEcrT3ZKUkhhZEVveC9jSmZScFd2QW9HQkFQWjUKNnNmWDdESElCNEtBczRmMWRuNGZJUkMweUF2WVdCL1R3UzZHUWVoNFRFbDVuSkQwWk9ZRVdUbVVBK3pPanZTNApuM09tZ2xNQTU5SGd1ZW13QXVRcEtwWFBOcFUvTERJaThtNnpmTUpvL3E5M0NOQlFQZngzZGh4ZVh4OXE2Mzg3Cm84QWxkOE42RGs4TThjRis3SlNaeUVJODJzLzdpdGRseXA2bFdLaGRBb0dCQUtnU0VrUGYxQWxZdjA2OGVFRGwKRzc0VkRuTEdrMlFobzltKzk1N2psOFNJUEtwMzFrU2JNUTU3TUdpWXNIT1czRzc4TjE3VTRVTUR6R2NZc1RFOQpLaGVrQldGZldMMjU2OHp5Y1d4akx1bzQrbDdJaDBkWHBudTBqbms5L1AvT0lWYS9iczBRcnhKUHFBN2RNb2JxCkYxdFJXRURCTmVxWkMxaFhVZTBEdzVRQkFvR0JBSjdBQ2NNcnhKcVBycDZVakkyK1FOS2M5Q3dSZEdPRXRjWFMKR3JQL2owWE83YnZKVTFsZHYvc1N3L0U4NzRZL3lIM0F5QnF5SFhDZXZiRkZZQmt1MzczYThlM0pwK3RhNC9scQozdUVFUkEvbmxscW5mWXJHbEJZZlQzaVlKQVpWVkZiL3I4bWJtRmJVTDVFazBqV0JyWmxNcjFwU1hkRGx3QmhhCkhMWXY0em1WQW9HQkFLQmw0cFNnbkNSTEJMUU9jWjhXQmhRSjAwZDZieFNrTGNpZ0xUNFJvY3RwNTY1SHJPMDAKSVFLdElTaEg1a2s3SVRHdUYvOERXZEN2djBMYnhvZVBJc2NFaStTaXk5WDZwWENPaS8xa2FyYVU5U3BpZ3czago3YjVlUVV0UlovTkIycVJwc3EzMEdCUENqanhudEVmK2lqelhUS0xNRndyUDhBMTlQNzRONGVTMAotLS0tLUVORCBSU0EgUFJJVkFURSBLRVktLS0tLQo=',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103867,6 +107614,7 @@ const StreamPlaybackRtmpsStreamKeySchema = z
   .openapi({
     description: 'The secret key to use for playback via RTMPS.',
     example: '2fb3cb9f17e68a2568d6ebed8d5505eak3ceaf8c9b1f395e1b76b79332497cada',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103877,6 +107625,7 @@ const StreamPlaybackRtmpsUrlSchema = z
   .openapi({
     description: 'The URL used to play live video over RTMPS.',
     example: 'rtmps://live.cloudflare.com:443/live/',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103895,6 +107644,7 @@ const StreamPlaybackSrtStreamPassphraseSchema = z
   .openapi({
     description: 'The secret key to use for playback via SRT.',
     example: '2fb3cb9f17e68a2568d6ebed8d5505eak3ceaf8c9b1f395e1b76b79332497cada',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103914,6 +107664,7 @@ const StreamPlaybackSrtUrlSchema = z
   .openapi({
     description: 'The URL used to play live video over SRT.',
     example: 'rtmps://live.cloudflare.com:443/live/',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -103960,6 +107711,7 @@ const StreamPlaybackWebrtcUrlSchema = z
     description: 'The URL used to play live video over WebRTC.',
     example:
       'https://customer-m033z5x00ks6nunl.cloudflarestream.com/b236bde30eb07b9d01318940e5fc3edake34a3efb3896e18f2dc277ce6cc993ad/webRTC/play',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -104150,6 +107902,7 @@ const StreamSignedTokenRequestSchema = z
           'The optional base64 encoded private key in PEM format associated with a Stream signing key. If present, the `id` field is also required.',
         example:
           'LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcEFJQkFBS0NBUUVBc284dnBvOFpEWXRkOUgzbWlPaW1qYXAzVXlVM0oyZ3kwTUYvN1R4blJuRnkwRHpDCkxqUk9naFZsQ0hPQmxsd3NVaE9GU0lyYnN4K05tUTdBeS90TFpXSGxuVGF3UWJ5WGZGOStJeDhVSnNlSHBGV1oKNVF5Z1JYd2liSjh1MVVsZ2xlcmZHMkpueldjVXpZTzEySktZN3doSkw1ajROMWgxZFJNUXQ5Q1pkZFlCQWRzOQpCdk02cjRFMDcxQkhQekhWeDMrUTI1VWtubGdUNXIwS3FiM1E1Y0dlTlBXY1JreW1ybkJEWWR0OXR4eFFMb1dPCllzNXdsMnVYWFVYL0VGcDMwajU0Nmp6czllWExLYlNDbjJjTDZFVE96Y2x3aG9DRGx2a2VQT05rUE9LMDVKNUMKTm1TdFdhMG9hV1VGRzM0MFl3cVVrWGt4OU9tNndXd1JldU1uU1FJREFRQUJBb0lCQUFJOHo1ck5kOEdtOGJBMgo1S3pxQjI1R2lOVENwbUNJeW53NXRJWHZTQmNHcEdydUcvdlN2WG9kVlFVSVY0TWdHQkVXUEFrVzdsNWVBcHI4CnA1ZFd5SkRXYTNkdklFSE9vSEpYU3dBYksxZzZEMTNVa2NkZ1EyRGpoNVhuWDhHZCtBY2c2SmRTQWgxOWtYSHEKMk54RUtBVDB6Ri83a1g2MkRkREFBcWxmQkpGSXJodVIvZUdEVWh4L2piTTRhQ2JCcFdiM0pnRE9OYm5tS1ZoMwpxS2ZwZmRZZENZU1lzWUxrNTlxRDF2VFNwUVFUQ0VadW9VKzNzRVNhdkJzaUs1bU0vTzY5ZkRMRXNURG1MeTVQCmhEK3BMQXI0SlhNNjFwRGVBS0l3cUVqWWJybXlDRHRXTUdJNnZzZ0E1eXQzUUJaME9vV2w5QUkwdWxoZ3p4dXQKZ2ZFNTRRRUNnWUVBN0F3a0lhVEEzYmQ4Nk9jSVZnNFlrWGk1cm5aNDdsM1k4V24zcjIzUmVISXhLdkllRUtSbgp5bUlFNDFtRVBBSmlGWFpLK1VPTXdkeS9EcnFJUithT1JiT2NiV01jWUg2QzgvbG1wdVJFaXE3SW1Ub3VWcnA4CnlnUkprMWprVDA4cTIvNmg4eTBEdjJqMitsaHFXNzRNOUt0cmwxcTRlWmZRUFREL01tR1NnTWtDZ1lFQXdhY04KaSttN1p6dnJtL3NuekF2VlZ5SEtwZHVUUjNERk1naC9maC9tZ0ZHZ1RwZWtUOVV5b3FleGNYQXdwMVlhL01iQQoyNTVJVDZRbXZZTm5yNXp6Wmxic2tMV0hsYllvbWhmWnVXTHhXR3hRaEFORWdaMFVVdUVTRGMvbWx2UXZHbEtSCkZoaGhBUWlVSmdDamhPaHk1SlBiNGFldGRKd0UxK09lVWRFaE1vRUNnWUVBNG8yZ25CM1o4ck5xa3NzemlBek4KYmNuMlJVbDJOaW9pejBwS3JMaDFaT29NNE5BekpQdjJsaHRQMzdtS0htS1hLMHczRjFqTEgwSTBxZmxFVmVZbQpSU1huakdHazJjUnpBYUVzOGgrQzNheDE0Z01pZUtGU3BqNUpNOEFNbVVZOXQ1cUVhN2FYc3o0V1ZoOUlMYmVTCkRiNzlhKzVwd21LQVBrcnBsTHhyZFdrQ2dZQlNNSHVBWVdBbmJYZ1BDS2FZWklGVWJNUWNacmY0ZnpWQ2lmYksKYWZHampvRlNPZXdEOGdGK3BWdWJRTGwxbkFieU44ek1xVDRaaHhybUhpcFlqMjJDaHV2NmN3RXJtbGRiSnpwQwpBMnRaVXdkTk1ESFlMUG5lUHlZeGRJWnlsUXFVeW14SGkydElUQUxNcWtLOGV3ZWdXZHpkeGhQSlJScU5JazhrCmZIVHhnUUtCZ1FEUFc2UXIxY3F3QjNUdnVWdWR4WGRqUTdIcDFodXhrNEVWaEFJZllKNFhSTW1NUE5YS28wdHUKdUt6LzE0QW14R0dvSWJxYVc1bDMzeFNteUxhem84clNUN0tSTjVKME9JSHcrZkR5SFgxdHpVSjZCTldDcEFTcwpjbWdNK0htSzVON0w2bkNaZFJQY2IwU1hGaVRQUGhCUG1PVWFDUnpER0ZMK2JYM1VwajJKbWc9PQotLS0tLUVORCBSU0EgUFJJVkFURSBLRVktLS0tLQo=',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -104169,6 +107922,7 @@ const StreamSignedTokenResponseSchema = StreamApiResponseSingleSchema.and(
               description: 'The signed token used with the signed URLs feature.',
               example:
                 'eyJhbGciOiJSUzI1NiIsImtpZCI6ImU5ZGI5OTBhODI2NjZkZDU3MWM3N2Y5NDRhNWM1YzhkIn0.eyJzdWIiOiJlYTk1MTMyYzE1NzMyNDEyZDIyYzE0NzZmYTgzZjI3YSIsImtpZCI6ImU5ZGI5OTBhODI2NjZkZDU3MWM3N2Y5NDRhNWM1YzhkIiwiZXhwIjoiMTUzNzQ2MDM2NSIsIm5iZiI6IjE1Mzc0NTMxNjUifQ.OZhqOARADn1iubK6GKcn25hN3nU-hCFF5q9w2C4yup0C4diG7aMIowiRpP-eDod8dbAJubsiFuTKrqPcmyCKWYsiv0TQueukqbQlF7HCO1TV-oF6El5-7ldJ46eD-ZQ0XgcIYEKrQOYFF8iDQbqPm3REWd6BnjKZdeVrLzuRaiSnZ9qqFpGu5dfxIY9-nZKDubJHqCr3Imtb211VIG_b9MdtO92JjvkDS-rxT_pkEfTZSafl1OU-98A7KBGtPSJHz2dHORIrUiTA6on4eIXTj9aFhGiir4rSn-rn0OjPRTtJMWIDMoQyE_fwrSYzB7MPuzL2t82BWaEbHZTfixBm5A',
+              'x-auditable': false,
               'x-forge-sensitive': true,
               'x-sensitive': true,
             }),
@@ -104292,6 +108046,7 @@ const StreamVideoClipStandardSchema = z
       .openapi({
         description: "A video's URL. Preferred over 'url'.",
         example: 'https://example.com/myvideo.mp4',
+        'x-auditable': false,
       }),
     meta: StreamMediaMetadataSchema.exactOptional(),
     name: z
@@ -104308,6 +108063,7 @@ const StreamVideoClipStandardSchema = z
       .openapi({
         description: "A video's URL (legacy field, use 'input' instead).",
         example: 'https://example.com/myvideo.mp4',
+        'x-auditable': false,
       }),
     watermark: StreamWatermarkAtUploadSchema.exactOptional(),
   })
@@ -104332,6 +108088,7 @@ const StreamVideoCopyRequestSchema = z
             description:
               "A video's URL. The server must be publicly routable and support `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD` requests with a `content-range` header that includes the size of the file. This is the preferred field over `url`.",
             example: 'https://example.com/myvideo.mp4',
+            'x-auditable': false,
           }),
         meta: StreamMediaMetadataSchema.exactOptional(),
         name: z
@@ -104351,6 +108108,7 @@ const StreamVideoCopyRequestSchema = z
             description:
               "A video's URL. The server must be publicly routable and support `HTTP HEAD` requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD` requests with a `content-range` header that includes the size of the file. This field is deprecated in favor of `input`.",
             example: 'https://example.com/myvideo.mp4',
+            'x-auditable': false,
           }),
         watermark: StreamWatermarkAtUploadSchema.exactOptional(),
       })
@@ -104520,6 +108278,7 @@ const StreamWebhookResponseSingleSchema = StreamApiResponseSingleSchema.and(
             .exactOptional()
             .openapi({
               description: 'The secret used to verify webhook signatures.',
+              'x-auditable': false,
               'x-forge-sensitive': true,
               'x-sensitive': true,
             }),
@@ -104661,9 +108420,22 @@ const TeamsDevicesApiResponseCollectionSchema = TeamsDevicesApiResponseCommonSch
 
 const TeamsDevicesApiResponseCommonFailureSchema = z
   .object({
-    errors: TeamsDevicesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = TeamsDevicesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: TeamsDevicesMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -108468,9 +112240,22 @@ const TlsCertificatesAndHostnamesApiResponseCollectionSchema =
 
 const TlsCertificatesAndHostnamesApiResponseCommonFailureSchema = z
   .object({
-    errors: TlsCertificatesAndHostnamesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = TlsCertificatesAndHostnamesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: TlsCertificatesAndHostnamesMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -109399,6 +113184,7 @@ const TlsCertificatesAndHostnamesPrivateKey_2Schema = z
     description: "The zone's private key.",
     example:
       '-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAwQHoetcl9+5ikGzV6cMzWtWPJHqXT3wpbEkRU9Yz7lgvddmG\ndtcGbg/1CGZu0jJGkMoppoUo4c3dts3iwqRYmBikUP77wwY2QGmDZw2FvkJCJlKn\nabIRuGvBKwzESIXgKk2016aTP6/dAjEHyo6SeoK8lkIySUvK0fyOVlsiEsCmOpid\ntnKX/a+50GjB79CJH4ER2lLVZnhePFR/zUOyPxZQQ4naHf7yu/b5jhO0f8fwt+py\nFxIXjbEIdZliWRkRMtzrHOJIhrmJ2A1J7iOrirbbwillwjjNVUWPf3IJ3M12S9pE\newooaeO2izNTERcG9HzAacbVRn2Y2SWIyT/18QIDAQABAoIBACbhTYXBZYKmYPCb\nHBR1IBlCQA2nLGf0qRuJNJZg5iEzXows/6tc8YymZkQE7nolapWsQ+upk2y5Xdp/\naxiuprIs9JzkYK8Ox0r+dlwCG1kSW+UAbX0bQ/qUqlsTvU6muVuMP8vZYHxJ3wmb\n+ufRBKztPTQ/rYWaYQcgC0RWI20HTFBMxlTAyNxYNWzX7RKFkGVVyB9RsAtmcc8g\n+j4OdosbfNoJPS0HeIfNpAznDfHKdxDk2Yc1tV6RHBrC1ynyLE9+TaflIAdo2MVv\nKLMLq51GqYKtgJFIlBRPQqKoyXdz3fGvXrTkf/WY9QNq0J1Vk5ERePZ54mN8iZB7\n9lwy/AkCgYEA6FXzosxswaJ2wQLeoYc7ceaweX/SwTvxHgXzRyJIIT0eJWgx13Wo\n/WA3Iziimsjf6qE+SI/8laxPp2A86VMaIt3Z3mJN/CqSVGw8LK2AQst+OwdPyDMu\niacE8lj/IFGC8mwNUAb9CzGU3JpU4PxxGFjS/eMtGeRXCWkK4NE+G08CgYEA1Kp9\nN2JrVlqUz+gAX+LPmE9OEMAS9WQSQsfCHGogIFDGGcNf7+uwBM7GAaSJIP01zcoe\nVAgWdzXCv3FLhsaZoJ6RyLOLay5phbu1iaTr4UNYm5WtYTzMzqh8l1+MFFDl9xDB\nvULuCIIrglM5MeS/qnSg1uMoH2oVPj9TVst/ir8CgYEAxrI7Ws9Zc4Bt70N1As+U\nlySjaEVZCMkqvHJ6TCuVZFfQoE0r0whdLdRLU2PsLFP+q7qaeZQqgBaNSKeVcDYR\n9B+nY/jOmQoPewPVsp/vQTCnE/R81spu0mp0YI6cIheT1Z9zAy322svcc43JaWB7\nmEbeqyLOP4Z4qSOcmghZBSECgYACvR9Xs0DGn+wCsW4vze/2ei77MD4OQvepPIFX\ndFZtlBy5ADcgE9z0cuVB6CiL8DbdK5kwY9pGNr8HUCI03iHkW6Zs+0L0YmihfEVe\nPG19PSzK9CaDdhD9KFZSbLyVFmWfxOt50H7YRTTiPMgjyFpfi5j2q348yVT0tEQS\nfhRqaQKBgAcWPokmJ7EbYQGeMbS7HC8eWO/RyamlnSffdCdSc7ue3zdVJxpAkQ8W\nqu80pEIF6raIQfAf8MXiiZ7auFOSnHQTXUbhCpvDLKi0Mwq3G8Pl07l+2s6dQG6T\nlv6XTQaMyf6n1yjzL+fzDrH3qXMxHMO/b13EePXpDMpY7HQpoLDi\n-----END RSA PRIVATE KEY-----\n',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -110344,6 +114130,7 @@ const TlsCertificatesAndHostnamesCustomCertAndKeySchema = z
         description: 'The key for a custom uploaded certificate.',
         example:
           '-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC/SCB5...\n-----END PRIVATE KEY-----\n',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -111103,6 +114890,7 @@ const TlsCertificatesAndHostnamesPrivateKey_3Schema = z
     description: "The hostname certificate's private key.",
     example:
       '-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAwQHoetcl9+5ikGzV6cMzWtWPJHqXT3wpbEkRU9Yz7lgvddmG\ndtcGbg/1CGZu0jJGkMoppoUo4c3dts3iwqRYmBikUP77wwY2QGmDZw2FvkJCJlKn\nabIRuGvBKwzESIXgKk2016aTP6/dAjEHyo6SeoK8lkIySUvK0fyOVlsiEsCmOpid\ntnKX/a+50GjB79CJH4ER2lLVZnhePFR/zUOyPxZQQ4naHf7yu/b5jhO0f8fwt+py\nFxIXjbEIdZliWRkRMtzrHOJIhrmJ2A1J7iOrirbbwillwjjNVUWPf3IJ3M12S9pE\newooaeO2izNTERcG9HzAacbVRn2Y2SWIyT/18QIDAQABAoIBACbhTYXBZYKmYPCb\nHBR1IBlCQA2nLGf0qRuJNJZg5iEzXows/6tc8YymZkQE7nolapWsQ+upk2y5Xdp/\naxiuprIs9JzkYK8Ox0r+dlwCG1kSW+UAbX0bQ/qUqlsTvU6muVuMP8vZYHxJ3wmb\n+ufRBKztPTQ/rYWaYQcgC0RWI20HTFBMxlTAyNxYNWzX7RKFkGVVyB9RsAtmcc8g\n+j4OdosbfNoJPS0HeIfNpAznDfHKdxDk2Yc1tV6RHBrC1ynyLE9+TaflIAdo2MVv\nKLMLq51GqYKtgJFIlBRPQqKoyXdz3fGvXrTkf/WY9QNq0J1Vk5ERePZ54mN8iZB7\n9lwy/AkCgYEA6FXzosxswaJ2wQLeoYc7ceaweX/SwTvxHgXzRyJIIT0eJWgx13Wo\n/WA3Iziimsjf6qE+SI/8laxPp2A86VMaIt3Z3mJN/CqSVGw8LK2AQst+OwdPyDMu\niacE8lj/IFGC8mwNUAb9CzGU3JpU4PxxGFjS/eMtGeRXCWkK4NE+G08CgYEA1Kp9\nN2JrVlqUz+gAX+LPmE9OEMAS9WQSQsfCHGogIFDGGcNf7+uwBM7GAaSJIP01zcoe\nVAgWdzXCv3FLhsaZoJ6RyLOLay5phbu1iaTr4UNYm5WtYTzMzqh8l1+MFFDl9xDB\nvULuCIIrglM5MeS/qnSg1uMoH2oVPj9TVst/ir8CgYEAxrI7Ws9Zc4Bt70N1As+U\nlySjaEVZCMkqvHJ6TCuVZFfQoE0r0whdLdRLU2PsLFP+q7qaeZQqgBaNSKeVcDYR\n9B+nY/jOmQoPewPVsp/vQTCnE/R81spu0mp0YI6cIheT1Z9zAy322svcc43JaWB7\nmEbeqyLOP4Z4qSOcmghZBSECgYACvR9Xs0DGn+wCsW4vze/2ei77MD4OQvepPIFX\ndFZtlBy5ADcgE9z0cuVB6CiL8DbdK5kwY9pGNr8HUCI03iHkW6Zs+0L0YmihfEVe\nPG19PSzK9CaDdhD9KFZSbLyVFmWfxOt50H7YRTTiPMgjyFpfi5j2q348yVT0tEQS\nfhRqaQKBgAcWPokmJ7EbYQGeMbS7HC8eWO/RyamlnSffdCdSc7ue3zdVJxpAkQ8W\nqu80pEIF6raIQfAf8MXiiZ7auFOSnHQTXUbhCpvDLKi0Mwq3G8Pl07l+2s6dQG6T\nlv6XTQaMyf6n1yjzL+fzDrH3qXMxHMO/b13EePXpDMpY7HQpoLDi\n-----END RSA PRIVATE KEY-----\n',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -111434,6 +115222,7 @@ const TlsCertificatesAndHostnamesPrivateKeySchema = z
       "The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare.",
     example:
       '-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAwQHoetcl9+5ikGzV6cMzWtWPJHqXT3wpbEkRU9Yz7lgvddmG\ndtcGbg/1CGZu0jJGkMoppoUo4c3dts3iwqRYmBikUP77wwY2QGmDZw2FvkJCJlKn\nabIRuGvBKwzESIXgKk2016aTP6/dAjEHyo6SeoK8lkIySUvK0fyOVlsiEsCmOpid\ntnKX/a+50GjB79CJH4ER2lLVZnhePFR/zUOyPxZQQ4naHf7yu/b5jhO0f8fwt+py\nFxIXjbEIdZliWRkRMtzrHOJIhrmJ2A1J7iOrirbbwillwjjNVUWPf3IJ3M12S9pE\newooaeO2izNTERcG9HzAacbVRn2Y2SWIyT/18QIDAQABAoIBACbhTYXBZYKmYPCb\nHBR1IBlCQA2nLGf0qRuJNJZg5iEzXows/6tc8YymZkQE7nolapWsQ+upk2y5Xdp/\naxiuprIs9JzkYK8Ox0r+dlwCG1kSW+UAbX0bQ/qUqlsTvU6muVuMP8vZYHxJ3wmb\n+ufRBKztPTQ/rYWaYQcgC0RWI20HTFBMxlTAyNxYNWzX7RKFkGVVyB9RsAtmcc8g\n+j4OdosbfNoJPS0HeIfNpAznDfHKdxDk2Yc1tV6RHBrC1ynyLE9+TaflIAdo2MVv\nKLMLq51GqYKtgJFIlBRPQqKoyXdz3fGvXrTkf/WY9QNq0J1Vk5ERePZ54mN8iZB7\n9lwy/AkCgYEA6FXzosxswaJ2wQLeoYc7ceaweX/SwTvxHgXzRyJIIT0eJWgx13Wo\n/WA3Iziimsjf6qE+SI/8laxPp2A86VMaIt3Z3mJN/CqSVGw8LK2AQst+OwdPyDMu\niacE8lj/IFGC8mwNUAb9CzGU3JpU4PxxGFjS/eMtGeRXCWkK4NE+G08CgYEA1Kp9\nN2JrVlqUz+gAX+LPmE9OEMAS9WQSQsfCHGogIFDGGcNf7+uwBM7GAaSJIP01zcoe\nVAgWdzXCv3FLhsaZoJ6RyLOLay5phbu1iaTr4UNYm5WtYTzMzqh8l1+MFFDl9xDB\nvULuCIIrglM5MeS/qnSg1uMoH2oVPj9TVst/ir8CgYEAxrI7Ws9Zc4Bt70N1As+U\nlySjaEVZCMkqvHJ6TCuVZFfQoE0r0whdLdRLU2PsLFP+q7qaeZQqgBaNSKeVcDYR\n9B+nY/jOmQoPewPVsp/vQTCnE/R81spu0mp0YI6cIheT1Z9zAy322svcc43JaWB7\nmEbeqyLOP4Z4qSOcmghZBSECgYACvR9Xs0DGn+wCsW4vze/2ei77MD4OQvepPIFX\ndFZtlBy5ADcgE9z0cuVB6CiL8DbdK5kwY9pGNr8HUCI03iHkW6Zs+0L0YmihfEVe\nPG19PSzK9CaDdhD9KFZSbLyVFmWfxOt50H7YRTTiPMgjyFpfi5j2q348yVT0tEQS\nfhRqaQKBgAcWPokmJ7EbYQGeMbS7HC8eWO/RyamlnSffdCdSc7ue3zdVJxpAkQ8W\nqu80pEIF6raIQfAf8MXiiZ7auFOSnHQTXUbhCpvDLKi0Mwq3G8Pl07l+2s6dQG6T\nlv6XTQaMyf6n1yjzL+fzDrH3qXMxHMO/b13EePXpDMpY7HQpoLDi\n-----END RSA PRIVATE KEY-----\n',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -111446,6 +115235,7 @@ const TlsCertificatesAndHostnamesPrivateKey_4Schema = z
       "The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page.",
     example:
       '-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDEXDkcICRU3XBv\n9hiiPnBWIjgTQyowmVFxDr11mONgZB/cMYjE/OvQjvnpwNcOaSK16MOpAjNbELKR\nx2lZiVJaLRDCccqCxXwP/CrdRChcqGzo7mbNksMlcidrErb0LlEBKLFC2QjRmRKq\nB+YOs4TD8WsZu2S667A2fZmjRlaqOxFi1h62ee0P+TLU628UC/nl41JifSt5Evt7\nhMDHakemdwZblNYr2p6T3NQjdhjYXTtP4UmOGJBhJ7i7Kicg3d3CIgdTMbggSeGW\nqjndr4ldVnD96FN3cVT5uDFsn2CJXTFgdeBWoUnMS4VnUZzPWGf4vSBXC8qV7Ls+\nw46yT7T1AgMBAAECggEAQZnp/oqCeNPOR6l5S2L+1tfx0gWjZ78hJVteUpZ0iHSK\n7F6kKeOxyOird7vUXV0kmo+cJq+0hp0Ke4eam640FCpwKfYoSQ4/R3vgujGWJnai\nhCN5tv5sMet0XeJPuz5qE7ALoKCvwI6aXLHs20aAeZIDTQJ9QbGSGnJVzOWn+JDT\nidIgZpN57RpXfSAwnJPTQK/PN8i5z108hsaDOdEgGmxYZ7kYqMqzX20KXmth58LD\nfPixs5JGtS60iiKC/wOcGzkB2/AdTSojR76oEU77cANP/3zO25NG//whUdYlW0t0\nd7PgXxIeJe+xgYnamDQJx3qonVyt4H77ha0ObRAj9QKBgQDicZr+VTwFMnELP3a+\nFXGnjehRiuS1i7MXGKxNweCD+dFlML0FplSQS8Ro2n+d8lu8BBXGx0qm6VXu8Rhn\n7TAUL6q+PCgfarzxfIhacb/TZCqfieIHsMlVBfhV5HCXnk+kis0tuC/PRArcWTwD\nHJUJXkBhvkUsNswvQzavDPI7KwKBgQDd/WgLkj7A3X5fgIHZH/GbDSBiXwzKb+rF\n4ZCT2XFgG/OAW7vapfcX/w+v+5lBLyrocmOAS3PGGAhM5T3HLnUCQfnK4qgps1Lq\nibkc9Tmnsn60LanUjuUMsYv/zSw70tozbzhJ0pioEpWfRxRZBztO2Rr8Ntm7h6Fk\n701EXGNAXwKBgQCD1xsjy2J3sCerIdcz0u5qXLAPkeuZW+34m4/ucdwTWwc0gEz9\nlhsULFj9p4G351zLuiEnq+7mAWLcDJlmIO3mQt6JhiLiL9Y0T4pgBmxmWqKKYtAs\nJB0EmMY+1BNN44mBRqMxZFTJu1cLdhT/xstrOeoIPqytknYNanfTMZlzIwKBgHrL\nXe5oq0XMP8dcMneEcAUwsaU4pr6kQd3L9EmUkl5zl7J9C+DaxWAEuwzBw/iGutlx\nzRB+rD/7szu14wJ29EqXbDGKRzMp+se5/yfBjm7xEZ1hVPw7PwBShfqt57X/4Ktq\n7lwHnmH6RcGhc+P7WBc5iO/S94YAdIp8xOT3pf9JAoGAE0QkqJUY+5Mgr+fBO0VN\nV72ZoPveGpW+De59uhKAOnu1zljQCUtk59m6+DXfm0tNYKtawa5n8iN71Zh+s62x\nXSt3pYi1Y5CCCmv8Y4BhwIcPwXKk3zEvLgSHVTpC0bayA9aSO4bbZgVXa5w+Z0w/\nvvfp9DWo1IS3EnQRrz6WMYA=\n-----END PRIVATE KEY-----',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
   })
@@ -111623,6 +115413,7 @@ const TlsCertificatesAndHostnamesSslpostSchema = z
             description: 'The key for a custom uploaded certificate.',
             example:
               '-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAwQHoetcl9+5ikGzV6cMzWtWPJHqXT3wpbEkRU9Yz7lgvddmG\ndtcGbg/1CGZu0jJGkMoppoUo4c3dts3iwqRYmBikUP77wwY2QGmDZw2FvkJCJlKn\nabIRuGvBKwzESIXgKk2016aTP6/dAjEHyo6SeoK8lkIySUvK0fyOVlsiEsCmOpid\ntnKX/a+50GjB79CJH4ER2lLVZnhePFR/zUOyPxZQQ4naHf7yu/b5jhO0f8fwt+py\nFxIXjbEIdZliWRkRMtzrHOJIhrmJ2A1J7iOrirbbwillwjjNVUWPf3IJ3M12S9pE\newooaeO2izNTERcG9HzAacbVRn2Y2SWIyT/18QIDAQABAoIBACbhTYXBZYKmYPCb\nHBR1IBlCQA2nLGf0qRuJNJZg5iEzXows/6tc8YymZkQE7nolapWsQ+upk2y5Xdp/\naxiuprIs9JzkYK8Ox0r+dlwCG1kSW+UAbX0bQ/qUqlsTvU6muVuMP8vZYHxJ3wmb\n+ufRBKztPTQ/rYWaYQcgC0RWI20HTFBMxlTAyNxYNWzX7RKFkGVVyB9RsAtmcc8g\n+j4OdosbfNoJPS0HeIfNpAznDfHKdxDk2Yc1tV6RHBrC1ynyLE9+TaflIAdo2MVv\nKLMLq51GqYKtgJFIlBRPQqKoyXdz3fGvXrTkf/WY9QNq0J1Vk5ERePZ54mN8iZB7\n9lwy/AkCgYEA6FXzosxswaJ2wQLeoYc7ceaweX/SwTvxHgXzRyJIIT0eJWgx13Wo\n/WA3Iziimsjf6qE+SI/8laxPp2A86VMaIt3Z3mJN/CqSVGw8LK2AQst+OwdPyDMu\niacE8lj/IFGC8mwNUAb9CzGU3JpU4PxxGFjS/eMtGeRXCWkK4NE+G08CgYEA1Kp9\nN2JrVlqUz+gAX+LPmE9OEMAS9WQSQsfCHGogIFDGGcNf7+uwBM7GAaSJIP01zcoe\nVAgWdzXCv3FLhsaZoJ6RyLOLay5phbu1iaTr4UNYm5WtYTzMzqh8l1+MFFDl9xDB\nvULuCIIrglM5MeS/qnSg1uMoH2oVPj9TVst/ir8CgYEAxrI7Ws9Zc4Bt70N1As+U\nlySjaEVZCMkqvHJ6TCuVZFfQoE0r0whdLdRLU2PsLFP+q7qaeZQqgBaNSKeVcDYR\n9B+nY/jOmQoPewPVsp/vQTCnE/R81spu0mp0YI6cIheT1Z9zAy322svcc43JaWB7\nmEbeqyLOP4Z4qSOcmghZBSECgYACvR9Xs0DGn+wCsW4vze/2ei77MD4OQvepPIFX\ndFZtlBy5ADcgE9z0cuVB6CiL8DbdK5kwY9pGNr8HUCI03iHkW6Zs+0L0YmihfEVe\nPG19PSzK9CaDdhD9KFZSbLyVFmWfxOt50H7YRTTiPMgjyFpfi5j2q348yVT0tEQS\nfhRqaQKBgAcWPokmJ7EbYQGeMbS7HC8eWO/RyamlnSffdCdSc7ue3zdVJxpAkQ8W\nqu80pEIF6raIQfAf8MXiiZ7auFOSnHQTXUbhCpvDLKi0Mwq3G8Pl07l+2s6dQG6T\nlv6XTQaMyf6n1yjzL+fzDrH3qXMxHMO/b13EePXpDMpY7HQpoLDi\n-----END RSA PRIVATE KEY-----\n',
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
           }),
@@ -111828,9 +115619,22 @@ const TunnelApiResponseCollectionSchema = TunnelApiResponseCommonSchema.and(
 
 const TunnelApiResponseCommonFailureSchema = z
   .object({
-    errors: TunnelMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = TunnelMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: TunnelMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -111842,9 +115646,22 @@ const TunnelApiResponseCommonFailureSchema = z
 
 const TunnelApiResponseCommonFailure_2Schema = z
   .object({
-    errors: TunnelMessages_2Schema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = TunnelMessages_2Schema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: TunnelMessages_2Schema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -112153,14 +115970,36 @@ const TunnelHostnameQueryCommentSchema = z
   })
   .openapi('TunnelHostnameQueryComment')
 
-const TunnelHostnameRouteIdSchema = z
-  .uuid()
+const TunnelHostnameRecordCanonicalSchema = z
+  .boolean()
   .openapi({
-    description: 'The hostname route ID.',
-    example: 'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',
+    description: 'Whether this is the canonical hostname for the tunnel.',
+    example: true,
     'x-auditable': true,
   })
-  .openapi('TunnelHostnameRouteId')
+  .openapi('TunnelHostnameRecordCanonical')
+
+const TunnelHostnameRecordValueSchema = z
+  .string()
+  .regex(/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/)
+  .min(1)
+  .max(63)
+  .openapi({
+    description:
+      'A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.',
+    example: 'branch-office-1',
+    'x-auditable': true,
+  })
+  .openapi('TunnelHostnameRecordValue')
+
+const TunnelHostnameRecordIdSchema = z
+  .uuid()
+  .openapi({
+    description: 'UUID of the tunnel hostname.',
+    example: '6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8',
+    'x-auditable': true,
+  })
+  .openapi('TunnelHostnameRecordId')
 
 const TunnelTunnelId_2Schema = z
   .uuid()
@@ -112171,6 +116010,51 @@ const TunnelTunnelId_2Schema = z
     'x-auditable': true,
   })
   .openapi('TunnelTunnelId_2')
+
+const TunnelHostnameRecordSchema = z
+  .object({
+    canonical: TunnelHostnameRecordCanonicalSchema,
+    created_at: TunnelCreatedAtSchema,
+    hostname: TunnelHostnameRecordValueSchema,
+    id: TunnelHostnameRecordIdSchema,
+    tunnel_id: TunnelTunnelId_2Schema,
+  })
+  .openapi({ required: ['id', 'tunnel_id', 'hostname', 'canonical', 'created_at'] })
+  .openapi('TunnelHostnameRecord')
+
+const TunnelHostnameRecordResponseCollectionSchema = TunnelApiResponseCommonSchema.and(
+  z
+    .object({
+      result: z
+        .array(TunnelHostnameRecordSchema)
+        .exactOptional()
+        .openapi({ description: 'Tunnel hostnames on the requested page.' }),
+      result_info: TunnelResultInfoSchema.exactOptional().openapi({
+        description: 'Pagination metadata for the requested page of tunnel hostnames.',
+      }),
+    })
+    .openapi({ required: [] }),
+).openapi('TunnelHostnameRecordResponseCollection')
+
+const TunnelHostnameRecordResponseSingleSchema = TunnelApiResponseCommonSchema.and(
+  z
+    .object({
+      result: TunnelHostnameRecordSchema.exactOptional().openapi({
+        description:
+          'The tunnel hostname created, retrieved, updated, or deleted by the operation.',
+      }),
+    })
+    .openapi({ required: [] }),
+).openapi('TunnelHostnameRecordResponseSingle')
+
+const TunnelHostnameRouteIdSchema = z
+  .uuid()
+  .openapi({
+    description: 'The hostname route ID.',
+    example: 'f70ff985-a4ef-4643-bbbc-4a0ed4fc8415',
+    'x-auditable': true,
+  })
+  .openapi('TunnelHostnameRouteId')
 
 const TunnelTunnelName_2Schema = z
   .string()
@@ -112375,20 +116259,7 @@ const TunnelPageNumberSchema = z
   .openapi({ description: 'Page number of paginated results.' })
   .openapi('TunnelPageNumber')
 
-const TunnelTunnelHostnameValueSchema = z
-  .string()
-  .regex(/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/)
-  .min(1)
-  .max(63)
-  .openapi({
-    description:
-      'A single DNS label assigned to the tunnel. The value is normalized to lowercase and may contain only letters, digits, and internal hyphens.',
-    example: 'branch-office-1',
-    'x-auditable': true,
-  })
-  .openapi('TunnelTunnelHostnameValue')
-
-const TunnelPatchTunnelHostnameBodySchema = z
+const TunnelPatchHostnameRecordBodySchema = z
   .object({
     canonical: z
       .literal(true)
@@ -112397,10 +116268,10 @@ const TunnelPatchTunnelHostnameBodySchema = z
         description:
           'Makes this hostname canonical. `false` is not accepted; make a different hostname canonical to unset this one.',
       }),
-    hostname: TunnelTunnelHostnameValueSchema.exactOptional(),
+    hostname: TunnelHostnameRecordValueSchema.exactOptional(),
   })
   .openapi({ required: [] })
-  .openapi('TunnelPatchTunnelHostnameBody')
+  .openapi('TunnelPatchHostnameRecordBody')
 
 const TunnelPerPageSchema = z
   .number()
@@ -112409,7 +116280,7 @@ const TunnelPerPageSchema = z
   .openapi({ description: 'Number of results to display.' })
   .openapi('TunnelPerPage')
 
-const TunnelPostTunnelHostnameBodySchema = z
+const TunnelPostHostnameRecordBodySchema = z
   .object({
     canonical: z
       .boolean()
@@ -112418,10 +116289,10 @@ const TunnelPostTunnelHostnameBodySchema = z
         description:
           'Set to `true` to make the new hostname canonical, replacing any existing canonical hostname.\nIf `false` or omitted, the new hostname is canonical only if the tunnel has no active hostnames.\n',
       }),
-    hostname: TunnelTunnelHostnameValueSchema,
+    hostname: TunnelHostnameRecordValueSchema,
   })
   .openapi({ required: ['hostname'] })
-  .openapi('TunnelPostTunnelHostnameBody')
+  .openapi('TunnelPostHostnameRecordBody')
 
 const TunnelPutAccountRegionBodySchema = z
   .strictObject({ region_key: TunnelRegionKeySchema })
@@ -112735,60 +116606,6 @@ const TunnelTunnelConnectionsResponseSchema = TunnelApiResponseCollectionSchema.
   z.object({ result: z.array(TunnelTunnelClientSchema).exactOptional() }).openapi({ required: [] }),
 ).openapi('TunnelTunnelConnectionsResponse')
 
-const TunnelTunnelHostnameCanonicalSchema = z
-  .boolean()
-  .openapi({
-    description: 'Whether this is the canonical hostname for the tunnel.',
-    example: true,
-    'x-auditable': true,
-  })
-  .openapi('TunnelTunnelHostnameCanonical')
-
-const TunnelTunnelHostnameIdSchema = z
-  .uuid()
-  .openapi({
-    description: 'UUID of the tunnel hostname.',
-    example: '6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8',
-    'x-auditable': true,
-  })
-  .openapi('TunnelTunnelHostnameId')
-
-const TunnelTunnelHostnameSchema = z
-  .object({
-    canonical: TunnelTunnelHostnameCanonicalSchema,
-    created_at: TunnelCreatedAtSchema,
-    hostname: TunnelTunnelHostnameValueSchema,
-    id: TunnelTunnelHostnameIdSchema,
-    tunnel_id: TunnelTunnelId_2Schema,
-  })
-  .openapi({ required: ['id', 'tunnel_id', 'hostname', 'canonical', 'created_at'] })
-  .openapi('TunnelTunnelHostname')
-
-const TunnelTunnelHostnameResponseCollectionSchema = TunnelApiResponseCommonSchema.and(
-  z
-    .object({
-      result: z
-        .array(TunnelTunnelHostnameSchema)
-        .exactOptional()
-        .openapi({ description: 'Tunnel hostnames on the requested page.' }),
-      result_info: TunnelResultInfoSchema.exactOptional().openapi({
-        description: 'Pagination metadata for the requested page of tunnel hostnames.',
-      }),
-    })
-    .openapi({ required: [] }),
-).openapi('TunnelTunnelHostnameResponseCollection')
-
-const TunnelTunnelHostnameResponseSingleSchema = TunnelApiResponseCommonSchema.and(
-  z
-    .object({
-      result: TunnelTunnelHostnameSchema.exactOptional().openapi({
-        description:
-          'The tunnel hostname created, retrieved, updated, or deleted by the operation.',
-      }),
-    })
-    .openapi({ required: [] }),
-).openapi('TunnelTunnelHostnameResponseSingle')
-
 const TunnelTunnelTokenSchema = z
   .string()
   .openapi({
@@ -112938,9 +116755,22 @@ const TurnstileApiResponseCommonSchema = z
 
 const TurnstileApiResponseCommonFailureSchema = z
   .object({
-    errors: TurnstileMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = TurnstileMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: TurnstileMessagesSchema.openapi({ example: [] }),
     result: z.looseObject({}).nullable(),
     success: z
@@ -113110,8 +116940,10 @@ const TurnstileSecretSchema = z
   .openapi({
     description: 'Secret key for this widget.',
     example: '0x4AAF00AAAABn0R22HWm098HVBjhdsYUc',
+    'x-auditable': false,
     'x-forge-sensitive': true,
     'x-sensitive': true,
+    'x-stainless-terraform-use-state-for-unknown': true,
   })
   .openapi('TurnstileSecret')
 
@@ -113655,9 +117487,22 @@ const VectorizeApiResponseCommonSchema = z
 
 const VectorizeApiResponseCommonFailureSchema = z
   .object({
-    errors: VectorizeMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = VectorizeMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: VectorizeMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -114302,9 +118147,22 @@ const VulnScannerApiResponseCollectionSchema = VulnScannerApiResponseCommonSchem
 
 const VulnScannerApiResponseCommonFailureSchema = z
   .object({
-    errors: VulnScannerMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = VulnScannerMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: VulnScannerMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -114944,9 +118802,22 @@ const WafManagedRulesApiResponseCollectionSchema = WafManagedRulesApiResponseCom
 
 const WafManagedRulesApiResponseCommonFailureSchema = z
   .object({
-    errors: WafManagedRulesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = WafManagedRulesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: WafManagedRulesMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -115281,9 +119152,22 @@ const WafProductApiBundleApiResponseCollection_2Schema =
 
 const WafProductApiBundleApiResponseCommonFailureSchema = z
   .object({
-    errors: WafProductApiBundleMessagesSchema.openapi({
-      example: [{ code: 10100, message: 'Unknown error occured, please try again' }],
-    }),
+    errors: (() => {
+      const Schema = WafProductApiBundleMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 10100, message: 'Unknown error occured, please try again' }] }),
     messages: WafProductApiBundleMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -115295,9 +119179,22 @@ const WafProductApiBundleApiResponseCommonFailureSchema = z
 
 const WafProductApiBundleApiResponseCommonFailure_2Schema = z
   .object({
-    errors: WafProductApiBundleMessagesSchema.openapi({
-      example: [{ code: 10000, message: 'Authentication error' }],
-    }),
+    errors: (() => {
+      const Schema = WafProductApiBundleMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 10000, message: 'Authentication error' }] }),
     messages: WafProductApiBundleMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -115309,9 +119206,22 @@ const WafProductApiBundleApiResponseCommonFailure_2Schema = z
 
 const WafProductApiBundleApiResponseCommonFailure_3Schema = z
   .object({
-    errors: WafProductApiBundleMessagesSchema.openapi({
-      example: [{ code: 13900, message: 'internal server error' }],
-    }),
+    errors: (() => {
+      const Schema = WafProductApiBundleMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (Array.isArray(val)) {
+            if (val.length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minItems: 1 })
+      .openapi({ example: [{ code: 13900, message: 'internal server error' }] }),
     messages: WafProductApiBundleMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -115653,9 +119563,22 @@ const WaitingroomApiResponseCommonSchema = z
 
 const WaitingroomApiResponseCommonFailureSchema = z
   .object({
-    errors: WaitingroomMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = WaitingroomMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: WaitingroomMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -116665,9 +120588,22 @@ const Web3ApiResponseCommonSchema = z
 
 const Web3ApiResponseCommonFailureSchema = z
   .object({
-    errors: Web3MessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = Web3MessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: Web3MessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -116963,9 +120899,22 @@ const WorkersKvApiResponseCollectionSchema = WorkersKvApiResponseCommonSchema.an
 
 const WorkersKvApiResponseCommonFailureSchema = z
   .object({
-    errors: WorkersKvMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = WorkersKvMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: WorkersKvMessagesSchema.openapi({ example: [] }),
     result: z.looseObject({}).nullable().openapi({ 'x-stainless-empty-object': true }),
     success: z
@@ -118759,6 +122708,7 @@ const WorkersAssetsSchema = z
       .openapi({
         description:
           'Token provided upon successful upload of all files from a registered manifest.',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -119730,6 +123680,7 @@ const WorkersVersionSchema = z
           .openapi({
             description:
               'Token provided upon successful upload of all files from a registered manifest.',
+            'x-auditable': false,
             'x-forge-sensitive': true,
             'x-sensitive': true,
           }),
@@ -120461,9 +124412,22 @@ const WorkersApiResponseCollectionSchema = WorkersApiResponseCommonSchema.and(
 
 const WorkersApiResponseCommonFailureSchema = z
   .object({
-    errors: WorkersMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = WorkersMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: WorkersMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -120565,6 +124529,7 @@ const WorkersAssets_2Schema = z
       .openapi({
         description:
           'Token provided upon successful upload of all files from a registered manifest.',
+        'x-auditable': false,
         'x-forge-sensitive': true,
         'x-sensitive': true,
       }),
@@ -120616,6 +124581,7 @@ const WorkersCompletedUploadAssetsResponseSchema = WorkersApiResponseCommonSchem
             .openapi({
               description:
                 'A "completion" JWT which can be redeemed when creating a Worker version.',
+              'x-auditable': false,
               'x-forge-sensitive': true,
               'x-sensitive': true,
             }),
@@ -120672,6 +124638,7 @@ const WorkersCreateAssetsUploadSessionResponseSchema = WorkersApiResponseCommonS
             .exactOptional()
             .openapi({
               description: 'A JWT to use as authentication for uploading assets.',
+              'x-auditable': false,
               'x-forge-sensitive': true,
               'x-sensitive': true,
             }),
@@ -122225,9 +126192,22 @@ const WorkersVersionsUploadResponseSchema: z.ZodType<WorkersVersionsUploadRespon
 
 const ZarazApiResponseCommonFailureSchema = z
   .object({
-    errors: ZarazMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ZarazMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ZarazMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -122609,9 +126589,21 @@ const ZeroTrustGatewayApiResponseCollectionSchema = ZeroTrustGatewayApiResponseC
 
 const ZeroTrustGatewayApiResponseCommonFailureSchema = z
   .object({
-    errors: z
-      .looseObject({})
-      .and(ZeroTrustGatewayMessagesSchema)
+    errors: (() => {
+      const Schema = z.looseObject({}).and(ZeroTrustGatewayMessagesSchema)
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
       .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: z.looseObject({}).and(ZeroTrustGatewayMessagesSchema).openapi({ example: [] }),
     result: z.literal(null).nullable(),
@@ -125606,9 +129598,22 @@ const ZoneActivationApiResponseCommonSchema = z
 
 const ZoneActivationApiResponseCommonFailureSchema = z
   .object({
-    errors: ZoneActivationMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ZoneActivationMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ZoneActivationMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -125655,9 +129660,22 @@ const ZoneAnalyticsApiApiResponseCommonSchema = z
 
 const ZoneAnalyticsApiApiResponseCommonFailureSchema = z
   .object({
-    errors: ZoneAnalyticsApiMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ZoneAnalyticsApiMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ZoneAnalyticsApiMessagesSchema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -127297,9 +131315,22 @@ const ZonesApiResponseCommon_4Schema = z
 
 const ZonesApiResponseCommonFailureSchema = z
   .object({
-    errors: ZonesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ZonesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ZonesMessagesSchema.openapi({ example: [] }),
     result: z.looseObject({}).nullable(),
     success: z
@@ -127311,9 +131342,22 @@ const ZonesApiResponseCommonFailureSchema = z
 
 const ZonesApiResponseCommonFailure_2Schema = z
   .object({
-    errors: ZonesMessages_2Schema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ZonesMessages_2Schema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ZonesMessages_2Schema.openapi({ example: [] }),
     result: z.literal(null).nullable(),
     success: z
@@ -127325,9 +131369,22 @@ const ZonesApiResponseCommonFailure_2Schema = z
 
 const ZonesApiResponseCommonFailure_3Schema = z
   .object({
-    errors: ZonesMessagesSchema.openapi({
-      example: [{ code: 7003, message: 'No route for the URI' }],
-    }),
+    errors: (() => {
+      const Schema = ZonesMessagesSchema
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if ([...val].length < 1) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ minLength: 1 })
+      .openapi({ example: [{ code: 7003, message: 'No route for the URI' }] }),
     messages: ZonesMessagesSchema.openapi({ example: [] }),
     result: z.looseObject({}).nullable(),
     success: z
@@ -128699,7 +132756,7 @@ const ZonesSearchForAgentsSchema = ZonesBaseSchema.and(
 )
   .openapi({
     description:
-      'When enabled, Cloudflare provisions an AI Search instance for the zone\nand exposes a /.well-known/ai-search endpoint that AI agents can query.\nMarkdown responses also receive an agent: YAML capability block advertising\nthe search endpoint.',
+      'When enabled, Cloudflare provisions an AI Search instance for the zone\nand exposes a /.well-known/search endpoint that AI agents can query.\nAvailable on all plans.\nMarkdown responses also receive an agent: YAML capability block advertising\nthe search endpoint.',
     title: 'Search for Agents',
   })
   .openapi('ZonesSearchForAgents')
@@ -131253,6 +135310,12 @@ const LexNotFound_2Response = {
   content: { 'application/json': { schema: LexErrorResponse_2Schema } },
 }
 
+const LexQueryMemoryLimitExceededResponse = {
+  description:
+    'The query needs more memory than a single query is allowed. Narrow the time range or simplify the aggregation.',
+  content: { 'application/json': { schema: LexErrorResponseSchema } },
+}
+
 const LexResourcesExhaustedResponse = {
   description: 'Query exceeded internal memory or resource limits.',
   content: { 'application/json': { schema: LexErrorResponseSchema } },
@@ -131547,6 +135610,7 @@ const RealtimekitAddParticipantResponse = {
                     .openapi({
                       description:
                         "The participant's auth token that can be used for joining a meeting from the client side.",
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -132337,6 +136401,7 @@ const RealtimekitRegenTokenResponse = {
                   .string()
                   .openapi({
                     description: "Regenerated participant's authentication token.",
+                    'x-auditable': false,
                     'x-forge-sensitive': true,
                     'x-sensitive': true,
                   }),
@@ -132362,6 +136427,7 @@ const RealtimekitRevokeTokenResponse = {
                   .string()
                   .openapi({
                     description: 'The revoked participant authentication token.',
+                    'x-auditable': false,
                     'x-forge-sensitive': true,
                     'x-sensitive': true,
                   }),
@@ -132908,7 +136974,7 @@ const AccessPerPageParamsSchema = z
       (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
         ? Number(val)
         : val,
-    z.int().max(1000),
+    z.int().min(1).max(1000),
   )
   .default(1000)
   .exactOptional()
@@ -132921,6 +136987,7 @@ const AccessPerPageParamsSchema = z
         type: 'integer',
         default: 1000,
         maximum: 1000,
+        minimum: 1,
       },
       required: false,
     },
@@ -134036,7 +138103,7 @@ const DnsRecordsContentStartswithParamsSchema = z
 
 const DnsRecordsCursorParamsSchema = z
   .string()
-  .max(4096)
+  .max(6144)
   .exactOptional()
   .openapi({
     param: {
@@ -134047,7 +138114,7 @@ const DnsRecordsCursorParamsSchema = z
         description:
           'Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`.\n',
         type: 'string',
-        maxLength: 4096,
+        maxLength: 6144,
       },
       required: false,
     },
@@ -134181,7 +138248,7 @@ const DnsRecordsNameStartswithParamsSchema = z
 const DnsRecordsPrevCursorParamsSchema = z
   .string()
   .min(1)
-  .max(4096)
+  .max(6144)
   .exactOptional()
   .openapi({
     param: {
@@ -134191,7 +138258,7 @@ const DnsRecordsPrevCursorParamsSchema = z
         description:
           'Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`.\n',
         type: 'string',
-        maxLength: 4096,
+        maxLength: 6144,
         minLength: 1,
       },
       required: false,
@@ -135138,7 +139205,7 @@ const OhttpGatewayZoneIdParamsSchema = OhttpGatewayIdentifierSchema.openapi({
   },
 })
 
-const OrganizationsApiOrganizationListFiltersContainingAccountParamsSchema = z
+const OrganizationsOrganizationListFiltersContainingAccountParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -135153,7 +139220,7 @@ const OrganizationsApiOrganizationListFiltersContainingAccountParamsSchema = z
     },
   })
 
-const OrganizationsApiOrganizationListFiltersContainingOrganizationParamsSchema = z
+const OrganizationsOrganizationListFiltersContainingOrganizationParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -135168,7 +139235,7 @@ const OrganizationsApiOrganizationListFiltersContainingOrganizationParamsSchema 
     },
   })
 
-const OrganizationsApiOrganizationListFiltersContainingUserParamsSchema = z
+const OrganizationsOrganizationListFiltersContainingUserParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -135183,10 +139250,10 @@ const OrganizationsApiOrganizationListFiltersContainingUserParamsSchema = z
     },
   })
 
-const OrganizationsApiOrganizationListFiltersIdParamsSchema = z
+const OrganizationsOrganizationListFiltersIdParamsSchema = z
   .preprocess(
     (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-    z.array(OrganizationsApiOrganizationIDSchema),
+    z.array(OrganizationsOrganizationIDSchema),
   )
   .exactOptional()
   .openapi({
@@ -135198,14 +139265,14 @@ const OrganizationsApiOrganizationListFiltersIdParamsSchema = z
       name: 'id',
       schema: {
         type: 'array',
-        items: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+        items: { $ref: '#/components/schemas/organizations_OrganizationID' },
       },
       style: 'form',
       required: false,
     },
   })
 
-const OrganizationsApiOrganizationListFiltersNameParamsSchema = z
+const OrganizationsOrganizationListFiltersNameParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -135220,7 +139287,7 @@ const OrganizationsApiOrganizationListFiltersNameParamsSchema = z
     },
   })
 
-const OrganizationsApiOrganizationListFiltersNameContainsParamsSchema = z
+const OrganizationsOrganizationListFiltersNameContainsParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -135235,7 +139302,7 @@ const OrganizationsApiOrganizationListFiltersNameContainsParamsSchema = z
     },
   })
 
-const OrganizationsApiOrganizationListFiltersNameEndsWithParamsSchema = z
+const OrganizationsOrganizationListFiltersNameEndsWithParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -135250,7 +139317,7 @@ const OrganizationsApiOrganizationListFiltersNameEndsWithParamsSchema = z
     },
   })
 
-const OrganizationsApiOrganizationListFiltersNameStartsWithParamsSchema = z
+const OrganizationsOrganizationListFiltersNameStartsWithParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -135265,8 +139332,8 @@ const OrganizationsApiOrganizationListFiltersNameStartsWithParamsSchema = z
     },
   })
 
-const OrganizationsApiOrganizationListFiltersParentIdParamsSchema = z
-  .union([OrganizationsApiOrganizationIDSchema, z.literal('null')])
+const OrganizationsOrganizationListFiltersParentIdParamsSchema = z
+  .union([OrganizationsOrganizationIDSchema, z.literal('null')])
   .exactOptional()
   .openapi({
     param: {
@@ -135277,7 +139344,7 @@ const OrganizationsApiOrganizationListFiltersParentIdParamsSchema = z
       name: 'parent.id',
       schema: {
         anyOf: [
-          { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          { $ref: '#/components/schemas/organizations_OrganizationID' },
           { enum: ['null'], type: 'string' },
         ],
       },
@@ -135285,7 +139352,7 @@ const OrganizationsApiOrganizationListFiltersParentIdParamsSchema = z
     },
   })
 
-const OrganizationsApiPageTokenParamsPageSizeParamsSchema = z
+const OrganizationsPageTokenParamsPageSizeParamsSchema = z
   .preprocess(
     (val) =>
       typeof val === 'string' &&
@@ -135307,7 +139374,7 @@ const OrganizationsApiPageTokenParamsPageSizeParamsSchema = z
     },
   })
 
-const OrganizationsApiPageTokenParamsPageTokenParamsSchema = z
+const OrganizationsPageTokenParamsPageTokenParamsSchema = z
   .string()
   .exactOptional()
   .openapi({
@@ -136518,6 +140585,145 @@ const ResourceTaggingTypeParamsSchema = ResourceTaggingResourceTypeSchema.openap
   },
 }).exactOptional()
 
+const RiskScoringAccountIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      description: 'Cloudflare account tag.',
+      in: 'path',
+      name: 'account_id',
+      required: true,
+      schema: { type: 'string', example: '0ee7ea44703746e777422a5a11d797b9' },
+    },
+    example: '0ee7ea44703746e777422a5a11d797b9',
+  })
+
+const RiskScoringBehaviorIdParamsSchema = z
+  .enum([
+    'imp_travel',
+    'malware',
+    'sentinel_one',
+    'crowdstrike_low',
+    'crowdstrike_med',
+    'suspicious_domain_visited',
+    'high_risk_domain_visited',
+    'unusual_access_login',
+    'new_domain_rotating_ips',
+    'beaconing',
+    'novel_mcp_usage',
+    'cloud_storage_upload_anomaly',
+    'new_access_app',
+    'new_access_device',
+    'new_access_country',
+    'new_access_location',
+    'unusual_access_day',
+    'unusual_access_hour',
+  ])
+  .openapi({
+    param: {
+      description: 'ID of a risk behavior that has no additional configuration.',
+      in: 'path',
+      name: 'behavior_id',
+      required: true,
+      schema: {
+        type: 'string',
+        example: 'imp_travel',
+        enum: [
+          'imp_travel',
+          'malware',
+          'sentinel_one',
+          'crowdstrike_low',
+          'crowdstrike_med',
+          'suspicious_domain_visited',
+          'high_risk_domain_visited',
+          'unusual_access_login',
+          'new_domain_rotating_ips',
+          'beaconing',
+          'novel_mcp_usage',
+          'cloud_storage_upload_anomaly',
+          'new_access_app',
+          'new_access_device',
+          'new_access_country',
+          'new_access_location',
+          'unusual_access_day',
+          'unusual_access_hour',
+        ],
+      },
+    },
+    example: 'imp_travel',
+  })
+
+const RiskScoringDirectionParamsSchema = z
+  .enum(['asc', 'desc'])
+  .default('desc')
+  .exactOptional()
+  .openapi({
+    param: {
+      description: 'Sort direction.',
+      in: 'query',
+      name: 'direction',
+      schema: { type: 'string', default: 'desc', enum: ['asc', 'desc'] },
+      required: false,
+    },
+  })
+
+const RiskScoringPageParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int().min(1),
+  )
+  .default(1)
+  .exactOptional()
+  .openapi({
+    param: {
+      description: 'Page number, starting at 1.',
+      in: 'query',
+      name: 'page',
+      schema: { type: 'integer', default: 1, minimum: 1 },
+      required: false,
+    },
+  })
+
+const RiskScoringPerPageParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int().min(1).max(100),
+  )
+  .default(25)
+  .exactOptional()
+  .openapi({
+    param: {
+      description: 'Number of results per page. The server uses 100 for a larger value.',
+      in: 'query',
+      name: 'per_page',
+      schema: { type: 'integer', default: 25, maximum: 100, minimum: 1 },
+      required: false,
+    },
+  })
+
+const RiskScoringUserIdParamsSchema = z
+  .uuid()
+  .openapi({
+    param: {
+      description: 'User ID (UUID v4).',
+      in: 'path',
+      name: 'user_id',
+      required: true,
+      schema: { type: 'string', format: 'uuid', example: 'f174e90a-fafe-4643-bbbc-4a0ed4fc8415' },
+    },
+    example: 'f174e90a-fafe-4643-bbbc-4a0ed4fc8415',
+  })
+
 const RulesetsDryRunParamsSchema = z
   .stringbool()
   .default(false)
@@ -137083,7 +141289,7 @@ const TeamsDevicesDevicesListDevicesParamPerPageParamsSchema = z
     if (/^-?\d+$/.test(val)) return BigInt(val)
     const num = Number(val)
     return Number.isSafeInteger(num) ? BigInt(num) : val
-  }, z.uint64())
+  }, z.uint64().min(1n))
   .exactOptional()
   .openapi({
     param: {
@@ -137091,7 +141297,7 @@ const TeamsDevicesDevicesListDevicesParamPerPageParamsSchema = z
       explode: false,
       in: 'query',
       name: 'per_page',
-      schema: { type: 'integer', format: 'uint64' },
+      schema: { type: 'integer', format: 'uint64', minimum: 1 },
       required: false,
     },
   })
@@ -137274,7 +141480,7 @@ const TeamsDevicesDevicesListRegistrationsParamPerPageParamsSchema = z
     if (/^-?\d+$/.test(val)) return BigInt(val)
     const num = Number(val)
     return Number.isSafeInteger(num) ? BigInt(num) : val
-  }, z.uint64())
+  }, z.uint64().min(1n))
   .exactOptional()
   .openapi({
     param: {
@@ -137282,7 +141488,7 @@ const TeamsDevicesDevicesListRegistrationsParamPerPageParamsSchema = z
       explode: false,
       in: 'query',
       name: 'per_page',
-      schema: { type: 'integer', format: 'uint64' },
+      schema: { type: 'integer', format: 'uint64', minimum: 1 },
       required: false,
     },
   })
@@ -138936,6 +143142,7 @@ const RealtimekitRevokeParticipantTokenBodyRequestBody = {
             .string()
             .openapi({
               description: 'The participant authentication token to revoke.',
+              'x-auditable': false,
               'x-forge-sensitive': true,
               'x-sensitive': true,
             }),
@@ -139472,6 +143679,7 @@ const WorkersNamespaceUploadRequestBody = {
                     .openapi({
                       description:
                         'Token provided upon successful upload of all files from a registered manifest.',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -140469,6 +144677,7 @@ const WorkersScriptUploadRequestBody = {
                     .openapi({
                       description:
                         'Token provided upon successful upload of all files from a registered manifest.',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -146929,6 +151138,7 @@ export const postAccountsAccountIdAccessAiControlsMcpServersRoute = createRoute(
                   description:
                     'Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer <token>`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `is_shared_oauth_callback_enabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `client_secret` field. Omit `auth_credentials` on update to preserve the existing configuration.',
                   example: 'sk-my-bearer-token',
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -146945,6 +151155,7 @@ export const postAccountsAccountIdAccessAiControlsMcpServersRoute = createRoute(
                   description:
                     "Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests.",
                   writeOnly: true,
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -147758,6 +151969,7 @@ export const putAccountsAccountIdAccessAiControlsMcpServersIdRoute = createRoute
                   description:
                     'Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer <token>`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `is_shared_oauth_callback_enabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `client_secret` field. Omit `auth_credentials` on update to preserve the existing configuration.',
                   example: 'sk-my-bearer-token',
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -147768,6 +151980,7 @@ export const putAccountsAccountIdAccessAiControlsMcpServersIdRoute = createRoute
                   description:
                     "Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests.",
                   writeOnly: true,
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -148844,7 +153057,7 @@ export const getAccountsAccountIdAccessAppsCaRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(100)
         .exactOptional()
@@ -148857,6 +153070,7 @@ export const getAccountsAccountIdAccessAppsCaRoute = createRoute({
               type: 'integer',
               default: 100,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -149162,7 +153376,7 @@ export const getAccountsAccountIdAccessAppsAppIdPoliciesRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(200)
         .exactOptional()
@@ -149175,6 +153389,7 @@ export const getAccountsAccountIdAccessAppsAppIdPoliciesRoute = createRoute({
               type: 'integer',
               default: 200,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -149907,7 +154122,7 @@ export const getAccountsAccountIdAccessCertificatesRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(50)
         .exactOptional()
@@ -149920,6 +154135,7 @@ export const getAccountsAccountIdAccessCertificatesRoute = createRoute({
               type: 'integer',
               default: 50,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -150227,7 +154443,7 @@ export const getAccountsAccountIdAccessCustomPagesRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(50)
         .exactOptional()
@@ -150240,6 +154456,7 @@ export const getAccountsAccountIdAccessCustomPagesRoute = createRoute({
               type: 'integer',
               default: 50,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -150854,7 +155071,7 @@ export const getAccountsAccountIdAccessIdentityProvidersRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(200)
         .exactOptional()
@@ -150867,6 +155084,7 @@ export const getAccountsAccountIdAccessIdentityProvidersRoute = createRoute({
               type: 'integer',
               default: 200,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -151167,7 +155385,7 @@ export const getAccountsAccountIdAccessIdentityProvidersIdentityProviderIdScimGr
               (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
                 ? Number(val)
                 : val,
-            z.int().max(100),
+            z.int().min(1).max(100),
           )
           .default(100)
           .exactOptional()
@@ -151180,6 +155398,7 @@ export const getAccountsAccountIdAccessIdentityProvidersIdentityProviderIdScimGr
                 type: 'integer',
                 default: 100,
                 maximum: 100,
+                minimum: 1,
               },
               required: false,
             },
@@ -151378,7 +155597,7 @@ export const getAccountsAccountIdAccessIdentityProvidersIdentityProviderIdScimUs
               (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
                 ? Number(val)
                 : val,
-            z.int().max(100),
+            z.int().min(1).max(100),
           )
           .default(100)
           .exactOptional()
@@ -151391,6 +155610,7 @@ export const getAccountsAccountIdAccessIdentityProvidersIdentityProviderIdScimUs
                 type: 'integer',
                 default: 100,
                 maximum: 100,
+                minimum: 1,
               },
               required: false,
             },
@@ -151863,7 +156083,7 @@ export const getAccountsAccountIdAccessLogsAccessRequestsRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int(),
+          z.int().min(1),
         )
         .default(25)
         .exactOptional()
@@ -151871,7 +156091,12 @@ export const getAccountsAccountIdAccessLogsAccessRequestsRoute = createRoute({
           param: {
             name: 'per_page',
             in: 'query',
-            schema: { description: 'Number of results per page.', type: 'integer', default: 25 },
+            schema: {
+              description: 'Number of results per page.',
+              type: 'integer',
+              default: 25,
+              minimum: 1,
+            },
             required: false,
           },
           description: 'Number of results per page.',
@@ -152089,7 +156314,7 @@ export const getAccountsAccountIdAccessLogsJitRequestsRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(25)
         .exactOptional()
@@ -152102,6 +156327,7 @@ export const getAccountsAccountIdAccessLogsJitRequestsRoute = createRoute({
               type: 'integer',
               default: 25,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -152367,7 +156593,7 @@ export const getAccountsAccountIdAccessLogsScimUpdatesRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(20)
         .exactOptional()
@@ -152380,6 +156606,7 @@ export const getAccountsAccountIdAccessLogsScimUpdatesRoute = createRoute({
               type: 'integer',
               default: 20,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -153019,7 +157246,7 @@ export const getAccountsAccountIdAccessPoliciesRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(100)
         .exactOptional()
@@ -153032,6 +157259,7 @@ export const getAccountsAccountIdAccessPoliciesRoute = createRoute({
               type: 'integer',
               default: 100,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -153318,7 +157546,7 @@ export const getAccountsAccountIdAccessPolicyTestsPolicyTestIdUsersRoute = creat
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(25)
         .exactOptional()
@@ -153326,7 +157554,8 @@ export const getAccountsAccountIdAccessPolicyTestsPolicyTestIdUsersRoute = creat
           param: {
             name: 'per_page',
             in: 'query',
-            schema: { type: 'integer', default: 25, maximum: 1000 },
+            description: 'Number of results per page.',
+            schema: { type: 'integer', default: 25, maximum: 1000, minimum: 1 },
             required: false,
           },
         }),
@@ -154023,7 +158252,7 @@ export const getAccountsAccountIdAccessTagsRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(50)
         .exactOptional()
@@ -154036,6 +158265,7 @@ export const getAccountsAccountIdAccessTagsRoute = createRoute({
               type: 'integer',
               default: 50,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -154235,7 +158465,7 @@ export const getAccountsAccountIdAccessUserPopulationsRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(100)
         .exactOptional()
@@ -154248,6 +158478,7 @@ export const getAccountsAccountIdAccessUserPopulationsRoute = createRoute({
               type: 'integer',
               default: 100,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -155710,7 +159941,7 @@ export const deleteAccountsAccountIdAddressingAddressMapsAddressMapIdZonesRoute 
       content: {
         'application/json': {
           schema: z
-            .object({ zones: z.array(AddressingZoneIdentifierSchema) })
+            .object({ zones: z.array(AddressingZoneIdentifierSchema).min(1) })
             .openapi({ required: ['zones'] }),
         },
       },
@@ -162576,6 +166807,7 @@ export const getAccountsAccountIdAiGatewayCustomProvidersRoute = createRoute({
                       .openapi({
                         description:
                           'JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.',
+                        'x-auditable': false,
                         'x-forge-sensitive': true,
                         'x-sensitive': true,
                       }),
@@ -162655,6 +166887,7 @@ export const postAccountsAccountIdAiGatewayCustomProvidersRoute = createRoute({
                 .openapi({
                   description:
                     'JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.',
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -162691,6 +166924,7 @@ export const postAccountsAccountIdAiGatewayCustomProvidersRoute = createRoute({
                     .openapi({
                       description:
                         'JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -163434,6 +167668,7 @@ export const getAccountsAccountIdAiGatewayCustomProvidersIdRoute = createRoute({
                     .openapi({
                       description:
                         'JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -163533,6 +167768,7 @@ export const deleteAccountsAccountIdAiGatewayCustomProvidersIdRoute = createRout
                     .openapi({
                       description:
                         'JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -163627,6 +167863,7 @@ export const patchAccountsAccountIdAiGatewayCustomProvidersIdRoute = createRoute
                 .openapi({
                   description:
                     'JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.',
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -163667,6 +167904,7 @@ export const patchAccountsAccountIdAiGatewayCustomProvidersIdRoute = createRoute
                     .openapi({
                       description:
                         'JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials.',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -169901,6 +174139,7 @@ export const postAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsRoute
                 .openapi({
                   description:
                     'Provider API key to store in the Secrets Store configured on the gateway.',
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -170181,6 +174420,7 @@ export const putAccountsAccountIdAiGatewayGatewaysGatewayIdProviderConfigsIdRout
                 .openapi({
                   description:
                     'Provider API key to store in the Secrets Store configured on the gateway.',
+                  'x-auditable': false,
                   'x-forge-sensitive': true,
                   'x-sensitive': true,
                 }),
@@ -175268,6 +179508,14 @@ export const getAccountsAccountIdAiSearchInstancesRoute = createRoute({
                               .openapi({ required: [] }),
                             parse_options: z
                               .looseObject({
+                                browser_rendering_wait_until: z
+                                  .enum([
+                                    'load',
+                                    'domcontentloaded',
+                                    'networkidle0',
+                                    'networkidle2',
+                                  ])
+                                  .exactOptional(),
                                 content_selector: z
                                   .array(
                                     z
@@ -175958,6 +180206,14 @@ export const postAccountsAccountIdAiSearchInstancesRoute = createRoute({
                         }),
                       parse_options: z
                         .object({
+                          browser_rendering_wait_until: z
+                            .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                              example: 'load',
+                            }),
                           content_selector: z
                             .array(
                               z
@@ -176635,6 +180891,14 @@ export const postAccountsAccountIdAiSearchInstancesRoute = createRoute({
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -177456,6 +181720,14 @@ export const getAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -178137,6 +182409,14 @@ export const putAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                         }),
                       parse_options: z
                         .object({
+                          browser_rendering_wait_until: z
+                            .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                              example: 'load',
+                            }),
                           content_selector: z
                             .array(
                               z
@@ -178839,6 +183119,14 @@ export const putAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -179641,6 +183929,14 @@ export const deleteAccountsAccountIdAiSearchInstancesIdRoute = createRoute({
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -180008,7 +184304,13 @@ export const postAccountsAccountIdAiSearchInstancesIdChatCompletionsRoute = crea
                               z
                                 .object({
                                   image_url: z
-                                    .object({ url: z.string().min(1).max(20971520) })
+                                    .object({
+                                      url: z
+                                        .string()
+                                        .min(1)
+                                        .max(20971520)
+                                        .openapi({ 'x-auditable': false }),
+                                    })
                                     .openapi({ required: ['url'] }),
                                   type: z.literal('image_url'),
                                 })
@@ -180073,7 +184375,13 @@ export const postAccountsAccountIdAiSearchInstancesIdChatCompletionsRoute = crea
                                 z
                                   .object({
                                     image_url: z
-                                      .object({ url: z.string().min(1).max(20971520) })
+                                      .object({
+                                        url: z
+                                          .string()
+                                          .min(1)
+                                          .max(20971520)
+                                          .openapi({ 'x-auditable': false }),
+                                      })
                                       .openapi({ required: ['url'] }),
                                     type: z.literal('image_url'),
                                   })
@@ -181244,7 +185552,13 @@ export const postAccountsAccountIdAiSearchInstancesIdSearchRoute = createRoute({
                               z
                                 .object({
                                   image_url: z
-                                    .object({ url: z.string().min(1).max(20971520) })
+                                    .object({
+                                      url: z
+                                        .string()
+                                        .min(1)
+                                        .max(20971520)
+                                        .openapi({ 'x-auditable': false }),
+                                    })
                                     .openapi({ required: ['url'] }),
                                   type: z.literal('image_url'),
                                 })
@@ -182620,6 +186934,14 @@ export const getAccountsAccountIdAiSearchNamespacesNamespaceInstancesRoute = cre
                               .openapi({ required: [] }),
                             parse_options: z
                               .looseObject({
+                                browser_rendering_wait_until: z
+                                  .enum([
+                                    'load',
+                                    'domcontentloaded',
+                                    'networkidle0',
+                                    'networkidle2',
+                                  ])
+                                  .exactOptional(),
                                 content_selector: z
                                   .array(
                                     z
@@ -183327,6 +187649,14 @@ export const postAccountsAccountIdAiSearchNamespacesNamespaceInstancesRoute = cr
                         }),
                       parse_options: z
                         .object({
+                          browser_rendering_wait_until: z
+                            .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                              example: 'load',
+                            }),
                           content_selector: z
                             .array(
                               z
@@ -184004,6 +188334,14 @@ export const postAccountsAccountIdAiSearchNamespacesNamespaceInstancesRoute = cr
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -184843,6 +189181,14 @@ export const getAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute = c
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -185542,6 +189888,14 @@ export const putAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute = c
                         }),
                       parse_options: z
                         .object({
+                          browser_rendering_wait_until: z
+                            .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                              example: 'load',
+                            }),
                           content_selector: z
                             .array(
                               z
@@ -186244,6 +190598,14 @@ export const putAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute = c
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -187064,6 +191426,14 @@ export const deleteAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdRoute 
                             }),
                           parse_options: z
                             .object({
+                              browser_rendering_wait_until: z
+                                .enum(['load', 'domcontentloaded', 'networkidle0', 'networkidle2'])
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.',
+                                  example: 'load',
+                                }),
                               content_selector: z
                                 .array(
                                   z
@@ -187610,7 +191980,13 @@ export const postAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdChatComp
                                 z
                                   .object({
                                     image_url: z
-                                      .object({ url: z.string().min(1).max(20971520) })
+                                      .object({
+                                        url: z
+                                          .string()
+                                          .min(1)
+                                          .max(20971520)
+                                          .openapi({ 'x-auditable': false }),
+                                      })
                                       .openapi({ required: ['url'] }),
                                     type: z.literal('image_url'),
                                   })
@@ -187675,7 +192051,13 @@ export const postAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdChatComp
                                   z
                                     .object({
                                       image_url: z
-                                        .object({ url: z.string().min(1).max(20971520) })
+                                        .object({
+                                          url: z
+                                            .string()
+                                            .min(1)
+                                            .max(20971520)
+                                            .openapi({ 'x-auditable': false }),
+                                        })
                                         .openapi({ required: ['url'] }),
                                       type: z.literal('image_url'),
                                     })
@@ -191293,7 +195675,13 @@ export const postAccountsAccountIdAiSearchNamespacesNamespaceInstancesIdSearchRo
                               z
                                 .object({
                                   image_url: z
-                                    .object({ url: z.string().min(1).max(20971520) })
+                                    .object({
+                                      url: z
+                                        .string()
+                                        .min(1)
+                                        .max(20971520)
+                                        .openapi({ 'x-auditable': false }),
+                                    })
                                     .openapi({ required: ['url'] }),
                                   type: z.literal('image_url'),
                                 })
@@ -192515,7 +196903,13 @@ export const postAccountsAccountIdAiSearchNamespacesNameChatCompletionsRoute = c
                               z
                                 .object({
                                   image_url: z
-                                    .object({ url: z.string().min(1).max(20971520) })
+                                    .object({
+                                      url: z
+                                        .string()
+                                        .min(1)
+                                        .max(20971520)
+                                        .openapi({ 'x-auditable': false }),
+                                    })
                                     .openapi({ required: ['url'] }),
                                   type: z.literal('image_url'),
                                 })
@@ -192580,7 +196974,13 @@ export const postAccountsAccountIdAiSearchNamespacesNameChatCompletionsRoute = c
                                 z
                                   .object({
                                     image_url: z
-                                      .object({ url: z.string().min(1).max(20971520) })
+                                      .object({
+                                        url: z
+                                          .string()
+                                          .min(1)
+                                          .max(20971520)
+                                          .openapi({ 'x-auditable': false }),
+                                      })
                                       .openapi({ required: ['url'] }),
                                     type: z.literal('image_url'),
                                   })
@@ -192978,7 +197378,13 @@ export const postAccountsAccountIdAiSearchNamespacesNameSearchRoute = createRout
                               z
                                 .object({
                                   image_url: z
-                                    .object({ url: z.string().min(1).max(20971520) })
+                                    .object({
+                                      url: z
+                                        .string()
+                                        .min(1)
+                                        .max(20971520)
+                                        .openapi({ 'x-auditable': false }),
+                                    })
                                     .openapi({ required: ['url'] }),
                                   type: z.literal('image_url'),
                                 })
@@ -198153,7 +202559,7 @@ export const getAccountsAccountIdAnalyticsSqlRoute = createRoute({
   tags: ['Analytics SQL'],
   summary: 'Query analytics datasets',
   description:
-    'Executes a SQL query scoped to the account in the request path. API Gateway preserves the account path, and SQL API requires it to match the signed JWT account, so an accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any zone restrictions must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.',
+    'Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.',
   operationId: 'sql-api-query-get-account-scoped',
   request: {
     params: z.object({
@@ -198164,7 +202570,7 @@ export const getAccountsAccountIdAnalyticsSqlRoute = createRoute({
           param: {
             name: 'account_id',
             in: 'path',
-            description: 'Account that authorizes and scopes the request.',
+            description: '32-character hexadecimal account identifier (account tag).',
             required: true,
             schema: { type: 'string', pattern: '^[a-f0-9]{32}$' },
             example: '0123456789abcdef0123456789abcdef',
@@ -198208,7 +202614,7 @@ export const postAccountsAccountIdAnalyticsSqlRoute = createRoute({
   tags: ['Analytics SQL'],
   summary: 'Query analytics datasets',
   description:
-    'Executes a SQL query scoped to the account in the request path. API Gateway preserves the account path, and SQL API requires it to match the signed JWT account, so an accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any zone restrictions must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.',
+    'Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.',
   operationId: 'sql-api-query-post-account-scoped',
   request: {
     params: z.object({
@@ -198219,7 +202625,7 @@ export const postAccountsAccountIdAnalyticsSqlRoute = createRoute({
           param: {
             name: 'account_id',
             in: 'path',
-            description: 'Account that authorizes and scopes the request.',
+            description: '32-character hexadecimal account identifier (account tag).',
             required: true,
             schema: { type: 'string', pattern: '^[a-f0-9]{32}$' },
             example: '0123456789abcdef0123456789abcdef',
@@ -198258,7 +202664,7 @@ export const getAccountsAccountIdAnalyticsSqlIntrospectionRoute = createRoute({
   tags: ['Analytics SQL'],
   summary: 'List available analytics datasets',
   description:
-    'Returns the dataset catalogue for the account in the request path. API Gateway preserves the account path, and SQL API requires it to match the signed JWT account; account_tag is not required as a query parameter. If supplied, it must match the path account. Dataset and column discovery options are identical to the legacy introspection endpoint.',
+    'Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.',
   operationId: 'sql-api-introspection-account-scoped',
   request: {
     params: z.object({
@@ -198269,7 +202675,7 @@ export const getAccountsAccountIdAnalyticsSqlIntrospectionRoute = createRoute({
           param: {
             name: 'account_id',
             in: 'path',
-            description: 'Account that authorizes and scopes the request.',
+            description: '32-character hexadecimal account identifier (account tag).',
             required: true,
             schema: { type: 'string', pattern: '^[a-f0-9]{32}$' },
             example: '0123456789abcdef0123456789abcdef',
@@ -200295,7 +204701,7 @@ export const postAccountsAccountIdArtifactsNamespacesNamespaceReposRoute = creat
                   id: z.string(),
                   name: z.string(),
                   remote: z.string(),
-                  token: z.string(),
+                  token: z.string().openapi({ 'x-auditable': false }),
                 })
                 .openapi({
                   required: ['id', 'name', 'description', 'default_branch', 'remote', 'token'],
@@ -202438,7 +206844,7 @@ export const postAccountsAccountIdArtifactsNamespacesNamespaceReposNameForkRoute
                   name: z.string(),
                   objects: z.int().min(-9007199254740991).max(9007199254740991),
                   remote: z.string(),
-                  token: z.string(),
+                  token: z.string().openapi({ 'x-auditable': false }),
                 })
                 .openapi({
                   required: [
@@ -202839,7 +207245,7 @@ export const postAccountsAccountIdArtifactsNamespacesNamespaceReposNameImportRou
                 }),
               depth: z.int().min(1).max(9007199254740991).exactOptional(),
               read_only: z.boolean().exactOptional(),
-              url: z.url(),
+              url: z.url().openapi({ 'x-auditable': false }),
             })
             .openapi({ required: ['url'] }),
         },
@@ -202887,7 +207293,7 @@ export const postAccountsAccountIdArtifactsNamespacesNamespaceReposNameImportRou
                   id: z.string(),
                   name: z.string(),
                   remote: z.string(),
-                  token: z.string(),
+                  token: z.string().openapi({ 'x-auditable': false }),
                 })
                 .openapi({
                   required: ['id', 'name', 'description', 'default_branch', 'remote', 'token'],
@@ -205065,7 +209471,7 @@ export const postAccountsAccountIdArtifactsNamespacesNamespaceTokensRoute = crea
                       /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$/,
                     ),
                   id: z.string(),
-                  plaintext: z.string(),
+                  plaintext: z.string().openapi({ 'x-auditable': false }),
                   scope: z.enum(['read', 'write']),
                 })
                 .openapi({ required: ['id', 'plaintext', 'scope', 'expires_at'] }),
@@ -207445,6 +211851,7 @@ export const postAccountsAccountIdBasinCatalogBucketNameDeleteRoute = createRout
             in: 'query',
             description: 'Remove child metadata before deleting the catalog.',
             schema: { type: 'boolean', default: false },
+            'x-auditable': true,
             'x-fern-parameter-name': 'cascade',
             'x-forge-parameter-name': 'cascade',
             required: false,
@@ -207860,6 +212267,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesRoute = createR
               'Maximum number of namespaces to return per page.\nDefaults to 100, maximum 1000.\n',
             schema: { type: 'integer', default: 100, maximum: 1000, minimum: 1 },
             example: 100,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -207874,6 +212282,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesRoute = createR
               'Parent namespace to filter by. Only returns direct children of this namespace.\nFor nested namespaces, use %1F as separator (e.g., "bronze%1Fanalytics").\nOmit this parameter to list top-level namespaces.\n',
             schema: { type: 'string' },
             example: 'bronze',
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -207889,6 +212298,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesRoute = createR
               'Whether to include namespace UUIDs in the response.\nSet to true to receive the namespace_uuids array.\n',
             schema: { type: 'boolean', default: false },
             example: true,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -207904,6 +212314,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesRoute = createR
               'Whether to include additional metadata (timestamps).\nWhen true, response includes created_at and updated_at arrays.\n',
             schema: { type: 'boolean', default: false },
             example: true,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -208058,6 +212469,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesNamespaceTables
                 'Maximum number of tables to return per page.\nDefaults to 100, maximum 1000.\n',
               schema: { type: 'integer', default: 100, maximum: 1000, minimum: 1 },
               example: 100,
+              'x-auditable': true,
               required: false,
             },
           }),
@@ -208073,6 +212485,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesNamespaceTables
                 'Whether to include table UUIDs in the response.\nSet to true to receive the table_uuids array.\n',
               schema: { type: 'boolean', default: false },
               example: true,
+              'x-auditable': true,
               required: false,
             },
           }),
@@ -208088,6 +212501,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesNamespaceTables
                 'Whether to include additional metadata (timestamps, locations).\nWhen true, response includes created_at, updated_at, metadata_locations, and locations arrays.\n',
               schema: { type: 'boolean', default: false },
               example: true,
+              'x-auditable': true,
               required: false,
             },
           }),
@@ -208697,6 +213111,7 @@ export const getAccountsAccountIdBasinCatalogBucketNameNamespacesNamespaceTables
               name: 'page_size',
               in: 'query',
               schema: { type: 'integer', maximum: 100, minimum: 1 },
+              'x-auditable': true,
               required: false,
             },
           }),
@@ -212422,42 +216837,58 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -212477,7 +216908,7 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -212491,7 +216922,7 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -212540,8 +216971,12 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -212581,7 +217016,7 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -212593,7 +217028,7 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                     emulateMediaType: z.string().exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -212666,7 +217101,9 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                           "Block undesired requests that match the provided resource types, eg. 'image' or 'script'.",
                       }),
                     root: z.string().exactOptional(),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -212674,6 +217111,7 @@ export const postAccountsAccountIdBrowserRenderingAccessibilityTreeRoute = creat
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -213015,42 +217453,58 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -213070,7 +217524,7 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -213084,7 +217538,7 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -213133,8 +217587,12 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -213174,7 +217632,7 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -213186,7 +217644,7 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                     emulateMediaType: z.string().exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -213257,7 +217715,9 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                         description:
                           "Block undesired requests that match the provided resource types, eg. 'image' or 'script'.",
                       }),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -213265,6 +217725,7 @@ export const postAccountsAccountIdBrowserRenderingContentRoute = createRoute({
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -213598,7 +218059,7 @@ export const postAccountsAccountIdBrowserRenderingCrawlRoute = createRoute({
                         content: z.string().exactOptional(),
                         id: z.string().exactOptional(),
                         type: z.string().exactOptional(),
-                        url: z.url().exactOptional(),
+                        url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                       })
                       .openapi({ required: [] }),
                   )
@@ -213610,7 +218071,10 @@ export const postAccountsAccountIdBrowserRenderingCrawlRoute = createRoute({
                 addStyleTag: z
                   .array(
                     z
-                      .object({ content: z.string().exactOptional(), url: z.url().exactOptional() })
+                      .object({
+                        content: z.string().exactOptional(),
+                        url: z.url().exactOptional().openapi({ 'x-auditable': false }),
+                      })
                       .openapi({ required: [] }),
                   )
                   .exactOptional()
@@ -213658,8 +218122,12 @@ export const postAccountsAccountIdBrowserRenderingCrawlRoute = createRoute({
                     password: z
                       .string()
                       .min(1)
-                      .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                    username: z.string().min(1),
+                      .openapi({
+                        'x-auditable': false,
+                        'x-forge-sensitive': true,
+                        'x-sensitive': true,
+                      }),
+                    username: z.string().min(1).openapi({ 'x-auditable': false }),
                   })
                   .exactOptional()
                   .openapi({
@@ -213710,7 +218178,7 @@ export const postAccountsAccountIdBrowserRenderingCrawlRoute = createRoute({
                           .union([z.literal('Unset'), z.literal('NonSecure'), z.literal('Secure')])
                           .exactOptional(),
                         url: z.string().exactOptional(),
-                        value: z.string(),
+                        value: z.string().openapi({ 'x-auditable': false }),
                       })
                       .openapi({ required: ['name', 'value'] }),
                   )
@@ -213748,7 +218216,7 @@ export const postAccountsAccountIdBrowserRenderingCrawlRoute = createRoute({
                   .openapi({ description: 'Formats to return. Default is `html`.' }),
                 gotoOptions: z
                   .object({
-                    referer: z.string().exactOptional(),
+                    referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                     referrerPolicy: z.string().exactOptional(),
                     timeout: z.number().max(60000).default(30000).exactOptional(),
                     waitUntil: z
@@ -213926,7 +218394,9 @@ export const postAccountsAccountIdBrowserRenderingCrawlRoute = createRoute({
                     description:
                       'Whether to render the page or fetch static content. True by default.',
                   }),
-                setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                setExtraHTTPHeaders: z
+                  .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                  .exactOptional(),
                 setJavaScriptEnabled: z.boolean().exactOptional(),
                 source: z
                   .union([z.literal('sitemaps'), z.literal('links'), z.literal('all')])
@@ -216622,42 +221092,58 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -216677,7 +221163,7 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -216691,7 +221177,7 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -216740,8 +221226,12 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -216781,7 +221271,7 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -216818,7 +221308,7 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                     emulateMediaType: z.string().exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -216904,7 +221394,9 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                       })
                       .exactOptional()
                       .openapi({ required: ['type'] }),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -216912,6 +221404,7 @@ export const postAccountsAccountIdBrowserRenderingJsonRoute = createRoute({
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -217256,42 +221749,58 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -217311,7 +221820,7 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -217325,7 +221834,7 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -217374,8 +221883,12 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -217415,7 +221928,7 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -217428,7 +221941,7 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                     excludeExternalLinks: z.boolean().default(false).exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -217499,7 +222012,9 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                         description:
                           "Block undesired requests that match the provided resource types, eg. 'image' or 'script'.",
                       }),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -217507,6 +222022,7 @@ export const postAccountsAccountIdBrowserRenderingLinksRoute = createRoute({
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -217845,42 +222361,58 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -217900,7 +222432,7 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -217914,7 +222446,7 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -217963,8 +222495,12 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -218004,7 +222540,7 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -218016,7 +222552,7 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                     emulateMediaType: z.string().exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -218087,7 +222623,9 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                         description:
                           "Block undesired requests that match the provided resource types, eg. 'image' or 'script'.",
                       }),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -218095,6 +222633,7 @@ export const postAccountsAccountIdBrowserRenderingMarkdownRoute = createRoute({
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -218436,42 +222975,58 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -218491,7 +223046,7 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -218505,7 +223060,7 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -218554,8 +223109,12 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -218595,7 +223154,7 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -218607,7 +223166,7 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                     emulateMediaType: z.string().exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -218802,7 +223361,9 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                         description:
                           "Block undesired requests that match the provided resource types, eg. 'image' or 'script'.",
                       }),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -218810,6 +223371,7 @@ export const postAccountsAccountIdBrowserRenderingPdfRoute = createRoute({
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -219348,42 +223910,58 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -219403,7 +223981,7 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -219417,7 +223995,7 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -219466,8 +224044,12 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -219507,7 +224089,7 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -219522,7 +224104,7 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                     emulateMediaType: z.string().exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -219593,7 +224175,9 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                         description:
                           "Block undesired requests that match the provided resource types, eg. 'image' or 'script'.",
                       }),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -219601,6 +224185,7 @@ export const postAccountsAccountIdBrowserRenderingScrapeRoute = createRoute({
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -219969,42 +224554,58 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -220024,7 +224625,7 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -220038,7 +224639,7 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -220087,8 +224688,12 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -220128,7 +224733,7 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -220140,7 +224745,7 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                     emulateMediaType: z.string().exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -220247,7 +224852,9 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                       }),
                     scrollPage: z.boolean().exactOptional(),
                     selector: z.string().exactOptional(),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -220255,6 +224862,7 @@ export const postAccountsAccountIdBrowserRenderingScreenshotRoute = createRoute(
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -220661,6 +225269,12 @@ export const postAccountsAccountIdBrowserRenderingScriptRoute = createRoute({
         },
       },
       headers: z.object({
+        'cf-browser-script-library': z
+          .string()
+          .openapi({
+            description:
+              'Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.',
+          }),
         'cf-browser-session-id': z
           .string()
           .exactOptional()
@@ -220741,6 +225355,12 @@ export const postAccountsAccountIdBrowserRenderingScriptRoute = createRoute({
         },
       },
       headers: z.object({
+        'cf-browser-script-library': z
+          .string()
+          .openapi({
+            description:
+              'Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.',
+          }),
         'cf-browser-session-id': z
           .string()
           .exactOptional()
@@ -220791,7 +225411,7 @@ export const postAccountsAccountIdBrowserRenderingScriptRoute = createRoute({
     },
     422: {
       description:
-        'The script threw or failed to compile. The session stays open; its headers identify it for a retry or close.',
+        'The script threw, failed to compile, or returned a `Response` with a JSON content type whose body is not valid JSON. The session stays open; its headers identify it for a retry or close.',
       content: {
         'application/json': {
           schema: z
@@ -220819,6 +225439,12 @@ export const postAccountsAccountIdBrowserRenderingScriptRoute = createRoute({
         },
       },
       headers: z.object({
+        'cf-browser-script-library': z
+          .string()
+          .openapi({
+            description:
+              'Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.',
+          }),
         'cf-browser-session-id': z
           .string()
           .exactOptional()
@@ -221049,6 +225675,14 @@ export const postAccountsAccountIdBrowserRenderingScriptSessionIdRoute = createR
             }),
         },
       },
+      headers: z.object({
+        'cf-browser-script-library': z
+          .string()
+          .openapi({
+            description:
+              'Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.',
+          }),
+      }),
     },
     400: {
       description: 'The request contains errors.',
@@ -221116,6 +225750,14 @@ export const postAccountsAccountIdBrowserRenderingScriptSessionIdRoute = createR
             .openapi({ required: ['success'] }),
         },
       },
+      headers: z.object({
+        'cf-browser-script-library': z
+          .string()
+          .openapi({
+            description:
+              'Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.',
+          }),
+      }),
     },
     410: {
       description: 'The browser session has already been closed.',
@@ -221162,7 +225804,8 @@ export const postAccountsAccountIdBrowserRenderingScriptSessionIdRoute = createR
       },
     },
     422: {
-      description: 'The script threw or failed to compile.',
+      description:
+        'The script threw, failed to compile, or returned a `Response` with a JSON content type whose body is not valid JSON.',
       content: {
         'application/json': {
           schema: z
@@ -221189,6 +225832,14 @@ export const postAccountsAccountIdBrowserRenderingScriptSessionIdRoute = createR
             .openapi({ required: ['success'] }),
         },
       },
+      headers: z.object({
+        'cf-browser-script-library': z
+          .string()
+          .openapi({
+            description:
+              'Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.',
+          }),
+      }),
     },
     500: {
       description: 'Internal server error.',
@@ -221292,42 +225943,58 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
           schema: (() => {
             const Schema = z
               .xor([
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ html: z.string() })
-                        .openapi({ required: ['html'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
-                    required: ['url'],
-                    not: {
-                      properties: { html: { type: 'string' } },
-                      required: ['html'],
-                      type: 'object',
-                    },
-                  }),
-                z
-                  .object({ html: z.string().exactOptional(), url: z.string().exactOptional() })
-                  .openapi({ required: [] })
-                  .refine(
-                    (val) =>
-                      !z
-                        .object({ url: z.string() })
-                        .openapi({ required: ['url'] })
-                        .safeParse(val).success,
-                  )
-                  .openapi({
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string().exactOptional(), url: z.string() })
+                    .openapi({ required: ['url'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ html: z.string() })
+                          .openapi({ required: ['html'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['url'],
+                  not: {
+                    properties: { html: { type: 'string' } },
                     required: ['html'],
-                    not: {
-                      properties: { url: { type: 'string' } },
-                      required: ['url'],
-                      type: 'object',
-                    },
-                  }),
+                    type: 'object',
+                  },
+                }),
+                (() => {
+                  const Schema = z
+                    .object({ html: z.string(), url: z.string().exactOptional() })
+                    .openapi({ required: ['html'] })
+                  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                    ;((ctx) => {
+                      const val = ctx.value
+                      if (
+                        z
+                          .object({ url: z.string() })
+                          .openapi({ required: ['url'] })
+                          .safeParse(val).success
+                      ) {
+                        ctx.issues.push({ code: 'custom', input: val })
+                      }
+                    })(ctx)
+                    return val
+                  }, Schema)
+                })().openapi({
+                  required: ['html'],
+                  not: {
+                    properties: { url: { type: 'string' } },
+                    required: ['url'],
+                    type: 'object',
+                  },
+                }),
               ])
               .and(
                 z
@@ -221347,7 +226014,7 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                             content: z.string().exactOptional(),
                             id: z.string().exactOptional(),
                             type: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -221361,7 +226028,7 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                         z
                           .object({
                             content: z.string().exactOptional(),
-                            url: z.url().exactOptional(),
+                            url: z.url().exactOptional().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: [] }),
                       )
@@ -221410,8 +226077,12 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                         password: z
                           .string()
                           .min(1)
-                          .openapi({ 'x-forge-sensitive': true, 'x-sensitive': true }),
-                        username: z.string().min(1),
+                          .openapi({
+                            'x-auditable': false,
+                            'x-forge-sensitive': true,
+                            'x-sensitive': true,
+                          }),
+                        username: z.string().min(1).openapi({ 'x-auditable': false }),
                       })
                       .exactOptional()
                       .openapi({
@@ -221451,7 +226122,7 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                               ])
                               .exactOptional(),
                             url: z.string().exactOptional(),
-                            value: z.string(),
+                            value: z.string().openapi({ 'x-auditable': false }),
                           })
                           .openapi({ required: ['name', 'value'] }),
                       )
@@ -221508,7 +226179,7 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                       .exactOptional(),
                     gotoOptions: z
                       .object({
-                        referer: z.string().exactOptional(),
+                        referer: z.string().exactOptional().openapi({ 'x-auditable': false }),
                         referrerPolicy: z.string().exactOptional(),
                         timeout: z.number().max(60000).default(30000).exactOptional(),
                         waitUntil: z
@@ -221748,7 +226419,9 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                       .openapi({ required: [] }),
                     scrollPage: z.boolean().exactOptional(),
                     selector: z.string().exactOptional(),
-                    setExtraHTTPHeaders: z.record(z.string(), z.string()).exactOptional(),
+                    setExtraHTTPHeaders: z
+                      .record(z.string(), z.string().openapi({ 'x-auditable': false }))
+                      .exactOptional(),
                     setJavaScriptEnabled: z.boolean().exactOptional(),
                     url: z
                       .url()
@@ -221756,6 +226429,7 @@ export const postAccountsAccountIdBrowserRenderingSnapshotRoute = createRoute({
                       .openapi({
                         description: 'URL to navigate to, eg. `https://example.com`.',
                         example: 'https://example.com/',
+                        'x-auditable': false,
                       }),
                     userAgent: z
                       .string()
@@ -236945,8 +241619,7 @@ export const getAccountsAccountIdCloudforceOneEventsQueriesRoute = createRoute({
                   .boolean()
                   .openapi({
                     description:
-                      'Deprecated: saved-query alerting and rules were removed. Always false.',
-                    deprecated: true,
+                      'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                   }),
                 alert_rollup_enabled: z
                   .boolean()
@@ -237073,8 +241746,7 @@ export const postAccountsAccountIdCloudforceOneEventsQueriesCreateRoute = create
                 .exactOptional()
                 .openapi({
                   description:
-                    'Deprecated and ignored: saved-query alerting and rules were removed.',
-                  deprecated: true,
+                    'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                 }),
               alert_rollup_enabled: z
                 .boolean()
@@ -237124,8 +241796,7 @@ export const postAccountsAccountIdCloudforceOneEventsQueriesCreateRoute = create
                 .boolean()
                 .openapi({
                   description:
-                    'Deprecated: saved-query alerting and rules were removed. Always false.',
-                  deprecated: true,
+                    'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                 }),
               alert_rollup_enabled: z
                 .boolean()
@@ -237271,8 +241942,7 @@ export const getAccountsAccountIdCloudforceOneEventsQueriesQueryIdRoute = create
                 .boolean()
                 .openapi({
                   description:
-                    'Deprecated: saved-query alerting and rules were removed. Always false.',
-                  deprecated: true,
+                    'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                 }),
               alert_rollup_enabled: z
                 .boolean()
@@ -237415,8 +242085,7 @@ export const postAccountsAccountIdCloudforceOneEventsQueriesQueryIdRoute = creat
                 .exactOptional()
                 .openapi({
                   description:
-                    'Deprecated and ignored: saved-query alerting and rules were removed.',
-                  deprecated: true,
+                    'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                 }),
               alert_rollup_enabled: z
                 .boolean()
@@ -237468,8 +242137,7 @@ export const postAccountsAccountIdCloudforceOneEventsQueriesQueryIdRoute = creat
                 .boolean()
                 .openapi({
                   description:
-                    'Deprecated: saved-query alerting and rules were removed. Always false.',
-                  deprecated: true,
+                    'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                 }),
               alert_rollup_enabled: z
                 .boolean()
@@ -237697,8 +242365,7 @@ export const patchAccountsAccountIdCloudforceOneEventsQueriesQueryIdRoute = crea
                 .exactOptional()
                 .openapi({
                   description:
-                    'Deprecated and ignored: saved-query alerting and rules were removed.',
-                  deprecated: true,
+                    'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                 }),
               alert_rollup_enabled: z
                 .boolean()
@@ -237750,8 +242417,7 @@ export const patchAccountsAccountIdCloudforceOneEventsQueriesQueryIdRoute = crea
                 .boolean()
                 .openapi({
                   description:
-                    'Deprecated: saved-query alerting and rules were removed. Always false.',
-                  deprecated: true,
+                    'Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.',
                 }),
               alert_rollup_enabled: z
                 .boolean()
@@ -254163,32 +258829,9 @@ export const postAccountsAccountIdCloudforceOneV2PriorityIntelligenceFiltersGene
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -254196,32 +258839,9 @@ export const postAccountsAccountIdCloudforceOneV2PriorityIntelligenceFiltersGene
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -259906,32 +264526,9 @@ export const postAccountsAccountIdCloudforceOneV2SearchRoute = createRoute({
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -259939,32 +264536,9 @@ export const postAccountsAccountIdCloudforceOneV2SearchRoute = createRoute({
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -260139,20 +264713,29 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesRoute = cre
           description: 'Number of articles per cursor page, from 1 to 100. Defaults to 20.',
         }),
       feed_id: z
-        .uuid()
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.uuid()).min(1).max(90),
+        )
         .exactOptional()
         .openapi({
           param: {
             name: 'feed_id',
             in: 'query',
             schema: {
-              description: 'Feed UUID filter. Omit to include articles from every account feed.',
-              type: 'string',
-              format: 'uuid',
+              description:
+                'Repeatable feed UUID filter. An article matches any selected feed. Omit to include articles from every account feed.',
+              type: 'array',
+              items: { format: 'uuid', type: 'string' },
+              example: ['550e8400-e29b-41d4-a716-446655440000'],
+              maxItems: 90,
+              minItems: 1,
             },
             required: false,
           },
-          description: 'Feed UUID filter. Omit to include articles from every account feed.',
+          description:
+            'Repeatable feed UUID filter. An article matches any selected feed. Omit to include articles from every account feed.',
+          example: ['550e8400-e29b-41d4-a716-446655440000'],
         }),
       article_id: z
         .preprocess(
@@ -260404,12 +264987,64 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesRoute = cre
             in: 'query',
             schema: {
               description:
-                'Exact feed-category filter after trimming. Omit to include every category.',
+                "Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.",
               type: 'string',
             },
             required: false,
           },
-          description: 'Exact feed-category filter after trimming. Omit to include every category.',
+          description:
+            "Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.",
+        }),
+      feed_category_id: z
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z
+            .array(
+              z.enum([
+                'b12a0fd6-f7b9-5393-9ef3-f888d506c550',
+                'd5b70eaa-626f-5761-b55b-6d9590df49fb',
+                '3b572d2b-890d-5286-9433-f18c85079030',
+                '17f90d3b-37d3-5241-8ad4-7d6abbc2006c',
+                'c68f28e9-7e8f-5d4b-853b-f3076893a9ee',
+                'bb0e4a94-38ab-5c14-80a7-28cee9f4b139',
+                'b1ef66d9-a73c-58dc-b269-22d34dfd11f4',
+                'ab02a976-0a20-5c76-a553-7f6325afacfe',
+              ]),
+            )
+            .min(1)
+            .max(8),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'feed_category_id',
+            in: 'query',
+            schema: {
+              description:
+                'Repeatable feed category UUID filter, using the ids from the feed categories list. An article matches when its feed has any selected category; feeds without a category never match.',
+              type: 'array',
+              items: {
+                enum: [
+                  'b12a0fd6-f7b9-5393-9ef3-f888d506c550',
+                  'd5b70eaa-626f-5761-b55b-6d9590df49fb',
+                  '3b572d2b-890d-5286-9433-f18c85079030',
+                  '17f90d3b-37d3-5241-8ad4-7d6abbc2006c',
+                  'c68f28e9-7e8f-5d4b-853b-f3076893a9ee',
+                  'bb0e4a94-38ab-5c14-80a7-28cee9f4b139',
+                  'b1ef66d9-a73c-58dc-b269-22d34dfd11f4',
+                  'ab02a976-0a20-5c76-a553-7f6325afacfe',
+                ],
+                type: 'string',
+              },
+              example: ['b12a0fd6-f7b9-5393-9ef3-f888d506c550'],
+              maxItems: 8,
+              minItems: 1,
+            },
+            required: false,
+          },
+          description:
+            'Repeatable feed category UUID filter, using the ids from the feed categories list. An article matches when its feed has any selected category; feeds without a category never match.',
+          example: ['b12a0fd6-f7b9-5393-9ef3-f888d506c550'],
         }),
       source_type: z
         .enum(['curated', 'custom'])
@@ -260742,32 +265377,9 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesRoute = c
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -261547,32 +266159,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdR
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -261580,32 +266169,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdR
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -261661,7 +266227,41 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdR
           },
         },
       },
-      '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+      403: {
+        description: 'Access forbidden.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                errors: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                      reason: z.literal('free_skill_run_disabled').exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                messages: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                result: z.looseObject({}),
+                success: z.literal(false),
+              })
+              .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+          },
+        },
+      },
+      '4XX': { description: 'Client error response.' },
     },
     security: [{ api_token: [] }],
   })
@@ -261713,32 +266313,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSk
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -261797,7 +266374,41 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSk
           },
         },
       },
-      '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+      403: {
+        description: 'Access forbidden.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                errors: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                      reason: z.literal('free_custom_skills_disabled').exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                messages: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                result: z.looseObject({}),
+                success: z.literal(false),
+              })
+              .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+          },
+        },
+      },
+      '4XX': { description: 'Client error response.' },
     },
     security: [{ api_token: [] }],
   })
@@ -261865,32 +266476,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSk
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -261967,7 +266555,41 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdSk
           },
         },
       },
-      '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+      403: {
+        description: 'Access forbidden.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                errors: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                      reason: z.literal('free_custom_skills_disabled').exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                messages: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                result: z.looseObject({}),
+                success: z.literal(false),
+              })
+              .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+          },
+        },
+      },
+      '4XX': { description: 'Client error response.' },
     },
     security: [{ api_token: [] }],
   })
@@ -262046,32 +266668,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdS
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -262079,32 +266678,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdS
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -262366,7 +266942,41 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdS
           },
         },
       },
-      '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+      403: {
+        description: 'Access forbidden.',
+        content: {
+          'application/json': {
+            schema: z
+              .object({
+                errors: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                      reason: z.literal('free_skill_run_disabled').exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                messages: z.array(
+                  z
+                    .object({
+                      code: z.number().exactOptional(),
+                      expected: z.string().exactOptional(),
+                      message: z.string(),
+                      path: z.array(z.string()).exactOptional(),
+                    })
+                    .openapi({ required: ['message'] }),
+                ),
+                result: z.looseObject({}),
+                success: z.literal(false),
+              })
+              .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+          },
+        },
+      },
+      '4XX': { description: 'Client error response.' },
     },
     security: [{ api_token: [] }],
   })
@@ -262418,32 +267028,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdT
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -262540,32 +267127,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleIdT
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -262649,32 +267213,9 @@ export const deleteAccountsAccountIdCloudforceOneV2ThreatSignalsArticlesArticleI
                   z
                     .object({
                       code: z.number().exactOptional(),
-                      custom_feed_count: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({
-                          description: 'The current count of custom feeds for the account.',
-                        }),
-                      custom_feed_limit: z
-                        .int()
-                        .min(0)
-                        .exactOptional()
-                        .openapi({ description: 'The custom feed limit for the account.' }),
                       expected: z.string().exactOptional(),
                       message: z.string(),
                       path: z.array(z.string()).exactOptional(),
-                      reason: z
-                        .enum([
-                          'threat_signals_feed_limit',
-                          'free_custom_skills_disabled',
-                          'free_skill_run_disabled',
-                          'free_tier_reconciliation_in_progress',
-                          'free_tier_reconciliation_failed',
-                          'raw_content_expired',
-                          'curated_visibility_changed',
-                        ])
-                        .exactOptional(),
                     })
                     .openapi({ required: ['message'] }),
                 ),
@@ -262952,32 +267493,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263097,32 +267615,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263130,32 +267625,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = create
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263282,32 +267754,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263412,17 +267861,7 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
+                    reason: z.literal('threat_signals_feed_limit').exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263430,32 +267869,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263477,32 +267893,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263510,32 +267903,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263556,32 +267926,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263589,32 +267936,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsRoute = creat
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263745,32 +268069,9 @@ export const deleteAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdRoute
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -263965,32 +268266,9 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdRoute 
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -264181,32 +268459,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdSkillsRo
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -264279,7 +268534,7 @@ export const putAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdSkillsRo
   tags: ['Threat Signals'],
   summary: 'Set Threat Signals feed skills',
   description:
-    'Replaces the ordered custom skills assigned to a Threat Signals feed. Requires a paid Threat Signals subscription.',
+    'Replaces the ordered custom skills assigned to a Threat Signals feed. Requires a paid Threat Signals subscription. Adding an active Custom Skill that would put the feed above its per-feed limit (`cfone.threat.threat_signals_active_skills_per_feed`) returns 403 with `errors[0].reason` `threat_signals_feed_skill_limit`, and `errors[0].feed_custom_skill_limit` and `errors[0].feed_custom_skill_count` give the limit and current count. Removing or reordering skills is always allowed.',
   operationId: 'rssFeedSkillsSet',
   request: {
     params: z.object({
@@ -264342,32 +268597,9 @@ export const putAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdSkillsRo
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -264390,7 +268622,61 @@ export const putAccountsAccountIdCloudforceOneV2ThreatSignalsFeedsFeedIdSkillsRo
         },
       },
     },
-    '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+    403: {
+      description: 'Access forbidden.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    feed_custom_skill_count: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({
+                        description: "The feed's current count of active Custom Skills.",
+                      }),
+                    feed_custom_skill_limit: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({ description: 'The active Custom Skill limit for one feed.' }),
+                    feed_id: z
+                      .string()
+                      .exactOptional()
+                      .openapi({
+                        description: 'The feed that is at its active Custom Skill limit.',
+                      }),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                    reason: z
+                      .enum(['free_custom_skills_disabled', 'threat_signals_feed_skill_limit'])
+                      .exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              result: z.looseObject({}),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+        },
+      },
+    },
+    '4XX': { description: 'Client error response.' },
   },
   security: [{ api_token: [] }],
 })
@@ -264684,20 +268970,29 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsSearchRoute = creat
             'Maximum search matches to request, an integer from 1 to 50. Defaults to 20 when omitted or empty; multiple matches from one article can produce fewer returned articles.',
         }),
       feed_id: z
-        .uuid()
+        .preprocess(
+          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+          z.array(z.uuid()).min(1).max(40),
+        )
         .exactOptional()
         .openapi({
           param: {
             name: 'feed_id',
             in: 'query',
             schema: {
-              description: 'Optional feed UUID that restricts results to articles from that feed.',
-              type: 'string',
-              format: 'uuid',
+              description:
+                'Optional repeatable feed UUID filter, up to 40 feeds. Results come only from articles in the selected feeds.',
+              type: 'array',
+              items: { format: 'uuid', type: 'string' },
+              example: ['550e8400-e29b-41d4-a716-446655440000'],
+              maxItems: 40,
+              minItems: 1,
             },
             required: false,
           },
-          description: 'Optional feed UUID that restricts results to articles from that feed.',
+          description:
+            'Optional repeatable feed UUID filter, up to 40 feeds. Results come only from articles in the selected feeds.',
+          example: ['550e8400-e29b-41d4-a716-446655440000'],
         }),
     }),
   },
@@ -264836,32 +269131,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsRoute = creat
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -264952,7 +269224,7 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsRoute = crea
   tags: ['Threat Signals'],
   summary: 'Create Threat Signals skill',
   description:
-    'Creates a Custom Skill for the account. Free Threat Signals accounts cannot create Custom Skills.',
+    'Creates an active Custom Skill for the account. Free Threat Signals accounts cannot create Custom Skills. When the account is at its active Custom Skill limit (`cfone.threat.threat_signals_skills`), returns 403 with `errors[0].reason` `threat_signals_skill_limit`, and `errors[0].custom_skill_limit` and `errors[0].custom_skill_count` give the limit and current count. Managed Default Skills do not count.',
   operationId: 'rssSkillCreate',
   request: {
     params: z.object({
@@ -265012,32 +269284,9 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsRoute = crea
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -265090,7 +269339,55 @@ export const postAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsRoute = crea
         },
       },
     },
-    '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+    403: {
+      description: 'Access forbidden.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    custom_skill_count: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({
+                        description: 'The current count of active Custom Skills for the account.',
+                      }),
+                    custom_skill_limit: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({ description: 'The active Custom Skill limit for the account.' }),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                    reason: z
+                      .enum(['free_custom_skills_disabled', 'threat_signals_skill_limit'])
+                      .exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              result: z.looseObject({}),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+        },
+      },
+    },
+    '4XX': { description: 'Client error response.' },
   },
   security: [{ api_token: [] }],
 })
@@ -265138,32 +269435,9 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsSkillIdRoute 
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -265216,7 +269490,41 @@ export const getAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsSkillIdRoute 
         },
       },
     },
-    '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+    403: {
+      description: 'Access forbidden.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                    reason: z.literal('free_custom_skills_disabled').exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              result: z.looseObject({}),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+        },
+      },
+    },
+    '4XX': { description: 'Client error response.' },
   },
   security: [{ api_token: [] }],
 })
@@ -265264,32 +269572,9 @@ export const deleteAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsSkillIdRou
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -265342,7 +269627,41 @@ export const deleteAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsSkillIdRou
         },
       },
     },
-    '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+    403: {
+      description: 'Access forbidden.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                    reason: z.literal('free_custom_skills_disabled').exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              result: z.looseObject({}),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+        },
+      },
+    },
+    '4XX': { description: 'Client error response.' },
   },
   security: [{ api_token: [] }],
 })
@@ -265353,7 +269672,7 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsSkillIdRout
   tags: ['Threat Signals'],
   summary: 'Update Threat Signals skill',
   description:
-    'Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills.',
+    'Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills. Activating an inactive skill (`is_active` true) returns 403 with `errors[0].reason` `threat_signals_skill_limit` when the account is at its active Custom Skill limit, or `threat_signals_feed_skill_limit` (with `errors[0].feed_id`, `errors[0].feed_custom_skill_limit`, and `errors[0].feed_custom_skill_count`) when a feed it is assigned to is at its per-feed limit.',
   operationId: 'rssSkillUpdate',
   request: {
     params: z.object({
@@ -265437,32 +269756,9 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsSkillIdRout
                 z
                   .object({
                     code: z.number().exactOptional(),
-                    custom_feed_count: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({
-                        description: 'The current count of custom feeds for the account.',
-                      }),
-                    custom_feed_limit: z
-                      .int()
-                      .min(0)
-                      .exactOptional()
-                      .openapi({ description: 'The custom feed limit for the account.' }),
                     expected: z.string().exactOptional(),
                     message: z.string(),
                     path: z.array(z.string()).exactOptional(),
-                    reason: z
-                      .enum([
-                        'threat_signals_feed_limit',
-                        'free_custom_skills_disabled',
-                        'free_skill_run_disabled',
-                        'free_tier_reconciliation_in_progress',
-                        'free_tier_reconciliation_failed',
-                        'raw_content_expired',
-                        'curated_visibility_changed',
-                      ])
-                      .exactOptional(),
                   })
                   .openapi({ required: ['message'] }),
               ),
@@ -265515,7 +269811,77 @@ export const patchAccountsAccountIdCloudforceOneV2ThreatSignalsSkillsSkillIdRout
         },
       },
     },
-    '4XX': CloudforceOneEventsApiV4ClientErrorResponse,
+    403: {
+      description: 'Access forbidden.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    custom_skill_count: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({
+                        description: 'The current count of active Custom Skills for the account.',
+                      }),
+                    custom_skill_limit: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({ description: 'The active Custom Skill limit for the account.' }),
+                    expected: z.string().exactOptional(),
+                    feed_custom_skill_count: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({
+                        description: "The feed's current count of active Custom Skills.",
+                      }),
+                    feed_custom_skill_limit: z
+                      .int()
+                      .min(0)
+                      .exactOptional()
+                      .openapi({ description: 'The active Custom Skill limit for one feed.' }),
+                    feed_id: z
+                      .string()
+                      .exactOptional()
+                      .openapi({
+                        description: 'The feed that is at its active Custom Skill limit.',
+                      }),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                    reason: z
+                      .enum([
+                        'free_custom_skills_disabled',
+                        'threat_signals_skill_limit',
+                        'threat_signals_feed_skill_limit',
+                      ])
+                      .exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z
+                  .object({
+                    code: z.number().exactOptional(),
+                    expected: z.string().exactOptional(),
+                    message: z.string(),
+                    path: z.array(z.string()).exactOptional(),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              result: z.looseObject({}),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['result', 'success', 'errors', 'messages'] }),
+        },
+      },
+    },
+    '4XX': { description: 'Client error response.' },
   },
   security: [{ api_token: [] }],
 })
@@ -267639,7 +272005,7 @@ export const getAccountsAccountIdContainersApplicationsApplicationIdVersionsRout
   tags: ['Applications'],
   summary: 'List all application versions',
   description:
-    'Returns all versions for a scheduler-backed application with\n`scheduling_policy: "default"`. Versions and rollouts do not apply to\napplications with `scheduling_policy: "durable_object"`.\n',
+    'Returns configuration history for applications with `scheduling_policy: "default"`\nand for Durable Object applications with versioning enabled.\n',
   operationId: 'listApplicationVersions',
   request: {
     params: z.object({
@@ -270749,7 +275115,7 @@ export const deleteAccountsAccountIdCwsPoliciesPolicyIdRoute = createRoute({
   tags: ['CWS Policies'],
   summary: 'Delete a policy',
   description:
-    'Deletes the policy and cascades its policy-set membership rows. The policy sets remain.',
+    'Deletes the policy when no policy set references it. If referenced, the request is rejected with the policy set IDs and names; detach the policy first.',
   operationId: 'cws-delete-policy',
   request: {
     params: z.object({
@@ -271162,7 +275528,7 @@ export const deleteAccountsAccountIdCwsPolicySetsPolicySetIdRoute = createRoute(
   tags: ['CWS Policy Sets'],
   summary: 'Delete a policy set',
   description:
-    'Deletes the policy set and cascades its deployment attachment and policy and workload membership rows. The referenced deployments, policies, and workloads remain.',
+    'Deletes the policy set if it is not attached to a deployment, then removes its policy and workload membership rows. When deployments still reference it, the error identifies each deployment by ID and name so those relationships can be removed first. Referenced policies and workloads remain.',
   operationId: 'cws-delete-policy-set',
   request: {
     params: z.object({
@@ -273431,7 +277797,8 @@ export const deleteAccountsAccountIdCwsWorkloadsWorkloadIdRoute = createRoute({
   path: '/accounts/{account_id}/cws/workloads/{workload_id}',
   tags: ['CWS Workloads'],
   summary: 'Delete a workload',
-  description: 'Deletes the workload if it is not targeted by a policy set.',
+  description:
+    'Deletes the workload if it is not targeted by a policy set. When policy sets still reference it, the error identifies each policy set by ID and name so those relationships can be removed first.',
   operationId: 'cws-delete-workload',
   request: {
     params: z.object({
@@ -273569,6 +277936,56 @@ export const getAccountsAccountIdD1DatabaseRoute = createRoute({
             required: false,
           },
           description: 'Number of items per page.',
+        }),
+      fields: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z.array(
+            z.enum([
+              'uuid',
+              'name',
+              'created_at',
+              'version',
+              'jurisdiction',
+              'num_tables',
+              'file_size',
+              'recommendation_count',
+            ]),
+          ),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'fields',
+            in: 'query',
+            description:
+              'Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned.',
+            schema: {
+              type: 'array',
+              items: {
+                enum: [
+                  'uuid',
+                  'name',
+                  'created_at',
+                  'version',
+                  'jurisdiction',
+                  'num_tables',
+                  'file_size',
+                  'recommendation_count',
+                ],
+                type: 'string',
+              },
+            },
+            example: ['uuid', 'name', 'recommendation_count'],
+            explode: false,
+            style: 'form',
+            required: false,
+          },
         }),
     }),
   },
@@ -275031,6 +279448,247 @@ export const getAccountsAccountIdD1InsightsQueriesRoute = createRoute({
     },
     '4XX': {
       description: 'List top D1 queries response failure',
+      content: { 'application/json': { schema: D1ApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdD1InsightsRecommendationsRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/d1/insights/recommendations',
+  tags: ['D1'],
+  summary: 'List D1 Index Recommendations',
+  description:
+    "List index recommendations for the databases in your account, or for the databases in\n`database_id`, from highest to lowest estimated impact.\n\nD1 generates recommendations in the background from recent query usage. Each run replaces\nthe recommendations of the databases it analyzed. Recommendations that are not refreshed\nexpire after 7 days. Not every database has recommendations.\n\nRecommendations are only generated and returned while `ai_enabled` is true in the account's\nD1 Insights settings. When it is false, the response is an empty list. To check or change the\nsetting, use `GET` or `PUT /accounts/{account_id}/d1/insights/settings`.\n",
+  operationId: 'd1-list-insights-recommendations',
+  request: {
+    params: z.object({
+      account_id: D1AccountIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/d1_account-identifier' },
+        },
+      }),
+    }),
+    query: z.object({
+      database_id: z
+        .preprocess(
+          (val) =>
+            val === undefined
+              ? val
+              : (Array.isArray(val) ? val : [val]).flatMap((item) =>
+                  typeof item === 'string' ? item.split(',') : [item],
+                ),
+          z
+            .array(
+              z
+                .uuid()
+                .openapi({ description: 'D1 database identifier (UUID).', 'x-auditable': true }),
+            )
+            .max(50),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'database_id',
+            in: 'query',
+            description:
+              'Only return recommendations for these databases, at most 50. Pass a comma-separated list or repeat the parameter. Defaults to all databases in the account. A database that is not in the account returns no recommendations.',
+            schema: {
+              type: 'array',
+              items: {
+                description: 'D1 database identifier (UUID).',
+                format: 'uuid',
+                type: 'string',
+                'x-auditable': true,
+              },
+              maxItems: 50,
+            },
+            explode: false,
+            style: 'form',
+            required: false,
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(20)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'limit',
+            in: 'query',
+            schema: {
+              description: 'Maximum number of recommendations to return in a page.',
+              type: 'integer',
+              default: 20,
+              maximum: 100,
+              minimum: 1,
+            },
+            required: false,
+          },
+          description: 'Maximum number of recommendations to return in a page.',
+        }),
+      cursor: z
+        .string()
+        .max(512)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            schema: {
+              description:
+                '`result_info.next_cursor` from the previous page. Pass the same `database_id` values as that request, or the request will fail.',
+              type: 'string',
+              maxLength: 512,
+            },
+            required: false,
+          },
+          description:
+            '`result_info.next_cursor` from the previous page. Pass the same `database_id` values as that request, or the request will fail.',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'List D1 index recommendations response',
+      content: {
+        'application/json': {
+          schema: D1ApiResponseCommonSchema.and(
+            z
+              .object({
+                result: z
+                  .object({
+                    recommendations: z
+                      .object({
+                        items: z
+                          .array(D1InsightsRecommendationSchema)
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Recommendations, from highest to lowest estimated impact. Empty when there are none or `ai_enabled` is false.',
+                          }),
+                      })
+                      .exactOptional()
+                      .openapi({ description: 'The recommendations in this page.', required: [] }),
+                  })
+                  .exactOptional()
+                  .openapi({ description: 'The page of recommendations.', required: [] }),
+                result_info: z
+                  .object({
+                    next_cursor: z
+                      .string()
+                      .nullable()
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Pass as `cursor` to get the next page. Null on the last page.',
+                      }),
+                  })
+                  .exactOptional()
+                  .openapi({ description: 'Pagination information.', required: [] }),
+              })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    '4XX': {
+      description: 'List D1 index recommendations response failure',
+      content: { 'application/json': { schema: D1ApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdD1InsightsSettingsRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/d1/insights/settings',
+  tags: ['D1'],
+  summary: 'Get D1 Insights Settings',
+  description:
+    "Get whether D1 Insights uses AI on this account's query data.\n\nWhile `ai_enabled` is true, D1 sends the account's query statements, query usage and database\nschemas to Workers AI to generate index recommendations, and\n`GET /accounts/{account_id}/d1/insights/recommendations` returns them.\n\nUntil the account changes the setting with `PUT`, the default depends on the account's plan.\n\nRequires the Account Settings Read permission.\n",
+  operationId: 'd1-get-insights-settings',
+  request: {
+    params: z.object({
+      account_id: D1AccountIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/d1_account-identifier' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Get D1 Insights settings response',
+      content: { 'application/json': { schema: D1InsightsSettingsResponseSchema } },
+    },
+    '4XX': {
+      description: 'Get D1 Insights settings response failure',
+      content: { 'application/json': { schema: D1ApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const putAccountsAccountIdD1InsightsSettingsRoute = createRoute({
+  method: 'put',
+  path: '/accounts/{account_id}/d1/insights/settings',
+  tags: ['D1'],
+  summary: 'Update D1 Insights Settings',
+  description:
+    'Turn AI use for D1 Insights on or off for every database in this account.\n\nWhen you turn it off, D1 stops generating index recommendations for the account and\n`GET /accounts/{account_id}/d1/insights/recommendations` returns an empty list. Existing\nrecommendations are not deleted. They expire 7 days after they were generated, so any that\nhave not expired are returned again if you turn it back on.\n\nRequires the Account Settings Write permission.\n',
+  operationId: 'd1-update-insights-settings',
+  request: {
+    params: z.object({
+      account_id: D1AccountIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/d1_account-identifier' },
+        },
+      }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              ai_enabled: z
+                .boolean()
+                .openapi({
+                  description: "Whether D1 Insights uses AI on this account's query data.",
+                  'x-auditable': true,
+                }),
+            })
+            .openapi({ required: ['ai_enabled'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Update D1 Insights settings response',
+      content: { 'application/json': { schema: D1InsightsSettingsResponseSchema } },
+    },
+    '4XX': {
+      description: 'Update D1 Insights settings response failure',
       content: { 'application/json': { schema: D1ApiResponseCommonFailureSchema } },
     },
   },
@@ -282853,8 +287511,7 @@ export const getAccountsAccountIdDexNotificationsNotificationIdOutcomesRoute = c
   path: '/accounts/{account_id}/dex/notifications/{notification_id}/outcomes',
   tags: ['DEX Notifications'],
   summary: 'List notification outcomes',
-  description:
-    'Lists observed device outcomes for a notification sendout. Sampling may omit outcomes; each result includes its sampling interval.',
+  description: 'Lists observed device outcomes for a notification sendout.',
   operationId: 'list-dex-notification-outcomes',
   request: {
     params: z.object({
@@ -285691,7 +290348,7 @@ export const postAccountsAccountIdDlpDatasetsDatasetIdUploadVersionRoute = creat
         'Dataset. For custom wordlists this contains UTF-8 patterns separated by newline characters.',
       content: {
         'application/octet-stream': {
-          schema: z.file().openapi({ type: 'string', format: 'binary' }),
+          schema: z.file().openapi({ type: 'string', format: 'binary', 'x-auditable': false }),
         },
       },
       required: true,
@@ -285846,7 +290503,7 @@ export const postAccountsAccountIdDlpDatasetsDatasetIdVersionsVersionEntriesEntr
         description: 'Dataset content.',
         content: {
           'application/octet-stream': {
-            schema: z.file().openapi({ type: 'string', format: 'binary' }),
+            schema: z.file().openapi({ type: 'string', format: 'binary', 'x-auditable': false }),
           },
         },
         required: true,
@@ -286031,7 +290688,9 @@ export const putAccountsAccountIdDlpDocumentFingerprintsDocumentFingerprintIdRou
       content: {
         'multipart/form-data': {
           schema: z
-            .object({ file: z.file().openapi({ type: 'string', format: 'binary' }) })
+            .object({
+              file: z.file().openapi({ type: 'string', format: 'binary', 'x-auditable': false }),
+            })
             .openapi({ required: ['file'] }),
         },
       },
@@ -301210,6 +305869,241 @@ export const getAccountsAccountIdFlagshipAppsAppIdFlagsFlagKeyChangelogRoute = c
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
+export const postAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsRoute = createRoute({
+  method: 'post',
+  path: '/accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags',
+  tags: ['Evaluation'],
+  summary: 'Evaluate all flags (OFREP)',
+  description:
+    'Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.',
+  operationId: 'flagship_ofrep_evaluate_flags',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'Cloudflare account ID that owns the Flagship app.',
+            required: true,
+            schema: {
+              description: 'Cloudflare account ID that owns the Flagship app.',
+              type: 'string',
+            },
+          },
+          description: 'Cloudflare account ID that owns the Flagship app.',
+        }),
+      app_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'app_id',
+            in: 'path',
+            description: 'Flagship app ID returned when the app was created.',
+            required: true,
+            schema: {
+              description: 'Flagship app ID returned when the app was created.',
+              type: 'string',
+            },
+          },
+          description: 'Flagship app ID returned when the app was created.',
+        }),
+    }),
+    headers: z.object({
+      'If-None-Match': z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'If-None-Match',
+            in: 'header',
+            description: 'Previously returned ETag, or `*`.',
+            schema: { description: 'Previously returned ETag, or `*`.', type: 'string' },
+            required: false,
+          },
+          description: 'Previously returned ETag, or `*`.',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Evaluation results for every flag.',
+      content: { 'application/json': { schema: FlagshipOfrepBulkEvaluationResponseSchema } },
+      headers: z.object({
+        ETag: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Strong entity tag over the evaluated results (not the config and context).',
+            param: { required: false },
+          }),
+      }),
+    },
+    304: {
+      description: 'Evaluated results have not changed.',
+      headers: z.object({
+        ETag: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Strong entity tag over the evaluated results (not the config and context).',
+            param: { required: false },
+          }),
+      }),
+    },
+    400: {
+      description: 'Malformed JSON, non-object body, or invalid context.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+    401: {
+      description: 'Unauthorized.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ error: z.string(), success: z.literal(false) })
+            .openapi({ required: ['success', 'error'] }),
+        },
+      },
+    },
+    403: {
+      description: 'Forbidden.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ error: z.string(), success: z.literal(false) })
+            .openapi({ required: ['success', 'error'] }),
+        },
+      },
+    },
+    404: {
+      description: 'App not found.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+    500: {
+      description: 'Evaluation error.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+    503: {
+      description: 'Flag store temporarily unavailable.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const postAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsFlagKeyRoute = createRoute({
+  method: 'post',
+  path: '/accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags/{flag_key}',
+  tags: ['Evaluation'],
+  summary: 'Evaluate flag (OFREP)',
+  description:
+    'Evaluates a single flag following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP). Send the evaluation context as `{ "context": { ... } }`; it may be omitted. A disabled flag returns `reason: DISABLED` without `value` or `variant` so the client uses its own default. Failures use the OFREP error shape `{ key, errorCode, errorDetails }`.',
+  operationId: 'flagship_ofrep_evaluate_flag',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'Cloudflare account ID that owns the Flagship app.',
+            required: true,
+            schema: {
+              description: 'Cloudflare account ID that owns the Flagship app.',
+              type: 'string',
+            },
+          },
+          description: 'Cloudflare account ID that owns the Flagship app.',
+        }),
+      app_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'app_id',
+            in: 'path',
+            description: 'Flagship app ID returned when the app was created.',
+            required: true,
+            schema: {
+              description: 'Flagship app ID returned when the app was created.',
+              type: 'string',
+            },
+          },
+          description: 'Flagship app ID returned when the app was created.',
+        }),
+      flag_key: z
+        .string()
+        .openapi({
+          param: {
+            name: 'flag_key',
+            in: 'path',
+            description: 'Case-sensitive key identifying the flag within the app.',
+            required: true,
+            schema: {
+              description: 'Case-sensitive key identifying the flag within the app.',
+              type: 'string',
+            },
+          },
+          description: 'Case-sensitive key identifying the flag within the app.',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Flag evaluation result.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationSuccessSchema } },
+    },
+    400: {
+      description: 'Malformed JSON, non-object body, or invalid context.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+    401: {
+      description: 'Unauthorized.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ error: z.string(), success: z.literal(false) })
+            .openapi({ required: ['success', 'error'] }),
+        },
+      },
+    },
+    403: {
+      description: 'Forbidden.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ error: z.string(), success: z.literal(false) })
+            .openapi({ required: ['success', 'error'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Flag or app not found.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+    500: {
+      description: 'Evaluation error.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+    503: {
+      description: 'Flag store temporarily unavailable.',
+      content: { 'application/json': { schema: FlagshipOfrepEvaluationFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
 export const getAccountsAccountIdGatewayRoute = createRoute({
   method: 'get',
   path: '/accounts/{account_id}/gateway',
@@ -304782,6 +309676,54 @@ export const postAccountsAccountIdHyperdriveIntegrationsOperationsPlanetScaleCre
     security: [{ api_token: [] }, { api_email: [], api_key: [] }],
   })
 
+export const postAccountsAccountIdHyperdriveMtlsBindRoute = createRoute({
+  method: 'post',
+  path: '/accounts/{account_id}/hyperdrive/mtls/bind',
+  tags: ['Hyperdrive'],
+  summary: 'Bind mTLS Certificate',
+  description:
+    'Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write.',
+  operationId: 'bind-hyperdrive-mtls-certificate',
+  request: {
+    params: z.object({
+      account_id: HyperdriveIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          description: 'The Cloudflare account ID.',
+          required: true,
+          schema: { $ref: '#/components/schemas/hyperdrive_identifier' },
+        },
+      }),
+    }),
+    body: {
+      content: { 'application/json': { schema: HyperdriveHyperdriveMtlsCertificateBindingSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Bind mTLS Certificate Response.',
+      content: {
+        'application/json': {
+          schema: HyperdriveApiResponseSingleSchema.and(
+            z
+              .object({
+                result: HyperdriveHyperdriveMtlsCertificateBindingResponseSchema.exactOptional(),
+              })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    '4XX': {
+      description: 'Bind mTLS Certificate Failure Response.',
+      content: { 'application/json': { schema: HyperdriveApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
 export const getAccountsAccountIdIamPermissionGroupsRoute = createRoute({
   method: 'get',
   path: '/accounts/{account_id}/iam/permission_groups',
@@ -306123,6 +311065,89 @@ export const postAccountsAccountIdImagesV1Route = createRoute({
       content: {
         'application/json': {
           schema: z.union([ImagesImageResponseSingleSchema, ImagesApiResponseCommonFailureSchema]),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdImagesV1ConfigRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/images/v1/config',
+  tags: ['Cloudflare Images Config'],
+  summary: 'Get Images account configuration',
+  description:
+    'Get account-level Cloudflare Images settings, such as flexible variants and Content Credentials preservation. Settings that are disabled may be omitted from the response.',
+  operationId: 'cloudflare-images-config-get',
+  request: {
+    params: z.object({
+      account_id: ImagesAccountIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/images_account_identifier' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Images account configuration response',
+      content: { 'application/json': { schema: ImagesImagesConfigResponseSchema } },
+    },
+    '4XX': {
+      description: 'Images account configuration response failure',
+      content: {
+        'application/json': {
+          schema: z.union([ImagesImagesConfigResponseSchema, ImagesApiResponseCommonFailureSchema]),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const patchAccountsAccountIdImagesV1ConfigRoute = createRoute({
+  method: 'patch',
+  path: '/accounts/{account_id}/images/v1/config',
+  tags: ['Cloudflare Images Config'],
+  summary: 'Update Images account configuration',
+  description:
+    'Update account-level Cloudflare Images settings. Only the settings included in the request are changed.',
+  operationId: 'cloudflare-images-config-edit',
+  request: {
+    params: z.object({
+      account_id: ImagesAccountIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/images_account_identifier' },
+        },
+      }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: ImagesImagesConfigEditRequestSchema,
+          example: { preserve_content_credentials: true },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Update Images account configuration response',
+      content: { 'application/json': { schema: ImagesImagesConfigResponseSchema } },
+    },
+    '4XX': {
+      description: 'Update Images account configuration response failure',
+      content: {
+        'application/json': {
+          schema: z.union([ImagesImagesConfigResponseSchema, ImagesApiResponseCommonFailureSchema]),
         },
       },
     },
@@ -315829,6 +320854,7 @@ export const getAccountsAccountIdLogsExplorerQuerySqlRoute = createRoute({
     400: LexBadRequestResponse,
     403: LexForbiddenResponse,
     404: LexNotFoundResponse,
+    422: LexQueryMemoryLimitExceededResponse,
     507: LexResourcesExhaustedResponse,
   },
   deprecated: true,
@@ -315869,6 +320895,7 @@ export const postAccountsAccountIdLogsExplorerQuerySqlRoute = createRoute({
     400: LexBadRequestResponse,
     403: LexForbiddenResponse,
     404: LexNotFoundResponse,
+    422: LexQueryMemoryLimitExceededResponse,
     507: LexResourcesExhaustedResponse,
   },
   security: [{ api_token: [] }],
@@ -325032,8 +330059,8 @@ export const postAccountsAccountIdMoveRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiMoveAccountResultSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsMoveAccountResultSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -325042,11 +330069,11 @@ export const postAccountsAccountIdMoveRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -325340,6 +330367,176 @@ export const getAccountsAccountIdMtlsCertificatesMtlsCertificateIdAssociationsRo
           ),
         },
       },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdNetworkqualitySettingsRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/networkquality/settings',
+  tags: ['Settings'],
+  summary: 'Get account Network Quality Test settings',
+  description: 'Returns Network Quality Test settings for an account.',
+  operationId: 'network-quality-get-settings',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .regex(/^[0-9a-f]{32}$/)
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'Cloudflare account identifier.',
+            required: true,
+            schema: {
+              description: 'Cloudflare account identifier.',
+              type: 'string',
+              example: '0123456789abcdef0123456789abcdef',
+              pattern: '^[0-9a-f]{32}$',
+            },
+          },
+          description: 'Cloudflare account identifier.',
+          example: '0123456789abcdef0123456789abcdef',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Current settings',
+      content: { 'application/json': { schema: NetworkqualitySettingsSuccessSchema } },
+    },
+    403: {
+      description: 'Account is not entitled to Network Quality Test',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+    503: {
+      description: 'Account access could not be verified',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const putAccountsAccountIdNetworkqualitySettingsRoute = createRoute({
+  method: 'put',
+  path: '/accounts/{account_id}/networkquality/settings',
+  tags: ['Settings'],
+  summary: 'Update account Network Quality Test settings',
+  description: 'Updates Network Quality Test settings for an account.',
+  operationId: 'network-quality-update-settings',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .regex(/^[0-9a-f]{32}$/)
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'Cloudflare account identifier.',
+            required: true,
+            schema: {
+              description: 'Cloudflare account identifier.',
+              type: 'string',
+              example: '0123456789abcdef0123456789abcdef',
+              pattern: '^[0-9a-f]{32}$',
+            },
+          },
+          description: 'Cloudflare account identifier.',
+          example: '0123456789abcdef0123456789abcdef',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: NetworkqualitySettingsUpdateSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Updated settings',
+      content: { 'application/json': { schema: NetworkqualitySettingsSuccessSchema } },
+    },
+    400: {
+      description: 'Invalid request body',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+    403: {
+      description: 'Account is not entitled to Network Quality Test',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+    503: {
+      description: 'Account access could not be verified',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const postAccountsAccountIdNetworkqualityTokenRoute = createRoute({
+  method: 'post',
+  path: '/accounts/{account_id}/networkquality/token',
+  tags: ['Tokens'],
+  summary: 'Create a Network Quality Test authorization token',
+  description: 'Issues an authorization token for a Network Quality Test client.',
+  operationId: 'network-quality-create-authorization-token',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .regex(/^[0-9a-f]{32}$/)
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'Cloudflare account identifier.',
+            required: true,
+            schema: {
+              description: 'Cloudflare account identifier.',
+              type: 'string',
+              example: '0123456789abcdef0123456789abcdef',
+              pattern: '^[0-9a-f]{32}$',
+            },
+          },
+          description: 'Cloudflare account identifier.',
+          example: '0123456789abcdef0123456789abcdef',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: NetworkqualityTokenRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Authorization token',
+      content: { 'application/json': { schema: NetworkqualityTokenSuccessSchema } },
+    },
+    400: {
+      description: 'Invalid request body',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+    403: {
+      description: 'Account is not entitled to Network Quality Test, or has it disabled',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+    404: {
+      description: 'Customer not found',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+    },
+    429: {
+      description: 'Too many authorization token requests',
+      content: { 'application/json': { schema: NetworkqualityErrorEnvelopeSchema } },
+      headers: z.object({
+        'Retry-After': z
+          .int()
+          .exactOptional()
+          .openapi({
+            description: 'Seconds remaining before another token can be issued for this eyeball',
+            param: { required: false },
+          }),
+      }),
     },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
@@ -327389,8 +332586,8 @@ export const getAccountsAccountIdOrganizationsRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: z.array(OrganizationsApiOrganizationSchema),
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: z.array(OrganizationsOrganizationSchema),
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -327399,11 +332596,11 @@ export const getAccountsAccountIdOrganizationsRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
@@ -327436,8 +332633,9 @@ export const getAccountsAccountIdPagesProjectsRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int(),
+          z.int().min(1),
         )
+        .default(1)
         .exactOptional()
         .openapi({
           param: {
@@ -327447,6 +332645,8 @@ export const getAccountsAccountIdPagesProjectsRoute = createRoute({
               description: 'Page number of results to return.',
               type: 'integer',
               example: 1,
+              default: 1,
+              minimum: 1,
             },
             required: false,
           },
@@ -327461,21 +332661,25 @@ export const getAccountsAccountIdPagesProjectsRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int(),
+          z.int().min(1).max(10),
         )
+        .default(10)
         .exactOptional()
         .openapi({
           param: {
             name: 'per_page',
             in: 'query',
             schema: {
-              description: 'Number of results to return per page.',
+              description: 'Number of results to return per page (maximum 10).',
               type: 'integer',
               example: 10,
+              default: 10,
+              maximum: 10,
+              minimum: 1,
             },
             required: false,
           },
-          description: 'Number of results to return per page.',
+          description: 'Number of results to return per page (maximum 10).',
           example: 10,
         }),
     }),
@@ -327573,6 +332777,7 @@ export const postAccountsAccountIdPagesProjectsRoute = createRoute({
                     .openapi({
                       description: 'The auth token for analytics.',
                       example: '021e1057c18547eca7b79f2516f06o7x',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -327927,6 +333132,7 @@ export const patchAccountsAccountIdPagesProjectsProjectNameRoute = createRoute({
                     .openapi({
                       description: 'The auth token for analytics.',
                       example: '021e1057c18547eca7b79f2516f06o7x',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -328306,6 +333512,7 @@ export const postAccountsAccountIdPagesProjectsProjectNameDeploymentsRoute = cre
                   format: 'binary',
                   description:
                     'Worker bundle file in multipart/form-data format. Mutually exclusive with `_worker.js`.\nCannot specify both `_worker.js` and `_worker.bundle` in the same request.\nMaximum size: 25 MiB.\n',
+                  'x-auditable': false,
                 }),
               '_worker.js': z
                 .file()
@@ -328315,6 +333522,7 @@ export const postAccountsAccountIdPagesProjectsProjectNameDeploymentsRoute = cre
                   format: 'binary',
                   description:
                     'Worker JavaScript file. Mutually exclusive with `_worker.bundle`.\nCannot specify both `_worker.js` and `_worker.bundle` in the same request.\n',
+                  'x-auditable': false,
                 }),
               branch: z
                 .string()
@@ -331352,6 +336560,7 @@ export const postAccountsAccountIdPipelinesRoute = createRoute({
                         .openapi({
                           description: 'Specifies the R2 Bucket Secret Access Key.',
                           example: '<secret key>',
+                          'x-auditable': false,
                         }),
                     })
                     .openapi({ required: ['endpoint', 'access_key_id', 'secret_access_key'] }),
@@ -332281,11 +337490,24 @@ export const patchAccountsAccountIdPipelinesV1SinksSinkIdRoute = createRoute({
         'application/json': {
           schema: z
             .strictObject({
-              config: z
-                .union([
+              config: (() => {
+                const Schema = z.union([
                   CloudflarePipelinesR2TableUpdateSchema,
                   CloudflarePipelinesBasinCatalogTableUpdateSchema,
                 ])
+                return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                  ;((ctx) => {
+                    const val = ctx.value
+                    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                      if (Object.keys(val).length < 1) {
+                        ctx.issues.push({ ...{ code: 'custom' }, input: val })
+                      }
+                    }
+                  })(ctx)
+                  return val
+                }, Schema)
+              })()
+                .openapi({ minProperties: 1 })
                 .openapi({
                   description:
                     'Defines the Sink configuration fields to change. At least one field is required; omitted fields keep their current values.',
@@ -333384,6 +338606,7 @@ export const putAccountsAccountIdPipelinesPipelineNameRoute = createRoute({
                         .openapi({
                           description: 'Specifies the R2 Bucket Secret Access Key.',
                           example: '<secret key>',
+                          'x-auditable': false,
                         }),
                     })
                     .exactOptional()
@@ -333586,8 +338809,8 @@ export const getAccountsAccountIdProfileRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiProfileSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsProfileSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -333596,11 +338819,11 @@ export const getAccountsAccountIdProfileRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
@@ -333629,7 +338852,7 @@ export const putAccountsAccountIdProfileRoute = createRoute({
         }),
     }),
     body: {
-      content: { 'application/json': { schema: OrganizationsApiModifyProfileRequestSchema } },
+      content: { 'application/json': { schema: OrganizationsModifyProfileRequestSchema } },
       required: true,
     },
   },
@@ -333639,11 +338862,11 @@ export const putAccountsAccountIdProfileRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
@@ -333795,6 +339018,35 @@ export const postAccountsAccountIdQueuesRoute = createRoute({
             .object({
               jurisdiction: MqJurisdictionSchema.exactOptional(),
               queue_name: MqQueueNameSchema,
+              settings: z
+                .object({
+                  delivery_delay: z
+                    .int()
+                    .min(0)
+                    .max(86400)
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Number of seconds to delay delivery of all messages to consumers.',
+                      example: 5,
+                    }),
+                  message_retention_period: z
+                    .int()
+                    .min(60)
+                    .max(1209600)
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.',
+                      example: 3600,
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional delivery and message retention settings for the new queue.',
+                  required: [],
+                }),
             })
             .openapi({ required: ['queue_name'] }),
         },
@@ -335493,6 +340745,7 @@ export const postAccountsAccountIdR2CatalogBucketNameDeleteRoute = createRoute({
             in: 'query',
             description: 'Remove child metadata before deleting the catalog.',
             schema: { type: 'boolean', default: false },
+            'x-auditable': true,
             'x-fern-parameter-name': 'cascade',
             'x-forge-parameter-name': 'cascade',
             required: false,
@@ -335913,6 +341166,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesRoute = createRout
               'Maximum number of namespaces to return per page.\nDefaults to 100, maximum 1000.\n',
             schema: { type: 'integer', default: 100, maximum: 1000, minimum: 1 },
             example: 100,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -335927,6 +341181,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesRoute = createRout
               'Parent namespace to filter by. Only returns direct children of this namespace.\nFor nested namespaces, use %1F as separator (e.g., "bronze%1Fanalytics").\nOmit this parameter to list top-level namespaces.\n',
             schema: { type: 'string' },
             example: 'bronze',
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -335942,6 +341197,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesRoute = createRout
               'Whether to include namespace UUIDs in the response.\nSet to true to receive the namespace_uuids array.\n',
             schema: { type: 'boolean', default: false },
             example: true,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -335957,6 +341213,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesRoute = createRout
               'Whether to include additional metadata (timestamps).\nWhen true, response includes created_at and updated_at arrays.\n',
             schema: { type: 'boolean', default: false },
             example: true,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -336111,6 +341368,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesNamespaceTablesRou
               'Maximum number of tables to return per page.\nDefaults to 100, maximum 1000.\n',
             schema: { type: 'integer', default: 100, maximum: 1000, minimum: 1 },
             example: 100,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -336126,6 +341384,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesNamespaceTablesRou
               'Whether to include table UUIDs in the response.\nSet to true to receive the table_uuids array.\n',
             schema: { type: 'boolean', default: false },
             example: true,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -336141,6 +341400,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesNamespaceTablesRou
               'Whether to include additional metadata (timestamps, locations).\nWhen true, response includes created_at, updated_at, metadata_locations, and locations arrays.\n',
             schema: { type: 'boolean', default: false },
             example: true,
+            'x-auditable': true,
             required: false,
           },
         }),
@@ -336754,6 +342014,7 @@ export const getAccountsAccountIdR2CatalogBucketNameNamespacesNamespaceTablesTab
               name: 'page_size',
               in: 'query',
               schema: { type: 'integer', maximum: 100, minimum: 1 },
+              'x-auditable': true,
               required: false,
             },
           }),
@@ -341694,6 +346955,7 @@ export const postAccountsAccountIdRealtimeKitAppIdMeetingsMeetingIdLivestreamsRo
                     .openapi({
                       description:
                         'Unique key for accessing each livestream. Empty if the livestream is disabled.',
+                      'x-auditable': false,
                       'x-forge-sensitive': true,
                       'x-sensitive': true,
                     }),
@@ -342694,7 +347956,7 @@ export const putAccountsAccountIdRealtimeKitAppIdRecordingsRecordingIdRoute = cr
   tags: ['Recordings'],
   summary: 'Pause/Resume/Stop recording',
   description:
-    'Pause/Resume/Stop a given recording ID.\n\n**Note:** A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.',
+    'Pause/Resume/Stop a given recording ID. A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.',
   operationId: 'pause_resume_stop_recording',
   request: {
     params: z.object({
@@ -349868,6 +355130,72 @@ export const patchAccountsAccountIdResourceLibraryApplicationsIdRoute = createRo
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
+export const getAccountsAccountIdResourceLibraryApplicationsIdReferencesRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/resource-library/applications/{id}/references',
+  tags: ['Applications'],
+  summary: 'Get application references',
+  description:
+    'List the resources in the account that reference a custom application, such as Gateway rules. This is the same list a delete of the application returns when it is rejected. A delete checks the references again, so the list can change before the delete runs.',
+  operationId: 'getResourceLibraryApplicationReferences',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'Account ID.',
+            required: true,
+            schema: { type: 'string' },
+            example: '023e105f4ecef8ad9ca31a8372d0c353',
+          },
+        }),
+      id: z.preprocess(
+        (val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        },
+        AlexandriaApplicationIdSchema.openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            description: 'Application ID of a custom application in the account.',
+            required: true,
+            schema: { $ref: '#/components/schemas/alexandria_application_id' },
+          },
+        }),
+      ),
+    }),
+  },
+  responses: {
+    200: {
+      description:
+        'The resources that reference the application. The list is empty when nothing references it.',
+      content: { 'application/json': { schema: AlexandriaApplicationReferencesResponseSchema } },
+    },
+    403: {
+      description: 'The authenticated principal does not have access to the requested account.',
+      content: { 'application/json': { schema: AlexandriaApiResponseCommonFailureSchema } },
+    },
+    502: {
+      description:
+        'The references could not be listed because a required validation was unavailable.',
+      content: { 'application/json': { schema: AlexandriaApiResponseCommonFailureSchema } },
+    },
+    '4XX': {
+      description:
+        'Get application references response failure. The application ID must be a custom application in the account.',
+      content: { 'application/json': { schema: AlexandriaApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
 export const getAccountsAccountIdResourceLibraryCategoriesRoute = createRoute({
   method: 'get',
   path: '/accounts/{account_id}/resource-library/categories',
@@ -355074,6 +360402,157 @@ export const getAccountsAccountIdSettingsTransformationsRoute = createRoute({
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
+export const getAccountsAccountIdSettingsTransformationsWorkersScriptNameRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/settings/transformations/workers/{script_name}',
+  tags: ['Account Settings'],
+  summary: 'Get Image Transformations setting for a Worker',
+  description:
+    'Returns the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker.\nThe result is `null` when the Worker has no setting of its own, in which case the zone-level\nImage Transformations settings apply.\n',
+  operationId: 'account-settings-get-worker-transformations',
+  request: {
+    params: z.object({
+      account_id: SpeedIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/speed_identifier' },
+        },
+      }),
+      script_name: SpeedWorkerScriptNameSchema.openapi({
+        param: {
+          name: 'script_name',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/speed_worker_script_name' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Get Image Transformations setting for a Worker response.',
+      content: {
+        'application/json': {
+          schema: SpeedApiResponseCommonSchema.and(
+            z
+              .object({ result: SpeedWorkerTransformationsResultSchema.exactOptional() })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    '4XX': {
+      description: 'Get Image Transformations setting for a Worker response failure.',
+      content: { 'application/json': { schema: SpeedApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const putAccountsAccountIdSettingsTransformationsWorkersScriptNameRoute = createRoute({
+  method: 'put',
+  path: '/accounts/{account_id}/settings/transformations/workers/{script_name}',
+  tags: ['Account Settings'],
+  summary: 'Set Image Transformations setting for a Worker',
+  description:
+    'Sets the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker.\nThis overrides the zone-level Image Transformations and Allowed Origins settings for\nrequests handled by the Worker.\n',
+  operationId: 'account-settings-update-worker-transformations',
+  request: {
+    params: z.object({
+      account_id: SpeedIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/speed_identifier' },
+        },
+      }),
+      script_name: SpeedWorkerScriptNameSchema.openapi({
+        param: {
+          name: 'script_name',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/speed_worker_script_name' },
+        },
+      }),
+    }),
+    body: {
+      content: { 'application/json': { schema: SpeedWorkerTransformationsSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Set Image Transformations setting for a Worker response.',
+      content: {
+        'application/json': {
+          schema: SpeedApiResponseCommonSchema.and(
+            z
+              .object({ result: SpeedWorkerTransformationsResultSchema.exactOptional() })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    '4XX': {
+      description: 'Set Image Transformations setting for a Worker response failure.',
+      content: { 'application/json': { schema: SpeedApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const deleteAccountsAccountIdSettingsTransformationsWorkersScriptNameRoute = createRoute({
+  method: 'delete',
+  path: '/accounts/{account_id}/settings/transformations/workers/{script_name}',
+  tags: ['Account Settings'],
+  summary: 'Delete Image Transformations setting for a Worker',
+  description:
+    "Removes the Worker's `/cdn-cgi/image/` URL transformations setting, so the zone-level\nImage Transformations settings apply again.\n",
+  operationId: 'account-settings-delete-worker-transformations',
+  request: {
+    params: z.object({
+      account_id: SpeedIdentifierSchema.openapi({
+        param: {
+          name: 'account_id',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/speed_identifier' },
+        },
+      }),
+      script_name: SpeedWorkerScriptNameSchema.openapi({
+        param: {
+          name: 'script_name',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/speed_worker_script_name' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Delete Image Transformations setting for a Worker response.',
+      content: {
+        'application/json': {
+          schema: SpeedApiResponseCommonSchema.and(
+            z
+              .object({ result: SpeedWorkerTransformationsDeletedSchema.exactOptional() })
+              .openapi({ required: [] }),
+          ),
+        },
+      },
+    },
+    '4XX': {
+      description: 'Delete Image Transformations setting for a Worker response failure.',
+      content: { 'application/json': { schema: SpeedApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
 export const getAccountsAccountIdSettingsUtBillingRoute = createRoute({
   method: 'get',
   path: '/accounts/{account_id}/settings/ut-billing',
@@ -359274,7 +364753,10 @@ export const postAccountsAccountIdStreamWatermarksRoute = createRoute({
               url: z
                 .url()
                 .exactOptional()
-                .openapi({ description: 'URL of the watermark image to copy.' }),
+                .openapi({
+                  description: 'URL of the watermark image to copy.',
+                  'x-auditable': false,
+                }),
             })
             .openapi({ required: [] }),
         },
@@ -363541,13 +369023,13 @@ export const getAccountsAccountIdTunnelsTunnelIdHostnamesRoute = createRoute({
   responses: {
     200: {
       description: 'List tunnel hostnames response',
-      content: { 'application/json': { schema: TunnelTunnelHostnameResponseCollectionSchema } },
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseCollectionSchema } },
     },
     '4XX': {
       description: 'List tunnel hostnames response failure',
       content: {
         'application/json': {
-          schema: TunnelTunnelHostnameResponseCollectionSchema.and(
+          schema: TunnelHostnameRecordResponseCollectionSchema.and(
             TunnelApiResponseCommonFailureSchema,
           ),
         },
@@ -363585,20 +369067,20 @@ export const postAccountsAccountIdTunnelsTunnelIdHostnamesRoute = createRoute({
       }),
     }),
     body: {
-      content: { 'application/json': { schema: TunnelPostTunnelHostnameBodySchema } },
+      content: { 'application/json': { schema: TunnelPostHostnameRecordBodySchema } },
       required: true,
     },
   },
   responses: {
     200: {
       description: 'Create tunnel hostname response',
-      content: { 'application/json': { schema: TunnelTunnelHostnameResponseSingleSchema } },
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
     },
     '4XX': {
       description: 'Create tunnel hostname response failure',
       content: {
         'application/json': {
-          schema: TunnelTunnelHostnameResponseSingleSchema.and(
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
             TunnelApiResponseCommonFailureSchema,
           ),
         },
@@ -363633,12 +369115,12 @@ export const getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = creat
           schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
-      hostname_id: TunnelTunnelHostnameIdSchema.openapi({
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
         param: {
           name: 'hostname_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_hostname_id' },
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
         },
       }),
     }),
@@ -363646,13 +369128,13 @@ export const getAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = creat
   responses: {
     200: {
       description: 'Get tunnel hostname response',
-      content: { 'application/json': { schema: TunnelTunnelHostnameResponseSingleSchema } },
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
     },
     '4XX': {
       description: 'Get tunnel hostname response failure',
       content: {
         'application/json': {
-          schema: TunnelTunnelHostnameResponseSingleSchema.and(
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
             TunnelApiResponseCommonFailureSchema,
           ),
         },
@@ -363687,12 +369169,12 @@ export const deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = cr
           schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
-      hostname_id: TunnelTunnelHostnameIdSchema.openapi({
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
         param: {
           name: 'hostname_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_hostname_id' },
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
         },
       }),
     }),
@@ -363700,13 +369182,13 @@ export const deleteAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = cr
   responses: {
     200: {
       description: 'Delete tunnel hostname response',
-      content: { 'application/json': { schema: TunnelTunnelHostnameResponseSingleSchema } },
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
     },
     '4XX': {
       description: 'Delete tunnel hostname response failure',
       content: {
         'application/json': {
-          schema: TunnelTunnelHostnameResponseSingleSchema.and(
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
             TunnelApiResponseCommonFailureSchema,
           ),
         },
@@ -363742,30 +369224,30 @@ export const patchAccountsAccountIdTunnelsTunnelIdHostnamesHostnameIdRoute = cre
           schema: { $ref: '#/components/schemas/tunnel_tunnel_id-2' },
         },
       }),
-      hostname_id: TunnelTunnelHostnameIdSchema.openapi({
+      hostname_id: TunnelHostnameRecordIdSchema.openapi({
         param: {
           name: 'hostname_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/tunnel_tunnel_hostname_id' },
+          schema: { $ref: '#/components/schemas/tunnel_hostname_record_id' },
         },
       }),
     }),
     body: {
-      content: { 'application/json': { schema: TunnelPatchTunnelHostnameBodySchema } },
+      content: { 'application/json': { schema: TunnelPatchHostnameRecordBodySchema } },
       required: true,
     },
   },
   responses: {
     200: {
       description: 'Update tunnel hostname response',
-      content: { 'application/json': { schema: TunnelTunnelHostnameResponseSingleSchema } },
+      content: { 'application/json': { schema: TunnelHostnameRecordResponseSingleSchema } },
     },
     '4XX': {
       description: 'Update tunnel hostname response failure',
       content: {
         'application/json': {
-          schema: TunnelTunnelHostnameResponseSingleSchema.and(
+          schema: TunnelHostnameRecordResponseSingleSchema.and(
             TunnelApiResponseCommonFailureSchema,
           ),
         },
@@ -364318,14 +369800,12 @@ export const postAccountsAccountIdUrlscannerScanRoute = createRoute({
                   'BW',
                   'BY',
                   'CA',
-                  'CD',
                   'CH',
                   'CI',
                   'CL',
                   'CM',
                   'CO',
                   'CR',
-                  'CW',
                   'CY',
                   'CZ',
                   'DE',
@@ -364342,17 +369822,14 @@ export const postAccountsAccountIdUrlscannerScanRoute = createRoute({
                   'FJ',
                   'FR',
                   'GB',
-                  'GD',
                   'GE',
                   'GH',
                   'GR',
                   'GT',
-                  'GU',
                   'GY',
                   'HK',
                   'HN',
                   'HR',
-                  'HT',
                   'HU',
                   'ID',
                   'IE',
@@ -364373,21 +369850,17 @@ export const postAccountsAccountIdUrlscannerScanRoute = createRoute({
                   'LA',
                   'LB',
                   'LK',
-                  'LR',
                   'LT',
                   'LU',
                   'LV',
-                  'MA',
                   'MD',
                   'MG',
                   'MK',
-                  'MM',
                   'MN',
                   'MO',
                   'MT',
                   'MU',
                   'MV',
-                  'MW',
                   'MX',
                   'MY',
                   'MZ',
@@ -364423,7 +369896,6 @@ export const postAccountsAccountIdUrlscannerScanRoute = createRoute({
                   'SN',
                   'SR',
                   'TH',
-                  'TJ',
                   'TN',
                   'TR',
                   'TT',
@@ -364432,7 +369904,6 @@ export const postAccountsAccountIdUrlscannerScanRoute = createRoute({
                   'UA',
                   'UG',
                   'US',
-                  'UZ',
                   'VN',
                   'ZA',
                   'ZM',
@@ -369221,14 +374692,12 @@ export const postAccountsAccountIdUrlscannerV2ScanRoute = createRoute({
                   'BW',
                   'BY',
                   'CA',
-                  'CD',
                   'CH',
                   'CI',
                   'CL',
                   'CM',
                   'CO',
                   'CR',
-                  'CW',
                   'CY',
                   'CZ',
                   'DE',
@@ -369245,17 +374714,14 @@ export const postAccountsAccountIdUrlscannerV2ScanRoute = createRoute({
                   'FJ',
                   'FR',
                   'GB',
-                  'GD',
                   'GE',
                   'GH',
                   'GR',
                   'GT',
-                  'GU',
                   'GY',
                   'HK',
                   'HN',
                   'HR',
-                  'HT',
                   'HU',
                   'ID',
                   'IE',
@@ -369276,21 +374742,17 @@ export const postAccountsAccountIdUrlscannerV2ScanRoute = createRoute({
                   'LA',
                   'LB',
                   'LK',
-                  'LR',
                   'LT',
                   'LU',
                   'LV',
-                  'MA',
                   'MD',
                   'MG',
                   'MK',
-                  'MM',
                   'MN',
                   'MO',
                   'MT',
                   'MU',
                   'MV',
-                  'MW',
                   'MX',
                   'MY',
                   'MZ',
@@ -369326,7 +374788,6 @@ export const postAccountsAccountIdUrlscannerV2ScanRoute = createRoute({
                   'SN',
                   'SR',
                   'TH',
-                  'TJ',
                   'TN',
                   'TR',
                   'TT',
@@ -369335,7 +374796,6 @@ export const postAccountsAccountIdUrlscannerV2ScanRoute = createRoute({
                   'UA',
                   'UG',
                   'US',
-                  'UZ',
                   'VN',
                   'ZA',
                   'ZM',
@@ -373498,25 +378958,14 @@ export const getAccountsAccountIdWorkersDispatchNamespacesDispatchNamespaceScrip
       200: {
         description: 'Get script content.',
         content: {
-          'application/javascript': {
+          '*/*': {
             schema: z
-              .string()
+              .file()
               .openapi({
-                description: 'The script of a Worker in service worker syntax.',
-                example:
-                  "addEventListener('fetch', (event) => event.respondWith(new Response('Hello, world!')))",
-              }),
-          },
-          'multipart/form-data': {
-            schema: z
-              .record(z.string(), z.file().openapi({ type: 'string', format: 'binary' }))
-              .openapi({
+                type: 'string',
+                format: 'binary',
                 description:
-                  'The modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.',
-                example: {
-                  'worker.js':
-                    'export default {\n  async fetch(request, env, ctx) {\n    return new Response("Hello, world!");\n  }\n};\n',
-                },
+                  'The raw script content. The `Content-Type` response header identifies the format:\n\n- `multipart/form-data`: the modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.\n- `application/javascript`: the script of a Worker in service worker syntax.',
               }),
           },
         },
@@ -377412,6 +382861,157 @@ export const postAccountsAccountIdWorkersObservabilityDestinationsRoute = create
               errors: z.array(
                 z
                   .object({ detail: z.string().exactOptional(), message: z.literal('Forbidden') })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z.object({ message: z.string() }).openapi({ required: ['message'] }),
+              ),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['errors', 'success', 'messages'] }),
+        },
+      },
+    },
+    500: {
+      description: 'Internal error',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    detail: z.string().exactOptional(),
+                    message: z.literal('Internal error'),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z.object({ message: z.string() }).openapi({ required: ['message'] }),
+              ),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['errors', 'success', 'messages'] }),
+        },
+      },
+    },
+  },
+})
+
+export const getAccountsAccountIdWorkersObservabilityDestinationsSlugRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/workers/observability/destinations/{slug}',
+  tags: ['Destinations'],
+  summary: 'Get Destination',
+  description: 'Get a Workers Observability Telemetry Destination.',
+  operationId: 'destination.get',
+  request: {
+    params: z.object({
+      account_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            description: 'Your Cloudflare account ID.',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      slug: z
+        .string()
+        .openapi({
+          param: {
+            name: 'slug',
+            in: 'path',
+            description: "The destination's slug, which is its name.",
+            required: true,
+            schema: { description: "The destination's slug, which is its name.", type: 'string' },
+          },
+          description: "The destination's slug, which is its name.",
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful request',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(z.object({ message: z.string() }).openapi({ required: ['message'] })),
+              messages: z.array(
+                z
+                  .object({ message: z.literal('Successful request') })
+                  .openapi({ required: ['message'] }),
+              ),
+              result: z
+                .object({
+                  configuration: z
+                    .object({
+                      headers: z.record(z.string(), z.string().nullable()),
+                      jobStatus: z
+                        .object({
+                          error_message: z.string(),
+                          last_complete: z.string(),
+                          last_error: z.string(),
+                        })
+                        .openapi({ required: ['last_complete', 'last_error', 'error_message'] }),
+                      logpushDataset: z.union([
+                        z.literal('opentelemetry-traces'),
+                        z.literal('opentelemetry-logs'),
+                        z.literal('opentelemetry-metrics'),
+                      ]),
+                      type: z.literal('logpush'),
+                      url: z.string(),
+                    })
+                    .openapi({
+                      required: ['type', 'logpushDataset', 'url', 'headers', 'jobStatus'],
+                    }),
+                  enabled: z.boolean(),
+                  name: z.string().regex(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/),
+                  scripts: z.array(z.string()),
+                  slug: z.string(),
+                })
+                .openapi({ required: ['slug', 'name', 'enabled', 'configuration', 'scripts'] }),
+              success: z.literal(true),
+            })
+            .openapi({ required: ['messages', 'success', 'errors', 'result'] }),
+        },
+      },
+    },
+    401: {
+      description: 'Unauthorized',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({
+                    detail: z.string().exactOptional(),
+                    message: z.literal('Unauthorized'),
+                  })
+                  .openapi({ required: ['message'] }),
+              ),
+              messages: z.array(
+                z.object({ message: z.string() }).openapi({ required: ['message'] }),
+              ),
+              success: z.literal(false),
+            })
+            .openapi({ required: ['errors', 'success', 'messages'] }),
+        },
+      },
+    },
+    404: {
+      description: 'Not found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              errors: z.array(
+                z
+                  .object({ detail: z.string().exactOptional(), message: z.literal('Not found') })
                   .openapi({ required: ['message'] }),
               ),
               messages: z.array(
@@ -385439,25 +391039,14 @@ export const getAccountsAccountIdWorkersScriptsScriptNameContentV2Route = create
     200: {
       description: 'Fetch script content.',
       content: {
-        'application/javascript': {
+        '*/*': {
           schema: z
-            .string()
+            .file()
             .openapi({
-              description: 'The script of a Worker in service worker syntax.',
-              example:
-                "addEventListener('fetch', (event) => event.respondWith(new Response('Hello, world!')))",
-            }),
-        },
-        'multipart/form-data': {
-          schema: z
-            .record(z.string(), z.file().openapi({ type: 'string', format: 'binary' }))
-            .openapi({
+              type: 'string',
+              format: 'binary',
               description:
-                'The modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.',
-              example: {
-                'worker.js':
-                  'export default {\n  async fetch(request, env, ctx) {\n    return new Response("Hello, world!");\n  }\n};\n',
-              },
+                'The raw script content. The `Content-Type` response header identifies the format:\n\n- `multipart/form-data`: the modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.\n- `application/javascript`: the script of a Worker in service worker syntax.',
             }),
         },
       },
@@ -387796,7 +393385,7 @@ export const getAccountsAccountIdWorkersScriptsScriptNameVersionsRoute = createR
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int(),
+          z.int().min(1),
         )
         .default(1)
         .exactOptional()
@@ -387805,7 +393394,7 @@ export const getAccountsAccountIdWorkersScriptsScriptNameVersionsRoute = createR
             name: 'page',
             in: 'query',
             description: 'Current page.',
-            schema: { type: 'integer', default: 1 },
+            schema: { type: 'integer', default: 1, minimum: 1 },
             required: false,
           },
         }),
@@ -387817,15 +393406,16 @@ export const getAccountsAccountIdWorkersScriptsScriptNameVersionsRoute = createR
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int(),
+          z.int().min(1),
         )
+        .default(10)
         .exactOptional()
         .openapi({
           param: {
             name: 'per_page',
             in: 'query',
             description: 'Items per-page.',
-            schema: { type: 'integer' },
+            schema: { type: 'integer', default: 10, minimum: 1 },
             required: false,
           },
         }),
@@ -388005,25 +393595,14 @@ export const getAccountsAccountIdWorkersServicesServiceNameEnvironmentsEnvironme
       200: {
         description: 'Get script content.',
         content: {
-          'application/javascript': {
+          '*/*': {
             schema: z
-              .string()
+              .file()
               .openapi({
-                description: 'The script of a Worker in service worker syntax.',
-                example:
-                  "addEventListener('fetch', (event) => event.respondWith(new Response('Hello, world!')))",
-              }),
-          },
-          'multipart/form-data': {
-            schema: z
-              .record(z.string(), z.file().openapi({ type: 'string', format: 'binary' }))
-              .openapi({
+                type: 'string',
+                format: 'binary',
                 description:
-                  'The modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.',
-                example: {
-                  'worker.js':
-                    'export default {\n  async fetch(request, env, ctx) {\n    return new Response("Hello, world!");\n  }\n};\n',
-                },
+                  'The raw script content. The `Content-Type` response header identifies the format:\n\n- `multipart/form-data`: the modules of a Worker in ES module syntax, one part per module, and any source maps. The `cf-entrypoint` response header names the main module.\n- `application/javascript`: the script of a Worker in service worker syntax.',
               }),
           },
         },
@@ -390000,6 +395579,7 @@ export const postAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploym
                           .openapi({
                             description:
                               'Token provided upon successful upload of all files from a registered manifest.',
+                            'x-auditable': false,
                             'x-forge-sensitive': true,
                             'x-sensitive': true,
                           }),
@@ -390719,6 +396299,112 @@ export const deleteAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeplo
         description: 'Delete Preview Deployment failure.',
         content: { 'application/json': { schema: WorkersApiResponseCommonFailureSchema } },
       },
+    },
+    security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+  })
+
+export const postAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploymentsDeploymentIdProfileRoute =
+  createRoute({
+    method: 'post',
+    path: '/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}/profile',
+    tags: ['Worker Profiling'],
+    summary: 'Profile Preview Deployment',
+    description:
+      "Captures a CPU or heap profile from a recently active isolate running the specified Preview deployment. This endpoint requires the Worker Preview profiling feature to be enabled for the account. If the deployment's bundle is identical to another deployed Worker version in the account, the profile may be captured from an isolate running that version.",
+    operationId: 'profileWorkerPreviewDeployment',
+    request: {
+      params: z.object({
+        account_id: WorkersIdentifierSchema.openapi({
+          param: {
+            name: 'account_id',
+            in: 'path',
+            required: true,
+            schema: { $ref: '#/components/schemas/workers_identifier' },
+          },
+        }),
+        worker_id: z
+          .string()
+          .openapi({
+            param: {
+              name: 'worker_id',
+              in: 'path',
+              required: true,
+              schema: { description: 'Identifies the Worker by ID or name.', type: 'string' },
+            },
+            description: 'Identifies the Worker by ID or name.',
+          }),
+        preview_id: z
+          .string()
+          .openapi({
+            param: {
+              name: 'preview_id',
+              in: 'path',
+              required: true,
+              schema: {
+                description:
+                  'Identifier for the Preview, which can be ID, slug, or URL-encoded name.',
+                type: 'string',
+              },
+            },
+            description: 'Identifier for the Preview, which can be ID, slug, or URL-encoded name.',
+          }),
+        deployment_id: z
+          .string()
+          .openapi({
+            param: {
+              name: 'deployment_id',
+              in: 'path',
+              required: true,
+              schema: {
+                description:
+                  'Identifier for the deployment, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to select the most recently created deployment.',
+                type: 'string',
+              },
+            },
+            description:
+              'Identifier for the deployment, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to select the most recently created deployment.',
+          }),
+      }),
+      body: WorkersWorkerProfileRequestRequestBody,
+    },
+    responses: {
+      200: WorkersWorkerProfileResponse,
+      400: WorkersWorkerProfileBadRequestResponse,
+      401: WorkersErrorAuthResponse,
+      403: WorkersErrorAuthResponse,
+      404: {
+        description:
+          'The Worker, Preview, deployment, a recent execution location, or a loaded isolate was not found.',
+        content: { 'application/json': { schema: WorkersApiResponseCommonFailureSchema } },
+      },
+      429: {
+        description: 'The profiling request rate limit was exceeded.',
+        content: { 'application/json': { schema: WorkersApiResponseCommonFailureSchema } },
+        headers: z.object({
+          'Retry-After': z
+            .int()
+            .min(0)
+            .exactOptional()
+            .openapi({ param: { required: false } }),
+          'X-RateLimit-Limit': z
+            .int()
+            .min(0)
+            .exactOptional()
+            .openapi({ param: { required: false } }),
+          'X-RateLimit-Remaining': z
+            .int()
+            .min(0)
+            .exactOptional()
+            .openapi({ param: { required: false } }),
+          'X-RateLimit-Reset': z
+            .int()
+            .min(0)
+            .exactOptional()
+            .openapi({ param: { required: false } }),
+        }),
+      },
+      500: WorkersErrorInternalServerResponse,
+      503: WorkersWorkerProfileUnavailableResponse,
     },
     security: [{ api_token: [] }, { api_email: [], api_key: [] }],
   })
@@ -395312,7 +400998,10 @@ export const getAccountsAccountIdWorkflowsWorkflowNameInstancesInstanceIdSubscri
                     .openapi({ required: ['code', 'message'] }),
                 ),
                 result: z
-                  .object({ token: z.string(), websocketUrl: z.string() })
+                  .object({
+                    token: z.string().openapi({ 'x-auditable': false }),
+                    websocketUrl: z.string(),
+                  })
                   .openapi({ required: ['token', 'websocketUrl'] }),
                 result_info: z
                   .object({
@@ -397578,34 +403267,20 @@ export const getAccountsAccountIdZtRiskScoringBehaviorsRoute = createRoute({
   tags: ['Zero Trust Risk Scoring'],
   summary: 'Get all behaviors and associated configuration',
   description:
-    'Retrieves configured risk score behaviors that define how user actions affect their overall risk score.',
+    'Gets all risk behaviors for an account and their configuration. The response omits a disabled\nbehavior when the account does not have the gates or entitlements for that behavior.\n',
   operationId: 'dlp-risk-score-behaviors-get',
-  request: {
-    params: z.object({
-      account_id: z
-        .string()
-        .openapi({
-          param: { name: 'account_id', in: 'path', required: true, schema: { type: 'string' } },
-        }),
-    }),
-  },
+  request: { params: z.object({ account_id: RiskScoringAccountIdParamsSchema }) },
   responses: {
     200: {
-      description: 'Risk scoring behaviors.',
-      content: {
-        'application/json': {
-          schema: DlpApiResponseSingleSchema.and(
-            z.object({ result: DlpBehaviorsSchema.exactOptional() }).openapi({ required: [] }),
-          ),
-        },
-      },
+      description: 'Risk behaviors for the account.',
+      content: { 'application/json': { schema: RiskScoringBehaviorsResponseSchema } },
     },
     '4XX': {
-      description: 'Failed to get risk scoring behaviors.',
-      content: { 'application/json': { schema: DlpApiResponseCommonFailureSchema } },
+      description: 'Failed to get risk behaviors.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
     },
   },
-  security: [{ api_email: [], api_key: [], api_token: [] }],
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
 export const putAccountsAccountIdZtRiskScoringBehaviorsRoute = createRoute({
@@ -397614,47 +403289,134 @@ export const putAccountsAccountIdZtRiskScoringBehaviorsRoute = createRoute({
   tags: ['Zero Trust Risk Scoring'],
   summary: 'Update configuration for risk behaviors',
   description:
-    'Updates risk score behavior configurations, defining weights and thresholds for risk calculation.',
+    'Updates the configuration of one or more risk behaviors for an account. The server skips an\nunknown behavior, and a behavior that the account does not have the gates or entitlements for.\nThe response contains all behaviors for the account.\n',
   operationId: 'dlp-risk-score-behaviors-put',
   request: {
-    params: z.object({
-      account_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'account_id',
-            in: 'path',
-            description: 'Account ID.',
-            required: true,
-            schema: { type: 'string' },
-          },
-        }),
-    }),
+    params: z.object({ account_id: RiskScoringAccountIdParamsSchema }),
     body: {
-      description: 'Behaviors.',
-      content: { 'application/json': { schema: DlpUpdateBehaviorsSchema } },
+      content: { 'application/json': { schema: RiskScoringUpdateBehaviorsSchema } },
       required: true,
     },
   },
   responses: {
     200: {
-      description: 'Dataset created successfully.',
-      content: {
-        'application/json': {
-          schema: DlpApiResponseSingleSchema.and(
-            z
-              .object({ result: DlpUpdateBehaviorsSchema.exactOptional() })
-              .openapi({ required: [] }),
-          ),
-        },
-      },
+      description: 'Risk behaviors for the account after the update.',
+      content: { 'application/json': { schema: RiskScoringBehaviorsResponseSchema } },
     },
     '4XX': {
-      description: 'Dataset creation failed.',
-      content: { 'application/json': { schema: DlpApiResponseCommonFailureSchema } },
+      description: 'Failed to update risk behaviors.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
     },
   },
-  security: [{ api_email: [], api_key: [], api_token: [] }],
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdZtRiskScoringBehaviorsHighDlpRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp',
+  tags: ['Zero Trust Risk Scoring'],
+  summary: 'Get the high_dlp risk behavior',
+  description:
+    'Gets the high_dlp risk behavior and its DLP configuration. Returns 404 when the behavior is\ndisabled and the account does not have the gates or entitlements for it.\n',
+  operationId: 'dlp-risk-score-behaviors-high-dlp-get',
+  request: { params: z.object({ account_id: RiskScoringAccountIdParamsSchema }) },
+  responses: {
+    200: {
+      description: 'The high_dlp risk behavior.',
+      content: { 'application/json': { schema: RiskScoringHighDlpBehaviorResponseSchema } },
+    },
+    '4XX': {
+      description: 'Failed to get the high_dlp risk behavior.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const putAccountsAccountIdZtRiskScoringBehaviorsHighDlpRoute = createRoute({
+  method: 'put',
+  path: '/accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp',
+  tags: ['Zero Trust Risk Scoring'],
+  summary: 'Update the high_dlp risk behavior',
+  description:
+    'Updates the high_dlp risk behavior and its DLP configuration. Returns 404 when the account does\nnot have the gates or entitlements for the behavior.\n',
+  operationId: 'dlp-risk-score-behaviors-high-dlp-put',
+  request: {
+    params: z.object({ account_id: RiskScoringAccountIdParamsSchema }),
+    body: {
+      content: { 'application/json': { schema: RiskScoringUpdateHighDlpBehaviorSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'The high_dlp risk behavior after the update.',
+      content: { 'application/json': { schema: RiskScoringHighDlpBehaviorResponseSchema } },
+    },
+    '4XX': {
+      description: 'Failed to update the high_dlp risk behavior.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/zt_risk_scoring/behaviors/{behavior_id}',
+  tags: ['Zero Trust Risk Scoring'],
+  summary: 'Get a risk behavior',
+  description:
+    'Gets one risk behavior that has no additional configuration. Returns 404 when the behavior is\ndisabled and the account does not have the gates or entitlements for it.\n',
+  operationId: 'dlp-risk-score-behavior-get',
+  request: {
+    params: z.object({
+      account_id: RiskScoringAccountIdParamsSchema,
+      behavior_id: RiskScoringBehaviorIdParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'The risk behavior.',
+      content: { 'application/json': { schema: RiskScoringBehaviorResponseSchema } },
+    },
+    '4XX': {
+      description: 'Failed to get the risk behavior.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const putAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdRoute = createRoute({
+  method: 'put',
+  path: '/accounts/{account_id}/zt_risk_scoring/behaviors/{behavior_id}',
+  tags: ['Zero Trust Risk Scoring'],
+  summary: 'Update a risk behavior',
+  description:
+    'Updates one risk behavior that has no additional configuration. Returns 404 when the account\ndoes not have the gates or entitlements for the behavior.\n',
+  operationId: 'dlp-risk-score-behavior-put',
+  request: {
+    params: z.object({
+      account_id: RiskScoringAccountIdParamsSchema,
+      behavior_id: RiskScoringBehaviorIdParamsSchema,
+    }),
+    body: {
+      content: { 'application/json': { schema: RiskScoringUpdateBehaviorSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'The risk behavior after the update.',
+      content: { 'application/json': { schema: RiskScoringBehaviorResponseSchema } },
+    },
+    '4XX': {
+      description: 'Failed to update the risk behavior.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
 export const getAccountsAccountIdZtRiskScoringIntegrationsRoute = createRoute({
@@ -397930,34 +403692,44 @@ export const getAccountsAccountIdZtRiskScoringSummaryRoute = createRoute({
   tags: ['Zero Trust Risk Scoring'],
   summary: 'Get risk score info for all users in the account',
   description:
-    'Gets an aggregate summary of risk scores across the account, including distribution and trends.',
+    'Gets the users in an account that have risk events, with the highest risk level, the event\ncount, and the time of the last event for each user. The server reads risk events from at most\n180 days before the current time, and after the last reset of each user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n',
   operationId: 'dlp-risk-score-summary-get',
   request: {
-    params: z.object({
-      account_id: z
-        .string()
+    params: z.object({ account_id: RiskScoringAccountIdParamsSchema }),
+    query: z.object({
+      page: RiskScoringPageParamsSchema,
+      per_page: RiskScoringPerPageParamsSchema,
+      order_by: z
+        .enum(['last_event', 'event_count', 'max_risk_level'])
+        .default('last_event')
+        .exactOptional()
         .openapi({
-          param: { name: 'account_id', in: 'path', required: true, schema: { type: 'string' } },
+          param: {
+            name: 'order_by',
+            in: 'query',
+            description: 'Field to sort the users by.',
+            schema: {
+              type: 'string',
+              default: 'last_event',
+              enum: ['last_event', 'event_count', 'max_risk_level'],
+            },
+            required: false,
+          },
         }),
+      direction: RiskScoringDirectionParamsSchema,
     }),
   },
   responses: {
     200: {
-      description: 'Risk score for all users in the account.',
-      content: {
-        'application/json': {
-          schema: DlpApiResponseCollectionSchema.and(
-            z.object({ result: DlpRiskSummarySchema.exactOptional() }).openapi({ required: [] }),
-          ),
-        },
-      },
+      description: 'Risk score summary for the account.',
+      content: { 'application/json': { schema: RiskScoringRiskSummaryResponseSchema } },
     },
     '4XX': {
-      description: 'Failed to get risk scores.',
-      content: { 'application/json': { schema: DlpApiResponseCommonFailureSchema } },
+      description: 'Failed to get the risk score summary.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
     },
   },
-  security: [{ api_email: [], api_key: [], api_token: [] }],
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
 export const getAccountsAccountIdZtRiskScoringUserIdRoute = createRoute({
@@ -397966,44 +403738,150 @@ export const getAccountsAccountIdZtRiskScoringUserIdRoute = createRoute({
   tags: ['Zero Trust Risk Scoring'],
   summary: 'Get risk event/score information for a specific user',
   description:
-    'Retrieves the detailed risk score breakdown for a specific user, including contributing factors.',
+    'Gets the risk level, the last reset time, and the risk events of one user. The server reads\nrisk events from at most 180 days before the current time, and after the last reset of the user.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n',
   operationId: 'dlp-risk-score-summary-get-for-user',
   request: {
     params: z.object({
-      account_id: z
+      account_id: RiskScoringAccountIdParamsSchema,
+      user_id: RiskScoringUserIdParamsSchema,
+    }),
+    query: z.object({
+      'timestamp.between': z
         .string()
-        .openapi({
-          param: { name: 'account_id', in: 'path', required: true, schema: { type: 'string' } },
-        }),
-      user_id: z
-        .uuid()
+        .exactOptional()
         .openapi({
           param: {
-            name: 'user_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', format: 'uuid' },
+            name: 'timestamp.between',
+            in: 'query',
+            description:
+              'Time range as <start_seconds>:<end_seconds> in Unix epoch seconds. The start must be before\nthe end.\n',
+            schema: { type: 'string', example: '1790812800:1790899200' },
+            required: false,
+          },
+          example: '1790812800:1790899200',
+        }),
+      time_zone: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'time_zone',
+            in: 'query',
+            description:
+              'IANA time zone name. The server validates the value. The value does not change the response.',
+            schema: { type: 'string', example: 'America/Chicago' },
+            required: false,
+          },
+          example: 'America/Chicago',
+        }),
+      page: RiskScoringPageParamsSchema,
+      per_page: RiskScoringPerPageParamsSchema,
+      order_by: z
+        .enum(['timestamp', 'risk_level'])
+        .default('timestamp')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'order_by',
+            in: 'query',
+            description: 'Field to sort the events by.',
+            schema: { type: 'string', default: 'timestamp', enum: ['timestamp', 'risk_level'] },
+            required: false,
+          },
+        }),
+      direction: RiskScoringDirectionParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Risk events for the user.',
+      content: { 'application/json': { schema: RiskScoringRiskEventsResponseSchema } },
+    },
+    '4XX': {
+      description: 'Failed to get the risk events for the user.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountsAccountIdZtRiskScoringUserIdEventClustersRoute = createRoute({
+  method: 'get',
+  path: '/accounts/{account_id}/zt_risk_scoring/{user_id}/event_clusters',
+  tags: ['Zero Trust Risk Scoring'],
+  summary: 'List risk event clusters for a specific user',
+  description:
+    'Lists the risk events of one user, grouped by calendar day in the requested time zone. Each\ncluster contains at most 25 events, oldest first. The time range is at most 30 days. The server\nreads risk events from at most 180 days before the current time.\nReturns 404 when the request reaches a server outside of the configured region of the account.\n',
+  operationId: 'dlp-risk-score-event-clusters-list-for-user',
+  request: {
+    params: z.object({
+      account_id: RiskScoringAccountIdParamsSchema,
+      user_id: RiskScoringUserIdParamsSchema,
+    }),
+    query: z.object({
+      'timestamp.between': z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'timestamp.between',
+            in: 'query',
+            description:
+              'Time range as <start_seconds>:<end_seconds> in Unix epoch seconds. The default is the last\n7 days. The server returns 400 when the range is longer than 30 days.\n',
+            schema: { type: 'string', example: '1789707600:1790312400' },
+            required: false,
+          },
+          example: '1789707600:1790312400',
+        }),
+      time_zone: z
+        .string()
+        .default('UTC')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'time_zone',
+            in: 'query',
+            description: 'IANA time zone name that sets the calendar day of each cluster.',
+            schema: { type: 'string', example: 'America/Chicago', default: 'UTC' },
+            required: false,
+          },
+          example: 'America/Chicago',
+        }),
+      page: RiskScoringPageParamsSchema,
+      per_page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(10),
+        )
+        .default(10)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'per_page',
+            in: 'query',
+            description: 'Number of clusters per page. The server uses 10 for a larger value.',
+            schema: { type: 'integer', default: 10, maximum: 10, minimum: 1 },
+            required: false,
           },
         }),
     }),
   },
   responses: {
     200: {
-      description: 'Risk events.',
-      content: {
-        'application/json': {
-          schema: DlpApiResponseCollectionSchema.and(
-            z.object({ result: DlpRiskEventsSchema.exactOptional() }).openapi({ required: [] }),
-          ),
-        },
-      },
+      description: 'Risk event clusters for the user.',
+      content: { 'application/json': { schema: RiskScoringRiskEventClustersResponseSchema } },
     },
     '4XX': {
-      description: 'Failed to get risk events.',
-      content: { 'application/json': { schema: DlpApiResponseCommonFailureSchema } },
+      description: 'Failed to get the risk event clusters for the user.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
     },
   },
-  security: [{ api_email: [], api_key: [], api_token: [] }],
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
 export const postAccountsAccountIdZtRiskScoringUserIdResetRoute = createRoute({
@@ -398011,44 +403889,26 @@ export const postAccountsAccountIdZtRiskScoringUserIdResetRoute = createRoute({
   path: '/accounts/{account_id}/zt_risk_scoring/{user_id}/reset',
   tags: ['Zero Trust Risk Scoring'],
   summary: 'Clear the risk score for a particular user',
-  description: 'Resets risk scores for specified users, clearing their accumulated risk history.',
+  description:
+    'Resets the risk score of one user. Risk events before the reset do not count toward the score\nof the user.\n',
   operationId: 'dlp-risk-score-reset-post',
   request: {
     params: z.object({
-      account_id: z
-        .string()
-        .openapi({
-          param: { name: 'account_id', in: 'path', required: true, schema: { type: 'string' } },
-        }),
-      user_id: z
-        .uuid()
-        .openapi({
-          param: {
-            name: 'user_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', format: 'uuid' },
-          },
-        }),
+      account_id: RiskScoringAccountIdParamsSchema,
+      user_id: RiskScoringUserIdParamsSchema,
     }),
   },
   responses: {
     200: {
-      description: 'Dataset created successfully.',
-      content: {
-        'application/json': {
-          schema: DlpApiResponseSingleSchema.and(
-            z.object({ result: DlpEmptySchema.exactOptional() }).openapi({ required: [] }),
-          ),
-        },
-      },
+      description: 'The risk score of the user is reset. The result is null.',
+      content: { 'application/json': { schema: RiskScoringEmptyResponseSchema } },
     },
     '4XX': {
-      description: 'Dataset creation failed.',
-      content: { 'application/json': { schema: DlpApiResponseCommonFailureSchema } },
+      description: 'Failed to reset the risk score of the user.',
+      content: { 'application/json': { schema: RiskScoringApiResponseCommonFailureSchema } },
     },
   },
-  security: [{ api_email: [], api_key: [], api_token: [] }],
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
 export const getAnalyticsSqlRoute = createRoute({
@@ -399833,16 +405693,16 @@ export const getOrganizationsRoute = createRoute({
   operationId: 'Organization_listOrganizations',
   request: {
     query: z.object({
-      id: OrganizationsApiOrganizationListFiltersIdParamsSchema,
-      name: OrganizationsApiOrganizationListFiltersNameParamsSchema,
-      'name.startsWith': OrganizationsApiOrganizationListFiltersNameStartsWithParamsSchema,
-      'name.endsWith': OrganizationsApiOrganizationListFiltersNameEndsWithParamsSchema,
-      'name.contains': OrganizationsApiOrganizationListFiltersNameContainsParamsSchema,
-      'containing.account': OrganizationsApiOrganizationListFiltersContainingAccountParamsSchema,
-      'containing.user': OrganizationsApiOrganizationListFiltersContainingUserParamsSchema,
+      id: OrganizationsOrganizationListFiltersIdParamsSchema,
+      name: OrganizationsOrganizationListFiltersNameParamsSchema,
+      'name.startsWith': OrganizationsOrganizationListFiltersNameStartsWithParamsSchema,
+      'name.endsWith': OrganizationsOrganizationListFiltersNameEndsWithParamsSchema,
+      'name.contains': OrganizationsOrganizationListFiltersNameContainsParamsSchema,
+      'containing.account': OrganizationsOrganizationListFiltersContainingAccountParamsSchema,
+      'containing.user': OrganizationsOrganizationListFiltersContainingUserParamsSchema,
       'containing.organization':
-        OrganizationsApiOrganizationListFiltersContainingOrganizationParamsSchema,
-      'parent.id': OrganizationsApiOrganizationListFiltersParentIdParamsSchema,
+        OrganizationsOrganizationListFiltersContainingOrganizationParamsSchema,
+      'parent.id': OrganizationsOrganizationListFiltersParentIdParamsSchema,
       'member.email': z
         .string()
         .exactOptional()
@@ -399884,8 +405744,8 @@ export const getOrganizationsRoute = createRoute({
             required: false,
           },
         }),
-      page_token: OrganizationsApiPageTokenParamsPageTokenParamsSchema,
-      page_size: OrganizationsApiPageTokenParamsPageSizeParamsSchema,
+      page_token: OrganizationsPageTokenParamsPageTokenParamsSchema,
+      page_size: OrganizationsPageTokenParamsPageSizeParamsSchema,
     }),
   },
   responses: {
@@ -399896,9 +405756,9 @@ export const getOrganizationsRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: z.array(OrganizationsApiOrganizationSchema),
-              result_info: OrganizationsApiPageTokenResultInfoSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: z.array(OrganizationsOrganizationSchema),
+              result_info: OrganizationsPageTokenResultInfoSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result', 'result_info'] }),
@@ -399907,11 +405767,11 @@ export const getOrganizationsRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
@@ -399927,7 +405787,7 @@ export const postOrganizationsRoute = createRoute({
   operationId: 'Organizations_createUserOrganization',
   request: {
     body: {
-      content: { 'application/json': { schema: OrganizationsApiCreateOrganizationRequestSchema } },
+      content: { 'application/json': { schema: OrganizationsCreateOrganizationRequestSchema } },
       required: true,
     },
   },
@@ -399939,8 +405799,8 @@ export const postOrganizationsRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiOrganizationSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsOrganizationSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -399949,11 +405809,11 @@ export const postOrganizationsRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
@@ -399968,13 +405828,13 @@ export const getOrganizationsOrganizationIdRoute = createRoute({
   operationId: 'Organizations_retrieve',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           description: 'The ID of the organization to retrieve.',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
@@ -399987,8 +405847,8 @@ export const getOrganizationsOrganizationIdRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiOrganizationSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsOrganizationSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -399997,11 +405857,11 @@ export const getOrganizationsOrganizationIdRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -400017,19 +405877,19 @@ export const putOrganizationsOrganizationIdRoute = createRoute({
   operationId: 'Organizations_modify',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           description: 'The ID of the organization to modify.',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
     body: {
       description: 'The Organization fields to update or verify.',
-      content: { 'application/json': { schema: OrganizationsApiModifyOrganizationRequestSchema } },
+      content: { 'application/json': { schema: OrganizationsModifyOrganizationRequestSchema } },
       required: true,
     },
   },
@@ -400041,8 +405901,8 @@ export const putOrganizationsOrganizationIdRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiOrganizationSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsOrganizationSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -400051,11 +405911,11 @@ export const putOrganizationsOrganizationIdRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -400071,13 +405931,13 @@ export const deleteOrganizationsOrganizationIdRoute = createRoute({
   operationId: 'Organizations_delete',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           description: 'The ID of the organization to delete.',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
@@ -400090,8 +405950,8 @@ export const deleteOrganizationsOrganizationIdRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiDeleteOrganizationResultSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsDeleteOrganizationResultSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -400100,11 +405960,11 @@ export const deleteOrganizationsOrganizationIdRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -400135,13 +405995,13 @@ export const getOrganizationsOrganizationIdAccountsRoute = createRoute({
         }),
     }),
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           description: 'The ID of the organization to retrieve a list of accounts for.',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
@@ -400331,8 +406191,8 @@ export const getOrganizationsOrganizationIdAccountsRoute = createRoute({
             required: false,
           },
         }),
-      page_token: OrganizationsApiPageTokenParamsPageTokenParamsSchema,
-      page_size: OrganizationsApiPageTokenParamsPageSizeParamsSchema,
+      page_token: OrganizationsPageTokenParamsPageTokenParamsSchema,
+      page_size: OrganizationsPageTokenParamsPageSizeParamsSchema,
     }),
   },
   responses: {
@@ -400343,11 +406203,11 @@ export const getOrganizationsOrganizationIdAccountsRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
+              messages: z.array(OrganizationsV4MessageSchema),
               result: z.array(
-                z.union([OrganizationsApiAccountSchema, OrganizationsApiLegacyAccountSchema]),
+                z.union([OrganizationsAccountSchema, OrganizationsLegacyAccountSchema]),
               ),
-              result_info: OrganizationsApiPageTokenResultInfoSchema,
+              result_info: OrganizationsPageTokenResultInfoSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result', 'result_info'] }),
@@ -400356,11 +406216,11 @@ export const getOrganizationsOrganizationIdAccountsRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -400404,13 +406264,13 @@ export const putOrganizationsOrganizationIdInvitesMemberCodeRoute = createRoute(
   operationId: 'Organizations_handleOrganizationInvite',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           description: 'The ID of the organization associated with the invitation.',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
       member_code: z
@@ -400429,7 +406289,7 @@ export const putOrganizationsOrganizationIdInvitesMemberCodeRoute = createRoute(
       description:
         'The invitation action. Use `accept` to join the organization or `reject` to decline the invitation.',
       content: {
-        'application/json': { schema: OrganizationsApiHandleOrganizationInviteRequestSchema },
+        'application/json': { schema: OrganizationsHandleOrganizationInviteRequestSchema },
       },
       required: true,
     },
@@ -400442,8 +406302,8 @@ export const putOrganizationsOrganizationIdInvitesMemberCodeRoute = createRoute(
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiOrganizationInviteMemberSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsOrganizationInviteMemberSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -400452,11 +406312,11 @@ export const putOrganizationsOrganizationIdInvitesMemberCodeRoute = createRoute(
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
@@ -401554,12 +407414,12 @@ export const getOrganizationsOrganizationIdMembersRoute = createRoute({
   operationId: 'Members_list',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
@@ -401640,8 +407500,8 @@ export const getOrganizationsOrganizationIdMembersRoute = createRoute({
             required: false,
           },
         }),
-      page_token: OrganizationsApiPageTokenParamsPageTokenParamsSchema,
-      page_size: OrganizationsApiPageTokenParamsPageSizeParamsSchema,
+      page_token: OrganizationsPageTokenParamsPageTokenParamsSchema,
+      page_size: OrganizationsPageTokenParamsPageSizeParamsSchema,
     }),
   },
   responses: {
@@ -401652,9 +407512,9 @@ export const getOrganizationsOrganizationIdMembersRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: z.array(OrganizationsApiMemberSchema),
-              result_info: OrganizationsApiPageTokenResultInfoSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: z.array(OrganizationsMemberSchema),
+              result_info: OrganizationsPageTokenResultInfoSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result', 'result_info'] }),
@@ -401663,11 +407523,11 @@ export const getOrganizationsOrganizationIdMembersRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -401682,17 +407542,17 @@ export const postOrganizationsOrganizationIdMembersRoute = createRoute({
   operationId: 'Members_create',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
     body: {
-      content: { 'application/json': { schema: OrganizationsApiCreateMemberRequestSchema } },
+      content: { 'application/json': { schema: OrganizationsCreateMemberRequestSchema } },
       required: true,
     },
   },
@@ -401704,8 +407564,8 @@ export const postOrganizationsOrganizationIdMembersRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiMemberSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsMemberSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -401714,11 +407574,11 @@ export const postOrganizationsOrganizationIdMembersRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -401733,20 +407593,20 @@ export const getOrganizationsOrganizationIdMembersMemberIdRoute = createRoute({
   operationId: 'Members_retrieve',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
-      member_id: OrganizationsApiMemberIDSchema.openapi({
+      member_id: OrganizationsMemberIDSchema.openapi({
         param: {
           name: 'member_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_MemberID' },
+          schema: { $ref: '#/components/schemas/organizations_MemberID' },
         },
       }),
     }),
@@ -401759,8 +407619,8 @@ export const getOrganizationsOrganizationIdMembersMemberIdRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiMemberSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsMemberSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -401769,11 +407629,11 @@ export const getOrganizationsOrganizationIdMembersMemberIdRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -401788,20 +407648,20 @@ export const deleteOrganizationsOrganizationIdMembersMemberIdRoute = createRoute
   operationId: 'Members_delete',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
-      member_id: OrganizationsApiMemberIDSchema.openapi({
+      member_id: OrganizationsMemberIDSchema.openapi({
         param: {
           name: 'member_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_MemberID' },
+          schema: { $ref: '#/components/schemas/organizations_MemberID' },
         },
       }),
     }),
@@ -401814,8 +407674,8 @@ export const deleteOrganizationsOrganizationIdMembersMemberIdRoute = createRoute
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: OrganizationsApiDeleteOrganizationMemberResultSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: OrganizationsDeleteOrganizationMemberResultSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -401824,11 +407684,11 @@ export const deleteOrganizationsOrganizationIdMembersMemberIdRoute = createRoute
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -401843,17 +407703,17 @@ export const postOrganizationsOrganizationIdMembersBatchCreateRoute = createRout
   operationId: 'Members_batchCreate',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
     body: {
-      content: { 'application/json': { schema: OrganizationsApiBatchCreateMembersRequestSchema } },
+      content: { 'application/json': { schema: OrganizationsBatchCreateMembersRequestSchema } },
       required: true,
     },
   },
@@ -401865,8 +407725,8 @@ export const postOrganizationsOrganizationIdMembersBatchCreateRoute = createRout
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: z.array(OrganizationsApiMemberSchema),
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: z.array(OrganizationsMemberSchema),
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -401875,11 +407735,11 @@ export const postOrganizationsOrganizationIdMembersBatchCreateRoute = createRout
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -401895,13 +407755,13 @@ export const getOrganizationsOrganizationIdProfileRoute = createRoute({
   operationId: 'Organizations_getProfile',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           description: 'The ID of the organization to retrieve a profile for.',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
@@ -401909,15 +407769,15 @@ export const getOrganizationsOrganizationIdProfileRoute = createRoute({
   responses: {
     200: {
       description: 'The request has succeeded.',
-      content: { 'application/json': { schema: OrganizationsApiProfileResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsProfileResponseSchema } },
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -401933,17 +407793,17 @@ export const putOrganizationsOrganizationIdProfileRoute = createRoute({
   operationId: 'Organizations_modifyProfile',
   request: {
     params: z.object({
-      organization_id: OrganizationsApiOrganizationIDSchema.openapi({
+      organization_id: OrganizationsOrganizationIDSchema.openapi({
         param: {
           name: 'organization_id',
           in: 'path',
           required: true,
-          schema: { $ref: '#/components/schemas/organizations-api_OrganizationID' },
+          schema: { $ref: '#/components/schemas/organizations_OrganizationID' },
         },
       }),
     }),
     body: {
-      content: { 'application/json': { schema: OrganizationsApiModifyProfileRequestSchema } },
+      content: { 'application/json': { schema: OrganizationsModifyProfileRequestSchema } },
       required: true,
     },
   },
@@ -401953,11 +407813,11 @@ export const putOrganizationsOrganizationIdProfileRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -543174,8 +549034,8 @@ export const getTenantsTenantIdAccountsRoute = createRoute({
             required: false,
           },
         }),
-      page_token: OrganizationsApiPageTokenParamsPageTokenParamsSchema,
-      page_size: OrganizationsApiPageTokenParamsPageSizeParamsSchema,
+      page_token: OrganizationsPageTokenParamsPageTokenParamsSchema,
+      page_size: OrganizationsPageTokenParamsPageSizeParamsSchema,
     }),
   },
   responses: {
@@ -543186,9 +549046,9 @@ export const getTenantsTenantIdAccountsRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: z.array(OrganizationsApiLegacyAccountSchema),
-              result_info: OrganizationsApiPageTokenResultInfoSchema,
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: z.array(OrganizationsLegacyAccountSchema),
+              result_info: OrganizationsPageTokenResultInfoSchema,
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result', 'result_info'] }),
@@ -543197,11 +549057,11 @@ export const getTenantsTenantIdAccountsRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -546088,6 +551948,42 @@ export const postUserSubscriptionsRoute = createRoute({
   security: [{ api_email: [], api_key: [], api_token: [] }],
 })
 
+export const getUserSubscriptionsIdentifierRoute = createRoute({
+  method: 'get',
+  path: '/user/subscriptions/{identifier}',
+  tags: ['User Subscription'],
+  summary: 'Get User Subscription',
+  description: "Gets a user's subscription by identifier.",
+  operationId: 'user-subscription-get-user-subscription',
+  request: {
+    params: z.object({
+      identifier: BillSubsSchemasIdentifierSchema.openapi({
+        param: {
+          name: 'identifier',
+          in: 'path',
+          required: true,
+          schema: { $ref: '#/components/schemas/bill-subs_schemas-identifier' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Get User Subscription response.',
+      content: { 'application/json': { schema: BillSubsAccountSubscriptionResponseSingleSchema } },
+    },
+    404: {
+      description: 'Subscription not found.',
+      content: { 'application/json': { schema: BillSubsApiResponseCommonFailureSchema } },
+    },
+    '4XX': {
+      description: 'Get User Subscription response failure.',
+      content: { 'application/json': { schema: BillSubsApiResponseCommonFailureSchema } },
+    },
+  },
+  security: [{ api_email: [], api_key: [], api_token: [] }],
+})
+
 export const putUserSubscriptionsIdentifierRoute = createRoute({
   method: 'put',
   path: '/user/subscriptions/{identifier}',
@@ -546178,8 +552074,8 @@ export const getUserTenantsRoute = createRoute({
           schema: z
             .object({
               errors: z.array(z.looseObject({})).max(0),
-              messages: z.array(OrganizationsApiV4MessageSchema),
-              result: z.array(OrganizationsApiLegacyTenantSchema),
+              messages: z.array(OrganizationsV4MessageSchema),
+              result: z.array(OrganizationsLegacyTenantSchema),
               success: z.literal(true),
             })
             .openapi({ required: ['success', 'errors', 'messages', 'result'] }),
@@ -546188,11 +552084,11 @@ export const getUserTenantsRoute = createRoute({
     },
     '4XX': {
       description: 'The request failed due to a client error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
     '5XX': {
       description: 'The request failed due to a server error.',
-      content: { 'application/json': { schema: OrganizationsApiV4ErrorResponseSchema } },
+      content: { 'application/json': { schema: OrganizationsV4ErrorResponseSchema } },
     },
   },
   security: [{ api_email: [], api_key: [] }],
@@ -557467,7 +563363,7 @@ export const postZonesZoneIdDnsRecordsImportRoute = createRoute({
   tags: ['DNS Records for a Zone'],
   summary: 'Import DNS Records',
   description:
-    'You can upload your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. It assumes that cURL is called from a location with bind_config.txt (valid BIND config) present.\n\nSee [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information.',
+    'You can upload your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. It assumes that cURL is called from a location with bind_config.txt (valid BIND config) present.\n\nEach import accepts zone files up to 32 MiB and parses at most the zone or account record quota plus a small buffer for skipped records, including records expanded by `$GENERATE` directives, which may expand to at most 1,000,000 records in total. Up to 1,000 warning or error messages are returned per import, followed by a warning with the number of messages left out, if any.\n\nSee [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information.\n',
   operationId: 'dns-records-for-a-zone-import-dns-records',
   request: {
     params: z.object({
@@ -566998,6 +572894,7 @@ export const getZonesZoneIdLogsExplorerQuerySqlRoute = createRoute({
     400: LexBadRequestResponse,
     403: LexForbiddenResponse,
     404: LexNotFoundResponse,
+    422: LexQueryMemoryLimitExceededResponse,
     507: LexResourcesExhaustedResponse,
   },
   deprecated: true,
@@ -567038,6 +572935,7 @@ export const postZonesZoneIdLogsExplorerQuerySqlRoute = createRoute({
     400: LexBadRequestResponse,
     403: LexForbiddenResponse,
     404: LexNotFoundResponse,
+    422: LexQueryMemoryLimitExceededResponse,
     507: LexResourcesExhaustedResponse,
   },
   security: [{ api_token: [] }],
@@ -581106,7 +587004,8 @@ export const getZonesZoneIdSubscriptionRoute = createRoute({
   path: '/zones/{zone_id}/subscription',
   tags: ['Zone Subscription'],
   summary: 'Zone Subscription Details',
-  description: 'Lists zone subscription details.',
+  description:
+    'Lists zone subscription details. Zones on the Free plan normally have no zone subscription, so this returns 404 with error code 1207.',
   operationId: 'zone-subscription-zone-subscription-details',
   request: {
     params: z.object({
@@ -581138,7 +587037,8 @@ export const putZonesZoneIdSubscriptionRoute = createRoute({
   path: '/zones/{zone_id}/subscription',
   tags: ['Zone Subscription'],
   summary: 'Update Zone Subscription',
-  description: 'Updates zone subscriptions, either plan or add-ons.',
+  description:
+    'Updates zone subscriptions, either plan or add-ons. Updating to the `free` rate plan downgrades the zone to the Free plan, after which the zone has no zone subscription.',
   operationId: 'zone-subscription-update-zone-subscription',
   request: {
     params: z.object({
@@ -581174,7 +587074,8 @@ export const postZonesZoneIdSubscriptionRoute = createRoute({
   path: '/zones/{zone_id}/subscription',
   tags: ['Zone Subscription'],
   summary: 'Create Zone Subscription',
-  description: 'Create a zone subscription, either plan or add-ons.',
+  description:
+    'Create a zone subscription, either plan or add-ons. Requesting the `free` rate plan does not create a subscription.',
   operationId: 'zone-subscription-create-zone-subscription',
   request: {
     params: z.object({
@@ -584240,7 +590141,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessAppsCaRoute = createRoute({
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(100)
         .exactOptional()
@@ -584253,6 +590154,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessAppsCaRoute = createRoute({
               type: 'integer',
               default: 100,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -584649,7 +590551,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesRoute = creat
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(200)
         .exactOptional()
@@ -584662,6 +590564,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesRoute = creat
               type: 'integer',
               default: 200,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -585236,7 +591139,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessCertificatesRoute = createRout
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(50)
         .exactOptional()
@@ -585249,6 +591152,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessCertificatesRoute = createRout
               type: 'integer',
               default: 50,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -585981,7 +591885,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessIdentityProvidersRoute = creat
             (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
               ? Number(val)
               : val,
-          z.int().max(1000),
+          z.int().min(1).max(1000),
         )
         .default(200)
         .exactOptional()
@@ -585994,6 +591898,7 @@ export const getAccountOrZoneAccountOrZoneIdAccessIdentityProvidersRoute = creat
               type: 'integer',
               default: 200,
               maximum: 1000,
+              minimum: 1,
             },
             required: false,
           },
@@ -588166,6 +594071,122 @@ export const getAccountOrZoneAccountOrZoneIdEmailRoutingRulesRoute = createRoute
       content: { 'application/json': { schema: EmailAccountRulesResponseCollectionSchema } },
     },
     403: { description: 'Authentication error or missing account or zone rule list permission.' },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
+export const getAccountOrZoneAccountOrZoneIdEntitlementsRoute = createRoute({
+  method: 'get',
+  path: '/{account_or_zone}/{account_or_zone_id}/entitlements',
+  tags: ['Account Entitlements'],
+  summary: 'Get account or zone Entitlements',
+  description:
+    'Returns the list of entitlements (features and their allocations) for a given account or zone. Each entitlement describes a product feature the account or zone is permitted to use and the allocation value (boolean, count, range, enum, or string) that governs its behaviour.\n',
+  operationId: 'generated:get:/account_or_zone/account_or_zone_id/entitlements',
+  request: {
+    params: z.object({
+      account_or_zone: z
+        .enum(['accounts', 'zones'])
+        .openapi({
+          param: {
+            name: 'account_or_zone',
+            in: 'path',
+            description:
+              'Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).',
+            required: true,
+            schema: { type: 'string', enum: ['accounts', 'zones'] },
+          },
+        }),
+      account_or_zone_id: EntitlementsIdentifierSchema.openapi({
+        param: {
+          name: 'account_or_zone_id',
+          in: 'path',
+          description: 'The account ID or zone ID, as selected by ${account_or_zone}.',
+          required: true,
+          schema: { $ref: '#/components/schemas/entitlements_identifier' },
+        },
+      }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'List of entitlements for the account or zone.',
+      content: {
+        'application/json': {
+          schema: EntitlementsEntitlementsResponseSchema,
+          examples: {
+            success: {
+              summary: 'Account entitlements with mixed allocation types',
+              value: {
+                errors: [],
+                messages: [],
+                result: [
+                  {
+                    allocation: { type: 'string', value: 'default' },
+                    created_date: '2024-01-01T00:00:00.000000',
+                    deleted_date: '',
+                    edited_date: '2024-01-01T00:00:01.000000',
+                    feature: {
+                      feature_set: 'deployment',
+                      id: 99,
+                      key: 'deployment.cohort',
+                      name: 'Deployment Cohort',
+                    },
+                    id: 'deployment.cohort',
+                  },
+                  {
+                    allocation: { type: 'range', value: { max: 86400, min: 10 } },
+                    created_date: '2021-09-17T21:02:02.000000',
+                    deleted_date: '',
+                    edited_date: '2021-09-17T21:02:10.000000',
+                    feature: {
+                      feature_set: 'rate_limiting',
+                      id: 33,
+                      key: 'rate_limiting.timeout_bounds',
+                      name: 'rate_limiting.timeout_bounds',
+                    },
+                    id: 'rate_limiting.timeout_bounds',
+                  },
+                ],
+                success: true,
+              },
+            },
+          },
+        },
+      },
+    },
+    204: {
+      description:
+        'Request canceled by the client before the upstream could respond. No response body.\n',
+    },
+    400: {
+      description: 'Bad request — invalid account or zone identifier or object type.',
+      content: { 'application/json': { schema: EntitlementsApiResponseFailureSchema } },
+    },
+    401: {
+      description: 'Authentication required.',
+      content: { 'application/json': { schema: EntitlementsApiResponseFailureSchema } },
+    },
+    403: {
+      description: 'Insufficient permissions.',
+      content: { 'application/json': { schema: EntitlementsApiResponseFailureSchema } },
+    },
+    404: {
+      description: 'account or zone not found or unknown route.',
+      content: { 'application/json': { schema: EntitlementsApiResponseFailureSchema } },
+    },
+    405: {
+      description: 'HTTP method not allowed.',
+      content: { 'application/json': { schema: EntitlementsApiResponseFailureSchema } },
+    },
+    500: {
+      description: 'Internal server error.',
+      content: { 'application/json': { schema: EntitlementsApiResponseFailureSchema } },
+    },
+    503: {
+      description: 'Upstream entitlements service unavailable or timed out.',
+      content: { 'application/json': { schema: EntitlementsApiResponseFailureSchema } },
+    },
   },
   security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
@@ -590522,6 +596543,7 @@ export const getAccountOrZoneAccountOrZoneIdLogsExplorerQuerySqlRoute = createRo
     400: LexBadRequestResponse,
     403: LexForbiddenResponse,
     404: LexNotFoundResponse,
+    422: LexQueryMemoryLimitExceededResponse,
     507: LexResourcesExhaustedResponse,
   },
   deprecated: true,
@@ -590587,9 +596609,82 @@ export const postAccountOrZoneAccountOrZoneIdLogsExplorerQuerySqlRoute = createR
     400: LexBadRequestResponse,
     403: LexForbiddenResponse,
     404: LexNotFoundResponse,
+    422: LexQueryMemoryLimitExceededResponse,
     507: LexResourcesExhaustedResponse,
   },
   security: [{ api_token: [] }],
+})
+
+export const getAccountOrZoneAccountOrZoneIdMediaUsageRoute = createRoute({
+  method: 'get',
+  path: '/{account_or_zone}/{account_or_zone_id}/media/usage',
+  tags: ['Usage Analytics'],
+  summary: 'Get account or zone Media usage',
+  description:
+    'Retrieve Media usage analytics for an account or zone. This endpoint shares the same backend handler as the Stream usage endpoint and returns identical Stream metrics (streamMinutesViewed). The gateway rewrites this path to the shared usage handler.\n',
+  operationId: 'generated:get:/account_or_zone/account_or_zone_id/media/usage',
+  request: {
+    params: z.object({
+      account_or_zone: z
+        .enum(['accounts', 'zones'])
+        .openapi({
+          param: {
+            name: 'account_or_zone',
+            in: 'path',
+            description:
+              'Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).',
+            required: true,
+            schema: { type: 'string', enum: ['accounts', 'zones'] },
+          },
+        }),
+      account_or_zone_id: UsageAnalyticsIdentifierSchema.openapi({
+        param: {
+          name: 'account_or_zone_id',
+          in: 'path',
+          description: 'The account ID or zone ID, as selected by ${account_or_zone}.',
+          required: true,
+          schema: { $ref: '#/components/schemas/usage-analytics_identifier' },
+        },
+      }),
+    }),
+    query: z.object({
+      metrics: UsageAnalyticsMetricsParamsSchema,
+      since: UsageAnalyticsSinceParamsSchema,
+      until: UsageAnalyticsUntilParamsSchema,
+      time_delta: UsageAnalyticsTimeDeltaParamsSchema,
+      limit: UsageAnalyticsLimitParamsSchema,
+      filters: UsageAnalyticsFiltersParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Usage analytics response.',
+      content: {
+        'application/json': {
+          schema: UsageAnalyticsStreamUsageResponseSchema,
+          examples: {
+            success: {
+              summary: 'Successful usage retrieval',
+              value: {
+                errors: [],
+                messages: [],
+                result: [
+                  { streamMinutesViewed: 125000, ts: 1693526400 },
+                  { streamMinutesViewed: 98000, ts: 1693530000 },
+                ],
+                success: true,
+              },
+            },
+          },
+        },
+      },
+    },
+    400: UsageAnalyticsBadRequestResponse,
+    401: UsageAnalyticsUnauthorizedResponse,
+    403: UsageAnalyticsForbiddenResponse,
+  },
+  deprecated: true,
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })
 
 export const getAccountOrZoneAccountOrZoneIdMonetizationRoute = createRoute({
@@ -592693,6 +598788,78 @@ export const putAccountOrZoneAccountOrZoneIdSecurityCenterInsightsIssueIdDismiss
   },
 )
 
+export const getAccountOrZoneAccountOrZoneIdStreamUsageRoute = createRoute({
+  method: 'get',
+  path: '/{account_or_zone}/{account_or_zone_id}/stream/usage',
+  tags: ['Usage Analytics'],
+  summary: 'Get account or zone Stream usage',
+  description:
+    'Retrieve Stream usage analytics for an account or zone. Returns time-series data for Stream billable minutes viewed across all zones in the account or zone. The gateway rewrites this path before forwarding to the backend usage handler.\n',
+  operationId: 'generated:get:/account_or_zone/account_or_zone_id/stream/usage',
+  request: {
+    params: z.object({
+      account_or_zone: z
+        .enum(['accounts', 'zones'])
+        .openapi({
+          param: {
+            name: 'account_or_zone',
+            in: 'path',
+            description:
+              'Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).',
+            required: true,
+            schema: { type: 'string', enum: ['accounts', 'zones'] },
+          },
+        }),
+      account_or_zone_id: UsageAnalyticsIdentifierSchema.openapi({
+        param: {
+          name: 'account_or_zone_id',
+          in: 'path',
+          description: 'The account ID or zone ID, as selected by ${account_or_zone}.',
+          required: true,
+          schema: { $ref: '#/components/schemas/usage-analytics_identifier' },
+        },
+      }),
+    }),
+    query: z.object({
+      metrics: UsageAnalyticsMetricsParamsSchema,
+      since: UsageAnalyticsSinceParamsSchema,
+      until: UsageAnalyticsUntilParamsSchema,
+      time_delta: UsageAnalyticsTimeDeltaParamsSchema,
+      limit: UsageAnalyticsLimitParamsSchema,
+      filters: UsageAnalyticsFiltersParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Usage analytics response.',
+      content: {
+        'application/json': {
+          schema: UsageAnalyticsStreamUsageResponseSchema,
+          examples: {
+            success: {
+              summary: 'Successful Stream usage retrieval',
+              value: {
+                errors: [],
+                messages: [],
+                result: [
+                  { streamMinutesViewed: 125000, ts: 1693526400 },
+                  { streamMinutesViewed: 98000, ts: 1693530000 },
+                ],
+                success: true,
+              },
+            },
+          },
+        },
+      },
+    },
+    400: UsageAnalyticsBadRequestResponse,
+    401: UsageAnalyticsUnauthorizedResponse,
+    403: UsageAnalyticsForbiddenResponse,
+  },
+  deprecated: true,
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
+})
+
 export const getAccountOrZoneAccountOrZoneIdSubscriptionsRoute = createRoute({
   method: 'get',
   path: '/{account_or_zone}/{account_or_zone_id}/subscriptions',
@@ -593010,4 +599177,59 @@ export const deleteAccountOrZoneAccountOrZoneIdTagsRoute = createRoute({
     },
   },
   security: [{ api_email: [], api_key: [] }],
+})
+
+export const getAccountOrZoneAccountOrZoneIdWaitingRoomsRoute = createRoute({
+  method: 'get',
+  path: '/{account_or_zone}/{account_or_zone_id}/waiting_rooms',
+  tags: ['Waiting Room'],
+  summary: 'List waiting rooms for account or zone',
+  description: 'Lists waiting rooms for account or zone.',
+  operationId: 'generated:get:/account_or_zone/account_or_zone_id/waiting_rooms',
+  request: {
+    params: z.object({
+      account_or_zone: z
+        .enum(['accounts', 'zones'])
+        .openapi({
+          param: {
+            name: 'account_or_zone',
+            in: 'path',
+            description:
+              'Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).',
+            required: true,
+            schema: { type: 'string', enum: ['accounts', 'zones'] },
+          },
+        }),
+      account_or_zone_id: WaitingroomIdentifierSchema.openapi({
+        param: {
+          name: 'account_or_zone_id',
+          in: 'path',
+          description: 'The account ID or zone ID, as selected by ${account_or_zone}.',
+          required: true,
+          schema: { $ref: '#/components/schemas/waitingroom_identifier' },
+        },
+      }),
+    }),
+    query: z.object({
+      page: WaitingroomPageParamsSchema,
+      per_page: WaitingroomPerPageParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'List waiting rooms for account or zone response',
+      content: { 'application/json': { schema: WaitingroomResponseCollectionSchema } },
+    },
+    '4XX': {
+      description: 'List waiting rooms for account or zone response failure',
+      content: {
+        'application/json': {
+          schema: WaitingroomResponseCollectionSchema.and(
+            WaitingroomApiResponseCommonFailureSchema,
+          ),
+        },
+      },
+    },
+  },
+  security: [{ api_token: [] }, { api_email: [], api_key: [] }],
 })

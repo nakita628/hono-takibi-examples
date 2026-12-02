@@ -325,6 +325,7 @@ type Exchange =
   | 'CRXL'
   | 'ASCX'
   | 'INDEX'
+  | ''
 type Assets = {
   attributes?: AssetAttribute[]
   borrow_status?: 'easy_to_borrow' | 'hard_to_borrow'
@@ -1782,12 +1783,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v2/watchlists': {
       $get: { input: {}; output: WatchlistWithoutAsset[]; outputFormat: 'json'; status: 200 }
-      $post: {
-        input: { json: CreateWatchlistRequest }
-        output: Watchlist
-        outputFormat: 'json'
-        status: 200
-      }
+      $post:
+        | {
+            input: { json: CreateWatchlistRequest }
+            output: Watchlist
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { json: CreateWatchlistRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/v2/watchlists/:watchlist_id': {
@@ -1810,18 +1818,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         outputFormat: 'json'
         status: 200
       }
-      $post: {
-        input: { param: { watchlist_id: string } } & { json: AddAssetToWatchlistRequest }
-        output: Watchlist
-        outputFormat: 'json'
-        status: 200
-      }
-      $put: {
-        input: { param: { watchlist_id: string } } & { json: UpdateWatchlistRequest }
-        output: Watchlist
-        outputFormat: 'json'
-        status: 200
-      }
+      $post:
+        | {
+            input: { param: { watchlist_id: string } } & { json: AddAssetToWatchlistRequest }
+            output: Watchlist
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { watchlist_id: string } } & { json: AddAssetToWatchlistRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
+      $put:
+        | {
+            input: { param: { watchlist_id: string } } & { json: UpdateWatchlistRequest }
+            output: Watchlist
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { watchlist_id: string } } & { json: UpdateWatchlistRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/v2/watchlists/:watchlist_id/:symbol': {
@@ -1841,18 +1863,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         outputFormat: 'json'
         status: 200
       }
-      $post: {
-        input: { query: { name: string } } & { json: AddAssetToWatchlistRequest }
-        output: Watchlist
-        outputFormat: 'json'
-        status: 200
-      }
-      $put: {
-        input: { query: { name: string } } & { json: UpdateWatchlistRequest }
-        output: Watchlist
-        outputFormat: 'json'
-        status: 200
-      }
+      $post:
+        | {
+            input: { query: { name: string } } & { json: AddAssetToWatchlistRequest }
+            output: Watchlist
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { name: string } } & { json: AddAssetToWatchlistRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
+      $put:
+        | {
+            input: { query: { name: string } } & { json: UpdateWatchlistRequest }
+            output: Watchlist
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { name: string } } & { json: UpdateWatchlistRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/v3/calendar/:market': {

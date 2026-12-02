@@ -21283,6 +21283,84 @@ apiKey
 |action|string|true|none|none|
 |data|object|true|none|none|
 
+<h2 id="tocS_sso.saml.enabled">sso.saml.enabled</h2>
+<!-- backwards compatibility -->
+<a id="schemasso.saml.enabled"></a>
+<a id="schema_sso.saml.enabled"></a>
+<a id="tocSsso.saml.enabled"></a>
+<a id="tocssso.saml.enabled"></a>
+
+```json
+{
+  "id": "string",
+  "created": "string",
+  "updated": "string",
+  "platformId": "string",
+  "projectId": "string",
+  "projectDisplayName": "string",
+  "userId": "string",
+  "userEmail": "string",
+  "ip": "string",
+  "action": "sso.saml.enabled",
+  "data": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|created|string|true|none|none|
+|updated|string|true|none|none|
+|platformId|string|true|none|none|
+|projectId|string|false|none|none|
+|projectDisplayName|string|false|none|none|
+|userId|string|false|none|none|
+|userEmail|string|false|none|none|
+|ip|string|false|none|none|
+|action|string|true|none|none|
+|data|object|true|none|none|
+
+<h2 id="tocS_sso.saml.removed">sso.saml.removed</h2>
+<!-- backwards compatibility -->
+<a id="schemasso.saml.removed"></a>
+<a id="schema_sso.saml.removed"></a>
+<a id="tocSsso.saml.removed"></a>
+<a id="tocssso.saml.removed"></a>
+
+```json
+{
+  "id": "string",
+  "created": "string",
+  "updated": "string",
+  "platformId": "string",
+  "projectId": "string",
+  "projectDisplayName": "string",
+  "userId": "string",
+  "userEmail": "string",
+  "ip": "string",
+  "action": "sso.saml.removed",
+  "data": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|created|string|true|none|none|
+|updated|string|true|none|none|
+|platformId|string|true|none|none|
+|projectId|string|false|none|none|
+|projectDisplayName|string|false|none|none|
+|userId|string|false|none|none|
+|userEmail|string|false|none|none|
+|ip|string|false|none|none|
+|action|string|true|none|none|
+|data|object|true|none|none|
+
 <h2 id="tocS_agent.action.executed">agent.action.executed</h2>
 <!-- backwards compatibility -->
 <a id="schemaagent.action.executed"></a>

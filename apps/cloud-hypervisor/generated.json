@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.12",
-    "date": "2026-11-25",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-02",
     "generated": true,
     "config": "44aac760d7fff491aa2d16dea828c782ea52a10567f5365cab5936ce1dbc3e66",
     "sources": {
       "https://raw.githubusercontent.com/cloud-hypervisor/cloud-hypervisor/main/vmm/src/api/openapi/cloud-hypervisor.yaml": {
-        "etag": "W/\"13aed574e3e9a88fbbc9a973b4057d1538c74c1ec798e4704ff3f9b5e2849f7a\"",
-        "sha256": "54a8b0a3478c55b502d7abad5504f0e1f331aafaa3eaa09b9ce26a0f80f31fde"
+        "etag": "W/\"680bea0993b0a3b195b9d85fc3160bd79275cee1bfd2fc2b917395b4025067e2\"",
+        "sha256": "170c7b31626365b6f1b594518174aa511e762f732571cb0ab02c40d76166026f"
       }
     },
     "typecheck": {

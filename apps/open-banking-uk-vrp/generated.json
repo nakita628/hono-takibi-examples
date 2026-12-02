@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-02",
+    "generated": true,
+    "config": "6f8cdbda0a547dcf95e02b41ae08ef786bbd27fcb65287aa01a985aaffac2159",
+    "sources": {
+      "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/master/dist/openapi/vrp-openapi.yaml": {
+        "etag": "W/\"de8437ea138d774fbd0335aa9904190714e95ef9c2d5d593425746d9bd7ba506\"",
+        "sha256": "66b8aff2396caef230620a3bdf3d37a201ed38ae2d3034a465b18b22b2f64959"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

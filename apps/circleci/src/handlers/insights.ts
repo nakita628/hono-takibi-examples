@@ -1,16 +1,16 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getInsightsOrgSlugSummaryRoute,
+  postInsightsPagesProjectSlugSummaryRoute,
   getInsightsPagesProjectSlugSummaryRoute,
+  getInsightsTimeSeriesProjectSlugWorkflowsWorkflowNameJobsRoute,
+  getInsightsOrgSlugSummaryRoute,
   getInsightsProjectSlugBranchesRoute,
   getInsightsProjectSlugFlakyTestsRoute,
   getInsightsProjectSlugWorkflowsRoute,
-  getInsightsProjectSlugWorkflowsWorkflowNameJobsRoute,
   getInsightsProjectSlugWorkflowsWorkflowNameRoute,
+  getInsightsProjectSlugWorkflowsWorkflowNameJobsRoute,
   getInsightsProjectSlugWorkflowsWorkflowNameSummaryRoute,
   getInsightsProjectSlugWorkflowsWorkflowNameTestMetricsRoute,
-  getInsightsTimeSeriesProjectSlugWorkflowsWorkflowNameJobsRoute,
-  postInsightsPagesProjectSlugSummaryRoute,
 } from '../routes'
 
 export const postInsightsPagesProjectSlugSummaryRouteHandler: RouteHandler<

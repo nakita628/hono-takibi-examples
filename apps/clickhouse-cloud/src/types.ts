@@ -9,9 +9,9 @@ type WhoamiUser = {
 type WhoamiApiKey = { actorType: 'apiKey'; keyId: string; name: string; organizationId: string }
 type Whoami = WhoamiUser | WhoamiApiKey
 type OrganizationPrivateEndpoint = {
-  id?: string | undefined
-  description?: string | undefined
-  cloudProvider?: 'gcp' | 'aws' | 'azure' | undefined
+  id?: string
+  description?: string
+  cloudProvider?: 'gcp' | 'aws' | 'azure'
   region?:
     | 'ap-northeast-1'
     | 'ap-northeast-2'
@@ -37,13 +37,12 @@ type OrganizationPrivateEndpoint = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-    | undefined
 }
 type ByocConfig = {
-  id?: string | undefined
-  state?: string | undefined
-  accountId?: string | undefined
-  accountName?: string | undefined
+  id?: string
+  state?: string
+  accountId?: string
+  accountName?: string
   regionId?:
     | 'ap-northeast-1'
     | 'ap-northeast-2'
@@ -69,27 +68,26 @@ type ByocConfig = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-    | undefined
-  cloudProvider?: 'gcp' | 'aws' | 'azure' | undefined
-  displayName?: string | undefined
-  accessModel?: string | undefined
+  cloudProvider?: 'gcp' | 'aws' | 'azure'
+  displayName?: string
+  accessModel?: string
 }
-type OrganizationCapabilities = { snapshots?: boolean | undefined }
+type OrganizationCapabilities = { snapshots?: boolean }
 type Organization = {
-  id?: string | undefined
-  createdAt?: string | undefined
-  name?: string | undefined
-  privateEndpoints?: OrganizationPrivateEndpoint[] | undefined
-  byocConfig?: ByocConfig[] | undefined
-  enableCoreDumps?: boolean | undefined
-  capabilities?: OrganizationCapabilities | undefined
-  knowledgeBasedAiSupportEnabled?: boolean | undefined
-  aiDataUseForProductImprovementEnabled?: boolean | undefined
+  id?: string
+  createdAt?: string
+  name?: string
+  privateEndpoints?: OrganizationPrivateEndpoint[]
+  byocConfig?: ByocConfig[]
+  enableCoreDumps?: boolean
+  capabilities?: OrganizationCapabilities
+  knowledgeBasedAiSupportEnabled?: boolean
+  aiDataUseForProductImprovementEnabled?: boolean
 }
 type OrganizationPatchPrivateEndpoint = {
-  id?: string | undefined
-  description?: string | undefined
-  cloudProvider?: 'gcp' | 'aws' | 'azure' | undefined
+  id?: string
+  description?: string
+  cloudProvider?: 'gcp' | 'aws' | 'azure'
   region?:
     | 'ap-northeast-1'
     | 'ap-northeast-2'
@@ -115,67 +113,56 @@ type OrganizationPatchPrivateEndpoint = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-    | undefined
 }
 type OrganizationPrivateEndpointsPatch = {
-  add?: OrganizationPatchPrivateEndpoint[] | undefined
-  remove?: OrganizationPatchPrivateEndpoint[] | undefined
+  add?: OrganizationPatchPrivateEndpoint[]
+  remove?: OrganizationPatchPrivateEndpoint[]
 }
 type OrganizationPatchRequest = {
-  name?: string | undefined
-  privateEndpoints?: OrganizationPrivateEndpointsPatch | undefined
-  enableCoreDumps?: boolean | undefined
+  name?: string
+  privateEndpoints?: OrganizationPrivateEndpointsPatch
+  enableCoreDumps?: boolean
 }
 type PrometheusDiscoveryLabels = {
-  __scheme__?: string | undefined
-  __metrics_path__?: string | undefined
-  __param_filtered_metrics?: string | undefined
-  clickhouse_org_id?: string | undefined
-  clickhouse_service_id?: string | undefined
-  clickhouse_discovery_service_name?: string | undefined
-  __meta_clickhouse_region?: string | undefined
-  __meta_clickhouse_provider?: string | undefined
+  __scheme__?: string
+  __metrics_path__?: string
+  __param_filtered_metrics?: string
+  clickhouse_org_id?: string
+  clickhouse_service_id?: string
+  clickhouse_discovery_service_name?: string
+  __meta_clickhouse_region?: string
+  __meta_clickhouse_provider?: string
 }
-type PrometheusDiscoveryTargetGroup = {
-  targets?: string[] | undefined
-  labels?: PrometheusDiscoveryLabels | undefined
-}
-type RBACPolicyTags = {
-  grants?: string[] | undefined
-  roleV2?: 'sql-console-readonly' | 'sql-console-admin' | undefined
-}
+type PrometheusDiscoveryTargetGroup = { targets?: string[]; labels?: PrometheusDiscoveryLabels }
+type RBACPolicyTags = { grants?: string[]; roleV2?: 'sql-console-readonly' | 'sql-console-admin' }
 type RBACPolicy = {
-  id?: string | undefined
-  roleId?: string | undefined
-  tenantId?: string | undefined
-  allowDeny?: 'ALLOW' | 'DENY' | undefined
-  permissions?: string[] | undefined
-  resources?: string[] | undefined
-  tags?: RBACPolicyTags | undefined
+  id?: string
+  roleId?: string
+  tenantId?: string
+  allowDeny?: 'ALLOW' | 'DENY'
+  permissions?: string[]
+  resources?: string[]
+  tags?: RBACPolicyTags
 }
 type RBACRole = {
-  id?: string | undefined
-  tenantId?: string | undefined
-  ownerId?: string | undefined
-  name?: string | undefined
-  type?: 'system' | 'custom' | undefined
-  actors?: string[] | undefined
-  policies?: RBACPolicy[] | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  id?: string
+  tenantId?: string
+  ownerId?: string
+  name?: string
+  type?: 'system' | 'custom'
+  actors?: string[]
+  policies?: RBACPolicy[]
+  createdAt?: string
+  updatedAt?: string
 }
 type RBACPolicyCreateRequest = {
   allowDeny: 'ALLOW' | 'DENY'
   permissions: string[]
   resources: string[]
-  tags?: RBACPolicyTags | undefined
+  tags?: RBACPolicyTags
 }
 type RoleCreateRequest = { name: string; actors: string[]; policies: RBACPolicyCreateRequest[] }
-type RoleUpdateRequest = {
-  name?: string | undefined
-  actors?: string[] | undefined
-  policies?: RBACPolicyCreateRequest[] | undefined
-}
+type RoleUpdateRequest = { name?: string; actors?: string[]; policies?: RBACPolicyCreateRequest[] }
 type OrganizationQuota = {
   quotaCode:
     | 'services-per-organization'
@@ -186,14 +173,10 @@ type OrganizationQuota = {
   description: string
   scope: 'organization' | 'warehouse'
   value: number
-  usage?: number | undefined
+  usage?: number
   adjustable: boolean
 }
-type ServiceProfile = {
-  profile?: string | undefined
-  cpuCores?: number | undefined
-  memoryGi?: number | undefined
-}
+type ServiceProfile = { profile?: string; cpuCores?: number; memoryGi?: number }
 type PublicPreview = {
   id: string
   name: string
@@ -204,13 +187,13 @@ type PublicPreview = {
 }
 type PublicPreviewPatchRequest = { enabled: boolean }
 type ServiceEndpoint = {
-  protocol?: 'https' | 'nativesecure' | 'mysql' | undefined
-  host?: string | undefined
-  port?: number | undefined
-  username?: (string | null) | undefined
+  protocol?: 'https' | 'nativesecure' | 'mysql'
+  host?: string
+  port?: number
+  username?: string | null
 }
-type IpAccessListEntry = { source?: string | undefined; description?: string | undefined }
-type ResourceTagsV1 = { key: string; value?: string | undefined }
+type IpAccessListEntry = { source?: string; description?: string }
+type ResourceTagsV1 = { key: string; value?: string }
 type ScalingScheduleEntry = {
   id: string
   name: string
@@ -218,42 +201,42 @@ type ScalingScheduleEntry = {
   startHourUtc: number
   endHourUtc: number
   autoscalingMode: 'vertical' | 'horizontal'
-  minReplicaMemoryGb?: number | undefined
-  maxReplicaMemoryGb?: number | undefined
-  minReplicas?: number | undefined
-  maxReplicas?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
+  minReplicaMemoryGb?: number
+  maxReplicaMemoryGb?: number
+  minReplicas?: number
+  maxReplicas?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
   isActiveNow: boolean
 }
 type ScalingScheduleBaseConfig = {
-  autoscalingMode?: 'vertical' | 'horizontal' | undefined
-  minReplicaMemoryGb?: number | undefined
-  maxReplicaMemoryGb?: number | undefined
-  minReplicas?: number | undefined
-  maxReplicas?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
+  autoscalingMode?: 'vertical' | 'horizontal'
+  minReplicaMemoryGb?: number
+  maxReplicaMemoryGb?: number
+  minReplicas?: number
+  maxReplicas?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
 }
 type ScalingSchedule = {
   entries: ScalingScheduleEntry[]
   baseConfig: ScalingScheduleBaseConfig
-  activeEntryId?: string | undefined
+  activeEntryId?: string
 }
 type CurrentScaling = {
-  effectiveAutoscalingMode?: 'vertical' | 'horizontal' | undefined
-  effectiveMinReplicaMemoryGb?: number | undefined
-  effectiveMaxReplicaMemoryGb?: number | undefined
-  effectiveMinReplicas?: number | undefined
-  effectiveMaxReplicas?: number | undefined
-  effectiveIdleScaling?: boolean | undefined
-  effectiveIdleTimeoutMinutes?: number | undefined
-  activeEntryId?: string | undefined
+  effectiveAutoscalingMode?: 'vertical' | 'horizontal'
+  effectiveMinReplicaMemoryGb?: number
+  effectiveMaxReplicaMemoryGb?: number
+  effectiveMinReplicas?: number
+  effectiveMaxReplicas?: number
+  effectiveIdleScaling?: boolean
+  effectiveIdleTimeoutMinutes?: number
+  activeEntryId?: string
 }
 type Service = {
-  id?: string | undefined
-  name?: string | undefined
-  provider?: 'aws' | 'gcp' | 'azure' | undefined
+  id?: string
+  name?: string
+  provider?: 'aws' | 'gcp' | 'azure'
   region?:
     | 'ap-northeast-1'
     | 'ap-northeast-2'
@@ -279,7 +262,6 @@ type Service = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-    | undefined
   state?:
     | 'starting'
     | 'stopping'
@@ -295,9 +277,8 @@ type Service = {
     | 'degraded'
     | 'failed'
     | 'idle'
-    | undefined
-  clickhouseVersion?: string | undefined
-  endpoints?: ServiceEndpoint[] | undefined
+  clickhouseVersion?: string
+  endpoints?: ServiceEndpoint[]
   tier?:
     | 'development'
     | 'production'
@@ -310,43 +291,42 @@ type Service = {
     | 'dedicated_standard_n2d_standard_128'
     | 'dedicated_standard_n2d_standard_32_16SSD'
     | 'dedicated_standard_n2d_standard_64_24SSD'
-    | undefined
-  minTotalMemoryGb?: number | undefined
-  maxTotalMemoryGb?: number | undefined
-  minReplicaMemoryGb?: number | undefined
-  maxReplicaMemoryGb?: number | undefined
-  numReplicas?: number | undefined
-  minReplicas?: number | undefined
-  maxReplicas?: number | undefined
+  minTotalMemoryGb?: number
+  maxTotalMemoryGb?: number
+  minReplicaMemoryGb?: number
+  maxReplicaMemoryGb?: number
+  numReplicas?: number
+  minReplicas?: number
+  maxReplicas?: number
   autoscalingMode: 'vertical' | 'horizontal'
-  replicaMemoryGb?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
-  ipAccessList?: IpAccessListEntry[] | undefined
-  createdAt?: string | undefined
-  encryptionKey?: string | undefined
-  encryptionAssumedRoleIdentifier?: string | undefined
-  iamRole?: string | undefined
-  privateEndpointIds?: string[] | undefined
-  availablePrivateEndpointIds?: string[] | undefined
-  dataWarehouseId?: string | undefined
-  isPrimary?: boolean | undefined
-  isReadonly?: boolean | undefined
-  releaseChannel?: 'slow' | 'default' | 'fast' | undefined
-  byocId?: string | undefined
-  hasTransparentDataEncryption?: boolean | undefined
-  profile?: string | undefined
-  transparentDataEncryptionKeyId?: string | undefined
-  encryptionRoleId?: string | undefined
-  complianceType?: 'hipaa' | 'pci' | undefined
-  tags?: ResourceTagsV1[] | undefined
-  enableCoreDumps?: boolean | undefined
-  deletionProtection?: boolean | undefined
-  scalingSchedule?: ScalingSchedule | undefined
+  replicaMemoryGb?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
+  ipAccessList?: IpAccessListEntry[]
+  createdAt?: string
+  encryptionKey?: string
+  encryptionAssumedRoleIdentifier?: string
+  iamRole?: string
+  privateEndpointIds?: string[]
+  availablePrivateEndpointIds?: string[]
+  dataWarehouseId?: string
+  isPrimary?: boolean
+  isReadonly?: boolean
+  releaseChannel?: 'slow' | 'default' | 'fast'
+  byocId?: string
+  hasTransparentDataEncryption?: boolean
+  profile?: string
+  transparentDataEncryptionKeyId?: string
+  encryptionRoleId?: string
+  complianceType?: 'hipaa' | 'pci'
+  tags?: ResourceTagsV1[]
+  enableCoreDumps?: boolean
+  deletionProtection?: boolean
+  scalingSchedule?: ScalingSchedule
   currentScaling: CurrentScaling
 }
-type BackupEncryptionConfig = { [x: string]: unknown }
-type ServiceEndpointChange = { protocol?: 'mysql' | undefined; enabled?: boolean | undefined }
+type BackupEncryptionConfig = { [key: string]: unknown }
+type ServiceEndpointChange = { protocol?: 'mysql'; enabled?: boolean }
 type ServicePostRequest = {
   name: string
   provider: 'aws' | 'gcp' | 'azure'
@@ -375,93 +355,84 @@ type ServicePostRequest = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-  tier?: 'development' | 'production' | undefined
+  tier?: 'development' | 'production'
   ipAccessList: IpAccessListEntry[]
-  minTotalMemoryGb?: number | undefined
-  maxTotalMemoryGb?: number | undefined
-  autoscalingMode?: 'vertical' | 'horizontal' | undefined
-  minReplicaMemoryGb?: number | undefined
-  maxReplicaMemoryGb?: number | undefined
-  numReplicas?: number | undefined
-  minReplicas?: number | undefined
-  maxReplicas?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
-  isReadonly?: boolean | undefined
-  dataWarehouseId?: string | undefined
-  backupId?: string | undefined
-  backupEncryptionConfig?: BackupEncryptionConfig | undefined
-  privateEndpointIds?: string[] | undefined
-  privatePreviewTermsChecked?: boolean | undefined
-  releaseChannel?: 'slow' | 'default' | 'fast' | undefined
-  byocId?: string | undefined
-  hasTransparentDataEncryption?: boolean | undefined
-  endpoints?: ServiceEndpointChange[] | undefined
-  profile?: string | undefined
-  complianceType?: 'hipaa' | 'pci' | undefined
-  tags?: ResourceTagsV1[] | undefined
-  enableCoreDumps?: boolean | undefined
-  deletionProtection?: boolean | undefined
+  minTotalMemoryGb?: number
+  maxTotalMemoryGb?: number
+  autoscalingMode?: 'vertical' | 'horizontal'
+  minReplicaMemoryGb?: number
+  maxReplicaMemoryGb?: number
+  numReplicas?: number
+  minReplicas?: number
+  maxReplicas?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
+  isReadonly?: boolean
+  dataWarehouseId?: string
+  backupId?: string
+  backupEncryptionConfig?: BackupEncryptionConfig
+  privateEndpointIds?: string[]
+  privatePreviewTermsChecked?: boolean
+  releaseChannel?: 'slow' | 'default' | 'fast'
+  byocId?: string
+  hasTransparentDataEncryption?: boolean
+  endpoints?: ServiceEndpointChange[]
+  profile?: string
+  complianceType?: 'hipaa' | 'pci'
+  tags?: ResourceTagsV1[]
+  enableCoreDumps?: boolean
+  deletionProtection?: boolean
 }
-type ServicePostResponse = { service?: Service | undefined; password?: string | undefined }
-type IpAccessListPatch = {
-  add?: IpAccessListEntry[] | undefined
-  remove?: IpAccessListEntry[] | undefined
-}
-type InstancePrivateEndpointsPatch = { add?: string[] | undefined; remove?: string[] | undefined }
-type InstanceTagsPatch = {
-  add?: ResourceTagsV1[] | undefined
-  remove?: ResourceTagsV1[] | undefined
-}
+type ServicePostResponse = { service?: Service; password?: string }
+type IpAccessListPatch = { add?: IpAccessListEntry[]; remove?: IpAccessListEntry[] }
+type InstancePrivateEndpointsPatch = { add?: string[]; remove?: string[] }
+type InstanceTagsPatch = { add?: ResourceTagsV1[]; remove?: ResourceTagsV1[] }
 type ServicePatchRequest = {
-  name?: string | undefined
-  ipAccessList?: IpAccessListPatch | undefined
-  privateEndpointIds?: InstancePrivateEndpointsPatch | undefined
-  releaseChannel?: 'slow' | 'default' | 'fast' | undefined
-  endpoints?: ServiceEndpointChange[] | undefined
-  transparentDataEncryptionKeyId?: string | undefined
-  tags?: InstanceTagsPatch | undefined
-  enableCoreDumps?: boolean | undefined
-  deletionProtection?: boolean | undefined
+  name?: string
+  ipAccessList?: IpAccessListPatch
+  privateEndpointIds?: InstancePrivateEndpointsPatch
+  releaseChannel?: 'slow' | 'default' | 'fast'
+  endpoints?: ServiceEndpointChange[]
+  transparentDataEncryptionKeyId?: string
+  tags?: InstanceTagsPatch
+  enableCoreDumps?: boolean
+  deletionProtection?: boolean
 }
-type PrivateEndpointConfig = {
-  endpointServiceId?: string | undefined
-  privateDnsHostname?: string | undefined
-}
+type PrivateEndpointConfig = { endpointServiceId?: string; privateDnsHostname?: string }
 type ServiceQueryAPIEndpoint = {
-  id?: string | undefined
-  openApiKeys?: string[] | undefined
-  roles?: ('sql_console_read_only' | 'sql_console_admin')[] | undefined
-  allowedOrigins?: string | undefined
+  id?: string
+  openApiKeys?: string[]
+  roles?: ('sql_console_read_only' | 'sql_console_admin')[]
+  allowedOrigins?: string
 }
 type InstanceServiceQueryApiEndpointsPostRequest = {
   roles: ('sql_console_read_only' | 'sql_console_admin')[]
   openApiKeys: string[]
-  allowedOrigins?: string | undefined
+  allowedOrigins?: string
 }
 type ServiceStatePatchRequest = { command: 'start' | 'stop' | 'awake' }
 type ServiceScalingPatchRequest = {
-  minTotalMemoryGb?: number | undefined
-  maxTotalMemoryGb?: number | undefined
-  numReplicas?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
+  minTotalMemoryGb?: number
+  maxTotalMemoryGb?: number
+  numReplicas?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
 }
 type ServiceReplicaScalingPatchRequest = {
-  minReplicaMemoryGb?: number | undefined
-  maxReplicaMemoryGb?: number | undefined
-  autoscalingMode?: 'vertical' | 'horizontal' | undefined
-  numReplicas?: number | undefined
-  minReplicas?: number | undefined
-  maxReplicas?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
-  profile?: string | undefined
+  minReplicaMemoryGb?: number
+  maxReplicaMemoryGb?: number
+  autoscalingMode?: 'vertical' | 'horizontal'
+  numReplicas?: number
+  minReplicas?: number
+  maxReplicas?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
+  profile?: string
 }
 type ServiceScalingPatchResponse = {
-  id?: string | undefined
-  name?: string | undefined
-  provider?: 'aws' | 'gcp' | 'azure' | undefined
+  id?: string
+  name?: string
+  provider?: 'aws' | 'gcp' | 'azure'
   region?:
     | 'ap-northeast-1'
     | 'ap-northeast-2'
@@ -487,7 +458,6 @@ type ServiceScalingPatchResponse = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-    | undefined
   state?:
     | 'starting'
     | 'stopping'
@@ -503,9 +473,8 @@ type ServiceScalingPatchResponse = {
     | 'degraded'
     | 'failed'
     | 'idle'
-    | undefined
-  clickhouseVersion?: string | undefined
-  endpoints?: ServiceEndpoint[] | undefined
+  clickhouseVersion?: string
+  endpoints?: ServiceEndpoint[]
   tier?:
     | 'development'
     | 'production'
@@ -518,51 +487,47 @@ type ServiceScalingPatchResponse = {
     | 'dedicated_standard_n2d_standard_128'
     | 'dedicated_standard_n2d_standard_32_16SSD'
     | 'dedicated_standard_n2d_standard_64_24SSD'
-    | undefined
-  minTotalMemoryGb?: number | undefined
-  maxTotalMemoryGb?: number | undefined
-  minReplicaMemoryGb?: number | undefined
-  maxReplicaMemoryGb?: number | undefined
-  numReplicas?: number | undefined
-  minReplicas?: number | undefined
-  maxReplicas?: number | undefined
+  minTotalMemoryGb?: number
+  maxTotalMemoryGb?: number
+  minReplicaMemoryGb?: number
+  maxReplicaMemoryGb?: number
+  numReplicas?: number
+  minReplicas?: number
+  maxReplicas?: number
   autoscalingMode: 'vertical' | 'horizontal'
-  replicaMemoryGb?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
-  ipAccessList?: IpAccessListEntry[] | undefined
-  createdAt?: string | undefined
-  encryptionKey?: string | undefined
-  encryptionAssumedRoleIdentifier?: string | undefined
-  iamRole?: string | undefined
-  privateEndpointIds?: string[] | undefined
-  availablePrivateEndpointIds?: string[] | undefined
-  dataWarehouseId?: string | undefined
-  isPrimary?: boolean | undefined
-  isReadonly?: boolean | undefined
-  releaseChannel?: 'slow' | 'default' | 'fast' | undefined
-  byocId?: string | undefined
-  hasTransparentDataEncryption?: boolean | undefined
-  profile?: string | undefined
-  transparentDataEncryptionKeyId?: string | undefined
-  encryptionRoleId?: string | undefined
-  complianceType?: 'hipaa' | 'pci' | undefined
-  tags?: ResourceTagsV1[] | undefined
-  enableCoreDumps?: boolean | undefined
-  deletionProtection?: boolean | undefined
-  scalingSchedule?: ScalingSchedule | undefined
+  replicaMemoryGb?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
+  ipAccessList?: IpAccessListEntry[]
+  createdAt?: string
+  encryptionKey?: string
+  encryptionAssumedRoleIdentifier?: string
+  iamRole?: string
+  privateEndpointIds?: string[]
+  availablePrivateEndpointIds?: string[]
+  dataWarehouseId?: string
+  isPrimary?: boolean
+  isReadonly?: boolean
+  releaseChannel?: 'slow' | 'default' | 'fast'
+  byocId?: string
+  hasTransparentDataEncryption?: boolean
+  profile?: string
+  transparentDataEncryptionKeyId?: string
+  encryptionRoleId?: string
+  complianceType?: 'hipaa' | 'pci'
+  tags?: ResourceTagsV1[]
+  enableCoreDumps?: boolean
+  deletionProtection?: boolean
+  scalingSchedule?: ScalingSchedule
   currentScaling: CurrentScaling
 }
-type ServicePasswordPatchRequest = {
-  newPasswordHash?: string | undefined
-  newDoubleSha1Hash?: string | undefined
-}
-type ServicePasswordPatchResponse = { password?: string | undefined }
-type ServicPrivateEndpointePostRequest = { id: string; description?: string | undefined }
+type ServicePasswordPatchRequest = { newPasswordHash?: string; newDoubleSha1Hash?: string }
+type ServicePasswordPatchResponse = { password?: string }
+type ServicPrivateEndpointePostRequest = { id: string; description?: string }
 type InstancePrivateEndpoint = {
-  id?: string | undefined
-  description?: string | undefined
-  cloudProvider?: 'gcp' | 'aws' | 'azure' | undefined
+  id?: string
+  description?: string
+  cloudProvider?: 'gcp' | 'aws' | 'azure'
   region?:
     | 'ap-northeast-1'
     | 'ap-northeast-2'
@@ -588,21 +553,20 @@ type InstancePrivateEndpoint = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-    | undefined
 }
 type ScalingScheduleEntryRequest = {
   name: string
   weekdays: number[]
   startHourUtc: number
   endHourUtc: number
-  autoscalingMode?: 'vertical' | 'horizontal' | undefined
-  minReplicaMemoryGb?: number | undefined
-  maxReplicaMemoryGb?: number | undefined
-  numReplicas?: number | undefined
-  minReplicas?: number | undefined
-  maxReplicas?: number | undefined
-  idleScaling?: boolean | undefined
-  idleTimeoutMinutes?: number | undefined
+  autoscalingMode?: 'vertical' | 'horizontal'
+  minReplicaMemoryGb?: number
+  maxReplicaMemoryGb?: number
+  numReplicas?: number
+  minReplicas?: number
+  maxReplicas?: number
+  idleScaling?: boolean
+  idleTimeoutMinutes?: number
 }
 type ScalingSchedulePostRequest = { entries: ScalingScheduleEntryRequest[] }
 type UpgradeWindow = { weekday: number; startHourUtc: 0 | 6 | 12 | 18; duration: 6 }
@@ -612,267 +576,219 @@ type JwtProvider = {
   issuer: string
   audience: string
   jwksUrl: string
-  rolesClaim?: string | undefined
+  rolesClaim?: string
 }
 type JwtProviderPostRequest = {
   name: string
   issuer: string
   audience: string
   jwksUrl: string
-  rolesClaim?: string | undefined
+  rolesClaim?: string
 }
 type JwtProviderPutRequest = {
   issuer: string
   audience: string
   jwksUrl: string
-  rolesClaim?: string | undefined
+  rolesClaim?: string
 }
 type ServiceClickhouseSettingValue = string | number
-type ServiceClickhouseSetting = {
-  name?: string | undefined
-  value?: ServiceClickhouseSettingValue | undefined
-}
-type ServiceClickhouseSettingsList = { settings?: ServiceClickhouseSetting[] | undefined }
-type ServiceClickhouseSettingsMap = { [x: string]: ServiceClickhouseSettingValue }
+type ServiceClickhouseSetting = { name?: string; value?: ServiceClickhouseSettingValue }
+type ServiceClickhouseSettingsList = { settings?: ServiceClickhouseSetting[] }
+type ServiceClickhouseSettingsMap = { [key: string]: ServiceClickhouseSettingValue }
 type ServiceClickhouseSettingsPatchRequest = { settings: ServiceClickhouseSettingsMap }
-type ServiceClickhouseSettingWarning = { name?: string | undefined; message?: string | undefined }
+type ServiceClickhouseSettingWarning = { name?: string; message?: string }
 type ServiceClickhouseSettingsPatchResponse = {
-  settings?: ServiceClickhouseSettingsMap | undefined
-  warnings?: ServiceClickhouseSettingWarning[] | undefined
+  settings?: ServiceClickhouseSettingsMap
+  warnings?: ServiceClickhouseSettingWarning[]
 }
 type ServiceClickhouseSettingSchemaEntry = {
-  name?: string | undefined
-  type?: string | undefined
-  description?: string | undefined
-  enum?: number[] | undefined
-  warning?: string | undefined
-  deprecationNotice?: string | undefined
-  example?: string | undefined
+  name?: string
+  type?: string
+  description?: string
+  enum?: number[]
+  warning?: string
+  deprecationNotice?: string
+  example?: string
 }
-type ServiceClickhouseSettingsSchema = {
-  settings?: ServiceClickhouseSettingSchemaEntry[] | undefined
-}
-type ServiceClickhouseSettingDeleteResponse = {
-  warnings?: ServiceClickhouseSettingWarning[] | undefined
-}
+type ServiceClickhouseSettingsSchema = { settings?: ServiceClickhouseSettingSchemaEntry[] }
+type ServiceClickhouseSettingDeleteResponse = { warnings?: ServiceClickhouseSettingWarning[] }
 type AwsBackupBucketProperties = {
-  bucketProvider?: 'AWS' | undefined
-  bucketPath?: string | undefined
-  iamRoleArn?: string | undefined
-  iamRoleSessionName?: string | undefined
-  iamRoleExternalId?: string | undefined
+  bucketProvider?: 'AWS'
+  bucketPath?: string
+  iamRoleArn?: string
+  iamRoleSessionName?: string
+  iamRoleExternalId?: string
 }
 type GcpBackupBucketProperties = {
-  bucketProvider?: 'GCP' | undefined
-  bucketPath?: string | undefined
-  accessKeyId?: string | undefined
+  bucketProvider?: 'GCP'
+  bucketPath?: string
+  accessKeyId?: string
 }
-type AzureBackupBucketProperties = {
-  bucketProvider?: 'AZURE' | undefined
-  containerName?: string | undefined
-}
+type AzureBackupBucketProperties = { bucketProvider?: 'AZURE'; containerName?: string }
 type Backup = {
-  id?: string | undefined
-  status?: 'done' | 'error' | 'in_progress' | undefined
-  serviceId?: string | undefined
-  startedAt?: string | undefined
-  finishedAt?: string | undefined
-  sizeInBytes?: number | undefined
-  durationInSeconds?: number | undefined
-  type?: 'full' | 'incremental' | undefined
-  backupName?: string | undefined
-  bucket?:
-    | AwsBackupBucketProperties
-    | GcpBackupBucketProperties
-    | AzureBackupBucketProperties
-    | undefined
+  id?: string
+  status?: 'done' | 'error' | 'in_progress'
+  serviceId?: string
+  startedAt?: string
+  finishedAt?: string
+  sizeInBytes?: number
+  durationInSeconds?: number
+  type?: 'full' | 'incremental'
+  backupName?: string
+  bucket?: AwsBackupBucketProperties | GcpBackupBucketProperties | AzureBackupBucketProperties
 }
 type Snapshot = {
-  id?: string | undefined
-  status?: 'done' | 'error' | 'in_progress' | 'throttled' | undefined
-  serviceId?: string | undefined
-  startedAt?: string | undefined
-  finishedAt?: string | undefined
-  sizeInBytes?: number | undefined
-  durationInSeconds?: number | undefined
-  type?: 'full' | undefined
-  backupName?: string | undefined
-  bucket?:
-    | AwsBackupBucketProperties
-    | GcpBackupBucketProperties
-    | AzureBackupBucketProperties
-    | undefined
+  id?: string
+  status?: 'done' | 'error' | 'in_progress' | 'throttled'
+  serviceId?: string
+  startedAt?: string
+  finishedAt?: string
+  sizeInBytes?: number
+  durationInSeconds?: number
+  type?: 'full'
+  backupName?: string
+  bucket?: AwsBackupBucketProperties | GcpBackupBucketProperties | AzureBackupBucketProperties
 }
 type BackupConfiguration = {
-  backupPeriodInHours?: number | undefined
-  backupRetentionPeriodInHours?: number | undefined
-  backupStartTime?: string | undefined
+  backupPeriodInHours?: number
+  backupRetentionPeriodInHours?: number
+  backupStartTime?: string
 }
 type BackupConfigurationPatchRequest = {
-  backupPeriodInHours?: (number | null) | undefined
-  backupRetentionPeriodInHours?: (number | null) | undefined
-  backupStartTime?: (string | null) | undefined
+  backupPeriodInHours?: number | null
+  backupRetentionPeriodInHours?: number | null
+  backupStartTime?: string | null
 }
-type SnapshotConfiguration = {
-  enabled?: boolean | undefined
-  gap?: number | undefined
-  timeFrame?: number | undefined
-}
-type SnapshotConfigurationPatchRequest = {
-  enabled?: boolean | undefined
-  gap?: number | undefined
-  timeFrame?: number | undefined
-}
+type SnapshotConfiguration = { enabled?: boolean; gap?: number; timeFrame?: number }
+type SnapshotConfigurationPatchRequest = { enabled?: boolean; gap?: number; timeFrame?: number }
 type ReplicaAwareRouting = { httpEnabled: boolean; nativeEnabled: boolean }
-type ReplicaAwareRoutingPatchRequest = {
-  httpEnabled?: boolean | undefined
-  nativeEnabled?: boolean | undefined
-}
+type ReplicaAwareRoutingPatchRequest = { httpEnabled?: boolean; nativeEnabled?: boolean }
 type AwsBackupBucket = {
-  id?: string | undefined
-  bucketProvider?: 'AWS' | undefined
-  bucketPath?: string | undefined
-  iamRoleArn?: string | undefined
-  iamRoleSessionName?: string | undefined
-  iamRoleExternalId?: string | undefined
+  id?: string
+  bucketProvider?: 'AWS'
+  bucketPath?: string
+  iamRoleArn?: string
+  iamRoleSessionName?: string
+  iamRoleExternalId?: string
 }
 type GcpBackupBucket = {
-  id?: string | undefined
-  bucketProvider?: 'GCP' | undefined
-  bucketPath?: string | undefined
-  accessKeyId?: string | undefined
+  id?: string
+  bucketProvider?: 'GCP'
+  bucketPath?: string
+  accessKeyId?: string
 }
-type AzureBackupBucket = {
-  id?: string | undefined
-  bucketProvider?: 'AZURE' | undefined
-  containerName?: string | undefined
-}
+type AzureBackupBucket = { id?: string; bucketProvider?: 'AZURE'; containerName?: string }
 type BackupBucket = AwsBackupBucket | GcpBackupBucket | AzureBackupBucket
 type AwsBackupBucketPostRequestV1 = {
-  bucketProvider?: 'AWS' | undefined
-  bucketPath?: string | undefined
-  iamRoleArn?: string | undefined
-  iamRoleSessionName?: string | undefined
-  iamRoleExternalId?: string | undefined
+  bucketProvider?: 'AWS'
+  bucketPath?: string
+  iamRoleArn?: string
+  iamRoleSessionName?: string
+  iamRoleExternalId?: string
 }
 type GcpBackupBucketPostRequestV1 = {
-  bucketProvider?: 'GCP' | undefined
-  bucketPath?: string | undefined
-  accessKeyId?: string | undefined
-  secretAccessKey?: string | undefined
+  bucketProvider?: 'GCP'
+  bucketPath?: string
+  accessKeyId?: string
+  secretAccessKey?: string
 }
 type AzureBackupBucketPostRequestV1 = {
-  bucketProvider?: 'AZURE' | undefined
-  containerName?: string | undefined
-  connectionString?: string | undefined
+  bucketProvider?: 'AZURE'
+  containerName?: string
+  connectionString?: string
 }
 type BackupBucketPostRequest =
   | AwsBackupBucketPostRequestV1
   | GcpBackupBucketPostRequestV1
   | AzureBackupBucketPostRequestV1
 type AwsBackupBucketPatchRequestV1 = {
-  bucketProvider?: 'AWS' | undefined
-  bucketPath?: string | undefined
-  iamRoleArn?: string | undefined
-  iamRoleSessionName?: (string | null) | undefined
-  iamRoleExternalId?: (string | null) | undefined
+  bucketProvider?: 'AWS'
+  bucketPath?: string
+  iamRoleArn?: string
+  iamRoleSessionName?: string | null
+  iamRoleExternalId?: string | null
 }
 type GcpBackupBucketPatchRequestV1 = {
-  bucketProvider?: 'GCP' | undefined
-  bucketPath?: string | undefined
-  accessKeyId?: string | undefined
-  secretAccessKey?: string | undefined
+  bucketProvider?: 'GCP'
+  bucketPath?: string
+  accessKeyId?: string
+  secretAccessKey?: string
 }
 type AzureBackupBucketPatchRequestV1 = {
-  bucketProvider?: 'AZURE' | undefined
-  containerName?: string | undefined
-  connectionString?: string | undefined
+  bucketProvider?: 'AZURE'
+  containerName?: string
+  connectionString?: string
 }
 type BackupBucketPatchRequest =
   | AwsBackupBucketPatchRequestV1
   | GcpBackupBucketPatchRequestV1
   | AzureBackupBucketPatchRequestV1
-type AssignedRole = {
-  roleId?: string | undefined
-  roleName?: string | undefined
-  roleType?: 'system' | 'custom' | undefined
-}
+type AssignedRole = { roleId?: string; roleName?: string; roleType?: 'system' | 'custom' }
 type ApiKey = {
-  id?: string | undefined
-  name?: string | undefined
-  state?: 'enabled' | 'disabled' | undefined
-  roles?: ('admin' | 'developer' | 'query_endpoints')[] | undefined
-  assignedRoles?: AssignedRole[] | undefined
-  keySuffix?: string | undefined
-  createdAt?: string | undefined
-  expireAt?: (string | null) | undefined
-  usedAt?: string | undefined
-  ipAccessList?: IpAccessListEntry[] | undefined
+  id?: string
+  name?: string
+  state?: 'enabled' | 'disabled'
+  roles?: ('admin' | 'developer' | 'query_endpoints')[]
+  assignedRoles?: AssignedRole[]
+  keySuffix?: string
+  createdAt?: string
+  expireAt?: string | null
+  usedAt?: string
+  ipAccessList?: IpAccessListEntry[]
 }
-type ApiKeyHashData = {
-  keyIdHash?: string | undefined
-  keyIdSuffix?: string | undefined
-  keySecretHash?: string | undefined
-}
+type ApiKeyHashData = { keyIdHash?: string; keyIdSuffix?: string; keySecretHash?: string }
 type ApiKeyPostRequest = {
   name: string
-  expireAt?: (string | null) | undefined
-  state?: 'enabled' | 'disabled' | undefined
-  hashData?: ApiKeyHashData | undefined
-  roles?: ('admin' | 'developer' | 'query_endpoints')[] | undefined
-  assignedRoleIds?: string[] | undefined
-  ipAccessList?: IpAccessListEntry[] | undefined
+  expireAt?: string | null
+  state?: 'enabled' | 'disabled'
+  hashData?: ApiKeyHashData
+  roles?: ('admin' | 'developer' | 'query_endpoints')[]
+  assignedRoleIds?: string[]
+  ipAccessList?: IpAccessListEntry[]
 }
-type ApiKeyPostResponse = {
-  key?: ApiKey | undefined
-  keyId?: string | undefined
-  keySecret?: string | undefined
-}
+type ApiKeyPostResponse = { key?: ApiKey; keyId?: string; keySecret?: string }
 type ApiKeyPatchRequest = {
-  name?: string | undefined
-  roles?: ('admin' | 'developer' | 'query_endpoints')[] | undefined
-  assignedRoleIds?: string[] | undefined
-  expireAt?: (string | null) | undefined
-  state?: 'enabled' | 'disabled' | undefined
-  ipAccessList?: IpAccessListEntry[] | undefined
+  name?: string
+  roles?: ('admin' | 'developer' | 'query_endpoints')[]
+  assignedRoleIds?: string[]
+  expireAt?: string | null
+  state?: 'enabled' | 'disabled'
+  ipAccessList?: IpAccessListEntry[]
 }
 type Member = {
-  userId?: string | undefined
-  name?: string | undefined
-  email?: string | undefined
-  role?: 'admin' | 'developer' | undefined
-  joinedAt?: string | undefined
-  assignedRoles?: AssignedRole[] | undefined
+  userId?: string
+  name?: string
+  email?: string
+  role?: 'admin' | 'developer'
+  joinedAt?: string
+  assignedRoles?: AssignedRole[]
 }
-type MemberPatchRequest = {
-  role?: 'admin' | 'developer' | undefined
-  assignedRoleIds?: string[] | undefined
-}
+type MemberPatchRequest = { role?: 'admin' | 'developer'; assignedRoleIds?: string[] }
 type Invitation = {
-  role?: 'admin' | 'developer' | undefined
-  id?: string | undefined
-  email?: string | undefined
-  createdAt?: string | undefined
-  expireAt?: string | undefined
-  assignedRoles?: AssignedRole[] | undefined
+  role?: 'admin' | 'developer'
+  id?: string
+  email?: string
+  createdAt?: string
+  expireAt?: string
+  assignedRoles?: AssignedRole[]
 }
 type InvitationPostRequest = {
   email: string
-  role?: 'admin' | 'developer' | undefined
-  assignedRoleIds?: string[] | undefined
+  role?: 'admin' | 'developer'
+  assignedRoleIds?: string[]
 }
 type Activity = {
-  id?: string | undefined
-  createdAt?: string | undefined
-  type?: string | undefined
-  actorType?: 'user' | 'support' | 'system' | 'api' | undefined
-  actorId?: string | undefined
-  actorDetails?: string | undefined
-  actorIpAddress?: string | undefined
-  organizationId?: string | undefined
-  serviceId?: string | undefined
-  userAgent?: string | undefined
-  targetKeyId?: string | undefined
+  id?: string
+  createdAt?: string
+  type?: string
+  actorType?: 'user' | 'support' | 'system' | 'api'
+  actorId?: string
+  actorDetails?: string
+  actorIpAddress?: string
+  organizationId?: string
+  serviceId?: string
+  userAgent?: string
+  targetKeyId?: string
   keyUpdateType?:
     | 'created'
     | 'deleted'
@@ -885,12 +801,11 @@ type Activity = {
     | 'default-service-role-changed'
     | 'service-role-changed'
     | 'roles-v2-changed'
-    | undefined
-  targetRoleIds?: string[] | undefined
-  targetRoleNames?: string[] | undefined
-  targetActorIds?: string[] | undefined
-  targetResourceIds?: string[] | undefined
-  deletionProtectionBypassed?: boolean | undefined
+  targetRoleIds?: string[]
+  targetRoleNames?: string[]
+  targetActorIds?: string[]
+  targetResourceIds?: string[]
+  deletionProtectionBypassed?: boolean
 }
 type Notification = {
   id: string
@@ -898,7 +813,7 @@ type Notification = {
   severity: string
   resourceType: string
   resourceId: string
-  resourceName?: string | undefined
+  resourceName?: string
   createdAt: string
   title: string
   description: string
@@ -906,7 +821,7 @@ type Notification = {
 type NotificationType = {
   name: string
   title: string
-  description?: string | undefined
+  description?: string
   category: string
   severity: 'info' | 'warning' | 'critical'
   resourceType: string
@@ -924,102 +839,93 @@ type NotificationSettingRule = {
   effect: string
   notifications: string[]
   resources: string[]
-  channels?: string[] | undefined
+  channels?: string[]
 }
 type MemberNotificationSettingsPatchRequest = { rules: NotificationSettingRule[] }
 type MemberNotificationSettingsPatchResponse = { settings: NotificationSetting[] }
 type UsageCostMetrics = {
-  storageCHC?: number | undefined
-  backupCHC?: number | undefined
-  computeCHC?: number | undefined
-  dataTransferCHC?: number | undefined
-  initialLoadCHC?: number | undefined
-  publicDataTransferCHC?: number | undefined
-  interRegionTier1DataTransferCHC?: number | undefined
-  interRegionTier2DataTransferCHC?: number | undefined
-  interRegionTier3DataTransferCHC?: number | undefined
-  interRegionTier4DataTransferCHC?: number | undefined
+  storageCHC?: number
+  backupCHC?: number
+  computeCHC?: number
+  dataTransferCHC?: number
+  initialLoadCHC?: number
+  publicDataTransferCHC?: number
+  interRegionTier1DataTransferCHC?: number
+  interRegionTier2DataTransferCHC?: number
+  interRegionTier3DataTransferCHC?: number
+  interRegionTier4DataTransferCHC?: number
 }
 type UsageCostRecord = {
-  dataWarehouseId?: string | undefined
-  serviceId?: (string | null) | undefined
-  date?: string | undefined
-  entityType?: 'datawarehouse' | 'service' | 'clickpipe' | undefined
-  entityId?: string | undefined
-  entityName?: string | undefined
-  metrics?: UsageCostMetrics | undefined
-  totalCHC?: number | undefined
-  locked?: boolean | undefined
+  dataWarehouseId?: string
+  serviceId?: string | null
+  date?: string
+  entityType?: 'datawarehouse' | 'service' | 'clickpipe'
+  entityId?: string
+  entityName?: string
+  metrics?: UsageCostMetrics
+  totalCHC?: number
+  locked?: boolean
 }
-type UsageCost = { grandTotalCHC?: number | undefined; costs?: UsageCostRecord[] | undefined }
+type UsageCost = { grandTotalCHC?: number; costs?: UsageCostRecord[] }
 type InferenceUsageCostMetric = {
-  metric?: string | undefined
-  tokensMillions?: number | undefined
-  pricePerMillionTokensCHC?: number | undefined
-  totalCHC?: number | undefined
+  metric?: string
+  tokensMillions?: number
+  pricePerMillionTokensCHC?: number
+  totalCHC?: number
 }
 type InferenceUsageCostRecord = {
-  date?: string | undefined
-  provider?: string | undefined
-  model?: string | undefined
-  modelName?: string | undefined
-  metrics?: InferenceUsageCostMetric[] | undefined
-  totalCHC?: number | undefined
-  locked?: boolean | undefined
+  date?: string
+  provider?: string
+  model?: string
+  modelName?: string
+  metrics?: InferenceUsageCostMetric[]
+  totalCHC?: number
+  locked?: boolean
 }
-type InferenceUsageCost = {
-  grandTotalCHC?: number | undefined
-  costs?: InferenceUsageCostRecord[] | undefined
-}
+type InferenceUsageCost = { grandTotalCHC?: number; costs?: InferenceUsageCostRecord[] }
 type ActiveBalance = {
-  id?: string | undefined
-  remainingPrepaidCredits?: number | undefined
-  totalAmount?: number | undefined
-  amountSpent?: number | undefined
-  startDate?: string | undefined
-  expirationDate?: string | undefined
+  id?: string
+  remainingPrepaidCredits?: number
+  totalAmount?: number
+  amountSpent?: number
+  startDate?: string
+  expirationDate?: string
 }
-type ActiveBalances = {
-  totalRemainingPrepaidCredits?: number | undefined
-  prepaidBalances?: ActiveBalance[] | undefined
-}
+type ActiveBalances = { totalRemainingPrepaidCredits?: number; prepaidBalances?: ActiveBalance[] }
 type CreditBalance = {
-  id?: string | undefined
-  type?: 'prepaid' | 'trial' | undefined
-  remainingCredits?: number | undefined
-  totalAmount?: number | undefined
-  amountSpent?: number | undefined
-  startDate?: string | undefined
-  expirationDate?: string | undefined
+  id?: string
+  type?: 'prepaid' | 'trial'
+  remainingCredits?: number
+  totalAmount?: number
+  amountSpent?: number
+  startDate?: string
+  expirationDate?: string
 }
-type CreditBalances = {
-  totalRemainingCredits?: number | undefined
-  balances?: CreditBalance[] | undefined
-}
+type CreditBalances = { totalRemainingCredits?: number; balances?: CreditBalance[] }
 type ClickPipeScaling = {
-  replicas?: number | undefined
-  concurrency?: number | undefined
-  replicaCpuMillicores?: number | undefined
-  replicaMemoryGb?: number | undefined
+  replicas?: number
+  concurrency?: number
+  replicaCpuMillicores?: number
+  replicaMemoryGb?: number
 }
 type ClickPipeKafkaOffset = {
-  strategy?: 'from_beginning' | 'from_latest' | 'from_timestamp' | undefined
-  timestamp?: (string | null) | undefined
+  strategy?: 'from_beginning' | 'from_latest' | 'from_timestamp'
+  timestamp?: string | null
 }
 type ClickPipeKafkaConfluentSchemaRegistry = {
-  type?: 'confluent' | undefined
+  type?: 'confluent'
   url: string
-  authentication?: string | undefined
-  caCertificate?: (string | null) | undefined
-  tokenUrl?: (string | null) | undefined
-  scope?: (string | null) | undefined
-  audience?: (string | null) | undefined
+  authentication?: string
+  caCertificate?: string | null
+  tokenUrl?: string | null
+  scope?: string | null
+  audience?: string | null
 }
 type ClickPipeKafkaGlueSchemaRegistry = {
   type: 'glue'
   glueRegion: string
   glueRegistryName: string
-  glueRoleArn?: string | undefined
+  glueRoleArn?: string
 }
 type ClickPipeKafkaSchemaRegistry =
   | ClickPipeKafkaConfluentSchemaRegistry
@@ -1034,11 +940,10 @@ type ClickPipeKafkaSource = {
     | 'warpstream'
     | 'azureeventhub'
     | 'dokafka'
-    | undefined
-  format?: 'JSONEachRow' | 'Avro' | 'AvroConfluent' | 'Protobuf' | undefined
-  brokers?: string | undefined
-  topics?: string | undefined
-  consumerGroup?: (string | null) | undefined
+  format?: 'JSONEachRow' | 'Avro' | 'AvroConfluent' | 'Protobuf'
+  brokers?: string
+  topics?: string
+  consumerGroup?: string | null
   authentication?:
     | 'PLAIN'
     | 'SCRAM-SHA-256'
@@ -1047,24 +952,16 @@ type ClickPipeKafkaSource = {
     | 'IAM_USER'
     | 'MUTUAL_TLS'
     | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | undefined
-  iamRole?: (string | null) | undefined
-  offset?: ClickPipeKafkaOffset | ({ [x: string]: unknown } | null) | undefined
-  schemaRegistry?: ClickPipeKafkaSchemaRegistry | ({ [x: string]: unknown } | null) | undefined
-  caCertificate?: (string | null) | undefined
-  reversePrivateEndpointIds?: string[] | undefined
-  exactlyOnce?: (boolean | null) | undefined
-  tombstoneMode?: 'delete' | 'soft_delete' | undefined
+  iamRole?: string | null
+  offset?: ClickPipeKafkaOffset | null
+  schemaRegistry?: ClickPipeKafkaSchemaRegistry | null
+  caCertificate?: string | null
+  reversePrivateEndpointIds?: string[]
+  exactlyOnce?: boolean | null
+  tombstoneMode?: 'delete' | 'soft_delete' | null
 }
 type ClickPipeObjectStorageSource = {
-  type?:
-    | 's3'
-    | 'gcs'
-    | 'dospaces'
-    | 'azureblobstorage'
-    | 'cloudflarer2'
-    | 'ovhobjectstorage'
-    | undefined
+  type?: 's3' | 'gcs' | 'dospaces' | 'azureblobstorage' | 'cloudflarer2' | 'ovhobjectstorage'
   format?:
     | 'JSONEachRow'
     | 'JSONAsObject'
@@ -1074,53 +971,42 @@ type ClickPipeObjectStorageSource = {
     | 'TabSeparatedWithNames'
     | 'Parquet'
     | 'Avro'
-    | undefined
-  url?: string | undefined
-  delimiter?: (string | null) | undefined
-  skipFirstLines?: number | undefined
-  compression?:
-    | 'none'
-    | 'gzip'
-    | 'gz'
-    | 'brotli'
-    | 'br'
-    | 'xz'
-    | 'LZMA'
-    | 'zstd'
-    | 'auto'
-    | undefined
-  isContinuous?: (boolean | null) | undefined
-  queueUrl?: (string | null) | undefined
-  skipInitialLoad?: (boolean | null) | undefined
-  startAfter?: (string | null) | undefined
+  url?: string
+  delimiter?: string | null
+  skipFirstLines?: number
+  compression?: 'none' | 'gzip' | 'gz' | 'brotli' | 'br' | 'xz' | 'LZMA' | 'zstd' | 'auto' | null
+  isContinuous?: boolean | null
+  queueUrl?: string | null
+  skipInitialLoad?: boolean | null
+  startAfter?: string | null
   authentication?:
     | 'IAM_ROLE'
     | 'IAM_USER'
     | 'CONNECTION_STRING'
     | 'SERVICE_ACCOUNT'
     | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | undefined
-  iamRole?: (string | null) | undefined
-  connectionString?: (string | null) | undefined
-  path?: (string | null) | undefined
-  azureContainerName?: (string | null) | undefined
+    | null
+  iamRole?: string | null
+  connectionString?: string | null
+  path?: string | null
+  azureContainerName?: string | null
 }
 type ClickPipeKinesisSchemaRegistry = {
   type: 'glue'
   glueRegion: string
   glueRegistryName: string
-  glueRoleArn?: (string | null) | undefined
+  glueRoleArn?: string | null
 }
 type ClickPipeKinesisSource = {
-  format?: 'JSONEachRow' | 'Avro' | 'AvroConfluent' | 'Protobuf' | undefined
-  streamName?: string | undefined
-  region?: string | undefined
-  useEnhancedFanOut?: (boolean | null) | undefined
-  iteratorType?: 'TRIM_HORIZON' | 'LATEST' | 'AT_TIMESTAMP' | undefined
-  timestamp?: (number | null) | undefined
-  authentication?: 'IAM_ROLE' | 'IAM_USER' | undefined
-  iamRole?: (string | null) | undefined
-  schemaRegistry?: ClickPipeKinesisSchemaRegistry | ({ [x: string]: unknown } | null) | undefined
+  format?: 'JSONEachRow' | 'Avro' | 'AvroConfluent' | 'Protobuf'
+  streamName?: string
+  region?: string
+  useEnhancedFanOut?: boolean | null
+  iteratorType?: 'TRIM_HORIZON' | 'LATEST' | 'AT_TIMESTAMP'
+  timestamp?: number | null
+  authentication?: 'IAM_ROLE' | 'IAM_USER'
+  iamRole?: string | null
+  schemaRegistry?: ClickPipeKinesisSchemaRegistry | null
 }
 type ClickPipePubSubSource = {
   format: 'JSONEachRow' | 'Avro' | 'Protobuf'
@@ -1128,35 +1014,35 @@ type ClickPipePubSubSource = {
   topic: string
   authentication: 'SERVICE_ACCOUNT' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
   seekType: 'latest' | 'earliest' | 'timestamp'
-  seekTimestamp?: (string | null) | undefined
-  filter?: (string | null) | undefined
-  enableOrdering?: (boolean | null) | undefined
-  ackDeadline?: (number | null) | undefined
+  seekTimestamp?: string | null
+  filter?: string | null
+  enableOrdering?: boolean | null
+  ackDeadline?: number | null
 }
 type ClickPipePostgresPipeSettings = {
-  syncIntervalSeconds?: number | undefined
-  pullBatchSize?: number | undefined
-  publicationName?: string | undefined
-  replicationMode?: 'cdc' | 'snapshot' | 'cdc_only' | undefined
-  replicationSlotName?: string | undefined
-  allowNullableColumns?: boolean | undefined
-  initialLoadParallelism?: number | undefined
-  snapshotNumRowsPerPartition?: number | undefined
-  snapshotNumberOfParallelTables?: number | undefined
-  enableFailoverSlots?: boolean | undefined
-  deleteOnMerge?: boolean | undefined
-  useJsonNativeFormat?: boolean | undefined
+  syncIntervalSeconds?: number
+  pullBatchSize?: number
+  publicationName?: string
+  replicationMode?: 'cdc' | 'snapshot' | 'cdc_only'
+  replicationSlotName?: string
+  allowNullableColumns?: boolean
+  initialLoadParallelism?: number
+  snapshotNumRowsPerPartition?: number
+  snapshotNumberOfParallelTables?: number
+  enableFailoverSlots?: boolean
+  deleteOnMerge?: boolean
+  useJsonNativeFormat?: boolean
 }
 type ClickPipePostgresPipeTableMapping = {
-  sourceSchemaName?: string | undefined
-  sourceTable?: string | undefined
-  targetTable?: string | undefined
-  excludedColumns?: string[] | undefined
-  useCustomSortingKey?: boolean | undefined
-  sortingKeys?: string[] | undefined
-  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | undefined
-  partitionKey?: string | undefined
-  partitionByExpr?: string | undefined
+  sourceSchemaName?: string
+  sourceTable?: string
+  targetTable?: string
+  excludedColumns?: string[]
+  useCustomSortingKey?: boolean
+  sortingKeys?: string[]
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null'
+  partitionKey?: string
+  partitionByExpr?: string
 }
 type ClickPipePostgresSource = {
   type?:
@@ -1171,197 +1057,187 @@ type ClickPipePostgresSource = {
     | 'azurepostgres'
     | 'crunchybridge'
     | 'tigerdata'
-    | undefined
-  host?: string | undefined
-  port?: number | undefined
-  database?: string | undefined
-  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | undefined
-  iamRole?: string | undefined
-  tlsHost?: string | undefined
-  caCertificate?: string | undefined
-  disableTls?: boolean | undefined
-  skipCertVerification?: boolean | undefined
-  settings?: ClickPipePostgresPipeSettings | undefined
-  tableMappings?: ClickPipePostgresPipeTableMapping[] | undefined
+    | null
+  host?: string
+  port?: number
+  database?: string
+  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
+  iamRole?: string
+  tlsHost?: string
+  caCertificate?: string
+  disableTls?: boolean
+  skipCertVerification?: boolean
+  settings?: ClickPipePostgresPipeSettings
+  tableMappings?: ClickPipePostgresPipeTableMapping[]
 }
 type ClickPipeMySQLPipeSettings = {
-  syncIntervalSeconds?: number | undefined
-  pullBatchSize?: number | undefined
+  syncIntervalSeconds?: number
+  pullBatchSize?: number
   replicationMode: 'cdc' | 'snapshot' | 'cdc_only'
-  replicationMechanism?: 'GTID' | 'FILE_POS' | undefined
-  useCompression?: boolean | undefined
-  allowNullableColumns?: boolean | undefined
-  initialLoadParallelism?: number | undefined
-  snapshotNumRowsPerPartition?: number | undefined
-  snapshotNumberOfParallelTables?: number | undefined
-  deleteOnMerge?: boolean | undefined
-  useJsonNativeFormat?: boolean | undefined
+  replicationMechanism?: 'GTID' | 'FILE_POS'
+  useCompression?: boolean
+  allowNullableColumns?: boolean
+  initialLoadParallelism?: number
+  snapshotNumRowsPerPartition?: number
+  snapshotNumberOfParallelTables?: number
+  deleteOnMerge?: boolean
+  useJsonNativeFormat?: boolean
 }
 type ClickPipeMySQLPipeTableMapping = {
   sourceSchemaName: string
   sourceTable: string
   targetTable: string
-  excludedColumns?: string[] | undefined
-  useCustomSortingKey?: boolean | undefined
-  sortingKeys?: string[] | undefined
-  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | undefined
-  partitionKey?: string | undefined
-  partitionByExpr?: string | undefined
+  excludedColumns?: string[]
+  useCustomSortingKey?: boolean
+  sortingKeys?: string[]
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null'
+  partitionKey?: string
+  partitionByExpr?: string
 }
 type ClickPipeMySQLSource = {
-  type?:
-    | 'mysql'
-    | 'rdsmysql'
-    | 'auroramysql'
-    | 'cloudsqlmysql'
-    | 'mariadb'
-    | 'rdsmariadb'
-    | undefined
+  type?: 'mysql' | 'rdsmysql' | 'auroramysql' | 'cloudsqlmysql' | 'mariadb' | 'rdsmariadb' | null
   host: string
   port: number
-  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | undefined
-  iamRole?: string | undefined
-  tlsHost?: string | undefined
-  caCertificate?: string | undefined
-  disableTls?: boolean | undefined
-  skipCertVerification?: boolean | undefined
-  serverId?: number | undefined
+  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
+  iamRole?: string
+  tlsHost?: string
+  caCertificate?: string
+  disableTls?: boolean
+  skipCertVerification?: boolean
+  serverId?: number
   settings: ClickPipeMySQLPipeSettings
   tableMappings: ClickPipeMySQLPipeTableMapping[]
 }
 type ClickPipeBigQueryPipeSettings = {
   replicationMode: string
-  replicationMethod?: string | undefined
-  syncIntervalSeconds?: number | undefined
-  queryCdcPullSyncParallelism?: number | undefined
-  syncDelaySeconds?: number | undefined
-  pullWindowSizeSeconds?: number | undefined
-  syncCron?: string | undefined
-  allowNullableColumns?: boolean | undefined
-  initialLoadParallelism?: number | undefined
-  snapshotNumRowsPerPartition?: number | undefined
-  snapshotNumberOfParallelTables?: number | undefined
+  replicationMethod?: string
+  syncIntervalSeconds?: number
+  queryCdcPullSyncParallelism?: number
+  syncDelaySeconds?: number
+  pullWindowSizeSeconds?: number
+  syncCron?: string
+  allowNullableColumns?: boolean
+  initialLoadParallelism?: number
+  snapshotNumRowsPerPartition?: number
+  snapshotNumberOfParallelTables?: number
 }
 type ClickPipeBigQueryPipeTableMapping = {
   sourceDatasetName: string
   sourceTable: string
   targetTable: string
-  excludedColumns?: string[] | undefined
-  useCustomSortingKey?: boolean | undefined
-  sortingKeys?: string[] | undefined
-  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | undefined
-  queryCdcWatermarkColumn?: string | undefined
-  eventsFunction?: string | undefined
+  excludedColumns?: string[]
+  useCustomSortingKey?: boolean
+  sortingKeys?: string[]
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null'
+  queryCdcWatermarkColumn?: string
+  eventsFunction?: string
 }
 type ClickPipeBigQueryServiceAccountSource = {
   snapshotStagingPath: string
   settings: ClickPipeBigQueryPipeSettings
   tableMappings: ClickPipeBigQueryPipeTableMapping[]
   authentication: 'SERVICE_ACCOUNT'
-  projectId?: string | undefined
+  projectId?: string
 }
 type ClickPipeBigQueryWorkloadIdentitySource = {
   snapshotStagingPath: string
   settings: ClickPipeBigQueryPipeSettings
   tableMappings: ClickPipeBigQueryPipeTableMapping[]
   authentication: 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-  projectId?: string | undefined
+  projectId?: string
 }
 type ClickPipeBigQuerySource =
   | ClickPipeBigQueryServiceAccountSource
   | ClickPipeBigQueryWorkloadIdentitySource
 type ClickPipeMongoDBPipeSettings = {
-  syncIntervalSeconds?: number | undefined
-  pullBatchSize?: number | undefined
+  syncIntervalSeconds?: number
+  pullBatchSize?: number
   replicationMode: 'cdc' | 'snapshot' | 'cdc_only'
-  initialLoadParallelism?: number | undefined
-  snapshotNumRowsPerPartition?: number | undefined
-  snapshotNumberOfParallelTables?: number | undefined
-  deleteOnMerge?: boolean | undefined
-  useJsonNativeFormat?: boolean | undefined
+  initialLoadParallelism?: number
+  snapshotNumRowsPerPartition?: number
+  snapshotNumberOfParallelTables?: number
+  deleteOnMerge?: boolean
+  useJsonNativeFormat?: boolean
 }
 type ClickPipeMongoDBPipeColumn = { name: string; type: string }
 type ClickPipeMongoDBStructuredIngestion = {
   enabled: boolean
-  dropUnexpectedValues?: boolean | undefined
-  columns?: ClickPipeMongoDBPipeColumn[] | undefined
-  excludedColumns?: string[] | undefined
-  sortingKeys?: string[] | undefined
-  partitionByExpr?: string | undefined
+  dropUnexpectedValues?: boolean
+  columns?: ClickPipeMongoDBPipeColumn[]
+  excludedColumns?: string[]
+  sortingKeys?: string[]
+  partitionByExpr?: string
 }
-type ClickPipeMongoDBTableConfig = { persistDeletedDocuments?: boolean | undefined }
+type ClickPipeMongoDBTableConfig = { persistDeletedDocuments?: boolean }
 type ClickPipeMongoDBPipeTableMapping = {
   sourceDatabaseName: string
   sourceCollection: string
   targetTable: string
-  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | undefined
-  structuredIngestion?: ClickPipeMongoDBStructuredIngestion | undefined
-  mongoConfig?: ClickPipeMongoDBTableConfig | undefined
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null'
+  structuredIngestion?: ClickPipeMongoDBStructuredIngestion
+  mongoConfig?: ClickPipeMongoDBTableConfig
 }
 type ClickPipeMongoDBSource = {
   uri: string
   readPreference: 'primary' | 'primaryPreferred' | 'secondary' | 'secondaryPreferred' | 'nearest'
-  tlsHost?: string | undefined
-  disableTls?: boolean | undefined
-  skipCertVerification?: boolean | undefined
-  caCertificate?: string | undefined
-  settings?: ClickPipeMongoDBPipeSettings | undefined
-  tableMappings?: ClickPipeMongoDBPipeTableMapping[] | undefined
+  tlsHost?: string
+  disableTls?: boolean
+  skipCertVerification?: boolean
+  caCertificate?: string
+  settings?: ClickPipeMongoDBPipeSettings
+  tableMappings?: ClickPipeMongoDBPipeTableMapping[]
 }
 type ClickPipeSource = {
-  kafka?: ClickPipeKafkaSource | ({ [x: string]: unknown } | null) | undefined
-  objectStorage?: ClickPipeObjectStorageSource | ({ [x: string]: unknown } | null) | undefined
-  kinesis?: ClickPipeKinesisSource | ({ [x: string]: unknown } | null) | undefined
-  pubsub?: ClickPipePubSubSource | ({ [x: string]: unknown } | null) | undefined
-  postgres?: ClickPipePostgresSource | ({ [x: string]: unknown } | null) | undefined
-  mysql?: ClickPipeMySQLSource | ({ [x: string]: unknown } | null) | undefined
-  bigquery?: ClickPipeBigQuerySource | ({ [x: string]: unknown } | null) | undefined
-  mongodb?: ClickPipeMongoDBSource | ({ [x: string]: unknown } | null) | undefined
+  kafka?: ClickPipeKafkaSource | null
+  objectStorage?: ClickPipeObjectStorageSource | null
+  kinesis?: ClickPipeKinesisSource | null
+  pubsub?: ClickPipePubSubSource | null
+  postgres?: ClickPipePostgresSource | null
+  mysql?: ClickPipeMySQLSource | null
+  bigquery?: ClickPipeBigQuerySource | null
+  mongodb?: ClickPipeMongoDBSource | null
 }
 type ClickPipeDestinationTableEngine = {
-  type?: 'MergeTree' | 'ReplacingMergeTree' | 'SummingMergeTree' | 'Null' | undefined
-  versionColumnId?: (string | null) | undefined
-  columnIds?: string[] | undefined
+  type?: 'MergeTree' | 'ReplacingMergeTree' | 'SummingMergeTree' | 'Null'
+  versionColumnId?: string | null
+  columnIds?: string[]
 }
 type ClickPipeDestinationTableDefinition = {
-  engine?: ClickPipeDestinationTableEngine | undefined
-  sortingKey?: string[] | undefined
-  partitionBy?: string | undefined
-  primaryKey?: string | undefined
-  ttl?: string | undefined
+  engine?: ClickPipeDestinationTableEngine
+  sortingKey?: string[]
+  partitionBy?: string
+  primaryKey?: string
+  ttl?: string
 }
-type ClickPipeDestinationColumn = { name?: string | undefined; type?: string | undefined }
+type ClickPipeDestinationColumn = { name?: string; type?: string }
 type ClickPipeDestination = {
-  database?: string | undefined
-  table?: string | undefined
-  managedTable?: boolean | undefined
-  tableDefinition?: ClickPipeDestinationTableDefinition | undefined
-  columns?: ClickPipeDestinationColumn[] | undefined
+  database?: string
+  table?: string
+  managedTable?: boolean
+  tableDefinition?: ClickPipeDestinationTableDefinition
+  columns?: ClickPipeDestinationColumn[]
 }
-type ClickPipeFieldMapping = {
-  sourceField?: string | undefined
-  destinationField?: string | undefined
-}
+type ClickPipeFieldMapping = { sourceField?: string; destinationField?: string }
 type ClickPipeSettings = {
-  streaming_max_insert_wait_ms?: (number | null) | undefined
-  object_storage_concurrency?: (number | null) | undefined
-  object_storage_polling_interval_ms?: (number | null) | undefined
-  object_storage_max_insert_bytes?: (number | null) | undefined
-  object_storage_max_file_count?: (number | null) | undefined
-  object_storage_max_file_size?: number | undefined
-  clickhouse_max_threads?: (number | null) | undefined
-  clickhouse_max_insert_threads?: (number | null) | undefined
-  clickhouse_min_insert_block_size_bytes?: (number | null) | undefined
-  clickhouse_max_download_threads?: (number | null) | undefined
-  clickhouse_parallel_distributed_insert_select?: (number | null) | undefined
-  kafka_read_committed?: boolean | undefined
-  object_storage_use_cluster_function?: (boolean | null) | undefined
-  clickhouse_parallel_view_processing?: (boolean | null) | undefined
+  streaming_max_insert_wait_ms?: number | null
+  object_storage_concurrency?: number | null
+  object_storage_polling_interval_ms?: number | null
+  object_storage_max_insert_bytes?: number | null
+  object_storage_max_file_count?: number | null
+  object_storage_max_file_size?: number
+  clickhouse_max_threads?: number | null
+  clickhouse_max_insert_threads?: number | null
+  clickhouse_min_insert_block_size_bytes?: number | null
+  clickhouse_max_download_threads?: number | null
+  clickhouse_parallel_distributed_insert_select?: number | null
+  kafka_read_committed?: boolean
+  object_storage_use_cluster_function?: boolean | null
+  clickhouse_parallel_view_processing?: boolean | null
 }
 type ClickPipe = {
-  id?: string | undefined
-  serviceId?: string | undefined
-  name?: string | undefined
+  id?: string
+  serviceId?: string
+  name?: string
   state?:
     | 'Unknown'
     | 'Provisioning'
@@ -1378,25 +1254,24 @@ type ClickPipe = {
     | 'Pausing'
     | 'Modifying'
     | 'Resync'
-    | undefined
-  scaling?: ClickPipeScaling | undefined
-  source?: ClickPipeSource | undefined
-  destination?: ClickPipeDestination | undefined
-  fieldMappings?: ClickPipeFieldMapping[] | undefined
-  settings?: ClickPipeSettings | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  scaling?: ClickPipeScaling
+  source?: ClickPipeSource
+  destination?: ClickPipeDestination
+  fieldMappings?: ClickPipeFieldMapping[]
+  settings?: ClickPipeSettings
+  createdAt?: string
+  updatedAt?: string
 }
 type ClickPipeKafkaSchemaRegistryCredentials = { username: string; password: string }
 type ClickPipeKafkaSchemaRegistryClientCredentials = { clientId: string; clientSecret: string }
 type ClickPipeMutateKafkaConfluentSchemaRegistry = {
-  type?: 'confluent' | undefined
+  type?: 'confluent'
   url: string
   authentication: string
-  caCertificate?: (string | null) | undefined
-  tokenUrl?: (string | null) | undefined
-  scope?: (string | null) | undefined
-  audience?: (string | null) | undefined
+  caCertificate?: string | null
+  tokenUrl?: string | null
+  scope?: string | null
+  audience?: string | null
   credentials:
     | ClickPipeKafkaSchemaRegistryCredentials
     | ClickPipeKafkaSchemaRegistryClientCredentials
@@ -1404,10 +1279,10 @@ type ClickPipeMutateKafkaConfluentSchemaRegistry = {
 type ClickPipeMutateKafkaSchemaRegistry =
   | ClickPipeMutateKafkaConfluentSchemaRegistry
   | ClickPipeKafkaGlueSchemaRegistry
-type PLAIN = { username?: string | undefined; password?: string | undefined }
-type MskIamUser = { accessKeyId?: string | undefined; secretKey?: string | undefined }
-type AzureEventHub = { connectionString?: string | undefined }
-type MutualTLS = { certificate?: string | undefined; privateKey?: string | undefined }
+type PLAIN = { username?: string; password?: string }
+type MskIamUser = { accessKeyId?: string; secretKey?: string }
+type AzureEventHub = { connectionString?: string }
+type MutualTLS = { certificate?: string; privateKey?: string }
 type ClickPipePostKafkaSource = {
   type:
     | 'kafka'
@@ -1421,7 +1296,7 @@ type ClickPipePostKafkaSource = {
   format: 'JSONEachRow' | 'Avro' | 'AvroConfluent' | 'Protobuf'
   brokers: string
   topics: string
-  consumerGroup?: (string | null) | undefined
+  consumerGroup?: string | null
   authentication:
     | 'PLAIN'
     | 'SCRAM-SHA-256'
@@ -1430,28 +1305,18 @@ type ClickPipePostKafkaSource = {
     | 'IAM_USER'
     | 'MUTUAL_TLS'
     | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-  iamRole?: (string | null) | undefined
-  offset?: ClickPipeKafkaOffset | ({ [x: string]: unknown } | null) | undefined
-  schemaRegistry?:
-    | ClickPipeMutateKafkaSchemaRegistry
-    | ({ [x: string]: unknown } | null)
-    | undefined
-  caCertificate?: (string | null) | undefined
-  reversePrivateEndpointIds?: string[] | undefined
-  exactlyOnce?: (boolean | null) | undefined
-  tombstoneMode?: 'delete' | 'soft_delete' | undefined
-  credentials?: PLAIN | MskIamUser | AzureEventHub | MutualTLS | undefined
-  protobufSchema?: string | undefined
+  iamRole?: string | null
+  offset?: ClickPipeKafkaOffset | null
+  schemaRegistry?: ClickPipeMutateKafkaSchemaRegistry | null
+  caCertificate?: string | null
+  reversePrivateEndpointIds?: string[]
+  exactlyOnce?: boolean | null
+  tombstoneMode?: 'delete' | 'soft_delete' | null
+  credentials?: PLAIN | MskIamUser | AzureEventHub | MutualTLS
+  protobufSchema?: string
 }
 type ClickPipePostObjectStorageSource = {
-  type?:
-    | 's3'
-    | 'gcs'
-    | 'dospaces'
-    | 'azureblobstorage'
-    | 'cloudflarer2'
-    | 'ovhobjectstorage'
-    | undefined
+  type?: 's3' | 'gcs' | 'dospaces' | 'azureblobstorage' | 'cloudflarer2' | 'ovhobjectstorage'
   format?:
     | 'JSONEachRow'
     | 'JSONAsObject'
@@ -1461,51 +1326,40 @@ type ClickPipePostObjectStorageSource = {
     | 'TabSeparatedWithNames'
     | 'Parquet'
     | 'Avro'
-    | undefined
-  url?: string | undefined
-  delimiter?: (string | null) | undefined
-  skipFirstLines?: number | undefined
-  compression?:
-    | 'none'
-    | 'gzip'
-    | 'gz'
-    | 'brotli'
-    | 'br'
-    | 'xz'
-    | 'LZMA'
-    | 'zstd'
-    | 'auto'
-    | undefined
-  isContinuous?: (boolean | null) | undefined
-  queueUrl?: (string | null) | undefined
-  skipInitialLoad?: (boolean | null) | undefined
-  startAfter?: (string | null) | undefined
+  url?: string
+  delimiter?: string | null
+  skipFirstLines?: number
+  compression?: 'none' | 'gzip' | 'gz' | 'brotli' | 'br' | 'xz' | 'LZMA' | 'zstd' | 'auto' | null
+  isContinuous?: boolean | null
+  queueUrl?: string | null
+  skipInitialLoad?: boolean | null
+  startAfter?: string | null
   authentication?:
     | 'IAM_ROLE'
     | 'IAM_USER'
     | 'CONNECTION_STRING'
     | 'SERVICE_ACCOUNT'
     | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | undefined
-  iamRole?: (string | null) | undefined
-  connectionString?: (string | null) | undefined
-  path?: (string | null) | undefined
-  azureContainerName?: (string | null) | undefined
-  accessKey?: MskIamUser | ({ [x: string]: unknown } | null) | undefined
-  serviceAccountKey?: (string | null) | undefined
+    | null
+  iamRole?: string | null
+  connectionString?: string | null
+  path?: string | null
+  azureContainerName?: string | null
+  accessKey?: MskIamUser | null
+  serviceAccountKey?: string | null
 }
 type ClickPipePostKinesisSource = {
-  format?: 'JSONEachRow' | 'Avro' | 'AvroConfluent' | 'Protobuf' | undefined
-  streamName?: string | undefined
-  region?: string | undefined
-  useEnhancedFanOut?: (boolean | null) | undefined
-  iteratorType?: 'TRIM_HORIZON' | 'LATEST' | 'AT_TIMESTAMP' | undefined
-  timestamp?: (number | null) | undefined
-  authentication?: 'IAM_ROLE' | 'IAM_USER' | undefined
-  iamRole?: (string | null) | undefined
-  schemaRegistry?: ClickPipeKinesisSchemaRegistry | ({ [x: string]: unknown } | null) | undefined
-  accessKey?: MskIamUser | ({ [x: string]: unknown } | null) | undefined
-  protobufSchema?: string | undefined
+  format?: 'JSONEachRow' | 'Avro' | 'AvroConfluent' | 'Protobuf'
+  streamName?: string
+  region?: string
+  useEnhancedFanOut?: boolean | null
+  iteratorType?: 'TRIM_HORIZON' | 'LATEST' | 'AT_TIMESTAMP'
+  timestamp?: number | null
+  authentication?: 'IAM_ROLE' | 'IAM_USER'
+  iamRole?: string | null
+  schemaRegistry?: ClickPipeKinesisSchemaRegistry | null
+  accessKey?: MskIamUser | null
+  protobufSchema?: string
 }
 type ServiceAccount = { serviceAccountFile: string }
 type ClickPipePostPubSubServiceAccountSource = {
@@ -1514,10 +1368,10 @@ type ClickPipePostPubSubServiceAccountSource = {
   topic: string
   authentication: 'SERVICE_ACCOUNT'
   seekType: 'latest' | 'earliest' | 'timestamp'
-  seekTimestamp?: (string | null) | undefined
-  filter?: (string | null) | undefined
-  enableOrdering?: (boolean | null) | undefined
-  ackDeadline?: (number | null) | undefined
+  seekTimestamp?: string | null
+  filter?: string | null
+  enableOrdering?: boolean | null
+  ackDeadline?: number | null
   serviceAccountKey: ServiceAccount
 }
 type ClickPipePostPubSubWorkloadIdentitySource = {
@@ -1526,10 +1380,10 @@ type ClickPipePostPubSubWorkloadIdentitySource = {
   topic: string
   authentication: 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
   seekType: 'latest' | 'earliest' | 'timestamp'
-  seekTimestamp?: (string | null) | undefined
-  filter?: (string | null) | undefined
-  enableOrdering?: (boolean | null) | undefined
-  ackDeadline?: (number | null) | undefined
+  seekTimestamp?: string | null
+  filter?: string | null
+  enableOrdering?: boolean | null
+  ackDeadline?: number | null
 }
 type ClickPipePostPubSubSource =
   | ClickPipePostPubSubServiceAccountSource
@@ -1547,48 +1401,41 @@ type ClickPipeMutatePostgresSource = {
     | 'azurepostgres'
     | 'crunchybridge'
     | 'tigerdata'
-    | undefined
-  credentials?: PLAIN | undefined
-  host?: string | undefined
-  port?: number | undefined
-  database?: string | undefined
-  settings?: ClickPipePostgresPipeSettings | undefined
-  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | undefined
-  iamRole?: string | undefined
-  tlsHost?: string | undefined
-  caCertificate?: string | undefined
-  disableTls?: boolean | undefined
-  skipCertVerification?: boolean | undefined
-  tableMappings?: ClickPipePostgresPipeTableMapping[] | undefined
+    | null
+  credentials?: PLAIN
+  host?: string
+  port?: number
+  database?: string
+  settings?: ClickPipePostgresPipeSettings
+  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
+  iamRole?: string
+  tlsHost?: string
+  caCertificate?: string
+  disableTls?: boolean
+  skipCertVerification?: boolean
+  tableMappings?: ClickPipePostgresPipeTableMapping[]
 }
 type ClickPipeMutateMySQLSource = {
-  type?:
-    | 'mysql'
-    | 'rdsmysql'
-    | 'auroramysql'
-    | 'cloudsqlmysql'
-    | 'mariadb'
-    | 'rdsmariadb'
-    | undefined
-  credentials?: PLAIN | undefined
+  type?: 'mysql' | 'rdsmysql' | 'auroramysql' | 'cloudsqlmysql' | 'mariadb' | 'rdsmariadb' | null
+  credentials?: PLAIN
   host: string
   port: number
   settings: ClickPipeMySQLPipeSettings
-  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | undefined
-  iamRole?: string | undefined
-  tlsHost?: string | undefined
-  caCertificate?: string | undefined
-  disableTls?: boolean | undefined
-  skipCertVerification?: boolean | undefined
-  serverId?: number | undefined
+  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
+  iamRole?: string
+  tlsHost?: string
+  caCertificate?: string
+  disableTls?: boolean
+  skipCertVerification?: boolean
+  serverId?: number
   tableMappings: ClickPipeMySQLPipeTableMapping[]
 }
 type ClickPipePostBigQueryServiceAccountSource = {
   snapshotStagingPath: string
   settings: ClickPipeBigQueryPipeSettings
   tableMappings: ClickPipeBigQueryPipeTableMapping[]
-  authentication?: 'SERVICE_ACCOUNT' | undefined
-  projectId?: string | undefined
+  authentication?: 'SERVICE_ACCOUNT'
+  projectId?: string
   credentials: ServiceAccount
 }
 type ClickPipePostBigQueryWorkloadIdentitySource = {
@@ -1602,68 +1449,66 @@ type ClickPipeMutateBigQuerySource =
   | ClickPipePostBigQueryServiceAccountSource
   | ClickPipePostBigQueryWorkloadIdentitySource
 type ClickPipeMutateMongoDBSource = {
-  credentials?: PLAIN | undefined
+  credentials?: PLAIN
   uri: string
   readPreference: 'primary' | 'primaryPreferred' | 'secondary' | 'secondaryPreferred' | 'nearest'
-  tlsHost?: string | undefined
-  disableTls?: boolean | undefined
-  skipCertVerification?: boolean | undefined
-  caCertificate?: string | undefined
+  tlsHost?: string
+  disableTls?: boolean
+  skipCertVerification?: boolean
+  caCertificate?: string
   settings: ClickPipeMongoDBPipeSettings
   tableMappings: ClickPipeMongoDBPipeTableMapping[]
 }
 type ClickPipePostSource = {
-  kafka?: ClickPipePostKafkaSource | undefined
-  objectStorage?: ClickPipePostObjectStorageSource | undefined
-  kinesis?: ClickPipePostKinesisSource | undefined
-  pubsub?: ClickPipePostPubSubSource | undefined
-  postgres?: ClickPipeMutatePostgresSource | undefined
-  mysql?: ClickPipeMutateMySQLSource | undefined
-  bigquery?: ClickPipeMutateBigQuerySource | undefined
-  mongodb?: ClickPipeMutateMongoDBSource | undefined
-  validateSamples?: boolean | undefined
+  kafka?: ClickPipePostKafkaSource
+  objectStorage?: ClickPipePostObjectStorageSource
+  kinesis?: ClickPipePostKinesisSource
+  pubsub?: ClickPipePostPubSubSource
+  postgres?: ClickPipeMutatePostgresSource
+  mysql?: ClickPipeMutateMySQLSource
+  bigquery?: ClickPipeMutateBigQuerySource
+  mongodb?: ClickPipeMutateMongoDBSource
+  validateSamples?: boolean
 }
 type ClickPipeMutateDestination = {
   database: string
-  table?: string | undefined
-  managedTable?: boolean | undefined
-  tableDefinition?: ClickPipeDestinationTableDefinition | undefined
-  columns?: ClickPipeDestinationColumn[] | undefined
-  roles?: string[] | undefined
+  table?: string
+  managedTable?: boolean
+  tableDefinition?: ClickPipeDestinationTableDefinition
+  columns?: ClickPipeDestinationColumn[]
+  roles?: string[]
 }
 type ClickPipeSettingsPutRequest = {
-  streaming_max_insert_wait_ms?: number | undefined
-  object_storage_concurrency?: number | undefined
-  object_storage_polling_interval_ms?: number | undefined
-  object_storage_max_insert_bytes?: number | undefined
-  object_storage_max_file_count?: number | undefined
-  object_storage_max_file_size?: number | undefined
-  clickhouse_max_threads?: number | undefined
-  clickhouse_max_insert_threads?: number | undefined
-  clickhouse_min_insert_block_size_bytes?: number | undefined
-  clickhouse_max_download_threads?: number | undefined
-  clickhouse_parallel_distributed_insert_select?: number | undefined
-  kafka_read_committed?: boolean | undefined
-  object_storage_use_cluster_function?: boolean | undefined
-  clickhouse_parallel_view_processing?: boolean | undefined
+  streaming_max_insert_wait_ms?: number
+  object_storage_concurrency?: number
+  object_storage_polling_interval_ms?: number
+  object_storage_max_insert_bytes?: number
+  object_storage_max_file_count?: number
+  object_storage_max_file_size?: number
+  clickhouse_max_threads?: number
+  clickhouse_max_insert_threads?: number
+  clickhouse_min_insert_block_size_bytes?: number
+  clickhouse_max_download_threads?: number
+  clickhouse_parallel_distributed_insert_select?: number
+  kafka_read_committed?: boolean
+  object_storage_use_cluster_function?: boolean
+  clickhouse_parallel_view_processing?: boolean
 }
 type ClickPipePostRequest = {
   name: string
   source: ClickPipePostSource
   destination: ClickPipeMutateDestination
-  fieldMappings?: ClickPipeFieldMapping[] | undefined
-  scaling?: ClickPipeScaling | undefined
-  settings?: ClickPipeSettingsPutRequest | undefined
-  startPaused?: boolean | undefined
+  fieldMappings?: ClickPipeFieldMapping[]
+  scaling?: ClickPipeScaling
+  settings?: ClickPipeSettingsPutRequest
+  startPaused?: boolean
 }
 type ClickPipesGcpWorkloadIdentityContext = {
-  supported?: boolean | undefined
-  ready?: (boolean | null) | undefined
-  principal?: (string | null) | undefined
+  supported?: boolean
+  ready?: boolean | null
+  principal?: string | null
 }
-type ClickPipesServiceContext = {
-  gcpWorkloadIdentity?: ClickPipesGcpWorkloadIdentityContext | undefined
-}
+type ClickPipesServiceContext = { gcpWorkloadIdentity?: ClickPipesGcpWorkloadIdentityContext }
 type ClickPipePatchKafkaSource = {
   authentication?:
     | 'PLAIN'
@@ -1673,166 +1518,166 @@ type ClickPipePatchKafkaSource = {
     | 'IAM_USER'
     | 'MUTUAL_TLS'
     | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | undefined
-  iamRole?: (string | null) | undefined
-  caCertificate?: (string | null) | undefined
-  reversePrivateEndpointIds?: string[] | undefined
-  credentials?: PLAIN | MskIamUser | AzureEventHub | MutualTLS | undefined
+    | null
+  iamRole?: string | null
+  caCertificate?: string | null
+  reversePrivateEndpointIds?: string[]
+  credentials?: PLAIN | MskIamUser | AzureEventHub | MutualTLS
 }
 type ClickPipePatchObjectStorageSource = {
-  skipInitialLoad?: (boolean | null) | undefined
-  startAfter?: (string | null) | undefined
+  skipInitialLoad?: boolean | null
+  startAfter?: string | null
   authentication?:
     | 'IAM_ROLE'
     | 'IAM_USER'
     | 'CONNECTION_STRING'
     | 'SERVICE_ACCOUNT'
     | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-    | undefined
-  iamRole?: (string | null) | undefined
-  connectionString?: (string | null) | undefined
-  path?: (string | null) | undefined
-  azureContainerName?: (string | null) | undefined
-  accessKey?: MskIamUser | ({ [x: string]: unknown } | null) | undefined
-  serviceAccountKey?: (string | null) | undefined
+    | null
+  iamRole?: string | null
+  connectionString?: string | null
+  path?: string | null
+  azureContainerName?: string | null
+  accessKey?: MskIamUser | null
+  serviceAccountKey?: string | null
 }
 type ClickPipePatchKinesisSource = {
-  authentication?: 'IAM_ROLE' | 'IAM_USER' | undefined
-  iamRole?: (string | null) | undefined
-  accessKey?: MskIamUser | ({ [x: string]: unknown } | null) | undefined
+  authentication?: 'IAM_ROLE' | 'IAM_USER' | null
+  iamRole?: string | null
+  accessKey?: MskIamUser | null
 }
 type ClickPipePatchPubSubSource = {
-  authentication: 'SERVICE_ACCOUNT' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY'
-  ackDeadline?: (number | null) | undefined
-  serviceAccountKey?: ServiceAccount | ({ [x: string]: unknown } | null) | undefined
+  authentication: 'SERVICE_ACCOUNT' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | null
+  ackDeadline?: number | null
+  serviceAccountKey?: ServiceAccount | null
 }
 type ClickPipePatchPostgresPipeSettings = {
-  syncIntervalSeconds?: (number | null) | undefined
-  pullBatchSize?: (number | null) | undefined
+  syncIntervalSeconds?: number | null
+  pullBatchSize?: number | null
 }
 type ClickPipePatchPostgresPipeRemoveTableMapping = {
-  sourceSchemaName?: (string | null) | undefined
-  sourceTable?: (string | null) | undefined
-  targetTable?: (string | null) | undefined
-  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | undefined
-  partitionKey?: (string | null) | undefined
-  partitionByExpr?: (string | null) | undefined
+  sourceSchemaName?: string | null
+  sourceTable?: string | null
+  targetTable?: string | null
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | null
+  partitionKey?: string | null
+  partitionByExpr?: string | null
 }
 type ClickPipePatchPostgresSource = {
-  credentials?: PLAIN | undefined
-  host?: (string | null) | undefined
-  port?: (number | null) | undefined
-  database?: (string | null) | undefined
-  tlsHost?: (string | null) | undefined
-  caCertificate?: (string | null) | undefined
-  disableTls?: (boolean | null) | undefined
-  skipCertVerification?: (boolean | null) | undefined
-  settings?: ClickPipePatchPostgresPipeSettings | undefined
-  tableMappingsToAdd?: ClickPipePostgresPipeTableMapping[] | undefined
-  tableMappingsToRemove?: ClickPipePatchPostgresPipeRemoveTableMapping[] | undefined
+  credentials?: PLAIN
+  host?: string | null
+  port?: number | null
+  database?: string | null
+  tlsHost?: string | null
+  caCertificate?: string | null
+  disableTls?: boolean | null
+  skipCertVerification?: boolean | null
+  settings?: ClickPipePatchPostgresPipeSettings
+  tableMappingsToAdd?: ClickPipePostgresPipeTableMapping[]
+  tableMappingsToRemove?: ClickPipePatchPostgresPipeRemoveTableMapping[]
 }
 type ClickPipePatchMySQLPipeSettings = {
-  syncIntervalSeconds?: (number | null) | undefined
-  pullBatchSize?: (number | null) | undefined
-  useCompression?: (boolean | null) | undefined
+  syncIntervalSeconds?: number | null
+  pullBatchSize?: number | null
+  useCompression?: boolean | null
 }
 type ClickPipePatchMySQLPipeRemoveTableMapping = {
   sourceSchemaName: string | null
   sourceTable: string | null
   targetTable: string | null
-  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | undefined
-  partitionKey?: (string | null) | undefined
-  partitionByExpr?: (string | null) | undefined
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | null
+  partitionKey?: string | null
+  partitionByExpr?: string | null
 }
 type ClickPipePatchMySQLSource = {
-  credentials?: PLAIN | undefined
+  credentials?: PLAIN
   host: string | null
   port: number | null
-  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | undefined
-  iamRole?: (string | null) | undefined
-  tlsHost?: (string | null) | undefined
-  caCertificate?: (string | null) | undefined
-  disableTls?: (boolean | null) | undefined
-  skipCertVerification?: (boolean | null) | undefined
-  serverId?: (number | null) | undefined
-  settings?: ClickPipePatchMySQLPipeSettings | undefined
-  tableMappingsToAdd?: ClickPipeMySQLPipeTableMapping[] | undefined
-  tableMappingsToRemove?: ClickPipePatchMySQLPipeRemoveTableMapping[] | undefined
+  authentication?: 'basic' | 'IAM_ROLE' | 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY' | null
+  iamRole?: string | null
+  tlsHost?: string | null
+  caCertificate?: string | null
+  disableTls?: boolean | null
+  skipCertVerification?: boolean | null
+  serverId?: number | null
+  settings?: ClickPipePatchMySQLPipeSettings
+  tableMappingsToAdd?: ClickPipeMySQLPipeTableMapping[]
+  tableMappingsToRemove?: ClickPipePatchMySQLPipeRemoveTableMapping[]
 }
 type ClickPipePatchMongoDBPipeSettings = {
-  syncIntervalSeconds?: (number | null) | undefined
-  pullBatchSize?: (number | null) | undefined
+  syncIntervalSeconds?: number | null
+  pullBatchSize?: number | null
 }
 type ClickPipePatchMongoDBPipeRemoveTableMapping = {
   sourceDatabaseName: string | null
   sourceCollection: string | null
   targetTable: string | null
-  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | undefined
+  tableEngine?: 'MergeTree' | 'ReplacingMergeTree' | 'Null' | null
 }
 type ClickPipePatchMongoDBSource = {
-  credentials?: PLAIN | undefined
+  credentials?: PLAIN
   uri: string | null
-  readPreference: 'primary' | 'primaryPreferred' | 'secondary' | 'secondaryPreferred' | 'nearest'
-  tlsHost?: (string | null) | undefined
-  disableTls?: (boolean | null) | undefined
-  skipCertVerification?: (boolean | null) | undefined
-  caCertificate?: (string | null) | undefined
-  settings?: ClickPipePatchMongoDBPipeSettings | undefined
-  tableMappingsToAdd?: ClickPipeMongoDBPipeTableMapping[] | undefined
-  tableMappingsToRemove?: ClickPipePatchMongoDBPipeRemoveTableMapping[] | undefined
+  readPreference:
+    | 'primary'
+    | 'primaryPreferred'
+    | 'secondary'
+    | 'secondaryPreferred'
+    | 'nearest'
+    | null
+  tlsHost?: string | null
+  disableTls?: boolean | null
+  skipCertVerification?: boolean | null
+  caCertificate?: string | null
+  settings?: ClickPipePatchMongoDBPipeSettings
+  tableMappingsToAdd?: ClickPipeMongoDBPipeTableMapping[]
+  tableMappingsToRemove?: ClickPipePatchMongoDBPipeRemoveTableMapping[]
 }
 type ClickPipePatchSource = {
-  kafka?: ClickPipePatchKafkaSource | undefined
-  objectStorage?: ClickPipePatchObjectStorageSource | undefined
-  kinesis?: ClickPipePatchKinesisSource | undefined
-  pubsub?: ClickPipePatchPubSubSource | undefined
-  postgres?: ClickPipePatchPostgresSource | undefined
-  mysql?: ClickPipePatchMySQLSource | undefined
-  mongodb?: ClickPipePatchMongoDBSource | undefined
-  validateSamples?: boolean | undefined
+  kafka?: ClickPipePatchKafkaSource
+  objectStorage?: ClickPipePatchObjectStorageSource
+  kinesis?: ClickPipePatchKinesisSource
+  pubsub?: ClickPipePatchPubSubSource
+  postgres?: ClickPipePatchPostgresSource
+  mysql?: ClickPipePatchMySQLSource
+  mongodb?: ClickPipePatchMongoDBSource
+  validateSamples?: boolean
 }
-type ClickPipePatchDestination = { columns?: ClickPipeDestinationColumn[] | undefined }
+type ClickPipePatchDestination = { columns?: ClickPipeDestinationColumn[] }
 type ClickPipePatchRequest = {
-  name?: string | undefined
-  source?: ClickPipePatchSource | undefined
-  destination?: ClickPipePatchDestination | undefined
-  fieldMappings?: ClickPipeFieldMapping[] | undefined
-  settings?: ClickPipeSettingsPutRequest | undefined
+  name?: string
+  source?: ClickPipePatchSource
+  destination?: ClickPipePatchDestination
+  fieldMappings?: ClickPipeFieldMapping[]
+  settings?: ClickPipeSettingsPutRequest
 }
 type ClickPipeSchemaDiscoverySource = {
-  kafka?: ClickPipePostKafkaSource | undefined
-  kinesis?: ClickPipePostKinesisSource | undefined
-  pubsub?: ClickPipePostPubSubSource | undefined
-  objectStorage?: ClickPipePostObjectStorageSource | undefined
+  kafka?: ClickPipePostKafkaSource
+  kinesis?: ClickPipePostKinesisSource
+  pubsub?: ClickPipePostPubSubSource
+  objectStorage?: ClickPipePostObjectStorageSource
 }
 type ClickPipeSchemaDiscoveryRequest = { source: ClickPipeSchemaDiscoverySource }
 type ClickPipeSchemaDiscoveryField = {
-  name?: string | undefined
-  type?: string | undefined
-  optional?: (boolean | null) | undefined
-  isVirtual?: (boolean | null) | undefined
-  isVirtualDisabledDefault?: (boolean | null) | undefined
+  name?: string
+  type?: string
+  optional?: boolean | null
+  isVirtual?: boolean | null
+  isVirtualDisabledDefault?: boolean | null
 }
-type ClickPipeSchemaDiscoveryMeta = { [x: string]: string }
+type ClickPipeSchemaDiscoveryMeta = { [key: string]: string }
 type ClickPipeSchemaDiscoveryResponse = {
-  fields?: ClickPipeSchemaDiscoveryField[] | undefined
-  meta?: ClickPipeSchemaDiscoveryMeta | ({ [x: string]: unknown } | null) | undefined
+  fields?: ClickPipeSchemaDiscoveryField[]
+  meta?: ClickPipeSchemaDiscoveryMeta | null
 }
 type ClickPipeScalingPatchRequest = {
-  replicas?: number | undefined
-  concurrency?: number | undefined
-  replicaCpuMillicores?: number | undefined
-  replicaMemoryGb?: number | undefined
+  replicas?: number
+  concurrency?: number
+  replicaCpuMillicores?: number
+  replicaMemoryGb?: number
 }
 type ClickPipeStatePatchRequest = { command: 'start' | 'stop' | 'resync' }
-type ClickPipesCdcScaling = {
-  replicaCpuMillicores?: number | undefined
-  replicaMemoryGb?: number | undefined
-}
-type ClickPipesCdcScalingPatchRequest = {
-  replicaCpuMillicores?: number | undefined
-  replicaMemoryGb?: number | undefined
-}
+type ClickPipesCdcScaling = { replicaCpuMillicores?: number; replicaMemoryGb?: number }
+type ClickPipesCdcScalingPatchRequest = { replicaCpuMillicores?: number; replicaMemoryGb?: number }
 type ClickStackNumberFormat = {
   output?:
     | 'currency'
@@ -1843,13 +1688,12 @@ type ClickStackNumberFormat = {
     | 'data_rate'
     | 'throughput'
     | 'duration'
-    | undefined
-  mantissa?: number | undefined
-  thousandSeparated?: boolean | undefined
-  average?: boolean | undefined
-  decimalBytes?: boolean | undefined
-  factor?: number | undefined
-  currencySymbol?: string | undefined
+  mantissa?: number
+  thousandSeparated?: boolean
+  average?: boolean
+  decimalBytes?: boolean
+  factor?: number
+  currencySymbol?: string
   numericUnit?:
     | 'bytes_iec'
     | 'bytes_si'
@@ -1900,8 +1744,7 @@ type ClickStackNumberFormat = {
     | 'opm'
     | 'rpm_reads'
     | 'wpm'
-    | undefined
-  unit?: string | undefined
+  unit?: string
 }
 type ClickStackSelectItem = {
   aggFn:
@@ -1915,64 +1758,64 @@ type ClickStackSelectItem = {
     | 'sum'
     | 'any'
     | 'none'
-  valueExpression?: string | undefined
-  alias?: string | undefined
-  level?: number | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-  metricName?: string | undefined
-  metricType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram' | undefined
-  periodAggFn?: 'delta' | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  valueExpression?: string
+  alias?: string
+  level?: number
+  where?: string
+  whereLanguage?: 'sql' | 'lucene'
+  metricName?: string
+  metricType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram'
+  periodAggFn?: 'delta'
+  numberFormat?: ClickStackNumberFormat
 }
 type ClickStackFormula = {
   expression: string
-  alias?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  alias?: string
+  numberFormat?: ClickStackNumberFormat
 }
 type ClickStackLineBuilderChartConfig = {
   displayType: 'line'
   sourceId: string
   select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  asRatio?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fillNulls?: boolean | undefined
-  fitYAxisToData?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  compareToPreviousPeriod?: boolean | undefined
-  seriesLimit?: number | undefined
-  formulas?: ClickStackFormula[] | undefined
-  showOperandSeries?: boolean | undefined
+  groupBy?: string
+  asRatio?: boolean
+  alignDateRangeToGranularity?: boolean
+  fillNulls?: boolean
+  fitYAxisToData?: boolean
+  lineInterpolation?: 'smooth' | 'linear' | 'step'
+  numberFormat?: ClickStackNumberFormat
+  compareToPreviousPeriod?: boolean
+  seriesLimit?: number
+  formulas?: ClickStackFormula[]
+  showOperandSeries?: boolean
 }
 type ClickStackLineRawSqlChartConfig = {
   configType: 'sql'
   connectionId: string
   sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  sourceId?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'line'
-  compareToPreviousPeriod?: boolean | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fitYAxisToData?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
+  compareToPreviousPeriod?: boolean
+  fillNulls?: boolean
+  alignDateRangeToGranularity?: boolean
+  fitYAxisToData?: boolean
+  lineInterpolation?: 'smooth' | 'linear' | 'step'
 }
-type ClickStackPromqlRangeExpression = { expression: string; alias?: string | undefined }
+type ClickStackPromqlRangeExpression = { expression: string; alias?: string }
 type ClickStackLinePromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   expressions: ClickStackPromqlRangeExpression[]
-  legendTemplate?: string | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  seriesLimit?: number | undefined
+  legendTemplate?: string
+  fillNulls?: boolean
+  alignDateRangeToGranularity?: boolean
+  seriesLimit?: number
   displayType: 'line'
-  compareToPreviousPeriod?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
+  compareToPreviousPeriod?: boolean
+  lineInterpolation?: 'smooth' | 'linear' | 'step'
 }
 type ClickStackLineChartConfig =
   | ClickStackLineBuilderChartConfig
@@ -1982,35 +1825,35 @@ type ClickStackBarBuilderChartConfig = {
   displayType: 'stacked_bar'
   sourceId: string
   select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  asRatio?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fillNulls?: boolean | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  seriesLimit?: number | undefined
-  formulas?: ClickStackFormula[] | undefined
-  showOperandSeries?: boolean | undefined
+  groupBy?: string
+  asRatio?: boolean
+  alignDateRangeToGranularity?: boolean
+  fillNulls?: boolean
+  numberFormat?: ClickStackNumberFormat
+  seriesLimit?: number
+  formulas?: ClickStackFormula[]
+  showOperandSeries?: boolean
 }
 type ClickStackBarRawSqlChartConfig = {
   configType: 'sql'
   connectionId: string
   sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  sourceId?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'stacked_bar'
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
+  fillNulls?: boolean
+  alignDateRangeToGranularity?: boolean
 }
 type ClickStackBarPromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   expressions: ClickStackPromqlRangeExpression[]
-  legendTemplate?: string | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  seriesLimit?: number | undefined
+  legendTemplate?: string
+  fillNulls?: boolean
+  alignDateRangeToGranularity?: boolean
+  seriesLimit?: number
   displayType: 'stacked_bar'
 }
 type ClickStackBarChartConfig =
@@ -2021,39 +1864,39 @@ type ClickStackStackedLineBuilderChartConfig = {
   displayType: 'stacked_line'
   sourceId: string
   select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  asRatio?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fillNulls?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  seriesLimit?: number | undefined
-  formulas?: ClickStackFormula[] | undefined
-  showOperandSeries?: boolean | undefined
+  groupBy?: string
+  asRatio?: boolean
+  alignDateRangeToGranularity?: boolean
+  fillNulls?: boolean
+  lineInterpolation?: 'smooth' | 'linear' | 'step'
+  numberFormat?: ClickStackNumberFormat
+  seriesLimit?: number
+  formulas?: ClickStackFormula[]
+  showOperandSeries?: boolean
 }
 type ClickStackStackedLineRawSqlChartConfig = {
   configType: 'sql'
   connectionId: string
   sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  sourceId?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'stacked_line'
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
+  fillNulls?: boolean
+  alignDateRangeToGranularity?: boolean
+  lineInterpolation?: 'smooth' | 'linear' | 'step'
 }
 type ClickStackStackedLinePromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   expressions: ClickStackPromqlRangeExpression[]
-  legendTemplate?: string | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  seriesLimit?: number | undefined
+  legendTemplate?: string
+  fillNulls?: boolean
+  alignDateRangeToGranularity?: boolean
+  seriesLimit?: number
   displayType: 'stacked_line'
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
+  lineInterpolation?: 'smooth' | 'linear' | 'step'
 }
 type ClickStackStackedLineChartConfig =
   | ClickStackStackedLineBuilderChartConfig
@@ -2072,16 +1915,16 @@ type ClickStackOnClickFilterTemplate = {
 type ClickStackOnClickSearch = {
   type: 'search'
   target: ClickStackOnClickTarget
-  whereTemplate?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-  filters?: ClickStackOnClickFilterTemplate[] | undefined
+  whereTemplate?: string
+  whereLanguage?: 'sql' | 'lucene'
+  filters?: ClickStackOnClickFilterTemplate[]
 }
 type ClickStackOnClickDashboard = {
   type: 'dashboard'
   target: ClickStackOnClickTarget
-  whereTemplate?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-  filters?: ClickStackOnClickFilterTemplate[] | undefined
+  whereTemplate?: string
+  whereLanguage?: 'sql' | 'lucene'
+  filters?: ClickStackOnClickFilterTemplate[]
 }
 type ClickStackOnClickExternal = { type: 'external'; urlTemplate: string }
 type ClickStackOnClick =
@@ -2092,35 +1935,35 @@ type ClickStackTableBuilderChartConfig = {
   displayType: 'table'
   sourceId: string
   select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  having?: string | undefined
-  orderBy?: string | undefined
-  asRatio?: boolean | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  groupByColumnsOnLeft?: boolean | undefined
-  onClick?: ClickStackOnClick | undefined
-  formulas?: ClickStackFormula[] | undefined
-  showOperandSeries?: boolean | undefined
+  groupBy?: string
+  having?: string
+  orderBy?: string
+  asRatio?: boolean
+  numberFormat?: ClickStackNumberFormat
+  groupByColumnsOnLeft?: boolean
+  onClick?: ClickStackOnClick
+  formulas?: ClickStackFormula[]
+  showOperandSeries?: boolean
 }
 type ClickStackTableRawSqlChartConfig = {
   configType: 'sql'
   connectionId: string
   sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  sourceId?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'table'
-  onClick?: ClickStackOnClick | undefined
+  onClick?: ClickStackOnClick
 }
 type ClickStackPromqlInstantExpression = {
   expression: string
-  alias?: string | undefined
-  queryType?: 'range' | 'instant' | undefined
+  alias?: string
+  queryType?: 'range' | 'instant'
 }
 type ClickStackTablePromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'table'
   expressions: ClickStackPromqlInstantExpression[]
 }
@@ -2145,7 +1988,7 @@ type ClickStackNumericColorCondition = {
     | 'chart-success'
     | 'chart-warning'
     | 'chart-error'
-  label?: string | undefined
+  label?: string
 }
 type ClickStackBetweenColorCondition = {
   operator: 'between'
@@ -2164,7 +2007,7 @@ type ClickStackBetweenColorCondition = {
     | 'chart-success'
     | 'chart-warning'
     | 'chart-error'
-  label?: string | undefined
+  label?: string
 }
 type ClickStackEqualityColorCondition = {
   operator: 'eq' | 'neq'
@@ -2183,7 +2026,7 @@ type ClickStackEqualityColorCondition = {
     | 'chart-success'
     | 'chart-warning'
     | 'chart-error'
-  label?: string | undefined
+  label?: string
 }
 type ClickStackNumberTileColorCondition =
   | ClickStackNumericColorCondition
@@ -2205,14 +2048,13 @@ type ClickStackBackgroundChart = {
     | 'chart-success'
     | 'chart-warning'
     | 'chart-error'
-    | undefined
 }
 type ClickStackNumberBuilderChartConfig = {
   displayType: 'number'
   sourceId: string
   select: ClickStackSelectItem[]
-  formulas?: ClickStackFormula[] | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  formulas?: ClickStackFormula[]
+  numberFormat?: ClickStackNumberFormat
   color?:
     | 'chart-blue'
     | 'chart-orange'
@@ -2227,16 +2069,15 @@ type ClickStackNumberBuilderChartConfig = {
     | 'chart-success'
     | 'chart-warning'
     | 'chart-error'
-    | undefined
-  colorRules?: ClickStackNumberTileColorCondition[] | undefined
-  backgroundChart?: ClickStackBackgroundChart | undefined
+  colorRules?: ClickStackNumberTileColorCondition[]
+  backgroundChart?: ClickStackBackgroundChart
 }
 type ClickStackNumberRawSqlChartConfig = {
   configType: 'sql'
   connectionId: string
   sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  sourceId?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'number'
   color?:
     | 'chart-blue'
@@ -2252,20 +2093,19 @@ type ClickStackNumberRawSqlChartConfig = {
     | 'chart-success'
     | 'chart-warning'
     | 'chart-error'
-    | undefined
-  colorRules?: ClickStackNumberTileColorCondition[] | undefined
+  colorRules?: ClickStackNumberTileColorCondition[]
 }
 type ClickStackPromqlReducibleExpression = {
   expression: string
-  alias?: string | undefined
-  queryType?: 'range' | 'instant' | undefined
-  reducer?: 'lastNotNull' | 'min' | 'max' | 'mean' | 'sum' | 'count' | undefined
+  alias?: string
+  queryType?: 'range' | 'instant'
+  reducer?: 'lastNotNull' | 'min' | 'max' | 'mean' | 'sum' | 'count'
 }
 type ClickStackNumberPromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'number'
   expressions: ClickStackPromqlReducibleExpression[]
   color?:
@@ -2282,9 +2122,8 @@ type ClickStackNumberPromqlChartConfig = {
     | 'chart-success'
     | 'chart-warning'
     | 'chart-error'
-    | undefined
-  colorRules?: ClickStackNumberTileColorCondition[] | undefined
-  backgroundChart?: ClickStackBackgroundChart | undefined
+  colorRules?: ClickStackNumberTileColorCondition[]
+  backgroundChart?: ClickStackBackgroundChart
 }
 type ClickStackNumberChartConfig =
   | ClickStackNumberBuilderChartConfig
@@ -2294,28 +2133,28 @@ type ClickStackPieBuilderChartConfig = {
   displayType: 'pie'
   sourceId: string
   select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  orderBy?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  limit?: number | undefined
+  groupBy?: string
+  orderBy?: string
+  numberFormat?: ClickStackNumberFormat
+  limit?: number
 }
 type ClickStackPieRawSqlChartConfig = {
   configType: 'sql'
   connectionId: string
   sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  sourceId?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'pie'
 }
 type ClickStackPiePromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'pie'
   expressions: ClickStackPromqlReducibleExpression[]
-  legendTemplate?: string | undefined
-  limit?: number | undefined
+  legendTemplate?: string
+  limit?: number
 }
 type ClickStackPieChartConfig =
   | ClickStackPieBuilderChartConfig
@@ -2325,28 +2164,28 @@ type ClickStackCategoricalBarBuilderChartConfig = {
   displayType: 'bar'
   sourceId: string
   select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  orderBy?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  limit?: number | undefined
+  groupBy?: string
+  orderBy?: string
+  numberFormat?: ClickStackNumberFormat
+  limit?: number
 }
 type ClickStackCategoricalBarRawSqlChartConfig = {
   configType: 'sql'
   connectionId: string
   sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  sourceId?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'bar'
 }
 type ClickStackCategoricalBarPromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'bar'
   expressions: ClickStackPromqlReducibleExpression[]
-  legendTemplate?: string | undefined
-  limit?: number | undefined
+  legendTemplate?: string
+  limit?: number
 }
 type ClickStackCategoricalBarChartConfig =
   | ClickStackCategoricalBarBuilderChartConfig
@@ -2354,36 +2193,36 @@ type ClickStackCategoricalBarChartConfig =
   | ClickStackCategoricalBarPromqlChartConfig
 type ClickStackHeatmapSelectItem = {
   valueExpression: string
-  countExpression?: string | undefined
-  heatmapScaleType?: 'log' | 'linear' | undefined
+  countExpression?: string
+  heatmapScaleType?: 'log' | 'linear'
 }
 type ClickStackHeatmapDistributionChartConfig = {
   displayType: 'heatmap'
-  heatmapMode?: 'distribution' | undefined
+  heatmapMode?: 'distribution'
   sourceId: string
   select: ClickStackHeatmapSelectItem[]
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  where?: string
+  whereLanguage?: 'sql' | 'lucene'
+  numberFormat?: ClickStackNumberFormat
 }
 type ClickStackHeatmapSeriesChartConfig = {
   displayType: 'heatmap'
   heatmapMode: 'series'
   sourceId: string
   select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  groupBy?: string
+  numberFormat?: ClickStackNumberFormat
 }
 type ClickStackHeatmapPromqlChartConfig = {
   configType: 'promql'
   sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
+  granularity?: string
+  numberFormat?: ClickStackNumberFormat
   displayType: 'heatmap'
   expressions: ClickStackPromqlRangeExpression[]
-  heatmapMode?: 'distribution' | 'series' | 'histogram' | undefined
-  heatmapScaleType?: 'log' | 'linear' | undefined
-  legendTemplate?: string | undefined
+  heatmapMode?: 'distribution' | 'series' | 'histogram'
+  heatmapScaleType?: 'log' | 'linear'
+  legendTemplate?: string
 }
 type ClickStackHeatmapChartConfig =
   | ClickStackHeatmapDistributionChartConfig
@@ -2393,17 +2232,17 @@ type ClickStackSearchChartConfig = {
   displayType: 'search'
   sourceId: string
   select: string
-  where?: string | undefined
+  where?: string
   whereLanguage: 'sql' | 'lucene'
 }
 type ClickStackEventPatternsChartConfig = {
   displayType: 'event_patterns'
   sourceId: string
-  select?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
+  select?: string
+  where?: string
+  whereLanguage?: 'sql' | 'lucene'
 }
-type ClickStackMarkdownChartConfig = { displayType: 'markdown'; markdown?: string | undefined }
+type ClickStackMarkdownChartConfig = { displayType: 'markdown'; markdown?: string }
 type ClickStackTileConfig =
   | ClickStackLineChartConfig
   | ClickStackBarChartConfig
@@ -2422,120 +2261,120 @@ type ClickStackTileOutput = {
   y: number
   w: number
   h: number
-  config?: ClickStackTileConfig | undefined
-  containerId?: string | undefined
-  tabId?: string | undefined
-  description?: string | undefined
+  config?: ClickStackTileConfig
+  containerId?: string
+  tabId?: string
+  description?: string
   id: string
 }
-type ClickStackQueryExpressionFilter = {
+type ClickStackQueryExpressionFilterInput = {
   type: 'QUERY_EXPRESSION'
   name: string
   expression: string
   sourceId: string
-  sourceMetricType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram' | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-  appliesToSourceIds?: string[] | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-  id: string
+  sourceMetricType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram'
+  where?: string
+  whereLanguage?: 'sql' | 'lucene'
+  appliesToSourceIds?: string[]
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
+  variableName?: string
+  minSelections?: 0 | 1
+  isGlobalRequirement?: boolean
+  maxSelections?: 1
 }
-type ClickStackStaticListFilter = {
+type ClickStackQueryExpressionFilter = ClickStackQueryExpressionFilterInput & { id: string }
+type ClickStackStaticListFilterInput = {
   type: 'STATIC_LIST'
   name: string
   options: string[]
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-  id: string
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
+  variableName?: string
+  minSelections?: 0 | 1
+  isGlobalRequirement?: boolean
+  maxSelections?: 1
 }
-type ClickStackPrometheusLabelFilter = {
+type ClickStackStaticListFilter = ClickStackStaticListFilterInput & { id: string }
+type ClickStackPrometheusLabelFilterInput = {
   type: 'PROMETHEUS_LABEL'
   name: string
   sourceId: string
   label: string
-  match?: string | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-  id: string
+  match?: string
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
+  variableName?: string
+  minSelections?: 0 | 1
+  isGlobalRequirement?: boolean
+  maxSelections?: 1
 }
-type ClickStackSourceFilter = {
+type ClickStackPrometheusLabelFilter = ClickStackPrometheusLabelFilterInput & { id: string }
+type ClickStackSourceFilterInput = {
   type: 'SOURCE_FILTER'
   name: string
   sourceId: string
   expression: string
-  appliesToSourceIds?: string[] | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
+  appliesToSourceIds?: string[]
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
   variableName: string
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-  id: string
+  minSelections?: 0 | 1
+  isGlobalRequirement?: boolean
+  maxSelections?: 1
 }
-type ClickStackDataSourceFilter = {
+type ClickStackSourceFilter = ClickStackSourceFilterInput & { id: string }
+type ClickStackDataSourceFilterInput = {
   type: 'DATA_SOURCE'
   name: string
-  variableName?: string | undefined
-  isGlobalRequirement?: boolean | undefined
-  minSelections?: 1 | undefined
-  maxSelections?: 1 | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
+  variableName?: string
+  isGlobalRequirement?: boolean
+  minSelections?: 1
+  maxSelections?: 1
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
   allowedSourceKinds: string[]
-  connectionId?: string | undefined
-  id: string
+  connectionId?: string
 }
-type ClickStackConnectionFilter = {
+type ClickStackDataSourceFilter = ClickStackDataSourceFilterInput & { id: string }
+type ClickStackConnectionFilterInput = {
   type: 'CONNECTION'
   name: string
-  variableName?: string | undefined
-  isGlobalRequirement?: boolean | undefined
-  minSelections?: 1 | undefined
-  maxSelections?: 1 | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  id: string
+  variableName?: string
+  isGlobalRequirement?: boolean
+  minSelections?: 1
+  maxSelections?: 1
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
 }
-type ClickStackSqlQueryFilter = {
+type ClickStackConnectionFilter = ClickStackConnectionFilterInput & { id: string }
+type ClickStackSqlQueryFilterInput = {
   type: 'SQL_QUERY'
   name: string
   connectionId: string
-  sourceId?: string | undefined
+  sourceId?: string
   sqlTemplate: string
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-  id: string
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
+  variableName?: string
+  minSelections?: 0 | 1
+  isGlobalRequirement?: boolean
+  maxSelections?: 1
 }
-type ClickStackAdhocFilter = {
+type ClickStackSqlQueryFilter = ClickStackSqlQueryFilterInput & { id: string }
+type ClickStackAdhocFilterInput = {
   type: 'ADHOC'
   name: string
   sourceType: string
   sources: string[]
-  where?: string | undefined
-  whereLanguage?: string | undefined
-  appliesToSourceIds?: string[] | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  id: string
+  where?: string
+  whereLanguage?: string
+  appliesToSourceIds?: string[]
+  isBroadcastEnabled?: boolean
+  isVariableEnabled?: boolean
+  variableName?: string
 }
+type ClickStackAdhocFilter = ClickStackAdhocFilterInput & { id: string }
 type ClickStackFilter =
   | ClickStackQueryExpressionFilter
   | ClickStackStaticListFilter
@@ -2545,12 +2384,12 @@ type ClickStackFilter =
   | ClickStackConnectionFilter
   | ClickStackSqlQueryFilter
   | ClickStackAdhocFilter
-type ClickStackSqlSavedFilterValue = { type?: 'sql' | undefined; condition: string }
+type ClickStackSqlSavedFilterValue = { type?: 'sql'; condition: string }
 type ClickStackVariableSavedFilterValue = {
   type: 'variable'
   name: string
   values: string[]
-  all?: boolean | undefined
+  all?: boolean
 }
 type ClickStackAdhocFilterCondition = { key: string; operator: string; value: string }
 type ClickStackAdhocSavedFilterValue = {
@@ -2567,20 +2406,20 @@ type ClickStackDashboardContainer = {
   id: string
   title: string
   collapsed: boolean
-  collapsible?: boolean | undefined
-  bordered?: boolean | undefined
-  tabs?: ClickStackDashboardContainerTab[] | undefined
+  collapsible?: boolean
+  bordered?: boolean
+  tabs?: ClickStackDashboardContainerTab[]
 }
 type ClickStackDashboardResponse = {
-  id?: string | undefined
-  name?: string | undefined
-  tiles?: ClickStackTileOutput[] | undefined
-  tags?: string[] | undefined
-  filters?: ClickStackFilter[] | undefined
-  savedQuery?: (string | null) | undefined
-  savedQueryLanguage?: 'sql' | 'lucene' | undefined
-  savedFilterValues?: ClickStackSavedFilterValue[] | undefined
-  containers?: ClickStackDashboardContainer[] | undefined
+  id?: string
+  name?: string
+  tiles?: ClickStackTileOutput[]
+  tags?: string[]
+  filters?: ClickStackFilter[]
+  savedQuery?: string | null
+  savedQueryLanguage?: 'sql' | 'lucene' | null
+  savedFilterValues?: ClickStackSavedFilterValue[]
+  containers?: ClickStackDashboardContainer[]
 }
 type ClickStackTimeChartSeries = {
   type: 'time'
@@ -2596,16 +2435,16 @@ type ClickStackTimeChartSeries = {
     | 'sum'
     | 'any'
     | 'none'
-  level?: number | undefined
-  field?: string | undefined
-  alias?: string | undefined
+  level?: number
+  field?: string
+  alias?: string
   where: string
   whereLanguage: 'sql' | 'lucene'
   groupBy: string[]
-  numberFormat?: ClickStackNumberFormat | undefined
-  metricDataType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram' | undefined
-  metricName?: string | undefined
-  displayType?: 'stacked_bar' | 'stacked_line' | 'line' | undefined
+  numberFormat?: ClickStackNumberFormat
+  metricDataType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram'
+  metricName?: string
+  displayType?: 'stacked_bar' | 'stacked_line' | 'line'
 }
 type ClickStackTableChartSeries = {
   type: 'table'
@@ -2621,16 +2460,16 @@ type ClickStackTableChartSeries = {
     | 'sum'
     | 'any'
     | 'none'
-  level?: number | undefined
-  field?: string | undefined
-  alias?: string | undefined
+  level?: number
+  field?: string
+  alias?: string
   where: string
   whereLanguage: 'sql' | 'lucene'
   groupBy: string[]
-  sortOrder?: 'desc' | 'asc' | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  metricDataType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram' | undefined
-  metricName?: string | undefined
+  sortOrder?: 'desc' | 'asc'
+  numberFormat?: ClickStackNumberFormat
+  metricDataType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram'
+  metricName?: string
 }
 type ClickStackNumberChartSeries = {
   type: 'number'
@@ -2646,14 +2485,14 @@ type ClickStackNumberChartSeries = {
     | 'sum'
     | 'any'
     | 'none'
-  level?: number | undefined
-  field?: string | undefined
-  alias?: string | undefined
+  level?: number
+  field?: string
+  alias?: string
   where: string
   whereLanguage: 'sql' | 'lucene'
-  numberFormat?: ClickStackNumberFormat | undefined
-  metricDataType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram' | undefined
-  metricName?: string | undefined
+  numberFormat?: ClickStackNumberFormat
+  metricDataType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram'
+  metricName?: string
 }
 type ClickStackSearchChartSeries = {
   type: 'search'
@@ -2675,113 +2514,13 @@ type ClickStackTileInput = {
   y: number
   w: number
   h: number
-  config?: ClickStackTileConfig | undefined
-  containerId?: string | undefined
-  tabId?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  asRatio?: boolean | undefined
-  series?: ClickStackDashboardChartSeries[] | undefined
-}
-type ClickStackQueryExpressionFilterInput = {
-  type: 'QUERY_EXPRESSION'
-  name: string
-  expression: string
-  sourceId: string
-  sourceMetricType?: 'sum' | 'gauge' | 'histogram' | 'summary' | 'exponential histogram' | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-  appliesToSourceIds?: string[] | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-}
-type ClickStackStaticListFilterInput = {
-  type: 'STATIC_LIST'
-  name: string
-  options: string[]
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-}
-type ClickStackPrometheusLabelFilterInput = {
-  type: 'PROMETHEUS_LABEL'
-  name: string
-  sourceId: string
-  label: string
-  match?: string | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-}
-type ClickStackSourceFilterInput = {
-  type: 'SOURCE_FILTER'
-  name: string
-  sourceId: string
-  expression: string
-  appliesToSourceIds?: string[] | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName: string
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-}
-type ClickStackDataSourceFilterInput = {
-  type: 'DATA_SOURCE'
-  name: string
-  variableName?: string | undefined
-  isGlobalRequirement?: boolean | undefined
-  minSelections?: 1 | undefined
-  maxSelections?: 1 | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  allowedSourceKinds: string[]
-  connectionId?: string | undefined
-}
-type ClickStackConnectionFilterInput = {
-  type: 'CONNECTION'
-  name: string
-  variableName?: string | undefined
-  isGlobalRequirement?: boolean | undefined
-  minSelections?: 1 | undefined
-  maxSelections?: 1 | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-}
-type ClickStackSqlQueryFilterInput = {
-  type: 'SQL_QUERY'
-  name: string
-  connectionId: string
-  sourceId?: string | undefined
-  sqlTemplate: string
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
-  minSelections?: 0 | 1 | undefined
-  isGlobalRequirement?: boolean | undefined
-  maxSelections?: 1 | undefined
-}
-type ClickStackAdhocFilterInput = {
-  type: 'ADHOC'
-  name: string
-  sourceType: string
-  sources: string[]
-  where?: string | undefined
-  whereLanguage?: string | undefined
-  appliesToSourceIds?: string[] | undefined
-  isBroadcastEnabled?: boolean | undefined
-  isVariableEnabled?: boolean | undefined
-  variableName?: string | undefined
+  config?: ClickStackTileConfig
+  containerId?: string
+  tabId?: string
+  description?: string
+  id?: string
+  asRatio?: boolean
+  series?: ClickStackDashboardChartSeries[]
 }
 type ClickStackFilterInput =
   | ClickStackQueryExpressionFilterInput
@@ -2795,267 +2534,71 @@ type ClickStackFilterInput =
 type ClickStackCreateDashboardRequest = {
   name: string
   tiles: ClickStackTileInput[]
-  tags?: string[] | undefined
-  filters?: ClickStackFilterInput[] | undefined
-  savedQuery?: (string | null) | undefined
-  savedQueryLanguage?: 'sql' | 'lucene' | undefined
-  savedFilterValues?: ClickStackSavedFilterValue[] | undefined
-  containers?: ClickStackDashboardContainer[] | undefined
+  tags?: string[]
+  filters?: ClickStackFilterInput[]
+  savedQuery?: string | null
+  savedQueryLanguage?: 'sql' | 'lucene' | null
+  savedFilterValues?: ClickStackSavedFilterValue[]
+  containers?: ClickStackDashboardContainer[]
 }
 type ClickStackUpdateDashboardRequest = {
   name: string
   tiles: ClickStackTileInput[]
-  tags?: string[] | undefined
-  filters?: ClickStackFilter[] | undefined
-  savedQuery?: (string | null) | undefined
-  savedQueryLanguage?: 'sql' | 'lucene' | undefined
-  savedFilterValues?: ClickStackSavedFilterValue[] | undefined
-  containers?: ClickStackDashboardContainer[] | undefined
+  tags?: string[]
+  filters?: ClickStackFilter[]
+  savedQuery?: string | null
+  savedQueryLanguage?: 'sql' | 'lucene' | null
+  savedFilterValues?: ClickStackSavedFilterValue[]
+  containers?: ClickStackDashboardContainer[]
 }
 type ClickStackValidateDashboardError = { path: string; message: string }
-type ClickStackValidateDashboardResponseNormalized = { [x: string]: unknown }
+type ClickStackValidateDashboardResponseNormalized = { [key: string]: unknown }
 type ClickStackValidateDashboardResponse = {
   valid: boolean
   errors: ClickStackValidateDashboardError[]
-  normalized: ClickStackValidateDashboardResponseNormalized | ({ [x: string]: unknown } | null)
+  normalized: ClickStackValidateDashboardResponseNormalized | null
 }
-type ClickStackAlertLineBuilderChartConfig = {
-  displayType: 'line'
-  sourceId: string
-  select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  asRatio?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fillNulls?: boolean | undefined
-  fitYAxisToData?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  compareToPreviousPeriod?: boolean | undefined
-  seriesLimit?: number | undefined
-  formulas?: ClickStackFormula[] | undefined
-  showOperandSeries?: boolean | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
+type ClickStackAlertChartConfigOverlay = {
+  name?: string
+  where?: string
+  whereLanguage?: 'sql' | 'lucene'
 }
-type ClickStackAlertLineRawSqlChartConfig = {
-  configType: 'sql'
-  connectionId: string
-  sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  displayType: 'line'
-  compareToPreviousPeriod?: boolean | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fitYAxisToData?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
-type ClickStackAlertLinePromqlChartConfig = {
-  configType: 'promql'
-  sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  expressions: ClickStackPromqlRangeExpression[]
-  legendTemplate?: string | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  seriesLimit?: number | undefined
-  displayType: 'line'
-  compareToPreviousPeriod?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
+type ClickStackAlertLineBuilderChartConfig = ClickStackLineBuilderChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertLineRawSqlChartConfig = ClickStackLineRawSqlChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertLinePromqlChartConfig = ClickStackLinePromqlChartConfig &
+  ClickStackAlertChartConfigOverlay
 type ClickStackAlertLineChartConfig =
   | ClickStackAlertLineBuilderChartConfig
   | ClickStackAlertLineRawSqlChartConfig
   | ClickStackAlertLinePromqlChartConfig
-type ClickStackAlertBarBuilderChartConfig = {
-  displayType: 'stacked_bar'
-  sourceId: string
-  select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  asRatio?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fillNulls?: boolean | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  seriesLimit?: number | undefined
-  formulas?: ClickStackFormula[] | undefined
-  showOperandSeries?: boolean | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
-type ClickStackAlertBarRawSqlChartConfig = {
-  configType: 'sql'
-  connectionId: string
-  sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  displayType: 'stacked_bar'
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
-type ClickStackAlertBarPromqlChartConfig = {
-  configType: 'promql'
-  sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  expressions: ClickStackPromqlRangeExpression[]
-  legendTemplate?: string | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  seriesLimit?: number | undefined
-  displayType: 'stacked_bar'
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
+type ClickStackAlertBarBuilderChartConfig = ClickStackBarBuilderChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertBarRawSqlChartConfig = ClickStackBarRawSqlChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertBarPromqlChartConfig = ClickStackBarPromqlChartConfig &
+  ClickStackAlertChartConfigOverlay
 type ClickStackAlertBarChartConfig =
   | ClickStackAlertBarBuilderChartConfig
   | ClickStackAlertBarRawSqlChartConfig
   | ClickStackAlertBarPromqlChartConfig
-type ClickStackAlertStackedLineBuilderChartConfig = {
-  displayType: 'stacked_line'
-  sourceId: string
-  select: ClickStackSelectItem[]
-  groupBy?: string | undefined
-  asRatio?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  fillNulls?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  seriesLimit?: number | undefined
-  formulas?: ClickStackFormula[] | undefined
-  showOperandSeries?: boolean | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
-type ClickStackAlertStackedLineRawSqlChartConfig = {
-  configType: 'sql'
-  connectionId: string
-  sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  displayType: 'stacked_line'
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
-type ClickStackAlertStackedLinePromqlChartConfig = {
-  configType: 'promql'
-  sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  expressions: ClickStackPromqlRangeExpression[]
-  legendTemplate?: string | undefined
-  fillNulls?: boolean | undefined
-  alignDateRangeToGranularity?: boolean | undefined
-  seriesLimit?: number | undefined
-  displayType: 'stacked_line'
-  lineInterpolation?: 'smooth' | 'linear' | 'step' | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
+type ClickStackAlertStackedLineBuilderChartConfig = ClickStackStackedLineBuilderChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertStackedLineRawSqlChartConfig = ClickStackStackedLineRawSqlChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertStackedLinePromqlChartConfig = ClickStackStackedLinePromqlChartConfig &
+  ClickStackAlertChartConfigOverlay
 type ClickStackAlertStackedLineChartConfig =
   | ClickStackAlertStackedLineBuilderChartConfig
   | ClickStackAlertStackedLineRawSqlChartConfig
   | ClickStackAlertStackedLinePromqlChartConfig
-type ClickStackAlertNumberBuilderChartConfig = {
-  displayType: 'number'
-  sourceId: string
-  select: ClickStackSelectItem[]
-  formulas?: ClickStackFormula[] | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  color?:
-    | 'chart-blue'
-    | 'chart-orange'
-    | 'chart-red'
-    | 'chart-cyan'
-    | 'chart-green'
-    | 'chart-pink'
-    | 'chart-purple'
-    | 'chart-light-blue'
-    | 'chart-brown'
-    | 'chart-gray'
-    | 'chart-success'
-    | 'chart-warning'
-    | 'chart-error'
-    | undefined
-  colorRules?: ClickStackNumberTileColorCondition[] | undefined
-  backgroundChart?: ClickStackBackgroundChart | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
-type ClickStackAlertNumberRawSqlChartConfig = {
-  configType: 'sql'
-  connectionId: string
-  sqlTemplate: string
-  sourceId?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  displayType: 'number'
-  color?:
-    | 'chart-blue'
-    | 'chart-orange'
-    | 'chart-red'
-    | 'chart-cyan'
-    | 'chart-green'
-    | 'chart-pink'
-    | 'chart-purple'
-    | 'chart-light-blue'
-    | 'chart-brown'
-    | 'chart-gray'
-    | 'chart-success'
-    | 'chart-warning'
-    | 'chart-error'
-    | undefined
-  colorRules?: ClickStackNumberTileColorCondition[] | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
-type ClickStackAlertNumberPromqlChartConfig = {
-  configType: 'promql'
-  sourceId: string
-  granularity?: string | undefined
-  numberFormat?: ClickStackNumberFormat | undefined
-  displayType: 'number'
-  expressions: ClickStackPromqlReducibleExpression[]
-  color?:
-    | 'chart-blue'
-    | 'chart-orange'
-    | 'chart-red'
-    | 'chart-cyan'
-    | 'chart-green'
-    | 'chart-pink'
-    | 'chart-purple'
-    | 'chart-light-blue'
-    | 'chart-brown'
-    | 'chart-gray'
-    | 'chart-success'
-    | 'chart-warning'
-    | 'chart-error'
-    | undefined
-  colorRules?: ClickStackNumberTileColorCondition[] | undefined
-  backgroundChart?: ClickStackBackgroundChart | undefined
-  name?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'sql' | 'lucene' | undefined
-}
+type ClickStackAlertNumberBuilderChartConfig = ClickStackNumberBuilderChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertNumberRawSqlChartConfig = ClickStackNumberRawSqlChartConfig &
+  ClickStackAlertChartConfigOverlay
+type ClickStackAlertNumberPromqlChartConfig = ClickStackNumberPromqlChartConfig &
+  ClickStackAlertChartConfigOverlay
 type ClickStackAlertNumberChartConfig =
   | ClickStackAlertNumberBuilderChartConfig
   | ClickStackAlertNumberRawSqlChartConfig
@@ -3069,34 +2612,30 @@ type ClickStackAlertChannelEmail = { type: 'webhook' | 'email'; emailRecipients:
 type ClickStackAlertChannelWebhook = {
   type: 'webhook' | 'email'
   webhookId: string
-  webhookService?: (string | null) | undefined
-  slackChannelId?: (string | null) | undefined
-  severity?: 'critical' | 'error' | 'warning' | 'info' | undefined
+  webhookService?: string | null
+  slackChannelId?: string | null
+  severity?: 'critical' | 'error' | 'warning' | 'info' | null
 }
 type ClickStackAlertChannel = ClickStackAlertChannelEmail | ClickStackAlertChannelWebhook
 type ClickStackAlertChannels = ClickStackAlertChannel[]
-type ClickStackAlertSilenced = {
-  by?: (string | null) | undefined
-  at?: string | undefined
-  until?: string | undefined
-}
+type ClickStackAlertSilenced = { by?: string | null; at?: string; until?: string }
 type ClickStackAlertExecutionError = {
   timestamp: string
   type: 'QUERY_ERROR' | 'QUERY_TIMEOUT' | 'WEBHOOK_ERROR' | 'INVALID_ALERT' | 'UNKNOWN'
   message: string
 }
 type ClickStackAlertResponse = {
-  dashboardId?: (string | null) | undefined
-  tileId?: (string | null) | undefined
-  savedSearchId?: (string | null) | undefined
-  groupBy?: (string | null) | undefined
-  chartConfig?: ClickStackAlertChartConfig | undefined
-  threshold?: number | undefined
-  thresholdMax?: (number | null) | undefined
-  interval?: '30s' | '1m' | '5m' | '15m' | '30m' | '1h' | '6h' | '12h' | '1d' | undefined
-  scheduleOffsetMinutes?: (number | null) | undefined
-  scheduleStartAt?: (string | null) | undefined
-  source?: 'saved_search' | 'tile' | 'inline' | undefined
+  dashboardId?: string | null
+  tileId?: string | null
+  savedSearchId?: string | null
+  groupBy?: string | null
+  chartConfig?: ClickStackAlertChartConfig
+  threshold?: number
+  thresholdMax?: number | null
+  interval?: '30s' | '1m' | '5m' | '15m' | '30m' | '1h' | '6h' | '12h' | '1d'
+  scheduleOffsetMinutes?: number | null
+  scheduleStartAt?: string | null
+  source?: 'saved_search' | 'tile' | 'inline'
   thresholdType?:
     | 'above'
     | 'below'
@@ -3106,35 +2645,34 @@ type ClickStackAlertResponse = {
     | 'not_equal'
     | 'between'
     | 'not_between'
-    | undefined
-  channel?: ClickStackAlertChannel | undefined
-  channels?: ClickStackAlertChannels | undefined
-  name?: (string | null) | undefined
-  message?: (string | null) | undefined
-  note?: (string | null) | undefined
-  numConsecutiveWindows?: (number | null) | undefined
+  channel?: ClickStackAlertChannel
+  channels?: ClickStackAlertChannels
+  name?: string | null
+  message?: string | null
+  note?: string | null
+  numConsecutiveWindows?: number | null
   displayName: string
   tags: string[]
-  id?: string | undefined
-  state?: 'ALERT' | 'OK' | 'INSUFFICIENT_DATA' | 'DISABLED' | 'PENDING' | undefined
-  teamId?: string | undefined
-  silenced?: ClickStackAlertSilenced | ({ [x: string]: unknown } | null) | undefined
-  executionErrors?: ClickStackAlertExecutionError[] | undefined
-  createdAt?: (string | null) | undefined
-  updatedAt?: (string | null) | undefined
+  id?: string
+  state?: 'ALERT' | 'OK' | 'INSUFFICIENT_DATA' | 'DISABLED' | 'PENDING'
+  teamId?: string
+  silenced?: ClickStackAlertSilenced | null
+  executionErrors?: ClickStackAlertExecutionError[]
+  createdAt?: string | null
+  updatedAt?: string | null
 }
 type ClickStackCreateAlertRequest = {
-  dashboardId?: (string | null) | undefined
-  tileId?: (string | null) | undefined
-  savedSearchId?: (string | null) | undefined
-  groupBy?: (string | null) | undefined
-  chartConfig?: ClickStackAlertChartConfig | undefined
+  dashboardId?: string | null
+  tileId?: string | null
+  savedSearchId?: string | null
+  groupBy?: string | null
+  chartConfig?: ClickStackAlertChartConfig
   threshold: number
-  thresholdMax?: (number | null) | undefined
+  thresholdMax?: number | null
   interval: '30s' | '1m' | '5m' | '15m' | '30m' | '1h' | '6h' | '12h' | '1d'
-  scheduleOffsetMinutes?: (number | null) | undefined
-  scheduleStartAt?: (string | null) | undefined
-  source?: 'saved_search' | 'tile' | 'inline' | undefined
+  scheduleOffsetMinutes?: number | null
+  scheduleStartAt?: string | null
+  source?: 'saved_search' | 'tile' | 'inline'
   thresholdType:
     | 'above'
     | 'below'
@@ -3144,22 +2682,22 @@ type ClickStackCreateAlertRequest = {
     | 'not_equal'
     | 'between'
     | 'not_between'
-  channel?: ClickStackAlertChannel | undefined
-  channels?: ClickStackAlertChannels | undefined
-  name?: (string | null) | undefined
-  displayName?: (string | null) | undefined
-  tags?: string[] | undefined
-  message?: (string | null) | undefined
-  note?: (string | null) | undefined
-  numConsecutiveWindows?: (number | null) | undefined
+  channel?: ClickStackAlertChannel
+  channels?: ClickStackAlertChannels
+  name?: string | null
+  displayName?: string | null
+  tags?: string[]
+  message?: string | null
+  note?: string | null
+  numConsecutiveWindows?: number | null
 }
 type ClickStackSourceFrom = { databaseName: string; tableName: string }
 type ClickStackQuerySetting = { setting: string; value: string }
 type ClickStackFilterSettingsColumn = {
   name: string
   label: string
-  valueExpression?: (string | null) | undefined
-  allowAll?: boolean | undefined
+  valueExpression?: string | null
+  allowAll?: boolean
 }
 type ClickStackSourceFilterSettings = {
   databaseName: string
@@ -3168,83 +2706,76 @@ type ClickStackSourceFilterSettings = {
 }
 type ClickStackHighlightedAttributeExpression = {
   sqlExpression: string
-  luceneExpression?: (string | null) | undefined
-  alias?: (string | null) | undefined
+  luceneExpression?: string | null
+  alias?: string | null
 }
-type ClickStackAggregatedColumn = {
-  sourceColumn?: (string | null) | undefined
-  aggFn: string
-  mvColumn: string
-}
+type ClickStackAggregatedColumn = { sourceColumn?: string | null; aggFn: string; mvColumn: string }
 type ClickStackMaterializedView = {
   databaseName: string
   tableName: string
   dimensionColumns: string
   minGranularity: string
-  minDate?: (string | null) | undefined
+  minDate?: string | null
   timestampColumn: string
   aggregatedColumns: ClickStackAggregatedColumn[]
 }
 type ClickStackLogSourceMetadataMaterializedViews = {
-  keyRollupTable?: string | undefined
-  kvRollupTable?: string | undefined
-  granularity?: string | undefined
+  keyRollupTable?: string
+  kvRollupTable?: string
+  granularity?: string
 }
 type ClickStackLogSource = {
-  id?: string | undefined
+  id?: string
   name: string
-  section?: string | undefined
-  disabled?: (boolean | null) | undefined
+  section?: string
+  disabled?: boolean | null
   kind: 'log'
   connection: string
   from: ClickStackSourceFrom
-  querySettings?: ClickStackQuerySetting[] | undefined
-  filterSettings?: ClickStackSourceFilterSettings | ({ [x: string]: unknown } | null) | undefined
+  querySettings?: ClickStackQuerySetting[]
+  filterSettings?: ClickStackSourceFilterSettings | null
   defaultTableSelectExpression: string
   timestampValueExpression: string
-  serviceNameExpression?: (string | null) | undefined
-  serviceVersionExpression?: (string | null) | undefined
-  severityTextExpression?: (string | null) | undefined
-  severityNumberExpression?: (string | null) | undefined
-  bodyExpression?: (string | null) | undefined
-  eventNameExpression?: (string | null) | undefined
-  eventAttributesExpression?: (string | null) | undefined
-  resourceAttributesExpression?: (string | null) | undefined
-  displayedTimestampValueExpression?: (string | null) | undefined
-  orderByExpression?: string | undefined
-  metricSourceId?: (string | null) | undefined
-  traceSourceId?: (string | null) | undefined
-  traceIdExpression?: (string | null) | undefined
-  spanIdExpression?: (string | null) | undefined
-  implicitColumnExpression?: (string | null) | undefined
-  knownColumnsListExpression?: (string | null) | undefined
-  rowKeyExpression?: (string | null) | undefined
-  useTextIndexForImplicitColumn?: 'auto' | 'enabled' | 'disabled' | undefined
-  mapKeyIndexMaxParts?: (number | null) | undefined
-  mapKeyIndexPartSelection?: (string | null) | undefined
-  highlightedTraceAttributeExpressions?: ClickStackHighlightedAttributeExpression[] | undefined
-  highlightedRowAttributeExpressions?: ClickStackHighlightedAttributeExpression[] | undefined
-  materializedViews?: ClickStackMaterializedView[] | undefined
-  metadataMaterializedViews?:
-    | ClickStackLogSourceMetadataMaterializedViews
-    | ({ [x: string]: unknown } | null)
-    | undefined
+  serviceNameExpression?: string | null
+  serviceVersionExpression?: string | null
+  severityTextExpression?: string | null
+  severityNumberExpression?: string | null
+  bodyExpression?: string | null
+  eventNameExpression?: string | null
+  eventAttributesExpression?: string | null
+  resourceAttributesExpression?: string | null
+  displayedTimestampValueExpression?: string | null
+  orderByExpression?: string
+  metricSourceId?: string | null
+  traceSourceId?: string | null
+  traceIdExpression?: string | null
+  spanIdExpression?: string | null
+  implicitColumnExpression?: string | null
+  knownColumnsListExpression?: string | null
+  rowKeyExpression?: string | null
+  useTextIndexForImplicitColumn?: 'auto' | 'enabled' | 'disabled' | null
+  mapKeyIndexMaxParts?: number | null
+  mapKeyIndexPartSelection?: string | null
+  highlightedTraceAttributeExpressions?: ClickStackHighlightedAttributeExpression[]
+  highlightedRowAttributeExpressions?: ClickStackHighlightedAttributeExpression[]
+  materializedViews?: ClickStackMaterializedView[]
+  metadataMaterializedViews?: ClickStackLogSourceMetadataMaterializedViews | null
 }
 type ClickStackTraceSourceMetadataMaterializedViews = {
-  keyRollupTable?: string | undefined
-  kvRollupTable?: string | undefined
-  granularity?: string | undefined
+  keyRollupTable?: string
+  kvRollupTable?: string
+  granularity?: string
 }
 type ClickStackTraceSource = {
-  id?: string | undefined
+  id?: string
   name: string
-  section?: string | undefined
-  disabled?: (boolean | null) | undefined
+  section?: string
+  disabled?: boolean | null
   kind: 'trace'
   connection: string
   from: ClickStackSourceFrom
-  querySettings?: ClickStackQuerySetting[] | undefined
-  filterSettings?: ClickStackSourceFilterSettings | ({ [x: string]: unknown } | null) | undefined
+  querySettings?: ClickStackQuerySetting[]
+  filterSettings?: ClickStackSourceFilterSettings | null
   defaultTableSelectExpression: string
   timestampValueExpression: string
   durationExpression: string
@@ -3254,82 +2785,79 @@ type ClickStackTraceSource = {
   parentSpanIdExpression: string
   spanNameExpression: string
   spanKindExpression: string
-  logSourceId?: (string | null) | undefined
-  sessionSourceId?: (string | null) | undefined
-  metricSourceId?: (string | null) | undefined
-  statusCodeExpression?: (string | null) | undefined
-  statusMessageExpression?: (string | null) | undefined
-  serviceNameExpression?: (string | null) | undefined
-  serviceVersionExpression?: (string | null) | undefined
-  sampleRateExpression?: string | undefined
-  resourceAttributesExpression?: (string | null) | undefined
-  eventAttributesExpression?: (string | null) | undefined
-  spanEventsValueExpression?: (string | null) | undefined
-  spanLinksValueExpression?: string | undefined
-  implicitColumnExpression?: (string | null) | undefined
-  knownColumnsListExpression?: (string | null) | undefined
-  rowKeyExpression?: (string | null) | undefined
-  useTextIndexForImplicitColumn?: 'auto' | 'enabled' | 'disabled' | undefined
-  mapKeyIndexMaxParts?: (number | null) | undefined
-  mapKeyIndexPartSelection?: (string | null) | undefined
-  highlightedTraceAttributeExpressions?: ClickStackHighlightedAttributeExpression[] | undefined
-  highlightedRowAttributeExpressions?: ClickStackHighlightedAttributeExpression[] | undefined
-  displayedTimestampValueExpression?: string | undefined
-  orderByExpression?: string | undefined
-  materializedViews?: ClickStackMaterializedView[] | undefined
-  metadataMaterializedViews?:
-    | ClickStackTraceSourceMetadataMaterializedViews
-    | ({ [x: string]: unknown } | null)
-    | undefined
+  logSourceId?: string | null
+  sessionSourceId?: string | null
+  metricSourceId?: string | null
+  statusCodeExpression?: string | null
+  statusMessageExpression?: string | null
+  serviceNameExpression?: string | null
+  serviceVersionExpression?: string | null
+  sampleRateExpression?: string
+  resourceAttributesExpression?: string | null
+  eventAttributesExpression?: string | null
+  spanEventsValueExpression?: string | null
+  spanLinksValueExpression?: string
+  implicitColumnExpression?: string | null
+  knownColumnsListExpression?: string | null
+  rowKeyExpression?: string | null
+  useTextIndexForImplicitColumn?: 'auto' | 'enabled' | 'disabled' | null
+  mapKeyIndexMaxParts?: number | null
+  mapKeyIndexPartSelection?: string | null
+  highlightedTraceAttributeExpressions?: ClickStackHighlightedAttributeExpression[]
+  highlightedRowAttributeExpressions?: ClickStackHighlightedAttributeExpression[]
+  displayedTimestampValueExpression?: string
+  orderByExpression?: string
+  materializedViews?: ClickStackMaterializedView[]
+  metadataMaterializedViews?: ClickStackTraceSourceMetadataMaterializedViews | null
 }
-type ClickStackMetricSourceFrom = { databaseName: string; tableName?: (string | null) | undefined }
+type ClickStackMetricSourceFrom = { databaseName: string; tableName?: string | null }
 type ClickStackMetricTables = {
-  gauge?: string | undefined
-  histogram?: string | undefined
-  sum?: string | undefined
-  summary?: string | undefined
-  'exponential histogram'?: string | undefined
+  gauge?: string
+  histogram?: string
+  sum?: string
+  summary?: string
+  'exponential histogram'?: string
 }
 type ClickStackMetricSource = {
-  id?: string | undefined
+  id?: string
   name: string
-  section?: string | undefined
-  disabled?: (boolean | null) | undefined
+  section?: string
+  disabled?: boolean | null
   kind: 'metric'
   connection: string
   from: ClickStackMetricSourceFrom
-  querySettings?: ClickStackQuerySetting[] | undefined
+  querySettings?: ClickStackQuerySetting[]
   metricTables: ClickStackMetricTables
   timestampValueExpression: string
   resourceAttributesExpression: string
-  logSourceId?: (string | null) | undefined
-  minAutoGranularity?: string | undefined
+  logSourceId?: string | null
+  minAutoGranularity?: string
 }
 type ClickStackSessionSource = {
-  id?: string | undefined
+  id?: string
   name: string
-  section?: string | undefined
-  disabled?: (boolean | null) | undefined
+  section?: string
+  disabled?: boolean | null
   kind: 'session'
   connection: string
   from: ClickStackSourceFrom
-  querySettings?: ClickStackQuerySetting[] | undefined
-  timestampValueExpression?: (string | null) | undefined
+  querySettings?: ClickStackQuerySetting[]
+  timestampValueExpression?: string | null
   traceSourceId: string
-  resourceAttributesExpression?: string | undefined
+  resourceAttributesExpression?: string
 }
 type ClickStackPromqlSource = {
-  id?: string | undefined
+  id?: string
   name: string
-  section?: string | undefined
-  disabled?: (boolean | null) | undefined
+  section?: string
+  disabled?: boolean | null
   kind: 'promql'
   connection: string
   from: ClickStackSourceFrom
-  querySettings?: ClickStackQuerySetting[] | undefined
+  querySettings?: ClickStackQuerySetting[]
   timestampValueExpression: string
-  minAutoGranularity?: string | undefined
-  promqlBackend?: 'auto' | 'clickhouse-http' | 'table-function' | undefined
+  minAutoGranularity?: string
+  promqlBackend?: 'auto' | 'clickhouse-http' | 'table-function'
 }
 type ClickStackSource =
   | ClickStackLogSource
@@ -3338,17 +2866,17 @@ type ClickStackSource =
   | ClickStackSessionSource
   | ClickStackPromqlSource
 type ClickStackUpdateAlertRequest = {
-  dashboardId?: (string | null) | undefined
-  tileId?: (string | null) | undefined
-  savedSearchId?: (string | null) | undefined
-  groupBy?: (string | null) | undefined
-  chartConfig?: ClickStackAlertChartConfig | undefined
+  dashboardId?: string | null
+  tileId?: string | null
+  savedSearchId?: string | null
+  groupBy?: string | null
+  chartConfig?: ClickStackAlertChartConfig
   threshold: number
-  thresholdMax?: (number | null) | undefined
+  thresholdMax?: number | null
   interval: '30s' | '1m' | '5m' | '15m' | '30m' | '1h' | '6h' | '12h' | '1d'
-  scheduleOffsetMinutes?: (number | null) | undefined
-  scheduleStartAt?: (string | null) | undefined
-  source?: 'saved_search' | 'tile' | 'inline' | undefined
+  scheduleOffsetMinutes?: number | null
+  scheduleStartAt?: string | null
+  source?: 'saved_search' | 'tile' | 'inline'
   thresholdType:
     | 'above'
     | 'below'
@@ -3358,22 +2886,22 @@ type ClickStackUpdateAlertRequest = {
     | 'not_equal'
     | 'between'
     | 'not_between'
-  channel?: ClickStackAlertChannel | undefined
-  channels?: ClickStackAlertChannels | undefined
-  name?: (string | null) | undefined
-  displayName?: (string | null) | undefined
-  tags?: string[] | undefined
-  message?: (string | null) | undefined
-  note?: (string | null) | undefined
-  numConsecutiveWindows?: (number | null) | undefined
+  channel?: ClickStackAlertChannel
+  channels?: ClickStackAlertChannels
+  name?: string | null
+  displayName?: string | null
+  tags?: string[]
+  message?: string | null
+  note?: string | null
+  numConsecutiveWindows?: number | null
 }
 type ClickStackSilenceAlertRequest = { mutedUntil: string }
 type ClickStackSlackWebhook = {
   id: string
   name: string
   service: 'slack'
-  url?: string | undefined
-  description?: string | undefined
+  url?: string
+  description?: string
   updatedAt: string
   createdAt: string
 }
@@ -3381,8 +2909,8 @@ type ClickStackIncidentIOWebhook = {
   id: string
   name: string
   service: 'incidentio'
-  url?: string | undefined
-  description?: string | undefined
+  url?: string
+  description?: string
   updatedAt: string
   createdAt: string
 }
@@ -3390,9 +2918,9 @@ type ClickStackGenericWebhook = {
   id: string
   name: string
   service: 'generic'
-  url?: string | undefined
-  description?: string | undefined
-  body?: string | undefined
+  url?: string
+  description?: string
+  body?: string
   updatedAt: string
   createdAt: string
 }
@@ -3400,8 +2928,8 @@ type ClickStackSlackAPIWebhook = {
   id: string
   name: string
   service: 'slack_api'
-  url?: string | undefined
-  description?: string | undefined
+  url?: string
+  description?: string
   updatedAt: string
   createdAt: string
 }
@@ -3409,8 +2937,8 @@ type ClickStackPagerDutyAPIWebhook = {
   id: string
   name: string
   service: 'pagerduty_api'
-  url?: string | undefined
-  description?: string | undefined
+  url?: string
+  description?: string
   updatedAt: string
   createdAt: string
 }
@@ -3420,26 +2948,26 @@ type ClickStackWebhook =
   | ClickStackGenericWebhook
   | ClickStackSlackAPIWebhook
   | ClickStackPagerDutyAPIWebhook
-type ClickStackWebhookInputHeaders = { [x: string]: string }
-type ClickStackWebhookInputQueryParams = { [x: string]: string }
+type ClickStackWebhookInputHeaders = { [key: string]: string }
+type ClickStackWebhookInputQueryParams = { [key: string]: string }
 type ClickStackWebhookInput = {
   name: string
   service: 'slack' | 'incidentio' | 'generic'
   url: string
-  description?: string | undefined
-  body?: string | undefined
-  headers?: ClickStackWebhookInputHeaders | undefined
-  queryParams?: ClickStackWebhookInputQueryParams | undefined
+  description?: string
+  body?: string
+  headers?: ClickStackWebhookInputHeaders
+  queryParams?: ClickStackWebhookInputQueryParams
 }
 type ClickStackValidateWebhookResponseErrorsItem = { path: string; message: string }
-type ClickStackValidateWebhookResponseNormalized = { [x: string]: unknown }
+type ClickStackValidateWebhookResponseNormalized = { [key: string]: unknown }
 type ClickStackValidateWebhookResponse = {
   valid: boolean
   errors: ClickStackValidateWebhookResponseErrorsItem[]
-  normalized: ClickStackValidateWebhookResponseNormalized | ({ [x: string]: unknown } | null)
+  normalized: ClickStackValidateWebhookResponseNormalized | null
 }
 type ClickStackMongoDBCASLPermissionConditions = {
-  [x: string]: string | { $regex: string; $options?: string | undefined }
+  [key: string]: string | { $regex: string; $options?: string }
 }
 type ClickStackMongoDBCASLPermission = {
   action: 'create' | 'read' | 'update' | 'delete' | 'manage'
@@ -3457,10 +2985,10 @@ type ClickStackMongoDBCASLPermission = {
     | 'SchemaMigration'
     | 'App'
     | 'all'
-  fields?: string[] | undefined
-  inverted?: boolean | undefined
+  fields?: string[]
+  inverted?: boolean
   integration: 'mongodb'
-  conditions?: ClickStackMongoDBCASLPermissionConditions | undefined
+  conditions?: ClickStackMongoDBCASLPermissionConditions
 }
 type ClickStackClickHouseCASLPermissionConditionsFrom = { databaseName: string; tableName: string }
 type ClickStackClickHouseCASLPermissionConditions = {
@@ -3485,55 +3013,55 @@ type ClickStackClickHouseCASLPermission = {
     | 'SchemaMigration'
     | 'App'
     | 'all'
-  fields?: string[] | undefined
-  inverted?: boolean | undefined
+  fields?: string[]
+  inverted?: boolean
   integration: 'clickhouse'
-  conditions?: ClickStackClickHouseCASLPermissionConditions | undefined
+  conditions?: ClickStackClickHouseCASLPermissionConditions
 }
 type ClickStackCASLPermission = ClickStackMongoDBCASLPermission | ClickStackClickHouseCASLPermission
 type ClickStackRole = {
   id: string
   name: string
-  description?: string | undefined
+  description?: string
   permissions: ClickStackCASLPermission[]
   isPredefined: boolean
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  createdAt?: string
+  updatedAt?: string
 }
 type ClickStackCreateRoleRequest = {
   name: string
-  description?: string | undefined
+  description?: string
   permissions: ClickStackCASLPermission[]
 }
 type ClickStackUpdateRoleRequest = {
-  name?: string | undefined
-  description?: string | undefined
+  name?: string
+  description?: string
   permissions: ClickStackCASLPermission[]
 }
-type ClickStackSavedSearchFilter = { type?: 'sql' | undefined; condition: string }
+type ClickStackSavedSearchFilter = { type?: 'sql'; condition: string }
 type ClickStackSavedSearch = {
   id: string
   name: string
   sourceId: string
-  select?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'lucene' | 'sql' | undefined
-  orderBy?: string | undefined
-  tags?: string[] | undefined
-  filters?: ClickStackSavedSearchFilter[] | undefined
-  teamId?: string | undefined
-  createdAt?: string | undefined
-  updatedAt?: string | undefined
+  select?: string
+  where?: string
+  whereLanguage?: 'lucene' | 'sql'
+  orderBy?: string
+  tags?: string[]
+  filters?: ClickStackSavedSearchFilter[]
+  teamId?: string
+  createdAt?: string
+  updatedAt?: string
 }
 type ClickStackSavedSearchInput = {
   name: string
   sourceId: string
-  select?: string | undefined
-  where?: string | undefined
-  whereLanguage?: 'lucene' | 'sql' | undefined
-  orderBy?: string | undefined
-  tags?: string[] | undefined
-  filters?: ClickStackSavedSearchFilter[] | undefined
+  select?: string
+  where?: string
+  whereLanguage?: 'lucene' | 'sql'
+  orderBy?: string
+  tags?: string[]
+  filters?: ClickStackSavedSearchFilter[]
 }
 type PgNameProperty = string
 type PgProvider = 'aws' | 'gcp'
@@ -3736,90 +3264,90 @@ type PgHaType = 'none' | 'async' | 'sync'
 type PgStandbyCount = 0 | 1 | 2
 type PgTags = ResourceTagsV1[]
 type PostgresIpAccessListEntry = {
-  id?: string | undefined
+  id?: string
   source: string
   portRange: string
-  description?: string | undefined
+  description?: string
 }
 type PgConfig = {
-  max_connections?: string | number | undefined
-  default_transaction_isolation?: 'read committed' | 'repeatable read' | 'serializable' | undefined
-  ssl_min_protocol_version?: 'TLSv1' | 'TLSv1.1' | 'TLSv1.2' | 'TLSv1.3' | undefined
-  default_toast_compression?: 'pglz' | 'lz4' | undefined
-  maintenance_work_mem?: string | number | undefined
-  work_mem?: string | number | undefined
-  effective_cache_size?: string | number | undefined
-  random_page_cost?: string | number | undefined
-  effective_io_concurrency?: string | number | undefined
-  max_worker_processes?: string | number | undefined
-  max_parallel_workers?: string | number | undefined
-  max_parallel_workers_per_gather?: string | number | undefined
-  max_parallel_maintenance_workers?: string | number | undefined
-  shared_memory_percent?: string | number | undefined
-  temp_buffers?: string | number | undefined
-  hash_mem_multiplier?: string | number | undefined
-  enable_parallel_hash?: 'on' | 'off' | undefined
-  maintenance_io_concurrency?: string | number | undefined
-  io_method?: 'sync' | 'worker' | 'io_uring' | undefined
-  io_workers?: string | number | undefined
-  io_min_workers?: string | number | undefined
-  io_max_workers?: string | number | undefined
-  bgwriter_delay?: string | number | undefined
-  bgwriter_flush_after?: string | number | undefined
-  bgwriter_lru_maxpages?: string | number | undefined
-  bgwriter_lru_multiplier?: string | number | undefined
-  statement_timeout?: string | number | undefined
-  lock_timeout?: string | number | undefined
-  idle_session_timeout?: string | number | undefined
-  idle_in_transaction_session_timeout?: string | number | undefined
-  transaction_timeout?: string | number | undefined
-  wal_sender_timeout?: string | number | undefined
-  wal_keep_size?: string | number | undefined
-  min_wal_size?: string | number | undefined
-  max_wal_size?: string | number | undefined
-  checkpoint_timeout?: string | number | undefined
-  max_slot_wal_keep_size?: string | number | undefined
-  wal_compression?: 'off' | 'on' | 'lz4' | 'zstd' | undefined
-  wal_buffers?: string | number | undefined
-  max_replication_slots?: string | number | undefined
-  max_wal_senders?: string | number | undefined
-  max_logical_replication_workers?: string | number | undefined
-  max_repack_replication_slots?: string | number | undefined
-  max_sync_workers_per_subscription?: string | number | undefined
-  logical_decoding_work_mem?: string | number | undefined
-  autovacuum_max_workers?: string | number | undefined
-  autovacuum_max_parallel_workers?: string | number | undefined
-  autovacuum_naptime?: string | number | undefined
-  autovacuum_work_mem?: string | number | undefined
-  autovacuum_vacuum_scale_factor?: string | number | undefined
-  autovacuum_analyze_scale_factor?: string | number | undefined
-  autovacuum_vacuum_insert_scale_factor?: string | number | undefined
-  autovacuum_vacuum_threshold?: string | number | undefined
-  autovacuum_analyze_threshold?: string | number | undefined
-  autovacuum_vacuum_insert_threshold?: string | number | undefined
-  autovacuum_freeze_max_age?: string | number | undefined
-  autovacuum_vacuum_cost_limit?: string | number | undefined
-  autovacuum_vacuum_cost_delay?: string | number | undefined
-  vacuum_cost_delay?: string | number | undefined
-  log_min_duration_statement?: string | number | undefined
-  log_temp_files?: string | number | undefined
-  log_lock_waits?: 'on' | 'off' | undefined
-  log_parameter_max_length?: string | number | undefined
-  track_activity_query_size?: string | number | undefined
+  max_connections?: string | number
+  default_transaction_isolation?: 'read committed' | 'repeatable read' | 'serializable'
+  ssl_min_protocol_version?: 'TLSv1' | 'TLSv1.1' | 'TLSv1.2' | 'TLSv1.3'
+  default_toast_compression?: 'pglz' | 'lz4'
+  maintenance_work_mem?: string | number
+  work_mem?: string | number
+  effective_cache_size?: string | number
+  random_page_cost?: string | number
+  effective_io_concurrency?: string | number
+  max_worker_processes?: string | number
+  max_parallel_workers?: string | number
+  max_parallel_workers_per_gather?: string | number
+  max_parallel_maintenance_workers?: string | number
+  shared_memory_percent?: string | number
+  temp_buffers?: string | number
+  hash_mem_multiplier?: string | number
+  enable_parallel_hash?: 'on' | 'off'
+  maintenance_io_concurrency?: string | number
+  io_method?: 'sync' | 'worker' | 'io_uring'
+  io_workers?: string | number
+  io_min_workers?: string | number
+  io_max_workers?: string | number
+  bgwriter_delay?: string | number
+  bgwriter_flush_after?: string | number
+  bgwriter_lru_maxpages?: string | number
+  bgwriter_lru_multiplier?: string | number
+  statement_timeout?: string | number
+  lock_timeout?: string | number
+  idle_session_timeout?: string | number
+  idle_in_transaction_session_timeout?: string | number
+  transaction_timeout?: string | number
+  wal_sender_timeout?: string | number
+  wal_keep_size?: string | number
+  min_wal_size?: string | number
+  max_wal_size?: string | number
+  checkpoint_timeout?: string | number
+  max_slot_wal_keep_size?: string | number
+  wal_compression?: 'off' | 'on' | 'lz4' | 'zstd'
+  wal_buffers?: string | number
+  max_replication_slots?: string | number
+  max_wal_senders?: string | number
+  max_logical_replication_workers?: string | number
+  max_repack_replication_slots?: string | number
+  max_sync_workers_per_subscription?: string | number
+  logical_decoding_work_mem?: string | number
+  autovacuum_max_workers?: string | number
+  autovacuum_max_parallel_workers?: string | number
+  autovacuum_naptime?: string | number
+  autovacuum_work_mem?: string | number
+  autovacuum_vacuum_scale_factor?: string | number
+  autovacuum_analyze_scale_factor?: string | number
+  autovacuum_vacuum_insert_scale_factor?: string | number
+  autovacuum_vacuum_threshold?: string | number
+  autovacuum_analyze_threshold?: string | number
+  autovacuum_vacuum_insert_threshold?: string | number
+  autovacuum_freeze_max_age?: string | number
+  autovacuum_vacuum_cost_limit?: string | number
+  autovacuum_vacuum_cost_delay?: string | number
+  vacuum_cost_delay?: string | number
+  log_min_duration_statement?: string | number
+  log_temp_files?: string | number
+  log_lock_waits?: 'on' | 'off'
+  log_parameter_max_length?: string | number
+  track_activity_query_size?: string | number
 }
-type PgBouncerConfig = { [x: string]: string }
+type PgBouncerConfig = { [key: string]: string }
 type PostgresServicePostRequest = {
   name: PgNameProperty
   provider: PgProvider
   region: PgRegion
-  postgresVersion?: PgVersion | undefined
+  postgresVersion?: PgVersion
   size: PgSize
-  haType?: PgHaType | undefined
-  standbyCount?: PgStandbyCount | undefined
-  tags?: PgTags | undefined
-  ipAccessList?: PostgresIpAccessListEntry[] | undefined
-  pgConfig?: PgConfig | undefined
-  pgBouncerConfig?: PgBouncerConfig | undefined
+  haType?: PgHaType
+  standbyCount?: PgStandbyCount
+  tags?: PgTags
+  ipAccessList?: PostgresIpAccessListEntry[]
+  pgConfig?: PgConfig
+  pgBouncerConfig?: PgBouncerConfig
 }
 type PgIdProperty = string
 type PgStorageSize = number
@@ -3837,79 +3365,79 @@ type PgCreatedAtProperty = string
 type PgIsPrimaryProperty = boolean
 type PgDeletionProtectionProperty = boolean
 type PostgresService = {
-  name?: PgNameProperty | undefined
-  provider?: PgProvider | undefined
-  region?: PgRegion | undefined
-  postgresVersion?: PgVersion | undefined
-  size?: PgSize | undefined
-  haType?: PgHaType | undefined
-  standbyCount?: PgStandbyCount | undefined
-  tags?: PgTags | undefined
-  ipAccessList?: PostgresIpAccessListEntry[] | undefined
-  id?: PgIdProperty | undefined
-  storageSize?: PgStorageSize | undefined
-  state?: PgStateProperty | undefined
-  createdAt?: PgCreatedAtProperty | undefined
-  isPrimary?: PgIsPrimaryProperty | undefined
-  connectionString?: string | undefined
-  username?: string | undefined
-  password?: string | undefined
-  hostname?: string | undefined
-  deletionProtection?: PgDeletionProtectionProperty | undefined
-  earliestRestoreTime?: string | undefined
+  name?: PgNameProperty
+  provider?: PgProvider
+  region?: PgRegion
+  postgresVersion?: PgVersion
+  size?: PgSize
+  haType?: PgHaType
+  standbyCount?: PgStandbyCount
+  tags?: PgTags
+  ipAccessList?: PostgresIpAccessListEntry[]
+  id?: PgIdProperty
+  storageSize?: PgStorageSize
+  state?: PgStateProperty
+  createdAt?: PgCreatedAtProperty
+  isPrimary?: PgIsPrimaryProperty
+  connectionString?: string
+  username?: string
+  password?: string
+  hostname?: string
+  deletionProtection?: PgDeletionProtectionProperty
+  earliestRestoreTime?: string
 }
 type PostgresServiceListItem = {
-  name?: PgNameProperty | undefined
-  provider?: PgProvider | undefined
-  region?: PgRegion | undefined
-  postgresVersion?: PgVersion | undefined
-  size?: PgSize | undefined
-  haType?: PgHaType | undefined
-  standbyCount?: PgStandbyCount | undefined
-  tags?: PgTags | undefined
-  id?: PgIdProperty | undefined
-  state?: PgStateProperty | undefined
-  createdAt?: PgCreatedAtProperty | undefined
-  isPrimary?: PgIsPrimaryProperty | undefined
-  deletionProtection?: PgDeletionProtectionProperty | undefined
+  name?: PgNameProperty
+  provider?: PgProvider
+  region?: PgRegion
+  postgresVersion?: PgVersion
+  size?: PgSize
+  haType?: PgHaType
+  standbyCount?: PgStandbyCount
+  tags?: PgTags
+  id?: PgIdProperty
+  state?: PgStateProperty
+  createdAt?: PgCreatedAtProperty
+  isPrimary?: PgIsPrimaryProperty
+  deletionProtection?: PgDeletionProtectionProperty
 }
 type PostgresIpAccessListRuleReference = { id: string }
 type PostgresIpAccessListPatch = {
-  add?: PostgresIpAccessListEntry[] | undefined
-  remove?: PostgresIpAccessListRuleReference[] | undefined
+  add?: PostgresIpAccessListEntry[]
+  remove?: PostgresIpAccessListRuleReference[]
 }
 type PostgresServicePatchRequest = {
-  ipAccessList?: PostgresIpAccessListPatch | undefined
-  name?: PgNameProperty | undefined
-  size?: PgSize | undefined
-  haType?: PgHaType | undefined
-  standbyCount?: PgStandbyCount | undefined
-  tags?: PgTags | undefined
-  deletionProtection?: PgDeletionProtectionProperty | undefined
+  ipAccessList?: PostgresIpAccessListPatch
+  name?: PgNameProperty
+  size?: PgSize
+  haType?: PgHaType
+  standbyCount?: PgStandbyCount
+  tags?: PgTags
+  deletionProtection?: PgDeletionProtectionProperty
 }
 type PgPitrRestoreTargetProperty = string
 type PostgresServiceRestoreRequest = {
   name: PgNameProperty
   restoreTarget: PgPitrRestoreTargetProperty
-  pgConfig?: PgConfig | undefined
-  pgBouncerConfig?: PgBouncerConfig | undefined
-  tags?: PgTags | undefined
+  pgConfig?: PgConfig
+  pgBouncerConfig?: PgBouncerConfig
+  tags?: PgTags
 }
-type PgPassword = {}
-type PostgresServiceSetPassword = { password?: PgPassword | undefined }
-type PostgresServicePasswordResource = { password?: string | undefined }
-type PostgresServiceSetState = { command?: 'restart' | 'promote' | 'switchover' | undefined }
+type PgPassword = string & string & string
+type PostgresServiceSetPassword = { password?: PgPassword }
+type PostgresServicePasswordResource = { password?: string }
+type PostgresServiceSetState = { command?: 'restart' | 'promote' | 'switchover' }
 type PostgresServiceReadReplicaRequest = {
   name: PgNameProperty
-  pgConfig?: PgConfig | undefined
-  pgBouncerConfig?: PgBouncerConfig | undefined
-  tags?: PgTags | undefined
+  pgConfig?: PgConfig
+  pgBouncerConfig?: PgBouncerConfig
+  tags?: PgTags
 }
 type PostgresInstanceConfig = { pgConfig: PgConfig; pgBouncerConfig: PgBouncerConfig }
 type PostgresInstanceUpdateConfigResponse = {
   pgConfig: PgConfig
   pgBouncerConfig: PgBouncerConfig
-  message?: string | undefined
+  message?: string
 }
 type PostgresMetricDataPoint = { timestamp: number; value: number }
 type PostgresMetricSeries = { label: string; dataPoints: PostgresMetricDataPoint[] }
@@ -3922,26 +3450,23 @@ type PostgresMetric = {
 }
 type PostgresMetrics = { metrics: PostgresMetric[] }
 type PostgresPrivateEndpointPort = { port: number; targetPort: number }
-type PostgresPrivateEndpointVpcEndpoint = {
-  vpcEndpointId: string
-  description?: string | undefined
-}
+type PostgresPrivateEndpointVpcEndpoint = { vpcEndpointId: string; description?: string }
 type PostgresPrivateEndpoint = {
   state: string
-  endpointServiceName?: string | undefined
-  endpointServiceId?: string | undefined
-  privateHostname?: string | undefined
-  privateDnsName?: string | undefined
-  privateDnsVerificationState?: string | undefined
+  endpointServiceName?: string
+  endpointServiceId?: string
+  privateHostname?: string
+  privateDnsName?: string
+  privateDnsVerificationState?: string
   ipAddressType: string
   ports: PostgresPrivateEndpointPort[]
   supportedRegions: string[]
   allowedVpcEndpoints: PostgresPrivateEndpointVpcEndpoint[]
 }
-type PostgresPrivateEndpointPostRequest = { supportedRegions?: string[] | undefined }
+type PostgresPrivateEndpointPostRequest = { supportedRegions?: string[] }
 type PostgresPrivateEndpointPatchRequest = {
-  allowedVpcEndpoints?: PostgresPrivateEndpointVpcEndpoint[] | undefined
-  supportedRegions?: string[] | undefined
+  allowedVpcEndpoints?: PostgresPrivateEndpointVpcEndpoint[]
+  supportedRegions?: string[]
 }
 type PostgresBackup = { key: string; status: string; lastModified: string }
 type PostgresSlowQueryPattern = {
@@ -4003,15 +3528,15 @@ type PostgresQueryExecution = {
   jitDeformTimeUs: number
   parallelWorkersPlanned: number
   parallelWorkersLaunched: number
-  errMessage?: string | undefined
-  errSqlstate?: string | undefined
-  errElevel?: number | undefined
+  errMessage?: string
+  errSqlstate?: string
+  errElevel?: number
   serverRole: string
-  traceId?: string | undefined
-  spanId?: string | undefined
+  traceId?: string
+  spanId?: string
 }
 type PostgresSlowQueryPatternDetail = {
-  aggregate?: PostgresSlowQueryPattern | undefined
+  aggregate?: PostgresSlowQueryPattern
   recentExecutions: PostgresQueryExecution[]
 }
 type PostgresBlockingQuery = {
@@ -4041,24 +3566,24 @@ type PostgresBlockingQuery = {
   lastSeen: string
 }
 type PostgresLogEntry = { timestamp: string; severity: string; body: string }
-type OrganizationCloudRegionPrivateEndpointConfig = { endpointServiceId?: string | undefined }
-type ByocInfrastructureTags = { [x: string]: string }
+type OrganizationCloudRegionPrivateEndpointConfig = { endpointServiceId?: string }
+type ByocInfrastructureTags = { [key: string]: string }
 type ByocRestrictedFacts = {
   clusterName: string
-  platformNodeGroup?: string | undefined
-  availabilityZones?: string[] | undefined
-  namespacePrefix?: string | undefined
-  executorRoleArn?: string | undefined
-  nodeRoleArns?: string[] | undefined
+  platformNodeGroup?: string
+  availabilityZones?: string[]
+  namespacePrefix?: string
+  executorRoleArn?: string
+  nodeRoleArns?: string[]
   imageMode: string
-  imageRegistry?: string | undefined
+  imageRegistry?: string
   dataBucket: string
   backupBucket: string
   storageRoleArn: string
-  scraperEndpoint?: string | undefined
-  enableMonitoring?: boolean | undefined
-  enableSnapshotController?: boolean | undefined
-  enableAutoscaler?: boolean | undefined
+  scraperEndpoint?: string
+  enableMonitoring?: boolean
+  enableSnapshotController?: boolean
+  enableAutoscaler?: boolean
 }
 type ByocInfrastructurePostRequest = {
   regionId:
@@ -4087,20 +3612,20 @@ type ByocInfrastructurePostRequest = {
     | 'germanywestcentral'
     | 'centralus'
   accountId: string
-  availabilityZoneSuffixes?: ('a' | 'b' | 'c' | 'd' | 'e' | 'f')[] | undefined
-  vpcCidrRange?: string | undefined
-  externalId?: string | undefined
-  tenantId?: string | undefined
-  servicePrincipalClientId?: string | undefined
-  vpcId?: string | undefined
-  privateSubnetIds?: string[] | undefined
-  publicSubnetIds?: string[] | undefined
-  gcpPodCidrRangeNames?: string[] | undefined
-  gcpSharedVpcHostProjectId?: string | undefined
-  tags?: ByocInfrastructureTags | undefined
-  accessModel?: string | undefined
-  restrictedFacts?: ByocRestrictedFacts | undefined
-  displayName?: string | undefined
+  availabilityZoneSuffixes?: ('a' | 'b' | 'c' | 'd' | 'e' | 'f')[]
+  vpcCidrRange?: string
+  externalId?: string
+  tenantId?: string
+  servicePrincipalClientId?: string
+  vpcId?: string
+  privateSubnetIds?: string[]
+  publicSubnetIds?: string[]
+  gcpPodCidrRangeNames?: string[]
+  gcpSharedVpcHostProjectId?: string
+  tags?: ByocInfrastructureTags
+  accessModel?: string
+  restrictedFacts?: ByocRestrictedFacts
+  displayName?: string
 }
 type ByocInfrastructureValidatePostRequest = {
   regionId:
@@ -4129,52 +3654,52 @@ type ByocInfrastructureValidatePostRequest = {
     | 'germanywestcentral'
     | 'centralus'
   accountId: string
-  availabilityZoneSuffixes?: ('a' | 'b' | 'c' | 'd' | 'e' | 'f')[] | undefined
-  vpcCidrRange?: string | undefined
-  externalId?: string | undefined
-  tenantId?: string | undefined
-  servicePrincipalClientId?: string | undefined
-  vpcId?: string | undefined
-  privateSubnetIds?: string[] | undefined
-  publicSubnetIds?: string[] | undefined
-  gcpPodCidrRangeNames?: string[] | undefined
-  gcpSharedVpcHostProjectId?: string | undefined
-  tags?: ByocInfrastructureTags | undefined
-  accessModel?: string | undefined
-  restrictedFacts?: ByocRestrictedFacts | undefined
+  availabilityZoneSuffixes?: ('a' | 'b' | 'c' | 'd' | 'e' | 'f')[]
+  vpcCidrRange?: string
+  externalId?: string
+  tenantId?: string
+  servicePrincipalClientId?: string
+  vpcId?: string
+  privateSubnetIds?: string[]
+  publicSubnetIds?: string[]
+  gcpPodCidrRangeNames?: string[]
+  gcpSharedVpcHostProjectId?: string
+  tags?: ByocInfrastructureTags
+  accessModel?: string
+  restrictedFacts?: ByocRestrictedFacts
 }
 type ByocInfrastructureValidationCheck = {
-  name?: string | undefined
-  action?: string | undefined
-  allowed?: boolean | undefined
-  reason?: string | undefined
-  group?: string | undefined
+  name?: string
+  action?: string
+  allowed?: boolean
+  reason?: string
+  group?: string
 }
 type ByocInfrastructureValidation = {
-  cloudProvider?: 'gcp' | 'aws' | 'azure' | undefined
-  allPassed?: boolean | undefined
-  anyPassed?: boolean | undefined
-  supported?: boolean | undefined
-  checks?: ByocInfrastructureValidationCheck[] | undefined
+  cloudProvider?: 'gcp' | 'aws' | 'azure'
+  allPassed?: boolean
+  anyPassed?: boolean
+  supported?: boolean
+  checks?: ByocInfrastructureValidationCheck[]
 }
-type ByocInfrastructureEnrollmentTokenPostRequest = { ttlSeconds?: number | undefined }
+type ByocInfrastructureEnrollmentTokenPostRequest = { ttlSeconds?: number }
 type ByocInfrastructureEnrollmentToken = { token: string; expiresAt: string }
 type ByocConnectorComponent = {
-  name?: string | undefined
-  state?: string | undefined
-  version?: string | undefined
-  lastHeartbeatAt?: string | undefined
+  name?: string
+  state?: string
+  version?: string
+  lastHeartbeatAt?: string
 }
 type ByocConnector = {
-  lastHeartbeatAt?: string | undefined
-  components?: ByocConnectorComponent[] | undefined
-  platformState?: string | undefined
-  platformDetail?: string | undefined
+  lastHeartbeatAt?: string
+  components?: ByocConnectorComponent[]
+  platformState?: string
+  platformDetail?: string
 }
 type ByocInfrastructureDetails = {
-  id?: string | undefined
-  state?: string | undefined
-  accountId?: string | undefined
+  id?: string
+  state?: string
+  accountId?: string
   regionId?:
     | 'ap-northeast-1'
     | 'ap-northeast-2'
@@ -4200,94 +3725,78 @@ type ByocInfrastructureDetails = {
     | 'westus3'
     | 'germanywestcentral'
     | 'centralus'
-    | undefined
-  cloudProvider?: 'gcp' | 'aws' | 'azure' | undefined
-  displayName?: string | undefined
-  enablePrivateLink?: boolean | undefined
-  enablePrivateLoadBalancer?: boolean | undefined
-  enablePublicLoadBalancer?: boolean | undefined
-  vpcCidrRange?: string | undefined
-  vpcAvailabilityZoneList?: string[] | undefined
-  isByoVpc?: boolean | undefined
-  byoVpcId?: string | undefined
-  byoVpcPrivateSubnetIds?: string[] | undefined
-  byoVpcPodCidrRangeNames?: string[] | undefined
-  byoVpcSharedVpcHostProjectId?: string | undefined
-  gcpPscSubnetId?: string | undefined
-  accessModel?: string | undefined
-  restrictedFacts?: ByocRestrictedFacts | undefined
-  connector?: ByocConnector | undefined
+  cloudProvider?: 'gcp' | 'aws' | 'azure'
+  displayName?: string
+  enablePrivateLink?: boolean
+  enablePrivateLoadBalancer?: boolean
+  enablePublicLoadBalancer?: boolean
+  vpcCidrRange?: string
+  vpcAvailabilityZoneList?: string[]
+  isByoVpc?: boolean
+  byoVpcId?: string
+  byoVpcPrivateSubnetIds?: string[]
+  byoVpcPodCidrRangeNames?: string[]
+  byoVpcSharedVpcHostProjectId?: string
+  gcpPscSubnetId?: string
+  accessModel?: string
+  restrictedFacts?: ByocRestrictedFacts
+  connector?: ByocConnector
 }
 type ByocInfrastructurePatchRequest = {
-  displayName?: string | undefined
-  enablePrivateLink?: boolean | undefined
-  gcpPscSubnetId?: string | undefined
-  enablePrivateLoadBalancer?: boolean | undefined
-  enablePublicLoadBalancer?: boolean | undefined
-  tags?: ByocInfrastructureTags | undefined
+  displayName?: string
+  enablePrivateLink?: boolean
+  gcpPscSubnetId?: string
+  enablePrivateLoadBalancer?: boolean
+  enablePublicLoadBalancer?: boolean
+  tags?: ByocInfrastructureTags
 }
 type ByocInfrastructureProgressStage = {
-  name?: string | undefined
-  status?: 'not_started' | 'pending' | 'waiting' | 'in_progress' | 'ready' | 'failed' | undefined
-  updatedAt?: string | undefined
-  message?: string | undefined
-  subStages?: ByocInfrastructureProgressStage[] | undefined
+  name?: string
+  status?: 'not_started' | 'pending' | 'waiting' | 'in_progress' | 'ready' | 'failed'
+  updatedAt?: string
+  message?: string
+  subStages?: ByocInfrastructureProgressStage[]
 }
 type ByocInfrastructureProgress = {
-  id?: string | undefined
-  status?: 'not_started' | 'pending' | 'waiting' | 'in_progress' | 'ready' | 'failed' | undefined
-  updatedAt?: string | undefined
-  stages?: ByocInfrastructureProgressStage[] | undefined
+  id?: string
+  status?: 'not_started' | 'pending' | 'waiting' | 'in_progress' | 'ready' | 'failed'
+  updatedAt?: string
+  stages?: ByocInfrastructureProgressStage[]
 }
 type ByocInfrastructureTagsResponse = { tags: ByocInfrastructureTags }
 type ByocInfrastructurePrivateEndpointConfig = { endpointName: string; privateDnsHostname: string }
 type ByocCustomerAuthorizedAccess = {
   mode: string
-  startTimestamp?: string | undefined
-  durationSeconds?: number | undefined
+  startTimestamp?: string
+  durationSeconds?: number
   allowed: boolean
-  windowEndTimestamp?: string | undefined
+  windowEndTimestamp?: string
 }
 type ByocCustomerAuthorizedAccessPatchRequest = {
   mode: string
-  startTimestamp?: string | undefined
-  durationSeconds?: number | undefined
+  startTimestamp?: string
+  durationSeconds?: number
 }
-type CustomPrivateDnsMapping = {
-  privateDnsName?: string | undefined
-  targetId?: string | undefined
-}
-type ReversePrivateEndpointPrivateDnsMapping = {
-  privateDnsName?: string | undefined
-  internalDnsName?: string | undefined
-}
-type ReversePrivateEndpointDnsTarget = {
-  id?: string | undefined
-  kind?: string | undefined
-  internalDnsName?: string | undefined
-}
+type CustomPrivateDnsMapping = { privateDnsName?: string; targetId?: string }
+type ReversePrivateEndpointPrivateDnsMapping = { privateDnsName?: string; internalDnsName?: string }
+type ReversePrivateEndpointDnsTarget = { id?: string; kind?: string; internalDnsName?: string }
 type ReversePrivateEndpoint = {
-  description?: string | undefined
-  type?:
-    | 'VPC_ENDPOINT_SERVICE'
-    | 'VPC_RESOURCE'
-    | 'MSK_MULTI_VPC'
-    | 'GCP_PSC_SERVICE_ATTACHMENT'
-    | undefined
-  vpcEndpointServiceName?: (string | null) | undefined
-  vpcResourceConfigurationId?: (string | null) | undefined
-  vpcResourceShareArn?: (string | null) | undefined
-  mskClusterArn?: (string | null) | undefined
-  mskAuthentication?: 'SASL_IAM' | 'SASL_SCRAM' | undefined
-  gcpServiceAttachment?: (string | null) | undefined
-  customPrivateDnsMappings?: CustomPrivateDnsMapping[] | undefined
-  id?: string | undefined
-  serviceId?: string | undefined
-  endpointId?: string | undefined
-  dnsNames?: string[] | undefined
-  privateDnsNames?: string[] | undefined
-  privateDnsMappings?: ReversePrivateEndpointPrivateDnsMapping[] | undefined
-  dnsTargets?: ReversePrivateEndpointDnsTarget[] | undefined
+  description?: string
+  type?: 'VPC_ENDPOINT_SERVICE' | 'VPC_RESOURCE' | 'MSK_MULTI_VPC' | 'GCP_PSC_SERVICE_ATTACHMENT'
+  vpcEndpointServiceName?: string | null
+  vpcResourceConfigurationId?: string | null
+  vpcResourceShareArn?: string | null
+  mskClusterArn?: string | null
+  mskAuthentication?: 'SASL_IAM' | 'SASL_SCRAM' | null
+  gcpServiceAttachment?: string | null
+  customPrivateDnsMappings?: CustomPrivateDnsMapping[]
+  id?: string
+  serviceId?: string
+  endpointId?: string
+  dnsNames?: string[]
+  privateDnsNames?: string[]
+  privateDnsMappings?: ReversePrivateEndpointPrivateDnsMapping[]
+  dnsTargets?: ReversePrivateEndpointDnsTarget[]
   status?:
     | 'Unknown'
     | 'Provisioning'
@@ -4297,22 +3806,19 @@ type ReversePrivateEndpoint = {
     | 'PendingAcceptance'
     | 'Rejected'
     | 'Expired'
-    | undefined
 }
 type CreateReversePrivateEndpoint = {
   description: string
   type: 'VPC_ENDPOINT_SERVICE' | 'VPC_RESOURCE' | 'MSK_MULTI_VPC' | 'GCP_PSC_SERVICE_ATTACHMENT'
-  vpcEndpointServiceName?: string | undefined
-  vpcResourceConfigurationId?: string | undefined
-  vpcResourceShareArn?: string | undefined
-  mskClusterArn?: string | undefined
-  mskAuthentication?: 'SASL_IAM' | 'SASL_SCRAM' | undefined
-  gcpServiceAttachment?: string | undefined
-  customPrivateDnsMappings?: CustomPrivateDnsMapping[] | undefined
+  vpcEndpointServiceName?: string
+  vpcResourceConfigurationId?: string
+  vpcResourceShareArn?: string
+  mskClusterArn?: string
+  mskAuthentication?: 'SASL_IAM' | 'SASL_SCRAM'
+  gcpServiceAttachment?: string
+  customPrivateDnsMappings?: CustomPrivateDnsMapping[]
 }
-type UpdateReversePrivateEndpoint = {
-  customPrivateDnsMappings?: CustomPrivateDnsMapping[] | undefined
-}
+type UpdateReversePrivateEndpoint = { customPrivateDnsMappings?: CustomPrivateDnsMapping[] }
 type PublicQueryApiEndpointListItem = {
   id: string
   name: string
@@ -4327,17 +3833,17 @@ type PublicQueryApiEndpointRequest = {
   name: string
   sql: string
   database: string
-  parameters?: { [x: string]: string } | undefined
+  parameters?: { [key: string]: string }
   apiKeyIds: string[]
   roles: string[]
-  allowedOrigins?: string[] | undefined
+  allowedOrigins?: string[]
 }
 type PublicQueryApiEndpoint = {
   id: string
   name: string
   sql: string
   database: string
-  parameters: { [x: string]: string }
+  parameters: { [key: string]: string }
   apiKeyIds: string[]
   roles: string[]
   allowedOrigins: string[]
@@ -4349,14 +3855,14 @@ type PublicSavedQueryRequest = {
   name: string
   sql: string
   database: string
-  parameters?: { [x: string]: string } | undefined
+  parameters?: { [key: string]: string }
 }
 type PublicSavedQuery = {
   id: string
   name: string
   sql: string
   database: string
-  parameters: { [x: string]: string }
+  parameters: { [key: string]: string }
 }
 type UdfUploadSession = { uploadId: string; uploadUrl: string; expiresAt: string }
 type UdfArgumentOutput = { name: string; type: string }
@@ -4368,18 +3874,18 @@ type Udf = {
   type: 'executable' | 'executable_pool'
   arguments: UdfArgumentOutput[]
   returnType: string
-  returnName: string | ({ [x: string]: unknown } | null)
-  poolSize: number | ({ [x: string]: unknown } | null)
+  returnName: string | null
+  poolSize: number | null
   commandReadTimeout: number
   commandWriteTimeout: number
-  maxCommandExecutionTime: number | ({ [x: string]: unknown } | null)
-  memoryLimitMib: number | ({ [x: string]: unknown } | null)
+  maxCommandExecutionTime: number | null
+  memoryLimitMib: (number | null) | null
   sendChunkHeader: boolean
   deterministic: boolean
   format: string
   sandboxType: 'basic' | 'netenable'
   sandboxVersion: 'v1' | 'v2' | 'v3'
-  error: string | ({ [x: string]: unknown } | null)
+  error: string | null
   createdAt: string
   updatedAt: string
 }
@@ -4390,17 +3896,17 @@ type UdfCreateRequest =
       runtime: 'python3.11' | 'native'
       arguments: UdfArgument[]
       returnType: string
-      returnName?: string | ({ [x: string]: unknown } | null) | undefined
-      commandReadTimeout?: number | undefined
-      commandWriteTimeout?: number | undefined
-      memoryLimitMib?: number | ({ [x: string]: unknown } | null) | undefined
-      sendChunkHeader?: boolean | undefined
-      deterministic?: boolean | undefined
-      format?: string | undefined
-      sandboxType?: 'basic' | 'netenable' | undefined
+      returnName?: (string | null) | null
+      commandReadTimeout?: number
+      commandWriteTimeout?: number
+      memoryLimitMib?: (number | null) | null
+      sendChunkHeader?: boolean
+      deterministic?: boolean
+      format?: string
+      sandboxType?: 'basic' | 'netenable'
       type: 'executable'
-      poolSize?: ({ [x: string]: unknown } | null) | undefined
-      maxCommandExecutionTime?: number | ({ [x: string]: unknown } | null) | undefined
+      poolSize?: null
+      maxCommandExecutionTime?: number | null
       functionName: string
     }
   | {
@@ -4408,17 +3914,17 @@ type UdfCreateRequest =
       runtime: 'python3.11' | 'native'
       arguments: UdfArgument[]
       returnType: string
-      returnName?: string | ({ [x: string]: unknown } | null) | undefined
-      commandReadTimeout?: number | undefined
-      commandWriteTimeout?: number | undefined
-      memoryLimitMib?: number | ({ [x: string]: unknown } | null) | undefined
-      sendChunkHeader?: boolean | undefined
-      deterministic?: boolean | undefined
-      format?: string | undefined
-      sandboxType?: 'basic' | 'netenable' | undefined
+      returnName?: (string | null) | null
+      commandReadTimeout?: number
+      commandWriteTimeout?: number
+      memoryLimitMib?: (number | null) | null
+      sendChunkHeader?: boolean
+      deterministic?: boolean
+      format?: string
+      sandboxType?: 'basic' | 'netenable'
       type: 'executable_pool'
-      poolSize?: number | undefined
-      maxCommandExecutionTime?: number | undefined
+      poolSize?: number
+      maxCommandExecutionTime?: number
       functionName: string
     }
 type UdfAttachment = {
@@ -4433,34 +3939,34 @@ type UdfVersionCreateRequest =
       runtime: 'python3.11' | 'native'
       arguments: UdfArgument[]
       returnType: string
-      returnName?: string | ({ [x: string]: unknown } | null) | undefined
-      commandReadTimeout?: number | undefined
-      commandWriteTimeout?: number | undefined
-      memoryLimitMib?: number | ({ [x: string]: unknown } | null) | undefined
-      sendChunkHeader?: boolean | undefined
-      deterministic?: boolean | undefined
-      format?: string | undefined
-      sandboxType?: 'basic' | 'netenable' | undefined
+      returnName?: (string | null) | null
+      commandReadTimeout?: number
+      commandWriteTimeout?: number
+      memoryLimitMib?: (number | null) | null
+      sendChunkHeader?: boolean
+      deterministic?: boolean
+      format?: string
+      sandboxType?: 'basic' | 'netenable'
       type: 'executable'
-      poolSize?: ({ [x: string]: unknown } | null) | undefined
-      maxCommandExecutionTime?: number | ({ [x: string]: unknown } | null) | undefined
+      poolSize?: null
+      maxCommandExecutionTime?: number | null
     }
   | {
       uploadId: string
       runtime: 'python3.11' | 'native'
       arguments: UdfArgument[]
       returnType: string
-      returnName?: string | ({ [x: string]: unknown } | null) | undefined
-      commandReadTimeout?: number | undefined
-      commandWriteTimeout?: number | undefined
-      memoryLimitMib?: number | ({ [x: string]: unknown } | null) | undefined
-      sendChunkHeader?: boolean | undefined
-      deterministic?: boolean | undefined
-      format?: string | undefined
-      sandboxType?: 'basic' | 'netenable' | undefined
+      returnName?: (string | null) | null
+      commandReadTimeout?: number
+      commandWriteTimeout?: number
+      memoryLimitMib?: (number | null) | null
+      sendChunkHeader?: boolean
+      deterministic?: boolean
+      format?: string
+      sandboxType?: 'basic' | 'netenable'
       type: 'executable_pool'
-      poolSize?: number | undefined
-      maxCommandExecutionTime?: number | undefined
+      poolSize?: number
+      maxCommandExecutionTime?: number
     }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -4469,31 +3975,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Whoami | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Whoami }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {}
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: {}
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4502,34 +3996,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/organizations': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; cursor?: string | undefined } }
+            input: { query: { limit?: unknown; cursor?: string } }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Organization[] | undefined
-              limit?: number | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: Organization[]
+              limit?: number
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; cursor?: string | undefined } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { query: { limit?: unknown; cursor?: string } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; cursor?: string | undefined } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { query: { limit?: unknown; cursor?: string } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4539,62 +4025,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Organization | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Organization }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $patch:
         | {
             input: { param: { organizationId: string } } & { json: OrganizationPatchRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Organization | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Organization }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & { json: OrganizationPatchRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & { json: OrganizationPatchRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4603,34 +4065,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/organizations/:organizationId/prometheus': {
       $get:
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filtered_metrics?: string | undefined }
-            }
+            input: { param: { organizationId: string } } & { query: { filtered_metrics?: string } }
             output: string
             outputFormat: 'text'
             status: 200
           }
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filtered_metrics?: string | undefined }
-            }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { param: { organizationId: string } } & { query: { filtered_metrics?: string } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filtered_metrics?: string | undefined }
-            }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { param: { organizationId: string } } & { query: { filtered_metrics?: string } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4639,34 +4087,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/organizations/:organizationId/prometheus/discovery': {
       $get:
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filtered_metrics?: string | undefined }
-            }
+            input: { param: { organizationId: string } } & { query: { filtered_metrics?: string } }
             output: PrometheusDiscoveryTargetGroup[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filtered_metrics?: string | undefined }
-            }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { param: { organizationId: string } } & { query: { filtered_metrics?: string } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filtered_metrics?: string | undefined }
-            }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { param: { organizationId: string } } & { query: { filtered_metrics?: string } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4676,70 +4110,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: RBACRole[] | undefined
-              limit?: number | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: RBACRole[]
+              limit?: number
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
             input: { param: { organizationId: string } } & { json: RoleCreateRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: RBACRole | undefined
-            }
+            output: { status?: number; requestId?: string; result?: RBACRole }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & { json: RoleCreateRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & { json: RoleCreateRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4749,31 +4163,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; roleId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: RBACRole | undefined
-            }
+            output: { status?: number; requestId?: string; result?: RBACRole }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; roleId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; roleId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4782,11 +4184,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; roleId: string } } & {
               json: RoleUpdateRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: RBACRole | undefined
-            }
+            output: { status?: number; requestId?: string; result?: RBACRole }
             outputFormat: 'json'
             status: 200
           }
@@ -4794,11 +4192,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; roleId: string } } & {
               json: RoleUpdateRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -4806,38 +4200,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; roleId: string } } & {
               json: RoleUpdateRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; roleId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; roleId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; roleId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4847,31 +4229,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: OrganizationQuota[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: OrganizationQuota[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4881,31 +4251,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; quotaCode: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: OrganizationQuota | undefined
-            }
+            output: { status?: number; requestId?: string; result?: OrganizationQuota }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; quotaCode: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; quotaCode: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4915,37 +4273,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } } & {
-              query: { region_id?: string | undefined; byoc_id?: string | undefined }
+              query: { region_id?: string; byoc_id?: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceProfile[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServiceProfile[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { region_id?: string | undefined; byoc_id?: string | undefined }
+              query: { region_id?: string; byoc_id?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { region_id?: string | undefined; byoc_id?: string | undefined }
+              query: { region_id?: string; byoc_id?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4955,31 +4301,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PublicPreview[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PublicPreview[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4991,11 +4325,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; previewId: string } } & {
               json: PublicPreviewPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PublicPreview | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PublicPreview }
             outputFormat: 'json'
             status: 200
           }
@@ -5003,11 +4333,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; previewId: string } } & {
               json: PublicPreviewPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5015,11 +4341,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; previewId: string } } & {
               json: PublicPreviewPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5028,69 +4350,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/organizations/:organizationId/services': {
       $get:
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filter?: string[] | undefined }
-            }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Service[] | undefined
-            }
+            input: { param: { organizationId: string } } & { query: { filter?: unknown } }
+            output: { status?: number; requestId?: string; result?: Service[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filter?: string[] | undefined }
-            }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { param: { organizationId: string } } & { query: { filter?: unknown } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { organizationId: string } } & {
-              query: { filter?: string[] | undefined }
-            }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            input: { param: { organizationId: string } } & { query: { filter?: unknown } }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
             input: { param: { organizationId: string } } & { json: ServicePostRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServicePostResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServicePostResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & { json: ServicePostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & { json: ServicePostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5100,31 +4392,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Service | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Service }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5133,11 +4413,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicePatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Service | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Service }
             outputFormat: 'json'
             status: 200
           }
@@ -5145,11 +4421,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5157,38 +4429,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5198,31 +4458,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PrivateEndpointConfig | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PrivateEndpointConfig }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5232,58 +4480,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceQueryAPIEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServiceQueryAPIEndpoint }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5292,11 +4520,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: InstanceServiceQueryApiEndpointsPostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceQueryAPIEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServiceQueryAPIEndpoint }
             outputFormat: 'json'
             status: 200
           }
@@ -5304,11 +4528,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: InstanceServiceQueryApiEndpointsPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5316,11 +4536,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: InstanceServiceQueryApiEndpointsPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5332,11 +4548,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceStatePatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Service | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Service }
             outputFormat: 'json'
             status: 200
           }
@@ -5344,11 +4556,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceStatePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5356,11 +4564,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceStatePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5372,11 +4576,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Service | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Service }
             outputFormat: 'json'
             status: 200
           }
@@ -5384,11 +4584,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5396,11 +4592,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5412,11 +4604,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceReplicaScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceScalingPatchResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServiceScalingPatchResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -5424,11 +4612,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceReplicaScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5436,11 +4620,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceReplicaScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5452,11 +4632,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicePasswordPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServicePasswordPatchResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServicePasswordPatchResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -5464,11 +4640,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicePasswordPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5476,11 +4648,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicePasswordPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5492,11 +4660,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicPrivateEndpointePostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: InstancePrivateEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: InstancePrivateEndpoint }
             outputFormat: 'json'
             status: 200
           }
@@ -5504,11 +4668,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicPrivateEndpointePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5516,11 +4676,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServicPrivateEndpointePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5530,7 +4686,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { filtered_metrics?: string | undefined }
+              query: { filtered_metrics?: string }
             }
             output: string
             outputFormat: 'text'
@@ -5538,25 +4694,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { filtered_metrics?: string | undefined }
+              query: { filtered_metrics?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { filtered_metrics?: string | undefined }
+              query: { filtered_metrics?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5566,31 +4714,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ScalingSchedule | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ScalingSchedule }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5599,11 +4735,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ScalingSchedulePostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ScalingSchedule | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ScalingSchedule }
             outputFormat: 'json'
             status: 200
           }
@@ -5611,11 +4743,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ScalingSchedulePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5623,38 +4751,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ScalingSchedulePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5664,31 +4780,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: UpgradeWindow | undefined
-            }
+            output: { status?: number; requestId?: string; result?: UpgradeWindow }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5697,11 +4801,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: UpgradeWindowPutRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: UpgradeWindow | undefined
-            }
+            output: { status?: number; requestId?: string; result?: UpgradeWindow }
             outputFormat: 'json'
             status: 200
           }
@@ -5709,11 +4809,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: UpgradeWindowPutRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5721,38 +4817,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: UpgradeWindowPutRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5762,31 +4846,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: JwtProvider[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: JwtProvider[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5795,11 +4867,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: JwtProviderPostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: JwtProvider | undefined
-            }
+            output: { status?: number; requestId?: string; result?: JwtProvider }
             outputFormat: 'json'
             status: 200
           }
@@ -5807,11 +4875,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: JwtProviderPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5819,11 +4883,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: JwtProviderPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5833,31 +4893,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string; jwtProviderName: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: JwtProvider | undefined
-            }
+            output: { status?: number; requestId?: string; result?: JwtProvider }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; jwtProviderName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; jwtProviderName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5866,11 +4914,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; jwtProviderName: string }
             } & { json: JwtProviderPutRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: JwtProvider | undefined
-            }
+            output: { status?: number; requestId?: string; result?: JwtProvider }
             outputFormat: 'json'
             status: 200
           }
@@ -5878,11 +4922,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; jwtProviderName: string }
             } & { json: JwtProviderPutRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5890,38 +4930,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; jwtProviderName: string }
             } & { json: JwtProviderPutRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; serviceId: string; jwtProviderName: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; jwtProviderName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; jwtProviderName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5931,31 +4959,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceClickhouseSettingsList | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServiceClickhouseSettingsList }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -5965,9 +4981,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: ServiceClickhouseSettingsPatchRequest
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceClickhouseSettingsPatchResponse | undefined
+              status?: number
+              requestId?: string
+              result?: ServiceClickhouseSettingsPatchResponse
             }
             outputFormat: 'json'
             status: 200
@@ -5976,11 +4992,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceClickhouseSettingsPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -5988,11 +5000,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ServiceClickhouseSettingsPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6003,30 +5011,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string; serviceId: string } }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceClickhouseSettingsSchema | undefined
+              status?: number
+              requestId?: string
+              result?: ServiceClickhouseSettingsSchema
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6036,31 +5036,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string; settingName: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceClickhouseSetting | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ServiceClickhouseSetting }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; settingName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; settingName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6068,30 +5056,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string; serviceId: string; settingName: string } }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ServiceClickhouseSettingDeleteResponse | undefined
+              status?: number
+              requestId?: string
+              result?: ServiceClickhouseSettingDeleteResponse
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; settingName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; settingName: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6101,31 +5081,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Backup[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Backup[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6135,31 +5103,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string; backupId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Backup | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Backup }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; backupId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; backupId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6169,40 +5125,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Snapshot[] | undefined
-              limit?: number | undefined
-              totalCount?: (number | null) | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: Snapshot[]
+              limit?: number
+              totalCount?: number | null
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6212,31 +5160,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string; snapshotId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Snapshot | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Snapshot }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; snapshotId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; snapshotId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6246,31 +5182,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: BackupConfiguration | undefined
-            }
+            output: { status?: number; requestId?: string; result?: BackupConfiguration }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6279,11 +5203,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupConfigurationPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: BackupConfiguration | undefined
-            }
+            output: { status?: number; requestId?: string; result?: BackupConfiguration }
             outputFormat: 'json'
             status: 200
           }
@@ -6291,11 +5211,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupConfigurationPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6303,11 +5219,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupConfigurationPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6317,31 +5229,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: SnapshotConfiguration | undefined
-            }
+            output: { status?: number; requestId?: string; result?: SnapshotConfiguration }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6350,11 +5250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: SnapshotConfigurationPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: SnapshotConfiguration | undefined
-            }
+            output: { status?: number; requestId?: string; result?: SnapshotConfiguration }
             outputFormat: 'json'
             status: 200
           }
@@ -6362,11 +5258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: SnapshotConfigurationPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6374,11 +5266,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: SnapshotConfigurationPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6388,31 +5276,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ReplicaAwareRouting | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ReplicaAwareRouting }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6421,11 +5297,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ReplicaAwareRoutingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ReplicaAwareRouting | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ReplicaAwareRouting }
             outputFormat: 'json'
             status: 200
           }
@@ -6433,11 +5305,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ReplicaAwareRoutingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6445,11 +5313,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ReplicaAwareRoutingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6459,31 +5323,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: BackupBucket | undefined
-            }
+            output: { status?: number; requestId?: string; result?: BackupBucket }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6492,11 +5344,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupBucketPostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: BackupBucket | undefined
-            }
+            output: { status?: number; requestId?: string; result?: BackupBucket }
             outputFormat: 'json'
             status: 200
           }
@@ -6504,11 +5352,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupBucketPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6516,11 +5360,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupBucketPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6529,11 +5369,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupBucketPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: BackupBucket | undefined
-            }
+            output: { status?: number; requestId?: string; result?: BackupBucket }
             outputFormat: 'json'
             status: 200
           }
@@ -6541,11 +5377,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupBucketPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6553,38 +5385,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: BackupBucketPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6594,71 +5414,51 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ApiKey[] | undefined
-              limit?: number | undefined
-              totalCount?: (number | null) | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: ApiKey[]
+              limit?: number
+              totalCount?: number | null
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
             input: { param: { organizationId: string } } & { json: ApiKeyPostRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ApiKeyPostResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ApiKeyPostResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & { json: ApiKeyPostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & { json: ApiKeyPostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6668,31 +5468,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; keyId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ApiKey | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ApiKey }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; keyId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; keyId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6701,11 +5489,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; keyId: string } } & {
               json: ApiKeyPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ApiKey | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ApiKey }
             outputFormat: 'json'
             status: 200
           }
@@ -6713,11 +5497,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; keyId: string } } & {
               json: ApiKeyPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6725,38 +5505,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; keyId: string } } & {
               json: ApiKeyPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; keyId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; keyId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; keyId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6766,31 +5534,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Member[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Member[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6800,31 +5556,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; userId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Member | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Member }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; userId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; userId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6833,11 +5577,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; userId: string } } & {
               json: MemberPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Member | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Member }
             outputFormat: 'json'
             status: 200
           }
@@ -6845,11 +5585,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; userId: string } } & {
               json: MemberPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6857,38 +5593,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; userId: string } } & {
               json: MemberPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; userId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; userId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; userId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6898,62 +5622,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Invitation[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Invitation[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
             input: { param: { organizationId: string } } & { json: InvitationPostRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Invitation | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Invitation }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & { json: InvitationPostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & { json: InvitationPostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -6963,58 +5663,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; invitationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Invitation | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Invitation }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; invitationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; invitationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; invitationId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; invitationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; invitationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7024,37 +5704,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } } & {
-              query: { from_date?: string | undefined; to_date?: string | undefined }
+              query: { from_date?: string; to_date?: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Activity[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Activity[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { from_date?: string | undefined; to_date?: string | undefined }
+              query: { from_date?: string; to_date?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { from_date?: string | undefined; to_date?: string | undefined }
+              query: { from_date?: string; to_date?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7064,31 +5732,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; activityId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Activity | undefined
-            }
+            output: { status?: number; requestId?: string; result?: Activity }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; activityId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; activityId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7099,22 +5755,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string } } & {
               query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                severity?: string | undefined
-                type?: string | undefined
-                resource_id?: string | undefined
-                resource_type?: string | undefined
-                from_date?: string | undefined
-                to_date?: string | undefined
+                limit?: unknown
+                cursor?: string
+                severity?: string
+                type?: string
+                resource_id?: string
+                resource_type?: string
+                from_date?: string
+                to_date?: string
               }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: Notification[] | undefined
-              limit?: number | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: Notification[]
+              limit?: number
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -7122,42 +5778,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string } } & {
               query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                severity?: string | undefined
-                type?: string | undefined
-                resource_id?: string | undefined
-                resource_type?: string | undefined
-                from_date?: string | undefined
-                to_date?: string | undefined
+                limit?: unknown
+                cursor?: string
+                severity?: string
+                type?: string
+                resource_id?: string
+                resource_type?: string
+                from_date?: string
+                to_date?: string
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & {
               query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                severity?: string | undefined
-                type?: string | undefined
-                resource_id?: string | undefined
-                resource_type?: string | undefined
-                from_date?: string | undefined
-                to_date?: string | undefined
+                limit?: unknown
+                cursor?: string
+                severity?: string
+                type?: string
+                resource_id?: string
+                resource_type?: string
+                from_date?: string
+                to_date?: string
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7167,31 +5815,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: NotificationType[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: NotificationType[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7202,19 +5838,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string; userId: string } } & {
               query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                type?: string | undefined
-                resource_id?: string | undefined
-                resource_type?: string | undefined
+                limit?: unknown
+                cursor?: string
+                type?: string
+                resource_id?: string
+                resource_type?: string
               }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: NotificationSetting[] | undefined
-              limit?: number | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: NotificationSetting[]
+              limit?: number
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -7222,36 +5858,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string; userId: string } } & {
               query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                type?: string | undefined
-                resource_id?: string | undefined
-                resource_type?: string | undefined
+                limit?: unknown
+                cursor?: string
+                type?: string
+                resource_id?: string
+                resource_type?: string
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; userId: string } } & {
               query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                type?: string | undefined
-                resource_id?: string | undefined
-                resource_type?: string | undefined
+                limit?: unknown
+                cursor?: string
+                type?: string
+                resource_id?: string
+                resource_type?: string
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7261,9 +5889,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: MemberNotificationSettingsPatchRequest
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: MemberNotificationSettingsPatchResponse | undefined
+              status?: number
+              requestId?: string
+              result?: MemberNotificationSettingsPatchResponse
             }
             outputFormat: 'json'
             status: 200
@@ -7272,11 +5900,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; userId: string } } & {
               json: MemberNotificationSettingsPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7284,11 +5908,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; userId: string } } & {
               json: MemberNotificationSettingsPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7298,37 +5918,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } } & {
-              query: { from_date: string; to_date: string; filter?: string[] | undefined }
+              query: { from_date: string; to_date: string; filter?: unknown }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: UsageCost | undefined
-            }
+            output: { status?: number; requestId?: string; result?: UsageCost }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { from_date: string; to_date: string; filter?: string[] | undefined }
+              query: { from_date: string; to_date: string; filter?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { from_date: string; to_date: string; filter?: string[] | undefined }
+              query: { from_date: string; to_date: string; filter?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7340,11 +5948,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               query: { from_date: string; to_date: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: InferenceUsageCost | undefined
-            }
+            output: { status?: number; requestId?: string; result?: InferenceUsageCost }
             outputFormat: 'json'
             status: 200
           }
@@ -7352,11 +5956,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               query: { from_date: string; to_date: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7364,11 +5964,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               query: { from_date: string; to_date: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7378,37 +5974,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ActiveBalances | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ActiveBalances }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7418,31 +6002,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: CreditBalances | undefined
-            }
+            output: { status?: number; requestId?: string; result?: CreditBalances }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7452,40 +6024,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipe[] | undefined
-              limit?: number | undefined
-              totalCount?: (number | null) | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: ClickPipe[]
+              limit?: number
+              totalCount?: number | null
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7494,11 +6058,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipePostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipe | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipe }
             outputFormat: 'json'
             status: 200
           }
@@ -7506,11 +6066,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7518,11 +6074,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7532,31 +6084,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipesServiceContext | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipesServiceContext }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7566,31 +6106,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipe | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipe }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7599,11 +6127,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipePatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipe | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipe }
             outputFormat: 'json'
             status: 200
           }
@@ -7611,11 +6135,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7623,38 +6143,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7664,31 +6172,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipeSettings | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipeSettings }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7697,11 +6193,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeSettingsPutRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipeSettings | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipeSettings }
             outputFormat: 'json'
             status: 200
           }
@@ -7709,11 +6201,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeSettingsPutRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7721,11 +6209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeSettingsPutRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7738,9 +6222,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: ClickPipeSchemaDiscoveryRequest
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipeSchemaDiscoveryResponse | undefined
+              status?: number
+              requestId?: string
+              result?: ClickPipeSchemaDiscoveryResponse
             }
             outputFormat: 'json'
             status: 200
@@ -7749,11 +6233,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipeSchemaDiscoveryRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7761,11 +6241,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipeSchemaDiscoveryRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7777,11 +6253,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipe | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipe }
             outputFormat: 'json'
             status: 200
           }
@@ -7789,11 +6261,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7801,11 +6269,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7817,11 +6281,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeStatePatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipe | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipe }
             outputFormat: 'json'
             status: 200
           }
@@ -7829,11 +6289,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeStatePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7841,11 +6297,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; clickPipeId: string } } & {
               json: ClickPipeStatePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7855,31 +6307,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipesCdcScaling | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipesCdcScaling }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7888,11 +6328,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipesCdcScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickPipesCdcScaling | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickPipesCdcScaling }
             outputFormat: 'json'
             status: 200
           }
@@ -7900,11 +6336,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipesCdcScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7912,11 +6344,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickPipesCdcScalingPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7926,31 +6354,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackDashboardResponse[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackDashboardResponse[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7959,11 +6375,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateDashboardRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackDashboardResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackDashboardResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -7971,11 +6383,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateDashboardRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -7983,11 +6391,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateDashboardRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -7999,11 +6403,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackDashboardResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackDashboardResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8011,11 +6411,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8023,11 +6419,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8036,11 +6428,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             } & { json: ClickStackUpdateDashboardRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackDashboardResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackDashboardResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8048,11 +6436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             } & { json: ClickStackUpdateDashboardRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8060,11 +6444,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             } & { json: ClickStackUpdateDashboardRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8073,7 +6453,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8081,11 +6461,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8093,11 +6469,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackDashboardId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8110,9 +6482,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: ClickStackCreateDashboardRequest
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackValidateDashboardResponse | undefined
+              status?: number
+              requestId?: string
+              result?: ClickStackValidateDashboardResponse
             }
             outputFormat: 'json'
             status: 200
@@ -8121,11 +6493,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateDashboardRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8133,11 +6501,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateDashboardRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8148,63 +6512,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                tag?: string[] | undefined
-                search?: string | undefined
-                source?: ('saved_search' | 'tile' | 'inline')[] | undefined
-                state?:
-                  | ('ALERT' | 'OK' | 'INSUFFICIENT_DATA' | 'DISABLED' | 'PENDING')[]
-                  | undefined
+                limit?: unknown
+                offset?: unknown
+                tag?: unknown
+                search?: string
+                source?: unknown
+                state?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackAlertResponse[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackAlertResponse[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                tag?: string[] | undefined
-                search?: string | undefined
-                source?: ('saved_search' | 'tile' | 'inline')[] | undefined
-                state?:
-                  | ('ALERT' | 'OK' | 'INSUFFICIENT_DATA' | 'DISABLED' | 'PENDING')[]
-                  | undefined
+                limit?: unknown
+                offset?: unknown
+                tag?: unknown
+                search?: string
+                source?: unknown
+                state?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
               query: {
-                limit?: number | undefined
-                offset?: number | undefined
-                tag?: string[] | undefined
-                search?: string | undefined
-                source?: ('saved_search' | 'tile' | 'inline')[] | undefined
-                state?:
-                  | ('ALERT' | 'OK' | 'INSUFFICIENT_DATA' | 'DISABLED' | 'PENDING')[]
-                  | undefined
+                limit?: unknown
+                offset?: unknown
+                tag?: unknown
+                search?: string
+                source?: unknown
+                state?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8213,11 +6559,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateAlertRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackAlertResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackAlertResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8225,11 +6567,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateAlertRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8237,11 +6575,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateAlertRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8251,31 +6585,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSource[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSource[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8284,11 +6606,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackSource
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSource | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSource }
             outputFormat: 'json'
             status: 200
           }
@@ -8296,11 +6614,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackSource
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8308,11 +6622,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackSource
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8324,11 +6634,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSource | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSource }
             outputFormat: 'json'
             status: 200
           }
@@ -8336,11 +6642,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8348,11 +6650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8361,11 +6659,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             } & { json: ClickStackSource }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSource | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSource }
             outputFormat: 'json'
             status: 200
           }
@@ -8373,11 +6667,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             } & { json: ClickStackSource }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8385,11 +6675,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             } & { json: ClickStackSource }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8398,7 +6684,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8406,11 +6692,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8418,11 +6700,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSourceId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8434,11 +6712,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackAlertResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackAlertResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8446,11 +6720,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8458,11 +6728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8471,11 +6737,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             } & { json: ClickStackUpdateAlertRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackAlertResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackAlertResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8483,11 +6745,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             } & { json: ClickStackUpdateAlertRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8495,11 +6753,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             } & { json: ClickStackUpdateAlertRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8508,7 +6762,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8516,11 +6770,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8528,11 +6778,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8544,11 +6790,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             } & { json: ClickStackSilenceAlertRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackAlertResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackAlertResponse }
             outputFormat: 'json'
             status: 200
           }
@@ -8556,11 +6798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             } & { json: ClickStackSilenceAlertRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8568,11 +6806,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             } & { json: ClickStackSilenceAlertRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8581,7 +6815,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8589,11 +6823,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8601,11 +6831,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackAlertId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8615,37 +6841,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackWebhook[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackWebhook[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8654,11 +6868,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackWebhookInput
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackWebhook | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackWebhook }
             outputFormat: 'json'
             status: 200
           }
@@ -8666,11 +6876,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackWebhookInput
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8678,11 +6884,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackWebhookInput
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8695,9 +6897,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: ClickStackWebhookInput
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackValidateWebhookResponse | undefined
+              status?: number
+              requestId?: string
+              result?: ClickStackValidateWebhookResponse
             }
             outputFormat: 'json'
             status: 200
@@ -8706,11 +6908,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackWebhookInput
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8718,11 +6916,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackWebhookInput
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8734,11 +6928,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackWebhookId: string }
             } & { json: ClickStackWebhookInput }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackWebhook | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackWebhook }
             outputFormat: 'json'
             status: 200
           }
@@ -8746,11 +6936,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackWebhookId: string }
             } & { json: ClickStackWebhookInput }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8758,11 +6944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackWebhookId: string }
             } & { json: ClickStackWebhookInput }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8771,7 +6953,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackWebhookId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8779,11 +6961,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackWebhookId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8791,11 +6969,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackWebhookId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8805,31 +6979,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackRole[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackRole[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8838,11 +7000,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateRoleRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackRole | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackRole }
             outputFormat: 'json'
             status: 200
           }
@@ -8850,11 +7008,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateRoleRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8862,11 +7016,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackCreateRoleRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8878,11 +7028,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackRole | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackRole }
             outputFormat: 'json'
             status: 200
           }
@@ -8890,11 +7036,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8902,11 +7044,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8915,11 +7053,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             } & { json: ClickStackUpdateRoleRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackRole | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackRole }
             outputFormat: 'json'
             status: 200
           }
@@ -8927,11 +7061,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             } & { json: ClickStackUpdateRoleRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8939,11 +7069,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             } & { json: ClickStackUpdateRoleRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8952,7 +7078,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8960,11 +7086,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8972,11 +7094,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackRoleId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -8986,37 +7104,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSavedSearch[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSavedSearch[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { limit?: number | undefined; offset?: number | undefined }
+              query: { limit?: unknown; offset?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9025,11 +7131,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackSavedSearchInput
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSavedSearch | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSavedSearch }
             outputFormat: 'json'
             status: 200
           }
@@ -9037,11 +7139,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackSavedSearchInput
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9049,11 +7147,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: ClickStackSavedSearchInput
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9065,11 +7159,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSavedSearch | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSavedSearch }
             outputFormat: 'json'
             status: 200
           }
@@ -9077,11 +7167,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9089,11 +7175,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9102,11 +7184,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             } & { json: ClickStackSavedSearchInput }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ClickStackSavedSearch | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ClickStackSavedSearch }
             outputFormat: 'json'
             status: 200
           }
@@ -9114,11 +7192,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             } & { json: ClickStackSavedSearchInput }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9126,11 +7200,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             } & { json: ClickStackSavedSearchInput }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9139,7 +7209,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -9147,11 +7217,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9159,11 +7225,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; clickStackSavedSearchId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9173,62 +7235,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { organizationId: string } } & { json: PostgresServicePostRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresService | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresService }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & { json: PostgresServicePostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & { json: PostgresServicePostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $get:
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresServiceListItem[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresServiceListItem[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9244,21 +7282,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9268,58 +7298,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresService | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresService }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9328,11 +7338,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServicePatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresService | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresService }
             outputFormat: 'json'
             status: 200
           }
@@ -9340,11 +7346,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServicePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9352,11 +7354,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServicePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9366,27 +7364,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: string
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9398,11 +7388,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceRestoreRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresService | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresService }
             outputFormat: 'json'
             status: 200
           }
@@ -9410,11 +7396,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceRestoreRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9422,11 +7404,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceRestoreRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9439,9 +7417,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: PostgresServiceSetPassword
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresServicePasswordResource | undefined
+              status?: number
+              requestId?: string
+              result?: PostgresServicePasswordResource
             }
             outputFormat: 'json'
             status: 200
@@ -9450,11 +7428,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceSetPassword
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9462,11 +7436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceSetPassword
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9478,11 +7448,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceSetState
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresService | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresService }
             outputFormat: 'json'
             status: 200
           }
@@ -9490,11 +7456,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceSetState
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9502,11 +7464,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceSetState
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9518,11 +7476,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceReadReplicaRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresService | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresService }
             outputFormat: 'json'
             status: 200
           }
@@ -9530,11 +7484,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceReadReplicaRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9542,11 +7492,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresServiceReadReplicaRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9556,31 +7502,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresInstanceConfig | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresInstanceConfig }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9590,9 +7524,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: PostgresInstanceConfig
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresInstanceUpdateConfigResponse | undefined
+              status?: number
+              requestId?: string
+              result?: PostgresInstanceUpdateConfigResponse
             }
             outputFormat: 'json'
             status: 200
@@ -9601,11 +7535,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresInstanceConfig
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9613,11 +7543,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresInstanceConfig
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9627,9 +7553,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: PostgresInstanceConfig
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresInstanceUpdateConfigResponse | undefined
+              status?: number
+              requestId?: string
+              result?: PostgresInstanceUpdateConfigResponse
             }
             outputFormat: 'json'
             status: 200
@@ -9638,11 +7564,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresInstanceConfig
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9650,11 +7572,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresInstanceConfig
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9670,21 +7588,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9694,49 +7604,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; postgresId: string } } & {
-              query: {
-                from_date: string
-                to_date: string
-                bucket_size_seconds?: number | undefined
-              }
+              query: { from_date: string; to_date: string; bucket_size_seconds?: unknown }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresMetrics | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresMetrics }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } } & {
-              query: {
-                from_date: string
-                to_date: string
-                bucket_size_seconds?: number | undefined
-              }
+              query: { from_date: string; to_date: string; bucket_size_seconds?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } } & {
-              query: {
-                from_date: string
-                to_date: string
-                bucket_size_seconds?: number | undefined
-              }
+              query: { from_date: string; to_date: string; bucket_size_seconds?: unknown }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9746,31 +7632,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresPrivateEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresPrivateEndpoint }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9779,11 +7653,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresPrivateEndpointPostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresPrivateEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresPrivateEndpoint }
             outputFormat: 'json'
             status: 200
           }
@@ -9791,11 +7661,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresPrivateEndpointPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9803,11 +7669,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresPrivateEndpointPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9816,11 +7678,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresPrivateEndpointPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresPrivateEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresPrivateEndpoint }
             outputFormat: 'json'
             status: 200
           }
@@ -9828,11 +7686,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresPrivateEndpointPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9840,38 +7694,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; postgresId: string } } & {
               json: PostgresPrivateEndpointPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9881,40 +7723,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; postgresId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresBackup[] | undefined
-              limit?: number | undefined
-              totalCount?: (number | null) | undefined
-              nextCursor?: (string | null) | undefined
+              status?: number
+              requestId?: string
+              result?: PostgresBackup[]
+              limit?: number
+              totalCount?: number | null
+              nextCursor?: string | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; postgresId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; postgresId: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -9927,10 +7761,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                db_name?: string | undefined
-                db_user?: string | undefined
-                db_operation?: string | undefined
-                app?: string | undefined
+                db_name?: string
+                db_user?: string
+                db_operation?: string
+                app?: string
                 sort_by?:
                   | 'total_duration'
                   | 'avg_duration'
@@ -9945,17 +7779,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'total_rows'
                   | 'total_shared_blks_hit'
                   | 'total_wal_bytes'
-                  | undefined
-                sort_order?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                sort_order?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresSlowQueryPattern[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresSlowQueryPattern[] }
             outputFormat: 'json'
             status: 200
           }
@@ -9964,10 +7793,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                db_name?: string | undefined
-                db_user?: string | undefined
-                db_operation?: string | undefined
-                app?: string | undefined
+                db_name?: string
+                db_user?: string
+                db_operation?: string
+                app?: string
                 sort_by?:
                   | 'total_duration'
                   | 'avg_duration'
@@ -9982,17 +7811,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'total_rows'
                   | 'total_shared_blks_hit'
                   | 'total_wal_bytes'
-                  | undefined
-                sort_order?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                sort_order?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10001,10 +7825,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                db_name?: string | undefined
-                db_user?: string | undefined
-                db_operation?: string | undefined
-                app?: string | undefined
+                db_name?: string
+                db_user?: string
+                db_operation?: string
+                app?: string
                 sort_by?:
                   | 'total_duration'
                   | 'avg_duration'
@@ -10019,17 +7843,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'total_rows'
                   | 'total_shared_blks_hit'
                   | 'total_wal_bytes'
-                  | undefined
-                sort_order?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                sort_order?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10043,15 +7862,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 db_name: string
                 db_user: string
                 db_operation: string
-                app?: string | undefined
-                timestamp?: string | undefined
+                app?: string
+                timestamp?: string
               }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresSlowQueryPatternDetail | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresSlowQueryPatternDetail }
             outputFormat: 'json'
             status: 200
           }
@@ -10061,15 +7876,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 db_name: string
                 db_user: string
                 db_operation: string
-                app?: string | undefined
-                timestamp?: string | undefined
+                app?: string
+                timestamp?: string
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10079,15 +7890,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 db_name: string
                 db_user: string
                 db_operation: string
-                app?: string | undefined
-                timestamp?: string | undefined
+                app?: string
+                timestamp?: string
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10100,18 +7907,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                db_name?: string | undefined
-                db_user?: string | undefined
-                app?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                db_name?: string
+                db_user?: string
+                app?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresBlockingQuery[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresBlockingQuery[] }
             outputFormat: 'json'
             status: 200
           }
@@ -10120,18 +7923,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                db_name?: string | undefined
-                db_user?: string | undefined
-                app?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                db_name?: string
+                db_user?: string
+                app?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10140,18 +7939,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                db_name?: string | undefined
-                db_user?: string | undefined
-                app?: string | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                db_name?: string
+                db_user?: string
+                app?: string
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10164,7 +7959,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                body_contains?: string | undefined
+                body_contains?: string
                 severity?:
                   | 'DEBUG'
                   | 'LOG'
@@ -10174,17 +7969,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ERROR'
                   | 'FATAL'
                   | 'PANIC'
-                  | undefined
-                sort_order?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                sort_order?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: PostgresLogEntry[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: PostgresLogEntry[] }
             outputFormat: 'json'
             status: 200
           }
@@ -10193,7 +7983,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                body_contains?: string | undefined
+                body_contains?: string
                 severity?:
                   | 'DEBUG'
                   | 'LOG'
@@ -10203,17 +7993,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ERROR'
                   | 'FATAL'
                   | 'PANIC'
-                  | undefined
-                sort_order?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                sort_order?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10222,7 +8007,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 from_date: string
                 to_date: string
-                body_contains?: string | undefined
+                body_contains?: string
                 severity?:
                   | 'DEBUG'
                   | 'LOG'
@@ -10232,17 +8017,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ERROR'
                   | 'FATAL'
                   | 'PANIC'
-                  | undefined
-                sort_order?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                offset?: number | undefined
+                sort_order?: 'asc' | 'desc'
+                limit?: unknown
+                offset?: unknown
               }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10255,9 +8035,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: { cloud_provider: string; region_id: string }
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: OrganizationCloudRegionPrivateEndpointConfig | undefined
+              status?: number
+              requestId?: string
+              result?: OrganizationCloudRegionPrivateEndpointConfig
             }
             outputFormat: 'json'
             status: 200
@@ -10266,11 +8046,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               query: { cloud_provider: string; region_id: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10278,11 +8054,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               query: { cloud_provider: string; region_id: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10292,31 +8064,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { organizationId: string } } & { json: ByocInfrastructurePostRequest }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocConfig | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocConfig }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string } } & { json: ByocInfrastructurePostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string } } & { json: ByocInfrastructurePostRequest }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10328,11 +8088,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               json: ByocInfrastructureValidatePostRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocInfrastructureValidation | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocInfrastructureValidation }
             outputFormat: 'json'
             status: 200
           }
@@ -10340,11 +8096,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               json: ByocInfrastructureValidatePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10352,11 +8104,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & {
               json: ByocInfrastructureValidatePostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10369,9 +8117,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: ByocInfrastructureEnrollmentTokenPostRequest
             }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocInfrastructureEnrollmentToken | undefined
+              status?: number
+              requestId?: string
+              result?: ByocInfrastructureEnrollmentToken
             }
             outputFormat: 'json'
             status: 200
@@ -10380,11 +8128,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocInfrastructureEnrollmentTokenPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10392,11 +8136,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocInfrastructureEnrollmentTokenPostRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10406,58 +8146,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocInfrastructureDetails | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocInfrastructureDetails }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10466,11 +8186,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocInfrastructurePatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocConfig | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocConfig }
             outputFormat: 'json'
             status: 200
           }
@@ -10478,11 +8194,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocInfrastructurePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10490,11 +8202,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocInfrastructurePatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10504,31 +8212,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocInfrastructureProgress | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocInfrastructureProgress }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10538,31 +8234,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocInfrastructureTagsResponse | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocInfrastructureTagsResponse }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10573,30 +8257,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
             output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocInfrastructurePrivateEndpointConfig | undefined
+              status?: number
+              requestId?: string
+              result?: ByocInfrastructurePrivateEndpointConfig
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10606,31 +8282,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocCustomerAuthorizedAccess | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocCustomerAuthorizedAccess }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; byocInfrastructureId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10639,11 +8303,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocCustomerAuthorizedAccessPatchRequest
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ByocCustomerAuthorizedAccess | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ByocCustomerAuthorizedAccess }
             outputFormat: 'json'
             status: 200
           }
@@ -10651,11 +8311,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocCustomerAuthorizedAccessPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10663,11 +8319,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; byocInfrastructureId: string } } & {
               json: ByocCustomerAuthorizedAccessPatchRequest
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10677,31 +8329,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ReversePrivateEndpoint[] | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ReversePrivateEndpoint[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { organizationId: string; serviceId: string } }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10710,11 +8350,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: CreateReversePrivateEndpoint
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ReversePrivateEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ReversePrivateEndpoint }
             outputFormat: 'json'
             status: 200
           }
@@ -10722,11 +8358,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: CreateReversePrivateEndpoint
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10734,11 +8366,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string } } & {
               json: CreateReversePrivateEndpoint
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10750,11 +8378,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ReversePrivateEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ReversePrivateEndpoint }
             outputFormat: 'json'
             status: 200
           }
@@ -10762,11 +8386,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10774,11 +8394,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10787,7 +8403,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             }
-            output: { status?: number | undefined; requestId?: string | undefined }
+            output: { status?: number; requestId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -10795,11 +8411,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10807,11 +8419,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10820,11 +8428,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             } & { json: UpdateReversePrivateEndpoint }
-            output: {
-              status?: number | undefined
-              requestId?: string | undefined
-              result?: ReversePrivateEndpoint | undefined
-            }
+            output: { status?: number; requestId?: string; result?: ReversePrivateEndpoint }
             outputFormat: 'json'
             status: 200
           }
@@ -10832,11 +8436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             } & { json: UpdateReversePrivateEndpoint }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10844,11 +8444,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: { organizationId: string; serviceId: string; reversePrivateEndpointId: string }
             } & { json: UpdateReversePrivateEndpoint }
-            output: {
-              status?: number | undefined
-              error?: string | undefined
-              requestId?: string | undefined
-            }
+            output: { status?: number; error?: string; requestId?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -10858,13 +8454,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               result: PublicQueryApiEndpointListItem[]
               limit: number
-              totalCount: number | ({ [x: string]: unknown } | null)
-              nextCursor: string | ({ [x: string]: unknown } | null)
+              totalCount: number | null
+              nextCursor: string | null
               status: number
               requestId: string
             }
@@ -10873,7 +8469,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -10881,7 +8477,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -10889,7 +8485,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -10897,7 +8493,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -10958,7 +8554,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; endpointId: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11000,7 +8596,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; endpointId: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11080,13 +8676,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               result: PublicSavedQueryListItem[]
               limit: number
-              totalCount: number | ({ [x: string]: unknown } | null)
-              nextCursor: string | ({ [x: string]: unknown } | null)
+              totalCount: number | null
+              nextCursor: string | null
               status: number
               requestId: string
             }
@@ -11095,11 +8691,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11108,7 +8704,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11116,7 +8712,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11124,7 +8720,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; serviceId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11145,7 +8741,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11198,7 +8794,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; queryId: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11240,7 +8836,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; serviceId: string; queryId: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11280,7 +8876,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11333,7 +8929,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11352,13 +8948,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               result: Udf[]
               limit: number
-              totalCount: number | ({ [x: string]: unknown } | null)
-              nextCursor: string | ({ [x: string]: unknown } | null)
+              totalCount: number | null
+              nextCursor: string | null
               status: number
               requestId: string
             }
@@ -11367,11 +8963,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11380,7 +8976,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11397,7 +8993,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string } } & { json: UdfCreateRequest }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11442,7 +9038,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; functionName: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11478,7 +9074,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; functionName: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11503,13 +9099,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               result: UdfAttachment[]
               limit: number
-              totalCount: number | ({ [x: string]: unknown } | null)
-              nextCursor: string | ({ [x: string]: unknown } | null)
+              totalCount: number | null
+              nextCursor: string | null
               status: number
               requestId: string
             }
@@ -11518,11 +9114,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11531,7 +9127,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11539,7 +9135,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11559,7 +9155,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; functionName: string; serviceId: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11595,7 +9191,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { organizationId: string; functionName: string; serviceId: string } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11618,7 +9214,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { organizationId: string; functionName: string; serviceId: string }
-            } & { json: { version?: number | undefined } }
+            } & { json: { version?: number } }
             output: { status: number; requestId: string; result: UdfAttachment }
             outputFormat: 'json'
             status: 200
@@ -11626,7 +9222,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { organizationId: string; functionName: string; serviceId: string }
-            } & { json: { version?: number | undefined } }
+            } & { json: { version?: number } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 400
@@ -11634,7 +9230,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { organizationId: string; functionName: string; serviceId: string }
-            } & { json: { version?: number | undefined } }
+            } & { json: { version?: number } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 404
@@ -11642,7 +9238,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { organizationId: string; functionName: string; serviceId: string }
-            } & { json: { version?: number | undefined } }
+            } & { json: { version?: number } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 409
@@ -11650,7 +9246,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { organizationId: string; functionName: string; serviceId: string }
-            } & { json: { version?: number | undefined } }
+            } & { json: { version?: number } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 422
@@ -11658,7 +9254,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { organizationId: string; functionName: string; serviceId: string }
-            } & { json: { version?: number | undefined } }
+            } & { json: { version?: number } }
             output: {
               error: string
               code: 'SERVICE_IDLE' | 'SERVICE_NOT_RUNNING' | 'SERVICE_STOPPED'
@@ -11687,7 +9283,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { organizationId: string; functionName: string; serviceId: string }
-            } & { json: { version?: number | undefined } }
+            } & { json: { version?: number } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 500
@@ -11698,13 +9294,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               result: Udf[]
               limit: number
-              totalCount: number | ({ [x: string]: unknown } | null)
-              nextCursor: string | ({ [x: string]: unknown } | null)
+              totalCount: number | null
+              nextCursor: string | null
               status: number
               requestId: string
             }
@@ -11713,11 +9309,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11726,7 +9322,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11734,7 +9330,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organizationId: string; functionName: string } } & {
-              query: { cursor?: string | undefined; limit?: number | undefined }
+              query: { cursor?: string; limit?: unknown }
             }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
@@ -11755,7 +9351,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11807,16 +9403,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/organizations/:organizationId/udfs/:functionName/versions/:version': {
       $delete:
         | {
-            input: { param: { organizationId: string; functionName: string; version: number } }
+            input: { param: { organizationId: string; functionName: string; version: unknown } }
             output: { status: number; requestId: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { organizationId: string; functionName: string; version: number } }
+            input: { param: { organizationId: string; functionName: string; version: unknown } }
             output: {
               error: string
-              issues?: { path: (string | number)[]; code: string; message: string }[] | undefined
+              issues?: { path: (string | number)[]; code: string; message: string }[]
               status: number
               requestId: string
             }
@@ -11824,19 +9420,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { organizationId: string; functionName: string; version: number } }
+            input: { param: { organizationId: string; functionName: string; version: unknown } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { organizationId: string; functionName: string; version: number } }
+            input: { param: { organizationId: string; functionName: string; version: unknown } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { organizationId: string; functionName: string; version: number } }
+            input: { param: { organizationId: string; functionName: string; version: unknown } }
             output: { error: string; status: number; requestId: string }
             outputFormat: 'json'
             status: 500

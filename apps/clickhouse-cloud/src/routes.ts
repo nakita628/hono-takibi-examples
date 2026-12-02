@@ -15546,11 +15546,28 @@ const PgPitrRestoreTargetPropertySchema = z.iso
   })
   .openapi('PgPitrRestoreTargetProperty')
 
-const PgPasswordSchema = z
-  .string()
-  .regex(/[a-z]/)
-  .and(z.string().regex(/[A-Z]/))
-  .and(z.string().regex(/[0-9]/))
+const PgPasswordSchema = (() => {
+  const Schema = z
+    .string()
+    .regex(/[a-z]/)
+    .and(z.string().regex(/[A-Z]/))
+    .and(z.string().regex(/[0-9]/))
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (typeof val === 'string') {
+        if ([...val].length < 12) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+        if ([...val].length > 1024) {
+          ctx.issues.push({ ...{ code: 'custom' }, input: val })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ minLength: 12, maxLength: 1024 })
   .openapi({
     title: 'Password',
     description:
@@ -35173,7 +35190,7 @@ export const postV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpointR
   tags: ['Postgres'],
   summary: 'Create the PostgreSQL private endpoint',
   description:
-    '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Creates the AWS private endpoint service of a Postgres service. Creation takes about 5 to 10 minutes: `state` is `creating` until the service is `available`. A VPC endpoint can connect only after its ID is approved with the update endpoint. Returns 409 if the service already has a private endpoint. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled.',
+    '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Creates the AWS private endpoint service of a Postgres service. Creation takes about 5 to 10 minutes: `state` is `creating` until the service is `available`. A VPC endpoint can connect only after its ID is approved with the update endpoint. Returns 409 if the service already has a private endpoint. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled. Available on the Scale and Enterprise plans; Basic organizations get a 403.',
   operationId: 'postgresPrivateEndpointPost',
   request: {
     params: z.object({
@@ -35389,7 +35406,7 @@ export const patchV1OrganizationsOrganizationIdPostgresPostgresIdPrivateEndpoint
     tags: ['Postgres'],
     summary: 'Update the PostgreSQL private endpoint',
     description:
-      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Approves VPC endpoints by ID and sets the supported regions. At least one of `allowedVpcEndpoints` and `supportedRegions` is required, and each one provided replaces the existing list in full, so include every entry to keep. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled.',
+      '**This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Approves VPC endpoints by ID and sets the supported regions. At least one of `allowedVpcEndpoints` and `supportedRegions` is required, and each one provided replaces the existing list in full, so include every entry to keep. Private endpoints are available only for AWS Postgres services, and only for organizations with the feature enabled. Available on the Scale and Enterprise plans; Basic organizations get a 403.',
     operationId: 'postgresPrivateEndpointPatch',
     request: {
       params: z.object({

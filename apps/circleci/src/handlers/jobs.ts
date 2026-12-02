@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getJobsJobIdRoute, postJobsJobIdCancelRoute } from '../routes'
+import type { postJobsJobIdCancelRoute, getJobsJobIdRoute } from '../routes'
 
 export const postJobsJobIdCancelRouteHandler: RouteHandler<
   typeof postJobsJobIdCancelRoute

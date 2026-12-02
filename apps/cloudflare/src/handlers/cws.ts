@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getCwsCategoriesApisRoute,
-  getCwsCategoriesApplicationsApplicationKeyVersionsLatestRoute,
-  getCwsCategoriesApplicationsApplicationKeyVersionsRoute,
-  getCwsCategoriesApplicationsApplicationKeyVersionsVersionTagRoute,
   getCwsCategoriesApplicationsRoute,
+  getCwsCategoriesApplicationsApplicationKeyVersionsRoute,
+  getCwsCategoriesApplicationsApplicationKeyVersionsLatestRoute,
+  getCwsCategoriesApplicationsApplicationKeyVersionsVersionTagRoute,
   getCwsCategoriesOperationsRoute,
   getCwsFilterSchemaRoute,
 } from '../routes'

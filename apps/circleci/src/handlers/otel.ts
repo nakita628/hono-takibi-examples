@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteOtelExportersOtelExporterIdRoute,
   getOtelExportersRoute,
   postOtelExportersRoute,
+  deleteOtelExportersOtelExporterIdRoute,
 } from '../routes'
 
 export const getOtelExportersRouteHandler: RouteHandler<typeof getOtelExportersRoute> = async (

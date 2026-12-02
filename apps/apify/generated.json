@@ -1,7 +1,7 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.12",
-    "date": "2026-11-25",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-02",
     "generated": true,
     "config": "91861e723019c962cc449298708172ebdeed15ea3cc5ab783d92eef1e5cbbb23",
     "sources": {
@@ -50,28 +50,28 @@
         "sha256": "3c1c6f39171cc2f3a7e777476b7ecf5e0a14799c91d4a7a62f7b784699cc53b9"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/datasets/dataset-statistics.yaml": {
-        "etag": "W/\"f2eca069ac3a189a71d73f469015c012922af55c65bc1b55c2e4c2efd4bf2177\"",
-        "sha256": "2ad3249c1be2d58ec279825b3d096c15519fdca798b178614c61fca934db5b16"
+        "etag": "W/\"f70ebd1dffbe1cc5c8ed9e678a6725580350af8bdcee23a3486f01fe16b2217a\"",
+        "sha256": "f4965e6279941fce4228425bec0058bb7fcc481bdfab40732996eb1c956bf195"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/datasets/dataset.yaml": {
-        "etag": "W/\"c744058f65e8c017a9f0c85bef165756351309cd9b881fe9b70fd7f9169f2476\"",
-        "sha256": "f1352a5a348c32cc25867fd7df094552b9b72fdc83f48330ccb0d8f37c49b97e"
+        "etag": "W/\"49fa19247816c31ede744fe3334979d6ba6a22d770b959aa59c03e4849a1dc20\"",
+        "sha256": "55bff454a0e1d846203efb0e9f82aae56af62d1c7875453123505c507e8d2cd4"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/key-value-stores/key-value-store-keys.yaml": {
-        "etag": "W/\"5715fefe73dc5a86eaffe4d5f2a944f64023faf284a6bf2edb82db66c1e7f9bd\"",
-        "sha256": "7c0f82c0386361ec36f9751eebe2bf95a74abfb822138d0fd7bc4fd158082596"
+        "etag": "W/\"82108e3a66f71e7b9ad9fcfffac712c6a27d3403669e2a89d0a2b0b0080ca05b\"",
+        "sha256": "4e2643b7aea61e2dd5818aa5fb3c11ea5c5eee0868f572ef896a024d2c790fcd"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/key-value-stores/key-value-store-record.yaml": {
-        "etag": "W/\"0e6d9eafc2aedeb69ae0c4cf4694e88498024e1ffd9ef43af161e2f836b3b043\"",
-        "sha256": "4ccee6de7a309a145fbbb1c339ae99e833ab4244d2c9d0b969c57c41e9fc44db"
+        "etag": "W/\"b44ac76af22f8c53a9d31099370ba2fde1de4414ea04652f812a1f970076acba\"",
+        "sha256": "37f3b127cf1e2edc4dd9abd4a4311753745b31f3a76741065a826c5e955a3ce5"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/key-value-stores/key-value-store-records.yaml": {
         "etag": "W/\"cdf643889934ae9c50ac5733bd501f678cce8a57fe164cebbaba3f75b6f9ef21\"",
         "sha256": "6545482c6a03b2b8d2d7d6c715558bbe26e1544a478c3f5e64ecc42c90cf8c88"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/key-value-stores/key-value-store.yaml": {
-        "etag": "W/\"ca95a9ae6b5ce932ee4e559597ab87d5074cf7f84957eed58f895d6a37623740\"",
-        "sha256": "810e73af1fb674c59d32468245fc04f7230d8503f1048913079c8d9e4cfeefa4"
+        "etag": "W/\"ce99d5b4a3ae68e6b9685a2dffe04d57852e44b437e1f5a728c95afe7feebbb5\"",
+        "sha256": "08b54bc59b37d730fde61743f105d590da8571843cfb79548bf953d600299f9e"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/logs/log.yaml": {
         "etag": "W/\"f8ca695a0302fbce0c9ef7254533b26f61b61ee71a2dc024c3808856ff70d77a\"",
@@ -82,16 +82,16 @@
         "sha256": "0199ae7a0cc1728f89932d7e831ee4be05c5326c10f8813295cac77fc43410af"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/request-queues/request-queue-head.yaml": {
-        "etag": "W/\"17ebdf47dbbc0447e83af6114e48db4aeb991ba5d75bc3fdf51de29eedfb0b6f\"",
-        "sha256": "4f910fce4a08eb1b6b8e887131025a72fca11fd1f1b3072b912ac1213cf41c19"
+        "etag": "W/\"69f4dc7cf4512e6c0940146e9cc57b610790133ba4c6602a612045ed128a0ab3\"",
+        "sha256": "0f356d2a59b3cf40d37493842f4c63b2ef6ccacec44d34388b566a33852ef930"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/request-queues/request-queue-request-lock.yaml": {
         "etag": "W/\"503e777292d97e2d91701837f6f7f10d938ed753d34c61a3a9071918d6e14dc7\"",
         "sha256": "c67f613351b6f1ea736898d3ea3c00ff3b7406bbbc34ab8830377996fa7f8b94"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/request-queues/request-queue-request.yaml": {
-        "etag": "W/\"72f76047d91c5354e6b5776bbd08b718f07facce9145cbd3ca0db4022c2e8f0a\"",
-        "sha256": "00bb3f7946438f457c9d3b8d7f3a6c11a37b13aee74c5ba93eae7649ff3b446d"
+        "etag": "W/\"30b7b75897fba6ae0965090c560dce01eb44cb8333207634e34f79037d66f439\"",
+        "sha256": "4d06c049098983e8ccbcc0ce457fbd8e6ed58fc19d70720fd02a231dac6aae78"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/request-queues/request-queue-requests-batch.yaml": {
         "etag": "W/\"92274310824cb53895cccb57d03f012ca86d6cd03423a9bc3a782bae20109761\"",
@@ -102,12 +102,12 @@
         "sha256": "e914603f77b5bf0afa71693817650022dc685f8afd23d474b7b9fd23aa40034d"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/request-queues/request-queue-requests.yaml": {
-        "etag": "W/\"cec8fff145270fc5ee0d62fd290e85a2d4a056230e906406e56d0a705b052e96\"",
-        "sha256": "a6778af7fa2bb490e2611b5d8db5942185c4abb1a8812e0cbc0cf6cc19ae5b95"
+        "etag": "W/\"4e18fbcc2b1fe7a878a839cd7e1fcaa998faf2b6eb796cd5653c04802e71d1a8\"",
+        "sha256": "8121f0b6900d205dce7088e9b2e69a213e970cab88a87a37c07e8cc41d69d202"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/request-queues/request-queue.yaml": {
-        "etag": "W/\"7f055ac95d464681ea1749748312d04bdf1808076aca6361ff2d6a2e71b94a40\"",
-        "sha256": "65173f5a80b46c7739e810801d109b0b3f975bafafc1584ed49d908933c9ebdc"
+        "etag": "W/\"1dc0ea345e5b852f7da65777afd09f0486d09b7f9dff9973ddc8fdde118c3968\"",
+        "sha256": "bae8d98505e48d72ce4f0465f0b94ad1ff95e0c5a9ac455acf6fadd5c69cc443"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/objects/tools/tool.yaml": {
         "etag": "W/\"5397573687c474d29cad771f93c170b61f3c155ab321ff4f39efea7b8995c2d1\"",
@@ -178,8 +178,8 @@
         "sha256": "b35ab25db6caa93c98af6d0d835520d8ee8ec9b38a36e3c0384b6c98e366d6ea"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/responses/PaymentRequired.yaml": {
-        "etag": "W/\"9091984e9daeb24d0c0b75956ae092e3ca0e071b888c12c220baf87f33b6aeab\"",
-        "sha256": "67545579054881c019dd38780e9e02cb28e994fcf19400a67429d2e531c9dfb4"
+        "etag": "W/\"65f2faa613c8f8b1abcd7af51cb34f301099a66cd748a0204a2da54273f43b59\"",
+        "sha256": "efbb96ba406a98401787285c39bbe6462f357118275fb97a21ffe2ccdc92803b"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/responses/Timeout.yaml": {
         "etag": "W/\"a570c6676fb519bc393d61b82d28515feb3f0e9d798d32586d297517dff22cd1\"",
@@ -262,8 +262,8 @@
         "sha256": "51f8b16079e93008b89b47f8b9bf1eb34ec6a63b5ca31d4f725ea5f57a948ecc"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actor-pricing-info/ActorChargeEvent.yaml": {
-        "etag": "W/\"0a63ae04ac47480d6d724fbb2b7a30b8e36acc82d0d94860fc62dcdfdb51efd9\"",
-        "sha256": "5fe041fa9f20482fcb60c0eb5a79961a02dd6fd745f4b19c1edb025a60cc976a"
+        "etag": "W/\"335bc9b20f2aab0c5be09a81c82357517ef9b72415b90cd246e1e116d36122f7\"",
+        "sha256": "0fa4ed98cca38eacde0fed4d231ed94c1536306122aafd022f8005f3334bfda0"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actor-pricing-info/ActorRunPricingInfo.yaml": {
         "etag": "W/\"7df88fad9b65c07f63332efab74d86e73d233d7f503851058e2ddda4fd815aa0\"",
@@ -342,8 +342,8 @@
         "sha256": "c1e500754290fc525ff09ced81d5ba0b05778fdd3bf0a16eef32091349aeb521"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actor-runs/RunOrigin.yaml": {
-        "etag": "W/\"3417189c9f3fcc28bb44839b8df4999d5d653a481f6b307ba52cc97b3d63719c\"",
-        "sha256": "52b0ff46ca71cac8f8eb46735426ba4fc8ca3237b9022ed718d369a70c066884"
+        "etag": "W/\"522f6fad9f509cd2b05408807231858db35865234a15fc919c94a8b1fd6dcb25\"",
+        "sha256": "0ab2ee6b0ea38cc56d7fcda0fe5f4245f99ebed67de17da0254233d69561bf24"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actor-runs/RunResponse.yaml": {
         "etag": "W/\"624a3e69e57690d80af720e9c425960c26f45374b5718e6cd5452093f9e646be\"",
@@ -430,8 +430,8 @@
         "sha256": "1ee21fcf16ee4bed1a6bf898af73d43e67613085d88eab800f13bf3f00373568"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actors/ActorResource.yaml": {
-        "etag": "W/\"7338bbf993f28a6144193fd1e8de8610b43b0416ba8da2423239300acbc9489d\"",
-        "sha256": "42776a82ac4657bf722199f274bc094affa85c28861e174822cda0ef840ecfc8"
+        "etag": "W/\"25694697b4d619f890178cc0d524fbcfb0a9bee4e8032a74821a6ffbe18ff66a\"",
+        "sha256": "e4ab7bf5c32e36f18b734de247bc5d32c02abd4865114de478f726bafd970c53"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actors/ActorResponse.yaml": {
         "etag": "W/\"ec745245f855639dfac296b99097303bb6ffbc30d852701837cadd935a1a96a8\"",
@@ -498,8 +498,8 @@
         "sha256": "2b70c60bda7273fa38175fd493740f0094699c26ead66eccfba0fa4569e58157"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actors/SourceCodeFile.yaml": {
-        "etag": "W/\"b0b26f3f7c4c9960211b46555f6ef34c9aaed205478be0b5ff77b7c254e6d6bd\"",
-        "sha256": "341b45b6ca96f5cb0af95ef8aec8bb37509134af0f2c938d630ae8f3c1934e82"
+        "etag": "W/\"3b43ee8919bd8760dcad684543d7f352d70a71b88d3c94697b8704f40543f886\"",
+        "sha256": "11057fe1dcd9fd3d3265c7d68839baa66a25c14bf36c26b7c7be88298757e677"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/actors/SourceCodeFolder.yaml": {
         "etag": "W/\"16626316d0beaee361f6f8880e1d7c63e92e47af48246288b57e2140c618794e\"",
@@ -562,8 +562,8 @@
         "sha256": "7c4bf6dc3691cd493449f20341e85ed269589cd258f14a4f54c81aa80a6878a4"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/common/ErrorType.yaml": {
-        "etag": "W/\"c8117fc1fbb2900c0288625a2bac8b32aed6c94d91153d37caadec00651b5735\"",
-        "sha256": "953dcef7f9c02a995d2cfab624230559b95c401969c2c7a68cadc9bb3e1e7eb2"
+        "etag": "W/\"f3fdf5f6a7aa3c4c587e15386143ae8fd485a1f4552f449e2edc64643e6894e5\"",
+        "sha256": "e370f161283f9c371de043b00eda3f82a95c8596fbb811d3c90428db675e096a"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/common/GeneralAccess.yaml": {
         "etag": "W/\"926ebef3d445a5163336d1c39fbf6fbd6ae7891f18cca1e9b7bd26daae897d88\"",
@@ -574,8 +574,8 @@
         "sha256": "17c712ebdb01834672b47c2e69917261a0e4a486706b37eace434cc83b7ef899"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/common/IntegrationTracking.yaml": {
-        "etag": "W/\"17b9d7c8d0f702c4268188bca37563c68f289775ce7a1d1dc1f17a08b2f980ae\"",
-        "sha256": "005a02faa0986968a4ac67f53678e590c30029d6f1f062f648cfe20302bfb3c9"
+        "etag": "W/\"a72903902394018c02047f05ccbaefe1ea3b8273fabb1dd9459a32b35adcb938\"",
+        "sha256": "cbf4aa6f56ffc86112ff65334174238f6bf92b65d65759c3fd1f642421b54f94"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/common/PaginationResponse.yaml": {
         "etag": "W/\"be611a7ac9495a72fe8808fef3e0bc0989eeaa4bc10a9900d3cbe7b170234c8f\"",
@@ -986,20 +986,20 @@
         "sha256": "33f2559ed78428c8379b2ec694f00b0cb30f822ea765d78d28c7baf1ba5e2044"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/store/CurrentPricingInfo.yaml": {
-        "etag": "W/\"c360161bbeae84464f44d14c00ccbe2df82d67abcf46a1f7c88cb222db569996\"",
-        "sha256": "02005358e2353b87f3820de670c4f8e533b40608386362802ab7311c31aaf7ee"
+        "etag": "W/\"b24a79364c3f2fa2f5e7591a117113035811afa753e98482d8a0f42f27d81c70\"",
+        "sha256": "b7b1b0dca4614036b828e43efb16252978deacb9d293db2b1bc3a22bbc6966b9"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/store/ListOfStoreActors.yaml": {
         "etag": "W/\"e1a14f6d055010838ed21b51dba8947be5112edbabb33eb446af2b9586766be7\"",
         "sha256": "b142bab93023d421996043e5e8dd5f446ee84bb604c7cd16ef987390425610bd"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/store/ListOfStoreActorsResponse.yaml": {
-        "etag": "W/\"b82a194190812d8a7c217ef201503d58653492ce5cbf7901ac034b34af239803\"",
-        "sha256": "87747cc0a38620a1c2c68a06b96df83f9b5d3c55f65a52a918673cfef60e14b4"
+        "etag": "W/\"cb1f0692bf78ec3964032355e8b1722ddd28fde7a2a9dadbe17732814491f1ce\"",
+        "sha256": "8018e42aae93c5334276b4071f575ba9e387ef4bf61775b8861c38598c9e3809"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/store/StoreActor.yaml": {
-        "etag": "W/\"c7599bc0e45bccff37e2f7893df5c9f1190b166e0fff30aaeadb0397e6ff00ec\"",
-        "sha256": "33ace0245bc224450e842f1c21d617032fdddf00b7c170cc2bc2df341ca6c855"
+        "etag": "W/\"225ac2c777c719dbdda819e128b9904a334de07d0429d44d9adae2c583df6c0f\"",
+        "sha256": "0b37067e4d1213b6ee3a31a664167c2e9d88ba6f49aff5d392dd7e8322eb68bc"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/store/UpdateKeyValueStoreRequest.yaml": {
         "etag": "W/\"037c31414876576c1367d0651ccdef37aaa1de12d1e69b6e2a0f61006c7e97b4\"",
@@ -1202,8 +1202,8 @@
         "sha256": "bf3f93ef79dd3ead473f2e4f69c6f8006e19d1b6a301504affd84c12182b846b"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/webhooks/WebhookGoogleMail.yaml": {
-        "etag": "W/\"d17c1dcaa4804531b22a81ab585aa66bfcc1f7a0223aabd144b284877cc36ca4\"",
-        "sha256": "3f5ca03a7e908246b2c724b05d72d2a99e69e39e04db0bb3dc03d0e4c582d9d0"
+        "etag": "W/\"186fb48fec915c0b2747b5c51cdf1a74f541b73a41121b6947cb07890b079707\"",
+        "sha256": "20077d440d982cd4b4071b599fde0575fa5cfe5ce40de21d6aec37375856fa67"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/components/schemas/webhooks/WebhookLastDispatch.yaml": {
         "etag": "W/\"e3e4a838568e21e5710325585d0223d3353ff7881293fccfeb5ebd3324c86612\"",
@@ -1254,8 +1254,8 @@
         "sha256": "33e53b393f9d2bd3d141c622ee9f5a558871ddf2eac893424d74d43a2888858b"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/openapi.yaml": {
-        "etag": "W/\"0d216640f132703d8665a98b074a7d997af4be1c50f2935108eef3037224ea2a\"",
-        "sha256": "14a299253728a153a935a11a7ae7484a83dd1bd726cea248f969db61180675c9"
+        "etag": "W/\"19b3c68fb9df20d14898decbfa88eae84f8bcc6329c93321af5a9e3a9a88f620\"",
+        "sha256": "47534e416c2711218cd30cf856039ccd662c5341f0605f17d4dfb1893f36bf38"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actor-builds/actor-builds.yaml": {
         "etag": "W/\"5d5f17861892f35423d96fc1afa65cbef25cc376b05fde780ec232c3eab704eb\"",
@@ -1274,8 +1274,8 @@
         "sha256": "87414715fa2f9d297505ac8d28d32cb20f2e0efc58e6cbeae25fe551c5d47acf"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actor-builds/actor-builds@%7BbuildId%7D@openapi.json.yaml": {
-        "etag": "W/\"0beb7a714d953a7de11ebf44d05507ffeabfcc617b7bc163734fffda467f46b3\"",
-        "sha256": "2be135033d253a96c89f7ed284ea931822afebf5371bc9821cd689db98e9bcc4"
+        "etag": "W/\"f4adb42d2f360c811094e1ce7611b3328ddb098b8149a0421f668099edc69343\"",
+        "sha256": "5672a0e26ed4565815b44bab2da348309742dc774a978671c5f05d932a223c07"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actor-oauth-accounts/actor-oauth-accounts@%7BaccountId%7D.yaml": {
         "etag": "W/\"df5cb47452dab570f5c03d9746759632726c858cbf3b883a102e94b7d0e89f10\"",
@@ -1486,8 +1486,8 @@
         "sha256": "6f1e2b3840456b4b73dacf20232cc13634daae6fe8bb5c5452badc651dac874e"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actors/acts.yaml": {
-        "etag": "W/\"49e1de9acfb0b245cc0ad068c03c8e731be07b0c2bac0a051dcc5e05e71fca84\"",
-        "sha256": "7316e210e0b09b9ddf598607d2e0fb7e72e90f066577ff11237fa783785f3fa8"
+        "etag": "W/\"d420f6f80f42e54a013c0c144b52563f1f16f884ab8e7da595fa8c4dda9cd088\"",
+        "sha256": "669fc9d9860b8fa5fac42058e4b0243e810e67d4d6804776df1dc337b79a8321"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actors/acts@%7BactorId%7D.yaml": {
         "etag": "W/\"a1810df75ed69b2aaa6cdcb9d8dcdbfcb68aa554a7981ca9ad39c397cff4358a\"",
@@ -1498,16 +1498,16 @@
         "sha256": "b40c7d46692c636cad9f9c28a0426b5189ce8286af770f8d41ce7455f9f89448"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actors/acts@%7BactorId%7D@builds@%7BbuildId%7D.yaml": {
-        "etag": "W/\"7a816a4de507ec5aff2813fedd1796fd00dbd2c67c0e283ec2d399f14ad939c9\"",
-        "sha256": "668816576aea4df86dd963d61f194983faa9a23bdbd31314def863c35b93cdd5"
+        "etag": "W/\"bd52fe94ef0b5996afefea141093693bbac0e3add64f1189027a11d815e714ba\"",
+        "sha256": "dbaeec724b74b7ca3bc4d0ae6ccbbdf26c4c252c7947d2f14e7bdd83331843f9"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actors/acts@%7BactorId%7D@builds@%7BbuildId%7D@abort.yaml": {
         "etag": "W/\"256eaacd436421c66570eeeac6ca02c441f03d1ab17bc5b71fff1674c25061bc\"",
         "sha256": "54d33b8e5ff4e20819a36de7c982569af7ecd069834df3b3d5d7ddb9e18e9e83"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actors/acts@%7BactorId%7D@builds@%7BbuildId%7D@openapi.json.yaml": {
-        "etag": "W/\"979cfaa5f9264ac4c0609b6964d4345933183f029f5e0838f9c9d057e02d5d08\"",
-        "sha256": "31479b2e8aa52cb05e27d89327aac53b33d96fd9f7bbc4dc4a4f76db7757de8d"
+        "etag": "W/\"192eb71c96a74e397f02949da4404105ad96d13f69436b33dba75db16bba703d\"",
+        "sha256": "e685638f00884fd61103e5d39f4ae41f6aa77090a7505181dc85a81a44cff303"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/actors/acts@%7BactorId%7D@builds@default.yaml": {
         "etag": "W/\"5ab18d6722c7ec26df0a3b3dcad8a772a831d08240510021d4b4fe03299284c2\"",
@@ -1758,8 +1758,8 @@
         "sha256": "7c99f50f30d2d95a1f5e8954afd35019bf8a1d2623ef6d23fc514ec6cd08d4d0"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/store/store.yaml": {
-        "etag": "W/\"c8dbaaca787428eb30697cf0e1e4111e5a48844667fd6d14c2920034bde4177c\"",
-        "sha256": "d1a720211bcdc9b3b4d38ede74c2817328ec1dc16581b98b8a3b791e34e1ff8b"
+        "etag": "W/\"dfaf88b51a693792b149ab4b9efff00a24f227e58165ab46d39cb0cbc595f9e6\"",
+        "sha256": "f780842e6a83777d3665a66378243eaeaaf71224781dbaef54b0ace2f2273822"
       },
       "https://raw.githubusercontent.com/apify/apify-docs/master/apify-api/openapi/paths/tools/tools@browser-info.yaml": {
         "etag": "W/\"96447971a91d01682ceadb5ddcbd6fe7a4146f6cc08852a15f70e14bb392eeeb\"",
@@ -1823,7 +1823,10 @@
       }
     },
     "typecheck": {
-      "errors": 0
+      "errors": 50,
+      "where": "`hooks/*`, `rpc.ts`",
+      "codes": "TS2345 ×50",
+      "issue": "[#697](https://github.com/nakita628/hono-takibi/issues/697)"
     }
   }
 }

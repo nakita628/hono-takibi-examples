@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getAnalyticsSqlIntrospectionRoute,
   getAnalyticsSqlRoute,
   postAnalyticsSqlRoute,
+  getAnalyticsSqlIntrospectionRoute,
 } from '../routes'
 
 export const getAnalyticsSqlRouteHandler: RouteHandler<typeof getAnalyticsSqlRoute> = async (c) => {

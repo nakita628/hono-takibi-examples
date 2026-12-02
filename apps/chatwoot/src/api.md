@@ -4131,6 +4131,7 @@ Get conversations associated with that contact
         "attachment": {},
         "sender": {}
       },
+      "last_message_at": 0,
       "last_activity_at": 0,
       "priority": "string",
       "waiting_since": 0,
@@ -5463,6 +5464,7 @@ List all the conversations with pagination
 |---|---|---|---|---|
 |assignee_type|query|string|false|Filter conversations by assignee type.|
 |status|query|string|false|Filter by conversation status.|
+|sort_by|query|string|false|Order conversations before pagination. Last message sorting requires the account feature and places conversations without public messages last.|
 |q|query|string|false|Filters conversations with messages containing the search term|
 |inbox_id|query|integer|false|none|
 |team_id|query|integer|false|none|
@@ -5483,6 +5485,18 @@ List all the conversations with pagination
 |status|resolved|
 |status|pending|
 |status|snoozed|
+|sort_by|last_activity_at_asc|
+|sort_by|last_activity_at_desc|
+|sort_by|last_message_at_desc|
+|sort_by|last_message_at_asc|
+|sort_by|created_at_asc|
+|sort_by|created_at_desc|
+|sort_by|priority_asc|
+|sort_by|priority_desc|
+|sort_by|waiting_since_asc|
+|sort_by|waiting_since_desc|
+|sort_by|priority_desc_created_at_asc|
+|sort_by|unread|
 
 > Example responses
 
@@ -5570,6 +5584,7 @@ List all the conversations with pagination
           "attachment": {},
           "sender": {}
         },
+        "last_message_at": 0,
         "last_activity_at": 0,
         "priority": "string",
         "waiting_since": 0,
@@ -5900,7 +5915,7 @@ Filter conversations with custom filter options and pagination
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |page|query|number|false|none|
-|sort_by|query|string|false|Sort filtered conversations using the same options as the conversation list.|
+|sort_by|query|string|false|Order conversations before pagination. Last message sorting requires the account feature and places conversations without public messages last.|
 |account_id|path|integer|true|The numeric ID of the account|
 |body|body|object|true|none|
 |» payload|body|[object]|false|none|
@@ -5916,6 +5931,8 @@ Filter conversations with custom filter options and pagination
 |---|---|
 |sort_by|last_activity_at_asc|
 |sort_by|last_activity_at_desc|
+|sort_by|last_message_at_desc|
+|sort_by|last_message_at_asc|
 |sort_by|created_at_asc|
 |sort_by|created_at_desc|
 |sort_by|priority_asc|
@@ -6017,6 +6034,7 @@ Filter conversations with custom filter options and pagination
           "attachment": {},
           "sender": {}
         },
+        "last_message_at": 0,
         "last_activity_at": 0,
         "priority": "string",
         "waiting_since": 0,
@@ -6214,6 +6232,7 @@ Get all details regarding a conversation with all messages in the conversation
     "attachment": {},
     "sender": {}
   },
+  "last_message_at": 0,
   "last_activity_at": 0,
   "priority": "string",
   "waiting_since": 0,
@@ -6452,6 +6471,7 @@ Update Conversation Attributes
     "attachment": {},
     "sender": {}
   },
+  "last_message_at": 0,
   "last_activity_at": 0,
   "priority": "string",
   "waiting_since": 0,
@@ -6961,6 +6981,7 @@ Updates the last seen of the conversation so that conversations will have the bu
     "attachment": {},
     "sender": {}
   },
+  "last_message_at": 0,
   "last_activity_at": 0,
   "priority": "string",
   "waiting_since": 0,
@@ -8857,6 +8878,7 @@ You can create more than one website inbox in each account
 |» enable_email_collect|body|boolean|false|Enable email collection.<br><br>Available for: `Website`<br>|
 |» csat_survey_enabled|body|boolean|false|Enable CSAT survey.|
 |» csat_config|body|object|false|CSAT survey configuration.|
+|» » response_window_days|body|integer|false|Number of elapsed days after the survey is sent during which responses and changes are accepted. Applies to outstanding surveys too.|
 |» » display_type|body|string|false|Display style for the CSAT survey.|
 |» » message|body|string|false|Message shown with the CSAT survey.|
 |» » button_text|body|string|false|Text shown on the CSAT survey button.|
@@ -9215,6 +9237,7 @@ Update an existing inbox
 |» enable_email_collect|body|boolean|false|Enable email collection.<br><br>Available for: `Website`<br>|
 |» csat_survey_enabled|body|boolean|false|Enable CSAT survey.|
 |» csat_config|body|object|false|CSAT survey configuration.|
+|» » response_window_days|body|integer|false|Number of elapsed days after the survey is sent during which responses and changes are accepted. Applies to outstanding surveys too.|
 |» » display_type|body|string|false|Display style for the CSAT survey.|
 |» » message|body|string|false|Message shown with the CSAT survey.|
 |» » button_text|body|string|false|Text shown on the CSAT survey button.|
@@ -14033,6 +14056,9 @@ Add a webhook subscription to the account
 |» subscriptions|webwidget_triggered|
 |» subscriptions|conversation_typing_on|
 |» subscriptions|conversation_typing_off|
+|» subscriptions|article_created|
+|» subscriptions|article_updated|
+|» subscriptions|article_deleted|
 
 > Example responses
 
@@ -14202,6 +14228,9 @@ Update a webhook object in the account
 |» subscriptions|webwidget_triggered|
 |» subscriptions|conversation_typing_on|
 |» subscriptions|conversation_typing_off|
+|» subscriptions|article_created|
+|» subscriptions|article_updated|
+|» subscriptions|article_deleted|
 
 > Example responses
 
@@ -18710,6 +18739,7 @@ Configuration settings for the portal
     "attachment": {},
     "sender": {}
   },
+  "last_message_at": 0,
   "last_activity_at": 0,
   "priority": "string",
   "waiting_since": 0,
@@ -18746,6 +18776,7 @@ Configuration settings for the portal
 |first_reply_created_at|number \| null|false|none|The time at which the first reply was created|
 |unread_count|number|false|none|The number of unread messages|
 |last_non_activity_message|[message](#schemamessage) \| null|false|none|The last non activity message|
+|last_message_at|number \| null|false|none|Unix timestamp of the most recent public, non-activity message.|
 |last_activity_at|number|false|none|The last activity at of the conversation|
 |priority|string \| null|false|none|The priority of the conversation|
 |waiting_since|number \| null|false|none|The time at which the conversation was waiting|
@@ -19371,6 +19402,9 @@ Configuration settings for the portal
 |subscriptions|webwidget_triggered|
 |subscriptions|conversation_typing_on|
 |subscriptions|conversation_typing_off|
+|subscriptions|article_created|
+|subscriptions|article_updated|
+|subscriptions|article_deleted|
 
 <h2 id="tocS_account">account</h2>
 <!-- backwards compatibility -->
@@ -20726,6 +20760,7 @@ Polymorphic sender payload returned by push_event_data. Available fields vary by
   "enable_email_collect": true,
   "csat_survey_enabled": true,
   "csat_config": {
+    "response_window_days": 1,
     "display_type": "emoji",
     "message": "Please rate your conversation",
     "button_text": "Please rate us",
@@ -20824,6 +20859,7 @@ Polymorphic sender payload returned by push_event_data. Available fields vary by
   "enable_email_collect": true,
   "csat_survey_enabled": true,
   "csat_config": {
+    "response_window_days": 1,
     "display_type": "emoji",
     "message": "Please rate your conversation",
     "button_text": "Please rate us",
@@ -21608,6 +21644,9 @@ Polymorphic sender payload returned by push_event_data. Available fields vary by
 |subscriptions|webwidget_triggered|
 |subscriptions|conversation_typing_on|
 |subscriptions|conversation_typing_off|
+|subscriptions|article_created|
+|subscriptions|article_updated|
+|subscriptions|article_deleted|
 
 <h2 id="tocS_integrations_hook_create_payload">integrations_hook_create_payload</h2>
 <!-- backwards compatibility -->
@@ -22168,6 +22207,7 @@ array of contacts
       "attachment": {},
       "sender": {}
     },
+    "last_message_at": 0,
     "last_activity_at": 0,
     "priority": "string",
     "waiting_since": 0,
@@ -22349,6 +22389,7 @@ array of conversations
           "attachment": {},
           "sender": {}
         },
+        "last_message_at": 0,
         "last_activity_at": 0,
         "priority": "string",
         "waiting_since": 0,
@@ -22505,6 +22546,7 @@ array of conversations
     "attachment": {},
     "sender": {}
   },
+  "last_message_at": 0,
   "last_activity_at": 0,
   "priority": "string",
   "waiting_since": 0,
@@ -22597,6 +22639,7 @@ array of conversations
 |first_reply_created_at|number \| null|false|none|The time at which the first reply was created|
 |unread_count|number|false|none|The number of unread messages|
 |last_non_activity_message|[message](#schemamessage) \| null|false|none|The last non activity message|
+|last_message_at|number \| null|false|none|Unix timestamp of the most recent public, non-activity message.|
 |last_activity_at|number|false|none|The last activity at of the conversation|
 |priority|string \| null|false|none|The priority of the conversation|
 |waiting_since|number \| null|false|none|The time at which the conversation was waiting|
@@ -23685,6 +23728,7 @@ Team summary report containing conversation statistics grouped by team.
         "attachment": {},
         "sender": {}
       },
+      "last_message_at": 0,
       "last_activity_at": 0,
       "priority": "string",
       "waiting_since": 0,

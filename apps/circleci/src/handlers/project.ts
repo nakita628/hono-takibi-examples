@@ -1,24 +1,24 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteProjectProjectSlugCheckoutKeyFingerprintRoute,
-  deleteProjectProjectSlugEnvvarNameRoute,
+  getProjectProjectSlugRoute,
   deleteProjectProjectSlugRoute,
-  getProjectProjectSlugCheckoutKeyFingerprintRoute,
   getProjectProjectSlugCheckoutKeyRoute,
-  getProjectProjectSlugEnvvarNameRoute,
+  postProjectProjectSlugCheckoutKeyRoute,
+  getProjectProjectSlugCheckoutKeyFingerprintRoute,
+  deleteProjectProjectSlugCheckoutKeyFingerprintRoute,
   getProjectProjectSlugEnvvarRoute,
+  postProjectProjectSlugEnvvarRoute,
+  getProjectProjectSlugEnvvarNameRoute,
+  deleteProjectProjectSlugEnvvarNameRoute,
+  postProjectProjectSlugJobJobNumberCancelRoute,
+  getProjectProjectSlugPipelineRoute,
+  postProjectProjectSlugPipelineRoute,
   getProjectProjectSlugPipelineMineRoute,
   getProjectProjectSlugPipelinePipelineNumberRoute,
-  getProjectProjectSlugPipelineRoute,
-  getProjectProjectSlugRoute,
   getProjectProjectSlugScheduleRoute,
+  postProjectProjectSlugScheduleRoute,
   getProjectProviderOrganizationProjectSettingsRoute,
   patchProjectProviderOrganizationProjectSettingsRoute,
-  postProjectProjectSlugCheckoutKeyRoute,
-  postProjectProjectSlugEnvvarRoute,
-  postProjectProjectSlugJobJobNumberCancelRoute,
-  postProjectProjectSlugPipelineRoute,
-  postProjectProjectSlugScheduleRoute,
   postProjectProviderOrganizationProjectPipelineRunRoute,
 } from '../routes'
 
@@ -34,14 +34,14 @@ export const deleteProjectProjectSlugRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
-export const postProjectProjectSlugCheckoutKeyRouteHandler: RouteHandler<
-  typeof postProjectProjectSlugCheckoutKeyRoute
+export const getProjectProjectSlugCheckoutKeyRouteHandler: RouteHandler<
+  typeof getProjectProjectSlugCheckoutKeyRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
 
-export const getProjectProjectSlugCheckoutKeyRouteHandler: RouteHandler<
-  typeof getProjectProjectSlugCheckoutKeyRoute
+export const postProjectProjectSlugCheckoutKeyRouteHandler: RouteHandler<
+  typeof postProjectProjectSlugCheckoutKeyRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

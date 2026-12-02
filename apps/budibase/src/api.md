@@ -11,7 +11,7 @@ Base URLs:
 # Authentication
 
 * API Key (ApiKeyAuth)
-    - Parameter Name: **x-budibase-api-key**, in: header. Your individual API key, this will provide access based on the configured RBAC settings of your user.
+    - Parameter Name: **x-budibase-api-key**, in: header. Your individual API key. Requests that specify a workspace require builder or global admin access. Requests without a workspace use the endpoint's existing permissions.
 
 <h1 id="budibase-api-applications">applications</h1>
 

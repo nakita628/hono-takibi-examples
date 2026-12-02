@@ -33491,7 +33491,8 @@ Get the next pending challenge from the currently active flow.
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-access-denied",
   "response_errors": {
@@ -33632,7 +33633,8 @@ Solve the previously retrieved challenge and advanced to the next stage.
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-access-denied",
   "response_errors": {
@@ -94394,7 +94396,8 @@ for the source, and redirect to an authentication/enrollment flow.
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "xak-flow-redirect",
   "response_errors": {
@@ -94412,7 +94415,8 @@ for the source, and redirect to an authentication/enrollment flow.
     ]
   },
   "to": "string",
-  "final_redirect": false
+  "final_redirect": false,
+  "continuous_login_hold": true
 }
 ```
 
@@ -122020,7 +122024,8 @@ Preview a prompt as a challenge, just like a flow would receive
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-prompt",
   "response_errors": {
@@ -127969,7 +127974,8 @@ authentik
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-access-denied",
   "response_errors": {
@@ -128957,7 +128963,8 @@ Pseudo class for apple response
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-source-oauth-apple",
   "response_errors": {
@@ -129339,7 +129346,8 @@ AuthenticatedSession Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-authenticator-duo",
   "response_errors": {
@@ -129558,7 +129566,8 @@ AuthenticatorDuoStage Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-authenticator-email",
   "response_errors": {
@@ -129854,7 +129863,8 @@ AuthenticatorEndpointGDTCStage Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-authenticator-sms",
   "response_errors": {
@@ -130061,7 +130071,8 @@ AuthenticatorSMSStage Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-authenticator-static",
   "response_errors": {
@@ -130228,7 +130239,8 @@ AuthenticatorStaticStage Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-authenticator-totp",
   "response_errors": {
@@ -130583,7 +130595,8 @@ AuthenticatorValidateStage Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-authenticator-validate",
   "response_errors": {
@@ -130703,7 +130716,8 @@ Challenge used for Code-based and WebAuthn authenticators
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-authenticator-webauthn",
   "response_errors": {
@@ -130995,7 +131009,8 @@ Pseudo class for autosubmit response
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-autosubmit",
   "response_errors": {
@@ -131448,7 +131463,8 @@ Generic cache stats for an object
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-captcha",
   "response_errors": {
@@ -131787,7 +131803,8 @@ CertificateKeyPair Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-access-denied",
   "response_errors": {
@@ -132072,7 +132089,8 @@ ConnectionToken Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-consent",
   "response_errors": {
@@ -132334,7 +132352,8 @@ ConsentStage Serializer
       "level": "debug",
       "message": "string"
     }
-  ]
+  ],
+  "continuous_login_hold": true
 }
 ```
 
@@ -132350,6 +132369,7 @@ Contextual flow information for a challenge
 |cancel_url|string|true|none|none|
 |layout|[ContextualFlowInfoLayoutEnum](#schemacontextualflowinfolayoutenum)|true|none|none|
 |messages|[[FlowMessage](#schemaflowmessage)]|false|none|none|
+|continuous_login_hold|boolean|false|none|none|
 
 #### Enumerated Values
 
@@ -134059,7 +134079,8 @@ DockerServiceConnection Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-dummy",
   "response_errors": {
@@ -134378,7 +134399,8 @@ Serializer for Duo authenticator devices
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-email",
   "response_errors": {
@@ -134676,7 +134698,8 @@ Base serializer class which doesn't implement create/update methods
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-endpoint-agent",
   "response_errors": {
@@ -136449,7 +136472,8 @@ Base serializer class which doesn't implement create/update methods
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-flow-error",
   "response_errors": {
@@ -137105,7 +137129,8 @@ Links returned in Config API
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "xak-flow-frame",
   "response_errors": {
@@ -139346,7 +139371,8 @@ Group Source Connection
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-identification",
   "response_errors": {
@@ -139387,7 +139413,8 @@ Group Source Connection
           "level": "debug",
           "message": "string"
         }
-      ]
+      ],
+      "continuous_login_hold": true
     },
     "component": "ak-stage-captcha",
     "response_errors": {
@@ -139438,7 +139465,8 @@ Group Source Connection
               "level": "debug",
               "message": "string"
             }
-          ]
+          ],
+          "continuous_login_hold": true
         },
         "component": "xak-flow-redirect",
         "response_errors": {
@@ -139456,7 +139484,8 @@ Group Source Connection
           ]
         },
         "to": "string",
-        "final_redirect": false
+        "final_redirect": false,
+        "continuous_login_hold": true
       }
     }
   ],
@@ -139707,7 +139736,8 @@ IdentificationStage Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-provider-iframe-logout",
   "response_errors": {
@@ -141628,7 +141658,8 @@ Single log message with all context logged.
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "xak-flow-redirect",
   "response_errors": {
@@ -141646,7 +141677,8 @@ Single log message with all context logged.
     ]
   },
   "to": "string",
-  "final_redirect": false
+  "final_redirect": false,
+  "continuous_login_hold": true
 }
 ```
 
@@ -141690,7 +141722,8 @@ Single log message with all context logged.
           "level": "debug",
           "message": "string"
         }
-      ]
+      ],
+      "continuous_login_hold": true
     },
     "component": "xak-flow-redirect",
     "response_errors": {
@@ -141708,7 +141741,8 @@ Single log message with all context logged.
       ]
     },
     "to": "string",
-    "final_redirect": false
+    "final_redirect": false,
+    "continuous_login_hold": true
   }
 }
 ```
@@ -142416,7 +142450,8 @@ MutualTLSStage Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-provider-saml-native-logout",
   "response_errors": {
@@ -143441,7 +143476,8 @@ OAuth2 Provider Metadata serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-provider-oauth2-device-code",
   "response_errors": {
@@ -143517,7 +143553,8 @@ Response that includes the user-entered device code
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-provider-oauth2-device-code-finish",
   "response_errors": {
@@ -155401,7 +155438,8 @@ Base serializer class which doesn't implement create/update methods
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-password",
   "response_errors": {
@@ -161787,7 +161825,8 @@ Result from assigning permissions to a user/role
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-source-plex",
   "response_errors": {
@@ -162493,7 +162532,8 @@ Prompt Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-prompt",
   "response_errors": {
@@ -163795,7 +163835,8 @@ RadiusProvider Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "xak-flow-redirect",
   "response_errors": {
@@ -163813,7 +163854,8 @@ RadiusProvider Serializer
     ]
   },
   "to": "string",
-  "final_redirect": false
+  "final_redirect": false,
+  "continuous_login_hold": true
 }
 ```
 
@@ -163828,6 +163870,7 @@ Challenge type to redirect the client
 |response_errors|object|false|none|none|
 |to|string|true|none|none|
 |final_redirect|boolean|false|none|none|
+|continuous_login_hold|boolean|false|none|none|
 
 <h2 id="tocS_RedirectChallengeResponseRequest">RedirectChallengeResponseRequest</h2>
 <!-- backwards compatibility -->
@@ -166842,7 +166885,8 @@ Serializer for Service connection state
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-session-end",
   "response_errors": {
@@ -167154,7 +167198,8 @@ Settings Serializer
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "xak-flow-shell",
   "response_errors": {
@@ -168117,7 +168162,8 @@ Base class for all challenge responses
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-source-telegram",
   "response_errors": {
@@ -169980,7 +170026,8 @@ User source connection
         "level": "debug",
         "message": "string"
       }
-    ]
+    ],
+    "continuous_login_hold": true
   },
   "component": "ak-stage-user-login",
   "response_errors": {

@@ -1516,6 +1516,7 @@ type Exchange =
   | 'CRXL'
   | 'ASCX'
   | 'INDEX'
+  | ''
 type Asset = {
   attributes?: (
     | 'ptp_no_exception'
@@ -1666,7 +1667,7 @@ type AnnouncementCASubType =
   | 'merger_update'
   | 'merger_completion'
   | 'stock_split'
-  | 'until_split'
+  | 'unit_split'
   | 'reverse_split'
   | 'recapitalization'
   | 'spinoff'
@@ -6448,12 +6449,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         outputFormat: 'json'
         status: 200
       }
-      $post: {
-        input: { param: { account_id: string } } & { json: CreateWatchlistRequest }
-        output: Watchlist
-        outputFormat: 'json'
-        status: 200
-      }
+      $post:
+        | {
+            input: { param: { account_id: string } } & { json: CreateWatchlistRequest }
+            output: Watchlist
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string } } & { json: CreateWatchlistRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/v1/trading/accounts/:account_id/watchlists/:watchlist_id': {
@@ -6490,18 +6498,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { account_id: string; watchlist_id: string } } & {
               json: { symbol?: string }
             }
-            output: {}
-            outputFormat: string
+            output: Error
+            outputFormat: 'json'
             status: 422
           }
-      $put: {
-        input: { param: { account_id: string; watchlist_id: string } } & {
-          json: CreateWatchlistRequest
-        }
-        output: Watchlist
-        outputFormat: 'json'
-        status: 200
-      }
+      $put:
+        | {
+            input: { param: { account_id: string; watchlist_id: string } } & {
+              json: CreateWatchlistRequest
+            }
+            output: Watchlist
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { account_id: string; watchlist_id: string } } & {
+              json: CreateWatchlistRequest
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/v1/trading/accounts/:account_id/watchlists/:watchlist_id/:symbol': {

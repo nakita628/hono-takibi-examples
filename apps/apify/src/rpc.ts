@@ -269,11 +269,8 @@ export async function getV2ActorsActorIdRunsRunId(
   return await parseResponse(client.v2.actors[':actorId'].runs[':runId'].$get(args, options))
 }
 
-export async function getV2ActorTasks(
-  args: InferRequestType<(typeof client.v2)['actor-tasks']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.v2['actor-tasks'].$get(args, options))
+export async function getV2ActorTasks(options?: ClientRequestOptions) {
+  return await parseResponse(client.v2['actor-tasks'].$get(undefined, options))
 }
 
 export async function postV2ActorTasks(
@@ -421,11 +418,8 @@ export async function postV2ActorRunsRunIdCharge(
   return await parseResponse(client.v2['actor-runs'][':runId'].charge.$post(args, options))
 }
 
-export async function getV2ActorBuilds(
-  args: InferRequestType<(typeof client.v2)['actor-builds']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.v2['actor-builds'].$get(args, options))
+export async function getV2ActorBuilds(options?: ClientRequestOptions) {
+  return await parseResponse(client.v2['actor-builds'].$get(undefined, options))
 }
 
 export async function getV2ActorBuildsBuildId(
@@ -536,11 +530,8 @@ export async function postV2RequestQueues(
   return await parseResponse(client.v2['request-queues'].$post(args, options))
 }
 
-export async function getV2Webhooks(
-  args: InferRequestType<typeof client.v2.webhooks.$get>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.v2.webhooks.$get(args, options))
+export async function getV2Webhooks(options?: ClientRequestOptions) {
+  return await parseResponse(client.v2.webhooks.$get(undefined, options))
 }
 
 export async function postV2Webhooks(
@@ -585,11 +576,8 @@ export async function getV2WebhooksWebhookIdDispatches(
   return await parseResponse(client.v2.webhooks[':webhookId'].dispatches.$get(args, options))
 }
 
-export async function getV2WebhookDispatches(
-  args: InferRequestType<(typeof client.v2)['webhook-dispatches']['$get']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.v2['webhook-dispatches'].$get(args, options))
+export async function getV2WebhookDispatches(options?: ClientRequestOptions) {
+  return await parseResponse(client.v2['webhook-dispatches'].$get(undefined, options))
 }
 
 export async function getV2WebhookDispatchesDispatchId(
@@ -599,11 +587,8 @@ export async function getV2WebhookDispatchesDispatchId(
   return await parseResponse(client.v2['webhook-dispatches'][':dispatchId'].$get(args, options))
 }
 
-export async function getV2Schedules(
-  args: InferRequestType<typeof client.v2.schedules.$get>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.v2.schedules.$get(args, options))
+export async function getV2Schedules(options?: ClientRequestOptions) {
+  return await parseResponse(client.v2.schedules.$get(undefined, options))
 }
 
 export async function postV2Schedules(

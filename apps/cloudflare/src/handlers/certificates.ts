@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCertificatesCertificateIdRoute,
-  getCertificatesCertificateIdRoute,
   getCertificatesRoute,
   postCertificatesRoute,
+  deleteCertificatesCertificateIdRoute,
+  getCertificatesCertificateIdRoute,
 } from '../routes'
 
 export const getCertificatesRouteHandler: RouteHandler<typeof getCertificatesRoute> = async (c) => {

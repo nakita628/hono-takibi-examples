@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.13",
-    "date": "2026-11-29",
+    "hono-takibi": "0.35.24",
+    "date": "2026-12-02",
     "generated": true,
     "config": "ec202b7a22a11a264ff3ea92d14950b7bf2a644c4624b425d547219835923878",
     "sources": {
       "https://raw.githubusercontent.com/ceph/ceph/main/src/pybind/mgr/dashboard/openapi.yaml": {
-        "etag": "W/\"b3ac244305cbd7537c96e2bfc2680907d007b3bf94648ed11de6d163bb24e6d9\"",
-        "sha256": "36cf1e496eeb8c590e928be6d46ac0f713cc15f9d21f83a016013f71129dfd1e"
+        "etag": "W/\"f8c770828bbb6c5ffdb4f9e56f7deb40b5589504d97a034d70ecbe30b70204de\"",
+        "sha256": "a6174ee1847faa88f73dcd31b1575255fe3b3db385e0bec68518960623902167"
       }
     },
     "typecheck": {

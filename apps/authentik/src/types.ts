@@ -2015,6 +2015,7 @@ type ContextualFlowInfo = {
   cancel_url: string
   layout: ContextualFlowInfoLayoutEnum
   messages?: FlowMessage[]
+  continuous_login_hold?: boolean
 }
 type ErrorDetail = { string: string; code: string }
 type AccessDeniedChallenge = {
@@ -2172,6 +2173,7 @@ type RedirectChallenge = {
   response_errors?: { [key: string]: ErrorDetail[] }
   to: string
   final_redirect?: boolean
+  continuous_login_hold?: boolean
 }
 type PlexAuthenticationChallenge = {
   flow_info?: ContextualFlowInfo

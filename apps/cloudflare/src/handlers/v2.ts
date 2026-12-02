@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getV2DomainSettingsRoute,
   getV2DomainTemplatesProvidersProviderServicesServiceRoute,
   getV2ProvconfProviderServiceAccountRoute,
+  getV2DomainSettingsRoute,
 } from '../routes'
 
 export const getV2DomainTemplatesProvidersProviderServicesServiceRouteHandler: RouteHandler<

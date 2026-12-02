@@ -1,62 +1,47 @@
 type JSONDuration = string
 type ClaimResponse = {
-  audience?: string[] | undefined
-  audience_updated_at?: string | undefined
+  audience?: string[]
+  audience_updated_at?: string
   org_id: string
-  project_id?: string | undefined
-  ttl?: JSONDuration | undefined
-  ttl_updated_at?: string | undefined
+  project_id?: string
+  ttl?: JSONDuration
+  ttl_updated_at?: string
 }
-type PatchClaimsRequest = { audience?: string[] | undefined; ttl?: JSONDuration | undefined }
+type PatchClaimsRequest = { audience?: string[]; ttl?: JSONDuration }
 type Violation = { reason: string; rule: string }
 type Decision = {
-  enabled_rules?: string[] | undefined
-  hard_failures?: Violation[] | undefined
-  reason?: string | undefined
-  soft_failures?: Violation[] | undefined
+  enabled_rules?: string[]
+  hard_failures?: Violation[]
+  reason?: string
+  soft_failures?: Violation[]
   status: string
 }
 type DecisionLog = {
-  created_at?: string | undefined
-  decision?: Decision | undefined
-  id?: string | undefined
-  metadata?:
-    | {
-        build_number?: number | undefined
-        project_id?: string | undefined
-        ssh_rerun?: boolean | undefined
-        vcs?:
-          | {
-              branch?: string | undefined
-              origin_repository_url?: string | undefined
-              release_tag?: string | undefined
-              target_repository_url?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
-  policies?: { [x: string]: string } | undefined
-  time_taken_ms?: number | undefined
+  created_at?: string
+  decision?: Decision
+  id?: string
+  metadata?: {
+    build_number?: number
+    project_id?: string
+    ssh_rerun?: boolean
+    vcs?: {
+      branch?: string
+      origin_repository_url?: string
+      release_tag?: string
+      target_repository_url?: string
+    }
+  }
+  policies?: { [key: string]: string }
+  time_taken_ms?: number
 }
-type DecisionSettings = { enabled?: boolean | undefined }
-type PolicyBundle = { [x: string]: { [x: string]: unknown } }
-type BundlePayload = { policies?: { [x: string]: string } | undefined }
-type BundleDiff = {
-  created?: string[] | undefined
-  deleted?: string[] | undefined
-  modified?: string[] | undefined
-}
-type Policy = {
-  content?: string | undefined
-  created_at?: string | undefined
-  created_by?: string | undefined
-  name?: string | undefined
-}
+type DecisionSettings = { enabled?: boolean }
+type PolicyBundle = { [key: string]: unknown }
+type BundlePayload = { policies?: { [key: string]: string } }
+type BundleDiff = { created?: string[]; deleted?: string[]; modified?: string[] }
+type Policy = { content?: string; created_at?: string; created_by?: string; name?: string }
 type ContextCreated = {
   name: string
-  owner:
-    | { id: string; type?: 'account' | 'organization' | undefined }
-    | { slug: string; type?: 'organization' | undefined }
+  owner: { id: string; type?: 'account' | 'organization' } | { slug: string; type?: 'organization' }
 }
 type ContextList = {
   items: { id: string; name: string; created_at: string }[]
@@ -73,52 +58,40 @@ type UpdateEnvVar =
   | { message: string }
 type DeleteEnvVar = { message: string }
 type ContextProjectRestrictionsList = {
-  items?:
-    | {
-        context_id?: string | undefined
-        id?: string | undefined
-        project_id?: string | undefined
-        name?: string | undefined
-        restriction_type?: 'project' | 'expression' | 'group' | undefined
-        restriction_value?: string | undefined
-      }[]
-    | undefined
-  next_page_token?: (string | null) | undefined
+  items?: {
+    context_id?: string
+    id?: string
+    project_id?: string
+    name?: string
+    restriction_type?: 'project' | 'expression' | 'group'
+    restriction_value?: string
+  }[]
+  next_page_token?: string | null
 }
 type RestrictionCreated = {
-  id?: string | undefined
-  project_id?: string | undefined
-  name?: string | undefined
-  restriction_type?: 'project' | 'expression' | 'group' | undefined
-  restriction_value?: string | undefined
+  id?: string
+  project_id?: string
+  name?: string
+  restriction_type?: 'project' | 'expression' | 'group'
+  restriction_value?: string
 }
-type RestrictionDeleted = { message?: string | undefined }
+type RestrictionDeleted = { message?: string }
 type ProjectSettings = {
-  advanced?:
-    | {
-        autocancel_builds?: boolean | undefined
-        build_fork_prs?: boolean | undefined
-        build_prs_only?: boolean | undefined
-        disable_ssh?: boolean | undefined
-        forks_receive_secret_env_vars?: boolean | undefined
-        oss?: boolean | undefined
-        set_github_status?: boolean | undefined
-        setup_workflows?: boolean | undefined
-        write_settings_requires_admin?: boolean | undefined
-        pr_only_branch_overrides?: string[] | undefined
-      }
-    | undefined
+  advanced?: {
+    autocancel_builds?: boolean
+    build_fork_prs?: boolean
+    build_prs_only?: boolean
+    disable_ssh?: boolean
+    forks_receive_secret_env_vars?: boolean
+    oss?: boolean
+    set_github_status?: boolean
+    setup_workflows?: boolean
+    write_settings_requires_admin?: boolean
+    pr_only_branch_overrides?: string[]
+  }
 }
-type Group = {
-  id?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-}
-type Groups = {
-  items?: Group[] | undefined
-  next_page_token?: (string | null) | undefined
-  total_count?: number | undefined
-}
+type Group = { id?: string; name?: string; description?: string }
+type Groups = { items?: Group[]; next_page_token?: string | null; total_count?: number }
 type UsageExportJob = {
   usage_export_job_id: string
   state: 'created' | 'processing' | 'failed' | 'completed'
@@ -130,56 +103,46 @@ type GetUsageExportJobStatus = {
   usage_export_job_id: string
   state: 'created' | 'processing' | 'failed' | 'completed'
   download_urls: string[]
-  error_reason?: string | undefined
+  error_reason?: string
 }
 type TriggerPipelineRequest = {
-  definition_id?: string | undefined
-  config?: { branch?: string | undefined; tag?: string | undefined } | undefined
-  checkout?: { branch?: string | undefined; tag?: string | undefined } | undefined
-  parameters?: { [x: string]: unknown } | undefined
+  definition_id?: string
+  config?: { branch?: string; tag?: string }
+  checkout?: { branch?: string; tag?: string }
+  parameters?: { [key: string]: unknown }
 }
-type PipelineNotTriggeredResponse = { message?: string | undefined }
+type PipelineNotTriggeredResponse = { message?: string }
 type PipelineTriggeredResponse = {
-  state?: 'created' | 'errored' | 'setup-pending' | 'setup' | 'pending' | undefined
-  created_at?: string | undefined
-  number?: number | undefined
-  id?: string | undefined
+  state?: 'created' | 'errored' | 'setup-pending' | 'setup' | 'pending'
+  created_at?: string
+  number?: number
+  id?: string
 }
-type PipelineDefinitionRepo = { full_name?: string | undefined; external_id?: string | undefined }
+type PipelineDefinitionRepo = { full_name?: string; external_id?: string }
 type PipelineDefinition = {
-  id?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  created_at?: string | undefined
-  config_source?:
-    | {
-        provider?: string | undefined
-        repo?: PipelineDefinitionRepo | undefined
-        file_path?: string | undefined
-      }
-    | undefined
-  checkout_source?:
-    | { provider?: string | undefined; repo?: PipelineDefinitionRepo | undefined }
-    | undefined
+  id?: string
+  name?: string
+  description?: string
+  created_at?: string
+  config_source?: { provider?: string; repo?: PipelineDefinitionRepo; file_path?: string }
+  checkout_source?: { provider?: string; repo?: PipelineDefinitionRepo }
 }
-type PipelineDefinitionList = { items?: PipelineDefinition[] | undefined }
+type PipelineDefinitionList = { items?: PipelineDefinition[] }
 type CreatePipelineDefinitionRequest = {
   name: string
-  description?: string | undefined
+  description?: string
   config_source:
     | { provider: 'github_app' | 'github_server'; repo: { external_id: string }; file_path: string }
     | { provider: 'circleci'; file_path: string }
   checkout_source: { provider: 'github_app' | 'github_server'; repo: { external_id: string } }
 }
 type UpdatePipelineDefinitionRequest = {
-  name?: string | undefined
-  description?: string | undefined
-  config_source?: { file_path?: string | undefined } | undefined
-  checkout_source?:
-    | { provider?: string | undefined; repo?: { external_id?: string | undefined } | undefined }
-    | undefined
+  name?: string
+  description?: string
+  config_source?: { file_path?: string }
+  checkout_source?: { provider?: string; repo?: { external_id?: string } }
 }
-type PipelineDefinitionDeleted = { message?: string | undefined }
+type PipelineDefinitionDeleted = { message?: string }
 type TriggerEventPreset =
   | 'all-pushes'
   | 'only-tags'
@@ -195,118 +158,90 @@ type TriggerEventPreset =
   | 'non-draft-pr-opened'
   | 'pushes-to-merge-queues'
 type Trigger = {
-  id?: string | undefined
-  event_name?: string | undefined
-  event_source?:
-    | {
-        provider?: string | undefined
-        repo?: { full_name?: string | undefined; external_id?: string | undefined } | undefined
-        webhook?: { url?: string | undefined; sender?: string | undefined } | undefined
-        schedule?:
-          | {
-              cron_expression?: string | undefined
-              attribution_actor?: { id?: string | undefined } | undefined
-            }
-          | undefined
-      }
-    | undefined
-  event_preset?: TriggerEventPreset | undefined
-  checkout_ref?: string | undefined
-  config_ref?: string | undefined
-  disabled?: boolean | undefined
-  parameters?: { [x: string]: unknown } | undefined
+  id?: string
+  event_name?: string
+  event_source?: {
+    provider?: string
+    repo?: { full_name?: string; external_id?: string }
+    webhook?: { url?: string; sender?: string }
+    schedule?: { cron_expression?: string; attribution_actor?: { id?: string } }
+  }
+  event_preset?: TriggerEventPreset
+  checkout_ref?: string
+  config_ref?: string
+  disabled?: boolean
+  parameters?: { [key: string]: unknown }
 }
-type TriggerList = { items?: Trigger[] | undefined }
+type TriggerList = { items?: Trigger[] }
 type CreateTriggerRequest = {
   event_source: {
     provider: string
-    repo?: { external_id: string } | undefined
-    webhook?: { sender?: string | undefined } | undefined
-    schedule?:
-      | {
-          cron_expression?: string | undefined
-          attribution_actor?: 'current' | 'system' | undefined
-        }
-      | undefined
+    repo?: { external_id: string }
+    webhook?: { sender?: string }
+    schedule?: { cron_expression?: string; attribution_actor?: 'current' | 'system' }
   }
-  event_preset?: {} | undefined
-  checkout_ref?: string | undefined
-  config_ref?: string | undefined
-  event_name?: string | undefined
-  disabled?: boolean | undefined
-  parameters?: { [x: string]: unknown } | undefined
+  event_preset?: TriggerEventPreset
+  checkout_ref?: string
+  config_ref?: string
+  event_name?: string
+  disabled?: boolean
+  parameters?: { [key: string]: unknown }
 }
 type UpdateTriggerRequest = {
-  event_preset?: TriggerEventPreset | undefined
-  checkout_ref?: string | undefined
-  config_ref?: string | undefined
-  event_name?: string | undefined
-  disabled?: boolean | undefined
-  event_source?:
-    | {
-        webhook?: { sender?: string | undefined } | undefined
-        schedule?:
-          | {
-              cron_expression?: string | undefined
-              attribution_actor?: 'current' | 'system' | undefined
-            }
-          | undefined
-      }
-    | undefined
-  parameters?: { [x: string]: unknown } | undefined
+  event_preset?: TriggerEventPreset
+  checkout_ref?: string
+  config_ref?: string
+  event_name?: string
+  disabled?: boolean
+  event_source?: {
+    webhook?: { sender?: string }
+    schedule?: { cron_expression?: string; attribution_actor?: 'current' | 'system' }
+  }
+  parameters?: { [key: string]: unknown }
 }
-type TriggerDeleted = { message?: string | undefined }
+type TriggerDeleted = { message?: string }
 type RollbackProjectRequest = {
   component_name: string
   current_version: string
   environment_name: string
-  namespace?: string | undefined
-  parameters?: { [x: string]: { [x: string]: unknown } } | undefined
-  reason?: string | undefined
+  namespace?: string
+  parameters?: { [key: string]: any }
+  reason?: string
   target_version: string
 }
-type RollbackProjectResponse = { id?: string | undefined; rollback_type?: string | undefined }
-type Label = { key?: string | undefined; value?: string | undefined }
+type RollbackProjectResponse = { id?: string; rollback_type?: string }
+type Label = { key?: string; value?: string }
 type Environment = {
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  labels?: Label[] | undefined
-  name?: string | undefined
-  updated_at?: string | undefined
+  created_at?: string
+  description?: string
+  id?: string
+  labels?: Label[]
+  name?: string
+  updated_at?: string
 }
-type PaginatedEnvironmentList = {
-  items?: Environment[] | undefined
-  next_page_token?: (string | null) | undefined
-}
+type PaginatedEnvironmentList = { items?: Environment[]; next_page_token?: string | null }
 type Component = {
-  id?: string | undefined
-  name?: string | undefined
-  project_id?: string | undefined
-  labels?: Label[] | undefined
-  release_count?: number | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  id?: string
+  name?: string
+  project_id?: string
+  labels?: Label[]
+  release_count?: number
+  created_at?: string
+  updated_at?: string
 }
-type PaginatedComponentList = {
-  items?: Component[] | undefined
-  next_page_token?: (string | null) | undefined
-}
+type PaginatedComponentList = { items?: Component[]; next_page_token?: string | null }
 type Version = {
-  name?: string | undefined
-  environment_id?: string | undefined
-  namespace?: string | undefined
-  is_live?: boolean | undefined
-  pipeline_id?: string | undefined
-  workflow_id?: string | undefined
-  job_id?: string | undefined
-  job_number?: number | undefined
-  last_deployed_at?: string | undefined
+  name?: string
+  environment_id?: string
+  namespace?: string
+  is_live?: boolean
+  pipeline_id?: string
+  workflow_id?: string
+  job_id?: string
+  job_number?: number
+  last_deployed_at?: string
 }
-type PaginatedComponentVersionList = {
-  items?: Version[] | undefined
-  next_page_token?: (string | null) | undefined
-}
+type PaginatedComponentVersionList = { items?: Version[]; next_page_token?: string | null }
 type WebhookScope = { id: string; type: string }
 type Webhook = {
   id: string
@@ -329,45 +264,45 @@ type CreateWebhookRequest = {
   url: string
   'verify-tls': boolean
   'signing-secret': string
-  'is-enabled'?: boolean | undefined
+  'is-enabled'?: boolean
   scope: CreateWebhookScope
 }
 type UpdateWebhookRequest = {
-  name?: string | undefined
-  events?: ('workflow-completed' | 'job-completed')[] | undefined
-  url?: string | undefined
-  'signing-secret'?: string | undefined
-  'verify-tls'?: boolean | undefined
-  'is-enabled'?: boolean | undefined
+  name?: string
+  events?: ('workflow-completed' | 'job-completed')[]
+  url?: string
+  'signing-secret'?: string
+  'verify-tls'?: boolean
+  'is-enabled'?: boolean
 }
-type WebhookDeleted = { message?: string | undefined }
+type WebhookDeleted = { message?: string }
 type Exporter = {
-  id?: string | undefined
-  org_id?: string | undefined
-  endpoint?: string | undefined
-  protocol?: 'grpc' | 'http' | undefined
-  insecure?: boolean | undefined
-  headers?: { [x: string]: string } | undefined
-  issues?: string[] | undefined
+  id?: string
+  org_id?: string
+  endpoint?: string
+  protocol?: 'grpc' | 'http'
+  insecure?: boolean
+  headers?: { [key: string]: string }
+  issues?: string[]
 }
 type ExporterList = Exporter[]
 type CreateExporterRequest = {
   org_id: string
   endpoint: string
   protocol: 'grpc' | 'http'
-  insecure?: boolean | undefined
-  headers?: { [x: string]: string } | undefined
+  insecure?: boolean
+  headers?: { [key: string]: string }
 }
-type PipelineValues = { [x: string]: unknown }
+type PipelineValues = { [key: string]: unknown }
 type Workflow = {
   pipeline_id: string
-  canceled_by?: string | undefined
+  canceled_by?: string
   id: string
-  auto_rerun_number?: number | undefined
+  auto_rerun_number?: number
   name: string
   project_slug: string
-  errored_by?: string | undefined
-  tag?: 'setup' | undefined
+  errored_by?: string
+  tag?: 'setup' | null
   status:
     | 'success'
     | 'canceled'
@@ -379,7 +314,7 @@ type Workflow = {
     | 'running'
     | 'unauthorized'
   started_by: string
-  max_auto_reruns?: number | undefined
+  max_auto_reruns?: number
   pipeline_number: bigint
   created_at: string
   stopped_at: string | null
@@ -387,14 +322,14 @@ type Workflow = {
 type GetJobResponse = {
   id: string
   name: string
-  job_number?: bigint | undefined
-  type?: string | undefined
+  job_number?: bigint
+  type?: string
   status: string
   project_id: string
   pipeline_id: string
   workflow_id: string
-  started_at?: string | undefined
-  stopped_at?: string | undefined
+  started_at?: string
+  stopped_at?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -410,69 +345,62 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                branches?: string[] | undefined
-                'workflow-names'?: string[] | undefined
+                branches?: string[]
+                'workflow-names'?: string[]
               }
             }
             output: {
-              org_id?: { [x: string]: unknown } | undefined
-              project_id?: { [x: string]: unknown } | undefined
-              project_data?:
-                | {
-                    metrics: {
-                      total_runs: bigint
-                      total_duration_secs: bigint
-                      total_credits_used: bigint
-                      success_rate: number
-                      throughput: number
-                    }
-                    trends: {
-                      total_runs: number
-                      total_duration_secs: number
-                      total_credits_used: number
-                      success_rate: number
-                      throughput: number
-                    }
-                  }
-                | undefined
-              project_workflow_data?:
-                | {
-                    workflow_name: string
-                    metrics: {
-                      total_credits_used: bigint
-                      p95_duration_secs: number
-                      total_runs: bigint
-                      success_rate: number
-                    }
-                    trends: {
-                      total_credits_used: number
-                      p95_duration_secs: number
-                      total_runs: number
-                      success_rate: number
-                    }
-                  }[]
-                | undefined
-              project_workflow_branch_data?:
-                | {
-                    workflow_name: string
-                    branch: string
-                    metrics: {
-                      total_credits_used: bigint
-                      p95_duration_secs: number
-                      total_runs: bigint
-                      success_rate: number
-                    }
-                    trends: {
-                      total_credits_used: number
-                      p95_duration_secs: number
-                      total_runs: number
-                      success_rate: number
-                    }
-                  }[]
-                | undefined
-              all_branches?: string[] | undefined
-              all_workflows?: string[] | undefined
+              org_id?: any
+              project_id?: any
+              project_data?: {
+                metrics: {
+                  total_runs: bigint
+                  total_duration_secs: bigint
+                  total_credits_used: bigint
+                  success_rate: number
+                  throughput: number
+                }
+                trends: {
+                  total_runs: number
+                  total_duration_secs: number
+                  total_credits_used: number
+                  success_rate: number
+                  throughput: number
+                }
+              }
+              project_workflow_data?: {
+                workflow_name: string
+                metrics: {
+                  total_credits_used: bigint
+                  p95_duration_secs: number
+                  total_runs: bigint
+                  success_rate: number
+                }
+                trends: {
+                  total_credits_used: number
+                  p95_duration_secs: number
+                  total_runs: number
+                  success_rate: number
+                }
+              }[]
+              project_workflow_branch_data?: {
+                workflow_name: string
+                branch: string
+                metrics: {
+                  total_credits_used: bigint
+                  p95_duration_secs: number
+                  total_runs: bigint
+                  success_rate: number
+                }
+                trends: {
+                  total_credits_used: number
+                  p95_duration_secs: number
+                  total_runs: number
+                  success_rate: number
+                }
+              }[]
+              all_branches?: string[]
+              all_workflows?: string[]
             }
             outputFormat: 'json'
             status: 200
@@ -486,12 +414,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                branches?: string[] | undefined
-                'workflow-names'?: string[] | undefined
+                branches?: string[]
+                'workflow-names'?: string[]
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -505,69 +432,62 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                branches?: { [x: string]: unknown } | undefined
-                'workflow-names'?: { [x: string]: unknown } | undefined
+                branches?: { [key: string]: unknown }
+                'workflow-names'?: { [key: string]: unknown }
               }
             }
             output: {
-              org_id?: { [x: string]: unknown } | undefined
-              project_id?: { [x: string]: unknown } | undefined
-              project_data?:
-                | {
-                    metrics: {
-                      total_runs: bigint
-                      total_duration_secs: bigint
-                      total_credits_used: bigint
-                      success_rate: number
-                      throughput: number
-                    }
-                    trends: {
-                      total_runs: number
-                      total_duration_secs: number
-                      total_credits_used: number
-                      success_rate: number
-                      throughput: number
-                    }
-                  }
-                | undefined
-              project_workflow_data?:
-                | {
-                    workflow_name: string
-                    metrics: {
-                      total_credits_used: bigint
-                      p95_duration_secs: number
-                      total_runs: bigint
-                      success_rate: number
-                    }
-                    trends: {
-                      total_credits_used: number
-                      p95_duration_secs: number
-                      total_runs: number
-                      success_rate: number
-                    }
-                  }[]
-                | undefined
-              project_workflow_branch_data?:
-                | {
-                    workflow_name: string
-                    branch: string
-                    metrics: {
-                      total_credits_used: bigint
-                      p95_duration_secs: number
-                      total_runs: bigint
-                      success_rate: number
-                    }
-                    trends: {
-                      total_credits_used: number
-                      p95_duration_secs: number
-                      total_runs: number
-                      success_rate: number
-                    }
-                  }[]
-                | undefined
-              all_branches?: string[] | undefined
-              all_workflows?: string[] | undefined
+              org_id?: any
+              project_id?: any
+              project_data?: {
+                metrics: {
+                  total_runs: bigint
+                  total_duration_secs: bigint
+                  total_credits_used: bigint
+                  success_rate: number
+                  throughput: number
+                }
+                trends: {
+                  total_runs: number
+                  total_duration_secs: number
+                  total_credits_used: number
+                  success_rate: number
+                  throughput: number
+                }
+              }
+              project_workflow_data?: {
+                workflow_name: string
+                metrics: {
+                  total_credits_used: bigint
+                  p95_duration_secs: number
+                  total_runs: bigint
+                  success_rate: number
+                }
+                trends: {
+                  total_credits_used: number
+                  p95_duration_secs: number
+                  total_runs: number
+                  success_rate: number
+                }
+              }[]
+              project_workflow_branch_data?: {
+                workflow_name: string
+                branch: string
+                metrics: {
+                  total_credits_used: bigint
+                  p95_duration_secs: number
+                  total_runs: bigint
+                  success_rate: number
+                }
+                trends: {
+                  total_credits_used: number
+                  p95_duration_secs: number
+                  total_runs: number
+                  success_rate: number
+                }
+              }[]
+              all_branches?: string[]
+              all_workflows?: string[]
             }
             outputFormat: 'json'
             status: 200
@@ -581,12 +501,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                branches?: { [x: string]: unknown } | undefined
-                'workflow-names'?: { [x: string]: unknown } | undefined
+                branches?: { [key: string]: unknown }
+                'workflow-names'?: { [key: string]: unknown }
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -597,10 +516,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
               query: {
-                branch?: string | undefined
-                granularity?: 'daily' | 'hourly' | undefined
-                'start-date'?: string | undefined
-                'end-date'?: string | undefined
+                branch?: string
+                granularity?: 'daily' | 'hourly'
+                'start-date'?: string
+                'end-date'?: string
               }
             }
             output: {
@@ -633,13 +552,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
               query: {
-                branch?: string | undefined
-                granularity?: 'daily' | 'hourly' | undefined
-                'start-date'?: string | undefined
-                'end-date'?: string | undefined
+                branch?: string
+                granularity?: 'daily' | 'hourly'
+                'start-date'?: string
+                'end-date'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -656,8 +575,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                'project-names'?: { [x: string]: unknown } | undefined
+                'project-names'?: { [key: string]: unknown }
               }
             }
             output: {
@@ -706,11 +624,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                'project-names'?: { [x: string]: unknown } | undefined
+                'project-names'?: { [key: string]: unknown }
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -719,22 +636,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/insights/:project-slug/branches': {
       $get:
         | {
-            input: { param: { 'project-slug': string } } & {
-              query: { 'workflow-name'?: string | undefined }
-            }
-            output: {
-              org_id: { [x: string]: unknown }
-              project_id: { [x: string]: unknown }
-              branches: string[]
-            }
+            input: { param: { 'project-slug': string } } & { query: { 'workflow-name'?: string } }
+            output: { org_id: any; project_id: any; branches: string[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { 'project-slug': string } } & {
-              query: { 'workflow-name'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { 'project-slug': string } } & { query: { 'workflow-name'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -746,15 +655,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { 'project-slug': string } }
             output: {
               'flaky-tests': {
-                'time-wasted'?: {} | undefined
+                'time-wasted'?: bigint & bigint
                 'workflow-created-at': string
-                'workflow-id': { [x: string]: unknown }
+                'workflow-id': any
                 classname: string
-                'pipeline-number': {}
+                'pipeline-number': bigint & bigint
                 'workflow-name': string
                 'test-name': string
                 'job-name': string
-                'job-number': {}
+                'job-number': bigint & bigint
                 'times-flaked': bigint
                 source: string
                 file: string
@@ -766,7 +675,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -777,16 +686,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string } } & {
               query: {
-                'page-token'?: string | undefined
-                'all-branches'?: boolean | undefined
-                branch?: string | undefined
+                'page-token'?: string
+                'all-branches'?: string
+                branch?: string
                 'reporting-window'?:
                   | 'last-7-days'
                   | 'last-90-days'
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
               }
             }
             output: {
@@ -812,7 +720,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }
                 window_start: string
                 window_end: string
-                project_id: { [x: string]: unknown }
+                project_id: any
               }[]
               next_page_token: string
             }
@@ -822,19 +730,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string } } & {
               query: {
-                'page-token'?: string | undefined
-                'all-branches'?: boolean | undefined
-                branch?: string | undefined
+                'page-token'?: string
+                'all-branches'?: string
+                branch?: string
                 'reporting-window'?:
                   | 'last-7-days'
                   | 'last-90-days'
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -845,11 +752,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
               query: {
-                'all-branches'?: boolean | undefined
-                branch?: string | undefined
-                'page-token'?: string | undefined
-                'start-date'?: string | undefined
-                'end-date'?: string | undefined
+                'all-branches'?: string
+                branch?: string
+                'page-token'?: string
+                'start-date'?: string
+                'end-date'?: string
               }
             }
             output: {
@@ -871,14 +778,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
               query: {
-                'all-branches'?: boolean | undefined
-                branch?: string | undefined
-                'page-token'?: string | undefined
-                'start-date'?: string | undefined
-                'end-date'?: string | undefined
+                'all-branches'?: string
+                branch?: string
+                'page-token'?: string
+                'start-date'?: string
+                'end-date'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -889,17 +796,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
               query: {
-                'page-token'?: string | undefined
-                'all-branches'?: boolean | undefined
-                branch?: string | undefined
+                'page-token'?: string
+                'all-branches'?: string
+                branch?: string
                 'reporting-window'?:
                   | 'last-7-days'
                   | 'last-90-days'
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                'job-name'?: string | undefined
+                'job-name'?: string
               }
             }
             output: {
@@ -932,20 +838,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
               query: {
-                'page-token'?: string | undefined
-                'all-branches'?: boolean | undefined
-                branch?: string | undefined
+                'page-token'?: string
+                'all-branches'?: string
+                branch?: string
                 'reporting-window'?:
                   | 'last-7-days'
                   | 'last-90-days'
                   | 'last-24-hours'
                   | 'last-30-days'
                   | 'last-60-days'
-                  | undefined
-                'job-name'?: string | undefined
+                'job-name'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -955,7 +860,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
-              query: { 'all-branches'?: boolean | undefined; branch?: string | undefined }
+              query: { 'all-branches'?: string; branch?: string }
             }
             output: {
               metrics: {
@@ -995,9 +900,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
-              query: { 'all-branches'?: boolean | undefined; branch?: string | undefined }
+              query: { 'all-branches'?: string; branch?: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1007,7 +912,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
-              query: { branch?: string | undefined; 'all-branches'?: boolean | undefined }
+              query: { branch?: string; 'all-branches'?: string }
             }
             output: {
               average_test_count: bigint
@@ -1038,7 +943,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               total_test_runs: bigint
               test_runs: {
                 pipeline_number: bigint
-                workflow_id: { [x: string]: unknown }
+                workflow_id: any
                 success_rate: number
                 test_counts: {
                   error: bigint
@@ -1054,9 +959,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string; 'workflow-name': string } } & {
-              query: { branch?: string | undefined; 'all-branches'?: boolean | undefined }
+              query: { branch?: string; 'all-branches'?: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1096,7 +1001,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'job-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1110,7 +1015,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: {}; output: { message?: string | undefined }; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: { message?: string }; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/me/collaborations': {
@@ -1127,7 +1032,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: {}; output: { message?: string | undefined }; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: { message?: string }; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/organization': {
@@ -1139,14 +1044,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               name: string
               slug: string
               vcs_type: 'github' | 'bitbucket' | 'circleci'
-              avatar_url?: string | undefined
+              avatar_url?: string
             }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { json: { name: string; vcs_type: 'github' | 'bitbucket' | 'circleci' } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1161,14 +1066,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               name: string
               slug: string
               vcs_type: 'github' | 'bitbucket' | 'circleci'
-              avatar_url?: string | undefined
+              avatar_url?: string
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { 'org-slug-or-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1181,7 +1086,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'org-slug-or-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1209,7 +1114,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'org-slug-or-id': string } } & { json: { name: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1223,7 +1128,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               items: {
                 id: string
                 name: string
-                prefix: { [x: string]: unknown }
+                prefix: any
                 auth: 'github-oauth' | 'none' | 'bitbucket-oauth' | 'github-app'
               }[]
             }
@@ -1232,7 +1137,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'org-slug-or-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1241,7 +1146,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { 'org-slug-or-id': string } } & {
               json: {
                 name: string
-                prefix: { [x: string]: unknown }
+                prefix: any
                 auth: 'github-oauth' | 'none' | 'bitbucket-oauth' | 'github-app'
               }
             }
@@ -1253,11 +1158,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { 'org-slug-or-id': string } } & {
               json: {
                 name: string
-                prefix: { [x: string]: unknown }
+                prefix: any
                 auth: 'github-oauth' | 'none' | 'bitbucket-oauth' | 'github-app'
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1273,7 +1178,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'org-slug-or-id': string; 'allow-list-entry-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1282,13 +1187,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/pipeline': {
       $get:
         | {
-            input: {
-              query: {
-                'org-slug'?: string | undefined
-                'page-token'?: string | undefined
-                mine?: boolean | undefined
-              }
-            }
+            input: { query: { 'org-slug'?: string; 'page-token'?: string; mine?: string } }
             output: {
               items: {
                 id: string
@@ -1305,37 +1204,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   message: string
                 }[]
                 project_slug: string
-                updated_at?: string | undefined
+                updated_at?: string
                 number: bigint
-                trigger_parameters?:
-                  | { [x: string]: string | bigint | boolean | { [x: string]: unknown } }
-                  | undefined
+                trigger_parameters?: {
+                  [key: string]: string | bigint | boolean | { [key: string]: unknown }
+                }
                 state: 'created' | 'errored' | 'setup-pending' | 'setup' | 'pending'
                 created_at: string
-                warnings: {
-                  type: string
-                  message: string
-                  description: string
-                  url?: string | undefined
-                }[]
+                warnings: { type: string; message: string; description: string; url?: string }[]
                 trigger: {
                   type: 'scheduled_pipeline' | 'explicit' | 'api' | 'webhook'
                   received_at: string
                   actor: { login: string; avatar_url: string }
                 }
-                vcs?:
-                  | {
-                      provider_name: string
-                      target_repository_url: string
-                      branch?: string | undefined
-                      review_id?: string | undefined
-                      review_url?: string | undefined
-                      revision: string
-                      tag?: string | undefined
-                      commit?: { subject: string; body: string } | undefined
-                      origin_repository_url: string
-                    }
-                  | undefined
+                vcs?: {
+                  provider_name: string
+                  target_repository_url: string
+                  branch?: string
+                  review_id?: string
+                  review_url?: string
+                  revision: string
+                  tag?: string
+                  commit?: { subject: string; body: string }
+                  origin_repository_url: string
+                }
               }[]
               next_page_token: string
             }
@@ -1343,14 +1235,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              query: {
-                'org-slug'?: string | undefined
-                'page-token'?: string | undefined
-                mine?: boolean | undefined
-              }
-            }
-            output: { message?: string | undefined }
+            input: { query: { 'org-slug'?: string; 'page-token'?: string; mine?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1363,7 +1249,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 'continuation-key': string
                 configuration: string
-                parameters?: { [x: string]: number | string | boolean } | undefined
+                parameters?: { [key: string]: number | string | boolean }
               }
             }
             output: { message: string }
@@ -1375,10 +1261,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 'continuation-key': string
                 configuration: string
-                parameters?: { [x: string]: number | string | boolean } | undefined
+                parameters?: { [key: string]: number | string | boolean }
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1403,44 +1289,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 message: string
               }[]
               project_slug: string
-              updated_at?: string | undefined
+              updated_at?: string
               number: bigint
-              trigger_parameters?:
-                | { [x: string]: string | bigint | boolean | { [x: string]: unknown } }
-                | undefined
+              trigger_parameters?: {
+                [key: string]: string | bigint | boolean | { [key: string]: unknown }
+              }
               state: 'created' | 'errored' | 'setup-pending' | 'setup' | 'pending'
               created_at: string
-              warnings: {
-                type: string
-                message: string
-                description: string
-                url?: string | undefined
-              }[]
+              warnings: { type: string; message: string; description: string; url?: string }[]
               trigger: {
                 type: 'scheduled_pipeline' | 'explicit' | 'api' | 'webhook'
                 received_at: string
                 actor: { login: string; avatar_url: string }
               }
-              vcs?:
-                | {
-                    provider_name: string
-                    target_repository_url: string
-                    branch?: string | undefined
-                    review_id?: string | undefined
-                    review_url?: string | undefined
-                    revision: string
-                    tag?: string | undefined
-                    commit?: { subject: string; body: string } | undefined
-                    origin_repository_url: string
-                  }
-                | undefined
+              vcs?: {
+                provider_name: string
+                target_repository_url: string
+                branch?: string
+                review_id?: string
+                review_url?: string
+                revision: string
+                tag?: string
+                commit?: { subject: string; body: string }
+                origin_repository_url: string
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { 'pipeline-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1453,15 +1332,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: {
               source: string
               compiled: string
-              'setup-config'?: string | undefined
-              'compiled-setup-config'?: string | undefined
+              'setup-config'?: string
+              'compiled-setup-config'?: string
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { 'pipeline-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1470,19 +1349,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/pipeline/:pipeline-id/workflow': {
       $get:
         | {
-            input: { param: { 'pipeline-id': string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
+            input: { param: { 'pipeline-id': string } } & { query: { 'page-token'?: string } }
             output: {
               items: {
                 pipeline_id: string
-                canceled_by?: string | undefined
+                canceled_by?: string
                 id: string
-                auto_rerun_number?: bigint | undefined
+                auto_rerun_number?: bigint
                 name: string
                 project_slug: string
-                errored_by?: string | undefined
-                tag?: 'setup' | undefined
+                errored_by?: string
+                tag?: 'setup'
                 status:
                   | 'success'
                   | 'running'
@@ -1494,7 +1371,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'canceled'
                   | 'unauthorized'
                 started_by: string
-                max_auto_reruns?: bigint | undefined
+                max_auto_reruns?: bigint
                 pipeline_number: bigint
                 created_at: string
                 stopped_at: string
@@ -1505,10 +1382,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { 'pipeline-id': string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { 'pipeline-id': string } } & { query: { 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1536,7 +1411,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1549,13 +1424,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
     }
   } & {
     '/project/:project-slug/checkout-key': {
+      $get:
+        | {
+            input: { param: { 'project-slug': string } } & { query: { digest?: 'sha256' | 'md5' } }
+            output: {
+              items: {
+                'public-key': string
+                type: 'deploy-key' | 'github-user-key'
+                fingerprint: string
+                preferred: boolean
+                'created-at': string
+              }[]
+              next_page_token: string
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { 'project-slug': string } } & { query: { digest?: 'sha256' | 'md5' } }
+            output: { message?: string }
+            outputFormat: 'json'
+            status: 200
+          }
       $post:
         | {
             input: { param: { 'project-slug': string } } & {
@@ -1575,33 +1472,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { 'project-slug': string } } & {
               json: { type: 'user-key' | 'deploy-key' }
             }
-            output: { message?: string | undefined }
-            outputFormat: 'json'
-            status: 200
-          }
-      $get:
-        | {
-            input: { param: { 'project-slug': string } } & {
-              query: { digest?: 'sha256' | 'md5' | undefined }
-            }
-            output: {
-              items: {
-                'public-key': string
-                type: 'deploy-key' | 'github-user-key'
-                fingerprint: string
-                preferred: boolean
-                'created-at': string
-              }[]
-              next_page_token: string
-            }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { 'project-slug': string } } & {
-              query: { digest?: 'sha256' | 'md5' | undefined }
-            }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1623,7 +1494,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string; fingerprint: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1636,7 +1507,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string; fingerprint: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1647,11 +1518,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string } }
             output: {
-              items: {
-                name: string
-                value: string
-                'created-at'?: { [x: string]: unknown } | undefined
-              }[]
+              items: { name: string; value: string; 'created-at'?: any }[]
               next_page_token: string
             }
             outputFormat: 'json'
@@ -1659,24 +1526,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
       $post:
         | {
             input: { param: { 'project-slug': string } } & { json: { name: string; value: string } }
-            output: {
-              name: string
-              value: string
-              'created-at'?: { [x: string]: unknown } | undefined
-            }
+            output: { name: string; value: string; 'created-at'?: any }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { 'project-slug': string } } & { json: { name: string; value: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1686,17 +1549,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { 'project-slug': string; name: string } }
-            output: {
-              name: string
-              value: string
-              'created-at'?: { [x: string]: unknown } | undefined
-            }
+            output: { name: string; value: string; 'created-at'?: any }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { 'project-slug': string; name: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1709,7 +1568,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string; name: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1718,14 +1577,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/project/:project-slug/job/:job-number/cancel': {
       $post:
         | {
-            input: { param: { 'job-number': { [x: string]: unknown }; 'project-slug': string } }
+            input: { param: { 'job-number': any; 'project-slug': string } }
             output: { message: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { 'job-number': { [x: string]: unknown }; 'project-slug': string } }
-            output: { message?: string | undefined }
+            input: { param: { 'job-number': any; 'project-slug': string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1735,7 +1594,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { 'project-slug': string } } & {
-              query: { branch?: string | undefined; 'page-token'?: string | undefined }
+              query: { branch?: string; 'page-token'?: string }
             }
             output: {
               items: {
@@ -1753,37 +1612,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   message: string
                 }[]
                 project_slug: string
-                updated_at?: string | undefined
+                updated_at?: string
                 number: bigint
-                trigger_parameters?:
-                  | { [x: string]: string | bigint | boolean | { [x: string]: unknown } }
-                  | undefined
+                trigger_parameters?: {
+                  [key: string]: string | bigint | boolean | { [key: string]: unknown }
+                }
                 state: 'created' | 'errored' | 'setup-pending' | 'setup' | 'pending'
                 created_at: string
-                warnings: {
-                  type: string
-                  message: string
-                  description: string
-                  url?: string | undefined
-                }[]
+                warnings: { type: string; message: string; description: string; url?: string }[]
                 trigger: {
                   type: 'scheduled_pipeline' | 'explicit' | 'api' | 'webhook'
                   received_at: string
                   actor: { login: string; avatar_url: string }
                 }
-                vcs?:
-                  | {
-                      provider_name: string
-                      target_repository_url: string
-                      branch?: string | undefined
-                      review_id?: string | undefined
-                      review_url?: string | undefined
-                      revision: string
-                      tag?: string | undefined
-                      commit?: { subject: string; body: string } | undefined
-                      origin_repository_url: string
-                    }
-                  | undefined
+                vcs?: {
+                  provider_name: string
+                  target_repository_url: string
+                  branch?: string
+                  review_id?: string
+                  review_url?: string
+                  revision: string
+                  tag?: string
+                  commit?: { subject: string; body: string }
+                  origin_repository_url: string
+                }
               }[]
               next_page_token: string
             }
@@ -1792,9 +1644,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'project-slug': string } } & {
-              query: { branch?: string | undefined; 'page-token'?: string | undefined }
+              query: { branch?: string; 'page-token'?: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1802,9 +1654,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string } } & {
               json: {
-                branch?: string | undefined
-                tag?: string | undefined
-                parameters?: { [x: string]: number | string | boolean } | undefined
+                branch?: string
+                tag?: string
+                parameters?: { [key: string]: number | string | boolean }
               }
             }
             output: {
@@ -1819,12 +1671,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'project-slug': string } } & {
               json: {
-                branch?: string | undefined
-                tag?: string | undefined
-                parameters?: { [x: string]: number | string | boolean } | undefined
+                branch?: string
+                tag?: string
+                parameters?: { [key: string]: number | string | boolean }
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1833,9 +1685,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/project/:project-slug/pipeline/mine': {
       $get:
         | {
-            input: { param: { 'project-slug': string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
+            input: { param: { 'project-slug': string } } & { query: { 'page-token'?: string } }
             output: {
               items: {
                 id: string
@@ -1852,37 +1702,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   message: string
                 }[]
                 project_slug: string
-                updated_at?: string | undefined
+                updated_at?: string
                 number: bigint
-                trigger_parameters?:
-                  | { [x: string]: string | bigint | boolean | { [x: string]: unknown } }
-                  | undefined
+                trigger_parameters?: {
+                  [key: string]: string | bigint | boolean | { [key: string]: unknown }
+                }
                 state: 'created' | 'errored' | 'setup-pending' | 'setup' | 'pending'
                 created_at: string
-                warnings: {
-                  type: string
-                  message: string
-                  description: string
-                  url?: string | undefined
-                }[]
+                warnings: { type: string; message: string; description: string; url?: string }[]
                 trigger: {
                   type: 'scheduled_pipeline' | 'explicit' | 'api' | 'webhook'
                   received_at: string
                   actor: { login: string; avatar_url: string }
                 }
-                vcs?:
-                  | {
-                      provider_name: string
-                      target_repository_url: string
-                      branch?: string | undefined
-                      review_id?: string | undefined
-                      review_url?: string | undefined
-                      revision: string
-                      tag?: string | undefined
-                      commit?: { subject: string; body: string } | undefined
-                      origin_repository_url: string
-                    }
-                  | undefined
+                vcs?: {
+                  provider_name: string
+                  target_repository_url: string
+                  branch?: string
+                  review_id?: string
+                  review_url?: string
+                  revision: string
+                  tag?: string
+                  commit?: { subject: string; body: string }
+                  origin_repository_url: string
+                }
               }[]
               next_page_token: string
             }
@@ -1890,10 +1733,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { 'project-slug': string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { 'project-slug': string } } & { query: { 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1902,9 +1743,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/project/:project-slug/pipeline/:pipeline-number': {
       $get:
         | {
-            input: {
-              param: { 'project-slug': string; 'pipeline-number': { [x: string]: unknown } }
-            }
+            input: { param: { 'project-slug': string; 'pipeline-number': any } }
             output: {
               id: string
               errors: {
@@ -1920,46 +1759,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 message: string
               }[]
               project_slug: string
-              updated_at?: string | undefined
+              updated_at?: string
               number: bigint
-              trigger_parameters?:
-                | { [x: string]: string | bigint | boolean | { [x: string]: unknown } }
-                | undefined
+              trigger_parameters?: {
+                [key: string]: string | bigint | boolean | { [key: string]: unknown }
+              }
               state: 'created' | 'errored' | 'setup-pending' | 'setup' | 'pending'
               created_at: string
-              warnings: {
-                type: string
-                message: string
-                description: string
-                url?: string | undefined
-              }[]
+              warnings: { type: string; message: string; description: string; url?: string }[]
               trigger: {
                 type: 'scheduled_pipeline' | 'explicit' | 'api' | 'webhook'
                 received_at: string
                 actor: { login: string; avatar_url: string }
               }
-              vcs?:
-                | {
-                    provider_name: string
-                    target_repository_url: string
-                    branch?: string | undefined
-                    review_id?: string | undefined
-                    review_url?: string | undefined
-                    revision: string
-                    tag?: string | undefined
-                    commit?: { subject: string; body: string } | undefined
-                    origin_repository_url: string
-                  }
-                | undefined
+              vcs?: {
+                provider_name: string
+                target_repository_url: string
+                branch?: string
+                review_id?: string
+                review_url?: string
+                revision: string
+                tag?: string
+                commit?: { subject: string; body: string }
+                origin_repository_url: string
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { 'project-slug': string; 'pipeline-number': { [x: string]: unknown } }
-            }
-            output: { message?: string | undefined }
+            input: { param: { 'project-slug': string; 'pipeline-number': any } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -1968,9 +1798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/project/:project-slug/schedule': {
       $get:
         | {
-            input: { param: { 'project-slug': string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
+            input: { param: { 'project-slug': string } } & { query: { 'page-token'?: string } }
             output: {
               items: {
                 id: string
@@ -1979,53 +1807,47 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                       'per-hour': number
                       'hours-of-day': number[]
                       'days-of-week': ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                      'days-of-month'?: number[] | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
+                      'days-of-month'?: number[]
+                      months?: (
+                        | 'MAR'
+                        | 'NOV'
+                        | 'DEC'
+                        | 'JUN'
+                        | 'MAY'
+                        | 'OCT'
+                        | 'FEB'
+                        | 'APR'
+                        | 'SEP'
+                        | 'AUG'
+                        | 'JAN'
+                        | 'JUL'
+                      )[]
                     }
                   | {
                       'per-hour': number
                       'hours-of-day': number[]
                       'days-of-month': number[]
-                      'days-of-week'?:
-                        | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                        | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
+                      'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                      months?: (
+                        | 'MAR'
+                        | 'NOV'
+                        | 'DEC'
+                        | 'JUN'
+                        | 'MAY'
+                        | 'OCT'
+                        | 'FEB'
+                        | 'APR'
+                        | 'SEP'
+                        | 'AUG'
+                        | 'JAN'
+                        | 'JUL'
+                      )[]
                     }
                 'updated-at': string
                 name: string
                 'created-at': string
                 'project-slug': string
-                parameters: { [x: string]: number | string | boolean }
+                parameters: { [key: string]: number | string | boolean }
                 actor: { avatar_url: string; id: string; login: string; name: string }
                 description: string
               }[]
@@ -2035,10 +1857,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { 'project-slug': string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { 'project-slug': string } } & { query: { 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2052,51 +1872,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                       'per-hour': number
                       'hours-of-day': number[]
                       'days-of-week': ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                      'days-of-month'?: number[] | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
+                      'days-of-month'?: number[]
+                      months?: (
+                        | 'MAR'
+                        | 'NOV'
+                        | 'DEC'
+                        | 'JUN'
+                        | 'MAY'
+                        | 'OCT'
+                        | 'FEB'
+                        | 'APR'
+                        | 'SEP'
+                        | 'AUG'
+                        | 'JAN'
+                        | 'JUL'
+                      )[]
                     }
                   | {
                       'per-hour': number
                       'hours-of-day': number[]
                       'days-of-month': number[]
-                      'days-of-week'?:
-                        | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                        | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
+                      'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                      months?: (
+                        | 'MAR'
+                        | 'NOV'
+                        | 'DEC'
+                        | 'JUN'
+                        | 'MAY'
+                        | 'OCT'
+                        | 'FEB'
+                        | 'APR'
+                        | 'SEP'
+                        | 'AUG'
+                        | 'JAN'
+                        | 'JUL'
+                      )[]
                     }
                 'attribution-actor': 'current' | 'system'
-                parameters: { [x: string]: number | string | boolean }
-                description?: string | undefined
+                parameters: { [key: string]: number | string | boolean }
+                description?: string
               }
             }
             output: {
@@ -2106,53 +1920,47 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     'per-hour': number
                     'hours-of-day': number[]
                     'days-of-week': ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                    'days-of-month'?: number[] | undefined
-                    months?:
-                      | (
-                          | 'MAR'
-                          | 'NOV'
-                          | 'DEC'
-                          | 'JUN'
-                          | 'MAY'
-                          | 'OCT'
-                          | 'FEB'
-                          | 'APR'
-                          | 'SEP'
-                          | 'AUG'
-                          | 'JAN'
-                          | 'JUL'
-                        )[]
-                      | undefined
+                    'days-of-month'?: number[]
+                    months?: (
+                      | 'MAR'
+                      | 'NOV'
+                      | 'DEC'
+                      | 'JUN'
+                      | 'MAY'
+                      | 'OCT'
+                      | 'FEB'
+                      | 'APR'
+                      | 'SEP'
+                      | 'AUG'
+                      | 'JAN'
+                      | 'JUL'
+                    )[]
                   }
                 | {
                     'per-hour': number
                     'hours-of-day': number[]
                     'days-of-month': number[]
-                    'days-of-week'?:
-                      | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                      | undefined
-                    months?:
-                      | (
-                          | 'MAR'
-                          | 'NOV'
-                          | 'DEC'
-                          | 'JUN'
-                          | 'MAY'
-                          | 'OCT'
-                          | 'FEB'
-                          | 'APR'
-                          | 'SEP'
-                          | 'AUG'
-                          | 'JAN'
-                          | 'JUL'
-                        )[]
-                      | undefined
+                    'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                    months?: (
+                      | 'MAR'
+                      | 'NOV'
+                      | 'DEC'
+                      | 'JUN'
+                      | 'MAY'
+                      | 'OCT'
+                      | 'FEB'
+                      | 'APR'
+                      | 'SEP'
+                      | 'AUG'
+                      | 'JAN'
+                      | 'JUL'
+                    )[]
                   }
               'updated-at': string
               name: string
               'created-at': string
               'project-slug': string
-              parameters: { [x: string]: number | string | boolean }
+              parameters: { [key: string]: number | string | boolean }
               actor: { avatar_url: string; id: string; login: string; name: string }
               description: string
             }
@@ -2168,54 +1976,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                       'per-hour': number
                       'hours-of-day': number[]
                       'days-of-week': ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                      'days-of-month'?: number[] | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
+                      'days-of-month'?: number[]
+                      months?: (
+                        | 'MAR'
+                        | 'NOV'
+                        | 'DEC'
+                        | 'JUN'
+                        | 'MAY'
+                        | 'OCT'
+                        | 'FEB'
+                        | 'APR'
+                        | 'SEP'
+                        | 'AUG'
+                        | 'JAN'
+                        | 'JUL'
+                      )[]
                     }
                   | {
                       'per-hour': number
                       'hours-of-day': number[]
                       'days-of-month': number[]
-                      'days-of-week'?:
-                        | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                        | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
+                      'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                      months?: (
+                        | 'MAR'
+                        | 'NOV'
+                        | 'DEC'
+                        | 'JUN'
+                        | 'MAY'
+                        | 'OCT'
+                        | 'FEB'
+                        | 'APR'
+                        | 'SEP'
+                        | 'AUG'
+                        | 'JAN'
+                        | 'JUL'
+                      )[]
                     }
                 'attribution-actor': 'current' | 'system'
-                parameters: { [x: string]: number | string | boolean }
-                description?: string | undefined
+                parameters: { [key: string]: number | string | boolean }
+                description?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2231,7 +2033,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'schedule-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2245,53 +2047,47 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     'per-hour': number
                     'hours-of-day': number[]
                     'days-of-week': ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                    'days-of-month'?: number[] | undefined
-                    months?:
-                      | (
-                          | 'MAR'
-                          | 'NOV'
-                          | 'DEC'
-                          | 'JUN'
-                          | 'MAY'
-                          | 'OCT'
-                          | 'FEB'
-                          | 'APR'
-                          | 'SEP'
-                          | 'AUG'
-                          | 'JAN'
-                          | 'JUL'
-                        )[]
-                      | undefined
+                    'days-of-month'?: number[]
+                    months?: (
+                      | 'MAR'
+                      | 'NOV'
+                      | 'DEC'
+                      | 'JUN'
+                      | 'MAY'
+                      | 'OCT'
+                      | 'FEB'
+                      | 'APR'
+                      | 'SEP'
+                      | 'AUG'
+                      | 'JAN'
+                      | 'JUL'
+                    )[]
                   }
                 | {
                     'per-hour': number
                     'hours-of-day': number[]
                     'days-of-month': number[]
-                    'days-of-week'?:
-                      | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                      | undefined
-                    months?:
-                      | (
-                          | 'MAR'
-                          | 'NOV'
-                          | 'DEC'
-                          | 'JUN'
-                          | 'MAY'
-                          | 'OCT'
-                          | 'FEB'
-                          | 'APR'
-                          | 'SEP'
-                          | 'AUG'
-                          | 'JAN'
-                          | 'JUL'
-                        )[]
-                      | undefined
+                    'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                    months?: (
+                      | 'MAR'
+                      | 'NOV'
+                      | 'DEC'
+                      | 'JUN'
+                      | 'MAY'
+                      | 'OCT'
+                      | 'FEB'
+                      | 'APR'
+                      | 'SEP'
+                      | 'AUG'
+                      | 'JAN'
+                      | 'JUL'
+                    )[]
                   }
               'updated-at': string
               name: string
               'created-at': string
               'project-slug': string
-              parameters: { [x: string]: number | string | boolean }
+              parameters: { [key: string]: number | string | boolean }
               actor: { avatar_url: string; id: string; login: string; name: string }
               description: string
             }
@@ -2300,7 +2096,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'schedule-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2308,36 +2104,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'schedule-id': string } } & {
               json: {
-                description?: string | undefined
-                name?: string | undefined
-                timetable?:
-                  | {
-                      'per-hour'?: number | undefined
-                      'hours-of-day'?: number[] | undefined
-                      'days-of-week'?:
-                        | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                        | undefined
-                      'days-of-month'?: number[] | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
-                    }
-                  | undefined
-                'attribution-actor'?: 'current' | 'system' | undefined
-                parameters?: { [x: string]: number | string | boolean } | undefined
+                description?: string
+                name?: string
+                timetable?: {
+                  'per-hour'?: number
+                  'hours-of-day'?: number[]
+                  'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                  'days-of-month'?: number[]
+                  months?: (
+                    | 'MAR'
+                    | 'NOV'
+                    | 'DEC'
+                    | 'JUN'
+                    | 'MAY'
+                    | 'OCT'
+                    | 'FEB'
+                    | 'APR'
+                    | 'SEP'
+                    | 'AUG'
+                    | 'JAN'
+                    | 'JUL'
+                  )[]
+                }
+                'attribution-actor'?: 'current' | 'system'
+                parameters?: { [key: string]: number | string | boolean }
               }
             }
             output: {
@@ -2347,53 +2137,47 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     'per-hour': number
                     'hours-of-day': number[]
                     'days-of-week': ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                    'days-of-month'?: number[] | undefined
-                    months?:
-                      | (
-                          | 'MAR'
-                          | 'NOV'
-                          | 'DEC'
-                          | 'JUN'
-                          | 'MAY'
-                          | 'OCT'
-                          | 'FEB'
-                          | 'APR'
-                          | 'SEP'
-                          | 'AUG'
-                          | 'JAN'
-                          | 'JUL'
-                        )[]
-                      | undefined
+                    'days-of-month'?: number[]
+                    months?: (
+                      | 'MAR'
+                      | 'NOV'
+                      | 'DEC'
+                      | 'JUN'
+                      | 'MAY'
+                      | 'OCT'
+                      | 'FEB'
+                      | 'APR'
+                      | 'SEP'
+                      | 'AUG'
+                      | 'JAN'
+                      | 'JUL'
+                    )[]
                   }
                 | {
                     'per-hour': number
                     'hours-of-day': number[]
                     'days-of-month': number[]
-                    'days-of-week'?:
-                      | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                      | undefined
-                    months?:
-                      | (
-                          | 'MAR'
-                          | 'NOV'
-                          | 'DEC'
-                          | 'JUN'
-                          | 'MAY'
-                          | 'OCT'
-                          | 'FEB'
-                          | 'APR'
-                          | 'SEP'
-                          | 'AUG'
-                          | 'JAN'
-                          | 'JUL'
-                        )[]
-                      | undefined
+                    'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                    months?: (
+                      | 'MAR'
+                      | 'NOV'
+                      | 'DEC'
+                      | 'JUN'
+                      | 'MAY'
+                      | 'OCT'
+                      | 'FEB'
+                      | 'APR'
+                      | 'SEP'
+                      | 'AUG'
+                      | 'JAN'
+                      | 'JUL'
+                    )[]
                   }
               'updated-at': string
               name: string
               'created-at': string
               'project-slug': string
-              parameters: { [x: string]: number | string | boolean }
+              parameters: { [key: string]: number | string | boolean }
               actor: { avatar_url: string; id: string; login: string; name: string }
               description: string
             }
@@ -2403,39 +2187,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { 'schedule-id': string } } & {
               json: {
-                description?: string | undefined
-                name?: string | undefined
-                timetable?:
-                  | {
-                      'per-hour'?: number | undefined
-                      'hours-of-day'?: number[] | undefined
-                      'days-of-week'?:
-                        | ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
-                        | undefined
-                      'days-of-month'?: number[] | undefined
-                      months?:
-                        | (
-                            | 'MAR'
-                            | 'NOV'
-                            | 'DEC'
-                            | 'JUN'
-                            | 'MAY'
-                            | 'OCT'
-                            | 'FEB'
-                            | 'APR'
-                            | 'SEP'
-                            | 'AUG'
-                            | 'JAN'
-                            | 'JUL'
-                          )[]
-                        | undefined
-                    }
-                  | undefined
-                'attribution-actor'?: 'current' | 'system' | undefined
-                parameters?: { [x: string]: number | string | boolean } | undefined
+                description?: string
+                name?: string
+                timetable?: {
+                  'per-hour'?: number
+                  'hours-of-day'?: number[]
+                  'days-of-week'?: ('TUE' | 'SAT' | 'SUN' | 'MON' | 'THU' | 'WED' | 'FRI')[]
+                  'days-of-month'?: number[]
+                  months?: (
+                    | 'MAR'
+                    | 'NOV'
+                    | 'DEC'
+                    | 'JUN'
+                    | 'MAY'
+                    | 'OCT'
+                    | 'FEB'
+                    | 'APR'
+                    | 'SEP'
+                    | 'AUG'
+                    | 'JAN'
+                    | 'JUL'
+                  )[]
+                }
+                'attribution-actor'?: 'current' | 'system'
+                parameters?: { [key: string]: number | string | boolean }
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2451,7 +2229,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2467,7 +2245,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { approval_request_id: string; id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2483,7 +2261,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2495,13 +2273,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id: string } }
             output: {
               items: {
-                canceled_by?: string | undefined
+                canceled_by?: string
                 dependencies: string[]
-                job_number?: bigint | undefined
+                job_number?: bigint
                 id: string
                 started_at: string
                 name: string
-                approved_by?: string | undefined
+                approved_by?: string
                 project_slug: string
                 status:
                   | 'success'
@@ -2519,19 +2297,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'canceled'
                   | 'unauthorized'
                 type: 'build' | 'approval'
-                requires?:
-                  | {
-                      [x: string]: (
-                        | 'success'
-                        | 'not_run'
-                        | 'failed'
-                        | 'canceled'
-                        | 'unauthorized'
-                      )[]
-                    }
-                  | undefined
-                stopped_at?: string | undefined
-                approval_request_id?: string | undefined
+                requires?: {
+                  [key: string]: ('success' | 'not_run' | 'failed' | 'canceled' | 'unauthorized')[]
+                }
+                stopped_at?: string
+                approval_request_id?: string
               }[]
               next_page_token: string
             }
@@ -2540,7 +2310,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2551,10 +2321,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                enable_ssh?: boolean | undefined
-                from_failed?: boolean | undefined
-                jobs?: string[] | undefined
-                sparse_tree?: boolean | undefined
+                enable_ssh?: boolean
+                from_failed?: boolean
+                jobs?: string[]
+                sparse_tree?: boolean
               }
             }
             output: { workflow_id: string }
@@ -2564,13 +2334,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id: string } } & {
               json: {
-                enable_ssh?: boolean | undefined
-                from_failed?: boolean | undefined
-                jobs?: string[] | undefined
-                sparse_tree?: boolean | undefined
+                enable_ssh?: boolean
+                from_failed?: boolean
+                jobs?: string[]
+                sparse_tree?: boolean
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2737,13 +2507,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ownerID: string; context: string } } & {
               query: {
-                status?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                branch?: string | undefined
-                project_id?: string | undefined
-                build_number?: string | undefined
-                offset?: number | undefined
+                status?: string
+                after?: string
+                before?: string
+                branch?: string
+                project_id?: string
+                build_number?: string
+                offset?: unknown
               }
             }
             output: DecisionLog[]
@@ -2753,13 +2523,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ownerID: string; context: string } } & {
               query: {
-                status?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                branch?: string | undefined
-                project_id?: string | undefined
-                build_number?: string | undefined
-                offset?: number | undefined
+                status?: string
+                after?: string
+                before?: string
+                branch?: string
+                project_id?: string
+                build_number?: string
+                offset?: unknown
               }
             }
             output: { error: string }
@@ -2769,13 +2539,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ownerID: string; context: string } } & {
               query: {
-                status?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                branch?: string | undefined
-                project_id?: string | undefined
-                build_number?: string | undefined
-                offset?: number | undefined
+                status?: string
+                after?: string
+                before?: string
+                branch?: string
+                project_id?: string
+                build_number?: string
+                offset?: unknown
               }
             }
             output: { error: string }
@@ -2785,13 +2555,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ownerID: string; context: string } } & {
               query: {
-                status?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                branch?: string | undefined
-                project_id?: string | undefined
-                build_number?: string | undefined
-                offset?: number | undefined
+                status?: string
+                after?: string
+                before?: string
+                branch?: string
+                project_id?: string
+                build_number?: string
+                offset?: unknown
               }
             }
             output: { error: string }
@@ -2801,13 +2571,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { ownerID: string; context: string } } & {
               query: {
-                status?: string | undefined
-                after?: string | undefined
-                before?: string | undefined
-                branch?: string | undefined
-                project_id?: string | undefined
-                build_number?: string | undefined
-                offset?: number | undefined
+                status?: string
+                after?: string
+                before?: string
+                branch?: string
+                project_id?: string
+                build_number?: string
+                offset?: unknown
               }
             }
             output: { error: string }
@@ -2817,7 +2587,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { ownerID: string; context: string } } & {
-              json: { input: string; metadata?: { [x: string]: unknown } | undefined }
+              json: { input: string; metadata?: { [key: string]: unknown } }
             }
             output: Decision
             outputFormat: 'json'
@@ -2825,7 +2595,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { ownerID: string; context: string } } & {
-              json: { input: string; metadata?: { [x: string]: unknown } | undefined }
+              json: { input: string; metadata?: { [key: string]: unknown } }
             }
             output: { error: string }
             outputFormat: 'json'
@@ -2833,7 +2603,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { ownerID: string; context: string } } & {
-              json: { input: string; metadata?: { [x: string]: unknown } | undefined }
+              json: { input: string; metadata?: { [key: string]: unknown } }
             }
             output: { error: string }
             outputFormat: 'json'
@@ -2841,7 +2611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { ownerID: string; context: string } } & {
-              json: { input: string; metadata?: { [x: string]: unknown } | undefined }
+              json: { input: string; metadata?: { [key: string]: unknown } }
             }
             output: { error: string }
             outputFormat: 'json'
@@ -3028,57 +2798,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { ownerID: string; context: string } } & {
-              query: { dry?: boolean | undefined }
-            } & { json: BundlePayload }
+            input: { param: { ownerID: string; context: string } } & { query: { dry?: string } } & {
+              json: BundlePayload
+            }
             output: BundleDiff
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { ownerID: string; context: string } } & {
-              query: { dry?: boolean | undefined }
-            } & { json: BundlePayload }
+            input: { param: { ownerID: string; context: string } } & { query: { dry?: string } } & {
+              json: BundlePayload
+            }
             output: BundleDiff
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { ownerID: string; context: string } } & {
-              query: { dry?: boolean | undefined }
-            } & { json: BundlePayload }
+            input: { param: { ownerID: string; context: string } } & { query: { dry?: string } } & {
+              json: BundlePayload
+            }
             output: { error: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { ownerID: string; context: string } } & {
-              query: { dry?: boolean | undefined }
-            } & { json: BundlePayload }
+            input: { param: { ownerID: string; context: string } } & { query: { dry?: string } } & {
+              json: BundlePayload
+            }
             output: { error: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { ownerID: string; context: string } } & {
-              query: { dry?: boolean | undefined }
-            } & { json: BundlePayload }
+            input: { param: { ownerID: string; context: string } } & { query: { dry?: string } } & {
+              json: BundlePayload
+            }
             output: { error: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { ownerID: string; context: string } } & {
-              query: { dry?: boolean | undefined }
-            } & { json: BundlePayload }
+            input: { param: { ownerID: string; context: string } } & { query: { dry?: string } } & {
+              json: BundlePayload
+            }
             output: { error: string }
             outputFormat: 'json'
             status: 413
           }
         | {
-            input: { param: { ownerID: string; context: string } } & {
-              query: { dry?: boolean | undefined }
-            } & { json: BundlePayload }
+            input: { param: { ownerID: string; context: string } } & { query: { dry?: string } } & {
+              json: BundlePayload
+            }
             output: { error: string }
             outputFormat: 'json'
             status: 500
@@ -3135,25 +2905,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: ContextCreated }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { json: ContextCreated }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { json: ContextCreated }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { json: ContextCreated }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3161,10 +2931,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'owner-id'?: string | undefined
-                'owner-slug'?: string | undefined
-                'owner-type'?: 'account' | 'organization' | undefined
-                'page-token'?: string | undefined
+                'owner-id'?: string
+                'owner-slug'?: string
+                'owner-type'?: 'account' | 'organization'
+                'page-token'?: string
               }
             }
             output: ContextList
@@ -3174,52 +2944,52 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'owner-id'?: string | undefined
-                'owner-slug'?: string | undefined
-                'owner-type'?: 'account' | 'organization' | undefined
-                'page-token'?: string | undefined
+                'owner-id'?: string
+                'owner-slug'?: string
+                'owner-type'?: 'account' | 'organization'
+                'page-token'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: {
               query: {
-                'owner-id'?: string | undefined
-                'owner-slug'?: string | undefined
-                'owner-type'?: 'account' | 'organization' | undefined
-                'page-token'?: string | undefined
+                'owner-id'?: string
+                'owner-slug'?: string
+                'owner-type'?: 'account' | 'organization'
+                'page-token'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: {
               query: {
-                'owner-id'?: string | undefined
-                'owner-slug'?: string | undefined
-                'owner-type'?: 'account' | 'organization' | undefined
-                'page-token'?: string | undefined
+                'owner-id'?: string
+                'owner-slug'?: string
+                'owner-type'?: 'account' | 'organization'
+                'page-token'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: {
               query: {
-                'owner-id'?: string | undefined
-                'owner-slug'?: string | undefined
-                'owner-type'?: 'account' | 'organization' | undefined
-                'page-token'?: string | undefined
+                'owner-id'?: string
+                'owner-slug'?: string
+                'owner-type'?: 'account' | 'organization'
+                'page-token'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3235,25 +3005,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3266,25 +3036,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3293,42 +3063,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/context/:context_id/environment-variable': {
       $get:
         | {
-            input: { param: { context_id: string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
+            input: { param: { context_id: string } } & { query: { 'page-token'?: string } }
             output: EnvVarList
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { context_id: string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { context_id: string } } & { query: { 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { context_id: string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { context_id: string } } & { query: { 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { context_id: string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { context_id: string } } & { query: { 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { context_id: string } } & {
-              query: { 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { context_id: string } } & { query: { 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3348,7 +3108,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { context_id: string; env_var_name: string } } & {
               json: { value: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -3356,7 +3116,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { context_id: string; env_var_name: string } } & {
               json: { value: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -3364,7 +3124,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { context_id: string; env_var_name: string } } & {
               json: { value: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -3372,7 +3132,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { context_id: string; env_var_name: string } } & {
               json: { value: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3385,25 +3145,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { context_id: string; env_var_name: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { context_id: string; env_var_name: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { context_id: string; env_var_name: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { context_id: string; env_var_name: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3419,31 +3179,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { context_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3451,8 +3211,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { context_id: string } } & {
               json: {
-                restriction_type?: 'project' | 'expression' | 'group' | undefined
-                restriction_value?: string | undefined
+                restriction_type?: 'project' | 'expression' | 'group'
+                restriction_value?: string
               }
             }
             output: RestrictionCreated
@@ -3462,66 +3222,66 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { context_id: string } } & {
               json: {
-                restriction_type?: 'project' | 'expression' | 'group' | undefined
-                restriction_value?: string | undefined
+                restriction_type?: 'project' | 'expression' | 'group'
+                restriction_value?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { context_id: string } } & {
               json: {
-                restriction_type?: 'project' | 'expression' | 'group' | undefined
-                restriction_value?: string | undefined
+                restriction_type?: 'project' | 'expression' | 'group'
+                restriction_value?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { context_id: string } } & {
               json: {
-                restriction_type?: 'project' | 'expression' | 'group' | undefined
-                restriction_value?: string | undefined
+                restriction_type?: 'project' | 'expression' | 'group'
+                restriction_value?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { context_id: string } } & {
               json: {
-                restriction_type?: 'project' | 'expression' | 'group' | undefined
-                restriction_value?: string | undefined
+                restriction_type?: 'project' | 'expression' | 'group'
+                restriction_value?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 409
           }
         | {
             input: { param: { context_id: string } } & {
               json: {
-                restriction_type?: 'project' | 'expression' | 'group' | undefined
-                restriction_value?: string | undefined
+                restriction_type?: 'project' | 'expression' | 'group'
+                restriction_value?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { context_id: string } } & {
               json: {
-                restriction_type?: 'project' | 'expression' | 'group' | undefined
-                restriction_value?: string | undefined
+                restriction_type?: 'project' | 'expression' | 'group'
+                restriction_value?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3537,31 +3297,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { context_id: string; restriction_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { context_id: string; restriction_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { context_id: string; restriction_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { context_id: string; restriction_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { context_id: string; restriction_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3589,7 +3349,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -3601,7 +3361,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 403
           }
@@ -3613,7 +3373,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -3625,7 +3385,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -3637,7 +3397,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3662,7 +3422,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: ProjectSettings }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -3674,7 +3434,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: ProjectSettings }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -3686,7 +3446,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: ProjectSettings }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 403
           }
@@ -3698,7 +3458,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: ProjectSettings }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -3710,7 +3470,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: ProjectSettings }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -3722,7 +3482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: ProjectSettings }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3732,7 +3492,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { org_id: string } } & {
-              query: { limit?: number | undefined; 'page-token'?: string | undefined }
+              query: { limit?: unknown; 'page-token'?: string }
             }
             output: Groups
             outputFormat: 'json'
@@ -3740,82 +3500,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { org_id: string } } & {
-              query: { limit?: number | undefined; 'page-token'?: string | undefined }
+              query: { limit?: unknown; 'page-token'?: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { org_id: string } } & {
-              query: { limit?: number | undefined; 'page-token'?: string | undefined }
+              query: { limit?: unknown; 'page-token'?: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { org_id: string } } & {
-              query: { limit?: number | undefined; 'page-token'?: string | undefined }
+              query: { limit?: unknown; 'page-token'?: string }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
-            input: { param: { org_id: string } } & {
-              json: { name: string; description?: string | undefined }
-            }
+            input: { param: { org_id: string } } & { json: { name: string; description?: string } }
             output: Group
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { org_id: string } } & {
-              json: { name: string; description?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { org_id: string } } & { json: { name: string; description?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { org_id: string } } & {
-              json: { name: string; description?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { org_id: string } } & { json: { name: string; description?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: string } } & {
-              json: { name: string; description?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { org_id: string } } & { json: { name: string; description?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: string } } & {
-              json: { name: string; description?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { org_id: string } } & { json: { name: string; description?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { org_id: string } } & {
-              json: { name: string; description?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { org_id: string } } & { json: { name: string; description?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { org_id: string } } & {
-              json: { name: string; description?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { org_id: string } } & { json: { name: string; description?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3831,50 +3577,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { org_id: string; group_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3884,7 +3630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { org_id: string } } & {
-              json: { start: string; end: string; shared_org_ids?: string[] | undefined }
+              json: { start: string; end: string; shared_org_ids?: string[] }
             }
             output: UsageExportJob
             outputFormat: 'json'
@@ -3892,41 +3638,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { org_id: string } } & {
-              json: { start: string; end: string; shared_org_ids?: string[] | undefined }
+              json: { start: string; end: string; shared_org_ids?: string[] }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { org_id: string } } & {
-              json: { start: string; end: string; shared_org_ids?: string[] | undefined }
+              json: { start: string; end: string; shared_org_ids?: string[] }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { org_id: string } } & {
-              json: { start: string; end: string; shared_org_ids?: string[] | undefined }
+              json: { start: string; end: string; shared_org_ids?: string[] }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { org_id: string } } & {
-              json: { start: string; end: string; shared_org_ids?: string[] | undefined }
+              json: { start: string; end: string; shared_org_ids?: string[] }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { org_id: string } } & {
-              json: { start: string; end: string; shared_org_ids?: string[] | undefined }
+              json: { start: string; end: string; shared_org_ids?: string[] }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -3942,31 +3688,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { org_id: string; usage_export_job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { org_id: string; usage_export_job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { org_id: string; usage_export_job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { org_id: string; usage_export_job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { org_id: string; usage_export_job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4006,7 +3752,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: TriggerPipelineRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -4018,7 +3764,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: TriggerPipelineRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -4030,7 +3776,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 project: string
               }
             } & { json: TriggerPipelineRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -4046,25 +3792,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { project_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4077,25 +3823,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string } } & { json: CreatePipelineDefinitionRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string } } & { json: CreatePipelineDefinitionRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { project_id: string } } & { json: CreatePipelineDefinitionRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string } } & { json: CreatePipelineDefinitionRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4111,25 +3857,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4146,7 +3892,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: UpdatePipelineDefinitionRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -4154,7 +3900,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: UpdatePipelineDefinitionRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -4162,7 +3908,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: UpdatePipelineDefinitionRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -4170,7 +3916,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: UpdatePipelineDefinitionRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4183,25 +3929,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4217,25 +3963,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string; pipeline_definition_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4252,7 +3998,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: CreateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -4260,7 +4006,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: CreateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -4268,7 +4014,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: CreateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -4276,7 +4022,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; pipeline_definition_id: string } } & {
               json: CreateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4292,25 +4038,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4327,7 +4073,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; trigger_id: string } } & {
               json: UpdateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -4335,7 +4081,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; trigger_id: string } } & {
               json: UpdateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -4343,7 +4089,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; trigger_id: string } } & {
               json: UpdateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -4351,7 +4097,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { project_id: string; trigger_id: string } } & {
               json: UpdateTriggerRequest
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4364,25 +4110,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string; trigger_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4398,25 +4144,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { project_id: string } } & { json: RollbackProjectRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { project_id: string } } & { json: RollbackProjectRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { project_id: string } } & { json: RollbackProjectRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 409
           }
         | {
             input: { param: { project_id: string } } & { json: RollbackProjectRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4425,34 +4171,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/deploy/environments': {
       $get:
         | {
-            input: {
-              query: { 'org-id': string; 'page-size': number; 'page-token'?: string | undefined }
-            }
+            input: { query: { 'org-id': string; 'page-size': unknown; 'page-token'?: string } }
             output: PaginatedEnvironmentList
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { 'org-id': string; 'page-size': number; 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { query: { 'org-id': string; 'page-size': unknown; 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { 'org-id': string; 'page-size': number; 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { query: { 'org-id': string; 'page-size': unknown; 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: { 'org-id': string; 'page-size': number; 'page-token'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { query: { 'org-id': string; 'page-size': unknown; 'page-token'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4468,19 +4206,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { environment_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { environment_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { environment_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4492,9 +4230,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 'org-id': string
-                'project-id'?: string | undefined
-                'page-size': number
-                'page-token'?: string | undefined
+                'project-id'?: string
+                'page-size': unknown
+                'page-token'?: string
               }
             }
             output: PaginatedComponentList
@@ -4505,12 +4243,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 'org-id': string
-                'project-id'?: string | undefined
-                'page-size': number
-                'page-token'?: string | undefined
+                'project-id'?: string
+                'page-size': unknown
+                'page-token'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -4518,12 +4256,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 'org-id': string
-                'project-id'?: string | undefined
-                'page-size': number
-                'page-token'?: string | undefined
+                'project-id'?: string
+                'page-size': unknown
+                'page-token'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -4531,12 +4269,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 'org-id': string
-                'project-id'?: string | undefined
-                'page-size': number
-                'page-token'?: string | undefined
+                'project-id'?: string
+                'page-size': unknown
+                'page-token'?: string
               }
             }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4552,19 +4290,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { component_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { component_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { component_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4573,34 +4311,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/deploy/components/:component_id/versions': {
       $get:
         | {
-            input: { param: { component_id: string } } & {
-              query: { 'environment-id'?: string | undefined }
-            }
+            input: { param: { component_id: string } } & { query: { 'environment-id'?: string } }
             output: PaginatedComponentVersionList
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { component_id: string } } & {
-              query: { 'environment-id'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { component_id: string } } & { query: { 'environment-id'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { component_id: string } } & {
-              query: { 'environment-id'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { component_id: string } } & { query: { 'environment-id'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { component_id: string } } & {
-              query: { 'environment-id'?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { component_id: string } } & { query: { 'environment-id'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4609,50 +4339,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/webhook': {
       $get:
         | {
-            input: {
-              query: {
-                'scope-id': string
-                'scope-type': 'project'
-                'is-enabled'?: boolean | undefined
-              }
-            }
+            input: { query: { 'scope-id': string; 'scope-type': 'project'; 'is-enabled'?: string } }
             output: WebhookList
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                'scope-id': string
-                'scope-type': 'project'
-                'is-enabled'?: boolean | undefined
-              }
-            }
-            output: { message?: string | undefined }
+            input: { query: { 'scope-id': string; 'scope-type': 'project'; 'is-enabled'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                'scope-id': string
-                'scope-type': 'project'
-                'is-enabled'?: boolean | undefined
-              }
-            }
-            output: { message?: string | undefined }
+            input: { query: { 'scope-id': string; 'scope-type': 'project'; 'is-enabled'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: {
-                'scope-id': string
-                'scope-type': 'project'
-                'is-enabled'?: boolean | undefined
-              }
-            }
-            output: { message?: string | undefined }
+            input: { query: { 'scope-id': string; 'scope-type': 'project'; 'is-enabled'?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4665,19 +4371,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: CreateWebhookRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { json: CreateWebhookRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { json: CreateWebhookRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4693,25 +4399,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4724,25 +4430,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { webhook_id: string } } & { json: UpdateWebhookRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { webhook_id: string } } & { json: UpdateWebhookRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { webhook_id: string } } & { json: UpdateWebhookRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { webhook_id: string } } & { json: UpdateWebhookRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4755,25 +4461,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { webhook_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4789,25 +4495,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { 'org-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { query: { 'org-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { query: { 'org-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { query: { 'org-id': string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4820,25 +4526,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: CreateExporterRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { json: CreateExporterRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { json: CreateExporterRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { json: CreateExporterRequest }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4854,25 +4560,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { otel_exporter_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { otel_exporter_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { otel_exporter_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { otel_exporter_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4888,25 +4594,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { pipeline_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { pipeline_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { pipeline_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { pipeline_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4917,31 +4623,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { id: string } }; output: Workflow; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -4957,31 +4663,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 429
           }
         | {
             input: { param: { job_id: string } }
-            output: { message?: string | undefined }
+            output: { message?: string }
             outputFormat: 'json'
             status: 500
           }

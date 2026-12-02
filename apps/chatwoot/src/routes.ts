@@ -201,6 +201,11 @@ const ConversationSchema = z
       .xor([MessageSchema, z.null().nullable()])
       .exactOptional()
       .openapi({ description: 'The last non activity message' }),
+    last_message_at: z
+      .number()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Unix timestamp of the most recent public, non-activity message.' }),
     last_activity_at: z
       .number()
       .exactOptional()
@@ -1137,6 +1142,9 @@ const WebhookSchema = z
           'webwidget_triggered',
           'conversation_typing_on',
           'conversation_typing_off',
+          'article_created',
+          'article_updated',
+          'article_deleted',
         ]),
       )
       .exactOptional()
@@ -3012,6 +3020,16 @@ const InboxCreatePayloadSchema = z
       .openapi({ description: 'Enable CSAT survey.', example: true }),
     csat_config: z
       .object({
+        response_window_days: z
+          .int()
+          .min(1)
+          .default(14)
+          .exactOptional()
+          .openapi({
+            description:
+              'Number of elapsed days after the survey is sent during which responses and changes are accepted. Applies to outstanding surveys too.',
+            example: 1,
+          }),
         display_type: z
           .enum(['emoji', 'star'])
           .exactOptional()
@@ -3487,6 +3505,16 @@ const InboxUpdatePayloadSchema = z
       .openapi({ description: 'Enable CSAT survey.', example: true }),
     csat_config: z
       .object({
+        response_window_days: z
+          .int()
+          .min(1)
+          .default(14)
+          .exactOptional()
+          .openapi({
+            description:
+              'Number of elapsed days after the survey is sent during which responses and changes are accepted. Applies to outstanding surveys too.',
+            example: 1,
+          }),
         display_type: z
           .enum(['emoji', 'star'])
           .exactOptional()
@@ -3720,6 +3748,9 @@ const WebhookCreateUpdatePayloadSchema = z
           'webwidget_triggered',
           'conversation_typing_on',
           'conversation_typing_off',
+          'article_created',
+          'article_updated',
+          'article_deleted',
         ]),
       )
       .exactOptional()
@@ -5785,6 +5816,51 @@ const ContactSortParamParamsSchema = z
       },
       required: false,
       description: 'The attribute by which list should be sorted',
+    },
+  })
+
+const ConversationSortParamsSchema = z
+  .enum([
+    'last_activity_at_asc',
+    'last_activity_at_desc',
+    'last_message_at_desc',
+    'last_message_at_asc',
+    'created_at_asc',
+    'created_at_desc',
+    'priority_asc',
+    'priority_desc',
+    'waiting_since_asc',
+    'waiting_since_desc',
+    'priority_desc_created_at_asc',
+    'unread',
+  ])
+  .default('last_activity_at_desc')
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'sort_by',
+      in: 'query',
+      description:
+        'Order conversations before pagination. Last message sorting requires the account feature and places conversations without public messages last.',
+      schema: {
+        type: 'string',
+        default: 'last_activity_at_desc',
+        enum: [
+          'last_activity_at_asc',
+          'last_activity_at_desc',
+          'last_message_at_desc',
+          'last_message_at_asc',
+          'created_at_asc',
+          'created_at_desc',
+          'priority_asc',
+          'priority_desc',
+          'waiting_since_asc',
+          'waiting_since_desc',
+          'priority_desc_created_at_asc',
+          'unread',
+        ],
+      },
+      required: false,
     },
   })
 
@@ -9395,6 +9471,7 @@ export const getApiV1AccountsAccountIdConversationsRoute = createRoute({
             required: false,
           },
         }),
+      sort_by: ConversationSortParamsSchema,
       q: z
         .string()
         .exactOptional()
@@ -9552,46 +9629,7 @@ export const postApiV1AccountsAccountIdConversationsFilterRoute = createRoute({
         .openapi({
           param: { name: 'page', in: 'query', schema: { type: 'number' }, required: false },
         }),
-      sort_by: z
-        .enum([
-          'last_activity_at_asc',
-          'last_activity_at_desc',
-          'created_at_asc',
-          'created_at_desc',
-          'priority_asc',
-          'priority_desc',
-          'waiting_since_asc',
-          'waiting_since_desc',
-          'priority_desc_created_at_asc',
-          'unread',
-        ])
-        .default('last_activity_at_desc')
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'sort_by',
-            in: 'query',
-            description:
-              'Sort filtered conversations using the same options as the conversation list.',
-            schema: {
-              type: 'string',
-              default: 'last_activity_at_desc',
-              enum: [
-                'last_activity_at_asc',
-                'last_activity_at_desc',
-                'created_at_asc',
-                'created_at_desc',
-                'priority_asc',
-                'priority_desc',
-                'waiting_since_asc',
-                'waiting_since_desc',
-                'priority_desc_created_at_asc',
-                'unread',
-              ],
-            },
-            required: false,
-          },
-        }),
+      sort_by: ConversationSortParamsSchema,
     }),
     body: {
       content: {

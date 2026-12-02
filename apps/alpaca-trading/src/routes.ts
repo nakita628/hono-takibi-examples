@@ -1885,7 +1885,11 @@ const AddAssetToWatchlistRequestSchema = z
     symbol: z
       .string()
       .exactOptional()
-      .openapi({ description: 'the symbol name to add to the watchlist', example: 'AAPL' }),
+      .openapi({
+        description:
+          'the symbol name to add to the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.\n',
+        example: 'AAPL',
+      }),
   })
   .openapi({
     description: 'Request format used for appending an asset to an existing watchlist.',
@@ -2018,10 +2022,11 @@ const ExchangeSchema = z
     'CRXL',
     'ASCX',
     'INDEX',
+    '',
   ])
   .openapi({
     description:
-      'Represents the current exchanges Alpaca supports. List is currently:\n\nUS equities:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nCrypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nCrypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.',
+      'Represents the current exchanges Alpaca supports. List is currently:\n\nUS equities:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nCrypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nCrypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.\n\nCan be empty if not applicable (e.g., for options contracts in a watchlist)',
     example: 'NYSE',
     title: 'Exchange',
   })
@@ -2053,7 +2058,12 @@ const AssetsSchema = z
       }),
     exchange: ExchangeSchema,
     fractionable: z.boolean().openapi({ description: 'Asset is fractionable or not' }),
-    id: z.uuid().openapi({ description: 'Asset ID' }),
+    id: z
+      .uuid()
+      .openapi({
+        description:
+          'Asset ID. In a watchlist, an item with class `us_option` is an option contract and this is the contract ID; look it up with `GET /v2/options/contracts/{symbol_or_id}`.\n',
+      }),
     maintenance_margin_requirement: z
       .number()
       .exactOptional()
@@ -2495,8 +2505,9 @@ const CreateWatchlistRequestSchema = z
       .array(z.string())
       .exactOptional()
       .openapi({
-        description: 'List of asset symbols to include in the watchlist.',
-        example: ['AAPL', 'TSLA'],
+        description:
+          'List of asset symbols to include in the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.\n',
+        example: ['AAPL', 'TSLA', 'AAPL250620C00100000'],
       }),
   })
   .openapi({
@@ -4597,7 +4608,7 @@ const UpdateWatchlistRequestSchema = z
           .exactOptional()
           .openapi({
             description:
-              'List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list.',
+              'List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.\n',
           }),
       })
       .openapi({ required: [] }),
@@ -4648,7 +4659,7 @@ const WatchlistSchema = z
   })
   .openapi({
     description:
-      "The watchlist API provides CRUD operation for the account's watchlist. An account can have multiple watchlists and each is uniquely identified by id but can also be addressed by user-defined name. Each watchlist is an ordered list of assets.\n",
+      'The watchlist API provides CRUD operation for the account\'s watchlist. An account can have multiple watchlists and each is uniquely identified by id but can also be addressed by user-defined name. Each watchlist is an ordered list of assets and option contracts.\n\nAn option contract item has class `us_option`, its contract ID as `id`, and an empty `exchange`. Only `symbol`, `name`, `status` and `tradable` describe the contract; the other asset fields are either omitted or returned with placeholder values (`false`, `0`, `"0"` or `[]`) and do not apply to options. Expired contracts are left out of the list.\n',
     examples: [
       {
         account_id: 'abe25343-a7ba-4255-bdeb-f7e013e9ee5d',
@@ -4664,6 +4675,22 @@ const WatchlistSchema = z
             shortable: true,
             status: 'active',
             symbol: 'TSLA',
+            tradable: true,
+          },
+          {
+            attributes: [],
+            class: 'us_option',
+            exchange: '',
+            fractionable: false,
+            id: '98359ef7-5124-49f3-85ea-5cf02df6defa',
+            maintenance_margin_requirement: 0,
+            margin_requirement_long: '0',
+            margin_requirement_short: '0',
+            marginable: false,
+            name: 'AAPL Jun 20 2025 100 Call',
+            shortable: false,
+            status: 'active',
+            symbol: 'AAPL250620C00100000',
             tradable: true,
           },
         ],
@@ -9242,6 +9269,23 @@ export const postV2WatchlistsRoute = createRoute({
       description: 'Successful response',
       content: { 'application/json': { schema: WatchlistSchema } },
     },
+    422: {
+      description:
+        'Invalid Parameters.\n\nThe name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
+    },
   },
 })
 
@@ -9303,6 +9347,23 @@ export const putV2WatchlistsWatchlistIdRoute = createRoute({
       description: 'Successful response',
       content: { 'application/json': { schema: WatchlistSchema } },
     },
+    422: {
+      description:
+        'Invalid Parameters.\n\nThe name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
+    },
   },
 })
 
@@ -9333,6 +9394,23 @@ export const postV2WatchlistsWatchlistIdRoute = createRoute({
     200: {
       description: 'Successful response',
       content: { 'application/json': { schema: WatchlistSchema } },
+    },
+    422: {
+      description:
+        'Invalid Parameters.\n\nThe symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
     },
   },
 })
@@ -9386,7 +9464,8 @@ export const deleteV2WatchlistsWatchlistIdSymbolRoute = createRoute({
         .string()
         .openapi({
           param: {
-            description: 'symbol name to remove from the watchlist content',
+            description:
+              'symbol name to remove from the watchlist content. For an option contract, use its OCC symbol, contract ID or name.',
             in: 'path',
             name: 'symbol',
             required: true,
@@ -9462,6 +9541,23 @@ export const putV2WatchlistsByNameRoute = createRoute({
       description: 'Successful response',
       content: { 'application/json': { schema: WatchlistSchema } },
     },
+    422: {
+      description:
+        'Invalid Parameters.\n\nThe name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
+    },
   },
 })
 
@@ -9492,6 +9588,23 @@ export const postV2WatchlistsByNameRoute = createRoute({
     200: {
       description: 'Successful response',
       content: { 'application/json': { schema: WatchlistSchema } },
+    },
+    422: {
+      description:
+        'Invalid Parameters.\n\nThe symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
     },
   },
 })

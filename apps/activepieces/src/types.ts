@@ -4,13 +4,13 @@ type FlowRun = {
   updated: string
   projectId: string
   flowId: string
-  parentRunId?: string | undefined
+  parentRunId?: string
   failParentOnFailure: boolean
-  triggeredBy?: string | undefined
-  tags?: string[] | undefined
+  triggeredBy?: string
+  tags?: string[]
   flowVersionId: string
-  flowVersion?: { displayName?: string | undefined } | undefined
-  logsFileId?: (string | null) | undefined
+  flowVersion?: { displayName?: string }
+  logsFileId?: string | null
   status:
     | 'FAILED'
     | 'QUOTA_EXCEEDED'
@@ -23,28 +23,28 @@ type FlowRun = {
     | 'TIMEOUT'
     | 'CANCELED'
     | 'LOG_SIZE_EXCEEDED'
-  startTime?: (string | null) | undefined
-  finishTime?: (string | null) | undefined
+  startTime?: string | null
+  finishTime?: string | null
   environment: 'PRODUCTION' | 'TESTING'
-  steps?: ({ [key: string]: any } | null) | undefined
-  failedStep?: { name: string; displayName: string } | undefined
-  stepNameToTest?: string | undefined
-  archivedAt?: (string | null) | undefined
-  stepsCount?: number | undefined
+  steps?: { [key: string]: any } | null
+  failedStep?: { name: string; displayName: string }
+  stepNameToTest?: string
+  archivedAt?: string | null
+  stepsCount?: number
 }
 type User = {
   id: string
   email: string
   firstName: string
   status: 'ACTIVE' | 'INACTIVE'
-  externalId?: (string | null) | undefined
-  platformId?: (string | null) | undefined
+  externalId?: string | null
+  platformId?: string | null
   platformRole: 'ADMIN' | 'MEMBER' | 'OPERATOR'
   lastName: string
   created: string
   updated: string
-  lastActiveDate?: (string | null) | undefined
-  imageUrl?: (string | null) | undefined
+  lastActiveDate?: string | null
+  imageUrl?: string | null
 }
 type AppConnection = {
   id: string
@@ -62,13 +62,13 @@ type AppConnection = {
     | 'NO_AUTH'
   pieceName: string
   projectIds: string[]
-  platformId?: (string | null) | undefined
+  platformId?: string | null
   scope: 'PROJECT' | 'PLATFORM'
   status: 'ACTIVE' | 'MISSING' | 'ERROR'
-  ownerId?: (string | null) | undefined
-  owner?: (User | null) | undefined
-  metadata?: ({ [key: string]: any } | null) | undefined
-  flowIds?: (string[] | null) | undefined
+  ownerId?: string | null
+  owner?: User | null
+  metadata?: { [key: string]: any } | null
+  flowIds?: string[] | null
   pieceVersion: string
   preSelectForNewProjects: boolean
   usingSecretManager: boolean
@@ -80,9 +80,9 @@ type Variable = {
   name: string
   projectId: string
   platformId: string
-  ownerId?: (string | null) | undefined
-  owner?: (User | null) | undefined
-  metadata?: ({ [key: string]: any } | null) | undefined
+  ownerId?: string | null
+  owner?: User | null
+  metadata?: { [key: string]: any } | null
 }
 type UserInvitation = {
   id: string
@@ -92,21 +92,19 @@ type UserInvitation = {
   status: 'PENDING' | 'ACCEPTED'
   type: 'PLATFORM' | 'PROJECT'
   platformId: string
-  platformRole?: ('ADMIN' | 'MEMBER' | 'OPERATOR' | null) | undefined
-  projectId?: (string | null) | undefined
-  projectRoleId?: (string | null) | undefined
-  projectRole?:
-    | ({
-        id: string
-        created: string
-        updated: string
-        name: string
-        permissions: string[]
-        platformId?: (string | null) | undefined
-        type: string
-        userCount?: number | undefined
-      } | null)
-    | undefined
+  platformRole?: 'ADMIN' | 'MEMBER' | 'OPERATOR' | null
+  projectId?: string | null
+  projectRoleId?: string | null
+  projectRole?: {
+    id: string
+    created: string
+    updated: string
+    name: string
+    permissions: string[]
+    platformId?: string | null
+    type: string
+    userCount?: number
+  } | null
 }
 type Project = {
   id: string
@@ -115,7 +113,7 @@ type Project = {
   ownerId: string
   displayName: string
   platformId: string
-  maxConcurrentJobs?: (number | null) | undefined
+  maxConcurrentJobs?: number | null
   type: 'TEAM' | 'PERSONAL'
   icon: {
     color:
@@ -132,10 +130,10 @@ type Project = {
       | 'LAVENDER'
       | 'DEEP_ORANGE'
   }
-  externalId?: (string | null) | undefined
+  externalId?: string | null
   releasesEnabled: boolean
-  metadata?: ({ [key: string]: any } | null) | undefined
-  poolId?: (string | null) | undefined
+  metadata?: { [key: string]: any } | null
+  poolId?: string | null
   plan: {
     id: string
     created: string
@@ -164,13 +162,13 @@ type ProjectRelease = {
   updated: string
   projectId: string
   name: string
-  description?: (string | null) | undefined
-  importedBy?: (string | null) | undefined
+  description?: string | null
+  importedBy?: string | null
   fileId: string
   type: 'GIT' | 'PROJECT' | 'ROLLBACK'
-  importedByUser?: User | undefined
+  importedByUser?: User
 }
-type EmbeddingInputInput = { allowedEmbedOrigins: string[] }
+type EmbeddingInput = { allowedEmbedOrigins: string[] }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -218,14 +216,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           updated: string
           projectId: string
           externalId: string
-          ownerId?: (string | null) | undefined
-          folderId?: (string | null) | undefined
+          ownerId?: string | null
+          folderId?: string | null
           status: 'ENABLED' | 'DISABLED'
-          publishedVersionId?: (string | null) | undefined
-          metadata?: ({ [key: string]: any } | null) | undefined
+          publishedVersionId?: string | null
+          metadata?: { [key: string]: any } | null
           operationStatus: 'NONE' | 'DELETING' | 'ENABLING' | 'DISABLING'
-          timeSavedPerRun?: (number | null) | undefined
-          templateId?: (string | null) | undefined
+          timeSavedPerRun?: number | null
+          templateId?: string | null
           version: {
             id: string
             created: string
@@ -237,24 +235,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   name: string
                   valid: boolean
                   displayName: string
-                  nextAction?: any | undefined
+                  nextAction?: any
                   lastUpdatedDate: string
                   type: 'PIECE_TRIGGER'
                   settings: {
-                    sampleData?:
-                      | {
-                          sampleDataFileId?: string | undefined
-                          sampleDataInputFileId?: string | undefined
-                          lastTestDate?: string | undefined
-                        }
-                      | undefined
-                    propertySettings: {
-                      [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any | undefined }
+                    sampleData?: {
+                      sampleDataFileId?: string
+                      sampleDataInputFileId?: string
+                      lastTestDate?: string
                     }
-                    customLogoUrl?: string | undefined
+                    propertySettings: {
+                      [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any }
+                    }
+                    customLogoUrl?: string
                     pieceName: string
                     pieceVersion: string
-                    triggerName?: string | undefined
+                    triggerName?: string
                     input: { [key: string]: any }
                   }
                 }
@@ -262,22 +258,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   name: string
                   valid: boolean
                   displayName: string
-                  nextAction?: any | undefined
+                  nextAction?: any
                   lastUpdatedDate: string
                   type: 'EMPTY'
                   settings: any
                 }
-            updatedBy?: (string | null) | undefined
+            updatedBy?: string | null
             valid: boolean
-            schemaVersion?: (string | null) | undefined
+            schemaVersion?: string | null
             agentIds: string[]
             state: 'LOCKED' | 'DRAFT'
             connectionIds: string[]
-            backupFiles?: ({ [key: string]: string } | null) | undefined
+            backupFiles?: { [key: string]: string } | null
             notes: {
               id: string
               content: string
-              ownerId?: (string | null) | undefined
+              ownerId?: string | null
               color: 'orange' | 'red' | 'green' | 'blue' | 'purple' | 'yellow'
               position: { x: number; y: number }
               size: { width: number; height: number }
@@ -285,13 +281,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               updatedAt: string
             }[]
           }
-          triggerSource?:
-            | {
-                schedule?:
-                  | ({ type: 'CRON_EXPRESSION'; cronExpression: string; timezone: string } | null)
-                  | undefined
-              }
-            | undefined
+          triggerSource?: {
+            schedule?: { type: 'CRON_EXPRESSION'; cronExpression: string; timezone: string } | null
+          }
         }
         outputFormat: 'json'
         status: 201
@@ -318,14 +310,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             updated: string
             projectId: string
             externalId: string
-            ownerId?: (string | null) | undefined
-            folderId?: (string | null) | undefined
+            ownerId?: string | null
+            folderId?: string | null
             status: 'ENABLED' | 'DISABLED'
-            publishedVersionId?: (string | null) | undefined
-            metadata?: ({ [key: string]: any } | null) | undefined
+            publishedVersionId?: string | null
+            metadata?: { [key: string]: any } | null
             operationStatus: 'NONE' | 'DELETING' | 'ENABLING' | 'DISABLING'
-            timeSavedPerRun?: (number | null) | undefined
-            templateId?: (string | null) | undefined
+            timeSavedPerRun?: number | null
+            templateId?: string | null
             version: {
               id: string
               created: string
@@ -337,24 +329,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     name: string
                     valid: boolean
                     displayName: string
-                    nextAction?: any | undefined
+                    nextAction?: any
                     lastUpdatedDate: string
                     type: 'PIECE_TRIGGER'
                     settings: {
-                      sampleData?:
-                        | {
-                            sampleDataFileId?: string | undefined
-                            sampleDataInputFileId?: string | undefined
-                            lastTestDate?: string | undefined
-                          }
-                        | undefined
-                      propertySettings: {
-                        [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any | undefined }
+                      sampleData?: {
+                        sampleDataFileId?: string
+                        sampleDataInputFileId?: string
+                        lastTestDate?: string
                       }
-                      customLogoUrl?: string | undefined
+                      propertySettings: {
+                        [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any }
+                      }
+                      customLogoUrl?: string
                       pieceName: string
                       pieceVersion: string
-                      triggerName?: string | undefined
+                      triggerName?: string
                       input: { [key: string]: any }
                     }
                   }
@@ -362,22 +352,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     name: string
                     valid: boolean
                     displayName: string
-                    nextAction?: any | undefined
+                    nextAction?: any
                     lastUpdatedDate: string
                     type: 'EMPTY'
                     settings: any
                   }
-              updatedBy?: (string | null) | undefined
+              updatedBy?: string | null
               valid: boolean
-              schemaVersion?: (string | null) | undefined
+              schemaVersion?: string | null
               agentIds: string[]
               state: 'LOCKED' | 'DRAFT'
               connectionIds: string[]
-              backupFiles?: ({ [key: string]: string } | null) | undefined
+              backupFiles?: { [key: string]: string } | null
               notes: {
                 id: string
                 content: string
-                ownerId?: (string | null) | undefined
+                ownerId?: string | null
                 color: 'orange' | 'red' | 'green' | 'blue' | 'purple' | 'yellow'
                 position: { x: number; y: number }
                 size: { width: number; height: number }
@@ -385,16 +375,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 updatedAt: string
               }[]
             }
-            triggerSource?:
-              | {
-                  schedule?:
-                    | ({ type: 'CRON_EXPRESSION'; cronExpression: string; timezone: string } | null)
-                    | undefined
-                }
-              | undefined
+            triggerSource?: {
+              schedule?: {
+                type: 'CRON_EXPRESSION'
+                cronExpression: string
+                timezone: string
+              } | null
+            }
           }[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -840,14 +830,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           updated: string
           projectId: string
           externalId: string
-          ownerId?: (string | null) | undefined
-          folderId?: (string | null) | undefined
+          ownerId?: string | null
+          folderId?: string | null
           status: 'ENABLED' | 'DISABLED'
-          publishedVersionId?: (string | null) | undefined
-          metadata?: ({ [key: string]: any } | null) | undefined
+          publishedVersionId?: string | null
+          metadata?: { [key: string]: any } | null
           operationStatus: 'NONE' | 'DELETING' | 'ENABLING' | 'DISABLING'
-          timeSavedPerRun?: (number | null) | undefined
-          templateId?: (string | null) | undefined
+          timeSavedPerRun?: number | null
+          templateId?: string | null
           version: {
             id: string
             created: string
@@ -859,24 +849,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   name: string
                   valid: boolean
                   displayName: string
-                  nextAction?: any | undefined
+                  nextAction?: any
                   lastUpdatedDate: string
                   type: 'PIECE_TRIGGER'
                   settings: {
-                    sampleData?:
-                      | {
-                          sampleDataFileId?: string | undefined
-                          sampleDataInputFileId?: string | undefined
-                          lastTestDate?: string | undefined
-                        }
-                      | undefined
-                    propertySettings: {
-                      [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any | undefined }
+                    sampleData?: {
+                      sampleDataFileId?: string
+                      sampleDataInputFileId?: string
+                      lastTestDate?: string
                     }
-                    customLogoUrl?: string | undefined
+                    propertySettings: {
+                      [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any }
+                    }
+                    customLogoUrl?: string
                     pieceName: string
                     pieceVersion: string
-                    triggerName?: string | undefined
+                    triggerName?: string
                     input: { [key: string]: any }
                   }
                 }
@@ -884,22 +872,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   name: string
                   valid: boolean
                   displayName: string
-                  nextAction?: any | undefined
+                  nextAction?: any
                   lastUpdatedDate: string
                   type: 'EMPTY'
                   settings: any
                 }
-            updatedBy?: (string | null) | undefined
+            updatedBy?: string | null
             valid: boolean
-            schemaVersion?: (string | null) | undefined
+            schemaVersion?: string | null
             agentIds: string[]
             state: 'LOCKED' | 'DRAFT'
             connectionIds: string[]
-            backupFiles?: ({ [key: string]: string } | null) | undefined
+            backupFiles?: { [key: string]: string } | null
             notes: {
               id: string
               content: string
-              ownerId?: (string | null) | undefined
+              ownerId?: string | null
               color: 'orange' | 'red' | 'green' | 'blue' | 'purple' | 'yellow'
               position: { x: number; y: number }
               size: { width: number; height: number }
@@ -907,13 +895,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               updatedAt: string
             }[]
           }
-          triggerSource?:
-            | {
-                schedule?:
-                  | ({ type: 'CRON_EXPRESSION'; cronExpression: string; timezone: string } | null)
-                  | undefined
-              }
-            | undefined
+          triggerSource?: {
+            schedule?: { type: 'CRON_EXPRESSION'; cronExpression: string; timezone: string } | null
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -929,84 +913,74 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           type: 'OFFICIAL' | 'SHARED' | 'CUSTOM'
           summary: string
           description: string
-          tags: { title: string; color: string; icon?: string | undefined }[]
-          blogUrl?: (string | null) | undefined
-          metadata?: ({ [key: string]: any } | null) | undefined
+          tags: { title: string; color: string; icon?: string }[]
+          blogUrl?: string | null
+          metadata?: { [key: string]: any } | null
           author: string
           categories: string[]
           pieces: string[]
-          flows?:
-            | {
-                displayName: string
-                trigger:
-                  | {
-                      name: string
-                      valid: boolean
-                      displayName: string
-                      nextAction?: any | undefined
-                      lastUpdatedDate: string
-                      type: 'PIECE_TRIGGER'
-                      settings: {
-                        sampleData?:
-                          | {
-                              sampleDataFileId?: string | undefined
-                              sampleDataInputFileId?: string | undefined
-                              lastTestDate?: string | undefined
-                            }
-                          | undefined
-                        propertySettings: {
-                          [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any | undefined }
-                        }
-                        customLogoUrl?: string | undefined
-                        pieceName: string
-                        pieceVersion: string
-                        triggerName?: string | undefined
-                        input: { [key: string]: any }
-                      }
-                    }
-                  | {
-                      name: string
-                      valid: boolean
-                      displayName: string
-                      nextAction?: any | undefined
-                      lastUpdatedDate: string
-                      type: 'EMPTY'
-                      settings: any
-                    }
-                valid: boolean
-                schemaVersion?: (string | null) | undefined
-                description?: string | undefined
-                notes?:
-                  | {
-                      id: string
-                      content: string
-                      ownerId?: (string | null) | undefined
-                      color: 'orange' | 'red' | 'green' | 'blue' | 'purple' | 'yellow'
-                      position: { x: number; y: number }
-                      size: { width: number; height: number }
-                      createdAt: string
-                      updatedAt: string
-                    }[]
-                  | undefined
-              }[]
-            | undefined
-          tables?:
-            | {
-                name: string
-                externalId: string
-                fields: {
+          flows?: {
+            displayName: string
+            trigger:
+              | {
                   name: string
-                  type: string
-                  data?: ({ options: { value: string }[] } | null) | undefined
-                  externalId: string
-                }[]
-                status?: (string | null) | undefined
-                trigger?: (string | null) | undefined
-                data?:
-                  | ({ type: 'CSV'; rows: { fieldId: string; value: string }[][] } | null)
-                  | undefined
-              }[]
-            | undefined
+                  valid: boolean
+                  displayName: string
+                  nextAction?: any
+                  lastUpdatedDate: string
+                  type: 'PIECE_TRIGGER'
+                  settings: {
+                    sampleData?: {
+                      sampleDataFileId?: string
+                      sampleDataInputFileId?: string
+                      lastTestDate?: string
+                    }
+                    propertySettings: {
+                      [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any }
+                    }
+                    customLogoUrl?: string
+                    pieceName: string
+                    pieceVersion: string
+                    triggerName?: string
+                    input: { [key: string]: any }
+                  }
+                }
+              | {
+                  name: string
+                  valid: boolean
+                  displayName: string
+                  nextAction?: any
+                  lastUpdatedDate: string
+                  type: 'EMPTY'
+                  settings: any
+                }
+            valid: boolean
+            schemaVersion?: string | null
+            description?: string
+            notes?: {
+              id: string
+              content: string
+              ownerId?: string | null
+              color: 'orange' | 'red' | 'green' | 'blue' | 'purple' | 'yellow'
+              position: { x: number; y: number }
+              size: { width: number; height: number }
+              createdAt: string
+              updatedAt: string
+            }[]
+          }[]
+          tables?: {
+            name: string
+            externalId: string
+            fields: {
+              name: string
+              type: string
+              data?: { options: { value: string }[] } | null
+              externalId: string
+            }[]
+            status?: string | null
+            trigger?: string | null
+            data?: { type: 'CSV'; rows: { fieldId: string; value: string }[][] } | null
+          }[]
           status: 'PUBLISHED' | 'ARCHIVED'
         }
         outputFormat: 'json'
@@ -1064,13 +1038,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             updated: string
             projectId: string
             flowId: string
-            parentRunId?: string | undefined
+            parentRunId?: string
             failParentOnFailure: boolean
-            triggeredBy?: string | undefined
-            tags?: string[] | undefined
+            triggeredBy?: string
+            tags?: string[]
             flowVersionId: string
-            flowVersion?: { displayName?: string | undefined } | undefined
-            logsFileId?: (string | null) | undefined
+            flowVersion?: { displayName?: string }
+            logsFileId?: string | null
             status:
               | 'FAILED'
               | 'QUOTA_EXCEEDED'
@@ -1083,16 +1057,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'TIMEOUT'
               | 'CANCELED'
               | 'LOG_SIZE_EXCEEDED'
-            startTime?: (string | null) | undefined
-            finishTime?: (string | null) | undefined
+            startTime?: string | null
+            finishTime?: string | null
             environment: 'PRODUCTION' | 'TESTING'
-            failedStep?: { name: string; displayName: string } | undefined
-            stepNameToTest?: string | undefined
-            archivedAt?: (string | null) | undefined
-            stepsCount?: number | undefined
+            failedStep?: { name: string; displayName: string }
+            stepNameToTest?: string
+            archivedAt?: string | null
+            stepsCount?: number
           }[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -1275,11 +1249,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             limit?: unknown
           }
         }
-        output: {
-          data: AppConnection[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
-        }
+        output: { data: AppConnection[]; next?: string | null; previous?: string | null }
         outputFormat: 'json'
         status: 200
       }
@@ -1308,8 +1278,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: { query: { projectId: string } }
         output: {
           data: { firstName: string; lastName: string; email: string }[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -1339,7 +1309,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             props?: { [key: string]: any }
           }
         }
-        output: { authorizationUrl: string; codeVerifier?: string | undefined }
+        output: { authorizationUrl: string; codeVerifier?: string }
         outputFormat: 'json'
         status: 200
       }
@@ -1361,11 +1331,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $get: {
         input: { query: { projectId: string; cursor?: string; limit?: unknown; name?: string } }
-        output: {
-          data: Variable[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
-        }
+        output: { data: Variable[]; next?: string | null; previous?: string | null }
         outputFormat: 'json'
         status: 200
       }
@@ -1387,17 +1353,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { id: string } }
         output: {
-          federatedAuthProviders?: ({ saml?: ({} | null) | undefined } | null) | undefined
+          federatedAuthProviders?: { saml?: {} | null } | null
           plan: {
-            plan?: (string | null) | undefined
+            plan?: string | null
             includedAiCredits: number
-            lastFreeAiCreditsRenewalDate?: (string | null) | undefined
+            lastFreeAiCreditsRenewalDate?: string | null
             tablesEnabled: boolean
             eventStreamingEnabled: boolean
             aiCreditsAutoTopUpState: 'enabled' | 'disabled'
-            aiCreditsAutoTopUpThreshold?: (number | null) | undefined
-            aiCreditsAutoTopUpCreditsToAdd?: (number | null) | undefined
-            maxAutoTopUpCreditsMonthly?: (number | null) | undefined
+            aiCreditsAutoTopUpThreshold?: number | null
+            aiCreditsAutoTopUpCreditsToAdd?: number | null
+            maxAutoTopUpCreditsMonthly?: number | null
             environmentsEnabled: boolean
             analyticsEnabled: boolean
             showPoweredBy: boolean
@@ -1417,30 +1383,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             ssoEnabled: boolean
             secretManagersEnabled: boolean
             scimEnabled: boolean
-            licenseKey?: (string | null) | undefined
-            licenseExpiresAt?: (string | null) | undefined
-            stripeCustomerId?: (string | null) | undefined
-            stripeSubscriptionId?: (string | null) | undefined
-            stripeSubscriptionStatus?: (string | null) | undefined
-            stripeSubscriptionStartDate?: (number | null) | undefined
-            stripeSubscriptionEndDate?: (number | null) | undefined
-            stripeSubscriptionCancelDate?: (number | null) | undefined
-            projectsLimit?: (number | null) | undefined
-            activeFlowsLimit?: (number | null) | undefined
-            dedicatedWorkers?: ({ trustedEnvironment: boolean } | null) | undefined
+            licenseKey?: string | null
+            licenseExpiresAt?: string | null
+            stripeCustomerId?: string | null
+            stripeSubscriptionId?: string | null
+            stripeSubscriptionStatus?: string | null
+            stripeSubscriptionStartDate?: number | null
+            stripeSubscriptionEndDate?: number | null
+            stripeSubscriptionCancelDate?: number | null
+            projectsLimit?: number | null
+            activeFlowsLimit?: number | null
+            dedicatedWorkers?: { trustedEnvironment: boolean } | null
             canary: boolean
             customDomainsEnabled: boolean
-            workerGroupId?: (string | null) | undefined
+            workerGroupId?: string | null
           }
-          usage?:
-            | {
-                totalAiCreditsUsed: number
-                totalAiCreditsUsedThisMonth: number
-                aiCreditsRemaining: number
-                aiCreditsLimit: number
-                activeFlows: number
-              }
-            | undefined
+          usage?: {
+            totalAiCreditsUsed: number
+            totalAiCreditsUsedThisMonth: number
+            aiCreditsRemaining: number
+            aiCreditsLimit: number
+            activeFlows: number
+          }
           id: string
           created: string
           updated: string
@@ -1457,14 +1421,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           enforceAllowedAuthDomains: boolean
           allowedAuthDomains: string[]
           allowedEmbedOrigins: string[]
-          ssoDomain?: (string | null) | undefined
-          ssoDomainVerification?:
-            | ({
-                status: 'PENDING_VERIFICATION' | 'VERIFIED'
-                record: { type: 'TXT'; name: string; value: string }
-                createdAt: string
-              } | null)
-            | undefined
+          ssoDomain?: string | null
+          ssoDomainVerification?: {
+            status: 'PENDING_VERIFICATION' | 'VERIFIED'
+            record: { type: 'TXT'; name: string; value: string }
+            createdAt: string
+          } | null
           emailAuthEnabled: boolean
           pinnedPieces: string[]
         }
@@ -1542,11 +1504,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/users': {
       $get: {
         input: { query: { cursor?: string; limit?: unknown; externalId?: string } }
-        output: {
-          data: User[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
-        }
+        output: { data: User[]; next?: string | null; previous?: string | null }
         outputFormat: 'json'
         status: 200
       }
@@ -1573,14 +1531,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           email: string
           firstName: string
           status: 'ACTIVE' | 'INACTIVE'
-          externalId?: (string | null) | undefined
-          platformId?: (string | null) | undefined
+          externalId?: string | null
+          platformId?: string | null
           platformRole: 'ADMIN' | 'MEMBER' | 'OPERATOR'
           lastName: string
           created: string
           updated: string
-          lastActiveDate?: (string | null) | undefined
-          imageUrl?: (string | null) | undefined
+          lastActiveDate?: string | null
+          imageUrl?: string | null
           badges: { name: string; created: string }[]
         }
         outputFormat: 'json'
@@ -1603,22 +1561,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           status: 'PENDING' | 'ACCEPTED'
           type: 'PLATFORM' | 'PROJECT'
           platformId: string
-          platformRole?: ('ADMIN' | 'MEMBER' | 'OPERATOR' | null) | undefined
-          projectId?: (string | null) | undefined
-          projectRoleId?: (string | null) | undefined
-          projectRole?:
-            | ({
-                id: string
-                created: string
-                updated: string
-                name: string
-                permissions: string[]
-                platformId?: (string | null) | undefined
-                type: string
-                userCount?: number | undefined
-              } | null)
-            | undefined
-          link?: string | undefined
+          platformRole?: 'ADMIN' | 'MEMBER' | 'OPERATOR' | null
+          projectId?: string | null
+          projectRoleId?: string | null
+          projectRole?: {
+            id: string
+            created: string
+            updated: string
+            name: string
+            permissions: string[]
+            platformId?: string | null
+            type: string
+            userCount?: number
+          } | null
+          link?: string
         }
         outputFormat: 'json'
         status: 201
@@ -1633,11 +1589,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status?: 'PENDING' | 'ACCEPTED'
           }
         }
-        output: {
-          data: UserInvitation[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
-        }
+        output: { data: UserInvitation[]; next?: string | null; previous?: string | null }
         outputFormat: 'json'
         status: 200
       }
@@ -1678,11 +1630,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           created: string
           updated: string
           name: string
-          folderId?: (string | null) | undefined
+          folderId?: string | null
           projectId: string
           externalId: string
-          status?: ('ENABLED' | 'DISABLED' | null) | undefined
-          trigger?: ('ON_NEW_RECORD' | 'ON_UPDATE_RECORD' | null) | undefined
+          status?: 'ENABLED' | 'DISABLED' | null
+          trigger?: 'ON_NEW_RECORD' | 'ON_UPDATE_RECORD' | null
         }
         outputFormat: 'json'
         status: 200
@@ -1707,14 +1659,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             created: string
             updated: string
             name: string
-            folderId?: (string | null) | undefined
+            folderId?: string | null
             projectId: string
             externalId: string
-            status?: ('ENABLED' | 'DISABLED' | null) | undefined
-            trigger?: ('ON_NEW_RECORD' | 'ON_UPDATE_RECORD' | null) | undefined
+            status?: 'ENABLED' | 'DISABLED' | null
+            trigger?: 'ON_NEW_RECORD' | 'ON_UPDATE_RECORD' | null
           }[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -1729,84 +1681,74 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           type: 'OFFICIAL' | 'SHARED' | 'CUSTOM'
           summary: string
           description: string
-          tags: { title: string; color: string; icon?: string | undefined }[]
-          blogUrl?: (string | null) | undefined
-          metadata?: ({ [key: string]: any } | null) | undefined
+          tags: { title: string; color: string; icon?: string }[]
+          blogUrl?: string | null
+          metadata?: { [key: string]: any } | null
           author: string
           categories: string[]
           pieces: string[]
-          flows?:
-            | {
-                displayName: string
-                trigger:
-                  | {
-                      name: string
-                      valid: boolean
-                      displayName: string
-                      nextAction?: any | undefined
-                      lastUpdatedDate: string
-                      type: 'PIECE_TRIGGER'
-                      settings: {
-                        sampleData?:
-                          | {
-                              sampleDataFileId?: string | undefined
-                              sampleDataInputFileId?: string | undefined
-                              lastTestDate?: string | undefined
-                            }
-                          | undefined
-                        propertySettings: {
-                          [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any | undefined }
-                        }
-                        customLogoUrl?: string | undefined
-                        pieceName: string
-                        pieceVersion: string
-                        triggerName?: string | undefined
-                        input: { [key: string]: any }
-                      }
-                    }
-                  | {
-                      name: string
-                      valid: boolean
-                      displayName: string
-                      nextAction?: any | undefined
-                      lastUpdatedDate: string
-                      type: 'EMPTY'
-                      settings: any
-                    }
-                valid: boolean
-                schemaVersion?: (string | null) | undefined
-                description?: string | undefined
-                notes?:
-                  | {
-                      id: string
-                      content: string
-                      ownerId?: (string | null) | undefined
-                      color: 'orange' | 'red' | 'green' | 'blue' | 'purple' | 'yellow'
-                      position: { x: number; y: number }
-                      size: { width: number; height: number }
-                      createdAt: string
-                      updatedAt: string
-                    }[]
-                  | undefined
-              }[]
-            | undefined
-          tables?:
-            | {
-                name: string
-                externalId: string
-                fields: {
+          flows?: {
+            displayName: string
+            trigger:
+              | {
                   name: string
-                  type: string
-                  data?: ({ options: { value: string }[] } | null) | undefined
-                  externalId: string
-                }[]
-                status?: (string | null) | undefined
-                trigger?: (string | null) | undefined
-                data?:
-                  | ({ type: 'CSV'; rows: { fieldId: string; value: string }[][] } | null)
-                  | undefined
-              }[]
-            | undefined
+                  valid: boolean
+                  displayName: string
+                  nextAction?: any
+                  lastUpdatedDate: string
+                  type: 'PIECE_TRIGGER'
+                  settings: {
+                    sampleData?: {
+                      sampleDataFileId?: string
+                      sampleDataInputFileId?: string
+                      lastTestDate?: string
+                    }
+                    propertySettings: {
+                      [key: string]: { type: 'MANUAL' | 'DYNAMIC'; schema?: any }
+                    }
+                    customLogoUrl?: string
+                    pieceName: string
+                    pieceVersion: string
+                    triggerName?: string
+                    input: { [key: string]: any }
+                  }
+                }
+              | {
+                  name: string
+                  valid: boolean
+                  displayName: string
+                  nextAction?: any
+                  lastUpdatedDate: string
+                  type: 'EMPTY'
+                  settings: any
+                }
+            valid: boolean
+            schemaVersion?: string | null
+            description?: string
+            notes?: {
+              id: string
+              content: string
+              ownerId?: string | null
+              color: 'orange' | 'red' | 'green' | 'blue' | 'purple' | 'yellow'
+              position: { x: number; y: number }
+              size: { width: number; height: number }
+              createdAt: string
+              updatedAt: string
+            }[]
+          }[]
+          tables?: {
+            name: string
+            externalId: string
+            fields: {
+              name: string
+              type: string
+              data?: { options: { value: string }[] } | null
+              externalId: string
+            }[]
+            status?: string | null
+            trigger?: string | null
+            data?: { type: 'CSV'; rows: { fieldId: string; value: string }[][] } | null
+          }[]
           status: 'PUBLISHED' | 'ARCHIVED'
         }
         outputFormat: 'json'
@@ -1917,8 +1859,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               [key: string]: { updated: string; created: string; value: any; fieldName: string }
             }
           }[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -2201,11 +2143,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             types?: unknown
           }
         }
-        output: {
-          data: Project[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
-        }
+        output: { data: Project[]; next?: string | null; previous?: string | null }
         outputFormat: 'json'
         status: 200
       }
@@ -2267,14 +2205,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               updated: string
               name: string
               permissions: string[]
-              platformId?: (string | null) | undefined
+              platformId?: string | null
               type: string
-              userCount?: number | undefined
+              userCount?: number
             }
             project: { id: string; displayName: string }
           }[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -2402,8 +2340,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 projectId: string
               }
           )[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -2429,14 +2367,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               updated: string
               name: string
               permissions: string[]
-              platformId?: (string | null) | undefined
+              platformId?: string | null
               type: string
-              userCount?: number | undefined
+              userCount?: number
             }
             project: { id: string; displayName: string }
           }[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
+          next?: string | null
+          previous?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -2609,11 +2547,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             limit?: unknown
           }
         }
-        output: {
-          data: AppConnection[]
-          next?: (string | null) | undefined
-          previous?: (string | null) | undefined
-        }
+        output: { data: AppConnection[]; next?: string | null; previous?: string | null }
         outputFormat: 'json'
         status: 200
       }
@@ -2638,7 +2572,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/v1/embed-subdomain/allowed-embed-origins': {
       $post: {
-        input: { json: EmbeddingInputInput }
+        input: { json: EmbeddingInput }
         output: { allowedEmbedOrigins: string[] }
         outputFormat: 'json'
         status: 200
@@ -2761,37 +2695,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           aiSpecificModelsVisible: boolean
           defaultChatModel?:
             | (
-                | (
-                    | { type: 'tier'; tierId: string }
-                    | {
-                        type: 'model'
-                        provider:
-                          | 'openai'
-                          | 'openrouter'
-                          | 'anthropic'
-                          | 'azure'
-                          | 'google'
-                          | 'activepieces'
-                          | 'cloudflare-gateway'
-                          | 'custom'
-                          | 'bedrock'
-                          | 'vertex'
-                          | 'mistral'
-                          | 'xai'
-                          | 'deepseek'
-                          | 'zai'
-                          | 'qwen'
-                          | 'minimax'
-                          | 'moonshot'
-                          | 'meta'
-                          | 'nvidia'
-                        providerConfigId: string
-                        modelId: string
-                      }
-                  )
-                | null
+                | { type: 'tier'; tierId: string }
+                | {
+                    type: 'model'
+                    provider:
+                      | 'openai'
+                      | 'openrouter'
+                      | 'anthropic'
+                      | 'azure'
+                      | 'google'
+                      | 'activepieces'
+                      | 'cloudflare-gateway'
+                      | 'custom'
+                      | 'bedrock'
+                      | 'vertex'
+                      | 'mistral'
+                      | 'xai'
+                      | 'deepseek'
+                      | 'zai'
+                      | 'qwen'
+                      | 'minimax'
+                      | 'moonshot'
+                      | 'meta'
+                      | 'nvidia'
+                    providerConfigId: string
+                    modelId: string
+                  }
               )
-            | undefined
+            | null
         }
         outputFormat: 'json'
         status: 200
@@ -2829,17 +2760,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 apiKeyHeader: string
                 baseUrl: string
                 models: { modelId: string; modelName: string; modelType: 'image' | 'text' }[]
-                defaultHeaders?: { [key: string]: string } | undefined
-                apiStyle?: 'chat' | 'responses' | undefined
+                defaultHeaders?: { [key: string]: string }
+                apiStyle?: 'chat' | 'responses'
               }
             | {
                 accountId: string
                 gatewayId: string
                 models: { modelId: string; modelName: string; modelType: 'image' | 'text' }[]
-                vertexProject?: string | undefined
-                vertexRegion?: string | undefined
+                vertexProject?: string
+                vertexRegion?: string
               }
-            | { resourceName: string; apiVersion?: string | undefined }
+            | { resourceName: string; apiVersion?: string }
             | {
                 project: string
                 region: string
@@ -2874,20 +2805,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           id: string
           name: string
           type: 'image' | 'text'
-          metadata?:
-            | {
-                contextTokens?: number | undefined
-                maxOutputTokens?: number | undefined
-                releaseDate?: string | undefined
-                inputCostPerMillionTokens?: number | undefined
-                outputCostPerMillionTokens?: number | undefined
-                cacheReadCostPerMillionTokens?: number | undefined
-                cacheWriteCostPerMillionTokens?: number | undefined
-                supportsToolCalling?: boolean | undefined
-                supportsReasoning?: boolean | undefined
-                supportsVision?: boolean | undefined
-              }
-            | undefined
+          metadata?: {
+            contextTokens?: number
+            maxOutputTokens?: number
+            releaseDate?: string
+            inputCostPerMillionTokens?: number
+            outputCostPerMillionTokens?: number
+            cacheReadCostPerMillionTokens?: number
+            cacheWriteCostPerMillionTokens?: number
+            supportsToolCalling?: boolean
+            supportsReasoning?: boolean
+            supportsVision?: boolean
+          }
         }[]
         outputFormat: 'json'
         status: 200
@@ -2911,7 +2840,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             id: string
             name: string
             emoji: string
-            description?: (string | null) | undefined
+            description?: string | null
             isDefault: boolean
             isFast: boolean
             main: {
@@ -2938,20 +2867,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               modelId: string
               name: string
               keyName: string
-              metadata?:
-                | {
-                    contextTokens?: number | undefined
-                    maxOutputTokens?: number | undefined
-                    releaseDate?: string | undefined
-                    inputCostPerMillionTokens?: number | undefined
-                    outputCostPerMillionTokens?: number | undefined
-                    cacheReadCostPerMillionTokens?: number | undefined
-                    cacheWriteCostPerMillionTokens?: number | undefined
-                    supportsToolCalling?: boolean | undefined
-                    supportsReasoning?: boolean | undefined
-                    supportsVision?: boolean | undefined
-                  }
-                | undefined
+              metadata?: {
+                contextTokens?: number
+                maxOutputTokens?: number
+                releaseDate?: string
+                inputCostPerMillionTokens?: number
+                outputCostPerMillionTokens?: number
+                cacheReadCostPerMillionTokens?: number
+                cacheWriteCostPerMillionTokens?: number
+                supportsToolCalling?: boolean
+                supportsReasoning?: boolean
+                supportsVision?: boolean
+              }
             }
             fallbacks: {
               provider:
@@ -2977,71 +2904,65 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               modelId: string
               name: string
               keyName: string
-              metadata?:
-                | {
-                    contextTokens?: number | undefined
-                    maxOutputTokens?: number | undefined
-                    releaseDate?: string | undefined
-                    inputCostPerMillionTokens?: number | undefined
-                    outputCostPerMillionTokens?: number | undefined
-                    cacheReadCostPerMillionTokens?: number | undefined
-                    cacheWriteCostPerMillionTokens?: number | undefined
-                    supportsToolCalling?: boolean | undefined
-                    supportsReasoning?: boolean | undefined
-                    supportsVision?: boolean | undefined
-                  }
-                | undefined
+              metadata?: {
+                contextTokens?: number
+                maxOutputTokens?: number
+                releaseDate?: string
+                inputCostPerMillionTokens?: number
+                outputCostPerMillionTokens?: number
+                cacheReadCostPerMillionTokens?: number
+                cacheWriteCostPerMillionTokens?: number
+                supportsToolCalling?: boolean
+                supportsReasoning?: boolean
+                supportsVision?: boolean
+              }
             }[]
           }[]
-          credits?:
-            | ({
-                providerConfigId: string
-                defaultTierId: string
-                tiers: {
-                  id: string
-                  label: string
-                  model: {
-                    provider:
-                      | 'openai'
-                      | 'openrouter'
-                      | 'anthropic'
-                      | 'azure'
-                      | 'google'
-                      | 'activepieces'
-                      | 'cloudflare-gateway'
-                      | 'custom'
-                      | 'bedrock'
-                      | 'vertex'
-                      | 'mistral'
-                      | 'xai'
-                      | 'deepseek'
-                      | 'zai'
-                      | 'qwen'
-                      | 'minimax'
-                      | 'moonshot'
-                      | 'meta'
-                      | 'nvidia'
-                    modelId: string
-                    name: string
-                    keyName: string
-                    metadata?:
-                      | {
-                          contextTokens?: number | undefined
-                          maxOutputTokens?: number | undefined
-                          releaseDate?: string | undefined
-                          inputCostPerMillionTokens?: number | undefined
-                          outputCostPerMillionTokens?: number | undefined
-                          cacheReadCostPerMillionTokens?: number | undefined
-                          cacheWriteCostPerMillionTokens?: number | undefined
-                          supportsToolCalling?: boolean | undefined
-                          supportsReasoning?: boolean | undefined
-                          supportsVision?: boolean | undefined
-                        }
-                      | undefined
-                  }
-                }[]
-              } | null)
-            | undefined
+          credits?: {
+            providerConfigId: string
+            defaultTierId: string
+            tiers: {
+              id: string
+              label: string
+              model: {
+                provider:
+                  | 'openai'
+                  | 'openrouter'
+                  | 'anthropic'
+                  | 'azure'
+                  | 'google'
+                  | 'activepieces'
+                  | 'cloudflare-gateway'
+                  | 'custom'
+                  | 'bedrock'
+                  | 'vertex'
+                  | 'mistral'
+                  | 'xai'
+                  | 'deepseek'
+                  | 'zai'
+                  | 'qwen'
+                  | 'minimax'
+                  | 'moonshot'
+                  | 'meta'
+                  | 'nvidia'
+                modelId: string
+                name: string
+                keyName: string
+                metadata?: {
+                  contextTokens?: number
+                  maxOutputTokens?: number
+                  releaseDate?: string
+                  inputCostPerMillionTokens?: number
+                  outputCostPerMillionTokens?: number
+                  cacheReadCostPerMillionTokens?: number
+                  cacheWriteCostPerMillionTokens?: number
+                  supportsToolCalling?: boolean
+                  supportsReasoning?: boolean
+                  supportsVision?: boolean
+                }
+              }
+            }[]
+          } | null
           keys: {
             providerConfigId: string
             provider:
@@ -3069,55 +2990,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               id: string
               name: string
               type: 'image' | 'text'
-              metadata?:
-                | {
-                    contextTokens?: number | undefined
-                    maxOutputTokens?: number | undefined
-                    releaseDate?: string | undefined
-                    inputCostPerMillionTokens?: number | undefined
-                    outputCostPerMillionTokens?: number | undefined
-                    cacheReadCostPerMillionTokens?: number | undefined
-                    cacheWriteCostPerMillionTokens?: number | undefined
-                    supportsToolCalling?: boolean | undefined
-                    supportsReasoning?: boolean | undefined
-                    supportsVision?: boolean | undefined
-                  }
-                | undefined
+              metadata?: {
+                contextTokens?: number
+                maxOutputTokens?: number
+                releaseDate?: string
+                inputCostPerMillionTokens?: number
+                outputCostPerMillionTokens?: number
+                cacheReadCostPerMillionTokens?: number
+                cacheWriteCostPerMillionTokens?: number
+                supportsToolCalling?: boolean
+                supportsReasoning?: boolean
+                supportsVision?: boolean
+              }
             }[]
           }[]
           defaultChoice?:
             | (
-                | (
-                    | { type: 'tier'; tierId: string }
-                    | {
-                        type: 'model'
-                        provider:
-                          | 'openai'
-                          | 'openrouter'
-                          | 'anthropic'
-                          | 'azure'
-                          | 'google'
-                          | 'activepieces'
-                          | 'cloudflare-gateway'
-                          | 'custom'
-                          | 'bedrock'
-                          | 'vertex'
-                          | 'mistral'
-                          | 'xai'
-                          | 'deepseek'
-                          | 'zai'
-                          | 'qwen'
-                          | 'minimax'
-                          | 'moonshot'
-                          | 'meta'
-                          | 'nvidia'
-                        providerConfigId: string
-                        modelId: string
-                      }
-                  )
-                | null
+                | { type: 'tier'; tierId: string }
+                | {
+                    type: 'model'
+                    provider:
+                      | 'openai'
+                      | 'openrouter'
+                      | 'anthropic'
+                      | 'azure'
+                      | 'google'
+                      | 'activepieces'
+                      | 'cloudflare-gateway'
+                      | 'custom'
+                      | 'bedrock'
+                      | 'vertex'
+                      | 'mistral'
+                      | 'xai'
+                      | 'deepseek'
+                      | 'zai'
+                      | 'qwen'
+                      | 'minimax'
+                      | 'moonshot'
+                      | 'meta'
+                      | 'nvidia'
+                    providerConfigId: string
+                    modelId: string
+                  }
               )
-            | undefined
+            | null
           movedTiers: { [key: string]: string }
           specificModelsHidden: boolean
         }
@@ -3289,17 +3205,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 apiKeyHeader: string
                 baseUrl: string
                 models: { modelId: string; modelName: string; modelType: 'image' | 'text' }[]
-                defaultHeaders?: { [key: string]: string } | undefined
-                apiStyle?: 'chat' | 'responses' | undefined
+                defaultHeaders?: { [key: string]: string }
+                apiStyle?: 'chat' | 'responses'
               }
             | {
                 accountId: string
                 gatewayId: string
                 models: { modelId: string; modelName: string; modelType: 'image' | 'text' }[]
-                vertexProject?: string | undefined
-                vertexRegion?: string | undefined
+                vertexProject?: string
+                vertexRegion?: string
               }
-            | { resourceName: string; apiVersion?: string | undefined }
+            | { resourceName: string; apiVersion?: string }
             | {
                 project: string
                 region: string
@@ -3417,17 +3333,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 apiKeyHeader: string
                 baseUrl: string
                 models: { modelId: string; modelName: string; modelType: 'image' | 'text' }[]
-                defaultHeaders?: { [key: string]: string } | undefined
-                apiStyle?: 'chat' | 'responses' | undefined
+                defaultHeaders?: { [key: string]: string }
+                apiStyle?: 'chat' | 'responses'
               }
             | {
                 accountId: string
                 gatewayId: string
                 models: { modelId: string; modelName: string; modelType: 'image' | 'text' }[]
-                vertexProject?: string | undefined
-                vertexRegion?: string | undefined
+                vertexProject?: string
+                vertexRegion?: string
               }
-            | { resourceName: string; apiVersion?: string | undefined }
+            | { resourceName: string; apiVersion?: string }
             | {
                 project: string
                 region: string
@@ -3466,14 +3382,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           platformId: string
           name: string
           emoji: string
-          description?: (string | null) | undefined
+          description?: string | null
           position: number
           entries: { configId: string; modelId: string }[]
           isDefault: boolean
           isFast: boolean
-          thinkingBudget?: (number | null) | undefined
-          deleted?: (string | null) | undefined
-          replacedBy?: (string | null) | undefined
+          thinkingBudget?: number | null
+          deleted?: string | null
+          replacedBy?: string | null
         }[]
         outputFormat: 'json'
         status: 200
@@ -3498,14 +3414,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           platformId: string
           name: string
           emoji: string
-          description?: (string | null) | undefined
+          description?: string | null
           position: number
           entries: { configId: string; modelId: string }[]
           isDefault: boolean
           isFast: boolean
-          thinkingBudget?: (number | null) | undefined
-          deleted?: (string | null) | undefined
-          replacedBy?: (string | null) | undefined
+          thinkingBudget?: number | null
+          deleted?: string | null
+          replacedBy?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -3522,14 +3438,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           platformId: string
           name: string
           emoji: string
-          description?: (string | null) | undefined
+          description?: string | null
           position: number
           entries: { configId: string; modelId: string }[]
           isDefault: boolean
           isFast: boolean
-          thinkingBudget?: (number | null) | undefined
-          deleted?: (string | null) | undefined
-          replacedBy?: (string | null) | undefined
+          thinkingBudget?: number | null
+          deleted?: string | null
+          replacedBy?: string | null
         }[]
         outputFormat: 'json'
         status: 200
@@ -3556,14 +3472,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           platformId: string
           name: string
           emoji: string
-          description?: (string | null) | undefined
+          description?: string | null
           position: number
           entries: { configId: string; modelId: string }[]
           isDefault: boolean
           isFast: boolean
-          thinkingBudget?: (number | null) | undefined
-          deleted?: (string | null) | undefined
-          replacedBy?: (string | null) | undefined
+          thinkingBudget?: number | null
+          deleted?: string | null
+          replacedBy?: string | null
         }
         outputFormat: 'json'
         status: 200
@@ -3672,7 +3588,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               dimension: 'project' | 'flow' | 'agent' | 'user' | 'key' | 'model'
               id: string
               name: string | null
-              parent?: string | undefined
+              parent?: string
               provider?:
                 | 'openai'
                 | 'openrouter'
@@ -3693,17 +3609,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 | 'moonshot'
                 | 'meta'
                 | 'nvidia'
-                | undefined
-              flowCount?: number | undefined
-              agentCount?: number | undefined
+              flowCount?: number
+              agentCount?: number
               spendUsd: number
               previousSpendUsd: number
               calls: number
               tokens: number
               comparable: boolean
-              sharedUsd?: number | undefined
-              inputPrice?: number | undefined
-              outputPrice?: number | undefined
+              sharedUsd?: number
+              inputPrice?: number
+              outputPrice?: number
             }[]
           }
         }
@@ -3738,7 +3653,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             dimension: 'project' | 'flow' | 'agent' | 'user' | 'key' | 'model'
             id: string
             name: string | null
-            parent?: string | undefined
+            parent?: string
             provider?:
               | 'openai'
               | 'openrouter'
@@ -3759,17 +3674,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'moonshot'
               | 'meta'
               | 'nvidia'
-              | undefined
-            flowCount?: number | undefined
-            agentCount?: number | undefined
+            flowCount?: number
+            agentCount?: number
             spendUsd: number
             previousSpendUsd: number
             calls: number
             tokens: number
             comparable: boolean
-            sharedUsd?: number | undefined
-            inputPrice?: number | undefined
-            outputPrice?: number | undefined
+            sharedUsd?: number
+            inputPrice?: number
+            outputPrice?: number
           }[]
           count: number
           itemsSpendUsd: number
@@ -3808,7 +3722,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             dimension: 'project' | 'flow' | 'agent' | 'user' | 'key' | 'model'
             id: string
             name: string | null
-            parent?: string | undefined
+            parent?: string
             provider?:
               | 'openai'
               | 'openrouter'
@@ -3829,17 +3743,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'moonshot'
               | 'meta'
               | 'nvidia'
-              | undefined
-            flowCount?: number | undefined
-            agentCount?: number | undefined
+            flowCount?: number
+            agentCount?: number
             spendUsd: number
             previousSpendUsd: number
             calls: number
             tokens: number
             comparable: boolean
-            sharedUsd?: number | undefined
-            inputPrice?: number | undefined
-            outputPrice?: number | undefined
+            sharedUsd?: number
+            inputPrice?: number
+            outputPrice?: number
           }
           series: {
             label: string
@@ -3855,7 +3768,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               dimension: 'project' | 'flow' | 'agent' | 'user' | 'key' | 'model'
               id: string
               name: string | null
-              parent?: string | undefined
+              parent?: string
               provider?:
                 | 'openai'
                 | 'openrouter'
@@ -3876,28 +3789,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 | 'moonshot'
                 | 'meta'
                 | 'nvidia'
-                | undefined
-              flowCount?: number | undefined
-              agentCount?: number | undefined
+              flowCount?: number
+              agentCount?: number
               spendUsd: number
               previousSpendUsd: number
               calls: number
               tokens: number
               comparable: boolean
-              sharedUsd?: number | undefined
-              inputPrice?: number | undefined
-              outputPrice?: number | undefined
+              sharedUsd?: number
+              inputPrice?: number
+              outputPrice?: number
             }[]
           }
-          bySource?:
-            | {
-                source: 'flow-steps' | 'agent-steps' | 'agents' | 'chat' | 'knowledge-base'
-                spendUsd: number
-              }[]
-            | undefined
-          runs?: number | undefined
-          reportedUsd?: number | undefined
-          estimatedUsd?: number | undefined
+          bySource?: {
+            source: 'flow-steps' | 'agent-steps' | 'agents' | 'chat' | 'knowledge-base'
+            spendUsd: number
+          }[]
+          runs?: number
+          reportedUsd?: number
+          estimatedUsd?: number
         }
         outputFormat: 'json'
         status: 200

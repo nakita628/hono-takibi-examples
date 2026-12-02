@@ -17853,7 +17853,7 @@ must have admin permissions to inspect enterprise's groups.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Returns a collection of group objects. If there are no groups, an<br>empty collection will be returned.|[Groups](#schemagroups)|
+|200|OK|Returns a collection of group objects. The collection is empty<br>if the enterprise has no groups or if the user doesn't have admin<br>permissions, even if the user is a member of groups. To list a<br>user's groups, use<br>[List user's groups](https://developer.box.com/reference/get-users-id-memberships).|[Groups](#schemagroups)|
 |default|Default|An unexpected client error.|[ClientError](#schemaclienterror)|
 
 <aside class="warning">

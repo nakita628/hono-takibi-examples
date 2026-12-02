@@ -107540,6 +107540,323 @@ export function useAccountsAccountIdD1InsightsQueries<
   )
 }
 
+export function getAccountsAccountIdD1InsightsRecommendationsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+    >
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/d1/insights/recommendations', toValue(args)] as const
+}
+
+export function getAccountsAccountIdD1InsightsRecommendationsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdD1InsightsRecommendationsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].d1.insights.recommendations.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdD1InsightsRecommendations<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdD1InsightsRecommendationsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdD1InsightsRecommendationsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdD1InsightsRecommendationsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].d1.insights.recommendations.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdD1InsightsSettingsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']>
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/d1/insights/settings', toValue(args)] as const
+}
+
+export function getAccountsAccountIdD1InsightsSettingsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdD1InsightsSettingsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].d1.insights.settings.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdD1InsightsSettings<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdD1InsightsSettingsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdD1InsightsSettingsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdD1InsightsSettingsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].d1.insights.settings.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutAccountsAccountIdD1InsightsSettingsMutationKey() {
+  return ['accounts', '/accounts/:account_id/d1/insights/settings', 'PUT'] as const
+}
+
+export function getPutAccountsAccountIdD1InsightsSettingsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.accounts)[':account_id']['d1']['insights']['settings']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAccountsAccountIdD1InsightsSettingsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$put']
+      >,
+    ) {
+      return parseResponse(client.accounts[':account_id'].d1.insights.settings.$put(args, options))
+    },
+  })
+}
+
+export function usePutAccountsAccountIdD1InsightsSettings<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutAccountsAccountIdD1InsightsSettingsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdDataSecurityPostureAssetSchemasQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -151332,6 +151649,195 @@ export function useAccountsAccountIdFlagshipAppsAppIdFlagsFlagKeyChangelog<
   )
 }
 
+export function getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/flagship/apps/:app_id/ofrep/v1/evaluate/flags',
+    'POST',
+  ] as const
+}
+
+export function getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].flagship.apps[':app_id'].ofrep.v1.evaluate.flags.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlags<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsFlagKeyMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/flagship/apps/:app_id/ofrep/v1/evaluate/flags/:flag_key',
+    'POST',
+  ] as const
+}
+
+export function getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsFlagKeyMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags'][':flag_key']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags'][':flag_key']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsFlagKeyMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags'][':flag_key']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].flagship.apps[':app_id'].ofrep.v1.evaluate.flags[
+          ':flag_key'
+        ].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsFlagKey<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags'][':flag_key']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags'][':flag_key']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsFlagKeyMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdGatewayQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<(typeof client.accounts)[':account_id']['gateway']['$get']>
@@ -157747,6 +158253,91 @@ export function usePostAccountsAccountIdHyperdriveIntegrationsOperationsPlanetSc
   )
 }
 
+export function getPostAccountsAccountIdHyperdriveMtlsBindMutationKey() {
+  return ['accounts', '/accounts/:account_id/hyperdrive/mtls/bind', 'POST'] as const
+}
+
+export function getPostAccountsAccountIdHyperdriveMtlsBindMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['hyperdrive']['mtls']['bind']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['hyperdrive']['mtls']['bind']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAccountsAccountIdHyperdriveMtlsBindMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['hyperdrive']['mtls']['bind']['$post']
+      >,
+    ) {
+      return parseResponse(client.accounts[':account_id'].hyperdrive.mtls.bind.$post(args, options))
+    },
+  })
+}
+
+export function usePostAccountsAccountIdHyperdriveMtlsBind<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['hyperdrive']['mtls']['bind']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['hyperdrive']['mtls']['bind']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostAccountsAccountIdHyperdriveMtlsBindMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdIamPermissionGroupsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<(typeof client.accounts)[':account_id']['iam']['permission_groups']['$get']>
@@ -159665,6 +160256,198 @@ export function usePostAccountsAccountIdImagesV1<TError = DefaultError, TOnMutat
   const mutationDefaults = getPostAccountsAccountIdImagesV1MutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdImagesV1ConfigQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$get']>
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/images/v1/config', toValue(args)] as const
+}
+
+export function getAccountsAccountIdImagesV1ConfigQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdImagesV1ConfigQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].images.v1.config.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdImagesV1Config<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['images']['v1']['config']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['images']['v1']['config']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdImagesV1ConfigQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdImagesV1ConfigQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdImagesV1ConfigQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].images.v1.config.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPatchAccountsAccountIdImagesV1ConfigMutationKey() {
+  return ['accounts', '/accounts/:account_id/images/v1/config', 'PATCH'] as const
+}
+
+export function getPatchAccountsAccountIdImagesV1ConfigMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$patch']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchAccountsAccountIdImagesV1ConfigMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['images']['v1']['config']['$patch']
+      >,
+    ) {
+      return parseResponse(client.accounts[':account_id'].images.v1.config.$patch(args, options))
+    },
+  })
+}
+
+export function usePatchAccountsAccountIdImagesV1Config<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['images']['v1']['config']['$patch']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['images']['v1']['config']['$patch']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPatchAccountsAccountIdImagesV1ConfigMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,
@@ -194991,6 +195774,285 @@ export function useAccountsAccountIdMtlsCertificatesMtlsCertificateIdAssociation
   )
 }
 
+export function getAccountsAccountIdNetworkqualitySettingsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['networkquality']['settings']['$get']>
+  >,
+) {
+  return ['accounts', '/accounts/:account_id/networkquality/settings', toValue(args)] as const
+}
+
+export function getAccountsAccountIdNetworkqualitySettingsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['networkquality']['settings']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdNetworkqualitySettingsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].networkquality.settings.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdNetworkqualitySettings<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.accounts)[':account_id']['networkquality']['settings']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.accounts)[':account_id']['networkquality']['settings']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['networkquality']['settings']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['networkquality']['settings']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdNetworkqualitySettingsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['networkquality']['settings']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdNetworkqualitySettingsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdNetworkqualitySettingsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].networkquality.settings.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutAccountsAccountIdNetworkqualitySettingsMutationKey() {
+  return ['accounts', '/accounts/:account_id/networkquality/settings', 'PUT'] as const
+}
+
+export function getPutAccountsAccountIdNetworkqualitySettingsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['networkquality']['settings']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.accounts)[':account_id']['networkquality']['settings']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAccountsAccountIdNetworkqualitySettingsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['networkquality']['settings']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].networkquality.settings.$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutAccountsAccountIdNetworkqualitySettings<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['networkquality']['settings']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['networkquality']['settings']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutAccountsAccountIdNetworkqualitySettingsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostAccountsAccountIdNetworkqualityTokenMutationKey() {
+  return ['accounts', '/accounts/:account_id/networkquality/token', 'POST'] as const
+}
+
+export function getPostAccountsAccountIdNetworkqualityTokenMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.accounts)[':account_id']['networkquality']['token']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.accounts)[':account_id']['networkquality']['token']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAccountsAccountIdNetworkqualityTokenMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['networkquality']['token']['$post']
+      >,
+    ) {
+      return parseResponse(client.accounts[':account_id'].networkquality.token.$post(args, options))
+    },
+  })
+}
+
+export function usePostAccountsAccountIdNetworkqualityToken<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['networkquality']['token']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['networkquality']['token']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostAccountsAccountIdNetworkqualityTokenMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdOauthClientsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<(typeof client.accounts)[':account_id']['oauth_clients']['$get']>
@@ -224584,6 +225646,135 @@ export function usePatchAccountsAccountIdResourceLibraryApplicationsId<
   )
 }
 
+export function getAccountsAccountIdResourceLibraryApplicationsIdReferencesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/resource-library/applications/:id/references',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdResourceLibraryApplicationsIdReferencesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getAccountsAccountIdResourceLibraryApplicationsIdReferencesQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id']['resource-library'].applications[':id'].references.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdResourceLibraryApplicationsIdReferences<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdResourceLibraryApplicationsIdReferencesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdResourceLibraryApplicationsIdReferencesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getAccountsAccountIdResourceLibraryApplicationsIdReferencesQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id']['resource-library'].applications[':id'].references.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdResourceLibraryCategoriesQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -235749,6 +236940,325 @@ export function useAccountsAccountIdSettingsTransformations<
           }),
         )
       },
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdSettingsTransformationsWorkersScriptNameQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/settings/transformations/workers/:script_name',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdSettingsTransformationsWorkersScriptNameQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getAccountsAccountIdSettingsTransformationsWorkersScriptNameQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].settings.transformations.workers[':script_name'].$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdSettingsTransformationsWorkersScriptName<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdSettingsTransformationsWorkersScriptNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdSettingsTransformationsWorkersScriptNameQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getAccountsAccountIdSettingsTransformationsWorkersScriptNameQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].settings.transformations.workers[':script_name'].$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/settings/transformations/workers/:script_name',
+    'PUT',
+  ] as const
+}
+
+export function getPutAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].settings.transformations.workers[':script_name'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutAccountsAccountIdSettingsTransformationsWorkersScriptName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPutAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/settings/transformations/workers/:script_name',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].settings.transformations.workers[':script_name'].$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function useDeleteAccountsAccountIdSettingsTransformationsWorkersScriptName<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getDeleteAccountsAccountIdSettingsTransformationsWorkersScriptNameMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
     },
     queryClient,
   )
@@ -262755,6 +264265,135 @@ export function usePostAccountsAccountIdWorkersObservabilityDestinations<
   )
 }
 
+export function getAccountsAccountIdWorkersObservabilityDestinationsSlugQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/workers/observability/destinations/:slug',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdWorkersObservabilityDestinationsSlugQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() =>
+      getAccountsAccountIdWorkersObservabilityDestinationsSlugQueryKey(args),
+    ),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].workers.observability.destinations[':slug'].$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdWorkersObservabilityDestinationsSlug<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdWorkersObservabilityDestinationsSlugQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdWorkersObservabilityDestinationsSlugQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getAccountsAccountIdWorkersObservabilityDestinationsSlugQueryKey(args),
+      ),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].workers.observability.destinations[':slug'].$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getDeleteAccountsAccountIdWorkersObservabilityDestinationsSlugMutationKey() {
   return [
     'accounts',
@@ -272329,6 +273968,101 @@ export function useDeleteAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewI
   )
 }
 
+export function getPostAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploymentsDeploymentIdProfileMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/workers/workers/:worker_id/previews/:preview_id/deployments/:deployment_id/profile',
+    'POST',
+  ] as const
+}
+
+export function getPostAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploymentsDeploymentIdProfileMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['workers']['workers'][':worker_id']['previews'][':preview_id']['deployments'][':deployment_id']['profile']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['workers']['workers'][':worker_id']['previews'][':preview_id']['deployments'][':deployment_id']['profile']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey:
+      getPostAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploymentsDeploymentIdProfileMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['workers']['workers'][':worker_id']['previews'][':preview_id']['deployments'][':deployment_id']['profile']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].workers.workers[':worker_id'].previews[
+          ':preview_id'
+        ].deployments[':deployment_id'].profile.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploymentsDeploymentIdProfile<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['workers']['workers'][':worker_id']['previews'][':preview_id']['deployments'][':deployment_id']['profile']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['workers']['workers'][':worker_id']['previews'][':preview_id']['deployments'][':deployment_id']['profile']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults =
+    getPostAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploymentsDeploymentIdProfileMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdWorkersWorkersWorkerIdVersionsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -278229,6 +279963,437 @@ export function usePutAccountsAccountIdZtRiskScoringBehaviors<
   )
 }
 
+export function getAccountsAccountIdZtRiskScoringBehaviorsHighDlpQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/zt_risk_scoring/behaviors/high_dlp',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdZtRiskScoringBehaviorsHighDlpQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdZtRiskScoringBehaviorsHighDlpQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].zt_risk_scoring.behaviors.high_dlp.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdZtRiskScoringBehaviorsHighDlp<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdZtRiskScoringBehaviorsHighDlpQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdZtRiskScoringBehaviorsHighDlpQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdZtRiskScoringBehaviorsHighDlpQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].zt_risk_scoring.behaviors.high_dlp.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutAccountsAccountIdZtRiskScoringBehaviorsHighDlpMutationKey() {
+  return ['accounts', '/accounts/:account_id/zt_risk_scoring/behaviors/high_dlp', 'PUT'] as const
+}
+
+export function getPutAccountsAccountIdZtRiskScoringBehaviorsHighDlpMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAccountsAccountIdZtRiskScoringBehaviorsHighDlpMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].zt_risk_scoring.behaviors.high_dlp.$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutAccountsAccountIdZtRiskScoringBehaviorsHighDlp<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutAccountsAccountIdZtRiskScoringBehaviorsHighDlpMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/zt_risk_scoring/behaviors/:behavior_id',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].zt_risk_scoring.behaviors[':behavior_id'].$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdZtRiskScoringBehaviorsBehaviorId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].zt_risk_scoring.behaviors[':behavior_id'].$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdMutationKey() {
+  return [
+    'accounts',
+    '/accounts/:account_id/zt_risk_scoring/behaviors/:behavior_id',
+    'PUT',
+  ] as const
+}
+
+export function getPutAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.accounts[':account_id'].zt_risk_scoring.behaviors[':behavior_id'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function usePutAccountsAccountIdZtRiskScoringBehaviorsBehaviorId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutAccountsAccountIdZtRiskScoringBehaviorsBehaviorIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAccountsAccountIdZtRiskScoringIntegrationsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -279104,6 +281269,131 @@ export function useAccountsAccountIdZtRiskScoringUserId<
             ...clientOptions,
             init: { ...clientOptions?.init, signal },
           }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getAccountsAccountIdZtRiskScoringUserIdEventClustersQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+    >
+  >,
+) {
+  return [
+    'accounts',
+    '/accounts/:account_id/zt_risk_scoring/:user_id/event_clusters',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountsAccountIdZtRiskScoringUserIdEventClustersQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountsAccountIdZtRiskScoringUserIdEventClustersQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.accounts[':account_id'].zt_risk_scoring[':user_id'].event_clusters.$get(
+          toValue(args),
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  }
+}
+
+export function useAccountsAccountIdZtRiskScoringUserIdEventClusters<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountsAccountIdZtRiskScoringUserIdEventClustersQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountsAccountIdZtRiskScoringUserIdEventClustersQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountsAccountIdZtRiskScoringUserIdEventClustersQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.accounts[':account_id'].zt_risk_scoring[':user_id'].event_clusters.$get(
+            toValue(args),
+            { ...clientOptions, init: { ...clientOptions?.init, signal } },
+          ),
         )
       },
     },
@@ -314828,6 +317118,105 @@ export function usePostUserSubscriptions<TError = DefaultError, TOnMutateResult 
       ...mutationOptions,
       ...mutationDefaults,
       mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getUserSubscriptionsIdentifierQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.user.subscriptions)[':identifier']['$get']>
+  >,
+) {
+  return ['user', '/user/subscriptions/:identifier', toValue(args)] as const
+}
+
+export function getUserSubscriptionsIdentifierQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.user.subscriptions)[':identifier']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getUserSubscriptionsIdentifierQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.user.subscriptions[':identifier'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useUserSubscriptionsIdentifier<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.user.subscriptions)[':identifier']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.user.subscriptions)[':identifier']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.user.subscriptions)[':identifier']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.user.subscriptions)[':identifier']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getUserSubscriptionsIdentifierQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.user.subscriptions)[':identifier']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getUserSubscriptionsIdentifierQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getUserSubscriptionsIdentifierQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.user.subscriptions[':identifier'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
     },
     queryClient,
   )
@@ -388789,6 +391178,131 @@ export function useAccountOrZoneAccountOrZoneIdEmailRoutingRules<
   )
 }
 
+export function getAccountOrZoneAccountOrZoneIdEntitlementsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+    >
+  >,
+) {
+  return [
+    ':account_or_zone',
+    '/:account_or_zone/:account_or_zone_id/entitlements',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountOrZoneAccountOrZoneIdEntitlementsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountOrZoneAccountOrZoneIdEntitlementsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client[':account_or_zone'][':account_or_zone_id'].entitlements.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountOrZoneAccountOrZoneIdEntitlements<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountOrZoneAccountOrZoneIdEntitlementsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountOrZoneAccountOrZoneIdEntitlementsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountOrZoneAccountOrZoneIdEntitlementsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client[':account_or_zone'][':account_or_zone_id'].entitlements.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -392542,6 +395056,131 @@ export function usePostAccountOrZoneAccountOrZoneIdLogsExplorerQuerySql<
   )
 }
 
+export function getAccountOrZoneAccountOrZoneIdMediaUsageQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+    >
+  >,
+) {
+  return [
+    ':account_or_zone',
+    '/:account_or_zone/:account_or_zone_id/media/usage',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountOrZoneAccountOrZoneIdMediaUsageQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountOrZoneAccountOrZoneIdMediaUsageQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client[':account_or_zone'][':account_or_zone_id'].media.usage.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountOrZoneAccountOrZoneIdMediaUsage<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountOrZoneAccountOrZoneIdMediaUsageQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountOrZoneAccountOrZoneIdMediaUsageQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountOrZoneAccountOrZoneIdMediaUsageQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client[':account_or_zone'][':account_or_zone_id'].media.usage.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getAccountOrZoneAccountOrZoneIdMonetizationQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -395999,6 +398638,131 @@ export function usePutAccountOrZoneAccountOrZoneIdSecurityCenterInsightsIssueIdD
   )
 }
 
+export function getAccountOrZoneAccountOrZoneIdStreamUsageQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+    >
+  >,
+) {
+  return [
+    ':account_or_zone',
+    '/:account_or_zone/:account_or_zone_id/stream/usage',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountOrZoneAccountOrZoneIdStreamUsageQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountOrZoneAccountOrZoneIdStreamUsageQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client[':account_or_zone'][':account_or_zone_id'].stream.usage.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountOrZoneAccountOrZoneIdStreamUsage<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountOrZoneAccountOrZoneIdStreamUsageQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountOrZoneAccountOrZoneIdStreamUsageQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountOrZoneAccountOrZoneIdStreamUsageQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client[':account_or_zone'][':account_or_zone_id'].stream.usage.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getAccountOrZoneAccountOrZoneIdSubscriptionsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<
@@ -396491,6 +399255,131 @@ export function useDeleteAccountOrZoneAccountOrZoneIdTags<
       ...mutationOptions,
       ...mutationDefaults,
       mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getAccountOrZoneAccountOrZoneIdWaitingRoomsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+    >
+  >,
+) {
+  return [
+    ':account_or_zone',
+    '/:account_or_zone/:account_or_zone_id/waiting_rooms',
+    toValue(args),
+  ] as const
+}
+
+export function getAccountOrZoneAccountOrZoneIdWaitingRoomsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAccountOrZoneAccountOrZoneIdWaitingRoomsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client[':account_or_zone'][':account_or_zone_id'].waiting_rooms.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAccountOrZoneAccountOrZoneIdWaitingRooms<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAccountOrZoneAccountOrZoneIdWaitingRoomsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAccountOrZoneAccountOrZoneIdWaitingRoomsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAccountOrZoneAccountOrZoneIdWaitingRoomsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client[':account_or_zone'][':account_or_zone_id'].waiting_rooms.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
     },
     queryClient,
   )

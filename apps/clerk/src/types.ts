@@ -5,10 +5,10 @@ type JWKSEd25519PublicKey = {
   kty: 'OKP'
   crv: 'Ed25519'
   x: string
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  x5u?: string | undefined
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  x5u?: string
 }
 type JWKSEcdsaPublicKey = {
   kid: string
@@ -18,10 +18,10 @@ type JWKSEcdsaPublicKey = {
   crv: string
   x: string
   y: string
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  x5u?: string | undefined
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  x5u?: string
 }
 type JWKSRsaPublicKey = {
   kid: string
@@ -30,10 +30,10 @@ type JWKSRsaPublicKey = {
   kty: 'RSA'
   n: string
   e: string
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  x5u?: string | undefined
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  x5u?: string
 }
 type JWKSEd25519PrivateKey = {
   kid: string
@@ -43,10 +43,10 @@ type JWKSEd25519PrivateKey = {
   crv: 'Ed25519'
   x: string
   d: string
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  x5u?: string | undefined
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  x5u?: string
 }
 type JWKSEcdsaPrivateKey = {
   kid: string
@@ -57,10 +57,10 @@ type JWKSEcdsaPrivateKey = {
   x: string
   y: string
   d: string
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  x5u?: string | undefined
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  x5u?: string
 }
 type JWKSRsaPrivateKey = {
   kid: string
@@ -72,13 +72,13 @@ type JWKSRsaPrivateKey = {
   d: string
   p: string
   q: string
-  dp?: string | undefined
-  dq?: string | undefined
-  qi?: string | undefined
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  x5u?: string | undefined
+  dp?: string
+  dq?: string
+  qi?: string
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  x5u?: string
 }
 type JWKSSymmetricKey = {
   kid: string
@@ -86,34 +86,32 @@ type JWKSSymmetricKey = {
   use: string
   kty: 'oct'
   k: string
-  x5c?: string[] | undefined
-  x5t?: string | undefined
-  'x5t#S256'?: string | undefined
-  x5u?: string | undefined
+  x5c?: string[]
+  x5t?: string
+  'x5t#S256'?: string
+  x5u?: string
 }
 type JWKS = {
-  keys?:
-    | (
-        | JWKSEd25519PublicKey
-        | JWKSEcdsaPublicKey
-        | JWKSRsaPublicKey
-        | JWKSEd25519PrivateKey
-        | JWKSEcdsaPrivateKey
-        | JWKSRsaPrivateKey
-        | JWKSSymmetricKey
-      )[]
-    | undefined
+  keys?: (
+    | JWKSEd25519PublicKey
+    | JWKSEcdsaPublicKey
+    | JWKSRsaPublicKey
+    | JWKSEd25519PrivateKey
+    | JWKSEcdsaPrivateKey
+    | JWKSRsaPrivateKey
+    | JWKSSymmetricKey
+  )[]
 }
 type SessionActivityResponse = {
   object: string
   id: string
-  device_type?: string | undefined
+  device_type?: string
   is_mobile: boolean
-  browser_name?: string | undefined
-  browser_version?: string | undefined
-  ip_address?: string | undefined
-  city?: string | undefined
-  country?: string | undefined
+  browser_name?: string
+  browser_version?: string
+  ip_address?: string
+  city?: string
+  country?: string
 } | null
 type SessionTask = { key: string }
 type Session = {
@@ -121,7 +119,7 @@ type Session = {
   id: string
   user_id: string
   client_id: string
-  actor?: ({ [key: string]: unknown } | null) | undefined
+  actor?: { [key: string]: unknown } | null
   status:
     | 'active'
     | 'revoked'
@@ -131,19 +129,19 @@ type Session = {
     | 'abandoned'
     | 'replaced'
     | 'pending'
-  last_active_organization_id?: (string | null) | undefined
+  last_active_organization_id?: string | null
   last_active_at: number
-  latest_activity?: SessionActivityResponse | undefined
+  latest_activity?: SessionActivityResponse
   expire_at: bigint
   abandon_at: bigint
   updated_at: bigint
   created_at: bigint
-  tasks?: (SessionTask[] | null) | undefined
+  tasks?: SessionTask[] | null
 }
 type Client = {
   object: 'client'
   id: string
-  revoked_at?: (bigint | null) | undefined
+  revoked_at?: bigint | null
   session_ids: string[]
   sessions: Session[]
   sign_in_id: string | null
@@ -157,23 +155,23 @@ type ClerkError = {
   message: string
   long_message: string
   code: string
-  meta?: { [key: string]: unknown } | undefined
+  meta?: { [key: string]: unknown }
 }
 type ClerkErrors = {
   errors: ClerkError[]
-  meta?: { [key: string]: unknown } | undefined
-  clerk_trace_id?: string | undefined
+  meta?: { [key: string]: unknown }
+  clerk_trace_id?: string
 }
 type Session_2 = {
   object: 'session'
   id: string
   user_id: string
   client_id: string
-  actor?: ({ [key: string]: unknown } | null) | undefined
+  actor?: { [key: string]: unknown } | null
   status: 'active' | 'revoked' | 'ended' | 'expired' | 'removed' | 'abandoned' | 'replaced'
-  last_active_organization_id?: (string | null) | undefined
+  last_active_organization_id?: string | null
   last_active_at: number
-  latest_activity?: SessionActivityResponse | undefined
+  latest_activity?: SessionActivityResponse
   expire_at: bigint
   abandon_at: bigint
   updated_at: bigint
@@ -182,7 +180,7 @@ type Session_2 = {
 type Client_2 = {
   object: 'client'
   id: string
-  revoked_at?: (bigint | null) | undefined
+  revoked_at?: bigint | null
   session_ids: string[]
   sessions: Session_2[]
   sign_in_id: string | null
@@ -193,59 +191,59 @@ type Client_2 = {
   created_at: bigint
 }
 type VerificationOtp = {
-  object?: 'verification_otp' | undefined
+  object?: 'verification_otp'
   status: 'unverified' | 'verified' | 'failed' | 'expired'
   strategy: 'phone_code' | 'email_code' | 'reset_password_email_code'
   attempts: number | null
   expire_at: number | null
-  channel?: (string | null) | undefined
-  verified_at_client?: (string | null) | undefined
+  channel?: string | null
+  verified_at_client?: string | null
 }
 type VerificationAdmin = {
-  object?: 'verification_admin' | undefined
+  object?: 'verification_admin'
   status: 'verified'
   strategy: 'admin'
   attempts: number | null
   expire_at: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type VerificationFromOauth = {
-  object?: 'verification_from_oauth' | undefined
+  object?: 'verification_from_oauth'
   status: 'unverified' | 'verified'
   strategy: string
-  error?: (ClerkError | null) | undefined
+  error?: ClerkError | null
   expire_at: number | null
   attempts: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type VerificationTicket = {
-  object?: 'verification_ticket' | undefined
+  object?: 'verification_ticket'
   status: 'unverified' | 'verified' | 'expired'
   strategy: 'ticket'
   attempts: number | null
   expire_at: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type VerificationSaml = {
-  object?: 'verification_saml' | undefined
+  object?: 'verification_saml'
   status: 'unverified' | 'verified' | 'failed' | 'expired' | 'transferable'
   strategy: 'saml'
-  external_verification_redirect_url?: (string | null) | undefined
-  error?: (ClerkError | null) | undefined
-  expire_at?: (number | null) | undefined
+  external_verification_redirect_url?: string | null
+  error?: ClerkError | null
+  expire_at?: number | null
   attempts: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type VerificationEmailLink = {
-  object?: 'verification_email_link' | undefined
+  object?: 'verification_email_link'
   status: 'unverified' | 'verified' | 'failed' | 'expired'
   strategy: 'email_link'
   attempts: number | null
   expire_at: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type VerificationScim = {
-  object?: 'verification_scim' | undefined
+  object?: 'verification_scim'
   status: 'verified'
   strategy: 'scim'
   attempts: number | null
@@ -253,7 +251,7 @@ type VerificationScim = {
 }
 type IdentificationLink = { type: string; id: string }
 type EmailAddress = {
-  id?: string | undefined
+  id?: string
   object: 'email_address'
   email_address: string
   reserved: boolean
@@ -269,27 +267,27 @@ type EmailAddress = {
       )
     | null
   linked_to: IdentificationLink[]
-  matches_sso_connection?: boolean | undefined
+  matches_sso_connection?: boolean
   created_at: bigint
   updated_at: bigint
 }
 type DeletedObject = {
   object: string
-  id?: string | undefined
-  slug?: string | undefined
+  id?: string
+  slug?: string
   deleted: boolean
-  external_id?: string | undefined
+  external_id?: string
 }
 type PhoneNumber = {
-  id?: string | undefined
+  id?: string
   object: 'phone_number'
   phone_number: string
-  reserved_for_second_factor?: boolean | undefined
-  default_second_factor?: boolean | undefined
+  reserved_for_second_factor?: boolean
+  default_second_factor?: boolean
   reserved: boolean
   verification: (VerificationOtp | VerificationAdmin) | null
   linked_to: IdentificationLink[]
-  backup_codes?: (string[] | null) | undefined
+  backup_codes?: string[] | null
   created_at: bigint
   updated_at: bigint
 }
@@ -309,33 +307,33 @@ type Reverification = {
   updated_at: bigint
 }
 type Template = {
-  id?: string | undefined
-  object?: 'template' | undefined
-  instance_id?: (string | null) | undefined
-  resource_type?: string | undefined
-  template_type?: string | undefined
-  name?: string | undefined
-  slug?: string | undefined
-  position?: number | undefined
-  can_revert?: boolean | undefined
-  can_delete?: boolean | undefined
-  can_edit_body?: boolean | undefined
-  can_toggle?: boolean | undefined
-  subject?: (string | null) | undefined
-  markup?: string | undefined
-  body?: string | undefined
-  available_variables?: string[] | undefined
-  required_variables?: string[] | undefined
-  from_email_name?: string | undefined
-  reply_to_email_name?: string | undefined
-  delivered_by_clerk?: boolean | undefined
-  enabled?: boolean | undefined
-  flagged_as_suspicious?: boolean | undefined
-  updated_at?: bigint | undefined
-  created_at?: bigint | undefined
+  id?: string
+  object?: 'template'
+  instance_id?: string | null
+  resource_type?: string
+  template_type?: string
+  name?: string
+  slug?: string
+  position?: number
+  can_revert?: boolean
+  can_delete?: boolean
+  can_edit_body?: boolean
+  can_toggle?: boolean
+  subject?: string | null
+  markup?: string
+  body?: string
+  available_variables?: string[]
+  required_variables?: string[]
+  from_email_name?: string
+  reply_to_email_name?: string
+  delivered_by_clerk?: boolean
+  enabled?: boolean
+  flagged_as_suspicious?: boolean
+  updated_at?: bigint
+  created_at?: bigint
 }
 type VerificationWeb3 = {
-  object?: 'verification_web3' | undefined
+  object?: 'verification_web3'
   status: 'unverified' | 'verified' | 'failed' | 'expired'
   strategy:
     | 'web3_metamask_signature'
@@ -343,14 +341,14 @@ type VerificationWeb3 = {
     | 'web3_coinbase_wallet_signature'
     | 'web3_okx_wallet_signature'
     | 'web3_solana_signature'
-  nonce?: (string | null) | undefined
-  message?: (string | null) | undefined
+  nonce?: string | null
+  message?: string | null
   attempts: number | null
   expire_at: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type Web3Wallet = {
-  id?: string | undefined
+  id?: string
   object: 'web3_wallet'
   web3_wallet: string
   verification: (VerificationWeb3 | VerificationAdmin) | null
@@ -358,40 +356,40 @@ type Web3Wallet = {
   updated_at: bigint
 }
 type VerificationPasskey = {
-  object?: 'verification_passkey' | undefined
+  object?: 'verification_passkey'
   status: 'verified'
   strategy: 'passkey'
-  nonce?: 'nonce' | undefined
-  message?: (string | null) | undefined
+  nonce?: 'nonce'
+  message?: string | null
   attempts: number | null
   expire_at: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type Passkey = {
-  id?: string | undefined
+  id?: string
   object: 'passkey'
   name: string
   last_used_at: bigint
   verification: VerificationPasskey | null
 }
 type VerificationOauth = {
-  object?: 'verification_oauth' | undefined
+  object?: 'verification_oauth'
   status: 'unverified' | 'verified' | 'failed' | 'expired' | 'transferable'
   strategy: string
-  external_verification_redirect_url?: string | undefined
-  error?: (ClerkError | null) | undefined
+  external_verification_redirect_url?: string
+  error?: ClerkError | null
   expire_at: number
   attempts: number | null
-  verified_at_client?: (string | null) | undefined
+  verified_at_client?: string | null
 }
 type VerificationGoogleOneTap = {
-  object?: 'verification_google_one_tap' | undefined
+  object?: 'verification_google_one_tap'
   status: 'unverified' | 'verified'
   strategy: 'google_one_tap'
   expire_at: number | null
   attempts: number | null
-  verified_at_client?: (string | null) | undefined
-  error?: (ClerkError | null) | undefined
+  verified_at_client?: string | null
+  error?: ClerkError | null
 }
 type ExternalAccountWithVerification = {
   object: 'external_account' | 'facebook_account' | 'google_account'
@@ -401,15 +399,15 @@ type ExternalAccountWithVerification = {
   provider_user_id: string
   approved_scopes: string
   email_address: string
-  email_address_verified?: (boolean | null) | undefined
+  email_address_verified?: boolean | null
   first_name: string
   last_name: string
-  avatar_url?: string | undefined
-  image_url?: (string | null) | undefined
-  username?: (string | null) | undefined
-  phone_number?: (string | null) | undefined
+  avatar_url?: string
+  image_url?: string | null
+  username?: string | null
+  phone_number?: string | null
   public_metadata: { [key: string]: unknown }
-  label?: (string | null) | undefined
+  label?: string | null
   created_at: bigint
   updated_at: bigint
   verification: (VerificationOauth | VerificationGoogleOneTap) | null
@@ -421,52 +419,52 @@ type SAMLAccount = {
   provider: string
   active: boolean
   email_address: string
-  first_name?: (string | null) | undefined
-  last_name?: (string | null) | undefined
-  provider_user_id?: (string | null) | undefined
-  last_authenticated_at?: (bigint | null) | undefined
-  public_metadata?: { [key: string]: unknown } | undefined
+  first_name?: string | null
+  last_name?: string | null
+  provider_user_id?: string | null
+  last_authenticated_at?: bigint | null
+  public_metadata?: { [key: string]: unknown }
   verification: (VerificationSaml | VerificationTicket) | null
-  saml_connection?: (SAMLAccountConnection | null) | undefined
+  saml_connection?: SAMLAccountConnection | null
 }
 type EnterpriseAccountConnection = unknown | unknown
 type EnterpriseAccount = {
   id: string
   object: 'enterprise_account'
-  protocol?: 'oauth' | 'saml' | undefined
+  protocol?: 'oauth' | 'saml'
   provider: string
   active: boolean
   email_address: string
-  first_name?: (string | null) | undefined
-  last_name?: (string | null) | undefined
-  provider_user_id?: (string | null) | undefined
-  enterprise_connection_id?: (string | null) | undefined
-  public_metadata?: { [key: string]: unknown } | undefined
+  first_name?: string | null
+  last_name?: string | null
+  provider_user_id?: string | null
+  enterprise_connection_id?: string | null
+  public_metadata?: { [key: string]: unknown }
   verification: (VerificationTicket | VerificationSaml | VerificationOauth) | null
-  enterprise_connection?: (EnterpriseAccountConnection | null) | undefined
-  last_authenticated_at?: (bigint | null) | undefined
+  enterprise_connection?: EnterpriseAccountConnection | null
+  last_authenticated_at?: bigint | null
 }
 type Organization = {
   object: 'organization'
   id: string
   name: string
   slug: string
-  image_url?: string | undefined
+  image_url?: string
   has_image: boolean
-  members_count?: number | undefined
-  missing_member_with_elevated_permissions?: boolean | undefined
-  pending_invitations_count?: number | undefined
+  members_count?: number
+  missing_member_with_elevated_permissions?: boolean
+  pending_invitations_count?: number
   max_allowed_memberships: number
   admin_delete_enabled: boolean
-  self_serve_sso_enabled?: boolean | undefined
-  self_serve_directory_sync_enabled?: boolean | undefined
+  self_serve_sso_enabled?: boolean
+  self_serve_directory_sync_enabled?: boolean
   public_metadata: { [key: string]: unknown }
-  private_metadata?: { [key: string]: unknown } | undefined
-  created_by?: string | undefined
+  private_metadata?: { [key: string]: unknown }
+  created_by?: string
   created_at: bigint
   updated_at: bigint
-  last_active_at?: bigint | undefined
-  role_set_key?: (string | null) | undefined
+  last_active_at?: bigint
+  role_set_key?: string | null
 }
 type OrganizationMembershipPublicUserData = {
   user_id: string
@@ -475,21 +473,21 @@ type OrganizationMembershipPublicUserData = {
   profile_image_url: string | null
   image_url: string
   has_image: boolean
-  identifier?: (string | null) | undefined
-  username?: (string | null) | undefined
-  banned?: boolean | undefined
-  deprovisioned?: boolean | undefined
+  identifier?: string | null
+  username?: string | null
+  banned?: boolean
+  deprovisioned?: boolean
 }
 type OrganizationMembership = {
   id: string
   object: 'organization_membership'
   role: string
-  role_name?: string | undefined
+  role_name?: string
   permissions: string[]
   public_metadata: { [key: string]: unknown }
-  private_metadata?: { [key: string]: unknown } | undefined
+  private_metadata?: { [key: string]: unknown }
   organization: Organization
-  public_user_data?: OrganizationMembershipPublicUserData | undefined
+  public_user_data?: OrganizationMembershipPublicUserData
   created_at: bigint
   updated_at: bigint
 }
@@ -498,7 +496,7 @@ type SCIMUserMetadata = {
   directory_name: string
   provider: string
   enterprise_connection_id: string | null
-  groups?: { id: string; display_name: string }[] | undefined
+  groups?: { id: string; display_name: string }[]
   directory_id: string
   directory_enabled: boolean
   external_id: string | null
@@ -513,14 +511,14 @@ type User = {
   username: string | null
   first_name: string | null
   last_name: string | null
-  locale?: (string | null) | undefined
-  timezone?: (string | null) | undefined
-  profile_image_url?: string | undefined
-  image_url?: string | undefined
+  locale?: string | null
+  timezone?: string | null
+  profile_image_url?: string
+  image_url?: string
   has_image: boolean
   public_metadata: { [key: string]: unknown }
-  private_metadata?: ({ [key: string]: unknown } | null) | undefined
-  unsafe_metadata?: { [key: string]: unknown } | undefined
+  private_metadata?: { [key: string]: unknown } | null
+  unsafe_metadata?: { [key: string]: unknown }
   email_addresses: EmailAddress[]
   phone_numbers: PhoneNumber[]
   web3_wallets: Web3Wallet[]
@@ -531,28 +529,28 @@ type User = {
   backup_code_enabled: boolean
   mfa_enabled_at: bigint | null
   mfa_disabled_at: bigint | null
-  password_last_updated_at?: (bigint | null) | undefined
+  password_last_updated_at?: bigint | null
   external_accounts: ExternalAccountWithVerification[]
   saml_accounts: SAMLAccount[]
   enterprise_accounts: EnterpriseAccount[]
-  organization_memberships?: OrganizationMembership[] | undefined
+  organization_memberships?: OrganizationMembership[]
   last_sign_in_at: bigint | null
   banned: boolean
   locked: boolean
-  deprovisioned?: boolean | undefined
+  deprovisioned?: boolean
   lockout_expires_in_seconds: bigint | null
   verification_attempts_remaining: bigint | null
   updated_at: bigint
   created_at: bigint
   delete_self_enabled: boolean
   create_organization_enabled: boolean
-  create_organizations_limit?: (number | null) | undefined
+  create_organizations_limit?: number | null
   last_active_at: bigint | null
   legal_accepted_at: bigint | null
-  bypass_client_trust?: boolean | undefined
-  directories?: SCIMUserMetadata[] | undefined
-  directory?: SCIMUserMetadata | undefined
-  scim?: (SCIMUserMetadata | null) | undefined
+  bypass_client_trust?: boolean
+  directories?: SCIMUserMetadata[]
+  directory?: SCIMUserMetadata
+  scim?: SCIMUserMetadata | null
 }
 type UserCursorPage = {
   data: User[]
@@ -560,11 +558,11 @@ type UserCursorPage = {
     starting_after: string | null
     ending_before: string | null
     has_next_page: boolean
-    remaining_count_exact?: number | undefined
-    remaining_count_at_least?: number | undefined
+    remaining_count_exact?: number
+    remaining_count_at_least?: number
   }
 }
-type PasswordHasherInput = string
+type PasswordHasher = string
 type TotalCount = { object: 'total_count'; total_count: bigint }
 type CommerceMoneyResponse = {
   amount: bigint
@@ -573,8 +571,8 @@ type CommerceMoneyResponse = {
   currency_symbol: string
 }
 type CommerceSubscriptionCreditResponse = {
-  amount?: (CommerceMoneyResponse | null) | undefined
-  cycle_remaining_percent?: number | undefined
+  amount?: CommerceMoneyResponse | null
+  cycle_remaining_percent?: number
 }
 type FeatureResponse = {
   object: 'feature'
@@ -609,33 +607,33 @@ type CommercePlan = {
   for_payer_type: string
   slug: string
   avatar_url: string
-  period?: string | undefined
-  interval?: bigint | undefined
+  period?: string
+  interval?: bigint
   features: FeatureResponse[]
-  free_trial_enabled?: boolean | undefined
-  free_trial_days?: (bigint | null) | undefined
+  free_trial_enabled?: boolean
+  free_trial_days?: bigint | null
 }
 type CommercePaymentSourceResponse = {
   object: 'commerce_source'
   id: string
   payer_id: string
   payment_method: 'card' | 'apple_pay' | 'google_pay'
-  is_default?: (boolean | null) | undefined
+  is_default?: boolean | null
   gateway: string
   gateway_external_id: string
-  gateway_external_account_id?: (string | null) | undefined
+  gateway_external_account_id?: string | null
   last4: string
   status: 'active' | 'disconnected'
   wallet_type: string
   card_type: string
-  expiry_year?: number | undefined
-  expiry_month?: number | undefined
+  expiry_year?: number
+  expiry_month?: number
   created_at: bigint
   updated_at: bigint
-  is_removable?: (boolean | null) | undefined
+  is_removable?: boolean | null
 }
 type CommercePerUnitTotalTier = {
-  quantity?: (bigint | null) | undefined
+  quantity?: bigint | null
   fee_per_block: CommerceMoneyResponse
   total: CommerceMoneyResponse
 }
@@ -670,28 +668,28 @@ type CommerceTotalsResponse = {
   base_fee: CommerceMoneyResponse
   tax_total: CommerceMoneyResponse
   grand_total: CommerceMoneyResponse
-  per_unit_totals?: CommercePerUnitTotal[] | undefined
-  credits?: (CommerceCreditsResponse | null) | undefined
-  discounts?: (CommerceDiscountsResponse | null) | undefined
+  per_unit_totals?: CommercePerUnitTotal[]
+  credits?: CommerceCreditsResponse | null
+  discounts?: CommerceDiscountsResponse | null
 }
 type CommerceSubscriptionItemNextPaymentResponse = {
-  amount?: (CommerceMoneyResponse | null) | undefined
-  date?: (bigint | null) | undefined
-  per_unit_totals?: CommercePerUnitTotal[] | undefined
-  totals?: (CommerceTotalsResponse | null) | undefined
+  amount?: CommerceMoneyResponse | null
+  date?: bigint | null
+  per_unit_totals?: CommercePerUnitTotal[]
+  totals?: CommerceTotalsResponse | null
 }
 type CommercePayerResponse = {
   object: 'commerce_payer'
   id: string
   instance_id: string
-  user_id?: string | undefined
+  user_id?: string
   first_name: string
   last_name: string
   email: string
-  organization_id?: string | undefined
-  organization_name?: string | undefined
+  organization_id?: string
+  organization_name?: string
   image_url: string
-  credits_balance?: CommerceMoneyResponse | undefined
+  credits_balance?: CommerceMoneyResponse
   created_at: bigint
   updated_at: bigint
 }
@@ -700,26 +698,26 @@ type CommerceSubscriptionItem = {
   id: string
   instance_id: string
   status: 'active' | 'ended' | 'past_due' | 'upcoming' | 'incomplete' | 'abandoned'
-  credit?: (CommerceSubscriptionCreditResponse | null) | undefined
+  credit?: CommerceSubscriptionCreditResponse | null
   plan_id: string
-  price_id?: string | undefined
+  price_id?: string
   plan: CommercePlan | null
   plan_period: 'month' | 'annual'
   payment_source_id: string
-  payment_source?: (CommercePaymentSourceResponse | null) | undefined
-  lifetime_paid?: (CommerceMoneyResponse | null) | undefined
-  amount?: (CommerceMoneyResponse | null) | undefined
-  next_invoice?: (CommerceSubscriptionItemNextPaymentResponse | null) | undefined
-  next_payment?: (CommerceSubscriptionItemNextPaymentResponse | null) | undefined
+  payment_source?: CommercePaymentSourceResponse | null
+  lifetime_paid?: CommerceMoneyResponse | null
+  amount?: CommerceMoneyResponse | null
+  next_invoice?: CommerceSubscriptionItemNextPaymentResponse | null
+  next_payment?: CommerceSubscriptionItemNextPaymentResponse | null
   payer_id: string
-  payer?: (CommercePayerResponse | null) | undefined
+  payer?: CommercePayerResponse | null
   is_free_trial: boolean
-  period_start?: (bigint | null) | undefined
-  period_end?: (bigint | null) | undefined
+  period_start?: bigint | null
+  period_end?: bigint | null
   proration_date: string
-  canceled_at?: (bigint | null) | undefined
-  past_due_at?: (bigint | null) | undefined
-  ended_at?: (bigint | null) | undefined
+  canceled_at?: bigint | null
+  past_due_at?: bigint | null
+  ended_at?: bigint | null
   created_at: bigint
   updated_at: bigint
 }
@@ -727,8 +725,8 @@ type CommerceSubscriptionNextPayment = {
   time: bigint
   date: bigint
   amount: CommerceMoneyResponse
-  per_unit_totals?: CommercePerUnitTotal[] | undefined
-  totals?: (CommerceTotalsResponse | null) | undefined
+  per_unit_totals?: CommercePerUnitTotal[]
+  totals?: CommerceTotalsResponse | null
 }
 type CommerceSubscription = {
   object: 'commerce_subscription'
@@ -738,14 +736,14 @@ type CommerceSubscription = {
   payer_id: string
   created_at: bigint
   updated_at: bigint
-  active_at?: (bigint | null) | undefined
-  past_due_at?: (bigint | null) | undefined
+  active_at?: bigint | null
+  past_due_at?: bigint | null
   subscription_items: CommerceSubscriptionItem[]
-  next_payment?: (CommerceSubscriptionNextPayment | null) | undefined
-  eligible_for_free_trial?: (boolean | null) | undefined
+  next_payment?: CommerceSubscriptionNextPayment | null
+  eligible_for_free_trial?: boolean | null
 }
 type CommerceCreditBalanceResponse = { object: string; balance: CommerceMoneyResponse | null }
-type AdjustCreditBalanceRequestInput = {
+type AdjustCreditBalanceRequest = {
   amount: bigint
   action: 'increase' | 'decrease'
   currency?: string
@@ -759,7 +757,7 @@ type CommerceCreditLedgerResponse = {
   amount: CommerceMoneyResponse
   source_type: string
   source_id: string
-  note?: (string | null) | undefined
+  note?: string | null
   created_at: string
 }
 type OAuthAccessToken = {
@@ -771,9 +769,9 @@ type OAuthAccessToken = {
   provider: string
   public_metadata: { [key: string]: unknown }
   label: string | null
-  scopes?: string[] | undefined
-  id_token?: string | undefined
-  token_secret?: string | undefined
+  scopes?: string[]
+  id_token?: string
+  token_secret?: string
 }[]
 type OrganizationMemberships = { data: OrganizationMembership[]; total_count: bigint }
 type OrganizationInvitationPublicUserData = {
@@ -788,26 +786,26 @@ type OrganizationInvitationPublicOrganizationData = {
   id: string
   name: string
   slug: string
-  image_url?: string | undefined
+  image_url?: string
   has_image: boolean
 }
 type OrganizationInvitationWithPublicOrganizationData = {
-  object?: 'organization_invitation' | undefined
-  id?: string | undefined
-  email_address?: string | undefined
-  role?: string | undefined
-  role_name?: string | undefined
-  organization_id?: string | undefined
-  inviter_id?: (string | null) | undefined
-  public_inviter_data?: OrganizationInvitationPublicUserData | undefined
-  status?: string | undefined
-  public_metadata?: { [key: string]: unknown } | undefined
-  private_metadata?: { [key: string]: unknown } | undefined
-  url?: (string | null) | undefined
-  expires_at?: (bigint | null) | undefined
-  created_at?: bigint | undefined
-  updated_at?: bigint | undefined
-} & { public_organization_data?: OrganizationInvitationPublicOrganizationData | undefined }
+  object?: 'organization_invitation'
+  id?: string
+  email_address?: string
+  role?: string
+  role_name?: string
+  organization_id?: string
+  inviter_id?: string | null
+  public_inviter_data?: OrganizationInvitationPublicUserData
+  status?: string
+  public_metadata?: { [key: string]: unknown }
+  private_metadata?: { [key: string]: unknown }
+  url?: string | null
+  expires_at?: bigint | null
+  created_at?: bigint
+  updated_at?: bigint
+} & { public_organization_data?: OrganizationInvitationPublicOrganizationData }
 type OrganizationInvitationsWithPublicOrganizationData = {
   data: OrganizationInvitationWithPublicOrganizationData[]
   total_count: bigint
@@ -817,44 +815,44 @@ type TrustedDevice = {
   id: string
   platform: 'ios' | 'android'
   app_identifier: string
-  name?: (string | null) | undefined
+  name?: string | null
   algorithm: 'ES256'
   status: 'active' | 'revoked'
   created_at: bigint
   updated_at: bigint
-  last_used_at?: (bigint | null) | undefined
-  revoked_at?: (bigint | null) | undefined
+  last_used_at?: bigint | null
+  revoked_at?: bigint | null
 }
 type Invitation = {
   object: 'invitation'
   id: string
   email_address: string
   public_metadata: { [key: string]: unknown }
-  revoked?: boolean | undefined
+  revoked?: boolean
   status: 'pending' | 'accepted' | 'revoked' | 'expired'
-  url?: string | undefined
-  expires_at?: (bigint | null) | undefined
+  url?: string
+  expires_at?: bigint | null
   created_at: bigint
   updated_at: bigint
 }
 type AllowlistIdentifier = {
-  object?: 'allowlist_identifier' | undefined
-  id?: string | undefined
-  invitation_id?: string | undefined
-  identifier?: string | undefined
-  identifier_type?: 'email_address' | 'phone_number' | 'web3_wallet' | undefined
-  instance_id?: string | undefined
-  created_at?: bigint | undefined
-  updated_at?: bigint | undefined
+  object?: 'allowlist_identifier'
+  id?: string
+  invitation_id?: string
+  identifier?: string
+  identifier_type?: 'email_address' | 'phone_number' | 'web3_wallet'
+  instance_id?: string
+  created_at?: bigint
+  updated_at?: bigint
 }
 type BlocklistIdentifier = {
-  object?: 'blocklist_identifier' | undefined
-  id?: string | undefined
-  identifier?: string | undefined
-  identifier_type?: 'email_address' | 'phone_number' | 'web3_wallet' | undefined
-  instance_id?: string | undefined
-  created_at?: bigint | undefined
-  updated_at?: bigint | undefined
+  object?: 'blocklist_identifier'
+  id?: string
+  identifier?: string
+  identifier_type?: 'email_address' | 'phone_number' | 'web3_wallet'
+  instance_id?: string
+  created_at?: bigint
+  updated_at?: bigint
 }
 type BlocklistIdentifiers = { data: BlocklistIdentifier[]; total_count: bigint }
 type ActorToken = {
@@ -863,8 +861,8 @@ type ActorToken = {
   status: 'pending' | 'accepted' | 'revoked'
   user_id: string
   actor: { [key: string]: unknown }
-  token?: string | undefined
-  url?: string | undefined
+  token?: string
+  url?: string
   created_at: bigint
   updated_at: bigint
 }
@@ -873,11 +871,7 @@ type DNSTarget = {
   host: string
   value: string
   record_type: 'CNAME' | 'TXT'
-  automation_disposition?:
-    | 'already_satisfied'
-    | 'safe_to_create'
-    | 'manual_resolution_required'
-    | undefined
+  automation_disposition?: 'already_satisfied' | 'safe_to_create' | 'manual_resolution_required'
   required: boolean
 }
 type Domain = {
@@ -886,11 +880,11 @@ type Domain = {
   name: string
   is_satellite: boolean
   frontend_api_url: string
-  accounts_portal_url?: (string | null) | undefined
-  proxy_url?: (string | null) | undefined
+  accounts_portal_url?: string | null
+  proxy_url?: string | null
   development_origin: string
-  cname_targets?: (CNameTarget[] | null) | undefined
-  dns_targets?: (DNSTarget[] | null) | undefined
+  cname_targets?: CNameTarget[] | null
+  dns_targets?: DNSTarget[] | null
 }
 type Domains = { data: Domain[]; total_count: bigint }
 type Instance = {
@@ -923,12 +917,13 @@ type InstanceCommunication = { object: 'instance_communication'; blocked_country
 type OAuthApplicationSettings = {
   object: 'oauth_application_settings'
   dynamic_oauth_client_registration: boolean
-  dynamic_client_allowed_scopes?: (string[] | null) | undefined
+  dynamic_client_allowed_scopes?: string[] | null
   default_scopes: string[] | null
   oauth_jwt_access_tokens: boolean
   aud_claim_enabled: boolean
   aud_claim_refresh_backfill_enabled: boolean
   pkce_required: boolean
+  revoke_oauth_grants_on_session_end: boolean
   client_id_metadata_documents_advertised: boolean
   client_id_metadata_documents_only_allow_pre_registered_clients: boolean
   client_id_metadata_documents_block_implicitly_allowed_clients: boolean
@@ -938,20 +933,20 @@ type OrganizationSettings = {
   enabled: boolean
   max_allowed_memberships: number
   max_allowed_roles: number
-  max_role_sets_allowed?: number | undefined
+  max_role_sets_allowed?: number
   max_allowed_domains: number
-  max_allowed_permissions?: number | undefined
+  max_allowed_permissions?: number
   creator_role: string
   admin_delete_enabled: boolean
   domains_enabled: boolean
-  slug_disabled?: boolean | undefined
+  slug_disabled?: boolean
   domains_enrollment_modes: (
     | 'manual_invitation'
     | 'automatic_invitation'
     | 'automatic_suggestion'
   )[]
   domains_default_role: string
-  initial_role_set_key?: (string | null) | undefined
+  initial_role_set_key?: string | null
 }
 type SvixURL = { svix_url: string }
 type JWTTemplate = {
@@ -973,7 +968,7 @@ type MachineWithoutScopedMachines = {
   instance_id: string
   created_at: bigint
   updated_at: bigint
-  default_token_ttl?: number | undefined
+  default_token_ttl?: number
 }
 type Machine = MachineWithoutScopedMachines & { scoped_machines: MachineWithoutScopedMachines[] }
 type MachineScope = {
@@ -983,9 +978,9 @@ type MachineScope = {
   created_at: bigint
 }
 type Organizations = { data: Organization[]; total_count: bigint }
-type ReassignmentMappingsInput = { [key: string]: string }
+type ReassignmentMappings = { [key: string]: string }
 type OrganizationWithLogo = Organization & {
-  logo_url?: string | undefined
+  logo_url?: string
   image_url: string
   has_image: boolean
 }
@@ -995,12 +990,12 @@ type OrganizationInvitation = {
   email_address: string
   role: string
   role_name: string
-  organization_id?: string | undefined
+  organization_id?: string
   inviter_id: string | null
   public_inviter_data: OrganizationInvitationPublicUserData
-  status?: string | undefined
+  status?: string
   public_metadata: { [key: string]: unknown }
-  private_metadata?: { [key: string]: unknown } | undefined
+  private_metadata?: { [key: string]: unknown }
   url: string | null
   expires_at: bigint | null
   created_at: bigint
@@ -1052,7 +1047,7 @@ type OrganizationDomain = {
   verification: OrganizationDomainVerification | null
   total_pending_invitations: number
   total_pending_suggestions: number
-  public_organization_data?: (OrganizationInvitationPublicOrganizationData | null) | undefined
+  public_organization_data?: OrganizationInvitationPublicOrganizationData | null
   created_at: bigint
   updated_at: bigint
 }
@@ -1079,14 +1074,14 @@ type SignInToken = {
   id: string
   status: 'pending' | 'accepted' | 'revoked'
   user_id: string
-  token?: string | undefined
-  url?: (string | null) | undefined
+  token?: string
+  url?: string | null
   created_at: bigint
   updated_at: bigint
 }
 type SignUpVerification = {
-  next_action?: 'needs_prepare' | 'needs_attempt' | '' | undefined
-  supported_strategies?: string[] | undefined
+  next_action?: 'needs_prepare' | 'needs_attempt' | ''
+  supported_strategies?: string[]
 } | null
 type SignUpVerifications = {
   email_address: SignUpVerification
@@ -1110,17 +1105,24 @@ type SignUp = {
   password_enabled: boolean
   first_name: string | null
   last_name: string | null
-  unsafe_metadata?: { [key: string]: unknown } | undefined
-  public_metadata?: { [key: string]: unknown } | undefined
+  unsafe_metadata?: { [key: string]: unknown }
+  public_metadata?: { [key: string]: unknown }
   custom_action: boolean
   external_id: string | null
   created_session_id: string | null
   created_user_id: string | null
   abandon_at: bigint
   legal_accepted_at: bigint | null
-  timezone?: (string | null) | undefined
-  locale?: (string | null) | undefined
-  external_account?: { [key: string]: unknown } | undefined
+  timezone?: string | null
+  locale?: string | null
+  external_account?: { [key: string]: unknown }
+}
+type OAuthApplicationClientIDMetadataDocumentDetails = {
+  pre_registered: boolean
+  status: 'explicitly_allowed' | 'implicitly_allowed' | 'blocked'
+  metadata_status: 'ok' | 'error' | 'metadata_unavailable'
+  metadata_fetched_at: bigint | null
+  metadata_error: string | null
 }
 type OAuthApplication = {
   object: 'oauth_application'
@@ -1131,6 +1133,8 @@ type OAuthApplication = {
   client_uri: string | null
   client_image_url: string | null
   dynamically_registered: boolean
+  client_id_metadata_document: boolean
+  client_id_metadata_document_details: OAuthApplicationClientIDMetadataDocumentDetails | null
   consent_screen_enabled: boolean
   pkce_required: boolean
   audience_uri: string | null
@@ -1149,7 +1153,7 @@ type OAuthApplication = {
   updated_at: bigint
 }
 type OAuthApplications = { data: OAuthApplication[]; total_count: bigint }
-type OAuthApplicationWithSecret = OAuthApplication & { client_secret?: string | undefined }
+type OAuthApplicationWithSecret = OAuthApplication & { client_secret?: string }
 type SAMLConnection = unknown | unknown
 type SAMLConnections = { data: SAMLConnection[]; total_count: bigint }
 type EnterpriseConnection = {
@@ -1157,64 +1161,58 @@ type EnterpriseConnection = {
   id: string
   name: string
   provider: string
-  logo_public_url?: (string | null) | undefined
+  logo_public_url?: string | null
   active: boolean
   domains: string[]
-  organization_id?: (string | null) | undefined
-  sync_user_attributes?: boolean | undefined
-  disable_additional_identifications?: boolean | undefined
-  allow_organization_account_linking?: boolean | undefined
-  custom_attributes?:
-    | {
-        name: string
-        key: string
-        sso_path?: string | undefined
-        scim_path?: string | undefined
-        directory_path?: string | undefined
-        multi_valued?: boolean | undefined
-      }[]
-    | undefined
-  saml_connection?:
-    | ({
-        id?: string | undefined
-        name?: string | undefined
-        idp_entity_id?: (string | null) | undefined
-        idp_sso_url?: (string | null) | undefined
-        idp_certificate?: (string | null) | undefined
-        idp_certificate_issued_at?: (bigint | null) | undefined
-        idp_certificate_expires_at?: (bigint | null) | undefined
-        idp_certificates?:
-          | { certificate: string; issued_at: bigint | null; expires_at: bigint | null }[]
-          | undefined
-        idp_metadata_url?: (string | null) | undefined
-        acs_url?: (string | null) | undefined
-        sp_entity_id?: (string | null) | undefined
-        sp_metadata_url?: (string | null) | undefined
-        active?: boolean | undefined
-        allow_idp_initiated?: boolean | undefined
-        allow_subdomains?: boolean | undefined
-        force_authn?: boolean | undefined
-        login_hint?:
-          | { mode: 'email_address' | 'custom_attribute' | 'off'; source?: string | undefined }
-          | undefined
-      } | null)
-    | undefined
-  oauth_config?:
-    | ({
-        id?: string | undefined
-        name?: string | undefined
-        provider_key?: string | undefined
-        client_id?: (string | null) | undefined
-        discovery_url?: (string | null) | undefined
-        auth_url?: (string | null) | undefined
-        token_url?: (string | null) | undefined
-        user_info_url?: (string | null) | undefined
-        requires_pkce?: boolean | undefined
-        logo_public_url?: (string | null) | undefined
-        created_at?: bigint | undefined
-        updated_at?: bigint | undefined
-      } | null)
-    | undefined
+  organization_id?: string | null
+  sync_user_attributes?: boolean
+  disable_additional_identifications?: boolean
+  allow_organization_account_linking?: boolean
+  custom_attributes?: {
+    name: string
+    key: string
+    sso_path?: string
+    scim_path?: string
+    directory_path?: string
+    multi_valued?: boolean
+  }[]
+  saml_connection?: {
+    id?: string
+    name?: string
+    idp_entity_id?: string | null
+    idp_sso_url?: string | null
+    idp_certificate?: string | null
+    idp_certificate_issued_at?: bigint | null
+    idp_certificate_expires_at?: bigint | null
+    idp_certificates?: {
+      certificate: string
+      issued_at: bigint | null
+      expires_at: bigint | null
+    }[]
+    idp_metadata_url?: string | null
+    acs_url?: string | null
+    sp_entity_id?: string | null
+    sp_metadata_url?: string | null
+    active?: boolean
+    allow_idp_initiated?: boolean
+    allow_subdomains?: boolean
+    force_authn?: boolean
+    login_hint?: { mode: 'email_address' | 'custom_attribute' | 'off'; source?: string }
+  } | null
+  oauth_config?: {
+    id?: string
+    name?: string
+    provider_key?: string
+    client_id?: string | null
+    discovery_url?: string | null
+    auth_url?: string | null
+    token_url?: string | null
+    user_info_url?: string | null
+    requires_pkce?: boolean
+    logo_public_url?: string | null
+    created_at?: bigint
+    updated_at?: bigint
+  } | null
   created_at: bigint
   updated_at: bigint
 }
@@ -1223,36 +1221,15 @@ type EnterpriseConnectionTestRun = {
   id: string
   status: 'pending' | 'success' | 'failed'
   connection_type: 'saml' | 'oauth'
-  parsed_user_info?:
-    | ({
-        email_address?: string | undefined
-        first_name?: string | undefined
-        last_name?: string | undefined
-        user_id?: string | undefined
-      } | null)
-    | undefined
-  logs?:
-    | {
-        level: string
-        code?: string | undefined
-        short_message?: string | undefined
-        message: string
-      }[]
-    | undefined
-  saml?:
-    | ({
-        saml_request?: string | undefined
-        saml_response?: string | undefined
-        relay_state?: string | undefined
-      } | null)
-    | undefined
-  oauth?:
-    | ({
-        id_token?: string | undefined
-        access_token?: string | undefined
-        user_info?: string | undefined
-      } | null)
-    | undefined
+  parsed_user_info?: {
+    email_address?: string
+    first_name?: string
+    last_name?: string
+    user_id?: string
+  } | null
+  logs?: { level: string; code?: string; short_message?: string; message: string }[]
+  saml?: { saml_request?: string; saml_response?: string; relay_state?: string } | null
+  oauth?: { id_token?: string; access_token?: string; user_info?: string } | null
   created_at: bigint
 }
 type EnterpriseConnectionTestRuns = { data: EnterpriseConnectionTestRun[]; total_count: bigint }
@@ -1263,18 +1240,18 @@ type WaitlistEntry = {
   id: string
   email_address: string
   status: 'pending' | 'invited' | 'rejected' | 'completed'
-  is_locked?: boolean | undefined
+  is_locked?: boolean
   created_at: bigint
   updated_at: bigint
-  invitation?: (Invitation | null) | undefined
+  invitation?: Invitation | null
 }
 type PaginatedCommercePlanResponse = { data: CommercePlan[]; total_count: bigint }
 type PaginatedCommerceSubscriptionItemResponse = {
   data: CommerceSubscriptionItem[]
   total_count: bigint
 }
-type ExtendFreeTrialRequestInput = { extend_to: string }
-type PriceTransitionRequestInput = { from_price_id: string; to_price_id: string }
+type ExtendFreeTrialRequest = { extend_to: string }
+type PriceTransitionRequest = { from_price_id: string; to_price_id: string }
 type BillingPriceResponse = {
   object: 'commerce_price'
   id: string
@@ -1286,7 +1263,7 @@ type BillingPriceResponse = {
   annual_monthly_amount: bigint
   fee: CommerceMoneyResponse | null
   annual_monthly_fee: CommerceMoneyResponse | null
-  description?: (string | null) | undefined
+  description?: string | null
   is_default: boolean
   created_at: bigint
   supported_billing_periods: 'month' | 'annual' | 'both'
@@ -1296,9 +1273,9 @@ type CommercePriceTransitionDetails = {
   previous_price: BillingPriceResponse
   effective_at: bigint
   effective_mode: 'immediate' | 'end_of_period'
-  next_billing_date?: (bigint | null) | undefined
+  next_billing_date?: bigint | null
   charged_immediately: boolean
-  immediate_charge?: (CommerceMoneyResponse | null) | undefined
+  immediate_charge?: CommerceMoneyResponse | null
   previous_subscription_item_status: 'canceled' | 'ended' | 'abandoned'
   previous_subscription_item_id: string
 }
@@ -1307,22 +1284,22 @@ type CommercePriceTransitionResponse = {
   subscription_item: CommerceSubscriptionItem
   transition: CommercePriceTransitionDetails
 }
-type ApplyCommerceDiscountRequestInput = { discount_id: string }
+type ApplyCommerceDiscountRequest = { discount_id: string }
 type CommerceDiscountRedemptionResponse = {
   object: 'commerce_discount_redemption'
   id: string
   subscription_item_id: string
   discount_id: string
-  name?: string | undefined
+  name?: string
   source: 'promotion' | 'manual' | 'promo_code'
-  promo_code?: string | undefined
-  effect?: 'percentage' | 'fixed_amount' | undefined
-  percent_off?: (number | null) | undefined
-  amount_off?: (CommerceMoneyResponse | null) | undefined
-  amount?: (CommerceMoneyResponse | null) | undefined
+  promo_code?: string
+  effect?: 'percentage' | 'fixed_amount'
+  percent_off?: number | null
+  amount_off?: CommerceMoneyResponse | null
+  amount?: CommerceMoneyResponse | null
   cycles_remaining: number | null
   cycles_applied: number
-  status?: 'active' | 'exhausted' | 'removed' | undefined
+  status?: 'active' | 'exhausted' | 'removed'
   redeemed_at: bigint
   redeemed_by: string | null
 }
@@ -1333,24 +1310,24 @@ type RoleSetItem = {
   name: string
   key: string
   description: string | null
-  members_count?: (bigint | null) | undefined
-  has_members?: (boolean | null) | undefined
+  members_count?: bigint | null
+  has_members?: boolean | null
   created_at: bigint
   updated_at: bigint
 }
 type RoleSetMigration = {
   object: 'role_set_migration'
   id: string
-  organization_id?: (string | null) | undefined
+  organization_id?: string | null
   instance_id: string
   source_role_set_id: string
-  dest_role_set_id?: (string | null) | undefined
+  dest_role_set_id?: string | null
   trigger_type: string
   status: string
   migrated_members: number
-  mappings?: ({ [key: string]: string } | null) | undefined
-  started_at?: (bigint | null) | undefined
-  completed_at?: (bigint | null) | undefined
+  mappings?: { [key: string]: string } | null
+  started_at?: bigint | null
+  completed_at?: bigint | null
   created_at: bigint
   updated_at: bigint
 }
@@ -1361,68 +1338,55 @@ type RoleSet = {
   key: string
   description: string | null
   roles: RoleSetItem[]
-  default_role?: (RoleSetItem | null) | undefined
-  creator_role?: (RoleSetItem | null) | undefined
+  default_role?: RoleSetItem | null
+  creator_role?: RoleSetItem | null
   type: 'initial' | 'custom'
-  role_set_migration?: (RoleSetMigration | null) | undefined
+  role_set_migration?: RoleSetMigration | null
   created_at: bigint
   updated_at: bigint
 }
 type RoleSets = { data: RoleSet[]; total_count: bigint }
-type LogApplicationContext = {
-  id?: (string | null) | undefined
-  name?: (string | null) | undefined
-}
-type LogDomainContext = { id?: (string | null) | undefined; name?: (string | null) | undefined }
+type LogApplicationContext = { id?: string | null; name?: string | null }
+type LogDomainContext = { id?: string | null; name?: string | null }
 type LogEnvironmentContext = {
-  type?: (string | null) | undefined
-  application?: LogApplicationContext | undefined
-  domain?: LogDomainContext | undefined
-  primary_domain?: LogDomainContext | undefined
+  type?: string | null
+  application?: LogApplicationContext
+  domain?: LogDomainContext
+  primary_domain?: LogDomainContext
 }
-type LogBrowserContext = {
-  name?: (string | null) | undefined
-  version?: (string | null) | undefined
-}
-type LogLocationContext = {
-  city?: (string | null) | undefined
-  country?: (string | null) | undefined
-  country_code?: string | undefined
-}
+type LogBrowserContext = { name?: string | null; version?: string | null }
+type LogLocationContext = { city?: string | null; country?: string | null; country_code?: string }
 type LogDeviceContext = {
-  ip_address?: (string | null) | undefined
-  user_agent?: (string | null) | undefined
-  browser?: LogBrowserContext | undefined
-  device_type?: (string | null) | undefined
-  is_mobile?: (boolean | null) | undefined
-  location?: LogLocationContext | undefined
-  clerk_js_version?: (string | null) | undefined
-  is_native?: (boolean | null) | undefined
+  ip_address?: string | null
+  user_agent?: string | null
+  browser?: LogBrowserContext
+  device_type?: string | null
+  is_mobile?: boolean | null
+  location?: LogLocationContext
+  clerk_js_version?: string | null
+  is_native?: boolean | null
 }
-type LogContext = {
-  environment?: LogEnvironmentContext | undefined
-  device?: (LogDeviceContext | null) | undefined
-}
+type LogContext = { environment?: LogEnvironmentContext; device?: LogDeviceContext | null }
 type Log = {
   object: string
   id: string
   event_time: bigint
   actor: string
-  actor_type?: string | undefined
-  impersonator?: ({ user_id?: (string | null) | undefined } | null) | undefined
+  actor_type?: string
+  impersonator?: { user_id?: string | null } | null
   subject: string
   type: string
-  client_id?: (string | null) | undefined
+  client_id?: string | null
   source: string | null
-  session_id?: (string | null) | undefined
+  session_id?: string | null
   trace_id: string
   span_id: string
-  parent_span_id?: (string | null) | undefined
+  parent_span_id?: string | null
   event_context: LogContext
-  group_id?: (string | null) | undefined
-  group_type?: (string | null) | undefined
-  group_started_at?: (bigint | null) | undefined
-  payload?: { [key: string]: unknown } | undefined
+  group_id?: string | null
+  group_type?: string | null
+  group_started_at?: bigint | null
+  payload?: { [key: string]: unknown }
 }
 type LogGroup = {
   object: 'log_group'
@@ -1430,7 +1394,7 @@ type LogGroup = {
   group_type: string
   started_at: bigint
   event_count: bigint
-  matched_event_count?: bigint | undefined
+  matched_event_count?: bigint
   status: string | null
   status_label: string | null
   subject: string
@@ -1443,15 +1407,15 @@ type LogSchemaField = {
   path: string
   type: 'string' | 'boolean' | 'integer' | 'number'
   optional: boolean
-  enum?: string[] | undefined
+  enum?: string[]
 }
 type LogSchema = {
   object: string
   event_type: string
-  description?: string | undefined
-  severity?: string | undefined
-  docs_group?: string | undefined
-  matched_event_types?: string[] | undefined
+  description?: string
+  severity?: string
+  docs_group?: string
+  matched_event_types?: string[]
   fields: LogSchemaField[]
 }
 type LogSchemaList = { object: string; data: LogSchema[]; total_count: bigint }
@@ -1869,13 +1833,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { email_address_id: string } }
             output: {
-              object?: string | undefined
-              id?: string | undefined
-              status?: string | undefined
-              strategy?: string | undefined
-              attempts?: (number | null) | undefined
-              expire_at?: (bigint | null) | undefined
-              channel?: (string | null) | undefined
+              object?: string
+              id?: string
+              status?: string
+              strategy?: string
+              attempts?: number | null
+              expire_at?: bigint | null
+              channel?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -1925,13 +1889,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: { verification_id: string; code: string; honor_lockout?: boolean }
             }
             output: {
-              object?: string | undefined
-              id?: string | undefined
-              status?: string | undefined
-              strategy?: string | undefined
-              attempts?: (number | null) | undefined
-              expire_at?: (bigint | null) | undefined
-              channel?: (string | null) | undefined
+              object?: string
+              id?: string
+              status?: string
+              strategy?: string
+              attempts?: number | null
+              expire_at?: bigint | null
+              channel?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -2273,13 +2237,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { phone_number_id: string } }
             output: {
-              object?: string | undefined
-              id?: string | undefined
-              status?: string | undefined
-              strategy?: string | undefined
-              attempts?: (number | null) | undefined
-              expire_at?: (bigint | null) | undefined
-              channel?: (string | null) | undefined
+              object?: string
+              id?: string
+              status?: string
+              strategy?: string
+              attempts?: number | null
+              expire_at?: bigint | null
+              channel?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -2329,13 +2293,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: { verification_id: string; code: string; honor_lockout?: boolean }
             }
             output: {
-              object?: string | undefined
-              id?: string | undefined
-              status?: string | undefined
-              strategy?: string | undefined
-              attempts?: (number | null) | undefined
-              expire_at?: (bigint | null) | undefined
-              channel?: (string | null) | undefined
+              object?: string
+              id?: string
+              status?: string
+              strategy?: string
+              attempts?: number | null
+              expire_at?: bigint | null
+              channel?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -2751,31 +2715,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sessions/:session_id/revoke': {
       $post:
         | {
-            input: { param: { session_id: string } } & { json: { reset_client_trust?: boolean } }
+            input: { param: { session_id: string } } & {
+              json: { reset_device_trust?: boolean; reset_client_trust?: boolean }
+            }
             output: Session
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { session_id: string } } & { json: { reset_client_trust?: boolean } }
+            input: { param: { session_id: string } } & {
+              json: { reset_device_trust?: boolean; reset_client_trust?: boolean }
+            }
             output: ClerkErrors
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { session_id: string } } & { json: { reset_client_trust?: boolean } }
+            input: { param: { session_id: string } } & {
+              json: { reset_device_trust?: boolean; reset_client_trust?: boolean }
+            }
             output: ClerkErrors
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { session_id: string } } & { json: { reset_client_trust?: boolean } }
+            input: { param: { session_id: string } } & {
+              json: { reset_device_trust?: boolean; reset_client_trust?: boolean }
+            }
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { session_id: string } } & { json: { reset_client_trust?: boolean } }
+            input: { param: { session_id: string } } & {
+              json: { reset_device_trust?: boolean; reset_client_trust?: boolean }
+            }
             output: ClerkErrors
             outputFormat: 'json'
             status: 422
@@ -2788,7 +2762,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { session_id: string } } & {
               json: { expires_in_seconds?: number | null }
             }
-            output: { object?: 'token' | undefined; jwt?: string | undefined }
+            output: { object?: 'token'; jwt?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -2824,7 +2798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { session_id: string; template_name: string } } & {
               json: { expires_in_seconds?: number | null }
             }
-            output: { object?: 'token' | undefined; jwt?: string | undefined }
+            output: { object?: 'token'; jwt?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -3471,7 +3445,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 username?: string | null
                 password?: string | null
                 password_digest?: string | null
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 skip_password_requirement?: boolean | null
                 skip_restriction_checks?: boolean | null
@@ -3512,7 +3486,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 username?: string | null
                 password?: string | null
                 password_digest?: string | null
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 skip_password_requirement?: boolean | null
                 skip_restriction_checks?: boolean | null
@@ -3553,7 +3527,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 username?: string | null
                 password?: string | null
                 password_digest?: string | null
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 skip_password_requirement?: boolean | null
                 skip_restriction_checks?: boolean | null
@@ -3594,7 +3568,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 username?: string | null
                 password?: string | null
                 password_digest?: string | null
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 skip_password_requirement?: boolean | null
                 skip_restriction_checks?: boolean | null
@@ -3635,7 +3609,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 username?: string | null
                 password?: string | null
                 password_digest?: string | null
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 skip_password_requirement?: boolean | null
                 skip_restriction_checks?: boolean | null
@@ -3676,7 +3650,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 username?: string | null
                 password?: string | null
                 password_digest?: string | null
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 skip_password_requirement?: boolean | null
                 skip_restriction_checks?: boolean | null
@@ -3807,9 +3781,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 profile_image_id?: string | null
                 password?: string | null
                 password_digest?: string
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 sign_out_of_other_sessions?: boolean | null
+                reset_device_trust?: boolean | null
                 reset_client_trust?: boolean | null
                 totp_secret?: string | null
                 backup_codes?: string[]
@@ -3845,9 +3820,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 profile_image_id?: string | null
                 password?: string | null
                 password_digest?: string
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 sign_out_of_other_sessions?: boolean | null
+                reset_device_trust?: boolean | null
                 reset_client_trust?: boolean | null
                 totp_secret?: string | null
                 backup_codes?: string[]
@@ -3883,9 +3859,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 profile_image_id?: string | null
                 password?: string | null
                 password_digest?: string
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 sign_out_of_other_sessions?: boolean | null
+                reset_device_trust?: boolean | null
                 reset_client_trust?: boolean | null
                 totp_secret?: string | null
                 backup_codes?: string[]
@@ -3921,9 +3898,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 profile_image_id?: string | null
                 password?: string | null
                 password_digest?: string
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 sign_out_of_other_sessions?: boolean | null
+                reset_device_trust?: boolean | null
                 reset_client_trust?: boolean | null
                 totp_secret?: string | null
                 backup_codes?: string[]
@@ -3959,9 +3937,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 profile_image_id?: string | null
                 password?: string | null
                 password_digest?: string
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 sign_out_of_other_sessions?: boolean | null
+                reset_device_trust?: boolean | null
                 reset_client_trust?: boolean | null
                 totp_secret?: string | null
                 backup_codes?: string[]
@@ -3997,9 +3976,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 profile_image_id?: string | null
                 password?: string | null
                 password_digest?: string
-                password_hasher?: PasswordHasherInput
+                password_hasher?: PasswordHasher
                 skip_password_checks?: boolean | null
                 sign_out_of_other_sessions?: boolean | null
+                reset_device_trust?: boolean | null
                 reset_client_trust?: boolean | null
                 totp_secret?: string | null
                 backup_codes?: string[]
@@ -4431,49 +4411,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: CommerceCreditLedgerResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequestInput }
+            input: { param: { user_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 500
@@ -4650,7 +4630,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { user_id: string } } & {
               json: { password: string; honor_lockout?: boolean }
             }
-            output: { verified?: boolean | undefined }
+            output: { verified?: boolean }
             outputFormat: 'json'
             status: 200
           }
@@ -4710,10 +4690,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { user_id: string } } & {
               json: { code: string; honor_lockout?: boolean }
             }
-            output: {
-              verified?: boolean | undefined
-              code_type?: 'totp' | 'backup_code' | undefined
-            }
+            output: { verified?: boolean; code_type?: 'totp' | 'backup_code' }
             outputFormat: 'json'
             status: 200
           }
@@ -4771,7 +4748,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { user_id: string } }
-            output: { user_id?: string | undefined }
+            output: { user_id?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -4793,7 +4770,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { user_id: string } }
-            output: { user_id?: string | undefined }
+            output: { user_id?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -4933,7 +4910,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { user_id: string } }
-            output: { user_id?: string | undefined }
+            output: { user_id?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -5125,7 +5102,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { invitation_id: string } }
-            output: Invitation & { revoked?: true | undefined; status?: 'revoked' | undefined }
+            output: Invitation & { revoked?: true; status?: 'revoked' }
             outputFormat: 'json'
             status: 200
           }
@@ -5352,12 +5329,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             }
             output: {
-              object?: 'instance_settings' | undefined
-              id?: string | undefined
-              restricted_to_allowlist?: boolean | undefined
-              from_email_address?: string | undefined
-              progressive_sign_up?: boolean | undefined
-              enhanced_email_deliverability?: boolean | undefined
+              object?: 'instance_settings'
+              id?: string
+              restricted_to_allowlist?: boolean
+              from_email_address?: string
+              progressive_sign_up?: boolean
+              enhanced_email_deliverability?: boolean
             }
             outputFormat: 'json'
             status: 200
@@ -5765,6 +5742,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 aud_claim_enabled?: boolean | null
                 aud_claim_refresh_backfill_enabled?: boolean | null
                 pkce_required?: boolean | null
+                revoke_oauth_grants_on_session_end?: boolean | null
                 client_id_metadata_documents_advertised?: boolean | null
                 client_id_metadata_documents_only_allow_pre_registered_clients?: boolean | null
                 client_id_metadata_documents_block_implicitly_allowed_clients?: boolean | null
@@ -5784,6 +5762,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 aud_claim_enabled?: boolean | null
                 aud_claim_refresh_backfill_enabled?: boolean | null
                 pkce_required?: boolean | null
+                revoke_oauth_grants_on_session_end?: boolean | null
                 client_id_metadata_documents_advertised?: boolean | null
                 client_id_metadata_documents_only_allow_pre_registered_clients?: boolean | null
                 client_id_metadata_documents_block_implicitly_allowed_clients?: boolean | null
@@ -6706,7 +6685,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 self_serve_directory_sync_enabled?: boolean | null
                 created_at?: string | null
                 role_set_key?: string | null
-                reassignment_mappings?: ReassignmentMappingsInput | null
+                reassignment_mappings?: ReassignmentMappings | null
               }
             }
             output: Organization
@@ -6726,7 +6705,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 self_serve_directory_sync_enabled?: boolean | null
                 created_at?: string | null
                 role_set_key?: string | null
-                reassignment_mappings?: ReassignmentMappingsInput | null
+                reassignment_mappings?: ReassignmentMappings | null
               }
             }
             output: ClerkErrors
@@ -6746,7 +6725,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 self_serve_directory_sync_enabled?: boolean | null
                 created_at?: string | null
                 role_set_key?: string | null
-                reassignment_mappings?: ReassignmentMappingsInput | null
+                reassignment_mappings?: ReassignmentMappings | null
               }
             }
             output: ClerkErrors
@@ -6766,7 +6745,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 self_serve_directory_sync_enabled?: boolean | null
                 created_at?: string | null
                 role_set_key?: string | null
-                reassignment_mappings?: ReassignmentMappingsInput | null
+                reassignment_mappings?: ReassignmentMappings | null
               }
             }
             output: ClerkErrors
@@ -6786,7 +6765,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 self_serve_directory_sync_enabled?: boolean | null
                 created_at?: string | null
                 role_set_key?: string | null
-                reassignment_mappings?: ReassignmentMappingsInput | null
+                reassignment_mappings?: ReassignmentMappings | null
               }
             }
             output: ClerkErrors
@@ -6806,7 +6785,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 self_serve_directory_sync_enabled?: boolean | null
                 created_at?: string | null
                 role_set_key?: string | null
-                reassignment_mappings?: ReassignmentMappingsInput | null
+                reassignment_mappings?: ReassignmentMappings | null
               }
             }
             output: ClerkErrors
@@ -6825,6 +6804,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
+          }
+        | {
+            input: { param: { organization_id: string } }
+            output: ClerkErrors
+            outputFormat: 'json'
+            status: 409
           }
     }
   } & {
@@ -7092,65 +7077,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: CommerceCreditLedgerResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { organization_id: string } } & {
-              json: AdjustCreditBalanceRequestInput
-            }
+            input: { param: { organization_id: string } } & { json: AdjustCreditBalanceRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 500
@@ -8290,6 +8259,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 404
           }
+        | {
+            input: { param: { organization_id: string; domain_id: string } }
+            output: ClerkErrors
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/organizations/:organization_id/domains/:domain_id/verify_ownership': {
@@ -8585,7 +8560,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: { limit?: unknown; offset?: unknown; order_by?: string; name_query?: string }
+              query: {
+                limit?: unknown
+                offset?: unknown
+                order_by?: string
+                name_query?: string
+                client_id_metadata_document?: string
+              }
             }
             output: OAuthApplications
             outputFormat: 'json'
@@ -8593,7 +8574,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: { limit?: unknown; offset?: unknown; order_by?: string; name_query?: string }
+              query: {
+                limit?: unknown
+                offset?: unknown
+                order_by?: string
+                name_query?: string
+                client_id_metadata_document?: string
+              }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -8601,7 +8588,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: { limit?: unknown; offset?: unknown; order_by?: string; name_query?: string }
+              query: {
+                limit?: unknown
+                offset?: unknown
+                order_by?: string
+                name_query?: string
+                client_id_metadata_document?: string
+              }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -8609,7 +8602,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: { limit?: unknown; offset?: unknown; order_by?: string; name_query?: string }
+              query: {
+                limit?: unknown
+                offset?: unknown
+                order_by?: string
+                name_query?: string
+                client_id_metadata_document?: string
+              }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -8619,7 +8618,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                name: string
+                name?: string
+                client_id_metadata_document_url?: string
                 redirect_uris?: string[] | null
                 callback_url?: string | null
                 scopes?: string | null
@@ -8639,7 +8639,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                name: string
+                name?: string
+                client_id_metadata_document_url?: string
                 redirect_uris?: string[] | null
                 callback_url?: string | null
                 scopes?: string | null
@@ -8659,7 +8660,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                name: string
+                name?: string
+                client_id_metadata_document_url?: string
                 redirect_uris?: string[] | null
                 callback_url?: string | null
                 scopes?: string | null
@@ -8679,7 +8681,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                name: string
+                name?: string
+                client_id_metadata_document_url?: string
                 redirect_uris?: string[] | null
                 callback_url?: string | null
                 scopes?: string | null
@@ -8882,6 +8885,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 413
           }
+        | {
+            input: { param: { oauth_application_id: string } } & {
+              form: { uploader_user_id?: string; file: File }
+            }
+            output: ClerkErrors
+            outputFormat: 'json'
+            status: 422
+          }
     }
   } & {
     '/oauth_applications/:oauth_application_id/rotate_secret': {
@@ -8903,6 +8914,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
+          }
+        | {
+            input: { param: { oauth_application_id: string } }
+            output: ClerkErrors
+            outputFormat: 'json'
+            status: 422
           }
     }
   } & {
@@ -10598,57 +10615,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/billing/subscription_items/:subscription_item_id/extend_free_trial': {
       $post:
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: ExtendFreeTrialRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: ExtendFreeTrialRequest }
             output: CommerceSubscriptionItem
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: ExtendFreeTrialRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: ExtendFreeTrialRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: ExtendFreeTrialRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: ExtendFreeTrialRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: ExtendFreeTrialRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: ExtendFreeTrialRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: ExtendFreeTrialRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: ExtendFreeTrialRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: ExtendFreeTrialRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: ExtendFreeTrialRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: ExtendFreeTrialRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: ExtendFreeTrialRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 500
@@ -10658,65 +10661,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/billing/subscription_items/:subscription_item_id/price_transition': {
       $post:
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: CommercePriceTransitionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { param: { subscription_item_id: string } } & {
-              json: PriceTransitionRequestInput
-            }
+            input: { param: { subscription_item_id: string } } & { json: PriceTransitionRequest }
             output: ClerkErrors
             outputFormat: 'json'
             status: 500
@@ -10727,7 +10714,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: CommerceDiscountRedemptionResponse
             outputFormat: 'json'
@@ -10735,7 +10722,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -10743,7 +10730,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -10751,7 +10738,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -10759,7 +10746,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -10767,7 +10754,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -10775,7 +10762,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -10783,7 +10770,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscription_item_id: string } } & {
-              json: ApplyCommerceDiscountRequestInput
+              json: ApplyCommerceDiscountRequest
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -11284,7 +11271,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { role_set_key_or_id: string } } & {
-              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappingsInput }
+              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappings }
             }
             output: DeletedObject
             outputFormat: 'json'
@@ -11292,7 +11279,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { role_set_key_or_id: string } } & {
-              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappingsInput }
+              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappings }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -11300,7 +11287,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { role_set_key_or_id: string } } & {
-              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappingsInput }
+              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappings }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -11308,7 +11295,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { role_set_key_or_id: string } } & {
-              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappingsInput }
+              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappings }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -11316,7 +11303,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { role_set_key_or_id: string } } & {
-              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappingsInput }
+              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappings }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -11324,7 +11311,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { role_set_key_or_id: string } } & {
-              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappingsInput }
+              json: { dest_role_set_key: string; reassignment_mappings?: ReassignmentMappings }
             }
             output: ClerkErrors
             outputFormat: 'json'
@@ -11467,19 +11454,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: {
               data: (Log | LogGroup)[]
-              cursor?:
-                | {
-                    starting_after?: (string | null) | undefined
-                    ending_before?: (string | null) | undefined
-                    has_next_page?: boolean | undefined
-                    next_page_status?: 'true' | 'false' | 'unknown' | undefined
-                    retention_limit_reached?: boolean | undefined
-                    retention_days?: number | undefined
-                    retention_floor?: bigint | undefined
-                    searched_from?: bigint | undefined
-                    searched_to?: bigint | undefined
-                  }
-                | undefined
+              cursor?: {
+                starting_after?: string | null
+                ending_before?: string | null
+                has_next_page?: boolean
+                next_page_status?: 'true' | 'false' | 'unknown'
+                retention_limit_reached?: boolean
+                retention_days?: number
+                retention_floor?: bigint
+                searched_from?: bigint
+                searched_to?: bigint
+              }
             }
             outputFormat: 'json'
             status: 200
@@ -11691,19 +11676,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             output: {
               data: (Log | LogGroup)[]
-              cursor?:
-                | {
-                    starting_after?: (string | null) | undefined
-                    ending_before?: (string | null) | undefined
-                    has_next_page?: boolean | undefined
-                    next_page_status?: 'true' | 'false' | 'unknown' | undefined
-                    retention_limit_reached?: boolean | undefined
-                    retention_days?: number | undefined
-                    retention_floor?: bigint | undefined
-                    searched_from?: bigint | undefined
-                    searched_to?: bigint | undefined
-                  }
-                | undefined
+              cursor?: {
+                starting_after?: string | null
+                ending_before?: string | null
+                has_next_page?: boolean
+                next_page_status?: 'true' | 'false' | 'unknown'
+                retention_limit_reached?: boolean
+                retention_days?: number
+                retention_floor?: bigint
+                searched_from?: bigint
+                searched_to?: bigint
+              }
             }
             outputFormat: 'json'
             status: 200
@@ -11955,7 +11938,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               type: string
               subject: string
               name: string
-              description?: (string | null) | undefined
+              description?: string | null
               claims: any | null
               scopes: string[]
               secret: string
@@ -12024,7 +12007,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 type: string
                 subject: string
                 name: string
-                description?: (string | null) | undefined
+                description?: string | null
                 claims: any | null
                 scopes: string[]
                 revoked: boolean
@@ -12083,7 +12066,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               type: string
               subject: string
               name: string
-              description?: (string | null) | undefined
+              description?: string | null
               claims: any | null
               scopes: string[]
               revoked: boolean
@@ -12127,7 +12110,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               type: string
               subject: string
               name: string
-              description?: (string | null) | undefined
+              description?: string | null
               claims: any | null
               scopes: string[]
               revoked: boolean
@@ -12223,7 +12206,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               type: string
               subject: string
               name: string
-              description?: (string | null) | undefined
+              description?: string | null
               claims: any | null
               scopes: string[]
               revoked: boolean
@@ -12262,7 +12245,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               type: string
               subject: string
               name: string
-              description?: (string | null) | undefined
+              description?: string | null
               claims: any | null
               scopes: string[]
               revoked: boolean
@@ -12306,8 +12289,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               object: 'machine_to_machine_token'
               id: string
               subject: string
-              claims?: (any | null) | undefined
-              scopes?: string[] | undefined
+              claims?: any | null
+              scopes?: string[]
               token: string
               revoked: boolean
               revocation_reason: string | null
@@ -12362,8 +12345,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 object: 'machine_to_machine_token'
                 id: string
                 subject: string
-                claims?: (any | null) | undefined
-                scopes?: string[] | undefined
+                claims?: any | null
+                scopes?: string[]
                 revoked: boolean
                 revocation_reason: string | null
                 expired: boolean
@@ -12431,8 +12414,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               object: 'machine_to_machine_token'
               id: string
               subject: string
-              claims?: (any | null) | undefined
-              scopes?: string[] | undefined
+              claims?: any | null
+              scopes?: string[]
               revoked: boolean
               revocation_reason: string | null
               expired: boolean
@@ -12470,8 +12453,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               object: 'machine_to_machine_token'
               id: string
               subject: string
-              claims?: (any | null) | undefined
-              scopes?: string[] | undefined
+              claims?: any | null
+              scopes?: string[]
               revoked: boolean
               revocation_reason: string | null
               expired: boolean
@@ -12508,14 +12491,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   client_id: string
                   subject: string
                   scopes: string[]
-                  aud?: string[] | undefined
-                  act?:
-                    | {
-                        iss?: string | undefined
-                        sub: string
-                        act?: { iss?: string | undefined; sub: string } | undefined
-                      }
-                    | undefined
+                  aud?: string[]
+                  act?: { iss?: string; sub: string; act?: { iss?: string; sub: string } }
+                  org_id?: string
+                  granted_orgs?: { id: string; name: string }[]
                   revoked: boolean
                   revocation_reason: string | null
                   expired: boolean

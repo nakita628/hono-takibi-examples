@@ -116,7 +116,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 sort?: string
               }
             }
-            output: { pool_name?: string | undefined; value?: string[] | undefined }[]
+            output: { pool_name?: string; value?: string[] }[]
             outputFormat: 'json'
             status: 200
           }
@@ -337,11 +337,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { query: { pool_name?: string } }
-            output: {
-              pool_name?: string | undefined
-              status?: number | undefined
-              value?: string[] | undefined
-            }[]
+            output: { pool_name?: string; status?: number; value?: string[] }[]
             outputFormat: 'json'
             status: 200
           }
@@ -532,7 +528,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { image_spec: string } } & { query: { omit_usage?: string } }
-            output: { pool_name?: string | undefined; value?: string[] | undefined }[]
+            output: { pool_name?: string; value?: string[] }[]
             outputFormat: 'json'
             status: 200
           }
@@ -1598,7 +1594,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { pool_name: string } } & { query: { namespace?: string } }
-            output: { group?: string | undefined; num_images?: number | undefined }[]
+            output: { group?: string; num_images?: number }[]
             outputFormat: 'json'
             status: 200
           }
@@ -1914,12 +1910,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { pool_name: string; group_name: string } } & {
               query: { namespace?: string }
             }
-            output: {
-              id?: string | undefined
-              name?: string | undefined
-              namespace_type?: number | undefined
-              state?: number | undefined
-            }[]
+            output: { id?: string; name?: string; namespace_type?: number; state?: number }[]
             outputFormat: 'json'
             status: 200
           }
@@ -2483,19 +2474,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              daemon_id?: number | undefined
-              filesystems?:
-                | {
-                    directory_count: number
-                    filesystem_id: number
-                    name: string
-                    peers: {
-                      remote: { client_name: string; cluster_name: string; fs_name: string }
-                      stats: { failure_count: number; recovery_count: number }
-                      uuid: string
-                    }[]
-                  }[]
-                | undefined
+              daemon_id?: number
+              filesystems?: {
+                directory_count: number
+                filesystem_id: number
+                name: string
+                peers: {
+                  remote: { client_name: string; cluster_name: string; fs_name: string }
+                  stats: { failure_count: number; recovery_count: number }
+                  uuid: string
+                }[]
+              }[]
             }[]
             outputFormat: 'json'
             status: 200
@@ -2681,9 +2670,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { fs_name: string } }
-            output: {
-              uuid?: { client_name: string; fs_name: string; site_name: string } | undefined
-            }[]
+            output: { uuid?: { client_name: string; fs_name: string; site_name: string } }[]
             outputFormat: 'json'
             status: 200
           }
@@ -5307,21 +5294,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { query: { names?: string } }
             output: {
-              can_update_at_runtime?: boolean | undefined
-              daemon_default?: string | undefined
-              default?: string | undefined
-              desc?: string | undefined
-              enum_values?: string[] | undefined
-              flags?: string[] | undefined
-              level?: string | undefined
-              long_desc?: string | undefined
-              max?: string | undefined
-              min?: string | undefined
-              name?: string | undefined
-              see_also?: string[] | undefined
-              services?: string[] | undefined
-              tags?: string[] | undefined
-              type?: string | undefined
+              can_update_at_runtime?: boolean
+              daemon_default?: string
+              default?: string
+              desc?: string
+              enum_values?: string[]
+              flags?: string[]
+              level?: string
+              long_desc?: string
+              max?: string
+              min?: string
+              name?: string
+              see_also?: string[]
+              services?: string[]
+              tags?: string[]
+              type?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -5618,12 +5605,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              'crush-failure-domain'?: string | undefined
-              k?: number | undefined
-              m?: number | undefined
-              name?: string | undefined
-              plugin?: string | undefined
-              technique?: string | undefined
+              'crush-failure-domain'?: string
+              k?: number
+              m?: number
+              name?: string
+              plugin?: string
+              technique?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -5877,122 +5864,83 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { query: { offset?: unknown; limit?: unknown; sort?: string; search?: string } }
             output: {
-              compression?:
-                | {
-                    compression_ratio: number
-                    efficiency_percent: number
-                    fcm_drive_count: number
-                    log_util_percent: number
-                    phy_util_percent: number
-                    savings_bytes: number
-                  }
-                | undefined
-              firmware?: { [key: string]: unknown }[] | undefined
-              health?: string | undefined
-              hostname?: string | undefined
-              sn?: string | undefined
-              status?:
-                | {
-                    fans: {
-                      components: {
-                        chassis_id: string
-                        health: string
-                        id: string
-                        state: string
-                      }[]
-                      critical: number
-                      health: string
-                      ok: number
-                      total: number
-                      unknown: number
-                      warning: number
-                    }
-                    memory: {
-                      components: {
-                        chassis_id: string
-                        health: string
-                        id: string
-                        state: string
-                      }[]
-                      critical: number
-                      health: string
-                      ok: number
-                      total: number
-                      unknown: number
-                      warning: number
-                    }
-                    network: {
-                      components: {
-                        chassis_id: string
-                        health: string
-                        id: string
-                        state: string
-                      }[]
-                      critical: number
-                      health: string
-                      ok: number
-                      total: number
-                      unknown: number
-                      warning: number
-                    }
-                    power: {
-                      components: {
-                        chassis_id: string
-                        health: string
-                        id: string
-                        state: string
-                      }[]
-                      critical: number
-                      health: string
-                      ok: number
-                      total: number
-                      unknown: number
-                      warning: number
-                    }
-                    processors: {
-                      components: {
-                        chassis_id: string
-                        health: string
-                        id: string
-                        state: string
-                      }[]
-                      critical: number
-                      health: string
-                      ok: number
-                      total: number
-                      unknown: number
-                      warning: number
-                    }
-                    storage: {
-                      components: {
-                        chassis_id: string
-                        health: string
-                        id: string
-                        state: string
-                      }[]
-                      critical: number
-                      health: string
-                      ok: number
-                      total: number
-                      unknown: number
-                      warning: number
-                    }
-                    temperatures: {
-                      components: {
-                        chassis_id: string
-                        health: string
-                        id: string
-                        state: string
-                      }[]
-                      critical: number
-                      health: string
-                      ok: number
-                      total: number
-                      unknown: number
-                      warning: number
-                    }
-                  }
-                | undefined
+              compression?: {
+                compression_ratio: number
+                efficiency_percent: number
+                fcm_drive_count: number
+                log_util_percent: number
+                phy_util_percent: number
+                savings_bytes: number
+              }
+              firmware?: { [key: string]: unknown }[]
+              health?: string
+              hostname?: string
+              sn?: string
+              status?: {
+                fans: {
+                  components: { chassis_id: string; health: string; id: string; state: string }[]
+                  critical: number
+                  health: string
+                  ok: number
+                  total: number
+                  unknown: number
+                  warning: number
+                }
+                memory: {
+                  components: { chassis_id: string; health: string; id: string; state: string }[]
+                  critical: number
+                  health: string
+                  ok: number
+                  total: number
+                  unknown: number
+                  warning: number
+                }
+                network: {
+                  components: { chassis_id: string; health: string; id: string; state: string }[]
+                  critical: number
+                  health: string
+                  ok: number
+                  total: number
+                  unknown: number
+                  warning: number
+                }
+                power: {
+                  components: { chassis_id: string; health: string; id: string; state: string }[]
+                  critical: number
+                  health: string
+                  ok: number
+                  total: number
+                  unknown: number
+                  warning: number
+                }
+                processors: {
+                  components: { chassis_id: string; health: string; id: string; state: string }[]
+                  critical: number
+                  health: string
+                  ok: number
+                  total: number
+                  unknown: number
+                  warning: number
+                }
+                storage: {
+                  components: { chassis_id: string; health: string; id: string; state: string }[]
+                  critical: number
+                  health: string
+                  ok: number
+                  total: number
+                  unknown: number
+                  warning: number
+                }
+                temperatures: {
+                  components: { chassis_id: string; health: string; id: string; state: string }[]
+                  critical: number
+                  health: string
+                  ok: number
+                  total: number
+                  unknown: number
+                  warning: number
+                }
+              }
             }[]
             outputFormat: 'json'
             status: 200
@@ -6747,10 +6695,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              mutual_password?: string | undefined
-              mutual_user?: string | undefined
-              password?: string | undefined
-              user?: string | undefined
+              mutual_password?: string
+              mutual_user?: string
+              password?: string
+              user?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -7210,27 +7158,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              always_on?: boolean | undefined
-              enabled?: boolean | undefined
-              name?: string | undefined
-              options?:
-                | {
-                    Option_name: {
-                      default_value: number
-                      desc: string
-                      enum_allowed: string[]
-                      flags: number
-                      level: string
-                      long_desc: string
-                      max: string
-                      min: string
-                      name: string
-                      see_also: string[]
-                      tags: string[]
-                      type: string
-                    }
-                  }
-                | undefined
+              always_on?: boolean
+              enabled?: boolean
+              name?: string
+              options?: {
+                Option_name: {
+                  default_value: number
+                  desc: string
+                  enum_allowed: string[]
+                  flags: number
+                  level: string
+                  long_desc: string
+                  max: string
+                  min: string
+                  name: string
+                  see_also: string[]
+                  tags: string[]
+                  type: string
+                }
+              }
             }[]
             outputFormat: 'json'
             status: 200
@@ -7945,30 +7891,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { query: { info?: string } }
             output: {
-              backend?:
-                | {
-                    hostname: string
-                    ip: string
-                    port?: number | undefined
-                    status?: string | undefined
-                  }[]
-                | undefined
-              deployment_type?: string | undefined
-              enable_nfsv3?: boolean | undefined
-              enable_rdma?: boolean | undefined
-              error?: string | undefined
-              ingress_mode?: string | undefined
-              monitor_port?: number | undefined
-              name?: string | undefined
-              placement?:
-                | {
-                    count?: number | undefined
-                    hosts?: string[] | undefined
-                    label?: string | undefined
-                  }
-                | undefined
-              port?: number | undefined
-              virtual_ip?: string | undefined
+              backend?: { hostname: string; ip: string; port?: number; status?: string }[]
+              deployment_type?: string
+              enable_nfsv3?: boolean
+              enable_rdma?: boolean
+              error?: string
+              ingress_mode?: string
+              monitor_port?: number
+              name?: string
+              placement?: { count?: number; hosts?: string[]; label?: string }
+              port?: number
+              virtual_ip?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -8160,26 +8093,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { cluster_id: string } }
             output: {
-              backend: {
-                hostname: string
-                ip: string
-                port?: number | undefined
-                status?: string | undefined
-              }[]
-              deployment_type?: string | undefined
-              enable_nfsv3?: boolean | undefined
-              enable_rdma?: boolean | undefined
-              error?: string | undefined
-              ingress_mode?: string | undefined
-              monitor_port?: number | undefined
+              backend: { hostname: string; ip: string; port?: number; status?: string }[]
+              deployment_type?: string
+              enable_nfsv3?: boolean
+              enable_rdma?: boolean
+              error?: string
+              ingress_mode?: string
+              monitor_port?: number
               name: string
-              placement: {
-                count?: number | undefined
-                hosts?: string[] | undefined
-                label?: string | undefined
-              }
-              port?: number | undefined
-              virtual_ip?: string | undefined
+              placement: { count?: number; hosts?: string[]; label?: string }
+              port?: number
+              virtual_ip?: string
             }
             outputFormat: 'json'
             status: 200
@@ -8215,24 +8139,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { query: { cluster_id?: string } }
             output: {
-              access_type?: string | undefined
-              clients?: { access_type: string; addresses: string[]; squash: string }[] | undefined
-              cluster_id?: string | undefined
-              export_id?: number | undefined
-              fsal?:
-                | {
-                    fs_name?: string | undefined
-                    name: string
-                    sec_label_xattr?: string | undefined
-                    user_id?: string | undefined
-                  }
-                | undefined
-              path?: string | undefined
-              protocols?: number[] | undefined
-              pseudo?: string | undefined
-              security_label?: string | undefined
-              squash?: string | undefined
-              transports?: string[] | undefined
+              access_type?: string
+              clients?: { access_type: string; addresses: string[]; squash: string }[]
+              cluster_id?: string
+              export_id?: number
+              fsal?: { fs_name?: string; name: string; sec_label_xattr?: string; user_id?: string }
+              path?: string
+              protocols?: number[]
+              pseudo?: string
+              security_label?: string
+              squash?: string
+              transports?: string[]
             }[]
             outputFormat: 'json'
             status: 200
@@ -8282,12 +8199,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               clients: { access_type: string; addresses: string[]; squash: string }[]
               cluster_id: string
               export_id: number
-              fsal: {
-                fs_name?: string | undefined
-                name: string
-                sec_label_xattr?: string | undefined
-                user_id?: string | undefined
-              }
+              fsal: { fs_name?: string; name: string; sec_label_xattr?: string; user_id?: string }
               path: string
               protocols: number[]
               pseudo: string
@@ -8441,12 +8353,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               clients: { access_type: string; addresses: string[]; squash: string }[]
               cluster_id: string
               export_id: number
-              fsal: {
-                fs_name?: string | undefined
-                name: string
-                sec_label_xattr?: string | undefined
-                user_id?: string | undefined
-              }
+              fsal: { fs_name?: string; name: string; sec_label_xattr?: string; user_id?: string }
               path: string
               protocols: number[]
               pseudo: string
@@ -8501,12 +8408,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               clients: { access_type: string; addresses: string[]; squash: string }[]
               cluster_id: string
               export_id: number
-              fsal: {
-                fs_name?: string | undefined
-                name: string
-                sec_label_xattr?: string | undefined
-                user_id?: string | undefined
-              }
+              fsal: { fs_name?: string; name: string; sec_label_xattr?: string; user_id?: string }
               path: string
               protocols: number[]
               pseudo: string
@@ -12868,71 +12770,69 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { query: { attrs?: string; stats?: string } }
             output: {
-              application_metadata?: string[] | undefined
-              auid?: number | undefined
-              cache_min_evict_age?: number | undefined
-              cache_min_flush_age?: number | undefined
-              cache_mode?: string | undefined
-              cache_target_dirty_high_ratio_micro?: number | undefined
-              cache_target_dirty_ratio_micro?: number | undefined
-              cache_target_full_ratio_micro?: number | undefined
-              create_time?: string | undefined
-              crush_rule?: string | undefined
-              erasure_code_profile?: string | undefined
-              expected_num_objects?: number | undefined
-              fast_read?: boolean | undefined
-              flags?: number | undefined
-              flags_names?: string | undefined
-              grade_table?: string[] | undefined
-              hit_set_count?: number | undefined
-              hit_set_grade_decay_rate?: number | undefined
-              hit_set_params?: { type: string } | undefined
-              hit_set_period?: number | undefined
-              hit_set_search_last_n?: number | undefined
-              last_change?: string | undefined
-              last_force_op_resend?: string | undefined
-              last_force_op_resend_preluminous?: string | undefined
-              last_force_op_resend_prenautilus?: string | undefined
-              last_pg_merge_meta?:
-                | {
-                    last_epoch_clean: number
-                    last_epoch_started: number
-                    ready_epoch: number
-                    source_pgid: string
-                    source_version: string
-                    target_version: string
-                  }
-                | undefined
-              min_read_recency_for_promote?: number | undefined
-              min_size?: number | undefined
-              min_write_recency_for_promote?: number | undefined
-              object_hash?: number | undefined
-              options?: { pg_num_max: number; pg_num_min: number } | undefined
-              pg_autoscale_mode?: string | undefined
-              pg_num?: number | undefined
-              pg_num_pending?: number | undefined
-              pg_num_target?: number | undefined
-              pg_placement_num?: number | undefined
-              pg_placement_num_target?: number | undefined
-              pool?: number | undefined
-              pool_name?: string | undefined
-              pool_snaps?: string[] | undefined
-              quota_max_bytes?: number | undefined
-              quota_max_objects?: number | undefined
-              read_tier?: number | undefined
-              removed_snaps?: string[] | undefined
-              size?: number | undefined
-              snap_epoch?: number | undefined
-              snap_mode?: string | undefined
-              snap_seq?: number | undefined
-              stripe_width?: number | undefined
-              target_max_bytes?: number | undefined
-              target_max_objects?: number | undefined
-              tier_of?: number | undefined
-              tiers?: string[] | undefined
-              type?: string | undefined
-              use_gmt_hitset?: boolean | undefined
-              write_tier?: number | undefined
+              application_metadata?: string[]
+              auid?: number
+              cache_min_evict_age?: number
+              cache_min_flush_age?: number
+              cache_mode?: string
+              cache_target_dirty_high_ratio_micro?: number
+              cache_target_dirty_ratio_micro?: number
+              cache_target_full_ratio_micro?: number
+              create_time?: string
+              crush_rule?: string
+              erasure_code_profile?: string
+              expected_num_objects?: number
+              fast_read?: boolean
+              flags?: number
+              flags_names?: string
+              grade_table?: string[]
+              hit_set_count?: number
+              hit_set_grade_decay_rate?: number
+              hit_set_params?: { type: string }
+              hit_set_period?: number
+              hit_set_search_last_n?: number
+              last_change?: string
+              last_force_op_resend?: string
+              last_force_op_resend_preluminous?: string
+              last_force_op_resend_prenautilus?: string
+              last_pg_merge_meta?: {
+                last_epoch_clean: number
+                last_epoch_started: number
+                ready_epoch: number
+                source_pgid: string
+                source_version: string
+                target_version: string
+              }
+              min_read_recency_for_promote?: number
+              min_size?: number
+              min_write_recency_for_promote?: number
+              object_hash?: number
+              options?: { pg_num_max: number; pg_num_min: number }
+              pg_autoscale_mode?: string
+              pg_num?: number
+              pg_num_pending?: number
+              pg_num_target?: number
+              pg_placement_num?: number
+              pg_placement_num_target?: number
+              pool?: number
+              pool_name?: string
+              pool_snaps?: string[]
+              quota_max_bytes?: number
+              quota_max_objects?: number
+              read_tier?: number
+              removed_snaps?: string[]
+              size?: number
+              snap_epoch?: number
+              snap_mode?: string
+              snap_seq?: number
+              stripe_width?: number
+              target_max_bytes?: number
+              target_max_objects?: number
+              tier_of?: number
+              tiers?: string[]
+              type?: string
+              use_gmt_hitset?: boolean
+              write_tier?: number
             }[]
             outputFormat: 'json'
             status: 200
@@ -15399,13 +15299,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              http_port?: number | undefined
-              id?: string | undefined
-              port?: number | undefined
-              server_hostname?: string | undefined
-              version?: string | undefined
-              zone_name?: string | undefined
-              zonegroup_name?: string | undefined
+              http_port?: number
+              id?: string
+              port?: number
+              server_hostname?: string
+              version?: string
+              zone_name?: string
+              zonegroup_name?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -18924,10 +18824,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              description?: string | undefined
-              name?: string | undefined
-              scopes_permissions?: { cephfs: string[] } | undefined
-              system?: boolean | undefined
+              description?: string
+              name?: string
+              scopes_permissions?: { cephfs: string[] }
+              system?: boolean
             }[]
             outputFormat: 'json'
             status: 200
@@ -19218,15 +19118,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             }
             output: {
-              cert_name?: string | undefined
-              common_name?: string | undefined
-              days_to_expiration?: number | undefined
-              expiry_date?: string | undefined
-              issuer?: string | undefined
-              scope?: string | undefined
-              signed_by?: string | undefined
-              status?: string | undefined
-              target?: string | undefined
+              cert_name?: string
+              common_name?: string
+              days_to_expiration?: number
+              expiry_date?: string
+              issuer?: string
+              scope?: string
+              signed_by?: string
+              status?: string
+              target?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -19483,12 +19383,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { query: { names?: string } }
-            output: {
-              default?: boolean | undefined
-              name?: string | undefined
-              type?: string | undefined
-              value?: boolean | undefined
-            }[]
+            output: { default?: boolean; name?: string; type?: string; value?: boolean }[]
             outputFormat: 'json'
             status: 200
           }
@@ -19578,17 +19473,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              auth_mode?: string | undefined
-              cluster_id?: string | undefined
-              custom_dns?: string[] | undefined
-              domain_settings?:
-                | { join_sources: { ref: string; source_type: string }[]; realm: string }
-                | undefined
-              intent?: string | undefined
-              placement?: { count: number } | undefined
-              public_addrs?: { address: string; destination: string }[] | undefined
-              resource_type?: string | undefined
-              user_group_settings?: { ref: string; source_type: string }[] | undefined
+              auth_mode?: string
+              cluster_id?: string
+              custom_dns?: string[]
+              domain_settings?: {
+                join_sources: { ref: string; source_type: string }[]
+                realm: string
+              }
+              intent?: string
+              placement?: { count: number }
+              public_addrs?: { address: string; destination: string }[]
+              resource_type?: string
+              user_group_settings?: { ref: string; source_type: string }[]
             }[]
             outputFormat: 'json'
             status: 200
@@ -19745,11 +19641,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              auth?: { password: string; username: string } | undefined
-              auth_id?: string | undefined
-              intent?: string | undefined
-              linked_to_cluster?: string | undefined
-              resource_type?: string | undefined
+              auth?: { password: string; username: string }
+              auth_id?: string
+              intent?: string
+              linked_to_cluster?: string
+              resource_type?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -20150,13 +20046,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              intent?: string | undefined
-              linked_to_cluster?: string | undefined
-              resource_type?: string | undefined
-              users_groups_id?: string | undefined
-              values?:
-                | { groups: { name: string }[]; users: { name: string; password: string }[] }
-                | undefined
+              intent?: string
+              linked_to_cluster?: string
+              resource_type?: string
+              users_groups_id?: string
+              values?: { groups: { name: string }[]; users: { name: string; password: string }[] }
             }[]
             outputFormat: 'json'
             status: 200

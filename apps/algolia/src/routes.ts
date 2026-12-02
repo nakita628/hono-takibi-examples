@@ -4805,7 +4805,14 @@ export const post1IndexesIndexNameQueryRoute = createRoute({
   operationId: 'searchSingleIndex',
   request: {
     params: z.object({ indexName: IndexNameParamsSchema }),
-    body: { content: { 'application/json': { schema: SearchParamsSchema } } },
+    body: {
+      content: {
+        'application/json': {
+          schema: SearchParamsSchema,
+          example: { query: 'myQuery', facetFilters: ['tags:algolia'] },
+        },
+      },
+    },
   },
   responses: {
     200: {
@@ -4840,6 +4847,20 @@ export const post1IndexesStarQueriesRoute = createRoute({
               strategy: SearchStrategySchema.exactOptional(),
             })
             .openapi({ title: 'searchMethodParams', required: ['requests'] }),
+          example: {
+            requests: [
+              {
+                indexName: 'theIndexName',
+                type: 'facet',
+                facet: 'theFacet',
+                facetQuery: 'theFacetQuery',
+                query: 'theQuery',
+                maxFacetHits: 50,
+              },
+              { indexName: 'theIndexName', query: 'myQuery', hitsPerPage: 50, type: 'default' },
+            ],
+            strategy: 'stopIfEnoughMatches',
+          },
         },
       },
       required: true,
@@ -4898,6 +4919,7 @@ export const post1IndexesIndexNameFacetsFacetNameQueryRoute = createRoute({
               maxFacetHits: MaxFacetHitsSchema.exactOptional(),
             })
             .openapi({ title: 'searchForFacetValuesRequest', required: [] }),
+          example: { facetQuery: 'stephen' },
         },
       },
     },
@@ -4925,7 +4947,14 @@ export const post1IndexesIndexNameBrowseRoute = createRoute({
   operationId: 'browse',
   request: {
     params: z.object({ indexName: IndexNameParamsSchema }),
-    body: { content: { 'application/json': { schema: BrowseParamsSchema } } },
+    body: {
+      content: {
+        'application/json': {
+          schema: BrowseParamsSchema,
+          example: { query: 'myQuery', facetFilters: ['tags:algolia'] },
+        },
+      },
+    },
   },
   responses: {
     200: {
@@ -5444,7 +5473,19 @@ export const put1IndexesIndexNameSettingsRoute = createRoute({
   request: {
     params: z.object({ indexName: IndexNameParamsSchema }),
     query: z.object({ forwardToReplicas: ForwardToReplicasParamsSchema }),
-    body: { content: { 'application/json': { schema: IndexSettingsSchema } }, required: true },
+    body: {
+      content: {
+        'application/json': {
+          schema: IndexSettingsSchema,
+          example: {
+            searchableAttributes: ['brand', 'name', 'categories', 'unordered(description)'],
+            customRanking: ['desc(popularity)'],
+            attributesForFaceting: ['searchable(brand)', 'type', 'categories', 'price'],
+          },
+        },
+      },
+      required: true,
+    },
   },
   responses: {
     200: UpdatedAtResponse,

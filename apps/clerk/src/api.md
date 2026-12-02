@@ -4752,6 +4752,7 @@ Retrieves the settings for OAuth applications for the instance (dynamic client r
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "revoke_oauth_grants_on_session_end": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -4793,6 +4794,7 @@ curl https://api.clerk.com/v1/instance/oauth_application_settings \
     "aud_claim_enabled": true,
     "aud_claim_refresh_backfill_enabled": true,
     "pkce_required": true,
+    "revoke_oauth_grants_on_session_end": true,
     "client_id_metadata_documents_advertised": true,
     "client_id_metadata_documents_only_allow_pre_registered_clients": true,
     "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -4818,6 +4820,7 @@ Updates the OAuth application settings for the instance.
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "revoke_oauth_grants_on_session_end": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -4836,6 +4839,7 @@ Updates the OAuth application settings for the instance.
 |» aud_claim_enabled|body|boolean \| null|false|Whether OAuth access tokens can include an aud claim derived from the RFC 8707 resource parameter.|
 |» aud_claim_refresh_backfill_enabled|body|boolean \| null|false|Whether refresh grants without a resource can adopt the requested resource when audience claims are enabled.|
 |» pkce_required|body|boolean \| null|false|Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.|
+|» revoke_oauth_grants_on_session_end|body|boolean \| null|false|Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.|
 |» client_id_metadata_documents_advertised|body|boolean \| null|false|Whether the instance advertises support for Client ID Metadata Documents in its OAuth authorization server metadata.|
 |» client_id_metadata_documents_only_allow_pre_registered_clients|body|boolean \| null|false|When true, new unknown CIMD clients are rejected. Previously auto-connected and pre-registered clients remain admitted; deleting a client makes it unknown again.|
 |» client_id_metadata_documents_block_implicitly_allowed_clients|body|boolean \| null|false|When true, recorded implicitly allowed CIMD clients are rejected on future client lookups. Explicitly allowed clients remain accepted. This does not revoke previously issued access tokens.|
@@ -4858,6 +4862,7 @@ Updates the OAuth application settings for the instance.
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "revoke_oauth_grants_on_session_end": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -6322,7 +6327,8 @@ Most recent OAuth applications will be returned first.
 |limit|query|integer|false|Applies a limit to the number of results returned.<br>Can be used for paginating the results together with `offset`.|
 |offset|query|integer|false|Skip the first `offset` results when paginating.<br>Needs to be an integer greater or equal to zero.<br>To be used in conjunction with `limit`.|
 |order_by|query|string|false|Allows to return OAuth applications in a particular order.<br>At the moment, you can order the returned OAuth applications by their `created_at` and `name`.<br>In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by.<br>For example, if you want OAuth applications to be returned in descending order according to their `created_at` property, you can use `-created_at`.<br>If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example,<br>if you pass `order_by=name&order_by=created_at`, we will consider only the first `order_by` parameter, which is `name`. The `created_at` parameter will be ignored in this case.|
-|name_query|query|string|false|Returns OAuth applications with names that match the given query, via case-insensitive partial match.<br>Also returns the OAuth application whose `client_id` is exactly the given query, which is useful for<br>resolving a `client_id` to the OAuth application `id` required by the read, update and delete endpoints.|
+|name_query|query|string|false|Returns OAuth applications with names that match the given query, via case-insensitive partial match.<br>Also returns the OAuth application whose `client_id` is exactly the given query, which is useful for<br>resolving a `client_id` to the OAuth application `id` required by the read, update and delete endpoints.<br>To look up a client by its Client ID Metadata Document URL, also set `client_id_metadata_document=true`.|
+|client_id_metadata_document|query|boolean|false|Set to `true` to list only the clients identified by a Client ID Metadata Document (CIMD), both<br>pre-registered and implicitly provisioned. When omitted or `false`, only regular OAuth applications are<br>returned.|
 
 > Example responses
 
@@ -6340,6 +6346,14 @@ Most recent OAuth applications will be returned first.
       "client_uri": "string",
       "client_image_url": "string",
       "dynamically_registered": true,
+      "client_id_metadata_document": true,
+      "client_id_metadata_document_details": {
+        "pre_registered": true,
+        "status": "explicitly_allowed",
+        "metadata_status": "ok",
+        "metadata_fetched_at": 0,
+        "metadata_error": "string"
+      },
       "consent_screen_enabled": true,
       "pkce_required": true,
       "audience_uri": "string",
@@ -6443,6 +6457,7 @@ curl https://api.clerk.com/v1/oauth_applications \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "name": "string",
+    "client_id_metadata_document_url": "https://mcp-client.example.com/oauth/client-metadata.json",
     "redirect_uris": [
       "string"
     ],
@@ -6464,11 +6479,22 @@ Creates a new OAuth application with the given name and callback URL for an inst
 The callback URL must be a valid URL.
 All URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...
 
+To pre-register a client identified by a Client ID Metadata Document (CIMD), set
+`client_id_metadata_document_url` instead. This requires the new OAuth provider. Only `name` and `scopes` may
+change it: the metadata document defines the redirect URIs, and Clerk makes the client public with the consent
+screen and PKCE, without device authorization or token exchange. A request that asks for anything else, such as
+redirect URIs or `consent_screen_enabled: false`, is rejected. When the instance
+already has an implicitly provisioned client for the URL, that client becomes pre-registered and keeps its
+stored metadata, and its existing scopes unless `scopes` is non-empty. For a new client, the metadata document is fetched before the response is returned. If the
+fetch fails, the client is still registered and `client_id_metadata_document_details.metadata_status` is
+`error`. CIMD clients are public and never have a client secret.
+
 > Body parameter
 
 ```json
 {
   "name": "string",
+  "client_id_metadata_document_url": "https://mcp-client.example.com/oauth/client-metadata.json",
   "redirect_uris": [
     "string"
   ],
@@ -6489,7 +6515,8 @@ All URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|object|false|none|
-|» name|body|string|true|The name of the new OAuth application.<br>Max length: 256|
+|» name|body|string|false|The name of the new OAuth application.<br>Required, unless `client_id_metadata_document_url` is set: the name then defaults to the metadata<br>document's `client_name`, or to the URL's host.<br>Max length: 256|
+|» client_id_metadata_document_url|body|string|false|The HTTPS URL of a Client ID Metadata Document (CIMD), at most 512 bytes, with a path and without<br>credentials or a fragment. Pre-registers the client the document describes, using the URL as its<br>`client_id`. Only `name` and `scopes` change the client. Other fields are rejected when they ask<br>for something a CIMD client can't have, such as redirect URIs or `consent_screen_enabled: false`.|
 |» redirect_uris|body|[string]|false|An array of redirect URIs of the new OAuth application|
 |» callback_url|body|string \| null|false|**Deprecated.** The callback URL of the new OAuth application|
 |» scopes|body|string \| null|false|Define the application's built-in and custom scope ceiling. Provide scope keys as a space-delimited string. Custom keys must exist in the instance OAuth scope catalog.|
@@ -6515,6 +6542,14 @@ All URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...
   "client_uri": "string",
   "client_image_url": "string",
   "dynamically_registered": true,
+  "client_id_metadata_document": true,
+  "client_id_metadata_document_details": {
+    "pre_registered": true,
+    "status": "explicitly_allowed",
+    "metadata_status": "ok",
+    "metadata_fetched_at": 0,
+    "metadata_error": "string"
+  },
   "consent_screen_enabled": true,
   "pkce_required": true,
   "audience_uri": "string",
@@ -6638,6 +6673,14 @@ Fetches the OAuth application whose ID matches the provided `id` in the path.
   "client_uri": "string",
   "client_image_url": "string",
   "dynamically_registered": true,
+  "client_id_metadata_document": true,
+  "client_id_metadata_document_details": {
+    "pre_registered": true,
+    "status": "explicitly_allowed",
+    "metadata_status": "ok",
+    "metadata_fetched_at": 0,
+    "metadata_error": "string"
+  },
   "consent_screen_enabled": true,
   "pkce_required": true,
   "audience_uri": "string",
@@ -6723,6 +6766,10 @@ curl https://api.clerk.com/v1/oauth_applications/string \
 
 Deletes the given OAuth application.
 This is not reversible.
+
+Deleting a client identified by a Client ID Metadata Document removes it from the instance's pre-registered
+clients and revokes its tokens. Unless the instance only allows pre-registered clients, the client's next
+OAuth flow provisions it again as an implicitly allowed client.
 
 <h3 id="delete-an-oauth-application-parameters">Parameters</h3>
 
@@ -6822,7 +6869,12 @@ curl https://api.clerk.com/v1/oauth_applications/string \
 
 `PATCH /oauth_applications/{oauth_application_id}`
 
-Updates an existing OAuth application
+Updates an existing OAuth application.
+
+For a client identified by a Client ID Metadata Document (`client_id_metadata_document` is true), only
+`name` and `scopes` can be updated. Its metadata document and Clerk define the other values, and a request
+that would change one of them is rejected. An empty `scopes`
+value resets the client to the instance's default scopes.
 
 > Body parameter
 
@@ -6876,6 +6928,14 @@ Updates an existing OAuth application
   "client_uri": "string",
   "client_image_url": "string",
   "dynamically_registered": true,
+  "client_id_metadata_document": true,
+  "client_id_metadata_document_details": {
+    "pre_registered": true,
+    "status": "explicitly_allowed",
+    "metadata_status": "ok",
+    "metadata_fetched_at": 0,
+    "metadata_error": "string"
+  },
   "consent_screen_enabled": true,
   "pkce_required": true,
   "audience_uri": "string",
@@ -7001,6 +7061,8 @@ Set or replace an OAuth application's logo by uploading an image file.
 This endpoint uses the `multipart/form-data` request content type and accepts a file of image type.
 The file size cannot exceed 10MB.
 Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
+Clients identified by a Client ID Metadata Document don't support custom logos. Their `client_image_url` is
+the logo Clerk imports from the metadata document's `logo_uri`.
 
 > Body parameter
 
@@ -7032,6 +7094,14 @@ file: string
   "client_uri": "string",
   "client_image_url": "string",
   "dynamically_registered": true,
+  "client_id_metadata_document": true,
+  "client_id_metadata_document_details": {
+    "pre_registered": true,
+    "status": "explicitly_allowed",
+    "metadata_status": "ok",
+    "metadata_fetched_at": 0,
+    "metadata_error": "string"
+  },
   "consent_screen_enabled": true,
   "pkce_required": true,
   "audience_uri": "string",
@@ -7121,6 +7191,23 @@ file: string
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "string",
+      "long_message": "string",
+      "code": "string",
+      "meta": {}
+    }
+  ],
+  "meta": {},
+  "clerk_trace_id": "string"
+}
+```
+
 <h3 id="upload-a-logo-for-the-oauth-application-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -7130,6 +7217,7 @@ file: string
 |403|Forbidden|Authorization invalid|[ClerkErrors](#schemaclerkerrors)|
 |404|Not Found|Resource not found|[ClerkErrors](#schemaclerkerrors)|
 |413|Payload Too Large|Request was not successful|[ClerkErrors](#schemaclerkerrors)|
+|422|Unprocessable Entity|Invalid request parameters|[ClerkErrors](#schemaclerkerrors)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7153,6 +7241,7 @@ curl https://api.clerk.com/v1/oauth_applications/string/rotate_secret \
 
 Rotates the OAuth application's client secret.
 When the client secret is rotated, make sure to update it in authorized OAuth clients.
+Clients identified by a Client ID Metadata Document are public and have no client secret to rotate.
 
 <h3 id="rotate-the-client-secret-of-the-given-oauth-application-parameters">Parameters</h3>
 
@@ -7174,6 +7263,14 @@ When the client secret is rotated, make sure to update it in authorized OAuth cl
   "client_uri": "string",
   "client_image_url": "string",
   "dynamically_registered": true,
+  "client_id_metadata_document": true,
+  "client_id_metadata_document_details": {
+    "pre_registered": true,
+    "status": "explicitly_allowed",
+    "metadata_status": "ok",
+    "metadata_fetched_at": 0,
+    "metadata_error": "string"
+  },
   "consent_screen_enabled": true,
   "pkce_required": true,
   "audience_uri": "string",
@@ -7230,6 +7327,23 @@ When the client secret is rotated, make sure to update it in authorized OAuth cl
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "string",
+      "long_message": "string",
+      "code": "string",
+      "meta": {}
+    }
+  ],
+  "meta": {},
+  "clerk_trace_id": "string"
+}
+```
+
 <h3 id="rotate-the-client-secret-of-the-given-oauth-application-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -7237,6 +7351,7 @@ When the client secret is rotated, make sure to update it in authorized OAuth cl
 |200|OK|An OAuth application with client secret|[OAuthApplicationWithSecret](#schemaoauthapplicationwithsecret)|
 |403|Forbidden|Authorization invalid|[ClerkErrors](#schemaclerkerrors)|
 |404|Not Found|Resource not found|[ClerkErrors](#schemaclerkerrors)|
+|422|Unprocessable Entity|Invalid request parameters|[ClerkErrors](#schemaclerkerrors)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7433,6 +7548,13 @@ curl https://api.clerk.com/v1/oauth_applications/access_tokens/verify \
       "sub": "client_3yiGkFJ6Y3rXSwuW24CaTk9I7El"
     }
   },
+  "org_id": "string",
+  "granted_orgs": [
+    {
+      "id": "string",
+      "name": "string"
+    }
+  ],
   "revoked": false,
   "revocation_reason": "Revoked by user",
   "expired": false,
@@ -7497,6 +7619,10 @@ Status Code **200**
 |» act|object|false|none|none|
 |» » iss|string|false|none|none|
 |» » sub|string|true|none|none|
+|org_id|string|false|none|The default organization of the grant. Omitted when the grant has none.|
+|granted_orgs|[object]|false|none|The organizations the user granted in one consent, default first. Present only when two or more were granted.|
+|» id|string|true|none|none|
+|» name|string|true|none|none|
 |revoked|boolean|true|none|none|
 |revocation_reason|string \| null|true|none|none|
 |expired|boolean|true|none|none|
@@ -8010,12 +8136,30 @@ organization will be cleared.
 }
 ```
 
+> 409 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "string",
+      "long_message": "string",
+      "code": "string",
+      "meta": {}
+    }
+  ],
+  "meta": {},
+  "clerk_trace_id": "string"
+}
+```
+
 <h3 id="delete-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Deleted Object|[DeletedObject](#schemadeletedobject)|
 |404|Not Found|Resource not found|[ClerkErrors](#schemaclerkerrors)|
+|409|Conflict|Request was not successful|[ClerkErrors](#schemaclerkerrors)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19831,6 +19975,7 @@ curl https://api.clerk.com/v1/sessions/string/revoke \
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
+    "reset_device_trust": false,
     "reset_client_trust": false
   }'
 ```
@@ -19844,6 +19989,7 @@ In multi-session mode, a revoked session will still be returned along with its c
 
 ```json
 {
+  "reset_device_trust": false,
   "reset_client_trust": false
 }
 ```
@@ -19854,7 +20000,8 @@ In multi-session mode, a revoked session will still be returned along with its c
 |---|---|---|---|---|
 |session_id|path|string|true|The ID of the session|
 |body|body|object|false|none|
-|» reset_client_trust|body|boolean|false|When set to `true`, also clears Device Trust for the session's user and client, including when the session is already revoked.<br>Trust belongs to the user and client rather than the session, so this applies to the whole device, including any other session the user has on that client. Other users on the same client are unaffected.<br>For a session a native application received through hosted auth, this also clears the browser client the user signed in on.<br>The next sign-in by this user on the client counts as a new device: it can require a Device Trust challenge and sends the new device email.<br>A value that is not a boolean returns a 422 and does not revoke the session.|
+|» reset_device_trust|body|boolean|false|When set to `true`, also forgets the user's device that the session was signed in on, including when the session is already revoked.<br>Device Trust belongs to the user and device rather than the session, so this also covers any other session the user has on that device. Other users on the same device are unaffected.<br>For a session that a native application received through hosted auth, this also forgets the browser the user signed in on.<br>The user's next sign-in on a forgotten device counts as a new device. It can require a Device Trust challenge, and Clerk can send the new device email.<br>A value that is not a boolean returns a 422 and does not revoke the session.|
+|» reset_client_trust|body|boolean|false|**Deprecated.** Use `reset_device_trust` instead. The device is forgotten when either parameter is `true`.|
 
 > Example responses
 
@@ -25829,6 +25976,7 @@ curl https://api.clerk.com/v1/users/string \
     "password_hasher": "string",
     "skip_password_checks": true,
     "sign_out_of_other_sessions": true,
+    "reset_device_trust": true,
     "reset_client_trust": true,
     "totp_secret": "string",
     "backup_codes": [
@@ -25882,6 +26030,7 @@ You can also choose to sign the user out of all their active sessions on any dev
   "password_hasher": "string",
   "skip_password_checks": true,
   "sign_out_of_other_sessions": true,
+  "reset_device_trust": true,
   "reset_client_trust": true,
   "totp_secret": "string",
   "backup_codes": [
@@ -25922,7 +26071,8 @@ You can also choose to sign the user out of all their active sessions on any dev
 |» password_hasher|body|[PasswordHasher](#schemapasswordhasher)|false|The hashing algorithm that was used to generate the password digest.<br><br>The algorithms we support at the moment are [`bcrypt`](https://en.wikipedia.org/wiki/Bcrypt), [`bcrypt_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/), [`md5`](https://en.wikipedia.org/wiki/MD5), `pbkdf2_sha1`, `pbkdf2_sha256`, [`pbkdf2_sha256_django`](https://docs.djangoproject.com/en/4.0/topics/auth/passwords/),<br>`pbkdf2_sha512`, [`phpass`](https://www.openwall.com/phpass/), `md5_phpass`, [`scrypt_firebase`](https://firebaseopensource.com/projects/firebase/scrypt/),<br>[`scrypt_werkzeug`](https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash), [`sha256`](https://en.wikipedia.org/wiki/SHA-2),<br>[`ldap_ssha`](https://www.openldap.org/faq/data/cache/347.html), the [`argon2`](https://argon2.online/) variants: `argon2i` and `argon2id`, `sha512_symfony`, the SHA-512 variant of the [Symfony](https://symfony.com/doc/current/security/passwords.html) legacy hasher,<br>and `pbkdf2_sha512_hex`, a variant of `pbkdf2_sha512` that accepts hex-encoded salt and hash.<br><br>Each of the supported hashers expects the incoming digest to be in a particular format. See the [Clerk docs](https://clerk.com/docs/references/backend/user/create-user) for more information.|
 |» skip_password_checks|body|boolean \| null|false|Set it to `true` if you're updating the user's password and want to skip any password policy settings check. This parameter can only be used when providing a `password`.|
 |» sign_out_of_other_sessions|body|boolean \| null|false|Set to `true` to sign out the user from all their active sessions once their password is updated. This parameter can only be used when providing a `password`.|
-|» reset_client_trust|body|boolean \| null|false|When set to `true`, also clears Device Trust for the user on every client, whether or not the instance has Device Trust enabled.<br>The next sign-in by this user on any client counts as a new device: it can require a Device Trust challenge and trigger the new device email.<br>This parameter can only be used when providing a `password` and setting `sign_out_of_other_sessions` to `true`, otherwise a 422 is returned and the user is not updated.|
+|» reset_device_trust|body|boolean \| null|false|When set to `true`, also forgets all of the user's devices.<br>The user's next sign-in on any device counts as a new device. It can require a Device Trust challenge, and Clerk can send the new device email.<br>This parameter can only be used when providing a `password` or `password_digest` and setting `sign_out_of_other_sessions` to `true`. Otherwise, a 422 is returned and the user is not updated.|
+|» reset_client_trust|body|boolean \| null|false|**Deprecated.** Use `reset_device_trust` instead. The devices are forgotten when either parameter is `true`.|
 |» totp_secret|body|string \| null|false|In case TOTP is configured on the instance, you can provide the secret to enable it on the specific user without the need to reset it.<br>Please note that currently the supported options are:<br>* Period: 30 seconds<br>* Code length: 6 digits<br>* Algorithm: SHA1|
 |» backup_codes|body|[string]|false|If Backup Codes are configured on the instance, you can provide them to enable it on the specific user without the need to reset them.<br>You must provide the backup codes in plain format or the corresponding bcrypt digest.|
 |» public_metadata|body|object \| null|false|**Deprecated.** Metadata saved on the user, that is visible to both your Frontend and Backend APIs.<br>Deprecated: As of API version 2026-05-12, this field is rejected on `PATCH /v1/users/{user_id}`. Use `PATCH /v1/users/{user_id}/metadata` to merge updates into existing metadata, or `PUT /v1/users/{user_id}/metadata` to replace a metadata field entirely.|
@@ -36401,6 +36551,23 @@ Removes the given domain from the organization.
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "string",
+      "long_message": "string",
+      "code": "string",
+      "meta": {}
+    }
+  ],
+  "meta": {},
+  "clerk_trace_id": "string"
+}
+```
+
 <h3 id="remove-a-domain-from-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -36410,6 +36577,7 @@ Removes the given domain from the organization.
 |401|Unauthorized|Authentication invalid|[ClerkErrors](#schemaclerkerrors)|
 |403|Forbidden|Request was not successful|[ClerkErrors](#schemaclerkerrors)|
 |404|Not Found|Resource not found|[ClerkErrors](#schemaclerkerrors)|
+|422|Unprocessable Entity|Invalid request parameters|[ClerkErrors](#schemaclerkerrors)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -47329,6 +47497,7 @@ Per-instance SMS communication settings, including the SMS country blocklist.
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "revoke_oauth_grants_on_session_end": true,
   "client_id_metadata_documents_advertised": true,
   "client_id_metadata_documents_only_allow_pre_registered_clients": true,
   "client_id_metadata_documents_block_implicitly_allowed_clients": true
@@ -47347,6 +47516,7 @@ Per-instance SMS communication settings, including the SMS country blocklist.
 |aud_claim_enabled|boolean|true|none|Whether OAuth access tokens can include an aud claim derived from the RFC 8707 resource parameter.|
 |aud_claim_refresh_backfill_enabled|boolean|true|none|Whether refresh grants without a resource can adopt the requested resource when audience claims are enabled.|
 |pkce_required|boolean|true|none|Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.|
+|revoke_oauth_grants_on_session_end|boolean|true|none|Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.|
 |client_id_metadata_documents_advertised|boolean|true|none|Whether the instance advertises support for Client ID Metadata Documents in its OAuth authorization server metadata.|
 |client_id_metadata_documents_only_allow_pre_registered_clients|boolean|true|none|When true, new unknown CIMD clients are rejected. Previously auto-connected and pre-registered clients remain admitted; deleting a client makes it unknown again.|
 |client_id_metadata_documents_block_implicitly_allowed_clients|boolean|true|none|When true, recorded implicitly allowed CIMD clients are rejected on future client lookups. Explicitly allowed clients remain accepted. This does not revoke previously issued access tokens.|
@@ -48431,6 +48601,46 @@ An organization domain
 |status|complete|
 |status|abandoned|
 
+<h2 id="tocS_OAuthApplicationClientIDMetadataDocumentDetails">OAuthApplicationClientIDMetadataDocumentDetails</h2>
+<!-- backwards compatibility -->
+<a id="schemaoauthapplicationclientidmetadatadocumentdetails"></a>
+<a id="schema_OAuthApplicationClientIDMetadataDocumentDetails"></a>
+<a id="tocSoauthapplicationclientidmetadatadocumentdetails"></a>
+<a id="tocsoauthapplicationclientidmetadatadocumentdetails"></a>
+
+```json
+{
+  "pre_registered": true,
+  "status": "explicitly_allowed",
+  "metadata_status": "ok",
+  "metadata_fetched_at": 0,
+  "metadata_error": "string"
+}
+```
+
+The admission and metadata state of a client identified by a Client ID Metadata Document. Null unless `client_id_metadata_document` is true.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|pre_registered|boolean|true|none|True when the client was pre-registered through the Dashboard or the Backend API. False when Clerk provisioned it on the client's first OAuth flow.<br>|
+|status|string|true|none|Whether the instance currently admits the client. Pre-registered clients are `explicitly_allowed`. Other clients are `blocked` when the instance blocks implicitly allowed clients, and `implicitly_allowed` otherwise.<br>|
+|metadata_status|string|true|none|The outcome of the last metadata document fetch, or `metadata_unavailable` when no fetched document backs the client.<br>|
+|metadata_fetched_at|integer(int64) \| null|true|none|Unix timestamp in milliseconds of the last successful metadata document fetch.<br>|
+|metadata_error|string \| null|true|none|Why the last metadata document fetch failed, when `metadata_status` is `error`.<br>|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|explicitly_allowed|
+|status|implicitly_allowed|
+|status|blocked|
+|metadata_status|ok|
+|metadata_status|error|
+|metadata_status|metadata_unavailable|
+
 <h2 id="tocS_OAuthApplication">OAuthApplication</h2>
 <!-- backwards compatibility -->
 <a id="schemaoauthapplication"></a>
@@ -48448,6 +48658,14 @@ An organization domain
   "client_uri": "string",
   "client_image_url": "string",
   "dynamically_registered": true,
+  "client_id_metadata_document": true,
+  "client_id_metadata_document_details": {
+    "pre_registered": true,
+    "status": "explicitly_allowed",
+    "metadata_status": "ok",
+    "metadata_fetched_at": 0,
+    "metadata_error": "string"
+  },
   "consent_screen_enabled": true,
   "pkce_required": true,
   "audience_uri": "string",
@@ -48479,8 +48697,10 @@ An organization domain
 |name|string|true|none|none|
 |client_id|string|true|none|none|
 |client_uri|string \| null|true|none|none|
-|client_image_url|string \| null|true|none|none|
+|client_image_url|string \| null|true|none|The URL of the application's logo. For a client identified by a Client ID Metadata Document, this is the copy of the document's `logo_uri` that Clerk imports and hosts. Clerk starts the import when the client is registered or first starts an OAuth flow, and this is null until the import finishes.<br>|
 |dynamically_registered|boolean|true|none|none|
+|client_id_metadata_document|boolean|true|none|True when `client_id` is the HTTPS URL of the client's Client ID Metadata Document (CIMD) rather than an identifier Clerk generated. The metadata document defines the client's redirect URIs. Clerk always makes these clients public, with PKCE and the consent screen required.<br>|
+|client_id_metadata_document_details|object \| null|true|none|none|
 |consent_screen_enabled|boolean|true|none|none|
 |pkce_required|boolean|true|none|none|
 |audience_uri|string \| null|true|none|The active application audience URI, whose registry identity is permanently reserved to this application.|
@@ -48523,6 +48743,14 @@ An organization domain
       "client_uri": "string",
       "client_image_url": "string",
       "dynamically_registered": true,
+      "client_id_metadata_document": true,
+      "client_id_metadata_document_details": {
+        "pre_registered": true,
+        "status": "explicitly_allowed",
+        "metadata_status": "ok",
+        "metadata_fetched_at": 0,
+        "metadata_error": "string"
+      },
       "consent_screen_enabled": true,
       "pkce_required": true,
       "audience_uri": "string",
@@ -48571,6 +48799,14 @@ An organization domain
   "client_uri": "string",
   "client_image_url": "string",
   "dynamically_registered": true,
+  "client_id_metadata_document": true,
+  "client_id_metadata_document_details": {
+    "pre_registered": true,
+    "status": "explicitly_allowed",
+    "metadata_status": "ok",
+    "metadata_fetched_at": 0,
+    "metadata_error": "string"
+  },
   "consent_screen_enabled": true,
   "pkce_required": true,
   "audience_uri": "string",
@@ -48603,8 +48839,10 @@ An organization domain
 |name|string|true|none|none|
 |client_id|string|true|none|none|
 |client_uri|string \| null|true|none|none|
-|client_image_url|string \| null|true|none|none|
+|client_image_url|string \| null|true|none|The URL of the application's logo. For a client identified by a Client ID Metadata Document, this is the copy of the document's `logo_uri` that Clerk imports and hosts. Clerk starts the import when the client is registered or first starts an OAuth flow, and this is null until the import finishes.<br>|
 |dynamically_registered|boolean|true|none|none|
+|client_id_metadata_document|boolean|true|none|True when `client_id` is the HTTPS URL of the client's Client ID Metadata Document (CIMD) rather than an identifier Clerk generated. The metadata document defines the client's redirect URIs. Clerk always makes these clients public, with PKCE and the consent screen required.<br>|
+|client_id_metadata_document_details|object \| null|true|none|none|
 |consent_screen_enabled|boolean|true|none|none|
 |pkce_required|boolean|true|none|none|
 |audience_uri|string \| null|true|none|The active application audience URI, whose registry identity is permanently reserved to this application.|

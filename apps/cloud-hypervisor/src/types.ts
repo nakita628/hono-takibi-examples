@@ -6,7 +6,7 @@ type CpuTopology = {
   packages: number
 }
 type CpuAffinity = { vcpu: number; host_cpus: number[] }
-type CpuFeatures = { amx?: boolean | undefined }
+type CpuFeatures = { amx?: boolean }
 type CoreSchedulingMode = 'Vm' | 'Vcpu' | 'Off'
 type CpuProfileConfig = 'Host' | { File: string }
 type CpuidValue = string
@@ -21,343 +21,18 @@ type CpuidOverride = {
 type CpusConfig = {
   boot_vcpus: number
   max_vcpus: number
-  topology?: CpuTopology | undefined
-  kvm_hyperv?: boolean | undefined
-  kvm_hint_realtime?: boolean | undefined
-  max_phys_bits?: number | undefined
-  nested?: boolean | undefined
-  affinity?: CpuAffinity[] | undefined
-  features?: CpuFeatures | undefined
-  core_scheduling?: CoreSchedulingMode | undefined
-  profile?: CpuProfileConfig | undefined
-  'x-cpuid-overrides'?: CpuidOverride[] | undefined
-}
-type MemoryZoneConfig = {
-  id: string
-  size: bigint
-  file?: string | undefined
-  mergeable?: boolean | undefined
-  shared?: boolean | undefined
-  hugepages?: boolean | undefined
-  hugepage_size?: bigint | undefined
-  host_numa_node?: number | undefined
-  hotplug_size?: bigint | undefined
-  hotplugged_size?: bigint | undefined
-  prefault?: boolean | undefined
-  reserve?: boolean | undefined
-}
-type MemoryConfig = {
-  size: bigint
-  hotplug_size?: bigint | undefined
-  hotplugged_size?: bigint | undefined
-  mergeable?: boolean | undefined
-  hotplug_method?: 'Acpi' | 'VirtioMem' | undefined
-  shared?: boolean | undefined
-  hugepages?: boolean | undefined
-  hugepage_size?: bigint | undefined
-  prefault?: boolean | undefined
-  reserve?: boolean | undefined
-  thp?: boolean | undefined
-  zones?: MemoryZoneConfig[] | undefined
-}
-type PayloadConfig = {
-  firmware?: string | undefined
-  kernel?: string | undefined
-  cmdline?: string | undefined
-  initramfs?: string | undefined
-  igvm?: string | undefined
-  host_data?: string | undefined
-}
-type TokenBucket = {
-  size: bigint
-  one_time_burst?: bigint | undefined
-  refill_time: bigint
-  burst_rate?: bigint | undefined
-  burst_seconds?: bigint | undefined
-  burst_recharge_seconds?: bigint | undefined
-}
-type RateLimiterConfig = { bandwidth?: TokenBucket | undefined; ops?: TokenBucket | undefined }
-type RateLimitGroupConfig = { id: string; rate_limiter_config: RateLimiterConfig }
-type IommuType = 'Off' | 'Virtio' | 'Smmuv3'
-type VirtQueueAffinity = { queue_index: number; host_cpus: number[] }
-type ImageType = 'FlatVmdk' | 'FixedVhd' | 'Qcow2' | 'Raw' | 'Vhdx' | 'Unknown'
-type LockGranularity = 'ByteRange' | 'Full'
-type DiskConfig = {
-  path?: string | undefined
-  readonly?: boolean | undefined
-  direct?: boolean | undefined
-  iommu?: IommuType | undefined
-  num_queues?: number | undefined
-  queue_size?: number | undefined
-  vhost_user?: boolean | undefined
-  vhost_socket?: string | undefined
-  rate_limiter_config?: RateLimiterConfig | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  id?: string | undefined
-  serial?: string | undefined
-  rate_limit_group?: string | undefined
-  queue_affinity?: VirtQueueAffinity[] | undefined
-  backing_files?: boolean | undefined
-  sparse?: boolean | undefined
-  image_type?: ImageType | undefined
-  lock_granularity?: LockGranularity | undefined
-  guest_block_size?: number | undefined
-}
-type NetConfig = {
-  tap?: string | undefined
-  ip?: string | undefined
-  mask?: string | undefined
-  mac?: string | undefined
-  host_mac?: string | undefined
-  mtu?: number | undefined
-  iommu?: IommuType | undefined
-  num_queues?: number | undefined
-  queue_size?: number | undefined
-  vhost_user?: boolean | undefined
-  vhost_socket?: string | undefined
-  vhost_mode?: 'Client' | 'Server' | undefined
-  id?: string | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  rate_limiter_config?: RateLimiterConfig | undefined
-  offload_tso?: boolean | undefined
-  offload_ufo?: boolean | undefined
-  offload_csum?: boolean | undefined
-}
-type RngConfig = {
-  id?: string | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  iommu?: IommuType | undefined
-  src: string
-}
-type BalloonConfig = {
-  id?: string | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  iommu?: IommuType | undefined
-  size: bigint
-  deflate_on_oom?: boolean | undefined
-  free_page_reporting?: boolean | undefined
-}
-type FsConfig = {
-  tag: string
-  socket: string
-  num_queues?: number | undefined
-  queue_size?: number | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  id?: string | undefined
-}
-type GenericVhostUserConfig = {
-  socket: string
-  queue_sizes: number[]
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  id?: string | undefined
-  device_type: number
-}
-type PmemConfig = {
-  file: string
-  size?: bigint | undefined
-  iommu?: IommuType | undefined
-  discard_writes?: boolean | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  id?: string | undefined
-}
-type TcpConsoleConfig = { address: string; server?: true | undefined }
-type ConsoleMode = 'Off' | 'Pty' | 'Tty' | 'File' | 'Socket' | 'Tcp' | 'Null'
-type SerialConfig = {
-  file?: string | undefined
-  socket?: string | undefined
-  tcp?: TcpConsoleConfig | undefined
-  mode: ConsoleMode
-}
-type ConsoleConfig = {
-  file?: string | undefined
-  socket?: string | undefined
-  tcp?: TcpConsoleConfig | undefined
-  mode: ConsoleMode
-  iommu?: IommuType | undefined
-  id?: string | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-}
-type DebugConsoleConfig = {
-  file?: string | undefined
-  mode: 'Off' | 'Tty' | 'File' | 'Null'
-  iobase?: number | undefined
-}
-type DeviceConfig = {
-  path?: string | undefined
-  iommu?: IommuType | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  id?: string | undefined
-  x_nv_gpudirect_clique?: number | undefined
-  x_exclude_mmap_bars?: bigint[] | undefined
-}
-type UserDeviceConfig = {
-  socket: string
-  id?: string | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-}
-type VdpaConfig = {
-  path: string
-  num_queues?: number | undefined
-  iommu?: IommuType | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  id?: string | undefined
-}
-type VsockConfig = {
-  cid: bigint
-  socket: string
-  socket_type?: 'Stream' | 'SeqPacket' | undefined
-  iommu?: IommuType | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  id?: string | undefined
-}
-type NumaDistance = { destination: number; distance: number }
-type NumaConfig = {
-  guest_numa_id: number
-  cpus?: number[] | undefined
-  distances?: NumaDistance[] | undefined
-  memory_zones?: string[] | undefined
-  pci_segments?: number[] | undefined
-  device_id?: string | undefined
-}
-type RtcConfig = {
-  id?: string | undefined
-  pci_segment?: number | undefined
-  pci_device_id?: number | undefined
-  iommu?: IommuType | undefined
-}
-type PciSegmentConfig = {
-  pci_segment?: number | undefined
-  mmio32_aperture_weight?: number | undefined
-  mmio64_aperture_weight?: number | undefined
-}
-type PlatformConfig = {
-  num_pci_segments?: number | undefined
-  iommu_segments?: number[] | undefined
-  iommu_address_width_bits?: number | undefined
-  system_serial_number?: string | undefined
-  system_uuid?: string | undefined
-  oem_strings?: string[] | undefined
-  system_manufacturer?: string | undefined
-  system_product_name?: string | undefined
-  system_version?: string | undefined
-  system_family?: string | undefined
-  system_sku_number?: string | undefined
-  chassis_asset_tag?: string | undefined
-  sev_snp?: boolean | undefined
-  iommufd?: boolean | undefined
-  vfio_p2p_dma?: boolean | undefined
-}
-type TpmConfig = { socket: string }
-type LandlockConfig = { path: string; access: string }
-type VmConfig = {
-  cpus?: CpusConfig | undefined
-  memory?: MemoryConfig | undefined
-  payload: PayloadConfig
-  rate_limit_groups?: RateLimitGroupConfig[] | undefined
-  disks?: DiskConfig[] | undefined
-  net?: NetConfig[] | undefined
-  rng?: RngConfig | undefined
-  balloon?: BalloonConfig | undefined
-  fs?: FsConfig[] | undefined
-  generic_vhost_user?: GenericVhostUserConfig[] | undefined
-  pmem?: PmemConfig[] | undefined
-  serial?: SerialConfig | undefined
-  console?: ConsoleConfig | undefined
-  debug_console?: DebugConsoleConfig | undefined
-  devices?: DeviceConfig[] | undefined
-  user_devices?: UserDeviceConfig[] | undefined
-  vdpa?: VdpaConfig[] | undefined
-  vsock?: VsockConfig | undefined
-  numa?: NumaConfig[] | undefined
-  watchdog?: boolean | undefined
-  rtc?: RtcConfig | undefined
-  pvpanic?: boolean | undefined
-  pci_segments?: PciSegmentConfig[] | undefined
-  platform?: PlatformConfig | undefined
-  tpm?: TpmConfig | undefined
-  landlock_enable?: boolean | undefined
-  landlock_rules?: LandlockConfig[] | undefined
-}
-type VmState = 'Created' | 'Running' | 'Shutdown' | 'Paused' | 'BreakPoint'
-type DeviceNode = {
-  id: string
-  resources: { [key: string]: unknown }[]
-  parent?: string | undefined
-  children: string[]
-  pci_bdf?: string | undefined
-}
-type VmInfo = {
-  config: VmConfig
-  state: VmState
-  memory_actual_size: bigint
-  device_tree?: { [key: string]: DeviceNode } | undefined
-}
-type VmCounters = { [key: string]: { device_type: string } }
-type BalloonStats = {
-  swap_in?: bigint | undefined
-  swap_out?: bigint | undefined
-  major_faults?: bigint | undefined
-  minor_faults?: bigint | undefined
-  free_memory?: bigint | undefined
-  total_memory?: bigint | undefined
-  available_memory?: bigint | undefined
-  disk_caches?: bigint | undefined
-  hugetlb_allocations?: bigint | undefined
-  hugetlb_failures?: bigint | undefined
-  oom_kills?: bigint | undefined
-  alloc_stalls?: bigint | undefined
-  async_scans?: bigint | undefined
-  direct_scans?: bigint | undefined
-  async_reclaims?: bigint | undefined
-  direct_reclaims?: bigint | undefined
-}
-type BalloonStatsResponse = { balloon_actual: bigint; last_update: bigint; stats: BalloonStats }
-type CpuTopologyInput = {
-  threads_per_core: number
-  cores_per_die: number
-  dies_per_package: number
-  packages: number
-}
-type CpuAffinityInput = { vcpu: number; host_cpus: number[] }
-type CpuFeaturesInput = { amx?: boolean }
-type CoreSchedulingModeInput = 'Vm' | 'Vcpu' | 'Off'
-type CpuProfileConfigInput = 'Host' | { File: string }
-type CpuidValueInput = string
-type CpuidOverrideInput = {
-  leaf: CpuidValueInput
-  subleaf: CpuidValueInput
-  eax: CpuidValueInput
-  ebx: CpuidValueInput
-  ecx: CpuidValueInput
-  edx: CpuidValueInput
-}
-type CpusConfigInput = {
-  boot_vcpus: number
-  max_vcpus: number
-  topology?: CpuTopologyInput
+  topology?: CpuTopology
   kvm_hyperv?: boolean
   kvm_hint_realtime?: boolean
   max_phys_bits?: number
   nested?: boolean
-  affinity?: CpuAffinityInput[]
-  features?: CpuFeaturesInput
-  core_scheduling?: CoreSchedulingModeInput
-  profile?: CpuProfileConfigInput
-  'x-cpuid-overrides'?: CpuidOverrideInput[]
+  affinity?: CpuAffinity[]
+  features?: CpuFeatures
+  core_scheduling?: CoreSchedulingMode
+  profile?: CpuProfileConfig
+  'x-cpuid-overrides'?: CpuidOverride[]
 }
-type MemoryZoneConfigInput = {
+type MemoryZoneConfig = {
   id: string
   size: bigint
   file?: string
@@ -371,7 +46,7 @@ type MemoryZoneConfigInput = {
   prefault?: boolean
   reserve?: boolean
 }
-type MemoryConfigInput = {
+type MemoryConfig = {
   size: bigint
   hotplug_size?: bigint
   hotplugged_size?: bigint
@@ -383,9 +58,9 @@ type MemoryConfigInput = {
   prefault?: boolean
   reserve?: boolean
   thp?: boolean
-  zones?: MemoryZoneConfigInput[]
+  zones?: MemoryZoneConfig[]
 }
-type PayloadConfigInput = {
+type PayloadConfig = {
   firmware?: string
   kernel?: string
   cmdline?: string
@@ -393,7 +68,7 @@ type PayloadConfigInput = {
   igvm?: string
   host_data?: string
 }
-type TokenBucketInput = {
+type TokenBucket = {
   size: bigint
   one_time_burst?: bigint
   refill_time: bigint
@@ -401,42 +76,42 @@ type TokenBucketInput = {
   burst_seconds?: bigint
   burst_recharge_seconds?: bigint
 }
-type RateLimiterConfigInput = { bandwidth?: TokenBucketInput; ops?: TokenBucketInput }
-type RateLimitGroupConfigInput = { id: string; rate_limiter_config: RateLimiterConfigInput }
-type IommuTypeInput = 'Off' | 'Virtio' | 'Smmuv3'
-type VirtQueueAffinityInput = { queue_index: number; host_cpus: number[] }
-type ImageTypeInput = 'FlatVmdk' | 'FixedVhd' | 'Qcow2' | 'Raw' | 'Vhdx' | 'Unknown'
-type LockGranularityInput = 'ByteRange' | 'Full'
-type DiskConfigInput = {
+type RateLimiterConfig = { bandwidth?: TokenBucket; ops?: TokenBucket }
+type RateLimitGroupConfig = { id: string; rate_limiter_config: RateLimiterConfig }
+type IommuType = 'Off' | 'Virtio' | 'Smmuv3'
+type VirtQueueAffinity = { queue_index: number; host_cpus: number[] }
+type ImageType = 'FlatVmdk' | 'FixedVhd' | 'Qcow2' | 'Raw' | 'Vhdx' | 'Unknown'
+type LockGranularity = 'ByteRange' | 'Full'
+type DiskConfig = {
   path?: string
   readonly?: boolean
   direct?: boolean
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   num_queues?: number
   queue_size?: number
   vhost_user?: boolean
   vhost_socket?: string
-  rate_limiter_config?: RateLimiterConfigInput
+  rate_limiter_config?: RateLimiterConfig
   pci_segment?: number
   pci_device_id?: number
   id?: string
   serial?: string
   rate_limit_group?: string
-  queue_affinity?: VirtQueueAffinityInput[]
+  queue_affinity?: VirtQueueAffinity[]
   backing_files?: boolean
   sparse?: boolean
-  image_type?: ImageTypeInput
-  lock_granularity?: LockGranularityInput
+  image_type?: ImageType
+  lock_granularity?: LockGranularity
   guest_block_size?: number
 }
-type NetConfigInput = {
+type NetConfig = {
   tap?: string
   ip?: string
   mask?: string
   mac?: string
   host_mac?: string
   mtu?: number
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   num_queues?: number
   queue_size?: number
   vhost_user?: boolean
@@ -445,28 +120,28 @@ type NetConfigInput = {
   id?: string
   pci_segment?: number
   pci_device_id?: number
-  rate_limiter_config?: RateLimiterConfigInput
+  rate_limiter_config?: RateLimiterConfig
   offload_tso?: boolean
   offload_ufo?: boolean
   offload_csum?: boolean
 }
-type RngConfigInput = {
+type RngConfig = {
   id?: string
   pci_segment?: number
   pci_device_id?: number
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   src: string
 }
-type BalloonConfigInput = {
+type BalloonConfig = {
   id?: string
   pci_segment?: number
   pci_device_id?: number
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   size: bigint
   deflate_on_oom?: boolean
   free_page_reporting?: boolean
 }
-type FsConfigInput = {
+type FsConfig = {
   tag: string
   socket: string
   num_queues?: number
@@ -475,7 +150,7 @@ type FsConfigInput = {
   pci_device_id?: number
   id?: string
 }
-type GenericVhostUserConfigInput = {
+type GenericVhostUserConfig = {
   socket: string
   queue_sizes: number[]
   pci_segment?: number
@@ -483,91 +158,77 @@ type GenericVhostUserConfigInput = {
   id?: string
   device_type: number
 }
-type PmemConfigInput = {
+type PmemConfig = {
   file: string
   size?: bigint
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   discard_writes?: boolean
   pci_segment?: number
   pci_device_id?: number
   id?: string
 }
-type TcpConsoleConfigInput = { address: string; server?: true }
-type ConsoleModeInput = 'Off' | 'Pty' | 'Tty' | 'File' | 'Socket' | 'Tcp' | 'Null'
-type SerialConfigInput = {
+type TcpConsoleConfig = { address: string; server?: true }
+type ConsoleMode = 'Off' | 'Pty' | 'Tty' | 'File' | 'Socket' | 'Tcp' | 'Null'
+type SerialConfig = { file?: string; socket?: string; tcp?: TcpConsoleConfig; mode: ConsoleMode }
+type ConsoleConfig = {
   file?: string
   socket?: string
-  tcp?: TcpConsoleConfigInput
-  mode: ConsoleModeInput
-}
-type ConsoleConfigInput = {
-  file?: string
-  socket?: string
-  tcp?: TcpConsoleConfigInput
-  mode: ConsoleModeInput
-  iommu?: IommuTypeInput
+  tcp?: TcpConsoleConfig
+  mode: ConsoleMode
+  iommu?: IommuType
   id?: string
   pci_segment?: number
   pci_device_id?: number
 }
-type DebugConsoleConfigInput = {
-  file?: string
-  mode: 'Off' | 'Tty' | 'File' | 'Null'
-  iobase?: number
-}
-type DeviceConfigInput = {
+type DebugConsoleConfig = { file?: string; mode: 'Off' | 'Tty' | 'File' | 'Null'; iobase?: number }
+type DeviceConfig = {
   path?: string
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   pci_segment?: number
   pci_device_id?: number
   id?: string
   x_nv_gpudirect_clique?: number
   x_exclude_mmap_bars?: bigint[]
 }
-type UserDeviceConfigInput = {
+type UserDeviceConfig = {
   socket: string
   id?: string
   pci_segment?: number
   pci_device_id?: number
 }
-type VdpaConfigInput = {
+type VdpaConfig = {
   path: string
   num_queues?: number
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   pci_segment?: number
   pci_device_id?: number
   id?: string
 }
-type VsockConfigInput = {
+type VsockConfig = {
   cid: bigint
   socket: string
   socket_type?: 'Stream' | 'SeqPacket'
-  iommu?: IommuTypeInput
+  iommu?: IommuType
   pci_segment?: number
   pci_device_id?: number
   id?: string
 }
-type NumaDistanceInput = { destination: number; distance: number }
-type NumaConfigInput = {
+type NumaDistance = { destination: number; distance: number }
+type NumaConfig = {
   guest_numa_id: number
   cpus?: number[]
-  distances?: NumaDistanceInput[]
+  distances?: NumaDistance[]
   memory_zones?: string[]
   pci_segments?: number[]
   device_id?: string
 }
-type RtcConfigInput = {
-  id?: string
-  pci_segment?: number
-  pci_device_id?: number
-  iommu?: IommuTypeInput
-}
-type PciSegmentConfigInput = {
+type RtcConfig = { id?: string; pci_segment?: number; pci_device_id?: number; iommu?: IommuType }
+type PciSegmentConfig = {
   pci_segment?: number
   mmio32_aperture_weight?: number
   mmio64_aperture_weight?: number
 }
-type PlatformConfigInput = {
+type PlatformConfig = {
   num_pci_segments?: number
   iommu_segments?: number[]
   iommu_address_width_bits?: number
@@ -584,99 +245,128 @@ type PlatformConfigInput = {
   iommufd?: boolean
   vfio_p2p_dma?: boolean
 }
-type TpmConfigInput = { socket: string }
-type LandlockConfigInput = { path: string; access: string }
-type VmConfigInput = {
-  cpus?: CpusConfigInput
-  memory?: MemoryConfigInput
-  payload: PayloadConfigInput
-  rate_limit_groups?: RateLimitGroupConfigInput[]
-  disks?: DiskConfigInput[]
-  net?: NetConfigInput[]
-  rng?: RngConfigInput
-  balloon?: BalloonConfigInput
-  fs?: FsConfigInput[]
-  generic_vhost_user?: GenericVhostUserConfigInput[]
-  pmem?: PmemConfigInput[]
-  serial?: SerialConfigInput
-  console?: ConsoleConfigInput
-  debug_console?: DebugConsoleConfigInput
-  devices?: DeviceConfigInput[]
-  user_devices?: UserDeviceConfigInput[]
-  vdpa?: VdpaConfigInput[]
-  vsock?: VsockConfigInput
-  numa?: NumaConfigInput[]
+type TpmConfig = { socket: string }
+type LandlockConfig = { path: string; access: string }
+type VmConfig = {
+  cpus?: CpusConfig
+  memory?: MemoryConfig
+  payload: PayloadConfig
+  rate_limit_groups?: RateLimitGroupConfig[]
+  disks?: DiskConfig[]
+  net?: NetConfig[]
+  rng?: RngConfig
+  balloon?: BalloonConfig
+  fs?: FsConfig[]
+  generic_vhost_user?: GenericVhostUserConfig[]
+  pmem?: PmemConfig[]
+  serial?: SerialConfig
+  console?: ConsoleConfig
+  debug_console?: DebugConsoleConfig
+  devices?: DeviceConfig[]
+  user_devices?: UserDeviceConfig[]
+  vdpa?: VdpaConfig[]
+  vsock?: VsockConfig
+  numa?: NumaConfig[]
   watchdog?: boolean
-  rtc?: RtcConfigInput
+  rtc?: RtcConfig
   pvpanic?: boolean
-  pci_segments?: PciSegmentConfigInput[]
-  platform?: PlatformConfigInput
-  tpm?: TpmConfigInput
+  pci_segments?: PciSegmentConfig[]
+  platform?: PlatformConfig
+  tpm?: TpmConfig
   landlock_enable?: boolean
-  landlock_rules?: LandlockConfigInput[]
+  landlock_rules?: LandlockConfig[]
 }
-type VmResizeInput = { desired_vcpus?: number; desired_ram?: bigint; desired_balloon?: bigint }
-type VmResizeDiskInput = { id: string; desired_size: bigint }
-type VmResizeZoneInput = { id: string; desired_ram: bigint }
+type VmState = 'Created' | 'Running' | 'Shutdown' | 'Paused' | 'BreakPoint'
+type DeviceNode = {
+  id: string
+  resources: { [key: string]: unknown }[]
+  parent?: string
+  children: string[]
+  pci_bdf?: string
+}
+type VmInfo = {
+  config: VmConfig
+  state: VmState
+  memory_actual_size: bigint
+  device_tree?: { [key: string]: DeviceNode }
+}
+type VmCounters = { [key: string]: { device_type: string } }
+type BalloonStats = {
+  swap_in?: bigint
+  swap_out?: bigint
+  major_faults?: bigint
+  minor_faults?: bigint
+  free_memory?: bigint
+  total_memory?: bigint
+  available_memory?: bigint
+  disk_caches?: bigint
+  hugetlb_allocations?: bigint
+  hugetlb_failures?: bigint
+  oom_kills?: bigint
+  alloc_stalls?: bigint
+  async_scans?: bigint
+  direct_scans?: bigint
+  async_reclaims?: bigint
+  direct_reclaims?: bigint
+}
+type BalloonStatsResponse = { balloon_actual: bigint; last_update: bigint; stats: BalloonStats }
+type VmResize = { desired_vcpus?: number; desired_ram?: bigint; desired_balloon?: bigint }
+type VmResizeDisk = { id: string; desired_size: bigint }
+type VmResizeZone = { id: string; desired_ram: bigint }
 type PciDeviceInfo = { id: string; bdf: string }
-type VmRemoveDeviceInput = { id: string }
-type VmAddUserDeviceInput = {
-  socket: string
-  pci_segment?: number
-  pci_device_id?: number
-  id?: string
-}
-type VmSnapshotConfigInput = { destination_url: string }
-type VmCoredumpDataInput = { destination_url: string }
-type MemoryRestoreModeInput = 'Copy' | 'OnDemand' | 'OnDemandNoBackgroundFetchPages' | 'CopyOnWrite'
-type RestoredNetConfigInput = { id: string; num_fds?: bigint; fds?: number[] }
-type RestoredVfioConfigInput = { id: string; fd?: number }
-type SnapshotClockModeInput = 'Advance' | 'Preserve'
-type VmMemoryZoneUpdateDataInput = { id: string; host_numa_node: number }
-type ExternalFdDeviceIdInput = { id: string }
-type ExternalFdNetTargetInput = { Net: ExternalFdDeviceIdInput }
-type ExternalFdVfioTargetInput = { Vfio: ExternalFdDeviceIdInput }
-type ExternalFdDeviceTargetInput = ExternalFdNetTargetInput | ExternalFdVfioTargetInput
-type ExternalFdVmTargetInput = 'Iommu'
-type ExternalFdTargetInput = ExternalFdDeviceTargetInput | ExternalFdVmTargetInput
-type RestoreConfigInput = {
+type VmRemoveDevice = { id: string }
+type VmAddUserDevice = { socket: string; pci_segment?: number; pci_device_id?: number; id?: string }
+type VmSnapshotConfig = { destination_url: string }
+type VmCoredumpData = { destination_url: string }
+type MemoryRestoreMode = 'Copy' | 'OnDemand' | 'OnDemandNoBackgroundFetchPages' | 'CopyOnWrite'
+type RestoredNetConfig = { id: string; num_fds?: bigint; fds?: number[] }
+type RestoredVfioConfig = { id: string; fd?: number }
+type SnapshotClockMode = 'Advance' | 'Preserve'
+type VmMemoryZoneUpdateData = { id: string; host_numa_node: number }
+type ExternalFdDeviceId = { id: string }
+type ExternalFdNetTarget = { Net: ExternalFdDeviceId }
+type ExternalFdVfioTarget = { Vfio: ExternalFdDeviceId }
+type ExternalFdDeviceTarget = ExternalFdNetTarget | ExternalFdVfioTarget
+type ExternalFdVmTarget = 'Iommu'
+type ExternalFdTarget = ExternalFdDeviceTarget | ExternalFdVmTarget
+type RestoreConfig = {
   source_url: string
   prefault?: boolean
-  memory_restore_mode?: MemoryRestoreModeInput
-  net_fds?: RestoredNetConfigInput[]
-  vfio_fds?: RestoredVfioConfigInput[]
+  memory_restore_mode?: MemoryRestoreMode
+  net_fds?: RestoredNetConfig[]
+  vfio_fds?: RestoredVfioConfig[]
   iommufd_fd?: number
   resume?: boolean
-  clock_restore_mode?: SnapshotClockModeInput
-  zone_updates?: VmMemoryZoneUpdateDataInput[]
-  serial?: SerialConfigInput
-  console?: SerialConfigInput
-  external_fds?: { target: ExternalFdTargetInput; expected_fds: bigint }[]
+  clock_restore_mode?: SnapshotClockMode
+  zone_updates?: VmMemoryZoneUpdateData[]
+  serial?: SerialConfig
+  console?: SerialConfig
+  external_fds?: { target: ExternalFdTarget; expected_fds: bigint }[]
 }
-type ReceiveMigrationDataInput = {
+type ReceiveMigrationData = {
   receiver_url: string
-  clock_restore_mode?: SnapshotClockModeInput
-  vfio_fds?: RestoredVfioConfigInput[]
+  clock_restore_mode?: SnapshotClockMode
+  vfio_fds?: RestoredVfioConfig[]
   iommufd_fd?: number
   tls_dir?: string
-  zone_updates?: VmMemoryZoneUpdateDataInput[]
+  zone_updates?: VmMemoryZoneUpdateData[]
   background_fetch_pages?: boolean
-  serial?: SerialConfigInput
-  console?: SerialConfigInput
-  external_fds?: { target: ExternalFdTargetInput; expected_fds: bigint }[]
+  serial?: SerialConfig
+  console?: SerialConfig
+  external_fds?: { target: ExternalFdTarget; expected_fds: bigint }[]
 }
-type TimeoutStrategyInput = 'Cancel' | 'Ignore'
-type MigrationModeInput = 'MemFDs' | 'Precopy' | 'Postcopy'
-type SendMigrationDataInput = {
+type TimeoutStrategy = 'Cancel' | 'Ignore'
+type MigrationMode = 'MemFDs' | 'Precopy' | 'Postcopy'
+type SendMigrationData = {
   destination_url: string
   local?: boolean
   preserve_source?: boolean
   downtime_ms?: bigint
   timeout_s?: bigint
-  timeout_strategy?: TimeoutStrategyInput
+  timeout_strategy?: TimeoutStrategy
   connections?: bigint
   tls_dir?: string
-  memory_mode?: MigrationModeInput
+  memory_mode?: MigrationMode
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -710,8 +400,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/vm.create': {
       $put:
-        | { input: { json: VmConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmConfigInput }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmConfig }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/vm.delete': {
@@ -769,207 +459,152 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/vm.resize': {
       $put:
-        | { input: { json: VmResizeInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmResizeInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VmResizeInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: VmResizeInput }; output: {}; outputFormat: string; status: 429 }
+        | { input: { json: VmResize }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmResize }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VmResize }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmResize }; output: {}; outputFormat: string; status: 429 }
     }
   } & {
     '/vm.resize-disk': {
       $put:
-        | { input: { json: VmResizeDiskInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmResizeDiskInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VmResizeDiskInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: VmResizeDiskInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: VmResizeDisk }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmResizeDisk }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VmResizeDisk }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmResizeDisk }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.resize-zone': {
       $put:
-        | { input: { json: VmResizeZoneInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmResizeZoneInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VmResizeZoneInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: VmResizeZoneInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: VmResizeZone }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmResizeZone }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VmResizeZone }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmResizeZone }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-device': {
       $put:
         | {
-            input: { json: DeviceConfigInput }
+            input: { json: DeviceConfig }
             output: PciDeviceInfo
             outputFormat: 'json'
             status: 200
           }
-        | { input: { json: DeviceConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: DeviceConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: DeviceConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: DeviceConfigInput }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: DeviceConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: DeviceConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: DeviceConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: DeviceConfig }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/vm.remove-device': {
       $put:
-        | { input: { json: VmRemoveDeviceInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmRemoveDeviceInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VmRemoveDeviceInput }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmRemoveDevice }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmRemoveDevice }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VmRemoveDevice }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/vm.add-disk': {
       $put:
-        | {
-            input: { json: DiskConfigInput }
-            output: PciDeviceInfo
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: DiskConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: DiskConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: DiskConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: DiskConfigInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: DiskConfigInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: DiskConfig }; output: PciDeviceInfo; outputFormat: 'json'; status: 200 }
+        | { input: { json: DiskConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: DiskConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: DiskConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: DiskConfig }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: DiskConfig }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-fs': {
       $put:
-        | {
-            input: { json: FsConfigInput }
-            output: PciDeviceInfo
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: FsConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: FsConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: FsConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: FsConfigInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: FsConfigInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: FsConfig }; output: PciDeviceInfo; outputFormat: 'json'; status: 200 }
+        | { input: { json: FsConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: FsConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: FsConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: FsConfig }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: FsConfig }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-generic-vhost-user': {
       $put:
         | {
-            input: { json: GenericVhostUserConfigInput }
+            input: { json: GenericVhostUserConfig }
             output: PciDeviceInfo
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { json: GenericVhostUserConfigInput }
-            output: {}
-            outputFormat: string
-            status: 204
-          }
-        | {
-            input: { json: GenericVhostUserConfigInput }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
-        | {
-            input: { json: GenericVhostUserConfigInput }
-            output: {}
-            outputFormat: string
-            status: 404
-          }
-        | {
-            input: { json: GenericVhostUserConfigInput }
-            output: {}
-            outputFormat: string
-            status: 409
-          }
-        | {
-            input: { json: GenericVhostUserConfigInput }
-            output: {}
-            outputFormat: string
-            status: 500
-          }
+        | { input: { json: GenericVhostUserConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: GenericVhostUserConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: GenericVhostUserConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: GenericVhostUserConfig }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: GenericVhostUserConfig }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-pmem': {
       $put:
-        | {
-            input: { json: PmemConfigInput }
-            output: PciDeviceInfo
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: PmemConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: PmemConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: PmemConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: PmemConfigInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: PmemConfigInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: PmemConfig }; output: PciDeviceInfo; outputFormat: 'json'; status: 200 }
+        | { input: { json: PmemConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: PmemConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: PmemConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: PmemConfig }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: PmemConfig }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-net': {
       $put:
-        | {
-            input: { json: NetConfigInput }
-            output: PciDeviceInfo
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: NetConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: NetConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: NetConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: NetConfigInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: NetConfigInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: NetConfig }; output: PciDeviceInfo; outputFormat: 'json'; status: 200 }
+        | { input: { json: NetConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: NetConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: NetConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: NetConfig }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: NetConfig }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-vsock': {
       $put:
-        | {
-            input: { json: VsockConfigInput }
-            output: PciDeviceInfo
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: VsockConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VsockConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: VsockConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VsockConfigInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: VsockConfigInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: VsockConfig }; output: PciDeviceInfo; outputFormat: 'json'; status: 200 }
+        | { input: { json: VsockConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VsockConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: VsockConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VsockConfig }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VsockConfig }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-vdpa': {
       $put:
-        | {
-            input: { json: VdpaConfigInput }
-            output: PciDeviceInfo
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: VdpaConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VdpaConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: VdpaConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VdpaConfigInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: VdpaConfigInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: VdpaConfig }; output: PciDeviceInfo; outputFormat: 'json'; status: 200 }
+        | { input: { json: VdpaConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VdpaConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: VdpaConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VdpaConfig }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VdpaConfig }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.add-user-device': {
       $put:
         | {
-            input: { json: VmAddUserDeviceInput }
+            input: { json: VmAddUserDevice }
             output: PciDeviceInfo
             outputFormat: 'json'
             status: 200
           }
-        | { input: { json: VmAddUserDeviceInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmAddUserDeviceInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: VmAddUserDeviceInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VmAddUserDeviceInput }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmAddUserDevice }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmAddUserDevice }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: VmAddUserDevice }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VmAddUserDevice }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/vm.snapshot': {
       $put:
-        | { input: { json: VmSnapshotConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmSnapshotConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VmSnapshotConfigInput }; output: {}; outputFormat: string; status: 405 }
-        | { input: { json: VmSnapshotConfigInput }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmSnapshotConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmSnapshotConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VmSnapshotConfig }; output: {}; outputFormat: string; status: 405 }
+        | { input: { json: VmSnapshotConfig }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/vm.coredump': {
       $put:
-        | { input: { json: VmCoredumpDataInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: VmCoredumpDataInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: VmCoredumpDataInput }; output: {}; outputFormat: string; status: 405 }
-        | { input: { json: VmCoredumpDataInput }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: VmCoredumpData }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: VmCoredumpData }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: VmCoredumpData }; output: {}; outputFormat: string; status: 405 }
+        | { input: { json: VmCoredumpData }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/vm.nmi': {
@@ -980,39 +615,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/vm.restore': {
       $put:
-        | { input: { json: RestoreConfigInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: RestoreConfigInput }; output: {}; outputFormat: string; status: 400 }
-        | { input: { json: RestoreConfigInput }; output: {}; outputFormat: string; status: 404 }
-        | { input: { json: RestoreConfigInput }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: RestoreConfig }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: RestoreConfig }; output: {}; outputFormat: string; status: 400 }
+        | { input: { json: RestoreConfig }; output: {}; outputFormat: string; status: 404 }
+        | { input: { json: RestoreConfig }; output: {}; outputFormat: string; status: 409 }
     }
   } & {
     '/vm.receive-migration': {
       $put:
-        | {
-            input: { json: ReceiveMigrationDataInput }
-            output: {}
-            outputFormat: string
-            status: 204
-          }
-        | {
-            input: { json: ReceiveMigrationDataInput }
-            output: {}
-            outputFormat: string
-            status: 409
-          }
-        | {
-            input: { json: ReceiveMigrationDataInput }
-            output: {}
-            outputFormat: string
-            status: 500
-          }
+        | { input: { json: ReceiveMigrationData }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: ReceiveMigrationData }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: ReceiveMigrationData }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.send-migration': {
       $put:
-        | { input: { json: SendMigrationDataInput }; output: {}; outputFormat: string; status: 204 }
-        | { input: { json: SendMigrationDataInput }; output: {}; outputFormat: string; status: 409 }
-        | { input: { json: SendMigrationDataInput }; output: {}; outputFormat: string; status: 500 }
+        | { input: { json: SendMigrationData }; output: {}; outputFormat: string; status: 204 }
+        | { input: { json: SendMigrationData }; output: {}; outputFormat: string; status: 409 }
+        | { input: { json: SendMigrationData }; output: {}; outputFormat: string; status: 500 }
     }
   } & {
     '/vm.cancel-migration': {

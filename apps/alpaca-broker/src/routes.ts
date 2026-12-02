@@ -5670,14 +5670,14 @@ const AnnouncementCASubTypeSchema = z
     'merger_update',
     'merger_completion',
     'stock_split',
-    'until_split',
+    'unit_split',
     'reverse_split',
     'recapitalization',
     'spinoff',
   ])
   .openapi({
     description:
-      'Announcements have both a type and a subtype to categorize them. This model represents the lower level abstract "sub types" of Announcement. Please see the AnnouncementCAType model for higher level descriptions of the possible types\n\nPossible values are:\n\n- from the `dividend` type:\n  - **cash**\n\n    A cash payment based on the number of shares the account holds on the record date.\n  - **stock**\n\n    A stock payment based on the number of shares the account holds on the record date.\n\n- from the `merger` type:\n  - **merger_update**\n\n    An update to the terms of an upcoming merger. This can happen any number of times before the merger is completed and can be tracked by using the id parameter.\n\n  - **merger_completion**\n\n    A final update in the terms of the merger in which the initiating_symbol will acquire the target_symbol. Any previous terms updates for this announcement will have the same id value.\n\n- from the `split` type:\n  - **stock_split**\n\n    An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.\n  - **until_split**\n\n    An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.\n  - **reverse_split**\n\n    A decrease in the number of shares outstanding with an increase in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.\n  - **recapitalization**\n\n    A stock recapitalization, typically used by a company to adjust debt and equity ratios.\n\n- from the `spinoff` type:\n  - **spinoff**\n\n    A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.',
+      'Announcements have both a type and a subtype to categorize them. This model represents the lower level abstract "sub types" of Announcement. Please see the AnnouncementCAType model for higher level descriptions of the possible types\n\nPossible values are:\n\n- from the `dividend` type:\n  - **cash**\n\n    A cash payment based on the number of shares the account holds on the record date.\n  - **stock**\n\n    A stock payment based on the number of shares the account holds on the record date.\n\n- from the `merger` type:\n  - **merger_update**\n\n    An update to the terms of an upcoming merger. This can happen any number of times before the merger is completed and can be tracked by using the id parameter.\n\n  - **merger_completion**\n\n    A final update in the terms of the merger in which the initiating_symbol will acquire the target_symbol. Any previous terms updates for this announcement will have the same id value.\n\n- from the `split` type:\n  - **stock_split**\n\n    An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.\n  - **unit_split**\n\n    A separation of a unit into its component securities. This announcement returns initiating_symbol, target_symbol, old_rate, and new_rate. It does not include the alternate security; that leg is on the corporate-actions and market-data unit-split records.\n  - **reverse_split**\n\n    A decrease in the number of shares outstanding with an increase in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.\n  - **recapitalization**\n\n    A stock recapitalization, typically used by a company to adjust debt and equity ratios.\n\n- from the `spinoff` type:\n  - **spinoff**\n\n    A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.',
     title: '',
   })
   .openapi('AnnouncementCASubType')
@@ -5686,7 +5686,7 @@ const AnnouncementCATypeSchema = z
   .enum(['dividend', 'merger', 'split', 'spinoff'])
   .openapi({
     description:
-      'Announcements have both a type and a subtype to categorize them. This model represents the higher level abstract "types" of Announcement. Please see the AnnouncementCASubType model for finer grain descriptions of the subtypes\n\nPossible values are:\n- dividend\n  can have `cash` and `stock` subtypes\n- merger\n  has `merger_update` and `merger_completion` sub types\n- split\n  has `stock_split`, `until_split`, `reverse_split`, and `recapitalization` sub types\n- spinoff\n  currently has only the `spinoff` subtype and thus is just this higher level category for now. A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.',
+      'Announcements have both a type and a subtype to categorize them. This model represents the higher level abstract "types" of Announcement. Please see the AnnouncementCASubType model for finer grain descriptions of the subtypes\n\nPossible values are:\n- dividend\n  can have `cash` and `stock` subtypes\n- merger\n  has `merger_update` and `merger_completion` sub types\n- split\n  has `stock_split`, `unit_split`, `reverse_split`, and `recapitalization` sub types\n- spinoff\n  currently has only the `spinoff` subtype and thus is just this higher level category for now. A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.',
     example: 'dividend',
     title: '',
   })
@@ -5832,10 +5832,11 @@ const ExchangeSchema = z
     'CRXL',
     'ASCX',
     'INDEX',
+    '',
   ])
   .openapi({
     description:
-      'Represents the exchange where an asset is traded.\n\nFor Stocks:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nFor Crypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nFor crypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.',
+      'Represents the exchange where an asset is traded.\n\nFor Stocks:\n- AMEX\n- ARCA\n- BATS\n- NYSE\n- NASDAQ\n- NYSEARCA\n- OTC\n- TXSE\n\nFor Crypto:\n- CRYPTO\n- ERSX\n- CRXL\n\nFor crypto perpetuals:\n- ASCX\n\nIndex symbols:\n- INDEX\n\nINDEX is the artificial exchange for index symbols such as SPX.\n\nCan be empty if not applicable (e.g., for options contracts in a watchlist)',
     example: 'NASDAQ',
     title: 'Exchange',
   })
@@ -5877,7 +5878,11 @@ const AssetSchema = z
       .openapi({ description: 'Asset is fractionable or not', example: true }),
     id: z
       .uuid()
-      .openapi({ description: 'Asset ID', example: '904837e3-3b76-47ec-b432-046db621571b' }),
+      .openapi({
+        description:
+          'Asset ID. In a watchlist, an item with class `us_option` is an option contract and this is the contract ID; look it up with `GET /v1/options/contracts/{symbol_or_id}`.\n',
+        example: '904837e3-3b76-47ec-b432-046db621571b',
+      }),
     maintenance_margin_requirement: z
       .number()
       .exactOptional()
@@ -7866,8 +7871,11 @@ const CreateWatchlistRequestSchema = z
   .object({
     name: z.string().openapi({ description: 'The watchlist name' }),
     symbols: z
-      .array(z.string().openapi({ example: '["AAPL", "TSLA"]' }))
-      .openapi({ description: 'The new list of symbol names to watch' }),
+      .array(z.string().openapi({ example: '["AAPL", "TSLA", "AAPL250620C00100000"]' }))
+      .openapi({
+        description:
+          'The new list of symbol names to watch. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.\n',
+      }),
   })
   .openapi({
     description:
@@ -12963,7 +12971,8 @@ const WatchlistSchema = z
       .openapi({ description: 'When watchlist was last updated' }),
   })
   .openapi({
-    description: 'Represents a set of securities observed by a user.',
+    description:
+      'Represents a set of securities observed by a user.\n\nAn option contract item has class `us_option`, its contract ID as `id`, and an empty `exchange`. Only `symbol`, `name`, `status` and `tradable` describe the contract; the other asset fields are either omitted or returned with placeholder values (`false`, `0`, `"0"` or `[]`) and do not apply to options. Expired contracts are left out of the list.\n',
     required: ['id', 'account_id', 'created_at', 'updated_at', 'name'],
     title: 'Watchlist',
   })
@@ -25259,6 +25268,23 @@ export const postV1TradingAccountsAccountIdWatchlistsRoute = createRoute({
       description: 'Newly created watchlist',
       content: { 'application/json': { schema: WatchlistSchema } },
     },
+    422: {
+      description:
+        'Invalid Parameters.\n\nThe name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
+    },
   },
 })
 
@@ -25340,6 +25366,23 @@ export const putV1TradingAccountsAccountIdWatchlistsWatchlistIdRoute = createRou
       description: 'Updated watchlist.',
       content: { 'application/json': { schema: WatchlistSchema } },
     },
+    422: {
+      description:
+        'Invalid Parameters.\n\nThe name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
+    },
   },
 })
 
@@ -25384,7 +25427,10 @@ export const postV1TradingAccountsAccountIdWatchlistsWatchlistIdRoute = createRo
               symbol: z
                 .string()
                 .exactOptional()
-                .openapi({ description: 'The symbol name to add to the watchlist' }),
+                .openapi({
+                  description:
+                    'The symbol name to add to the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.\n',
+                }),
             })
             .openapi({ required: [] }),
         },
@@ -25393,11 +25439,24 @@ export const postV1TradingAccountsAccountIdWatchlistsWatchlistIdRoute = createRo
   },
   responses: {
     200: { description: 'OK', content: { 'application/json': { schema: WatchlistSchema } } },
-    404: {
+    404: { description: 'The requested watchlist is not found.' },
+    422: {
       description:
-        'The requested watchlist is not found, or one of the symbols is not found in the assets',
+        'Invalid Parameters.\n\nThe symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.',
+      content: {
+        'application/json': {
+          schema: ErrorSchema,
+          examples: {
+            'Option Contract Not Addable': {
+              value: {
+                code: 40010001,
+                message: 'option contract is not active or tradable: AAPL250620C00100000',
+              },
+            },
+          },
+        },
+      },
     },
-    422: { description: 'Some parameters are not valid' },
   },
 })
 
@@ -25472,7 +25531,8 @@ export const deleteV1TradingAccountsAccountIdWatchlistsWatchlistIdSymbolRoute = 
         .string()
         .openapi({
           param: {
-            description: 'The symbol ',
+            description:
+              'The symbol to remove. For an option contract, use its OCC symbol, contract ID or name.',
             in: 'path',
             name: 'symbol',
             required: true,

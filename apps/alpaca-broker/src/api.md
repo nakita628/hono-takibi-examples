@@ -10506,7 +10506,7 @@ curl https://broker-api.sandbox.alpaca.markets/v1/trading/accounts/497f6eca-6276
   -d '{
     "name": "string",
     "symbols": [
-      "[\"AAPL\", \"TSLA\"]"
+      "[\"AAPL\", \"TSLA\", \"AAPL250620C00100000\"]"
     ]
   }'
 ```
@@ -10521,7 +10521,7 @@ Returns the watchlist object
 {
   "name": "string",
   "symbols": [
-    "[\"AAPL\", \"TSLA\"]"
+    "[\"AAPL\", \"TSLA\", \"AAPL250620C00100000\"]"
   ]
 }
 ```
@@ -10533,7 +10533,7 @@ Returns the watchlist object
 |account_id|path|string(uuid)|true|Unique identifier of an account.|
 |body|body|[CreateWatchlistRequest](#schemacreatewatchlistrequest)|false|none|
 |» name|body|string|true|The watchlist name|
-|» symbols|body|[string]|true|The new list of symbol names to watch|
+|» symbols|body|[string]|true|The new list of symbol names to watch. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 > Example responses
 
@@ -10574,11 +10574,21 @@ Returns the watchlist object
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="create-a-new-watchlist-for-an-account-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Newly created watchlist|[Watchlist](#schemawatchlist)|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10673,7 +10683,7 @@ curl https://broker-api.sandbox.alpaca.markets/v1/trading/accounts/497f6eca-6276
   -d '{
     "name": "string",
     "symbols": [
-      "[\"AAPL\", \"TSLA\"]"
+      "[\"AAPL\", \"TSLA\", \"AAPL250620C00100000\"]"
     ]
   }'
 ```
@@ -10688,7 +10698,7 @@ Replace entirely the set of securities contained in the watchlist while optional
 {
   "name": "string",
   "symbols": [
-    "[\"AAPL\", \"TSLA\"]"
+    "[\"AAPL\", \"TSLA\", \"AAPL250620C00100000\"]"
   ]
 }
 ```
@@ -10701,7 +10711,7 @@ Replace entirely the set of securities contained in the watchlist while optional
 |watchlist_id|path|string(uuid)|true|Unique identifier of a watchlist|
 |body|body|[CreateWatchlistRequest](#schemacreatewatchlistrequest)|false|none|
 |» name|body|string|true|The watchlist name|
-|» symbols|body|[string]|true|The new list of symbol names to watch|
+|» symbols|body|[string]|true|The new list of symbol names to watch. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 > Example responses
 
@@ -10742,11 +10752,21 @@ Replace entirely the set of securities contained in the watchlist while optional
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="update-a-watchlist-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Updated watchlist.|[Watchlist](#schemawatchlist)|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10789,7 +10809,7 @@ Adds an asset to an existing watchlist.
 |account_id|path|string(uuid)|true|Unique identifier of an account|
 |watchlist_id|path|string(uuid)|true|Unique identifier of a watchlist|
 |body|body|object|false|none|
-|» symbol|body|string|false|The symbol name to add to the watchlist|
+|» symbol|body|string|false|The symbol name to add to the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 > Example responses
 
@@ -10830,13 +10850,22 @@ Adds an asset to an existing watchlist.
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="add-an-asset-to-a-watchlist-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OK|[Watchlist](#schemawatchlist)|
-|404|Not Found|The requested watchlist is not found, or one of the symbols is not found in the assets|None|
-|422|Unprocessable Entity|Some parameters are not valid|None|
+|404|Not Found|The requested watchlist is not found.|None|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10899,7 +10928,7 @@ Delete one entry for an asset by symbol name
 |---|---|---|---|---|
 |account_id|path|string|true|Account identifier.|
 |watchlist_id|path|string|true|The Watchlist ID|
-|symbol|path|string|true|The symbol |
+|symbol|path|string|true|The symbol to remove. For an option contract, use its OCC symbol, contract ID or name.|
 
 <h3 id="remove-a-symbol-from-a-watchlist-responses">Responses</h3>
 
@@ -20323,8 +20352,8 @@ Announcement data is made available through the API as soon as it is ingested by
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|ca_sub_type|[AnnouncementCASubType](#schemaannouncementcasubtype)|true|none|Announcements have both a type and a subtype to categorize them. This model represents the lower level abstract "sub types" of Announcement. Please see the AnnouncementCAType model for higher level descriptions of the possible types<br><br>Possible values are:<br><br>- from the `dividend` type:<br>  - **cash**<br><br>    A cash payment based on the number of shares the account holds on the record date.<br>  - **stock**<br><br>    A stock payment based on the number of shares the account holds on the record date.<br><br>- from the `merger` type:<br>  - **merger_update**<br><br>    An update to the terms of an upcoming merger. This can happen any number of times before the merger is completed and can be tracked by using the id parameter.<br><br>  - **merger_completion**<br><br>    A final update in the terms of the merger in which the initiating_symbol will acquire the target_symbol. Any previous terms updates for this announcement will have the same id value.<br><br>- from the `split` type:<br>  - **stock_split**<br><br>    An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.<br>  - **until_split**<br><br>    An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.<br>  - **reverse_split**<br><br>    A decrease in the number of shares outstanding with an increase in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.<br>  - **recapitalization**<br><br>    A stock recapitalization, typically used by a company to adjust debt and equity ratios.<br><br>- from the `spinoff` type:<br>  - **spinoff**<br><br>    A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.|
-|ca_type|[AnnouncementCAType](#schemaannouncementcatype)|true|none|Announcements have both a type and a subtype to categorize them. This model represents the higher level abstract "types" of Announcement. Please see the AnnouncementCASubType model for finer grain descriptions of the subtypes<br><br>Possible values are:<br>- dividend<br>  can have `cash` and `stock` subtypes<br>- merger<br>  has `merger_update` and `merger_completion` sub types<br>- split<br>  has `stock_split`, `until_split`, `reverse_split`, and `recapitalization` sub types<br>- spinoff<br>  currently has only the `spinoff` subtype and thus is just this higher level category for now. A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.|
+|ca_sub_type|[AnnouncementCASubType](#schemaannouncementcasubtype)|true|none|Announcements have both a type and a subtype to categorize them. This model represents the lower level abstract "sub types" of Announcement. Please see the AnnouncementCAType model for higher level descriptions of the possible types<br><br>Possible values are:<br><br>- from the `dividend` type:<br>  - **cash**<br><br>    A cash payment based on the number of shares the account holds on the record date.<br>  - **stock**<br><br>    A stock payment based on the number of shares the account holds on the record date.<br><br>- from the `merger` type:<br>  - **merger_update**<br><br>    An update to the terms of an upcoming merger. This can happen any number of times before the merger is completed and can be tracked by using the id parameter.<br><br>  - **merger_completion**<br><br>    A final update in the terms of the merger in which the initiating_symbol will acquire the target_symbol. Any previous terms updates for this announcement will have the same id value.<br><br>- from the `split` type:<br>  - **stock_split**<br><br>    An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.<br>  - **unit_split**<br><br>    A separation of a unit into its component securities. This announcement returns initiating_symbol, target_symbol, old_rate, and new_rate. It does not include the alternate security; that leg is on the corporate-actions and market-data unit-split records.<br>  - **reverse_split**<br><br>    A decrease in the number of shares outstanding with an increase in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.<br>  - **recapitalization**<br><br>    A stock recapitalization, typically used by a company to adjust debt and equity ratios.<br><br>- from the `spinoff` type:<br>  - **spinoff**<br><br>    A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.|
+|ca_type|[AnnouncementCAType](#schemaannouncementcatype)|true|none|Announcements have both a type and a subtype to categorize them. This model represents the higher level abstract "types" of Announcement. Please see the AnnouncementCASubType model for finer grain descriptions of the subtypes<br><br>Possible values are:<br>- dividend<br>  can have `cash` and `stock` subtypes<br>- merger<br>  has `merger_update` and `merger_completion` sub types<br>- split<br>  has `stock_split`, `unit_split`, `reverse_split`, and `recapitalization` sub types<br>- spinoff<br>  currently has only the `spinoff` subtype and thus is just this higher level category for now. A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.|
 |cash|string \| null|true|none|The amount of cash to be paid per share held by an account on the record date.|
 |corporate_action_id|string|true|none|ID that remains consistent across all announcements for the same corporate action. Unlike 'id', this can be used to connect multiple announcements to see how the terms have changed throughout the lifecycle of the corporate action event.|
 |declaration_date|string|true|none|Date the corporate action or subsequent terms update was announced.|
@@ -20348,7 +20377,7 @@ Announcement data is made available through the API as soon as it is ingested by
 |ca_sub_type|merger_update|
 |ca_sub_type|merger_completion|
 |ca_sub_type|stock_split|
-|ca_sub_type|until_split|
+|ca_sub_type|unit_split|
 |ca_sub_type|reverse_split|
 |ca_sub_type|recapitalization|
 |ca_sub_type|spinoff|
@@ -20393,9 +20422,9 @@ Possible values are:
   - **stock_split**
 
     An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.
-  - **until_split**
+  - **unit_split**
 
-    An increase in the number of shares outstanding with a decrease in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.
+    A separation of a unit into its component securities. This announcement returns initiating_symbol, target_symbol, old_rate, and new_rate. It does not include the alternate security; that leg is on the corporate-actions and market-data unit-split records.
   - **reverse_split**
 
     A decrease in the number of shares outstanding with an increase in the dollar value of each share. The new_rate and old_rate parameters will be returned in order to derive the ratio of the split.
@@ -20427,7 +20456,7 @@ Possible values are:
 - merger
   has `merger_update` and `merger_completion` sub types
 - split
-  has `stock_split`, `until_split`, `reverse_split`, and `recapitalization` sub types
+  has `stock_split`, `unit_split`, `reverse_split`, and `recapitalization` sub types
 - spinoff
   currently has only the `spinoff` subtype and thus is just this higher level category for now. A disbursement of a newly tradable security when the initiating_symbol creates the target_symbol.
 
@@ -20473,9 +20502,9 @@ Assets are sorted by asset class, exchange and symbol. Some assets are not trada
 |attributes|[string]|false|none|Unique characteristics of the asset. Supported values:<br>- `ptp_no_exception`: Asset is a Publicly Traded Partnership (PTP) without a qualified notice; non-U.S. customers may incur 10% withholding on gross proceeds as per IRS guidance, and are blocked from being purchased by default.<br>- `ptp_with_exception`: Users can open positions in these PTPs without general restrictions.<br>- `ipo`: Accepting limit orders only before the stock begins trading on the secondary market.<br>- `has_options`: The underlying equity has listed options available on the platform. Note: if the equity had inactive/expired contracts in the past, this will still show up.<br>- `options_late_close`: Indicates the underlying asset's options contracts close at 4:15pm ET instead of the standard 4:00pm ET.<br>- `fractional_eh_enabled`: Indicates the asset accepts fractional orders during extended hours sessions (pre-market, post-market, and overnight if enabled).<br>- `overnight_tradable`: Asset is eligible for overnight (24x5) trading in supported venues on the platform.<br>- `overnight_halted`: Asset is eligible for overnight trading but is currently halted/blocked for overnight sessions due to risk, corporate action, compliance, or venue constraints.|
 |borrow_status|string|false|none|Borrow status for US equity assets. This field is omitted for non-US-equity assets.|
 |class|[AssetClass](#schemaassetclass)|true|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
-|exchange|[Exchange](#schemaexchange)|true|none|Represents the exchange where an asset is traded.<br><br>For Stocks:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>For Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>For crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.|
+|exchange|[Exchange](#schemaexchange)|true|none|Represents the exchange where an asset is traded.<br><br>For Stocks:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>For Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>For crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.<br><br>Can be empty if not applicable (e.g., for options contracts in a watchlist)|
 |fractionable|boolean|true|none|Asset is fractionable or not|
-|id|string(uuid)|true|none|Asset ID|
+|id|string(uuid)|true|none|Asset ID. In a watchlist, an item with class `us_option` is an option contract and this is the contract ID; look it up with `GET /v1/options/contracts/{symbol_or_id}`.<br>|
 |maintenance_margin_requirement|number|false|none|**Deprecated.** **deprecated**: Please use margin_requirement_long or margin_requirement_short instead. Note that these fields are of type string.<br>Shows the margin requirement percentage for the asset (equities only).<br>|
 |margin_requirement_long|string(decimal)|true|none|The margin requirement percentage for the asset's long positions (equities only), encoded as a decimal string.|
 |margin_requirement_short|string(decimal)|true|none|The margin requirement percentage for the asset's short positions (equities only), encoded as a decimal string.|
@@ -20522,6 +20551,7 @@ Assets are sorted by asset class, exchange and symbol. Some assets are not trada
 |exchange|CRXL|
 |exchange|ASCX|
 |exchange|INDEX|
+|exchange|""|
 |status|active|
 |status|inactive|
 
@@ -22961,7 +22991,7 @@ Request body for simulating an incoming wire transfer in the sandbox environment
 {
   "name": "string",
   "symbols": [
-    "[\"AAPL\", \"TSLA\"]"
+    "[\"AAPL\", \"TSLA\", \"AAPL250620C00100000\"]"
   ]
 }
 ```
@@ -22973,7 +23003,7 @@ This model represents the fields you can specify when Creating or Updating/Repla
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|true|none|The watchlist name|
-|symbols|[string]|true|none|The new list of symbol names to watch|
+|symbols|[string]|true|none|The new list of symbol names to watch. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 <h2 id="tocS_CryptoTransfer">CryptoTransfer</h2>
 <!-- backwards compatibility -->
@@ -23855,6 +23885,8 @@ Index symbols:
 - INDEX
 
 INDEX is the artificial exchange for index symbols such as SPX.
+
+Can be empty if not applicable (e.g., for options contracts in a watchlist)
 
 <h2 id="tocS_ExchangeOfferActivityV2">ExchangeOfferActivityV2</h2>
 <!-- backwards compatibility -->
@@ -32909,6 +32941,8 @@ A wallet error response.
 ```
 
 Represents a set of securities observed by a user.
+
+An option contract item has class `us_option`, its contract ID as `id`, and an empty `exchange`. Only `symbol`, `name`, `status` and `tradable` describe the contract; the other asset fields are either omitted or returned with placeholder values (`false`, `0`, `"0"` or `[]`) and do not apply to options. Expired contracts are left out of the list.
 
 ### Properties
 

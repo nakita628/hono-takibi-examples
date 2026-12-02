@@ -12057,6 +12057,39 @@ export async function getAccountsAccountIdD1InsightsQueries(
   return await parseResponse(client.accounts[':account_id'].d1.insights.queries.$get(args, options))
 }
 
+export async function getAccountsAccountIdD1InsightsRecommendations(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['d1']['insights']['recommendations']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].d1.insights.recommendations.$get(args, options),
+  )
+}
+
+export async function getAccountsAccountIdD1InsightsSettings(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].d1.insights.settings.$get(args, options),
+  )
+}
+
+export async function putAccountsAccountIdD1InsightsSettings(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['d1']['insights']['settings']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].d1.insights.settings.$put(args, options),
+  )
+}
+
 export async function getAccountsAccountIdDataSecurityPostureAssetSchemas(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['data-security']['posture']['asset_schemas']['$get']
@@ -16891,6 +16924,33 @@ export async function getAccountsAccountIdFlagshipAppsAppIdFlagsFlagKeyChangelog
   )
 }
 
+export async function postAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlags(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].flagship.apps[':app_id'].ofrep.v1.evaluate.flags.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postAccountsAccountIdFlagshipAppsAppIdOfrepV1EvaluateFlagsFlagKey(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['flagship']['apps'][':app_id']['ofrep']['v1']['evaluate']['flags'][':flag_key']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].flagship.apps[':app_id'].ofrep.v1.evaluate.flags[
+      ':flag_key'
+    ].$post(args, options),
+  )
+}
+
 export async function getAccountsAccountIdGateway(
   args: InferRequestType<(typeof client.accounts)[':account_id']['gateway']['$get']>,
   options?: ClientRequestOptions,
@@ -17554,6 +17614,17 @@ export async function postAccountsAccountIdHyperdriveIntegrationsOperationsPlane
   )
 }
 
+export async function postAccountsAccountIdHyperdriveMtlsBind(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['hyperdrive']['mtls']['bind']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].hyperdrive.mtls.bind.$post(args, options),
+  )
+}
+
 export async function getAccountsAccountIdIamPermissionGroups(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['iam']['permission_groups']['$get']
@@ -17750,6 +17821,22 @@ export async function postAccountsAccountIdImagesV1(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.accounts[':account_id'].images.v1.$post(args, options))
+}
+
+export async function getAccountsAccountIdImagesV1Config(
+  args: InferRequestType<(typeof client.accounts)[':account_id']['images']['v1']['config']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.accounts[':account_id'].images.v1.config.$get(args, options))
+}
+
+export async function patchAccountsAccountIdImagesV1Config(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['images']['v1']['config']['$patch']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.accounts[':account_id'].images.v1.config.$patch(args, options))
 }
 
 export async function postAccountsAccountIdImagesV1DirectUpload(
@@ -21573,6 +21660,39 @@ export async function getAccountsAccountIdMtlsCertificatesMtlsCertificateIdAssoc
   )
 }
 
+export async function getAccountsAccountIdNetworkqualitySettings(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['networkquality']['settings']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].networkquality.settings.$get(args, options),
+  )
+}
+
+export async function putAccountsAccountIdNetworkqualitySettings(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['networkquality']['settings']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].networkquality.settings.$put(args, options),
+  )
+}
+
+export async function postAccountsAccountIdNetworkqualityToken(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['networkquality']['token']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].networkquality.token.$post(args, options),
+  )
+}
+
 export async function getAccountsAccountIdOauthClients(
   args: InferRequestType<(typeof client.accounts)[':account_id']['oauth_clients']['$get']>,
   options?: ClientRequestOptions,
@@ -24806,6 +24926,20 @@ export async function patchAccountsAccountIdResourceLibraryApplicationsId(
   )
 }
 
+export async function getAccountsAccountIdResourceLibraryApplicationsIdReferences(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['resource-library']['applications'][':id']['references']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id']['resource-library'].applications[':id'].references.$get(
+      args,
+      options,
+    ),
+  )
+}
+
 export async function getAccountsAccountIdResourceLibraryCategories(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['resource-library']['categories']['$get']
@@ -25957,6 +26091,48 @@ export async function getAccountsAccountIdSettingsTransformations(
 ) {
   return await parseResponse(
     client.accounts[':account_id'].settings.transformations.$get(args, options),
+  )
+}
+
+export async function getAccountsAccountIdSettingsTransformationsWorkersScriptName(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].settings.transformations.workers[':script_name'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putAccountsAccountIdSettingsTransformationsWorkersScriptName(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].settings.transformations.workers[':script_name'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteAccountsAccountIdSettingsTransformationsWorkersScriptName(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['settings']['transformations']['workers'][':script_name']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].settings.transformations.workers[':script_name'].$delete(
+      args,
+      options,
+    ),
   )
 }
 
@@ -28924,6 +29100,17 @@ export async function postAccountsAccountIdWorkersObservabilityDestinations(
   )
 }
 
+export async function getAccountsAccountIdWorkersObservabilityDestinationsSlug(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].workers.observability.destinations[':slug'].$get(args, options),
+  )
+}
+
 export async function deleteAccountsAccountIdWorkersObservabilityDestinationsSlug(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['workers']['observability']['destinations'][':slug']['$delete']
@@ -30002,6 +30189,19 @@ export async function deleteAccountsAccountIdWorkersWorkersWorkerIdPreviewsPrevi
   )
 }
 
+export async function postAccountsAccountIdWorkersWorkersWorkerIdPreviewsPreviewIdDeploymentsDeploymentIdProfile(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['workers']['workers'][':worker_id']['previews'][':preview_id']['deployments'][':deployment_id']['profile']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].workers.workers[':worker_id'].previews[
+      ':preview_id'
+    ].deployments[':deployment_id'].profile.$post(args, options),
+  )
+}
+
 export async function getAccountsAccountIdWorkersWorkersWorkerIdVersions(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['workers']['workers'][':worker_id']['versions']['$get']
@@ -30658,6 +30858,50 @@ export async function putAccountsAccountIdZtRiskScoringBehaviors(
   )
 }
 
+export async function getAccountsAccountIdZtRiskScoringBehaviorsHighDlp(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].zt_risk_scoring.behaviors.high_dlp.$get(args, options),
+  )
+}
+
+export async function putAccountsAccountIdZtRiskScoringBehaviorsHighDlp(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors']['high_dlp']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].zt_risk_scoring.behaviors.high_dlp.$put(args, options),
+  )
+}
+
+export async function getAccountsAccountIdZtRiskScoringBehaviorsBehaviorId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].zt_risk_scoring.behaviors[':behavior_id'].$get(args, options),
+  )
+}
+
+export async function putAccountsAccountIdZtRiskScoringBehaviorsBehaviorId(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['zt_risk_scoring']['behaviors'][':behavior_id']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].zt_risk_scoring.behaviors[':behavior_id'].$put(args, options),
+  )
+}
+
 export async function getAccountsAccountIdZtRiskScoringIntegrations(
   args: InferRequestType<
     (typeof client.accounts)[':account_id']['zt_risk_scoring']['integrations']['$get']
@@ -30755,6 +30999,17 @@ export async function getAccountsAccountIdZtRiskScoringUserId(
 ) {
   return await parseResponse(
     client.accounts[':account_id'].zt_risk_scoring[':user_id'].$get(args, options),
+  )
+}
+
+export async function getAccountsAccountIdZtRiskScoringUserIdEventClusters(
+  args: InferRequestType<
+    (typeof client.accounts)[':account_id']['zt_risk_scoring'][':user_id']['event_clusters']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.accounts[':account_id'].zt_risk_scoring[':user_id'].event_clusters.$get(args, options),
   )
 }
 
@@ -33689,6 +33944,13 @@ export async function postUserSubscriptions(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.user.subscriptions.$post(args, options))
+}
+
+export async function getUserSubscriptionsIdentifier(
+  args: InferRequestType<(typeof client.user.subscriptions)[':identifier']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.user.subscriptions[':identifier'].$get(args, options))
 }
 
 export async function putUserSubscriptionsIdentifier(
@@ -41230,6 +41492,17 @@ export async function getAccountOrZoneAccountOrZoneIdEmailRoutingRules(
   )
 }
 
+export async function getAccountOrZoneAccountOrZoneIdEntitlements(
+  args: InferRequestType<
+    (typeof client)[':account_or_zone'][':account_or_zone_id']['entitlements']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client[':account_or_zone'][':account_or_zone_id'].entitlements.$get(args, options),
+  )
+}
+
 export async function getAccountOrZoneAccountOrZoneIdFirewallAccessRulesRules(
   args: InferRequestType<
     (typeof client)[':account_or_zone'][':account_or_zone_id']['firewall']['access_rules']['rules']['$get']
@@ -41681,6 +41954,17 @@ export async function postAccountOrZoneAccountOrZoneIdLogsExplorerQuerySql(
   )
 }
 
+export async function getAccountOrZoneAccountOrZoneIdMediaUsage(
+  args: InferRequestType<
+    (typeof client)[':account_or_zone'][':account_or_zone_id']['media']['usage']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client[':account_or_zone'][':account_or_zone_id'].media.usage.$get(args, options),
+  )
+}
+
 export async function getAccountOrZoneAccountOrZoneIdMonetization(
   args: InferRequestType<
     (typeof client)[':account_or_zone'][':account_or_zone_id']['monetization']['$get']
@@ -42070,6 +42354,17 @@ export async function putAccountOrZoneAccountOrZoneIdSecurityCenterInsightsIssue
   )
 }
 
+export async function getAccountOrZoneAccountOrZoneIdStreamUsage(
+  args: InferRequestType<
+    (typeof client)[':account_or_zone'][':account_or_zone_id']['stream']['usage']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client[':account_or_zone'][':account_or_zone_id'].stream.usage.$get(args, options),
+  )
+}
+
 export async function getAccountOrZoneAccountOrZoneIdSubscriptions(
   args: InferRequestType<
     (typeof client)[':account_or_zone'][':account_or_zone_id']['subscriptions']['$get']
@@ -42122,5 +42417,16 @@ export async function deleteAccountOrZoneAccountOrZoneIdTags(
 ) {
   return await parseResponse(
     client[':account_or_zone'][':account_or_zone_id'].tags.$delete(args, options),
+  )
+}
+
+export async function getAccountOrZoneAccountOrZoneIdWaitingRooms(
+  args: InferRequestType<
+    (typeof client)[':account_or_zone'][':account_or_zone_id']['waiting_rooms']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client[':account_or_zone'][':account_or_zone_id'].waiting_rooms.$get(args, options),
   )
 }

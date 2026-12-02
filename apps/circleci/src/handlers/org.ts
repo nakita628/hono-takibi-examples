@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteOrgOrgIDOidcCustomClaimsRoute,
-  deleteOrgOrgIDProjectProjectIDOidcCustomClaimsRoute,
   getOrgOrgIDOidcCustomClaimsRoute,
-  getOrgOrgIDProjectProjectIDOidcCustomClaimsRoute,
+  deleteOrgOrgIDOidcCustomClaimsRoute,
   patchOrgOrgIDOidcCustomClaimsRoute,
+  getOrgOrgIDProjectProjectIDOidcCustomClaimsRoute,
+  deleteOrgOrgIDProjectProjectIDOidcCustomClaimsRoute,
   patchOrgOrgIDProjectProjectIDOidcCustomClaimsRoute,
 } from '../routes'
 

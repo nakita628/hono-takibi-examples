@@ -10495,7 +10495,7 @@ export const getProjectProjectSlugScheduleRoute = createRoute({
   tags: ['Schedule'],
   summary: 'List schedule triggers',
   description:
-    'For a given project, returns all schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions. Does not return schedule triggers associated with GitHub App pipelines. To fetch schedule triggers associated with GitHub App pipelines, use the [List pipeline definition triggers](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/listPipelineDefinitionTriggers] endpoint.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nFor a given project, returns all schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions. Does not return schedule triggers associated with GitHub App pipelines. To fetch schedule triggers associated with GitHub App pipelines, use the [List pipeline definition triggers](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/listPipelineDefinitionTriggers) endpoint.',
   operationId: 'listSchedulesForProject',
   request: {
     params: z.object({
@@ -10771,7 +10771,7 @@ export const postProjectProjectSlugScheduleRoute = createRoute({
   tags: ['Schedule'],
   summary: 'Create a schedule',
   description:
-    'Creates a schedule and returns the created schedule. Available only on organizations of type `bitbucket` and `github`, and for the latter will exclusively create schedule triggers associated with the GitHub OAuth pipeline definition. For projects of type `circleci`, or to create schedule triggers for GitHub App pipeline definitions, use the [Create trigger](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/createTrigger) endpoint.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nCreates a schedule and returns the created schedule. Available only on organizations of type `bitbucket` and `github`, and for the latter will exclusively create schedule triggers associated with the GitHub OAuth pipeline definition. For projects of type `circleci`, or to create schedule triggers for GitHub App pipeline definitions, use the [Create trigger](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/createTrigger) endpoint.',
   operationId: 'createSchedule',
   request: {
     params: z.object({
@@ -11144,7 +11144,8 @@ export const getScheduleScheduleIdRoute = createRoute({
   tags: ['Schedule'],
   summary:
     'Get a schedule by ID. Available only on schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions.',
-  description: 'Get a schedule by id.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nGet a schedule by id.',
   operationId: 'getScheduleById',
   request: {
     params: z.object({
@@ -11366,7 +11367,7 @@ export const deleteScheduleScheduleIdRoute = createRoute({
   tags: ['Schedule'],
   summary: 'Delete a schedule',
   description:
-    'Deletes a schedule by ID. Available only on schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nDeletes a schedule by ID. Available only on schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions.',
   operationId: 'deleteScheduleById',
   request: {
     params: z.object({
@@ -11415,7 +11416,7 @@ export const patchScheduleScheduleIdRoute = createRoute({
   tags: ['Schedule'],
   summary: 'Update a schedule',
   description:
-    'Updates a schedule and returns the updated schedule. Available only on schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions. To update schedule triggers for GitHub App pipeline definitions, use the [Update trigger](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/updateTrigger) endpoint.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nUpdates a schedule and returns the updated schedule. Available only on schedules associated with GitHub OAuth or Bitbucket Cloud pipeline definitions. To update schedule triggers for GitHub App pipeline definitions, use the [Update trigger](https://circleci.com/docs/api/v2/index.html#tag/Trigger/operation/updateTrigger) endpoint.',
   operationId: 'updateSchedule',
   request: {
     params: z.object({
@@ -13199,7 +13200,8 @@ export const getOrganizationsOrgIdGroupsRoute = createRoute({
   path: '/organizations/{org_id}/groups',
   tags: ['Groups'],
   summary: 'Groups in an organization',
-  description: 'Get all the groups in an organization.',
+  description:
+    '**CircleCI Server:** Use this endpoint to get the ID of a security group (a GitHub Enterprise team) for a context restriction. Pass the returned `id` as `restriction_value`, with `restriction_type` set to `group`, to [Create context restriction](https://circleci.com/docs/api/v2/index.html#tag/Context/operation/createContextRestriction).\n\nGet all the groups in an organization.',
   operationId: 'getOrganizationGroups',
   request: {
     params: z.object({ org_id: OrgIdParamsSchema }),
@@ -13246,7 +13248,7 @@ export const postOrganizationsOrgIdGroupsRoute = createRoute({
   tags: ['Groups'],
   summary: 'Create Groups',
   description:
-    'Create a new group under the organization. Currently only supported for standalone organizations.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nCreate a new group under the organization. Currently only supported for standalone organizations.',
   operationId: 'createOrganizationGroup',
   request: {
     params: z.object({ org_id: OrgIdParamsSchema }),
@@ -13310,7 +13312,7 @@ export const getOrganizationsOrgIdGroupsGroupIdRoute = createRoute({
   tags: ['Groups'],
   summary: 'A group in an organization',
   description:
-    'Get details for a group in an organization. Currently only supported for standalone organizations.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nGet details for a group in an organization. Currently only supported for standalone organizations.',
   operationId: 'getGroup',
   request: { params: z.object({ org_id: OrgIdParamsSchema, group_id: GroupIdParamsSchema }) },
   responses: {
@@ -13344,7 +13346,7 @@ export const deleteOrganizationsOrgIdGroupsGroupIdRoute = createRoute({
   tags: ['Groups'],
   summary: 'Delete a group',
   description:
-    'Delete a group in an organization. This will remove all members from the group as well, and the subsequent role grants tied to the group. Currently only supported for standalone organizations.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nDelete a group in an organization. This will remove all members from the group as well, and the subsequent role grants tied to the group. Currently only supported for standalone organizations.',
   operationId: 'deleteGroup',
   request: { params: z.object({ org_id: OrgIdParamsSchema, group_id: GroupIdParamsSchema }) },
   responses: {
@@ -13370,7 +13372,8 @@ export const postOrganizationsOrgIdUsageExportJobRoute = createRoute({
   path: '/organizations/{org_id}/usage_export_job',
   tags: ['Usage'],
   summary: 'Create a usage export',
-  description: 'Submits a request to create a usage export for an organization.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server. On Server 4.8 and later, requests return a 500 error.\n\nSubmits a request to create a usage export for an organization.',
   operationId: 'createUsageExport',
   request: {
     params: z.object({ org_id: OrgIdParamsSchema }),
@@ -13426,7 +13429,8 @@ export const getOrganizationsOrgIdUsageExportJobUsageExportJobIdRoute = createRo
   path: '/organizations/{org_id}/usage_export_job/{usage_export_job_id}',
   tags: ['Usage'],
   summary: 'Get a usage export',
-  description: 'Gets a usage export for an organization.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server. On Server 4.8 and later, requests return a 500 error.\n\nGets a usage export for an organization.',
   operationId: 'getUsageExport',
   request: {
     params: z.object({
@@ -13453,7 +13457,7 @@ export const postProjectProviderOrganizationProjectPipelineRunRoute = createRout
   tags: ['Pipeline'],
   summary: '[Recommended] Trigger a new pipeline',
   description:
-    'Trigger a pipeline given a pipeline definition ID. Currently only supported for pipeline definitions where `config_source.provider` is `github_app`, `github_server`, `github_oauth`, or `bitbucket_oauth`.\n\nThe slash-separated project slug is shown in Project Settings > Overview.\n\nDepending on the organization type, the project slug may have a human-readable format (`vcs_type/org_name/project_name`)\nor be an opaque string (e.g. `circleci/43G3lM5RtfFE7v5sa4nWAU/44n9wujWcTnVZ2b5S8Fnat`).',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server. To trigger a pipeline on Server, use [Trigger a new pipeline](https://circleci.com/docs/api/v2/index.html#tag/Pipeline/operation/triggerPipeline).\n\nTrigger a pipeline given a pipeline definition ID. Currently only supported for pipeline definitions where `config_source.provider` is `github_app`, `github_server`, `github_oauth`, or `bitbucket_oauth`.\n\nThe slash-separated project slug is shown in Project Settings > Overview.\n\nDepending on the organization type, the project slug may have a human-readable format (`vcs_type/org_name/project_name`)\nor be an opaque string (e.g. `circleci/43G3lM5RtfFE7v5sa4nWAU/44n9wujWcTnVZ2b5S8Fnat`).',
   operationId: 'triggerPipelineRun',
   request: {
     params: z.object({
@@ -13484,7 +13488,7 @@ export const getProjectsProjectIdPipelineDefinitionsRoute = createRoute({
   tags: ['Pipeline Definition'],
   summary: 'List pipeline definitions',
   description:
-    'List all pipeline definitions for a given project. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nList all pipeline definitions for a given project. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'listPipelineDefinitions',
   request: { params: z.object({ project_id: ProjectIdParamsSchema }) },
   responses: {
@@ -13505,7 +13509,7 @@ export const postProjectsProjectIdPipelineDefinitionsRoute = createRoute({
   tags: ['Pipeline Definition'],
   summary: 'Create pipeline definition',
   description:
-    'Create a pipeline definition for a given project. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nCreate a pipeline definition for a given project. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'createPipelineDefinition',
   request: {
     params: z.object({ project_id: ProjectIdParamsSchema }),
@@ -13529,7 +13533,7 @@ export const getProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute = 
   tags: ['Pipeline Definition'],
   summary: 'Get pipeline definition',
   description:
-    'Get details for a pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app`, `github_server`, `github_oauth`, `bitbucket_oauth` or `gitlab`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nGet details for a pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app`, `github_server`, `github_oauth`, `bitbucket_oauth` or `gitlab`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'getPipelineDefinition',
   request: {
     params: z.object({
@@ -13555,7 +13559,7 @@ export const deleteProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute
   tags: ['Pipeline Definition'],
   summary: 'Delete pipeline definition',
   description:
-    'Delete pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nDelete pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'deletePipelineDefinition',
   request: {
     params: z.object({
@@ -13581,7 +13585,7 @@ export const patchProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdRoute 
   tags: ['Pipeline Definition'],
   summary: 'Update pipeline definition',
   description:
-    'Update pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nUpdate pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_app` or `github_server`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'updatePipelineDefinition',
   request: {
     params: z.object({
@@ -13609,7 +13613,7 @@ export const getProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdTriggers
     tags: ['Trigger'],
     summary: 'List pipeline definition triggers',
     description:
-      'List all triggers for a given pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_oauth`, `github_app`, `github_server`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+      '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nList all triggers for a given pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_oauth`, `github_app`, `github_server`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
     operationId: 'listPipelineDefinitionTriggers',
     request: {
       params: z.object({
@@ -13637,7 +13641,7 @@ export const postProjectsProjectIdPipelineDefinitionsPipelineDefinitionIdTrigger
     tags: ['Trigger'],
     summary: 'Create trigger',
     description:
-      'Create a trigger for a given pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_oauth`, `github_app`, `github_server`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+      '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nCreate a trigger for a given pipeline definition. Currently only supported for pipeline definitions where `config_source.provider` is `github_oauth`, `github_app`, `github_server`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
     operationId: 'createTrigger',
     request: {
       params: z.object({
@@ -13809,7 +13813,7 @@ export const getProjectsProjectIdTriggersTriggerIdRoute = createRoute({
   tags: ['Trigger'],
   summary: 'Get trigger',
   description:
-    'Get details for a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nGet details for a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'getTrigger',
   request: {
     params: z.object({ project_id: ProjectIdParamsSchema, trigger_id: TriggerIdParamsSchema }),
@@ -13832,7 +13836,7 @@ export const deleteProjectsProjectIdTriggersTriggerIdRoute = createRoute({
   tags: ['Trigger'],
   summary: 'Delete trigger',
   description:
-    'Delete a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nDelete a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'deleteTrigger',
   request: {
     params: z.object({ project_id: ProjectIdParamsSchema, trigger_id: TriggerIdParamsSchema }),
@@ -13855,7 +13859,7 @@ export const patchProjectsProjectIdTriggersTriggerIdRoute = createRoute({
   tags: ['Trigger'],
   summary: 'Update trigger',
   description:
-    'Update a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nUpdate a trigger. Currently only supported for triggers where `event_source.provider` is `github_oauth`, `github_app`, `github_server`, `webhook`, or `schedule`. [Share feedback](https://circleci.canny.io/cloud-feature-requests/p/project-administration-apis) about our Project Administration APIs.',
   operationId: 'updateTrigger',
   request: {
     params: z.object({ project_id: ProjectIdParamsSchema, trigger_id: TriggerIdParamsSchema }),
@@ -13878,7 +13882,8 @@ export const postProjectsProjectIdRollbackRoute = createRoute({
   path: '/projects/{project_id}/rollback',
   tags: ['Rollback'],
   summary: 'Rollback a project',
-  description: 'Performs a rollback operation by triggering a rollback pipeline.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nPerforms a rollback operation by triggering a rollback pipeline.',
   operationId: 'rollbackProject',
   request: {
     params: z.object({ project_id: ProjectIdParamsSchema }),
@@ -13904,7 +13909,8 @@ export const getDeployEnvironmentsRoute = createRoute({
   path: '/deploy/environments',
   tags: ['Deploy'],
   summary: 'List Environments',
-  description: 'Allows listing environments for a given organization ID.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nAllows listing environments for a given organization ID.',
   operationId: 'listEnvironments',
   request: {
     query: z.object({
@@ -13929,7 +13935,8 @@ export const getDeployEnvironmentsEnvironmentIdRoute = createRoute({
   path: '/deploy/environments/{environment_id}',
   tags: ['Deploy'],
   summary: 'Get Environment',
-  description: 'Allows getting an environment for a given environment ID.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nAllows getting an environment for a given environment ID.',
   operationId: 'getEnvironment',
   request: { params: z.object({ environment_id: EnvironmentIdParamsSchema }) },
   responses: {
@@ -13948,7 +13955,8 @@ export const getDeployComponentsRoute = createRoute({
   path: '/deploy/components',
   tags: ['Deploy'],
   summary: 'List Components',
-  description: 'Allows for listing of components for a given organization ID.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nAllows for listing of components for a given organization ID.',
   operationId: 'listComponents',
   request: {
     query: z.object({
@@ -13974,7 +13982,8 @@ export const getDeployComponentsComponentIdRoute = createRoute({
   path: '/deploy/components/{component_id}',
   tags: ['Deploy'],
   summary: 'Get Component',
-  description: 'Get the details of a component by ID.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nGet the details of a component by ID.',
   operationId: 'getComponent',
   request: { params: z.object({ component_id: ComponentIdParamsSchema }) },
   responses: {
@@ -13993,7 +14002,8 @@ export const getDeployComponentsComponentIdVersionsRoute = createRoute({
   path: '/deploy/components/{component_id}/versions',
   tags: ['Deploy'],
   summary: 'List Component Versions',
-  description: 'List the versions for a component.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\nList the versions for a component.',
   operationId: 'listComponentVersions',
   request: {
     params: z.object({ component_id: ComponentIdParamsSchema }),
@@ -14122,7 +14132,7 @@ export const getOtelExportersRoute = createRoute({
   tags: ['OTel'],
   summary: '🧪 List OTLP exporters',
   description:
-    '[__EXPERIMENTAL__] Returns a list of OTLP exporter configurations for the given organization.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\n[__EXPERIMENTAL__] Returns a list of OTLP exporter configurations for the given organization.',
   operationId: 'listOtelExporters',
   request: { query: z.object({ 'org-id': OrgIdQueryParamsSchema }) },
   responses: {
@@ -14143,7 +14153,7 @@ export const postOtelExportersRoute = createRoute({
   tags: ['OTel'],
   summary: '🧪 Create an OTLP exporter',
   description:
-    '[__EXPERIMENTAL__] Creates a new OTLP exporter configuration for the given organization. A maximum of 5 exporter configurations are allowed per organization.',
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\n[__EXPERIMENTAL__] Creates a new OTLP exporter configuration for the given organization. A maximum of 5 exporter configurations are allowed per organization.',
   operationId: 'createOtelExporter',
   request: {
     body: {
@@ -14168,7 +14178,8 @@ export const deleteOtelExportersOtelExporterIdRoute = createRoute({
   path: '/otel/exporters/{otel_exporter_id}',
   tags: ['OTel'],
   summary: '🧪 Delete an OTLP exporter',
-  description: '[__EXPERIMENTAL__] Deletes an OTLP exporter configuration by ID.',
+  description:
+    '**CircleCI Server:** This endpoint is not available on CircleCI Server.\n\n[__EXPERIMENTAL__] Deletes an OTLP exporter configuration by ID.',
   operationId: 'deleteOtelExporter',
   request: { params: z.object({ otel_exporter_id: OtelExporterIdParamsSchema }) },
   responses: {
@@ -14236,7 +14247,7 @@ export const getJobsJobIdRoute = createRoute({
   tags: ['Job'],
   summary: 'Get a job',
   description:
-    "Gets a job's metadata by its unique ID, including its name, job number, type, status, and associated resource IDs.",
+    "**CircleCI Server:** This endpoint is not available on CircleCI Server. To get job details on Server, use `GET /project/{project-slug}/job/{job-number}`.\n\nGets a job's metadata by its unique ID, including its name, job number, type, status, and associated resource IDs.",
   operationId: 'getJob',
   request: { params: z.object({ job_id: JobIdParamsSchema }) },
   responses: {

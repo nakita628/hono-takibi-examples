@@ -33030,7 +33030,7 @@ export const getGroupsRoute = createRoute({
   responses: {
     200: {
       description:
-        'Returns a collection of group objects. If there are no groups, an\nempty collection will be returned.',
+        "Returns a collection of group objects. The collection is empty\nif the enterprise has no groups or if the user doesn't have admin\npermissions, even if the user is a member of groups. To list a\nuser's groups, use\n[List user's groups](https://developer.box.com/reference/get-users-id-memberships).",
       content: { 'application/json': { schema: GroupsSchema } },
     },
     default: {

@@ -2092,7 +2092,8 @@ curl https://paper-api.alpaca.markets/v2/watchlists \
     "name": "Tech Stocks",
     "symbols": [
       "AAPL",
-      "TSLA"
+      "TSLA",
+      "AAPL250620C00100000"
     ]
   }'
 ```
@@ -2108,7 +2109,8 @@ Create a new watchlist with initial set of assets.
   "name": "Tech Stocks",
   "symbols": [
     "AAPL",
-    "TSLA"
+    "TSLA",
+    "AAPL250620C00100000"
   ]
 }
 ```
@@ -2119,7 +2121,7 @@ Create a new watchlist with initial set of assets.
 |---|---|---|---|---|
 |body|body|[CreateWatchlistRequest](#schemacreatewatchlistrequest)|true|none|
 |» name|body|string|true|The watchlist name.|
-|» symbols|body|[string]|false|List of asset symbols to include in the watchlist.|
+|» symbols|body|[string]|false|List of asset symbols to include in the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 > Example responses
 
@@ -2141,6 +2143,22 @@ Create a new watchlist with initial set of assets.
       "status": "active",
       "symbol": "TSLA",
       "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
+      "tradable": true
     }
   ],
   "created_at": "2022-01-31T21:49:05.14628Z",
@@ -2150,11 +2168,21 @@ Create a new watchlist with initial set of assets.
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="create-watchlist-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response|[Watchlist](#schemawatchlist)|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2203,6 +2231,22 @@ Returns a watchlist identified by the ID.
       "shortable": true,
       "status": "active",
       "symbol": "TSLA",
+      "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
       "tradable": true
     }
   ],
@@ -2267,7 +2311,7 @@ Update the name and/or content of watchlist
 |watchlist_id|path|string(uuid)|true|watchlist id|
 |body|body|[UpdateWatchlistRequest](#schemaupdatewatchlistrequest)|false|none|
 |» name|body|string|false|The new watchlist name.|
-|» symbols|body|[string]|false|List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list.|
+|» symbols|body|[string]|false|List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 |» *anyOf*|body|object|false|none|
 |» *anyOf*|body|object|false|none|
 
@@ -2291,6 +2335,22 @@ Update the name and/or content of watchlist
       "status": "active",
       "symbol": "TSLA",
       "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
+      "tradable": true
     }
   ],
   "created_at": "2022-01-31T21:49:05.14628Z",
@@ -2300,11 +2360,21 @@ Update the name and/or content of watchlist
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="update-watchlist-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response|[Watchlist](#schemawatchlist)|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2347,7 +2417,7 @@ Append an asset for the symbol to the end of watchlist asset list
 |---|---|---|---|---|
 |watchlist_id|path|string(uuid)|true|watchlist id|
 |body|body|[AddAssetToWatchlistRequest](#schemaaddassettowatchlistrequest)|false|none|
-|» symbol|body|string|false|the symbol name to add to the watchlist|
+|» symbol|body|string|false|the symbol name to add to the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 > Example responses
 
@@ -2369,6 +2439,22 @@ Append an asset for the symbol to the end of watchlist asset list
       "status": "active",
       "symbol": "TSLA",
       "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
+      "tradable": true
     }
   ],
   "created_at": "2022-01-31T21:49:05.14628Z",
@@ -2378,11 +2464,21 @@ Append an asset for the symbol to the end of watchlist asset list
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="add-asset-to-watchlist-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response|[Watchlist](#schemawatchlist)|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2447,7 +2543,7 @@ Delete one entry for an asset by symbol name
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |watchlist_id|path|string(uuid)|true|Watchlist ID|
-|symbol|path|string|true|symbol name to remove from the watchlist content|
+|symbol|path|string|true|symbol name to remove from the watchlist content. For an option contract, use its OCC symbol, contract ID or name.|
 
 > Example responses
 
@@ -2468,6 +2564,22 @@ Delete one entry for an asset by symbol name
       "shortable": true,
       "status": "active",
       "symbol": "TSLA",
+      "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
       "tradable": true
     }
   ],
@@ -2534,6 +2646,22 @@ Returns a watchlist by name
       "status": "active",
       "symbol": "TSLA",
       "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
+      "tradable": true
     }
   ],
   "created_at": "2022-01-31T21:49:05.14628Z",
@@ -2597,7 +2725,7 @@ Update the name and/or content of watchlist
 |name|query|string|true|name of the watchlist|
 |body|body|[UpdateWatchlistRequest](#schemaupdatewatchlistrequest)|false|none|
 |» name|body|string|false|The new watchlist name.|
-|» symbols|body|[string]|false|List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list.|
+|» symbols|body|[string]|false|List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 |» *anyOf*|body|object|false|none|
 |» *anyOf*|body|object|false|none|
 
@@ -2621,6 +2749,22 @@ Update the name and/or content of watchlist
       "status": "active",
       "symbol": "TSLA",
       "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
+      "tradable": true
     }
   ],
   "created_at": "2022-01-31T21:49:05.14628Z",
@@ -2630,11 +2774,21 @@ Update the name and/or content of watchlist
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="update-watchlist-by-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response|[Watchlist](#schemawatchlist)|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2677,7 +2831,7 @@ Append an asset for the symbol to the end of watchlist asset list
 |---|---|---|---|---|
 |name|query|string|true|name of the watchlist|
 |body|body|[AddAssetToWatchlistRequest](#schemaaddassettowatchlistrequest)|false|none|
-|» symbol|body|string|false|the symbol name to add to the watchlist|
+|» symbol|body|string|false|the symbol name to add to the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 > Example responses
 
@@ -2699,6 +2853,22 @@ Append an asset for the symbol to the end of watchlist asset list
       "status": "active",
       "symbol": "TSLA",
       "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
+      "tradable": true
     }
   ],
   "created_at": "2022-01-31T21:49:05.14628Z",
@@ -2708,11 +2878,21 @@ Append an asset for the symbol to the end of watchlist asset list
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "code": 40010001,
+  "message": "option contract is not active or tradable: AAPL250620C00100000"
+}
+```
+
 <h3 id="add-asset-to-watchlist-by-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response|[Watchlist](#schemawatchlist)|
+|422|Unprocessable Entity|Invalid Parameters.<br><br>The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6090,7 +6270,7 @@ Request format used for appending an asset to an existing watchlist.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|symbol|string|false|none|the symbol name to add to the watchlist|
+|symbol|string|false|none|the symbol name to add to the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 <h2 id="tocS_AdvancedInstructions">AdvancedInstructions</h2>
 <!-- backwards compatibility -->
@@ -6200,9 +6380,9 @@ The assets API serves as the master list of assets available for trade and data 
 |borrow_status|string|false|none|Borrow status for US equity assets. This field is omitted for non-US-equity assets.|
 |class|[AssetClass](#schemaassetclass)|true|none|This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option" for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.|
 |cusip|string \| null|false|none|The CUSIP identifier for the asset (US Equities only).<br>To request a specific CUSIP, please reach out to Alpaca support.<br>|
-|exchange|[Exchange](#schemaexchange)|true|none|Represents the current exchanges Alpaca supports. List is currently:<br><br>US equities:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>Crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.|
+|exchange|[Exchange](#schemaexchange)|true|none|Represents the current exchanges Alpaca supports. List is currently:<br><br>US equities:<br>- AMEX<br>- ARCA<br>- BATS<br>- NYSE<br>- NASDAQ<br>- NYSEARCA<br>- OTC<br>- TXSE<br><br>Crypto:<br>- CRYPTO<br>- ERSX<br>- CRXL<br><br>Crypto perpetuals:<br>- ASCX<br><br>Index symbols:<br>- INDEX<br><br>INDEX is the artificial exchange for index symbols such as SPX.<br><br>Can be empty if not applicable (e.g., for options contracts in a watchlist)|
 |fractionable|boolean|true|none|Asset is fractionable or not|
-|id|string(uuid)|true|none|Asset ID|
+|id|string(uuid)|true|none|Asset ID. In a watchlist, an item with class `us_option` is an option contract and this is the contract ID; look it up with `GET /v2/options/contracts/{symbol_or_id}`.<br>|
 |maintenance_margin_requirement|number|false|none|**Deprecated.** **deprecated**: Please use margin_requirement_long or margin_requirement_short instead. Note that these fields are of type string.<br>Shows the margin requirement percentage for the asset (equities only).<br>|
 |margin_requirement_long|string(decimal)|false|none|The margin requirement percentage for the asset's long positions (equities only), encoded as a decimal string.|
 |margin_requirement_short|string(decimal)|false|none|The margin requirement percentage for the asset's short positions (equities only), encoded as a decimal string.|
@@ -6253,6 +6433,7 @@ The assets API serves as the master list of assets available for trade and data 
 |exchange|CRXL|
 |exchange|ASCX|
 |exchange|INDEX|
+|exchange|""|
 |status|active|
 |status|inactive|
 
@@ -7222,7 +7403,8 @@ Represents a request to create an order.
   "name": "Tech Stocks",
   "symbols": [
     "AAPL",
-    "TSLA"
+    "TSLA",
+    "AAPL250620C00100000"
   ]
 }
 ```
@@ -7234,7 +7416,7 @@ Request format used for creating a new watchlist with a set of assets and name.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|true|none|The watchlist name.|
-|symbols|[string]|false|none|List of asset symbols to include in the watchlist.|
+|symbols|[string]|false|none|List of asset symbols to include in the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 
 <h2 id="tocS_CreateWhitelistedAddressRequest">CreateWhitelistedAddressRequest</h2>
 <!-- backwards compatibility -->
@@ -7596,6 +7778,8 @@ Index symbols:
 - INDEX
 
 INDEX is the artificial exchange for index symbols such as SPX.
+
+Can be empty if not applicable (e.g., for options contracts in a watchlist)
 
 <h2 id="tocS_ExchangeForPosition">ExchangeForPosition</h2>
 <!-- backwards compatibility -->
@@ -11393,7 +11577,7 @@ Request format used for updating an existing watchlist with a set of assets and/
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|false|none|The new watchlist name.|
-|symbols|[string]|false|none|List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list.|
+|symbols|[string]|false|none|List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.<br>|
 |*anyOf*|object|false|none|none|
 |*anyOf*|object|false|none|none|
 
@@ -11606,6 +11790,22 @@ Estimated on-chain fee breakdown for a proposed crypto withdrawal, including the
       "status": "active",
       "symbol": "TSLA",
       "tradable": true
+    },
+    {
+      "attributes": [],
+      "class": "us_option",
+      "exchange": "",
+      "fractionable": false,
+      "id": "98359ef7-5124-49f3-85ea-5cf02df6defa",
+      "maintenance_margin_requirement": 0,
+      "margin_requirement_long": "0",
+      "margin_requirement_short": "0",
+      "marginable": false,
+      "name": "AAPL Jun 20 2025 100 Call",
+      "shortable": false,
+      "status": "active",
+      "symbol": "AAPL250620C00100000",
+      "tradable": true
     }
   ],
   "created_at": "2022-01-31T21:49:05.14628Z",
@@ -11615,7 +11815,9 @@ Estimated on-chain fee breakdown for a proposed crypto withdrawal, including the
 }
 ```
 
-The watchlist API provides CRUD operation for the account's watchlist. An account can have multiple watchlists and each is uniquely identified by id but can also be addressed by user-defined name. Each watchlist is an ordered list of assets.
+The watchlist API provides CRUD operation for the account's watchlist. An account can have multiple watchlists and each is uniquely identified by id but can also be addressed by user-defined name. Each watchlist is an ordered list of assets and option contracts.
+
+An option contract item has class `us_option`, its contract ID as `id`, and an empty `exchange`. Only `symbol`, `name`, `status` and `tradable` describe the contract; the other asset fields are either omitted or returned with placeholder values (`false`, `0`, `"0"` or `[]`) and do not apply to options. Expired contracts are left out of the list.
 
 ### Properties
 

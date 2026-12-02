@@ -4320,6 +4320,12 @@ const OAuthApplicationSettingsSchema = z
         description:
           'Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.',
       }),
+    revoke_oauth_grants_on_session_end: z
+      .boolean()
+      .openapi({
+        description:
+          "Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.",
+      }),
     client_id_metadata_documents_advertised: z
       .boolean()
       .openapi({
@@ -4348,6 +4354,7 @@ const OAuthApplicationSettingsSchema = z
       'aud_claim_enabled',
       'aud_claim_refresh_backfill_enabled',
       'pkce_required',
+      'revoke_oauth_grants_on_session_end',
       'client_id_metadata_documents_advertised',
       'client_id_metadata_documents_only_allow_pre_registered_clients',
       'client_id_metadata_documents_block_implicitly_allowed_clients',
@@ -5229,6 +5236,64 @@ const SignUpSchema = z
   })
   .openapi('SignUp')
 
+const OAuthApplicationClientIDMetadataDocumentDetailsSchema = z
+  .object({
+    pre_registered: z
+      .boolean()
+      .openapi({
+        description:
+          "True when the client was pre-registered through the Dashboard or the Backend API. False when Clerk provisioned it on the client's first OAuth flow.\n",
+      }),
+    status: z
+      .enum(['explicitly_allowed', 'implicitly_allowed', 'blocked'])
+      .openapi({
+        description:
+          'Whether the instance currently admits the client. Pre-registered clients are `explicitly_allowed`. Other clients are `blocked` when the instance blocks implicitly allowed clients, and `implicitly_allowed` otherwise.\n',
+      }),
+    metadata_status: z
+      .enum(['ok', 'error', 'metadata_unavailable'])
+      .openapi({
+        description:
+          'The outcome of the last metadata document fetch, or `metadata_unavailable` when no fetched document backs the client.\n',
+      }),
+    metadata_fetched_at: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description:
+          'Unix timestamp in milliseconds of the last successful metadata document fetch.\n',
+      }),
+    metadata_error: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'Why the last metadata document fetch failed, when `metadata_status` is `error`.\n',
+      }),
+  })
+  .openapi({
+    description:
+      'The admission and metadata state of a client identified by a Client ID Metadata Document. Null unless `client_id_metadata_document` is true.\n',
+    required: [
+      'pre_registered',
+      'status',
+      'metadata_status',
+      'metadata_fetched_at',
+      'metadata_error',
+    ],
+  })
+  .openapi('OAuthApplicationClientIDMetadataDocumentDetails')
+
 const OAuthApplicationSchema = z
   .object({
     object: z.literal('oauth_application'),
@@ -5237,8 +5302,22 @@ const OAuthApplicationSchema = z
     name: z.string(),
     client_id: z.string(),
     client_uri: z.string().nullable(),
-    client_image_url: z.string().nullable(),
+    client_image_url: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          "The URL of the application's logo. For a client identified by a Client ID Metadata Document, this is the copy of the document's `logo_uri` that Clerk imports and hosts. Clerk starts the import when the client is registered or first starts an OAuth flow, and this is null until the import finishes.\n",
+      }),
     dynamically_registered: z.boolean(),
+    client_id_metadata_document: z
+      .boolean()
+      .openapi({
+        description:
+          "True when `client_id` is the HTTPS URL of the client's Client ID Metadata Document (CIMD) rather than an identifier Clerk generated. The metadata document defines the client's redirect URIs. Clerk always makes these clients public, with PKCE and the consent screen required.\n",
+      }),
+    client_id_metadata_document_details:
+      OAuthApplicationClientIDMetadataDocumentDetailsSchema.nullable(),
     consent_screen_enabled: z.boolean(),
     pkce_required: z.boolean(),
     audience_uri: z
@@ -5305,6 +5384,8 @@ const OAuthApplicationSchema = z
       'instance_id',
       'name',
       'dynamically_registered',
+      'client_id_metadata_document',
+      'client_id_metadata_document_details',
       'consent_screen_enabled',
       'pkce_required',
       'audience_uri',
@@ -9370,13 +9451,22 @@ export const postSessionsSessionIdRevokeRoute = createRoute({
         'application/json': {
           schema: z
             .strictObject({
-              reset_client_trust: z
+              reset_device_trust: z
                 .boolean()
                 .default(false)
                 .exactOptional()
                 .openapi({
                   description:
-                    "When set to `true`, also clears Device Trust for the session's user and client, including when the session is already revoked.\nTrust belongs to the user and client rather than the session, so this applies to the whole device, including any other session the user has on that client. Other users on the same client are unaffected.\nFor a session a native application received through hosted auth, this also clears the browser client the user signed in on.\nThe next sign-in by this user on the client counts as a new device: it can require a Device Trust challenge and sends the new device email.\nA value that is not a boolean returns a 422 and does not revoke the session.",
+                    "When set to `true`, also forgets the user's device that the session was signed in on, including when the session is already revoked.\nDevice Trust belongs to the user and device rather than the session, so this also covers any other session the user has on that device. Other users on the same device are unaffected.\nFor a session that a native application received through hosted auth, this also forgets the browser the user signed in on.\nThe user's next sign-in on a forgotten device counts as a new device. It can require a Device Trust challenge, and Clerk can send the new device email.\nA value that is not a boolean returns a 422 and does not revoke the session.",
+                }),
+              reset_client_trust: z
+                .boolean()
+                .default(false)
+                .exactOptional()
+                .openapi({
+                  deprecated: true,
+                  description:
+                    'Use `reset_device_trust` instead. The device is forgotten when either parameter is `true`.',
                 }),
             })
             .openapi({ required: [] }),
@@ -11207,13 +11297,22 @@ export const patchUsersUserIdRoute = createRoute({
                   description:
                     'Set to `true` to sign out the user from all their active sessions once their password is updated. This parameter can only be used when providing a `password`.',
                 }),
-              reset_client_trust: z
+              reset_device_trust: z
                 .boolean()
                 .nullable()
                 .exactOptional()
                 .openapi({
                   description:
-                    'When set to `true`, also clears Device Trust for the user on every client, whether or not the instance has Device Trust enabled.\nThe next sign-in by this user on any client counts as a new device: it can require a Device Trust challenge and trigger the new device email.\nThis parameter can only be used when providing a `password` and setting `sign_out_of_other_sessions` to `true`, otherwise a 422 is returned and the user is not updated.',
+                    "When set to `true`, also forgets all of the user's devices.\nThe user's next sign-in on any device counts as a new device. It can require a Device Trust challenge, and Clerk can send the new device email.\nThis parameter can only be used when providing a `password` or `password_digest` and setting `sign_out_of_other_sessions` to `true`. Otherwise, a 422 is returned and the user is not updated.",
+                }),
+              reset_client_trust: z
+                .boolean()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  deprecated: true,
+                  description:
+                    'Use `reset_device_trust` instead. The devices are forgotten when either parameter is `true`.',
                 }),
               totp_secret: z
                 .string()
@@ -13632,6 +13731,14 @@ export const patchInstanceOauthApplicationSettingsRoute = createRoute({
                   description:
                     'Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.',
                 }),
+              revoke_oauth_grants_on_session_end: z
+                .boolean()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.",
+                }),
               client_id_metadata_documents_advertised: z
                 .boolean()
                 .nullable()
@@ -14704,7 +14811,11 @@ export const deleteOrganizationsOrganizationIdRoute = createRoute({
         }),
     }),
   },
-  responses: { 200: DeletedObjectResponse, 404: ResourceNotFoundResponse },
+  responses: {
+    200: DeletedObjectResponse,
+    404: ResourceNotFoundResponse,
+    409: ClerkErrorsResponse,
+  },
 })
 
 export const patchOrganizationsOrganizationIdRoute = createRoute({
@@ -16554,6 +16665,7 @@ export const deleteOrganizationsOrganizationIdDomainsDomainIdRoute = createRoute
     401: AuthenticationInvalidResponse,
     403: ClerkErrorsResponse,
     404: ResourceNotFoundResponse,
+    422: UnprocessableEntityResponse,
   },
 })
 
@@ -17142,9 +17254,23 @@ export const getOauthApplicationsRoute = createRoute({
             name: 'name_query',
             in: 'query',
             description:
-              'Returns OAuth applications with names that match the given query, via case-insensitive partial match.\nAlso returns the OAuth application whose `client_id` is exactly the given query, which is useful for\nresolving a `client_id` to the OAuth application `id` required by the read, update and delete endpoints.',
+              'Returns OAuth applications with names that match the given query, via case-insensitive partial match.\nAlso returns the OAuth application whose `client_id` is exactly the given query, which is useful for\nresolving a `client_id` to the OAuth application `id` required by the read, update and delete endpoints.\nTo look up a client by its Client ID Metadata Document URL, also set `client_id_metadata_document=true`.',
             required: false,
             schema: { type: 'string' },
+          },
+        }),
+      client_id_metadata_document: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'client_id_metadata_document',
+            in: 'query',
+            description:
+              'Set to `true` to list only the clients identified by a Client ID Metadata Document (CIMD), both\npre-registered and implicitly provisioned. When omitted or `false`, only regular OAuth applications are\nreturned.',
+            required: false,
+            schema: { type: 'boolean', default: false },
           },
         }),
     }),
@@ -17163,7 +17289,7 @@ export const postOauthApplicationsRoute = createRoute({
   tags: ['OAuth Applications'],
   summary: 'Create an OAuth application',
   description:
-    'Creates a new OAuth application with the given name and callback URL for an instance.\nThe callback URL must be a valid URL.\nAll URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...',
+    'Creates a new OAuth application with the given name and callback URL for an instance.\nThe callback URL must be a valid URL.\nAll URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...\n\nTo pre-register a client identified by a Client ID Metadata Document (CIMD), set\n`client_id_metadata_document_url` instead. This requires the new OAuth provider. Only `name` and `scopes` may\nchange it: the metadata document defines the redirect URIs, and Clerk makes the client public with the consent\nscreen and PKCE, without device authorization or token exchange. A request that asks for anything else, such as\nredirect URIs or `consent_screen_enabled: false`, is rejected. When the instance\nalready has an implicitly provisioned client for the URL, that client becomes pre-registered and keeps its\nstored metadata, and its existing scopes unless `scopes` is non-empty. For a new client, the metadata document is fetched before the response is returned. If the\nfetch fails, the client is still registered and `client_id_metadata_document_details.metadata_status` is\n`error`. CIMD clients are public and never have a client secret.',
   operationId: 'CreateOAuthApplication',
   request: {
     body: {
@@ -17173,8 +17299,18 @@ export const postOauthApplicationsRoute = createRoute({
             .object({
               name: z
                 .string()
+                .exactOptional()
                 .openapi({
-                  description: 'The name of the new OAuth application.\nMax length: 256',
+                  description:
+                    "The name of the new OAuth application.\nRequired, unless `client_id_metadata_document_url` is set: the name then defaults to the metadata\ndocument's `client_name`, or to the URL's host.\nMax length: 256",
+                }),
+              client_id_metadata_document_url: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "The HTTPS URL of a Client ID Metadata Document (CIMD), at most 512 bytes, with a path and without\ncredentials or a fragment. Pre-registers the client the document describes, using the URL as its\n`client_id`. Only `name` and `scopes` change the client. Other fields are rejected when they ask\nfor something a CIMD client can't have, such as redirect URIs or `consent_screen_enabled: false`.",
+                  example: 'https://mcp-client.example.com/oauth/client-metadata.json',
                 }),
               redirect_uris: z
                 .array(z.string())
@@ -17258,7 +17394,7 @@ export const postOauthApplicationsRoute = createRoute({
                     'If true, this client is public and you can use the Proof Key of Code Exchange (PKCE) flow.',
                 }),
             })
-            .openapi({ required: ['name'] }),
+            .openapi({ required: [] }),
         },
       },
     },
@@ -17305,7 +17441,8 @@ export const deleteOauthApplicationsOauthApplicationIdRoute = createRoute({
   path: '/oauth_applications/{oauth_application_id}',
   tags: ['OAuth Applications'],
   summary: 'Delete an OAuth application',
-  description: 'Deletes the given OAuth application.\nThis is not reversible.',
+  description:
+    "Deletes the given OAuth application.\nThis is not reversible.\n\nDeleting a client identified by a Client ID Metadata Document removes it from the instance's pre-registered\nclients and revokes its tokens. Unless the instance only allows pre-registered clients, the client's next\nOAuth flow provisions it again as an implicitly allowed client.",
   operationId: 'DeleteOAuthApplication',
   request: {
     params: z.object({
@@ -17334,7 +17471,8 @@ export const patchOauthApplicationsOauthApplicationIdRoute = createRoute({
   path: '/oauth_applications/{oauth_application_id}',
   tags: ['OAuth Applications'],
   summary: 'Update an OAuth application',
-  description: 'Updates an existing OAuth application',
+  description:
+    "Updates an existing OAuth application.\n\nFor a client identified by a Client ID Metadata Document (`client_id_metadata_document` is true), only\n`name` and `scopes` can be updated. Its metadata document and Clerk define the other values, and a request\nthat would change one of them is rejected. An empty `scopes`\nvalue resets the client to the instance's default scopes.",
   operationId: 'UpdateOAuthApplication',
   request: {
     params: z.object({
@@ -17461,7 +17599,7 @@ export const putOauthApplicationsOauthApplicationIdLogoRoute = createRoute({
   tags: ['OAuth Applications'],
   summary: 'Upload a logo for the OAuth application',
   description:
-    "Set or replace an OAuth application's logo by uploading an image file.\nThis endpoint uses the `multipart/form-data` request content type and accepts a file of image type.\nThe file size cannot exceed 10MB.\nOnly the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.",
+    "Set or replace an OAuth application's logo by uploading an image file.\nThis endpoint uses the `multipart/form-data` request content type and accepts a file of image type.\nThe file size cannot exceed 10MB.\nOnly the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.\nClients identified by a Client ID Metadata Document don't support custom logos. Their `client_image_url` is\nthe logo Clerk imports from the metadata document's `logo_uri`.",
   operationId: 'UploadOAuthApplicationLogo',
   request: {
     params: z.object({
@@ -17501,6 +17639,7 @@ export const putOauthApplicationsOauthApplicationIdLogoRoute = createRoute({
     403: AuthorizationInvalidResponse,
     404: ResourceNotFoundResponse,
     413: ClerkErrorsResponse,
+    422: UnprocessableEntityResponse,
   },
 })
 
@@ -17510,7 +17649,7 @@ export const postOauthApplicationsOauthApplicationIdRotateSecretRoute = createRo
   tags: ['OAuth Applications'],
   summary: 'Rotate the client secret of the given OAuth application',
   description:
-    "Rotates the OAuth application's client secret.\nWhen the client secret is rotated, make sure to update it in authorized OAuth clients.",
+    "Rotates the OAuth application's client secret.\nWhen the client secret is rotated, make sure to update it in authorized OAuth clients.\nClients identified by a Client ID Metadata Document are public and have no client secret to rotate.",
   operationId: 'RotateOAuthApplicationSecret',
   request: {
     params: z.object({
@@ -17531,6 +17670,7 @@ export const postOauthApplicationsOauthApplicationIdRotateSecretRoute = createRo
     200: OAuthApplicationWithSecretResponse,
     403: AuthorizationInvalidResponse,
     404: ResourceNotFoundResponse,
+    422: UnprocessableEntityResponse,
   },
 })
 
@@ -23123,6 +23263,24 @@ export const postOauthApplicationsAccessTokensVerifyRoute = createRoute({
                         sub: 'client_3yiGkFJ6Y3rXSwuW24CaTk9I7El',
                       },
                     },
+                  }),
+                org_id: z
+                  .string()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'The default organization of the grant. Omitted when the grant has none.',
+                  }),
+                granted_orgs: z
+                  .array(
+                    z
+                      .object({ id: z.string().min(1), name: z.string() })
+                      .openapi({ required: ['id', 'name'] }),
+                  )
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'The organizations the user granted in one consent, default first. Present only when two or more were granted.',
                   }),
                 revoked: z.boolean().openapi({ example: false }),
                 revocation_reason: z.string().nullable().openapi({ example: 'Revoked by user' }),

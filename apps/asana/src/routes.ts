@@ -11973,7 +11973,8 @@ const CustomIdParamsSchema = z
     param: {
       name: 'custom_id',
       in: 'path',
-      description: 'Generated custom ID for a task.',
+      description:
+        "The generated custom ID of the task, in the form `<prefix>-<number>`, for example `EX-1`. The prefix is the ID custom field's prefix, which contains only letters and numbers and is at most 20 characters long. A value that is not in this form returns `404 Not Found`.",
       required: true,
       schema: { type: 'string' },
       example: 'EX-1',

@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getBillingRatePlansPublicKeyRoute,
   postBillingAddressValidationRoute,
+  getBillingRatePlansPublicKeyRoute,
 } from '../routes'
 
 export const postBillingAddressValidationRouteHandler: RouteHandler<
